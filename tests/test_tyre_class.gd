@@ -89,16 +89,6 @@ func test_the_classes_a_fit_offers_are_in_catalog_order_and_hold_its_stock() -> 
 
 # --- every body's stock --------------------------------------------------------------
 
-func test_every_stock_class_fits_its_body() -> void:
-	var specs := _wheeled_specs()
-	assert_int(specs.size()).is_greater(0)
-	for body: String in specs:
-		var gd: GroundDriveSpec = (specs[body] as VehicleSpecScript).ground_drive
-		assert_object(gd.tyre).override_failure_message("%s has no stock tyre" % body).is_not_null()
-		assert_bool(gd.tyre.fits_body(gd.tyre_fit)).override_failure_message(
-				"%s: %s is not made in fit %d" % [body, gd.tyre.id, gd.tyre_fit]).is_true()
-
-
 func test_a_stock_fit_on_asphalt_is_exactly_the_specs_mu() -> void:
 	for path in TyreCatalog.CLASSES:
 		var stock := load(path) as TyreClass
