@@ -82,7 +82,7 @@ Godot 4.7.1-stable; a new machine or clone: `docs/machine_setup.md`. Generators:
 
 ```powershell
 node tools/godot_run.mjs -- --headless --path . --import             # import cache: after adding assets
-node tools/godot_run.mjs --tests -- -a tests                         # suite; one: -a tests/test_truck.gd
+node tools/godot_run.mjs --tests -- -a tests                         # suite; one: -a tests/test_truck.gd; -c: past a failure
 node tools/godot_run.mjs -- --headless --path . --quit-after 120     # smoke; a challenge: --quit-after 300 -- --challenge=dev_box_stop
 node tools/godot_run.mjs -- --headless --path . res://tools/bake_levels.tscn   # bake; stale check: check_bakes.tscn ("unbuilt" passes)
 powershell -ExecutionPolicy Bypass -File tools/preflight.ps1         # "am I safe to push?": most CI gates
