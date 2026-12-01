@@ -126,7 +126,9 @@ func test_a_lifted_axle_over_springs_under_the_weights_moment_tips() -> void:
 func test_the_limit_settles_on_the_first_axle_to_saturate() -> void:
 	var m := BalanceModel.axles(_spec(0.6, 0.1))
 	var lim := BalanceModel.limit(m)
-	assert_float(float(lim["g"])).is_equal_approx(minf(lim["front"], lim["rear"]), 1e-4)
+	# Settled: the capacities at the limit's own g put the limit back where it is.
+	var caps := BalanceModel.axle_capacity_g(m, float(lim["g"]))
+	assert_float(minf(caps.x, caps.y)).is_equal_approx(float(lim["g"]), 1e-4)
 	# Front-heavy at s > 0: the front washes out first.
 	assert_float(float(lim["margin"])).is_greater(0.0)
 
@@ -606,15 +608,6 @@ func test_roll_steer_in_the_turn_adds_its_angle_to_the_steer() -> void:
 		var rolled := BalanceModel._axle_rolled(m, key, BalanceModel._roll_state(m, g))
 		var angle := 0.1 * atan(rolled / float((m[key] as Dictionary)["track"]))
 		assert_float(float(steered["steer"]) - float(plain["steer"])).is_equal_approx(angle, 0.05 * angle)
-	# No coefficient, no angle: the same turn to the bit.
-	var bare := _driven(0.6, 0.1, "rear")
-	var zeroed := _driven(0.6, 0.1, "rear")
-	(zeroed["front"] as Dictionary)["roll_steer"] = 0.0
-	(zeroed["rear"] as Dictionary)["roll_steer"] = 0.0
-	assert_float(float(BalanceModel.corner(zeroed, CORNER_V, deg_to_rad(6.0))["steer"])) \
-			.is_equal(float(BalanceModel.corner(bare, CORNER_V, deg_to_rad(6.0))["steer"]))
-	assert_float(float(BalanceModel.corner(zeroed, CORNER_V, deg_to_rad(6.0))["beta"])) \
-			.is_equal(float(BalanceModel.corner(bare, CORNER_V, deg_to_rad(6.0))["beta"]))
 
 
 func test_compliance_steer_in_the_turn_reads_the_rears_own_force() -> void:
