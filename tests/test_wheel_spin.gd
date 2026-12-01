@@ -2391,7 +2391,7 @@ const SPREAD_COMPLIANCE := [0.004, 0.002, 0.003, 0.0005]
 
 
 func test_open_differentials_leave_every_wheel_exactly_as_it_ticked() -> void:
-	# All open is today's equal split, bit for bit: the passes must not touch a single omega.
+	# All open is the open-diff equal split, bit for bit: the passes must not touch a single omega.
 	var spec := _bench_spec(1500.0)
 	spec.ground_drive.driven_front = true  # AWD, open centre and axles
 	var drive := _drive_for(spec)
@@ -2440,12 +2440,12 @@ func test_disengaged_mfwd_couples_nothing_across_the_axles() -> void:
 
 
 func test_the_shaft_frame_gears_spin_and_holds_by_n_and_compliance_by_n_squared() -> void:
-	# [spin, compliance, brake_spin, abs_floor, tcs_spin, tcs_ceiling], scaled in place.
+	# [spin, compliance, brake_spin, abs_floor, tcs_spin, tcs_ceiling, roll_spin], scaled in place.
 	var outputs: Array[PackedFloat64Array] = []
-	for k in 6:
+	for k in 7:
 		outputs.append(PackedFloat64Array([2.0, 3.0]))
 	WheelDrive.shaft_frame(outputs, PackedFloat64Array([1.0, 0.5]))
-	for k in 6:
+	for k in 7:
 		assert_float(outputs[k][0]).is_equal(2.0)
 		assert_float(outputs[k][1]).is_equal(3.0 * (0.25 if k == 1 else 0.5))
 
@@ -2736,27 +2736,11 @@ func test_an_open_axle_counter_rotates_under_the_pawl() -> void:
 	assert_bool(w[3]._spin_held).is_true()
 
 
-func test_an_awd_body_holds_on_the_pawl_through_its_centre() -> void:
-	# Torsen centre: the lock alone would leave the axles counter-rotating; solved through the
-	# centre, it lands the driven mean on the case and the whole driveline holds.
-	var spec := _bench_spec(1600.0)
-	spec.ground_drive.driven_front = true
-	spec.ground_drive.centre_diff_bias = 3.0
-	var drive := _drive_for(spec)
-	var input := VehicleInput.new()
-	drive.drive_omega(spec.ground_drive, input)
-	_set_spin(drive, [-0.05, -0.05, -0.08, -0.08], [0.0008, 0.0008, 0.0005, 0.0005])
-	_set_brakes(drive, [0.0, 0.0, 0.0, 0.0])
-	_couple_in_park(drive, spec.ground_drive, input, 3000.0)
-	for w in drive.wheels:
-		assert_float(w.omega).is_equal(0.0)
-		assert_bool(w._spin_held).is_true()
-
-
 func test_an_awd_body_rolling_back_holds_on_the_pawl() -> void:
 	# `suv` in P after a roll-back (sessions/2026-11-26-pawl-rollback-diagnose.md): every wheel
-	# pulled near rolling speed, the fronts twice the rears' compliance. Solved over the centre, the
-	# lock lands the driven mean on the case and the driveline holds.
+	# pulled near rolling speed, the fronts twice the rears' compliance. The lock alone would leave
+	# the axles counter-rotating; solved over the Torsen centre, it lands the driven mean on the case
+	# and the driveline holds.
 	var spec := _bench_spec(1600.0)
 	spec.ground_drive.driven_front = true
 	spec.ground_drive.centre_diff_bias = 3.0
@@ -3282,7 +3266,7 @@ func test_fitting_a_class_reaches_every_wheel_and_the_rolling_resistance() -> vo
 
 ## The law is `StabilityControl` (tests/test_stability_control.gd). Asserted here: the sensors
 ## reach it with their signs, its torque lands on the right corner and adds to the pedal's, and
-## off it is today's step.
+## off it brakes and caps nothing.
 
 ## A 1500 kg body in the physics space (a box, so the solver has a yaw inertia), weightless, at
 ## rest until a test sets its motion, and a bench drive on it, ESC fitted when `esc`.
