@@ -20,7 +20,7 @@ bodies are left to each unit's review.
   step 1).
 - A `diagnose` line: the skill's § Diagnose only. A hand-back goes to the top of the Queue.
 
-- (after units 3 and 4a to 4e are reviewed: it touches both) Rigid crank's dead outputs (read
+- (after units 3 and 4a to 4e2 are reviewed: it touches both) Rigid crank's dead outputs (read
   `2026-11-11-drivetrain-2a.md` finding 2 and `2026-11-12-drivetrain-2b.md` § Deferred with
   `git show 31ec0bf:.claude/review_journal/sessions/<file>`). On a body where
   `Drivetrain.drives_wheels` is false, `process`'s returned axle torque reaches no wheel and
@@ -59,7 +59,8 @@ Sizes are GDScript lines at 716bf06, rounded. A unit's tests and `docs/` pages g
 | 4b | Vehicle base: stability control | `stability_control.gd`; `tests/test_stability_control.gd`, `test_esc_laden_table.gd`; `docs/handling.md` | 0.35k + 0.55k tests + 0.3k doc | | derivations checked; Fable's notes to start from: `sessions/2026-11-15-unit4-derivations.md` § For unit 4's review (the `slip_step` note, § Resistance balance's line) |
 | 4c | Vehicle base: the body | `base_vehicle.gd`, `vehicle_telemetry.gd`, `chassis_reading.gd`, `vehicle_spec.gd`, `ground_drive_spec.gd`; `tests/test_telemetry.gd`, `test_chassis_reading.gd`, `test_respawn_reset.gd`, `test_overturned.gd`, `test_body_inertia.gd`, `test_steering_geometry.gd`; `docs/vehicles.md` | 1.6k + 1.6k tests + 0.4k doc | | split it in two if it reads too long: the spec files and `test_body_inertia`, `test_steering_geometry`, `docs/vehicles.md` apart |
 | 4d | Vehicle base: brakes, hold, lamps, horn | `brake_sizing.gd`, `brake_thermal.gd`, `hill_hold.gd`, `lamp_set.gd`, `horn.gd`; `tests/test_brake_thermal.gd`, `test_brake_fade_wiring.gd`, `test_hill_hold.gd`, `test_lamps.gd` | 0.8k + 0.75k tests | | |
-| 4e | Vehicle base: the small rest | `vehicle_math.gd`, `chase_camera.gd`, `static_mesh_merge.gd`, `tyre_class.gd`, `attachment_catalog.gd`, `src/vehicles/tyres/`; `tests/test_vehicle_math.gd`, `test_static_mesh_merge.gd`, `test_tyre_class.gd` | 0.7k + 0.95k tests | | |
+| 4e1 | Vehicle base: the tyres | `tyre_class.gd`, `attachment_catalog.gd`, `src/vehicles/tyres/`; `tests/test_tyre_class.gd` | 0.1k + 0.2k tests | 024ff71 | 1 duplicate test removed; no `COMPROMISE`; the full suite not run after (`sessions/2026-12-01-tyres-4e1.md`) |
+| 4e2 | Vehicle base: the small rest | `vehicle_math.gd`, `chase_camera.gd`, `static_mesh_merge.gd`; `tests/test_vehicle_math.gd`, `test_static_mesh_merge.gd` | 0.6k + 0.7k tests | | |
 | 5 | Towing | `tow_host`, `towed_body`, `articulation`, `coupling_profile` in `src/vehicles/base/`; `tests/test_trailer.gd`, `test_tow_host.gd`, `test_drawbar_trailer.gd` | 3.2k tests | | not reviewed; findings to start from: `sessions/2026-11-19-towing-one-tick-caps.md` § Unit 5 findings |
 | 6 | Truck | `src/vehicles/truck/`, `tests/test_truck.gd`, `docs/truck.md` | 1.0k | | |
 | 7 | Tractor | `src/vehicles/tractor/`, `tests/test_tractor.gd`, `docs/tractor.md` | 1.7k | | |
