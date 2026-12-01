@@ -4,8 +4,9 @@ extends RefCounted
 ## `tools/gen_kenney_vehicles.gd` reports and `measure_vehicles` prints beside its step and corner
 ## readings. RayWheel pushes at the patch, so the roll centre is the ground: an axle's roll stiffness
 ## is `(k / 2 + bar) * t^2` and every newton of transfer goes through it, except on a swinging
-## front axle inside its stop (`_roll_state`). Below the grip curve's peak
-## a wheel's side force is exactly its cornering stiffness times its slip. The angular damping's yaw
+## front axle inside its stop (`_roll_state`). Below the grip curve's peak, on a curve that rises
+## straight to it as the shipped ones do, a wheel's side force is exactly its cornering stiffness
+## times its slip. The angular damping's yaw
 ## moment `I * c * r` is a term of its own, and so are roll and compliance steer, angles and not
 ## grips. `limit` is free-rolling at zero steer; the corner pass, steered and driven, has its own
 ## steady turn (`corner`, `corner_limit`). Derivation and calibration: `docs/handling.md` § Balance.
@@ -395,9 +396,9 @@ const _CARRY_TOL := 1e-3
 ## yaw rate at its Ackermann angle plus its roll and compliance steer, its force off the runtime
 ## law at its arm about the rolled body's COM, the air at the aero centre, the drive holding the speed split by the diffs and TC
 ## (`_split_drive`). Newton on (`beta`, yaw rate, drive) from `guess` (a previous result), else
-## wound on from straight (`_wind_on`). Returns `lat_g` (`v r / g`), `front` / `rear`
-## (`_axle_saturation`'s shares), `beta`, `yaw_rate`, `steer`, `drive` (the shaft's), `drive_front` /
-## `drive_rear` (what the tyres carry), `wheels`; empty where no steady turn holds (`_solve_corner`).
+## wound on from straight (`_wind_on`). Returns `lat_g` (`v r / g`), `front` / `rear` (each
+## axle's ellipse share, as `measure_vehicles`' `_axle_saturation` reads it), `beta`, `yaw_rate`,
+## `steer`, `drive` (the shaft's), `drive_front` / `drive_rear` (what the tyres carry), `wheels`; empty where no steady turn holds (`_solve_corner`).
 ## Left out, a few newtons: a centre's split by wheel radius. A rigid centre and the rear lock read
 ## as open (the tractor's, both off).
 static func corner(m: Dictionary, speed: float, steer: float, guess := {}) -> Dictionary:
@@ -784,7 +785,7 @@ static func _corner_wheels(m: Dictionary, speed: float, steer: float, x: PackedF
 
 
 ## Each wheel's drive `target` (N), its slip ratio `kappa` and whether traction control holds it
-## (`tc`), set on `wheels` (as `_corner_state` builds them) for the shaft's `drive` (N at the
+## (`tc`), set on `wheels` (as `_corner_wheels` builds them) for the shaft's `drive` (N at the
 ## wheels): the centre splits it between the driven axles and each axle's diff between its wheels
 ## (`_diff_split`), on the spins their slips leave them.
 static func _split_drive(m: Dictionary, wheels: Array[Dictionary], drive: float) -> void:
@@ -813,7 +814,7 @@ static func _axle_drive(m: Dictionary, wheels: Array[Dictionary], key: String,
 	for w in wheels:
 		if w["axle"] == key:
 			pair.append(w)
-	# `_corner_state` builds each axle inner wheel first.
+	# `_corner_wheels` builds each axle inner wheel first.
 	var spread := func(share: float) -> float:
 		return _wheel_drive(m, pair[0], share * target) - _wheel_drive(m, pair[1],
 				(1.0 - share) * target)

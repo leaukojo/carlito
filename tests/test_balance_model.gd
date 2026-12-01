@@ -508,7 +508,7 @@ func test_the_corner_limit_calls_the_front_on_a_front_heavy_body() -> void:
 	assert_bool(bool(turn["at_lock"])).is_false()
 
 
-## A driven front pair for `_split_drive`, inner first as `_corner_state` builds it: the inner wheel
+## A driven front pair for `_split_drive`, inner first as `_corner_wheels` builds it: the inner wheel
 ## light (`inner_budget` N along it), both at a little side slip.
 static func _front_pair(inner_budget: float) -> Array[Dictionary]:
 	var pair: Array[Dictionary] = []
