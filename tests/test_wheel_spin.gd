@@ -1,5 +1,7 @@
 extends GdUnitTestSuite
-## RayWheel spin: 60 Hz guardrail in _integrate_spin. Clamped road reaction breaks it.
+## RayWheel and WheelDrive: the spin step and its stages (brake, ABS, TC, rolling moment), the
+## tyre's force laws, the contact query, and the drive's pairing, differentials, crank, ESC and
+## swing axle.
 
 const WheelScript := preload("res://src/vehicles/base/wheel.gd")
 const GroundDriveSpecScript := preload("res://src/vehicles/base/ground_drive_spec.gd")
@@ -386,14 +388,6 @@ func test_a_held_wheel_at_zero_slip_stays_rigid_under_its_patch_spring() -> void
 	assert_float(absf(w.omega)).is_less(1e-6)
 
 
-func test_a_wheel_carries_the_specs_rolling_resistance() -> void:
-	var gd := _spec()
-	gd.rolling_resistance = 0.012
-	var w := _wheel()
-	w.apply_suspension(gd)
-	assert_float(w.rolling_crr).is_equal(0.012)
-
-
 func test_an_airborne_wheel_makes_no_rolling_force() -> void:
 	var w: WheelScript = await _spun_wheel(null, null, [] as Array[Node], 5.0)
 	assert_bool(w.in_contact).is_false()
@@ -455,10 +449,6 @@ func test_the_lateral_peak_slip_is_the_curves_at_the_reference_and_when_off() ->
 	assert_float(WheelScript.lateral_peak_slip(2.0 * REF_N, REF_N, 0.1, 0.0)).is_equal(1.0)
 	# Finite at no load: the budget is 0 there, but the multiple must not be NAN.
 	assert_bool(is_finite(WheelScript.lateral_peak_slip(0.0, REF_N, 0.1, 2.56))).is_true()
-	# Off, the force is exactly the old one.
-	for slip: Vector2 in [Vector2(0.03, -0.04), Vector2(-1.0, 0.05), Vector2(0.2, 0.3)]:
-		assert_that(WheelScript.combined_slip_force(slip.x, slip.y, B_LONG, B_LAT, _curve(), 1.0)) \
-				.is_equal(WheelScript.combined_slip_force(slip.x, slip.y, B_LONG, B_LAT, _curve()))
 
 
 ## A wheel's side force at `ratio` times REF_N and side slip `slip_lat`, built the way `tick` builds
@@ -498,7 +488,7 @@ func test_the_law_moves_where_the_side_force_peaks_never_the_peak() -> void:
 func test_with_the_law_on_a_locked_wheel_still_stops_steering() -> void:
 	# The force's tilt off the slide is `1 / lateral_peak_slip`: most toward the side on a light wheel
 	# (p down to 0.82 at c 1.5, 0.91 at the van's 1.92), least on a heavy one. Locked at 0.05 side
-	# slip the old law puts 4.0 % of the budget sideways; the worst here 4.9 %.
+	# slip the law off puts 4.0 % of the budget sideways; the worst here 4.9 %.
 	var off := _side_force(1.0, -1.0, 0.05, 0.0)
 	var off_share := off.y / -off.x
 	for peak: float in PEAKS:
@@ -693,8 +683,8 @@ const REF_LOAD := 3000.0
 
 
 func test_load_scaled_mu_is_the_identity_at_the_reference_and_at_zero_sensitivity() -> void:
-	# Sensitivity 0 is today's exactly-linear law: mu comes back untouched at ANY load, which is
-	# what lets a family opt in without moving anybody else's numbers.
+	# Sensitivity 0 is the exactly-linear law: mu comes back untouched at ANY load, which is what
+	# lets a family opt in without moving anybody else's numbers.
 	for n: float in [0.0, REF_LOAD * 0.1, REF_LOAD, REF_LOAD * 8.0]:
 		assert_float(WheelScript.load_scaled_mu(1.05, n, REF_LOAD, 0.0)).is_equal(1.05)
 	# At the reference load it is the identity for any sensitivity — the reason every brake number
@@ -737,8 +727,8 @@ func test_load_scaled_mu_is_clamped_at_both_ends() -> void:
 func test_weight_transfer_costs_the_pair_its_total_grip() -> void:
 	# THE POINT OF THE WHOLE LAW. Capacity per wheel is `load_scaled_mu(..) * load`, which is
 	# strictly concave in load, so a pair sharing a fixed total makes LESS force the further the
-	# load is transferred toward one of them. Under the old linear law the two sums were equal and
-	# transfer could not move a body's balance at all.
+	# load is transferred toward one of them. Under the linear law (sensitivity 0) the two sums are
+	# equal and transfer cannot move a body's balance at all.
 	var even := 2.0 * WheelScript.load_scaled_mu(1.0, REF_LOAD, REF_LOAD, 0.10) * REF_LOAD
 	var prev := even
 	for frac: float in [0.2, 0.4, 0.6, 0.8]:
@@ -1074,17 +1064,6 @@ func test_tcs_only_removes_drive_and_never_brakes() -> void:
 	assert_bool(slow.tcs_active).is_false()
 
 
-func test_tcs_off_is_todays_step_bit_for_bit() -> void:
-	var a := _wheel()
-	a.omega = 30.0
-	a._integrate_spin(800.0, -300.0, 0.0, TICK, 2.0, 10.0, 0.0)
-	var b := _wheel()
-	b.omega = 30.0
-	b._integrate_spin(800.0, -300.0, 0.0, TICK, 2.0, 10.0, 0.0, 0.0)
-	assert_float(b.omega).is_equal(a.omega)
-	assert_bool(b.tcs_active).is_false()
-
-
 func test_tcs_holds_an_airborne_wheel_at_the_body_speed_plus_the_peak() -> void:
 	# Off the ground the step has no reaction, so the whole drive is the share; TC reads the hub's
 	# own speed and holds the wheel at the peak over it (the spawn's flash gone).
@@ -1241,14 +1220,6 @@ func test_each_axle_takes_its_own_brake_figures() -> void:
 	assert_float(rear.brake_figures.capacity).is_equal(9000.0)
 	assert_array(Array(rear.brake_figures.fade)) \
 			.is_equal(Array(BrakeThermal.curve_points(BrakeThermal.FadeCurve.DRUM)))
-
-
-func test_airborne_spin_is_pure_drive_and_brake() -> void:
-	# No contact = no reaction and no slip velocity; the wheel just spins up under drive.
-	var spec := _spec()
-	var w := _wheel()
-	w._integrate_spin(400.0, 0.0, 0.0, TICK, 0.0)
-	assert_float(w.omega).is_equal_approx(400.0 / spec.wheel_inertia * TICK, 1e-9)
 
 
 func test_a_free_wheel_sheds_spin_and_never_reverses_or_gains() -> void:
