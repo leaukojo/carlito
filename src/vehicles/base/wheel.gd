@@ -836,14 +836,11 @@ static func swing_step(theta: float, moment: float, last_turn: float, rate: floa
 ## the sides' yaw cancels, or the sides against each other), so caps sized off it cancel the slip
 ## velocities in one tick at most and never overshoot them. One arm is a lone contact's own figure,
 ## the body's mass plus the moments its lever turns. `inv_inertia` is the solver's inverse tensor
-## in body axes. A free-body figure, so a joint on the body can only raise the real one. 0 for a
-## massless body.
+## in body axes. A free-body figure, so a joint on the body can only raise the real one.
 static func contact_masses(arms: PackedVector3Array, axis: Vector3, body_mass: float,
 		inv_inertia: Basis) -> PackedFloat64Array:
 	var masses := PackedFloat64Array()
 	masses.resize(arms.size())
-	if body_mass <= 0.0:
-		return masses
 	var levers := PackedVector3Array()
 	var turned := PackedVector3Array()
 	for arm in arms:

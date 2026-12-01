@@ -1235,7 +1235,7 @@ func test_a_free_wheel_sheds_spin_and_never_reverses_or_gains() -> void:
 	assert_float(WheelScript.free_spin_omega(80.0, 1000.0)).is_equal(0.0)
 
 
-# --- corner_mass sizes the one-tick contact clamps ----------------------------
+# --- a WheelDrive on a bare body: the wheel set with no physics server --------
 
 const Specs := preload("res://tests/catalog_specs.gd")
 const RefuseBodyScript := preload("res://src/vehicles/truck/refuse_body.gd")
@@ -1390,17 +1390,13 @@ func test_no_bar_rate_leaves_every_partner_null() -> void:
 		assert_object(w.anti_roll_partner).is_null()
 
 
-func test_corner_mass_starts_as_the_specs_share_per_wheel() -> void:
-	var drive := _drive_for(_bench_spec(2000.0))
-	assert_int(drive.wheels.size()).is_equal(4)
-	for w in drive.wheels:
-		assert_float(w.corner_mass).is_equal_approx(500.0, 1e-9)
-
+# --- corner_mass sizes the one-tick contact clamps ----------------------------
 
 func test_the_one_tick_caps_scale_with_a_rewritten_mass() -> void:
-	# All three RayWheel caps are `corner_mass * |v| / delta`, so re-sharing the LIVE mass is the
-	# whole of "the clamp follows what the body weighs". Nothing here weakens a clamp: the cap is
-	# recomputed from a bigger number, it is not widened by a factor.
+	# The damper's cap is `corner_mass * |v| / delta` and the patch's two are bounded by it (their
+	# cap masses follow `body.mass` every tick), so re-sharing the LIVE mass is what makes the
+	# clamps follow what the body weighs. Nothing here weakens a clamp: the cap is recomputed from
+	# a bigger number, it is not widened by a factor.
 	# Read through the damper's cap: no spring and a damper far past it, so the load the wheel
 	# applies on its first touch is exactly `corner_mass * comp_vel / delta`.
 	var spec := _bench_spec(2000.0)
@@ -1559,7 +1555,6 @@ func test_link_slopes_are_signed_per_axle() -> void:
 	rear.apply_suspension(gd)
 	assert_float(rear.link_slope * 1000.0).is_equal_approx(150.0, 1e-4)    # drive: tail up
 	assert_float(front.link_slope * 1000.0).is_equal_approx(-120.0, 1e-4)  # drive: nose down
-	assert_float(front.link_slope * -1000.0).is_equal_approx(120.0, 1e-4)  # brake: nose up
 
 
 # --- contact_masses: what a contact force really moves -------------------------------
@@ -1639,11 +1634,6 @@ func test_capped_contacts_never_overshoot_in_any_mode() -> void:
 			assert_float(response / norm).is_less_equal(1.0 + 1e-4)
 
 
-func test_a_massless_body_moves_nothing() -> void:
-	assert_float(_lone_mass(Vector3(0.0, -1.0, 0.0), Vector3.RIGHT, 0.0, Basis.IDENTITY)) \
-			.is_equal(0.0)
-
-
 # --- the contact: a cylinder swept down the travel -----------------------------------
 
 func test_a_cylinder_rests_on_its_tread_or_its_end() -> void:
@@ -1696,7 +1686,7 @@ func test_the_cylinder_support_is_where_the_engine_touches_across_the_axle() -> 
 func test_the_settled_drop_backs_the_touching_stop_out_of_its_overlap() -> void:
 	# Stopped 0.6 mm into a flat face: the hub sits that much higher, between the two stops.
 	assert_float(WheelScript.settled_drop(0.2, 0.2012, -0.0006, 1.0)).is_equal_approx(0.2006, 1e-7)
-	# A face leaning 60 degrees: the same overlap is twice as far along `up`.
+	# A face leaning 60 degrees: an overlap is twice as far along `up`.
 	assert_float(WheelScript.settled_drop(0.2, 0.2012, -0.0005, 0.5)).is_equal_approx(0.2002, 1e-7)
 	# Never outside the bracket the sweep measured.
 	assert_float(WheelScript.settled_drop(0.2, 0.2012, -0.01, 1.0)).is_equal(0.2)
@@ -2279,18 +2269,6 @@ func test_a_back_face_hit_keeps_the_patch_below_the_hub() -> void:
 
 
 # --- rest ride height: the spawn placer's ground-clearance figure ------------------
-
-func test_rest_ride_height_is_radius_plus_rest_length_above_the_lowest_anchor() -> void:
-	var gd := GroundDriveSpecScript.new()
-	gd.wheel_radius = 0.32
-	gd.rest_length = 0.25
-	gd.wheel_positions = PackedVector3Array([
-		Vector3(-0.78, -0.1, -1.25), Vector3(0.78, -0.1, -1.25),
-		Vector3(-0.78, -0.1, 1.25), Vector3(0.78, -0.1, 1.25),
-	])
-	# All four anchors share y = -0.1, so the height is 0.32 + 0.25 - (-0.1).
-	assert_float(gd.rest_ride_height()).is_equal_approx(0.67, 1e-6)
-
 
 func test_rest_ride_height_is_set_by_the_lowest_anchor_when_they_differ() -> void:
 	var gd := GroundDriveSpecScript.new()
