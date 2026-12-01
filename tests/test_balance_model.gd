@@ -284,19 +284,6 @@ func test_unset_share_splits_downforce_by_weight() -> void:
 	assert_float(f / (f + float(fast["rear"]["aero"]))).is_equal_approx(0.6, 1e-5)
 
 
-func test_zero_roll_steer_reproduces_the_model_exactly() -> void:
-	# Explicit zeros against a model built without the key: K, LLTD and the limit, bit for bit.
-	var m := BalanceModel.axles(_spec(0.6, 0.1))
-	var bare := m.duplicate(true)
-	(bare["front"] as Dictionary).erase("roll_steer")
-	(bare["rear"] as Dictionary).erase("roll_steer")
-	assert_float(BalanceModel.roll_steer_gradient(m, 0.15)).is_equal(0.0)
-	assert_float(BalanceModel.understeer_gradient(m, 0.15)).is_equal(
-			BalanceModel.understeer_gradient(bare, 0.15))
-	assert_float(BalanceModel.lltd(m)).is_equal(BalanceModel.lltd(bare))
-	assert_dict(BalanceModel.limit(m)).is_equal(BalanceModel.limit(bare))
-
-
 func test_roll_steer_adds_the_coefficients_times_the_roll_gradient() -> void:
 	var spec := _spec(0.6, 0.1)
 	var base := BalanceModel.understeer_gradient(BalanceModel.axles(spec), 0.15)
@@ -331,27 +318,10 @@ func test_a_tipping_body_reads_infinite_roll_steer_and_none_without_it() -> void
 	assert_float(BalanceModel.roll_steer_gradient(m, 10.0)).is_equal(INF)
 
 
-func test_zero_compliance_steer_reproduces_the_model_exactly() -> void:
-	# Explicit zeros against a model built without the key: K, LLTD, the limit and the turn, bit for
-	# bit.
+func test_zero_compliance_steer_adds_no_term_and_no_loop() -> void:
 	var m := BalanceModel.axles(_spec(0.6, 0.1))
-	var bare := m.duplicate(true)
-	(bare["front"] as Dictionary).erase("compliance_steer")
-	(bare["rear"] as Dictionary).erase("compliance_steer")
 	assert_float(BalanceModel.compliance_steer_gradient(m)).is_equal(0.0)
 	assert_float(BalanceModel.compliance_loop_gain(m)).is_equal(0.0)
-	assert_float(BalanceModel.understeer_gradient(m, 0.15)).is_equal(
-			BalanceModel.understeer_gradient(bare, 0.15))
-	assert_float(BalanceModel.lltd(m)).is_equal(BalanceModel.lltd(bare))
-	assert_dict(BalanceModel.limit(m)).is_equal(BalanceModel.limit(bare))
-	var driven := _driven(0.6, 0.1, "rear")
-	var driven_bare := driven.duplicate(true)
-	(driven_bare["front"] as Dictionary).erase("compliance_steer")
-	(driven_bare["rear"] as Dictionary).erase("compliance_steer")
-	var turn := BalanceModel.corner(driven, CORNER_V, deg_to_rad(6.0))
-	var turn_bare := BalanceModel.corner(driven_bare, CORNER_V, deg_to_rad(6.0))
-	assert_float(float(turn["beta"])).is_equal(float(turn_bare["beta"]))
-	assert_float(float(turn["yaw_rate"])).is_equal(float(turn_bare["yaw_rate"]))
 
 
 func test_compliance_steer_adds_the_coefficient_times_the_load_per_wheel() -> void:

@@ -123,7 +123,7 @@ static func _sag(n_load: float, rate: float, gd: GroundDriveSpec) -> float:
 ## load, not mass: grip, stiffness, sag and the lift cap read this; the side force an axle must make,
 ## and every g, stay over `load`. At speed 0 it is `load` exactly.
 static func _normal(axle: Dictionary) -> float:
-	return float(axle["load"]) + float(axle.get("aero", 0.0))
+	return float(axle["load"]) + float(axle["aero"])
 
 
 ## An axle's roll stiffness (N*m/rad).
@@ -159,10 +159,10 @@ static func _roll_state(m: Dictionary, lat_g: float, side_g := NAN) -> Dictionar
 	var k_r := _roll_stiffness(r)
 	var cap_f := 2.0 * _normal(f)
 	var cap_r := 2.0 * _normal(r)
-	var stop := float(f.get("swing", 0.0))
+	var stop := float(f["swing"])
 	# The front's whole load enters the body at the pivot, `h_p` over the patches, so `pivot_w` comes
 	# off the rolled weight's moment per radian of roll (N*m per rad; 0 without a swinging front).
-	var pivot_w := cap_f * float(f.get("pivot_h", 0.0))
+	var pivot_w := cap_f * float(f["pivot_h"])
 	var phi := INF
 	var df := 0.0
 	var free := false
@@ -219,7 +219,7 @@ static func lltd(m: Dictionary) -> float:
 		return NAN
 	var f: Dictionary = m["front"]
 	var r: Dictionary = m["rear"]
-	if float(f.get("swing", 0.0)) > 0.0:
+	if float(f["swing"]) > 0.0:
 		var roll := _roll_state(m, LLTD_G)
 		return float(roll["front"]) / (float(roll["front"]) + float(roll["rear"]))
 	var front := _roll_stiffness(f) / float(f["track"])
@@ -280,7 +280,7 @@ static func roll_steer_gradient(m: Dictionary, lat_g: float) -> float:
 		return NAN
 	var front: Dictionary = m["front"]
 	var rear: Dictionary = m["rear"]
-	var coeff := float(front.get("roll_steer", 0.0)) + float(rear.get("roll_steer", 0.0))
+	var coeff := float(front["roll_steer"]) + float(rear["roll_steer"])
 	if coeff == 0.0:
 		return 0.0
 	var g := maxf(absf(lat_g), 1e-3)
@@ -296,7 +296,7 @@ static func compliance_steer_gradient(m: Dictionary) -> float:
 	var k := 0.0
 	for key: String in ["front", "rear"]:
 		var axle: Dictionary = m[key]
-		k += float(axle.get("compliance_steer", 0.0)) * float(axle["load"]) / 1000.0
+		k += float(axle["compliance_steer"]) * float(axle["load"]) / 1000.0
 	return k
 
 
@@ -310,7 +310,7 @@ static func compliance_loop_gain(m: Dictionary) -> float:
 		return NAN
 	var gain := 0.0
 	for key: String in ["front", "rear"]:
-		var coeff := float((m[key] as Dictionary).get("compliance_steer", 0.0))
+		var coeff := float((m[key] as Dictionary)["compliance_steer"])
 		if coeff != 0.0:
 			gain = maxf(gain, deg_to_rad(absf(coeff)) / 1000.0 * _axle_stiffness(m, key, 0.0) / 2.0)
 	return gain
@@ -645,9 +645,9 @@ static func _corner_state(m: Dictionary, speed: float, steer: float,
 	# pitches load off the front and rolls the body against the turn, and its arm yaws it.
 	var q_over_v := 0.5 * VehicleMath.AIR_DENSITY * speed
 	var aero_u := -q_over_v * maxf(float(m["drag_area"]), 0.0) * speed * cos(beta)
-	var aero_w := -q_over_v * maxf(float(m.get("side_area", 0.0)), 0.0) * speed * sin(beta) \
+	var aero_w := -q_over_v * maxf(float(m["side_area"]), 0.0) * speed * sin(beta) \
 			if float(m["drag_area"]) > 0.0 else 0.0
-	var aero_h := float(m.get("aero_h", m["h"]))
+	var aero_h := float(m["aero_h"])
 	var h := float(m["h"])
 	var roll := _roll_state(m, absf(acc_lat) / G if aero_w == 0.0
 			else absf(mass * acc_lat * h - aero_w * aero_h) / (mass * G * h),
@@ -664,8 +664,8 @@ static func _corner_state(m: Dictionary, speed: float, steer: float,
 	var patch := {"front": -mass * acc_lat * (wheelbase - front_arm) / wheelbase / 2.0,
 			"rear": -mass * acc_lat * front_arm / wheelbase / 2.0}
 	var eval := _corner_wheels(m, speed, steer, x, roll, pitch, patch)
-	if float((m["front"] as Dictionary).get("compliance_steer", 0.0)) != 0.0 \
-			or float((m["rear"] as Dictionary).get("compliance_steer", 0.0)) != 0.0:
+	if float((m["front"] as Dictionary)["compliance_steer"]) != 0.0 \
+			or float((m["rear"] as Dictionary)["compliance_steer"]) != 0.0:
 		for _pass in CORNER_COMPLIANCE_PASSES:
 			for key: String in patch:
 				patch[key] = 0.0
@@ -674,7 +674,7 @@ static func _corner_state(m: Dictionary, speed: float, steer: float,
 			eval = _corner_wheels(m, speed, steer, x, roll, pitch, patch)
 	var residual := PackedFloat64Array([float(eval["force_f"]) + aero_u - mass * acc_long,
 			float(eval["force_l"]) + aero_w - mass * acc_lat,
-			float(eval["moment"]) + aero_w * float(m.get("aero_arm", 0.0))])
+			float(eval["moment"]) + aero_w * float(m["aero_arm"])])
 	var reach_sum: Dictionary = eval["reach_sum"]
 	var budget_sum: Dictionary = eval["budget_sum"]
 	var drives: Dictionary = eval["drives"]
@@ -719,7 +719,7 @@ static func _corner_wheels(m: Dictionary, speed: float, steer: float, x: PackedF
 		var loads := pair_loads(_normal(axle) + (pitch if on_front else -pitch), float(roll[key]))
 		var rolled := _axle_rolled(m, key, roll)
 		var complied := RayWheel.compliance_steer_angle(float(patch[key]), float(patch[key]),
-				float(axle.get("compliance_steer", 0.0)))
+				float(axle["compliance_steer"]))
 		# A left turn: the inner wheel is the left one (x + = right, as the spec's positions).
 		for inner: bool in [true, false]:
 			var x_right := -half if inner else half
@@ -728,7 +728,7 @@ static func _corner_wheels(m: Dictionary, speed: float, steer: float, x: PackedF
 			var angle := (WheelDrive.ackermann_angle(steer, x_right, wheelbase,
 					float(m["ackermann"])) if on_front else 0.0) \
 					+ RayWheel.roll_steer_angle(0.0 if inner else rolled, rolled if inner else 0.0,
-					x_right, -x_right, float(axle.get("roll_steer", 0.0)), not on_front) + complied
+					x_right, -x_right, float(axle["roll_steer"]), not on_front) + complied
 			var x_com := x_right * roll_cos - shift
 			var v_f := speed * cos(beta) + r * x_com
 			var v_l := speed * sin(beta) + r * z
