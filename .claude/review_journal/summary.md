@@ -2,7 +2,7 @@
 
 Protocol: `.claude/skills/review-continue/SKILL.md`. Launch with "continue reviewing".
 
-`COMPROMISE` mentions at dd4d5cd: 32 in `src kit tools tests`, 22 in `docs` (count with
+`COMPROMISE` mentions at 83165b6: 34 in `src kit tools tests`, 19 in `docs` (count with
 `grep -rI COMPROMISE <dirs> | wc -l`). Goal: only real ones keep the label.
 
 Past sessions: `sessions/`, each named by its date and item; a deleted one is in git history.
@@ -20,7 +20,7 @@ bodies are left to each unit's review.
   step 1).
 - A `diagnose` line: the skill's § Diagnose only. A hand-back goes to the top of the Queue.
 
-- (after units 3 and 4 are reviewed: it touches both) Rigid crank's dead outputs (read
+- (after units 3 and 4a to 4e are reviewed: it touches both) Rigid crank's dead outputs (read
   `2026-11-11-drivetrain-2a.md` finding 2 and `2026-11-12-drivetrain-2b.md` § Deferred with
   `git show 31ec0bf:.claude/review_journal/sessions/<file>`). On a body where
   `Drivetrain.drives_wheels` is false, `process`'s returned axle torque reaches no wheel and
@@ -55,7 +55,11 @@ Sizes are GDScript lines at 716bf06, rounded. A unit's tests and `docs/` pages g
 | 3c1 | Wheels: the tests, the wheel | `tests/test_wheel_spin.gd` from the top to § "corner_mass sizes the one-tick contact clamps" | 1.2k tests | 0b77104 | 2 duplicate tests and 2 hollow ones (same call twice) removed, a wrong file header and 3 history-worded comments fixed; no `COMPROMISE` (uncommitted at the session's end: the user commits) |
 | 3c2 | Wheels: the tests, the drive's setup and the contact | `tests/test_wheel_spin.gd` § "corner_mass sizes ..." to § "spin compliance" | 1.2k tests | b7793cc | 2 duplicate tests, 1 hollow assertion and `contact_masses`' dead zero-mass guard (with its test) removed; 2 wrong comments and a misplaced section header fixed; no `COMPROMISE` |
 | 3c3 | Wheels: the tests, the driveline | `tests/test_wheel_spin.gd` § "the differential passes in WheelDrive" to the end | 1.2k tests | a11ccac | 1 duplicate test removed (the milder AWD pawl case), the shaft-frame fixture given `roll_spin`, 2 history-worded comments fixed; no `COMPROMISE` |
-| 4 | Vehicle base, rest | `src/vehicles/base/` minus units 2, 3, 5; `src/vehicles/tyres/`; `docs/vehicles.md`, `docs/handling.md` | about 4k | | not reviewed; the derivations of `balance_model.gd` and `stability_control.gd` are checked (the swinging axle's lever fixed: `sessions/2026-11-19-swing-axle-lever.md`) and Fable's notes to start from: `sessions/2026-11-15-unit4-derivations.md` § For unit 4's review |
+| 4a | Vehicle base: the balance model | `balance_model.gd`, `tests/test_balance_model.gd` | 0.9k + 1.0k tests | 83165b6 | 15 dead missing-key defaults removed with the 1.5 tests that took them; 1 hollow assertion (limit's settling) made real, 1 hollow comparison removed; 4 wrong or misleading comments fixed; no `COMPROMISE` (`sessions/2026-12-01-balance-model-4a.md`) |
+| 4b | Vehicle base: stability control | `stability_control.gd`; `tests/test_stability_control.gd`, `test_esc_laden_table.gd`; `docs/handling.md` | 0.35k + 0.55k tests + 0.3k doc | | derivations checked; Fable's notes to start from: `sessions/2026-11-15-unit4-derivations.md` § For unit 4's review (the `slip_step` note, § Resistance balance's line) |
+| 4c | Vehicle base: the body | `base_vehicle.gd`, `vehicle_telemetry.gd`, `chassis_reading.gd`, `vehicle_spec.gd`, `ground_drive_spec.gd`; `tests/test_telemetry.gd`, `test_chassis_reading.gd`, `test_respawn_reset.gd`, `test_overturned.gd`, `test_body_inertia.gd`, `test_steering_geometry.gd`; `docs/vehicles.md` | 1.6k + 1.6k tests + 0.4k doc | | split it in two if it reads too long: the spec files and `test_body_inertia`, `test_steering_geometry`, `docs/vehicles.md` apart |
+| 4d | Vehicle base: brakes, hold, lamps, horn | `brake_sizing.gd`, `brake_thermal.gd`, `hill_hold.gd`, `lamp_set.gd`, `horn.gd`; `tests/test_brake_thermal.gd`, `test_brake_fade_wiring.gd`, `test_hill_hold.gd`, `test_lamps.gd` | 0.8k + 0.75k tests | | |
+| 4e | Vehicle base: the small rest | `vehicle_math.gd`, `chase_camera.gd`, `static_mesh_merge.gd`, `tyre_class.gd`, `attachment_catalog.gd`, `src/vehicles/tyres/`; `tests/test_vehicle_math.gd`, `test_static_mesh_merge.gd`, `test_tyre_class.gd` | 0.7k + 0.95k tests | | |
 | 5 | Towing | `tow_host`, `towed_body`, `articulation`, `coupling_profile` in `src/vehicles/base/`; `tests/test_trailer.gd`, `test_tow_host.gd`, `test_drawbar_trailer.gd` | 3.2k tests | | not reviewed; findings to start from: `sessions/2026-11-19-towing-one-tick-caps.md` § Unit 5 findings |
 | 6 | Truck | `src/vehicles/truck/`, `tests/test_truck.gd`, `docs/truck.md` | 1.0k | | |
 | 7 | Tractor | `src/vehicles/tractor/`, `tests/test_tractor.gd`, `docs/tractor.md` | 1.7k | | |
