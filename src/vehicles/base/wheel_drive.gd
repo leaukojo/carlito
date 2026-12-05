@@ -58,7 +58,7 @@ var standstill_lock := 0.0
 var _applied_steer := 0.0  ## steer angle applied to steered wheels this tick (rad)
 var _driven_count := 0     ## driven wheels as drive_omega() counted them THIS tick
 var _axle_diff := VehicleInput.AxleDiff.STOCK  ## `axle_diff_mode` as latched by `_couple_differentials`
-var _dust: GPUParticles3D  ## rear-slip dust; null until build_dust(), and on a drive with no wheels
+var _dust: CPUParticles3D  ## rear-slip dust; null until build_dust(), and on a drive with no wheels
 ## The wheels of each axle (indices into `wheels`), split once by `RayWheel.is_rear`: the
 ## differentials couple within and between these. Whether an axle is DRIVEN is read per tick (MFWD
 ## engages at runtime).
@@ -1085,8 +1085,13 @@ func update_dust(t: VehicleTelemetry) -> void:
 		var rear_slip := slip_sum / rear_count
 		intensity = clampf(
 				(rear_slip - DUST_SLIP_MIN) / (DUST_SLIP_FULL - DUST_SLIP_MIN), 0.0, 1.0)
+	# The initial ramp is sampled once per birth. Its white fraction sets the density
+	# without resizing the emitter or changing the fade of puffs already in flight.
+	if intensity > 0.01:
+		if not is_equal_approx(_dust.color_initial_ramp.get_offset(1), intensity):
+			_dust.color_initial_ramp.set_offset(1, intensity)
+		_dust.show()
 	_dust.emitting = intensity > 0.01
-	_dust.amount_ratio = intensity
 
 
 ## The wheel and dust half of BaseVehicle.respawn, avoiding a suspension spike and a dust streak.
@@ -1103,39 +1108,42 @@ func respawn() -> void:
 	for w in wheels:
 		w.reset()
 	if _dust != null:
+		# A visible CPU emitter spawns its first puff inside restart().
+		_dust.hide()
 		_dust.restart()
 		_dust.emitting = false
 
 
-func _build_dust() -> GPUParticles3D:
-	var pm := ParticleProcessMaterial.new()
+func _build_dust() -> CPUParticles3D:
+	var p := CPUParticles3D.new()
 	# Spans the rear track so the dust reads as coming from both wheels.
 	var half_track := maxf(0.6, _half_track.y)
-	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-	pm.emission_box_extents = Vector3(half_track, 0.1, 0.25)
-	pm.direction = Vector3(0.0, 1.0, 0.0)
-	pm.spread = 40.0
-	pm.initial_velocity_min = 0.8
-	pm.initial_velocity_max = 2.2
-	pm.gravity = Vector3(0.0, -1.0, 0.0)
-	pm.damping_min = 1.0
-	pm.damping_max = 2.5
-	pm.scale_min = 0.35
-	pm.scale_max = 0.7
-	pm.angle_min = -180.0
-	pm.angle_max = 180.0
+	p.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	p.emission_box_extents = Vector3(half_track, 0.1, 0.25)
+	p.direction = Vector3.UP
+	p.spread = 40.0
+	p.initial_velocity_min = 0.8
+	p.initial_velocity_max = 2.2
+	p.gravity = Vector3(0.0, -1.0, 0.0)
+	p.damping_min = 1.0
+	p.damping_max = 2.5
+	p.scale_amount_min = 0.35
+	p.scale_amount_max = 0.7
+	p.angle_min = -180.0
+	p.angle_max = 180.0
 	var scale_curve := Curve.new()
 	scale_curve.add_point(Vector2(0.0, 0.5))
 	scale_curve.add_point(Vector2(1.0, 1.0))
-	var scale_tex := CurveTexture.new()
-	scale_tex.curve = scale_curve
-	pm.scale_curve = scale_tex
+	p.scale_amount_curve = scale_curve
 	var grad := Gradient.new()
 	grad.set_color(0, Color(0.92, 0.90, 0.85, 0.5))
 	grad.set_color(1, Color(0.92, 0.90, 0.85, 0.0))
-	var grad_tex := GradientTexture1D.new()
-	grad_tex.gradient = grad
-	pm.color_ramp = grad_tex
+	p.color_ramp = grad
+	var density := Gradient.new()
+	density.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
+	density.set_color(0, Color.WHITE)
+	density.set_color(1, Color.TRANSPARENT)
+	p.color_initial_ramp = density
 
 	var quad := QuadMesh.new()
 	quad.size = Vector2.ONE
@@ -1147,15 +1155,16 @@ func _build_dust() -> GPUParticles3D:
 	mat.albedo_texture = _soft_dot_texture()
 	quad.material = mat
 
-	var p := GPUParticles3D.new()
 	p.name = "DustEmitter"
+	# Keep the same local visibility box as the GPU plume, including its light overlap.
+	p.visibility_aabb = AABB(Vector3(-4, -4, -4), Vector3(8, 8, 8))
 	p.local_coords = false
 	p.amount = 24
 	p.lifetime = 0.9
-	p.process_material = pm
-	p.draw_pass_1 = quad
+	p.mesh = quad
 	p.emitting = false
-	p.amount_ratio = 0.0
+	# A new CPU emitter can submit its empty MultiMesh until its first emission cycle.
+	p.hide()
 	return p
 
 

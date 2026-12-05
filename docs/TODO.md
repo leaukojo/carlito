@@ -1,5 +1,23 @@
 # TODO
 
+## Web startup with a custom Godot template
+
+Revisit lazy compilation of instanced color shaders in Godot 4.7.1's WebGL Compatibility
+renderer. In `drivers/gles3/shader_gles3.cpp`, the prototype leaves the scene shader's
+instanced color variant empty in `ShaderGLES3::_initialize_version`. The existing bind path
+compiles the full shader on first use. Instanced depth variants keep their eager initialization.
+
+On an RTX 4080 SUPER, three alternating fresh Chrome launches per template with the same game
+pack cut median Flatland startup by 36.8% (default sedan-sports, navigation to overlay
+dismissal). Seven unused program links disappear. Wheel dust and City's baked MultiMesh
+scenery render correctly. The two builds match on the longest first-wheelspin, vehicle-swap
+and night-transition frames and on sustained-slip p95.
+
+Before adopting, repeat the first-use frame checks on a physical phone and weigh the startup
+gain against maintaining a pinned Godot web template in CI across engine upgrades. Local
+prototype artifacts, including the patch, individual timings, traces and paired screenshots,
+are in `%TEMP%/carlito-gles3-471/`.
+
 ## Tractor: an R-4 industrial tyre class
 A TRACTOR-fit `TyreCatalog` class beside `ag_lug.tres` (the picker shows from two): better on
 asphalt/gravel, worse in field/mud; factors estimated (`docs/vehicles.md` § Tyres and surfaces).

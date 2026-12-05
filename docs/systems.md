@@ -232,16 +232,16 @@ is `hitch` (tractor `hitch_pos`, semi tipper valve — shared local toggle).
   Keyboard-only actions: the registry's no-touch rows; `LEVEL` also binds `level_select` (key 4), checked by `_shell_signals()` /
   `tests/test_action_registry.gd`. Raw intent: `_held`/`_edges` keyed by `poll_key`, drained
   by `poll()`; a hidden pad emits its own release (`Pad._notification`).
-- Shader warmup (`src/shell/shader_warmup.gd`): gl_compatibility has no ubershader, so each
-  material variant compiles on its first draw. Behind the loading screen every instance's cull
-  margin grows past the level, so the whole level draws in its real passes for a few frames.
-  Particles get an emitting twin (an idle emitter is never drawn); hidden instances are shown
-  for the warmup, but one under a hidden ancestor still compiles on reveal. Not covered: a V /
-  garage swap, an E attachment and light-count variants (headlights, night) still hitch on first
-  draw. Covering them means delaying the reveal behind an off-screen pass, but
-  `Level._spawn_vehicle` is synchronous (`ChallengeRunner.start()` and `boot.gd`'s
-  `_on_vehicle_picked` read `Level.vehicle` on the next line): either thread `await` through
-  those call sites or flush mid-frame (`RenderingServer.force_draw`, unverified here).
+- Shader warmup (`src/shell/shader_warmup.gd`) draws the level with enlarged cull margins
+  behind the loading screen. Hidden geometry is shown and idle particle emitters get an emitting
+  twin. Wheel-slip dust simulates up to 24 world-space puffs on the CPU, so only its billboard
+  draw needs warming. On the last frame, geometry returns to its normal bounds and visibility.
+  Zero-energy spotlights hide for this draw so the ground and car also warm the shader used
+  outside the headlight volumes. The lights return when the overlay drops.
+  A newly selected body, attachment or lighting configuration can still introduce a shader on
+  its first draw, as can geometry under a hidden ancestor. Godot's Compatibility renderer also
+  compiles default scene variants when it initializes a material, including instanced variants
+  that may receive no draws. [Godot 4.7.1 shader initialization](https://github.com/godotengine/godot/blob/4.7.1-stable/drivers/gles3/shader_gles3.cpp#L649-L665)
 
 ## Level framework
 

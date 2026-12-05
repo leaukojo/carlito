@@ -739,6 +739,8 @@ func _process(_delta: float) -> void:
 		_hold_frames -= 1
 		if _hold_frames == 0:
 			_drop_loading_screen()
+		elif _hold_frames == 1:
+			_warmup.warm_normal_view(_level)
 		return
 	if _loading_path == "":
 		if _level != null:

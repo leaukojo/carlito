@@ -16,6 +16,14 @@ func _get_name() -> String:
 	return "carlito_kit_strip_authoring"
 
 
+## gen_kenney_vehicles embeds the body meshes in the generated scenes. The wheel scenes
+## still instance their wheel-*.glb files, and the body materials use the shared texture.
+func _export_file(path: String, _type: String, _features: PackedStringArray) -> void:
+	if path.get_base_dir() == "res://src/vehicles/kenney/models" and path.ends_with(".glb"):
+		if not path.get_file().begins_with("wheel-"):
+			skip()
+
+
 ## Keys sorted, so the main pack and every level pack of one build carry identical bytes and
 ## the level packs' patch diff leaves the table out of them.
 func _export_begin(_features: PackedStringArray, _is_debug: bool, _path: String,

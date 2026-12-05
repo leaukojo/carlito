@@ -94,6 +94,8 @@ Measure gzipped, on the deployed build — raw and transferred size can move opp
 quantized attributes carry more entropy than gzip was exploiting).
 
 The wasm is most of the first load; only a custom export template would move that.
+The kit export plugin skips the Kenney body GLBs because the generated vehicle scenes embed
+their meshes. The wheel scenes instance their GLBs directly, so those ship with the shared colormap.
 
 ### Checking the phone frame-rate target
 

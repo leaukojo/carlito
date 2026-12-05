@@ -22,6 +22,10 @@ import { join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = join(fileURLToPath(new URL('.', import.meta.url)), '..');
+if (existsSync(join(repoRoot, 'AGENTS.md'))) {
+  console.error('Keep Codex instructions in .codex/AGENTS.md. Preserve any unique guidance there and remove the root AGENTS.md.');
+  process.exit(1);
+}
 // The working tree, not the index: a tracked file deleted but not yet committed is gone.
 const files = execSync('git ls-files --cached --others --exclude-standard', { cwd: repoRoot })
   .toString().split('\n').filter((f) => f && existsSync(join(repoRoot, f)));

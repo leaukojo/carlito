@@ -68,3 +68,48 @@ func test_end_is_safe_after_the_level_is_gone() -> void:
 	warmup.end()
 	warmup.end()  # a second call is a no-op too
 	assert_bool(is_instance_valid(root)).is_false()
+
+
+func test_cpu_plume_warms_while_the_driven_emitter_stays_idle() -> void:
+	var root := _rig()
+	var plume := CPUParticles3D.new()
+	plume.mesh = QuadMesh.new()
+	plume.emitting = false
+	plume.hide()
+	plume.position = Vector3(2.0, 0.1, 1.0)
+	root.add_child(plume)
+	var warmup := ShaderWarmup.begin(root)
+	var emitters := root.find_children("*", "CPUParticles3D", true, false)
+	emitters.erase(plume)
+	assert_int(emitters.size()).is_equal(1)
+	var twin := emitters[0] as CPUParticles3D
+	assert_bool(twin.visible).is_true()
+	assert_bool(twin.emitting).is_true()
+	assert_that(twin.mesh).is_same(plume.mesh)
+	assert_vector(twin.global_position).is_equal_approx(plume.global_position, Vector3.ONE * 1e-5)
+	assert_bool(plume.emitting).is_false()
+	assert_bool(plume.visible).is_false()
+	warmup.end()
+	assert_bool(twin.is_queued_for_deletion()).is_true()
+
+
+func test_last_frame_draws_normal_bounds_and_restores_only_the_dark_spots_it_hid() -> void:
+	var root := _rig()
+	var mesh: MeshInstance3D = root.get_node("Mesh")
+	var off := SpotLight3D.new()
+	off.light_energy = 0.0
+	root.add_child(off)
+	var hidden := SpotLight3D.new()
+	hidden.light_energy = 0.0
+	hidden.hide()
+	root.add_child(hidden)
+	var on := SpotLight3D.new()
+	root.add_child(on)
+	var warmup := ShaderWarmup.begin(root)
+	warmup.warm_normal_view(root)
+	assert_float(mesh.extra_cull_margin).is_equal(1.5)
+	assert_bool(off.visible).is_false()
+	assert_bool(on.visible).is_true()
+	warmup.end()
+	assert_bool(off.visible).is_true()
+	assert_bool(hidden.visible).is_false()
