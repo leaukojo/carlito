@@ -1,61 +1,234 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" width="420" height="270">
-<title>Where a tyre's grip comes from: the rubber wraps round the road's bumps, which push back on it, and much closer up, the molecules of rubber and road pull on each other</title>
-<!-- Drawn by hand, no simulator numbers; not to scale. -->
-<style>
-.gs-t{font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-ink,#1c1c1f)}
-.gs-s{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-muted,#6b6b75)}
-.gs-l{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-ink,#1c1c1f)}
-.gs-tb{font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-blue,#1d5ca8)}
-.gs-to{font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-orange,#c45a12)}
-.gs-rubber{fill:var(--fig-grid,#e3e0d8);stroke:var(--fig-ink,#1c1c1f);stroke-width:1.5;stroke-linejoin:round}
-.gs-road{fill:var(--fig-muted,#6b6b75);fill-opacity:.45;stroke:var(--fig-ink,#1c1c1f);stroke-width:1.5;stroke-linejoin:round}
-.gs-dot{fill:var(--fig-ink,#1c1c1f)}
-.gs-div{stroke:var(--fig-muted,#6b6b75);stroke-width:1;stroke-dasharray:4 4}
-.gs-b{stroke:var(--fig-blue,#1d5ca8);stroke-width:3;fill:none}.gs-fb{fill:var(--fig-blue,#1d5ca8)}
-.gs-o{stroke:var(--fig-orange,#c45a12);stroke-width:3;fill:none}.gs-fo{fill:var(--fig-orange,#c45a12)}
-.gs-link{stroke:var(--fig-orange,#c45a12);stroke-width:2}
-@media (prefers-color-scheme:dark){
-.gs-t,.gs-l{fill:var(--fig-ink,#e9e7e2)}.gs-s{fill:var(--fig-muted,#a6a6b0)}
-.gs-tb{fill:var(--fig-blue,#8ab6ff)}.gs-to{fill:var(--fig-orange,#f0a060)}
-.gs-rubber{fill:var(--fig-grid,#30323a);stroke:var(--fig-ink,#e9e7e2)}
-.gs-road{fill:var(--fig-muted,#a6a6b0);stroke:var(--fig-ink,#e9e7e2)}
-.gs-dot{fill:var(--fig-ink,#e9e7e2)}.gs-div{stroke:var(--fig-muted,#a6a6b0)}
-.gs-b{stroke:var(--fig-blue,#8ab6ff)}.gs-fb{fill:var(--fig-blue,#8ab6ff)}
-.gs-o{stroke:var(--fig-orange,#f0a060)}.gs-fo{fill:var(--fig-orange,#f0a060)}
-.gs-link{stroke:var(--fig-orange,#f0a060)}
-}
-</style>
-<defs>
-<marker id="gs-ab" markerWidth="9" markerHeight="9" refX="1" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path class="gs-fb" d="M0,0 L9,4.5 L0,9 Z"/></marker>
-<marker id="gs-ao" markerWidth="9" markerHeight="9" refX="1" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path class="gs-fo" d="M0,0 L9,4.5 L0,9 Z"/></marker>
-</defs>
-<line class="gs-div" x1="210" y1="12" x2="210" y2="258"/>
-<!-- left: the rubber flows round the road's bumps, and the bumps' slopes push back on it -->
-<text class="gs-t" x="105" y="26" text-anchor="middle">Wrapping round bumps</text>
-<text class="gs-s" x="105" y="43" text-anchor="middle">(close up)</text>
-<text class="gs-tb" x="105" y="60" text-anchor="middle">rubber pushed this way</text>
-<line class="gs-b" x1="65" y1="74" x2="145" y2="74" marker-end="url(#gs-ab)"/>
-<path class="gs-rubber" d="M15,95 L195,95 L195,190 L165,150 L135,190 L105,150 L75,190 L45,150 L15,190 Z"/>
-<path class="gs-road" d="M15,190 L45,150 L75,190 L105,150 L135,190 L165,150 L195,190 L195,228 L15,228 Z"/>
-<text class="gs-l" x="22" y="117">rubber</text>
-<text class="gs-l" x="105" y="218" text-anchor="middle">road</text>
-<line class="gs-o" x1="90" y1="170" x2="68" y2="153" marker-end="url(#gs-ao)"/>
-<line class="gs-o" x1="150" y1="170" x2="128" y2="153" marker-end="url(#gs-ao)"/>
-<text class="gs-to" x="105" y="252" text-anchor="middle">the bumps push back</text>
-<!-- right: much closer up, the molecules of rubber and road pull on each other -->
-<text class="gs-t" x="315" y="26" text-anchor="middle">Sticking</text>
-<text class="gs-s" x="315" y="43" text-anchor="middle">(far closer up)</text>
-<text class="gs-tb" x="315" y="60" text-anchor="middle">rubber pushed this way</text>
-<line class="gs-b" x1="275" y1="74" x2="355" y2="74" marker-end="url(#gs-ab)"/>
-<rect class="gs-rubber" x="225" y="95" width="180" height="55"/>
-<rect class="gs-road" x="225" y="180" width="180" height="48"/>
-<text class="gs-l" x="232" y="117">rubber</text>
-<text class="gs-l" x="315" y="218" text-anchor="middle">road</text>
-<line class="gs-link" x1="240" y1="144" x2="226" y2="186"/><line class="gs-link" x1="265" y1="144" x2="251" y2="186"/>
-<line class="gs-link" x1="290" y1="144" x2="276" y2="186"/><line class="gs-link" x1="315" y1="144" x2="301" y2="186"/>
-<line class="gs-link" x1="340" y1="144" x2="326" y2="186"/><line class="gs-link" x1="365" y1="144" x2="351" y2="186"/>
-<line class="gs-link" x1="390" y1="144" x2="376" y2="186"/>
-<circle class="gs-dot" cx="240" cy="144" r="4"/><circle class="gs-dot" cx="265" cy="144" r="4"/><circle class="gs-dot" cx="290" cy="144" r="4"/><circle class="gs-dot" cx="315" cy="144" r="4"/><circle class="gs-dot" cx="340" cy="144" r="4"/><circle class="gs-dot" cx="365" cy="144" r="4"/><circle class="gs-dot" cx="390" cy="144" r="4"/>
-<circle class="gs-dot" cx="226" cy="186" r="4"/><circle class="gs-dot" cx="251" cy="186" r="4"/><circle class="gs-dot" cx="276" cy="186" r="4"/><circle class="gs-dot" cx="301" cy="186" r="4"/><circle class="gs-dot" cx="326" cy="186" r="4"/><circle class="gs-dot" cx="351" cy="186" r="4"/><circle class="gs-dot" cx="376" cy="186" r="4"/>
-<text class="gs-to" x="315" y="252" text-anchor="middle">tiny pulls between molecules</text>
+<svg xmlns="http://www.w3.org/2000/svg" class="gs-contact" width="960" height="393"
+  viewBox="0 155 960 393" role="img" aria-labelledby="gs-title gs-desc">
+  <title id="gs-title">The two sources of grip, close up</title>
+  <desc id="gs-desc">Rubber pushed to the right wraps around a road stone. The stone’s slope pushes back. A magnified view of the same boundary shows short-range attractions between nearby rubber and road molecules.</desc>
+  <!-- Schematic. The magnified view shows the same interface at a much smaller scale. -->
+  <style>
+    .gs-contact {
+      --gs-paper:var(--bg,#fbfcfe);
+      --gs-push:#a13620;
+      --gs-attract:#03675f;
+      --gs-highlight:#ebedf4;
+      --gs-rubber-hatch:#646b87;
+      --gs-road:#5b617e;
+      --gs-stone:#8b92ad;
+      --gs-rubber:#20253c;
+      --gs-stone-face:#455471;
+      --gs-grain:#758099;
+      --gs-close-rubber:#e7eaf0;
+      --gs-close-road:#c9e8df;
+    }
+    :root[data-theme="dark"] .gs-contact {
+      --gs-paper:var(--bg,#152435);
+      --gs-push:#ffac8c;
+      --gs-attract:#8ce2cb;
+      --gs-highlight:#d5dff1;
+      --gs-rubber-hatch:#8d95b5;
+      --gs-road:#525f81;
+      --gs-stone:#8d9bbb;
+      --gs-rubber:#171827;
+      --gs-stone-face:#bac8e3;
+      --gs-grain:#8296b3;
+      --gs-close-rubber:#25374c;
+      --gs-close-road:#244c4d;
+    }
+    @media (prefers-color-scheme:dark) {
+      svg.gs-contact:root {
+        --gs-paper:var(--bg,#152435);
+        --gs-push:#ffac8c;
+        --gs-attract:#8ce2cb;
+        --gs-highlight:#d5dff1;
+        --gs-rubber-hatch:#8d95b5;
+        --gs-road:#525f81;
+        --gs-stone:#8d9bbb;
+        --gs-rubber:#171827;
+        --gs-stone-face:#bac8e3;
+        --gs-grain:#8296b3;
+        --gs-close-rubber:#25374c;
+        --gs-close-road:#244c4d;
+      }
+    }
+    .gs-contact text { font:600 21px system-ui,sans-serif; fill:var(--fig-ink,#171f32) }
+    .gs-contact .gs-sub { font:500 20px system-ui,sans-serif; fill:var(--fig-muted,#4b576e) }
+    .gs-contact .gs-label { font-weight:750 }
+    .gs-contact .gs-micro { font-size:16px; letter-spacing:.085em; font-weight:750 }
+    .gs-contact .gs-coral { fill:var(--gs-push) }
+    .gs-contact .gs-mint { fill:var(--gs-attract) }
+    .gs-contact .gs-knock { fill:var(--gs-highlight) }
+    .gs-contact .gs-halo { stroke:var(--gs-paper); stroke-width:6; paint-order:stroke; stroke-linejoin:round }
+    .gs-contact :is(path,line,circle) { stroke-linejoin:round; stroke-linecap:round }
+  </style>
+  <path d="M0 155H960V548H0Z" fill="var(--gs-paper)"/>
+  <defs>
+    <clipPath id="gs-road">
+      <path d="M52 370C99 365 114 346 145 351L187 367Q211 379 230 362L262 337Q276 326 291 327L318 334 339 302 371 267Q382 252 396 256L427 273 447 301 466 313Q481 323 499 315L530 296 561 324 581 331 615 319 643 325V419H52Z" fill="black" stroke="none" />
+    </clipPath>
+    <clipPath id="gs-rubber">
+      <path d="M52 370C99 365 114 346 145 351L187 367Q211 379 230 362L262 337Q276 326 291 327L318 334 339 302 371 267Q382 252 396 256L427 273 447 301 466 313Q481 323 499 315L530 296 561 324 581 331 615 319 643 325V221Q541 212 475 214T330 221Q185 232 52 240Z" fill="black" stroke="none" />
+    </clipPath>
+    <pattern id="gs-rubber-lines" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+      <path d="M0 0V11" stroke="var(--gs-rubber-hatch)" stroke-width="1" opacity=".55"/>
+    </pattern>
+  </defs>
+  <path d="M52 370C99 365 114 346 145 351L187 367Q211 379 230 362L262 337Q276 326 291 327L318 334 339 302 371 267Q382 252 396 256L427 273 447 301 466 313Q481 323 499 315L530 296 561 324 581 331 615 319 643 325V419H52Z" fill="var(--gs-road)" stroke="#171f32" stroke-width="1.7"/>
+  <g clip-path="url(#gs-road)">
+    <path fill="var(--gs-highlight)" opacity=".32" d="
+    M56 259l1 -0.36 0.4 0.85 -1.25 0.2Z M326 412l4 -1.44 1.6 3.4 -5 0.8Z M278 416l7 -2.52 2.8000000000000003 5.95 -8.75 1.4000000000000001Z
+    M492 271l10 -3.5999999999999996 4 8.5 -12.5 2Z M388 303l3 -1.08 1.2000000000000002 2.55 -3.75 0.6000000000000001Z M546 349l6 -2.16 2.4000000000000004 5.1 -7.5 1.2000000000000002Z
+    M386 409l9 -3.2399999999999998 3.6 7.6499999999999995 -11.25 1.8Z M488 320l2 -0.72 0.8 1.7 -2.5 0.4Z M272 408l5 -1.7999999999999998 2 4.25 -6.25 1Z
+    M318 347l8 -2.88 3.2 6.8 -10 1.6Z M626 300l1 -0.36 0.4 0.85 -1.25 0.2Z M616 267l4 -1.44 1.6 3.4 -5 0.8Z
+    M288 411l7 -2.52 2.8000000000000003 5.95 -8.75 1.4000000000000001Z M222 406l10 -3.5999999999999996 4 8.5 -12.5 2Z M418 415l3 -1.08 1.2000000000000002 2.55 -3.75 0.6000000000000001Z
+    M296 275l6 -2.16 2.4000000000000004 5.1 -7.5 1.2000000000000002Z M436 312l9 -3.2399999999999998 3.6 7.6499999999999995 -11.25 1.8Z M258 363l2 -0.72 0.8 1.7 -2.5 0.4Z
+    M342 265l5 -1.7999999999999998 2 4.25 -6.25 1Z M108 344l8 -2.88 3.2 6.8 -10 1.6Z M136 274l1 -0.36 0.4 0.85 -1.25 0.2Z
+    M426 381l4 -1.44 1.6 3.4 -5 0.8Z M398 339l7 -2.52 2.8000000000000003 5.95 -8.75 1.4000000000000001Z M632 311l10 -3.5999999999999996 4 8.5 -12.5 2Z
+    M548 297l3 -1.08 1.2000000000000002 2.55 -3.75 0.6000000000000001Z M146 297l6 -2.16 2.4000000000000004 5.1 -7.5 1.2000000000000002Z M586 311l9 -3.2399999999999998 3.6 7.6499999999999995 -11.25 1.8Z
+    M128 339l2 -0.72 0.8 1.7 -2.5 0.4Z M512 381l5 -1.7999999999999998 2 4.25 -6.25 1Z M578 274l8 -2.88 3.2 6.8 -10 1.6Z
+    M326 344l1 -0.36 0.4 0.85 -1.25 0.2Z M336 265l4 -1.44 1.6 3.4 -5 0.8Z M608 363l7 -2.52 2.8000000000000003 5.95 -8.75 1.4000000000000001Z
+    M562 312l10 -3.5999999999999996 4 8.5 -12.5 2Z M198 275l3 -1.08 1.2000000000000002 2.55 -3.75 0.6000000000000001Z M96 415l6 -2.16 2.4000000000000004 5.1 -7.5 1.2000000000000002Z
+    M256 406l9 -3.2399999999999998 3.6 7.6499999999999995 -11.25 1.8Z M98 411l2 -0.72 0.8 1.7 -2.5 0.4Z M202 267l5 -1.7999999999999998 2 4.25 -6.25 1Z
+    M568 300l8 -2.88 3.2 6.8 -10 1.6Z M616 347l1 -0.36 0.4 0.85 -1.25 0.2Z M346 408l4 -1.44 1.6 3.4 -5 0.8Z
+    M338 320l7 -2.52 2.8000000000000003 5.95 -8.75 1.4000000000000001Z M592 409l10 -3.5999999999999996 4 8.5 -12.5 2Z M528 349l3 -1.08 1.2000000000000002 2.55 -3.75 0.6000000000000001Z
+    M146 303l6 -2.16 2.4000000000000004 5.1 -7.5 1.2000000000000002Z M606 271l9 -3.2399999999999998 3.6 7.6499999999999995 -11.25 1.8Z M168 416l2 -0.72 0.8 1.7 -2.5 0.4Z
+    M572 412l5 -1.7999999999999998 2 4.25 -6.25 1Z M78 259l8 -2.88 3.2 6.8 -10 1.6Z M426 283l1 -0.36 0.4 0.85 -1.25 0.2Z
+    M456 321l4 -1.44 1.6 3.4 -5 0.8Z M168 373l7 -2.52 2.8000000000000003 5.95 -8.75 1.4000000000000001Z M142 276l10 -3.5999999999999996 4 8.5 -12.5 2Z
+    M378 356l3 -1.08 1.2000000000000002 2.55 -3.75 0.6000000000000001Z M296 287l6 -2.16 2.4000000000000004 5.1 -7.5 1.2000000000000002Z M476 395l9 -3.2399999999999998 3.6 7.6499999999999995 -11.25 1.8Z
+    M338 354l2 -0.72 0.8 1.7 -2.5 0.4Z M462 327l5 -1.7999999999999998 2 4.25 -6.25 1Z
+    "/>
+    <path fill="var(--gs-grain)" opacity=".32" d="
+    M568 399l2 -0.72 0.8 1.7 -2.5 0.4Z M78 287l3 -1.08 1.2000000000000002 2.55 -3.75 0.6000000000000001Z M152 285l5 -1.7999999999999998 2 4.25 -6.25 1Z
+    M136 395l6 -2.16 2.4000000000000004 5.1 -7.5 1.2000000000000002Z M578 348l8 -2.88 3.2 6.8 -10 1.6Z M456 354l9 -3.2399999999999998 3.6 7.6499999999999995 -11.25 1.8Z
+    M106 262l1 -0.36 0.4 0.85 -1.25 0.2Z M458 327l2 -0.72 0.8 1.7 -2.5 0.4Z M476 353l4 -1.44 1.6 3.4 -5 0.8Z
+    M142 314l5 -1.7999999999999998 2 4.25 -6.25 1Z M528 295l7 -2.52 2.8000000000000003 5.95 -8.75 1.4000000000000001Z M88 315l8 -2.88 3.2 6.8 -10 1.6Z
+    M262 414l10 -3.5999999999999996 4 8.5 -12.5 2Z M296 330l1 -0.36 0.4 0.85 -1.25 0.2Z M258 384l3 -1.08 1.2000000000000002 2.55 -3.75 0.6000000000000001Z
+    M186 359l4 -1.44 1.6 3.4 -5 0.8Z M516 368l6 -2.16 2.4000000000000004 5.1 -7.5 1.2000000000000002Z M338 402l7 -2.52 2.8000000000000003 5.95 -8.75 1.4000000000000001Z
+    M456 366l9 -3.2399999999999998 3.6 7.6499999999999995 -11.25 1.8Z M172 296l10 -3.5999999999999996 4 8.5 -12.5 2Z M78 378l2 -0.72 0.8 1.7 -2.5 0.4Z
+    M268 367l3 -1.08 1.2000000000000002 2.55 -3.75 0.6000000000000001Z M542 404l5 -1.7999999999999998 2 4.25 -6.25 1Z M626 289l6 -2.16 2.4000000000000004 5.1 -7.5 1.2000000000000002Z
+    M108 281l8 -2.88 3.2 6.8 -10 1.6Z M86 388l9 -3.2399999999999998 3.6 7.6499999999999995 -11.25 1.8Z M516 335l1 -0.36 0.4 0.85 -1.25 0.2Z
+    M388 338l2 -0.72 0.8 1.7 -2.5 0.4Z M606 403l4 -1.44 1.6 3.4 -5 0.8Z M372 302l5 -1.7999999999999998 2 4.25 -6.25 1Z
+    M378 322l7 -2.52 2.8000000000000003 5.95 -8.75 1.4000000000000001Z M618 280l8 -2.88 3.2 6.8 -10 1.6Z M412 418l10 -3.5999999999999996 4 8.5 -12.5 2Z
+    M546 272l1 -0.36 0.4 0.85 -1.25 0.2Z M128 365l3 -1.08 1.2000000000000002 2.55 -3.75 0.6000000000000001Z M156 278l4 -1.44 1.6 3.4 -5 0.8Z
+    M106 326l6 -2.16 2.4000000000000004 5.1 -7.5 1.2000000000000002Z M608 298l7 -2.52 2.8000000000000003 5.95 -8.75 1.4000000000000001Z M346 301l9 -3.2399999999999998 3.6 7.6499999999999995 -11.25 1.8Z
+    M162 332l10 -3.5999999999999996 4 8.5 -12.5 2Z M268 290l2 -0.72 0.8 1.7 -2.5 0.4Z M558 380l3 -1.08 1.2000000000000002 2.55 -3.75 0.6000000000000001Z
+    M452 293l5 -1.7999999999999998 2 4.25 -6.25 1Z M56 279l6 -2.16 2.4000000000000004 5.1 -7.5 1.2000000000000002Z M318 310l8 -2.88 3.2 6.8 -10 1.6Z
+    M396 355l9 -3.2399999999999998 3.6 7.6499999999999995 -11.25 1.8Z M446 341l1 -0.36 0.4 0.85 -1.25 0.2Z M418 282l2 -0.72 0.8 1.7 -2.5 0.4Z
+    M256 386l4 -1.44 1.6 3.4 -5 0.8Z M122 386l5 -1.7999999999999998 2 4.25 -6.25 1Z M328 282l7 -2.52 2.8000000000000003 5.95 -8.75 1.4000000000000001Z
+    M88 341l8 -2.88 3.2 6.8 -10 1.6Z M82 355l10 -3.5999999999999996 4 8.5 -12.5 2Z M316 310l1 -0.36 0.4 0.85 -1.25 0.2Z
+    M98 279l3 -1.08 1.2000000000000002 2.55 -3.75 0.6000000000000001Z M226 293l4 -1.44 1.6 3.4 -5 0.8Z M376 380l6 -2.16 2.4000000000000004 5.1 -7.5 1.2000000000000002Z
+    M398 290l7 -2.52 2.8000000000000003 5.95 -8.75 1.4000000000000001Z M336 332l9 -3.2399999999999998 3.6 7.6499999999999995 -11.25 1.8Z M252 301l10 -3.5999999999999996 4 8.5 -12.5 2Z
+    M558 298l2 -0.72 0.8 1.7 -2.5 0.4Z M368 326l3 -1.08 1.2000000000000002 2.55 -3.75 0.6000000000000001Z M462 278l5 -1.7999999999999998 2 4.25 -6.25 1Z
+    M166 365l6 -2.16 2.4000000000000004 5.1 -7.5 1.2000000000000002Z M628 272l8 -2.88 3.2 6.8 -10 1.6Z M226 418l9 -3.2399999999999998 3.6 7.6499999999999995 -11.25 1.8Z
+    M476 280l1 -0.36 0.4 0.85 -1.25 0.2Z M548 322l2 -0.72 0.8 1.7 -2.5 0.4Z M586 302l4 -1.44 1.6 3.4 -5 0.8Z
+    M552 403l5 -1.7999999999999998 2 4.25 -6.25 1Z M378 338l7 -2.52 2.8000000000000003 5.95 -8.75 1.4000000000000001Z M238 335l8 -2.88 3.2 6.8 -10 1.6Z
+    M432 388l10 -3.5999999999999996 4 8.5 -12.5 2Z M186 281l1 -0.36 0.4 0.85 -1.25 0.2Z M168 289l3 -1.08 1.2000000000000002 2.55 -3.75 0.6000000000000001Z
+    M396 404l4 -1.44 1.6 3.4 -5 0.8Z M166 367l6 -2.16 2.4000000000000004 5.1 -7.5 1.2000000000000002Z M288 378l7 -2.52 2.8000000000000003 5.95 -8.75 1.4000000000000001Z
+    M426 296l9 -3.2399999999999998 3.6 7.6499999999999995 -11.25 1.8Z M442 366l10 -3.5999999999999996 4 8.5 -12.5 2Z M368 402l2 -0.72 0.8 1.7 -2.5 0.4Z
+    M278 368l3 -1.08 1.2000000000000002 2.55 -3.75 0.6000000000000001Z M572 359l5 -1.7999999999999998 2 4.25 -6.25 1Z M376 384l6 -2.16 2.4000000000000004 5.1 -7.5 1.2000000000000002Z
+    M458 330l8 -2.88 3.2 6.8 -10 1.6Z M156 414l9 -3.2399999999999998 3.6 7.6499999999999995 -11.25 1.8Z M606 315l1 -0.36 0.4 0.85 -1.25 0.2Z
+    M198 295l2 -0.72 0.8 1.7 -2.5 0.4Z M436 314l4 -1.44 1.6 3.4 -5 0.8Z M502 353l5 -1.7999999999999998 2 4.25 -6.25 1Z
+    M528 327l7 -2.52 2.8000000000000003 5.95 -8.75 1.4000000000000001Z M488 262l8 -2.88 3.2 6.8 -10 1.6Z M302 354l10 -3.5999999999999996 4 8.5 -12.5 2Z
+    M156 348l1 -0.36 0.4 0.85 -1.25 0.2Z M338 395l3 -1.08 1.2000000000000002 2.55 -3.75 0.6000000000000001Z M86 285l4 -1.44 1.6 3.4 -5 0.8Z
+    M56 287l6 -2.16 2.4000000000000004 5.1 -7.5 1.2000000000000002Z M278 399l7 -2.52 2.8000000000000003 5.95 -8.75 1.4000000000000001Z M616 356l9 -3.2399999999999998 3.6 7.6499999999999995 -11.25 1.8Z
+    M152 364l10 -3.5999999999999996 4 8.5 -12.5 2Z M278 276l2 -0.72 0.8 1.7 -2.5 0.4Z M288 343l3 -1.08 1.2000000000000002 2.55 -3.75 0.6000000000000001Z
+    M202 373l5 -1.7999999999999998 2 4.25 -6.25 1Z M106 336l6 -2.16 2.4000000000000004 5.1 -7.5 1.2000000000000002Z M388 321l8 -2.88 3.2 6.8 -10 1.6Z
+    M186 343l9 -3.2399999999999998 3.6 7.6499999999999995 -11.25 1.8Z M256 283l1 -0.36 0.4 0.85 -1.25 0.2Z M528 364l2 -0.72 0.8 1.7 -2.5 0.4Z
+    M386 259l4 -1.44 1.6 3.4 -5 0.8Z M552 399l5 -1.7999999999999998 2 4.25 -6.25 1Z M198 412l7 -2.52 2.8000000000000003 5.95 -8.75 1.4000000000000001Z
+    M258 285l8 -2.88 3.2 6.8 -10 1.6Z M272 416l10 -3.5999999999999996 4 8.5 -12.5 2Z M226 348l1 -0.36 0.4 0.85 -1.25 0.2Z
+    M608 271l3 -1.08 1.2000000000000002 2.55 -3.75 0.6000000000000001Z M456 262l4 -1.44 1.6 3.4 -5 0.8Z
+    "/>
+  </g>
+  <path d="M52 370C99 365 114 346 145 351L187 367Q211 379 230 362L262 337Q276 326 291 327L318 334 339 302 371 267Q382 252 396 256L427 273 447 301 466 313Q481 323 499 315L530 296 561 324 581 331 615 319 643 325V221Q541 212 475 214T330 221Q185 232 52 240Z" fill="var(--gs-rubber)" stroke="#171f32" stroke-width="2"/>
+  <g clip-path="url(#gs-rubber)">
+    <path d="M25 280Q171 275 265 251T477 232Q569 230 667 256L670 419H25Z" fill="url(#gs-rubber-lines)" stroke="none" />
+  </g>
+  <path d="M52 370C99 365 114 346 145 351L187 367Q211 379 230 362L262 337Q276 326 291 327L318 334 339 302 371 267Q382 252 396 256L427 273 447 301 466 313Q481 323 499 315L530 296 561 324 581 331 615 319 643 325" fill="none" stroke="var(--gs-highlight)" stroke-width="1.5"/>
+  <path d="M318 334L339 302 371 267" fill="none" stroke="var(--gs-push)" stroke-width="5"/>
+  <line x1="75" y1="202" x2="269" y2="202" stroke="var(--gs-push)" stroke-width="4.5" />
+  <path d="M284.0 202.0L269.0 209.1L269.0 194.9Z" fill="var(--gs-push)" stroke="none" />
+  <text x="74" y="187" text-anchor="start" class="gs-label gs-coral">Rubber pushed this way</text>
+  <line x1="346" y1="293" x2="284.7704716465382" y2="263.87863895384135" stroke="var(--gs-push)" stroke-width="6" />
+  <path d="M264.0 254.0L289.4 254.1L280.1 273.6Z" fill="var(--gs-push)" stroke="none" />
+  <text x="78" y="294" text-anchor="start" class="gs-label gs-knock">Rubber</text>
+  <text x="80" y="400" text-anchor="start" class="gs-label gs-knock">Road</text>
+  <circle cx="450" cy="303" r="20" fill="none" stroke="var(--gs-attract)" stroke-width="3"/>
+  <path d="M464 288L658 245M466 316L649 369" fill="none" stroke="var(--gs-attract)" stroke-width="1.5" stroke-dasharray="3 6"/>
+  <defs>
+    <clipPath id="gs-lens">
+      <circle cx="769" cy="315" r="119"/>
+    </clipPath>
+    <radialGradient id="gs-near">
+      <stop stop-color="var(--gs-attract)" stop-opacity=".38"/>
+      <stop offset="1" stop-color="var(--gs-attract)" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#gs-lens)">
+    <path d="M626 180H906V297Q850 283 818 294T763 311Q714 305 671 324L626 325Z" fill="var(--gs-close-rubber)" stroke="none" />
+    <path d="M626 325L671 324Q714 305 763 311T818 294Q850 283 906 297V453H626Z" fill="var(--gs-close-road)" stroke="none" />
+    <path d="M628 325L671 324Q714 305 763 311T818 294Q850 283 904 297" fill="none" stroke="var(--gs-attract)" stroke-width="1.5" stroke-dasharray="3 6"/>
+    <circle cx="715" cy="307" r="30" fill="url(#gs-near)" stroke="none" />
+    <circle cx="784" cy="302" r="33" fill="url(#gs-near)" stroke="none" />
+    <circle cx="654" cy="240" r="9" fill="var(--gs-paper)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="683" cy="215" r="8" fill="var(--gs-stone-face)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="718" cy="211" r="10" fill="var(--gs-stone-face)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="751" cy="200" r="7" fill="var(--gs-stone-face)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="782" cy="224" r="11" fill="var(--gs-paper)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="805" cy="206" r="7" fill="var(--gs-stone-face)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="830" cy="221" r="10" fill="var(--gs-stone-face)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="670" cy="269" r="11" fill="var(--gs-stone-face)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="706" cy="250" r="9" fill="var(--gs-paper)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="739" cy="247" r="12" fill="var(--gs-stone-face)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="778" cy="258" r="10" fill="var(--gs-stone-face)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="803" cy="245" r="8" fill="var(--gs-stone-face)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="842" cy="249" r="9" fill="var(--gs-paper)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="874" cy="240" r="10" fill="var(--gs-stone-face)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="660" cy="303" r="11" fill="var(--gs-stone-face)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="688" cy="297" r="10" fill="var(--gs-stone-face)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="719" cy="288" r="10" fill="var(--gs-paper)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="752" cy="294" r="8" fill="var(--gs-stone-face)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="790" cy="282" r="12" fill="var(--gs-stone-face)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="823" cy="277" r="9" fill="var(--gs-stone-face)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="853" cy="271" r="10" fill="var(--gs-paper)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="881" cy="269" r="8" fill="var(--gs-stone-face)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="655" cy="348" r="12" fill="var(--gs-paper)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="680" cy="332" r="9" fill="var(--gs-stone)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="711" cy="326" r="8" fill="var(--gs-stone)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="744" cy="329" r="10" fill="var(--gs-stone)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="778" cy="320" r="10" fill="var(--gs-paper)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="808" cy="311" r="8" fill="var(--gs-stone)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="843" cy="308" r="10" fill="var(--gs-stone)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="879" cy="306" r="9" fill="var(--gs-stone)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="655" cy="388" r="9" fill="var(--gs-paper)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="679" cy="369" r="10" fill="var(--gs-stone)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="707" cy="365" r="13" fill="var(--gs-stone)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="739" cy="368" r="8" fill="var(--gs-stone)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="774" cy="358" r="12" fill="var(--gs-paper)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="801" cy="353" r="9" fill="var(--gs-stone)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="826" cy="341" r="12" fill="var(--gs-stone)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="858" cy="344" r="9" fill="var(--gs-stone)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="889" cy="339" r="12" fill="var(--gs-paper)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="669" cy="405" r="9" fill="var(--gs-stone)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="701" cy="400" r="10" fill="var(--gs-stone)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="733" cy="411" r="11" fill="var(--gs-stone)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="763" cy="395" r="10" fill="var(--gs-paper)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="798" cy="394" r="9" fill="var(--gs-stone)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="835" cy="379" r="12" fill="var(--gs-stone)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="861" cy="386" r="11" fill="var(--gs-stone)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <circle cx="891" cy="374" r="8" fill="var(--gs-paper)" stroke="var(--gs-grain)" stroke-width="1.35" opacity=".88"/>
+    <line x1="719" y1="297" x2="718.0733126291999" y2="302.0967805394006" stroke="var(--gs-attract)" stroke-width="2.2" />
+    <path d="M717.0 308.0L715.3 301.6L720.8 302.6Z" fill="var(--gs-attract)" stroke="none" />
+    <line x1="712" y1="318" x2="713.102633403899" y2="314.6920997883031" stroke="var(--gs-attract)" stroke-width="2.2" />
+    <path d="M715.0 309.0L715.8 315.6L710.4 313.8Z" fill="var(--gs-attract)" stroke="none" />
+    <line x1="786" y1="292" x2="785.5432144762551" y2="297.0246407611938" stroke="var(--gs-attract)" stroke-width="2.2" />
+    <path d="M785.0 303.0L782.7 296.8L788.4 297.3Z" fill="var(--gs-attract)" stroke="none" />
+    <line x1="779" y1="312" x2="779.6984172530881" y2="308.85712236110373" stroke="var(--gs-attract)" stroke-width="2.2" />
+    <path d="M781.0 303.0L782.5 309.5L776.9 308.2Z" fill="var(--gs-attract)" stroke="none" />
+  </g>
+  <circle cx="769" cy="315" r="120" fill="none" stroke="var(--gs-attract)" stroke-width="3"/>
+  <path d="M721 199Q768 183 812 198" fill="none" stroke="var(--gs-paper)" stroke-width="8"/>
+  <text x="769" y="194" text-anchor="middle" class="gs-micro gs-mint gs-halo">MOLECULAR SCALE</text>
+  <path d="M348 368L320 455H65" fill="none" stroke="var(--gs-push)" stroke-width="1.5" />
+  <circle cx="348" cy="368" r="3.7" fill="var(--gs-push)" stroke="none" />
+  <text x="56" y="488" text-anchor="start" class="gs-label gs-coral">The bump pushes back</text>
+  <text x="56" y="517" text-anchor="start" class="gs-sub">Soft rubber wraps around the stone.</text>
+  <text x="649" y="488" text-anchor="start" class="gs-label gs-mint">Nearby molecules attract</text>
+  <text x="649" y="517" text-anchor="start" class="gs-sub">Many tiny pulls add up.</text>
 </svg>

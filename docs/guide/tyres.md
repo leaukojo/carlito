@@ -30,7 +30,7 @@ touches the road), what the ground is made of, and how much the tyre slips on it
 
 ## Grip comes from friction
 
-![Two close-up views of rubber pushed to the right over a road. Left: the rubber has flowed round the road's pointed bumps, and orange arrows show each bump's slope pushing back on it. Right, much closer: a row of rubber molecules above a row of road molecules, joined by short orange links that lean back as the rubber is pushed.](img/tyre-grip-sources.svg "The two sources of grip, close up.")
+![Rubber pushed to the right wraps around a road stone. The stone’s slope pushes back. A magnified view of the same boundary shows short-range attractions between nearby rubber and road molecules.](img/tyre-grip-sources.svg "The two sources of grip, close up.")
 
 [Grip](glossary.md#grip) is a tyre's ability to push on the ground without sliding away. It comes
 from friction between the rubber and the road.

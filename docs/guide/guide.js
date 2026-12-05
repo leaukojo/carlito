@@ -8,6 +8,7 @@
 
   var content = document.getElementById('content');
   var sidebar = document.getElementById('sidebar');
+  var outline = document.getElementById('outline');
   var menuButton = document.querySelector('.menu-button');
   var scrim = document.querySelector('.scrim');
   var themeButton = document.querySelector('.theme-button');
@@ -23,6 +24,7 @@
   // dark, so guide.css defines the dark tokens once. index.html resolves it before first paint.
   var THEMES = ['system', 'light', 'dark'];
   var systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var theme = readTheme();
   function readTheme() {
     var t = 'system';
     try { t = localStorage.getItem('carlito-guide-theme') || 'system'; } catch (e) { /* blocked */ }
@@ -31,30 +33,57 @@
   function resolveTheme(t) {
     return t === 'system' ? (systemDark && systemDark.matches ? 'dark' : 'light') : t;
   }
-  function applyTheme(t) {
-    document.documentElement.setAttribute('data-theme', resolveTheme(t));
-    themeButton.querySelector('.theme-label').innerHTML = '<span class="theme-prefix">Theme: </span>' + t;
-    try { localStorage.setItem('carlito-guide-theme', t); } catch (e) { /* not kept */ }
+  function applyTheme() {
+    var resolved = resolveTheme(theme);
+    var next = resolved === 'dark' ? 'light' : 'dark';
+    var label = 'Switch to ' + next + ' theme';
+    document.documentElement.setAttribute('data-theme', resolved);
+    themeButton.firstElementChild.textContent = next === 'light' ? '\u2600\uFE0E' : '\u263E';
+    themeButton.setAttribute('aria-label', label);
+    themeButton.title = label;
   }
   themeButton.addEventListener('click', function () {
-    applyTheme(THEMES[(THEMES.indexOf(readTheme()) + 1) % THEMES.length]);
+    var next = resolveTheme(theme) === 'dark' ? 'light' : 'dark';
+    // Swapping back to the system color resumes following future system changes.
+    theme = next === resolveTheme('system') ? 'system' : next;
+    try { localStorage.setItem('carlito-guide-theme', theme); } catch (e) { /* not kept */ }
+    applyTheme();
   });
   if (systemDark && systemDark.addEventListener) {
-    systemDark.addEventListener('change', function () { if (readTheme() === 'system') applyTheme('system'); });
+    systemDark.addEventListener('change', function () { if (theme === 'system') applyTheme(); });
   }
-  applyTheme(readTheme());
+  applyTheme();
 
   // ---- sidebar drawer (phone width) -------------------------------------------------------
   function setMenu(open) {
+    if (open === document.body.classList.contains('menu-open')) return;
+    var focusWasInside = sidebar.contains(document.activeElement);
     document.body.classList.toggle('menu-open', open);
     menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
     scrim.hidden = !open;
+    if (open) {
+      var first = sidebar.querySelector('details[open] [aria-current="page"]') || sidebar.querySelector('summary');
+      if (first) first.focus();
+    } else if (focusWasInside) {
+      menuButton.focus();
+    }
   }
   menuButton.addEventListener('click', function () {
     setMenu(!document.body.classList.contains('menu-open'));
   });
   scrim.addEventListener('click', function () { setMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('focusin', function (e) {
+    // Tabbing past the drawer should reveal the next control instead of leaving it under the scrim.
+    if (e.target !== menuButton && !sidebar.contains(e.target)) setMenu(false);
+  });
+  var narrowScreen = window.matchMedia('(max-width: 860px)');
+  narrowScreen.addEventListener('change', function (e) { if (!e.matches) setMenu(false); });
+
+  document.querySelector('.skip').addEventListener('click', function (e) {
+    e.preventDefault();
+    content.focus();
+  });
 
   // ---- helpers ----------------------------------------------------------------------------
   function slugify(text) {
@@ -249,22 +278,44 @@
     pages.forEach(function (p) {
       if (p.hidden) return;
       if (p.group !== group) {
-        if (group !== null) html += '</ul>';
+        if (group !== null) html += '</ul></details>';
         group = p.group;
-        html += '<h2 class="nav-group">' + escapeHtml(group) + '</h2><ul>';
+        html += '<details><summary>' + escapeHtml(group) + '</summary><ul>';
       }
       html += '<li><a href="#' + idOf(p.file) + '" data-page="' + idOf(p.file) + '">' +
         escapeHtml(p.title) + '</a></li>';
     });
-    if (group !== null) html += '</ul>';
+    if (group !== null) html += '</ul></details>';
     sidebar.innerHTML = html;
   }
   function markCurrent(id) {
     sidebar.querySelectorAll('a[data-page]').forEach(function (a) {
-      if (a.getAttribute('data-page') === id) a.setAttribute('aria-current', 'page');
+      if (a.getAttribute('data-page') === id) {
+        a.setAttribute('aria-current', 'page');
+        a.closest('details').open = true;
+      } else a.removeAttribute('aria-current');
+    });
+  }
+
+  // The same section links sit beside the article on desktop and above it on smaller screens.
+  function buildOutline(article, id) {
+    var links = Array.from(article.querySelectorAll('h2[id]'), function (heading) {
+      var text = heading.querySelector('.anchor') ? heading.textContent.slice(1) : heading.textContent;
+      return '<a href="#' + escapeHtml(id + '/' + heading.id) + '">' + escapeHtml(text.trim()) + '</a>';
+    }).join('');
+    outline.hidden = !links;
+    outline.innerHTML = links ? '<p>On this page</p>' + links : '';
+    if (links) article.insertAdjacentHTML('beforebegin', '<details class="mobile-outline">' +
+      '<summary>On this page</summary><nav class="outline" aria-label="On this page">' + links + '</nav></details>');
+  }
+  function markSection(at) {
+    var target = at ? '#' + current + '/' + at : '';
+    document.querySelectorAll('.outline a').forEach(function (a) {
+      if (a.getAttribute('href') === target) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
   }
+
   function pager(id) {
     var visible = pages.filter(function (p) { return !p.hidden; });
     var i = -1;
@@ -302,9 +353,14 @@
     var seq = ++showSeq;
     var route = parseHash();
     setMenu(false);
-    if (route.page === current) { scrollToAnchor(route.at); return; }
+    if (route.page === current) {
+      markSection(route.at);
+      scrollToAnchor(route.at);
+      return;
+    }
     var page = pageById(route.page);
     if (!page) {
+      outline.hidden = true;
       content.innerHTML = '<h1>Page not found</h1><p>No page is called "' + escapeHtml(route.page) +
         '". Pick one from the list.</p>';
       current = null;
@@ -317,13 +373,17 @@
     }).then(function (md) {
       if (seq !== showSeq) return;
       var id = idOf(page.file);
-      content.innerHTML = '<article class="page page-' + id + '">' + marked.parse(md) + '</article>' + pager(id);
+      content.innerHTML = '<p class="page-context">' + escapeHtml(page.group) + '</p>' +
+        '<article class="page page-' + id + '">' + marked.parse(md) + '</article>' + pager(id);
       // The article only: the pager's links are already routes, and would read as anchors.
-      rewriteLinks(content.querySelector('article'), id);
-      nameListItems(content.querySelector('article'));
+      var article = content.querySelector('article');
+      rewriteLinks(article, id);
+      nameListItems(article);
       wrapTables(content);
       current = id;
       markCurrent(id);
+      buildOutline(article, id);
+      markSection(route.at);
       document.title = page.title + ' | Carlito Mechanics Guide';
       startWidgets(content);
       return upgradeFigures(content).then(function () { if (seq === showSeq) scrollToAnchor(route.at); });
@@ -333,6 +393,8 @@
         '</p><p>The guide must be opened through a web server, not as a file. From the repository: ' +
         '<code>npx serve docs/guide</code>, then open the address it prints.</p>';
       current = null;
+      markCurrent('');
+      outline.hidden = true;
     });
   }
 
@@ -354,9 +416,24 @@
   }
 
   // A link to the address already in the bar fires no hashchange; scroll to its target anyway.
-  content.addEventListener('click', function (e) {
+  document.querySelector('.layout').addEventListener('click', function (e) {
+    if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
-    if (a && a.getAttribute('href') === location.hash) scrollToAnchor(parseHash().at);
+    if (!a) return;
+    var href = a.getAttribute('href');
+    if (a.closest('.outline')) {
+      var heading = document.getElementById(href.slice(href.indexOf('/') + 1));
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+      var mobileOutline = a.closest('.mobile-outline');
+      if (mobileOutline) mobileOutline.open = false;
+    }
+    if (href === location.hash) {
+      if (sidebar.contains(a)) setMenu(false);
+      scrollToAnchor(parseHash().at);
+    }
   });
 
   // The glossary (for hover text only) loads beside the first page instead of ahead of it.
