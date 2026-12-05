@@ -20,6 +20,8 @@ A flag on a pole shows which way the wind blows and how hard. Why should a drive
 Because a vehicle drives through the air, and the air is rarely still: the wind adds to what the
 vehicle has to push through, or helps it, and it can push the vehicle off its line. Wind is
 usually described by a steady speed and a direction, plus gusts (short rises in speed).
+The wide end of a windsock faces into the wind; its narrow tail points downwind. A gust can make
+the sock lift and stretch out.
 
 A vehicle feels the wind in two ways, and which one depends on the way the vehicle is pointing
 compared with the wind. Along the vehicle, the wind adds to the [drag](resistance.md) or takes

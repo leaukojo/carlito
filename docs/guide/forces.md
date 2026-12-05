@@ -1,6 +1,11 @@
 # Forces on a vehicle
 
-<p class="lead">This page draws every force on a vehicle on a diagram. Use it to observe the effect of the different parameters that impact a vehicle.</p>
+<p class="lead">Change the brake, steering or ground to see where the forces act and how the load moves between the wheels.</p>
+
+Choose **Emergency stop from 100 km/h**. The arrows show forces on the car. Each arrow points in the
+direction of the push or pull, and a longer arrow means a larger force in that view. Find the blue
+arrows pointing up from the tyres. Now ease off the **Brake** slider and watch how the front and rear
+arrows change.
 
 <!-- widgets/forces.js: its header and data blocks name every figure the widget uses -->
 <div class="widget fx-widget" data-widget="forces"></div>
@@ -42,9 +47,16 @@ differ from these. This drawing leaves out:
 
 </div>
 
+At about 90% brake or more, the drawing can show the sedan’s rear wheels lifting. In a full-pedal stop
+measured in Carlito, they stayed on the ground and carried very little weight. The difference comes
+from how the drawing estimates the grip of the heavily loaded front tyres: it leaves out tyre load
+sensitivity and gives them more grip.
+[More about tyre load](slip.md#a-tyre-pressed-harder-grips-more-but-not-in-proportion)
+
 ## What you see in sloppyCAN
 
-No signal sends a force itself. These show what the forces do:
+When a truck brakes, watch `accLong` for how quickly it slows down and `axle_load` for how much weight
+its rear wheels carry. No signal sends a force itself; these show what the forces do.
 
 | Signal | Direction | Unit | What it shows |
 | --- | --- | --- | --- |

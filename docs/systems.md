@@ -135,7 +135,7 @@ is `hitch` (tractor `hitch_pos`, semi tipper valve — shared local toggle).
   `LAMP_COMPUTED` (`test_dashboard` pins both against the contract). Size is AUTO unless the
   panel's MORE/LESS button pins a family's; F2 (`toggle_dashboard`) hides it; both saved to `user://` (`UserSettings`). Instruments draw values as given, never lagged or held: a flicker is the sim's.
 - Debug overlay (`debug_overlay.gd`): FPS/frame ms/draw calls/VRAM/node count via
-  `Performance`, F3. Target: root CLAUDE.md perf target.
+  `Performance`, F3. See [Checking the phone frame-rate target](deploying.md#checking-the-phone-frame-rate-target).
 
 ## Bridge
 

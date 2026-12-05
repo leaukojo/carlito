@@ -66,7 +66,7 @@ flat AuthoringRoot into those folders in one undo step. Detection is SceneTree g
 Merges render meshes per XZ chunk into one StaticBody3D per chunk; welds ALL drivable
 geometry into **one level-wide ConcavePolygonShape3D body**, vertices snapped to `LevelBaker.WELD_EPSILON`.
 Outputs `<level>.baked.scn` + `<level>.bake.json`; pure fns tested in `tests/test_bake.gd`.
-`.baked.scn`/`.bake.json` split and the run-once-after-clone rule: root `CLAUDE.md` rule 1.
+`.baked.scn`/`.bake.json` split and the run-once-after-clone rule: [standing rule 1](../.claude/CLAUDE.md#standing-rules-numbers-are-referenced-from-docs).
 
 - **Scatter:** items ≥ `SCATTER_MULTIMESH_THRESHOLD` (**64**, per-item override) bake as one
   MultiMeshInstance3D per chunk × item under `Scatter/`; below threshold merges into chunk
@@ -274,4 +274,4 @@ sample is wrong on grades) and floor-quantizes to 8-bit, so `edge_drop` must abs
 height/255 (conform warns). Authoring order: terrain → roads + conform → splat → scatter (conform
 trips the scatter guard by design).
 
-**Non-goals:** root `CLAUDE.md`.
+The [project instructions](../.claude/CLAUDE.md) list the level kit's non-goals.

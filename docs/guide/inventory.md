@@ -54,7 +54,7 @@ the two semi tractor units.
 | Grip curve: rises to a peak at 0.12 slip, falls to 0.8 when sliding | same; one curve on every shipped body | `GroundDriveSpec.grip_curve`, `VehicleSpec.sample_curve` | slip |
 | Combined slip and the friction ellipse (braking or driving costs side grip) | same | `RayWheel.combined_slip_force`, `RayWheel.friction_ellipse` | slip |
 | Load sensitivity (grip per newton falls as load rises) | car, truck, tractor, trailers | `RayWheel.load_scaled_mu`, `GroundDriveSpec.load_sensitivity` | slip |
-| Cornering stiffness against load (where the side force peaks) | cars, vans, Kenney trucks, tractor (off on the semis) | `RayWheel.cornering_load_shape`, `RayWheel.lateral_peak_slip` | slip |
+| Cornering stiffness against load (where the side force peaks) | cars except `suv`, vans, rigid trucks, tractor | `RayWheel.cornering_load_shape`, `RayWheel.lateral_peak_slip` | slip |
 | Twin rear tyres (half load each) | heavy vans | `GroundDriveSpec.rear_twin_tyres` | slip |
 | Static grip at rest (the contact patch spring) | every wheeled body | `RayWheel.stick_step` and neighbours | holding |
 | Wheel spin from drive, brake and road torque (semi-implicit step) | every wheeled body | `RayWheel._integrate_spin`, `RayWheel.settle_spin` | forces |

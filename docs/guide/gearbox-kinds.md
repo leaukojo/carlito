@@ -20,6 +20,11 @@ the push keep going while it happens?
 ## Inside a gearbox: shafts, gears and collars
 
 <figure>
+<img src="img/tractor-cutaway.jpg" alt="Side view of a cutaway John Deere tractor, with the cab above the exposed gears beneath the driver's seat.">
+<figcaption>A cutaway John Deere 3350 tractor: the gears are visible beneath the driver's seat. Photo: Kozuch, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:John_Deere_3350_tractor_cut_cabin.JPG">Wikimedia Commons</a>.</figcaption>
+</figure>
+
+<figure>
 <img src="img/gearbox-cutaway-manual.jpg" alt="A manual car gearbox cut open, showing pairs of gears of different sizes stacked along parallel shafts">
 <figcaption>A manual gearbox cut open. Photo: BerndB, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Porsche-gearbox-cutaway.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>

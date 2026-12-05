@@ -24,7 +24,7 @@ if echo "$staged" | grep -qE '^(src/bridge/web/head_include\.html|export_presets
 fi
 
 # 3b. A doc touched -> references, budgets and the measured-figure ratchet (node, ~1 s).
-if echo "$staged" | grep -qE '(^|/)CLAUDE\.md$|^docs/.*\.md$'; then
+if echo "$staged" | grep -qE '(^|/)(AGENTS|CLAUDE)\.md$|^docs/.*\.md$'; then
   node tools/check_docs.mjs || exit 1
 fi
 

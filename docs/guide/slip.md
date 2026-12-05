@@ -246,8 +246,9 @@ The parameters the simulator uses for this, and where each is set, are listed in
 - **Sideways slip as a ratio.** The simulation measures it as the tyre's sideways speed over its
   forward speed, which for small angles is almost exactly the slip angle.
 - **Where the sideways peak sits.** A heavily loaded tyre reaches its sideways peak at a larger
-  slip angle. The simulation models this on the cars, the vans, the rigid trucks and the tractor,
-  not on the semis and their trailers. The heavy vans' (`delivery`, `delivery-flat`, `ambulance`)
+  slip angle. The simulation models this on most cars, the vans, the rigid trucks and the tractor.
+  The standard SUV (`suv`), the semis and their trailers keep the peak at a fixed angle.
+  The heavy vans' (`delivery`, `delivery-flat`, `ambulance`)
   twin rear tyres each take half the corner's load in that sum.
   <!-- RayWheel.lateral_peak_slip, GroundDriveSpec.cornering_peak_load (0 on semi_spec.tres); GroundDriveSpec.rear_twin_tyres -->
 

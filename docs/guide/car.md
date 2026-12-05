@@ -3,6 +3,24 @@
 <p class="lead">This page shows the parts the simulator models in a car, what each one does, and
 the signals it shares with sloppyCAN.</p>
 
+## The controls
+
+<!-- widgets/cockpit.js: its data block cites the signals behind every control -->
+<div class="widget an-widget" data-widget="cockpit"></div>
+
+<div class="widget-limits" hidden>
+
+The simulator has no clutch pedal: it works the clutch for you, also when shifting by hand. The
+key and the indicators are only worked by sloppyCAN (when driving locally, the key stays at
+Ignition).
+<!-- InputRouter: "local input is always Ignition"; turnL / turnR have no local source -->
+
+</div>
+
+## Under the bodywork
+
+Select a part to see what it does. Compare the two saloons to see which pair of wheels the engine drives.
+
 <!-- widgets/anatomy.js: its data block cites the spec or code behind every part and layout -->
 <div class="widget an-widget" data-widget="anatomy" data-family="car"></div>
 
@@ -26,23 +44,11 @@ On a car, `speed_limit`, `twd` and `tws` reach sloppyCAN's dashboard but travel 
 
 </div>
 
-## The controls
-
-<!-- widgets/cockpit.js: its data block cites the signals behind every control -->
-<div class="widget an-widget" data-widget="cockpit"></div>
-
-<div class="widget-limits" hidden>
-
-The simulator has no clutch pedal: it works the clutch for you, also when shifting by hand. The
-key and the indicators are only worked by sloppyCAN (when driving locally, the key stays at
-Ignition).
-<!-- InputRouter: "local input is always Ignition"; turnL / turnR have no local source -->
-
-</div>
-
 ## The family
 
-All cars share one set of physics, but with different hardware and properties. Details are shown below.
+Carlito has fifteen cars. The sedan drives its front wheels and the sports sedan drives its rear
+wheels. The table gives the weight and driven wheels for each model.
+All cars share one set of physics, but have different hardware and properties.
 
 <details><summary>Car list</summary>
 
@@ -68,6 +74,9 @@ All cars share one set of physics, but with different hardware and properties. D
 </details>
 
 ## What you see in sloppyCAN
+
+Compare `rpm` (engine speed) with `kmh` (road speed) while the car is stopped with the engine running.
+The two switches below let you change how the car handles.
 
 | Signal | Direction | Unit | What it shows |
 | --- | --- | --- | --- |

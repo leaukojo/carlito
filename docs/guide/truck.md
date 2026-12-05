@@ -3,6 +3,36 @@
 <p class="lead">This page shows the parts the simulator models in a truck, what each one does, and
 the signals it shares with sloppyCAN.</p>
 
+## The controls
+
+<!-- widgets/cockpit.js: its data block cites the signals behind every control -->
+<div class="widget an-widget" data-widget="cockpit" data-family="truck"></div>
+
+<div class="widget-limits" hidden>
+
+The simulator has no clutch pedal (it works the clutch for you), and no range or splitter switch.
+The retarder, the key and the indicators are only worked by sloppyCAN (when driving locally, the
+key stays at Ignition).
+<!-- gearbox.md What Carlito simulates; contract retarder: no local key; InputRouter: "local input is always Ignition", turnL / turnR have no local source -->
+
+</div>
+
+These photographs show truck controls. The layout and fittings vary between trucks.
+
+<figure>
+<img src="img/cockpit/truck-clutch-pedal.jpg" alt="Right-hand-drive Mack truck cab, with the steering wheel, dashboard and three pedals visible.">
+<figcaption>Inside a right-hand-drive Mack Granite: the clutch is on the left, the brake in the middle and the accelerator on the right. Photo: Panoha, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Inside_Mack_Granite.JPG">Wikimedia Commons</a>.</figcaption>
+</figure>
+
+<figure>
+<img src="img/cockpit/truck-gear-lever-manual.jpg" alt="Right-hand-drive Volvo truck cab with steering wheel, dashboard and gear lever.">
+<figcaption>A Volvo FM cab, with its gear lever beside the driver. Photo: Panoha, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Inside_Volvo_FM.jpg">Wikimedia Commons</a>.</figcaption>
+</figure>
+
+## Under the bodywork
+
+Select the garbage truck’s lifting arm or the semi’s trailer coupling to see how each works.
+
 <!-- widgets/anatomy.js: its data block cites the spec or code behind every part and layout -->
 <div class="widget an-widget" data-widget="anatomy" data-family="truck"></div>
 
@@ -27,23 +57,11 @@ when something on the bus asks for them, as on a real J1939 truck.
 
 </div>
 
-## The controls
-
-<!-- widgets/cockpit.js: its data block cites the signals behind every control -->
-<div class="widget an-widget" data-widget="cockpit" data-family="truck"></div>
-
-<div class="widget-limits" hidden>
-
-The simulator has no clutch pedal (it works the clutch for you), and no range or splitter switch.
-The retarder, the key and the indicators are only worked by sloppyCAN (when driving locally, the
-key stays at Ignition).
-<!-- gearbox.md What Carlito simulates; contract retarder: no local key; InputRouter: "local input is always Ignition", turnL / turnR have no local source -->
-
-</div>
-
 ## The family
 
-Carlito currently features four diesel trucks (two rigid trucks, two semi tractors), using the same set of physics. The semi trucks can pull semi-trailers.
+Carlito has four diesel trucks. The garbage truck and fire engine carry their equipment on their own
+frames. The two semis carry the front of a separate trailer on a coupling behind the cab.
+All four use the same set of physics.
 <!-- fuel_type 1, driven_rear (GroundDriveSpec default), hill_hold 1 in every truck spec; SemiTractor.cycle_implement: box, tipper, tanker, flatbed, bobtail -->
 
 The following semi-trailers are available:
@@ -70,10 +88,13 @@ The semi trucks can also drive without a trailer (this is called a [bobtail](glo
 
 ## What you see in sloppyCAN
 
+Look for `air_primary` and `air_secondary` to follow the two pressure gauges. Carlito reports both
+readings in bar.
+
 | Signal | Direction | Unit | What it shows |
 | --- | --- | --- | --- |
 | `esc_off` | in | flag | Switches stability control off, and traction control with it (Car and truck). |
-| `engine_load` | out | % | Torque given over the most it can give (Truck and tractor). |
+| `engine_load` | out | % | How much of the torque available at this engine speed the engine is delivering. |
 | `engine_hours` | out | h | The engine's running time (Truck and tractor). |
 | `gear_ratio` | out | ratio | The engaged gear's ratio, without the final drive. 0 in N or P (Truck and tractor). |
 | `axle_load` | out | kg | The weight on the rear axle, read off its springs (Truck and tractor). |
@@ -81,9 +102,9 @@ The semi trucks can also drive without a trailer (this is called a [bobtail](glo
 | `pto_state` | out | flag | The PTO is engaged and the engine is running (Truck and tractor). |
 | `retarder` | in | % | The retarder request. |
 | `retarder_state` | out | % | The retarder's torque as actually applied, after it fades at low speed. |
-| `air_primary`, `air_secondary` | out | bar | The two brake tanks. Warning at 5 bar; the spring brakes apply below 3. |
+| `air_primary`, `air_secondary` | out | bar | Pressure in each brake tank. A warning comes on at 5 bar. Below 3 bar the spring brakes apply. |
 | `red_stop`, `amber_warn`, `protect_lamp` | in | flag | The fault lamps (stop, warning, and protect for a fluid level, pressure or temperature), set by sloppyCAN. |
-| `body_cmd` | in | enum | The refuse body command: Idle, Lift, Dump or Lower (Garbage truck). |
+| `body_cmd` | in | enum | On the garbage truck, selects Idle, Lift, Dump or Lower for the bin arm. On a semi with a tipper, Lift or Dump requests that the trailer body rise. |
 | `body_state` | out | enum | What the body is doing: Stowed, Lifting, Dumping, Lowering or Inhibited (Garbage truck). |
 | `body_pos` | out | % | The arm's travel, 0 stowed, 100 raised over the cab (Garbage truck). |
 | `body_inhibit` | out | flag | The body is locked out, because the truck is faster than walking pace, the PTO is off or the parking brake is released (Garbage truck). |
@@ -97,7 +118,7 @@ The semi trucks can also drive without a trailer (this is called a [bobtail](glo
 | `trailer_vdc` | out | flag | The trailer's roll control is braking it (Semi). |
 | `trailer_ebs_fault` | in | flag | A trailer brake fault set by sloppyCAN, for the dashboard (Semi). |
 | `trailer_abs_lamp` | in | flag | The American trailer ABS lamp, set by sloppyCAN (Semi). |
-<!-- contract/carlito_contract.json: the truck's signals the car and tractor do not all share (esc_off [car, truck]; pto, pto_state, engine_load, engine_hours, gear_ratio, axle_load [truck, tractor]; the rest [truck]); body_* and hopper_load: RefuseBody (garbage truck); trailer_*: ISO 11992 / J2497 (semis) -->
+<!-- contract/carlito_contract.json: the truck's signals the car and tractor do not all share (esc_off [car, truck]; pto, pto_state, engine_load, engine_hours, gear_ratio, axle_load [truck, tractor]; the rest [truck]); body_cmd: RefuseBody (garbage truck), semi.gd (tipper spool); other body_* and hopper_load: RefuseBody; trailer_*: ISO 11992 / J2497 (semis) -->
 
 [See all signals](signals.md)
 

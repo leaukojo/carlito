@@ -4,7 +4,7 @@ An ultra-lightweight, general-purpose vehicle simulator that runs in a web brows
 
 **Try it:** [leaukojo.github.io/carlito](https://leaukojo.github.io/carlito/)
 
-**Mechanics guide:** [leaukojo.github.io/carlito/guide](https://leaukojo.github.io/carlito/guide/) 
+**Mechanics guide:** [leaukojo.github.io/carlito/guide](https://leaukojo.github.io/carlito/guide/)
 
 <table>
 <tr>
@@ -59,15 +59,9 @@ You can interact with simulated CAN buses using [sloppyCAN](https://github.com/l
 
 ## Building from source
 
-You need Godot 4.7.1 (no install necessary, just a download).
-Clone the repo, open the project, press F5.
+On Windows, use Godot 4.7.1-stable and follow the [per-clone setup](docs/machine_setup.md). Setup imports the assets and bakes the island levels. Open the project in Godot and press F5 to drive.
 
-For a local web build:
-
-```
-godot --headless --path . --export-release "Web" build/web/index.html
-```
-The project is well-documented for AI agents, so you should be able to make requests such as "add a level" or "add a vehicle" with minimal token usage.
+For a local web build, install the matching Godot web export templates and create the `build/web/` directory. Export the main game and the island packs together, then serve that directory over HTTP. Flatland loads from the main pack alone. Select an island to check that its pack loads too. [Local web export commands](docs/deploying.md#level-packs)
 
 If you want to contribute, see `docs/TODO.md` for a list of current issues. If you want to make a new level, or understand how the game is built, see the guide's [Inside the project](https://leaukojo.github.io/carlito/guide/#how-its-built) pages (`docs/guide/how-its-built.md`, `docs/guide/making-a-level.md`).
 

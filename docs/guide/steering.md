@@ -39,7 +39,7 @@ to steer, above all when parking.
   it is needed. Without grip, a car would go straight on, so in a turn the tyres keep pulling it
   back onto its curve. At twice the speed, the car drifts four times as far off the curve in the
   same moment (see the picture), so the tyres must pull four times as hard. At 100 km/h, just
-  2 degrees of steering uses about all the grip of a
+  2 degrees at the front wheels of the example car below uses about all the grip of a
   [dry road](tyres.md#the-coefficient-of-friction): any more, and the car slides wide.
 
 ![Two cars on the same circle. With no grip, each would go straight on along a dashed line: the slow one one step, the one twice as fast two steps. The gap between the end of that line and the circle is 1 for the slow car and 4 for the fast one; the tyres pull the car back across it.](img/speed-squared.svg "Twice the speed, four times the pull.")

@@ -17,6 +17,7 @@ Why does a car need a suspension at all? A road is never perfectly smooth. If th
 bolted straight to the body, every bump would throw the whole car upwards, the passengers would be
 shaken, and a wheel that left the ground for a moment would have no grip at all. The suspension
 lets the wheel move up and down over the bump while the body stays much steadier.
+Follow one wheel in the drawing: as it rises over a bump, the spring and damper get shorter.
 
 Each wheel hangs from the body on two parts that work side by side.
 

@@ -29,9 +29,8 @@ eats Godot's `_`-prefixed files.
 
 ## The web export
 
-CI does the real export; `node tools/godot_run.mjs -- --headless --path . --export-release "Web"
-build/web/index.html` reproduces it locally. None of what follows shows up in a local
-`--headless` run — only in an exported build.
+CI exports the main game and a patch pack for each island. To reproduce the playable build
+locally, run both steps under [Level packs](#level-packs).
 
 ### export_presets.cfg
 
@@ -96,6 +95,14 @@ quantized attributes carry more entropy than gzip was exploiting).
 
 The wasm is most of the first load; only a custom export template would move that.
 
+### Checking the phone frame-rate target
+
+To check the [phone target](../README.md#why), record the dev build SHA, phone, browser,
+viewport and whether sloppyCAN embeds the game. In the slowest view you find, record the
+level, vehicle, camera position, day or night setting, and F3 frame time and draw calls.
+Repeat that view on the next build. Record pauses on the first vehicle swap or switch to
+night separately so shader compilation stays visible in the results.
+
 ### Head Include
 
 Installs the JS bridge shim, pasted into `export_presets.cfg`; source is
@@ -113,9 +120,9 @@ annotation in a runtime-loaded `@tool` script.
 Push to `dev`. `.github/workflows/ci.yml` runs `build` (head-include check → GDScript
 text check, editor-type gate included → import → stale-bake check → bake → gdUnit4 → headless smoke → baked-level smoke →
 web export + level packs) beside a parallel `tracking` job, then `publish-dev` copies
-`build/web/` into `gh-pages:/dev/`. Steps are judged by output, not exit code — headless
-Godot can finish and still die in teardown — so each step requires its tool's completion
-line (`[bake] complete: … 0 failed`, `Carlito level OK: <id> (<variant>, baked: <bool>)`,
+`build/web/` into `gh-pages:/dev/`. For gdUnit4, check the suite summary and honor the
+runner's exit status. For the bake, smoke and tracking runs, check the Godot log verdict and
+the tool's completion output (`[bake] complete: … 0 failed`, `Carlito level OK: <id> (<variant>, baked: <bool>)`,
 the tracking summary, two `steer-wheel floor:` lines). Contract sync is a pre-commit/preflight
 gate, not CI.
 
@@ -157,8 +164,11 @@ on `dev` in both [`carlito`](https://github.com/leaukojo/carlito) and
 [`sloppycan`](https://github.com/leaukojo/sloppycan) and both promote together. Promoting
 one alone puts a live stable pair on mismatched versions.
 
-The pre-commit hook regenerates the sloppyCAN copy and fails the commit until that copy is
-committed in `sloppycan` (`contract/CLAUDE.md`).
+The contract check in the pre-commit hook and preflight needs a sibling `../sloppycan`
+checkout. With the sibling missing, the check skips. With a stale copy, even
+`node tools/gen_js_contract.mjs --check` rewrites the JS file in the sibling and reports
+failure. The pre-commit hook expects the updated copy to be committed in sloppyCAN.
+See `contract/CLAUDE.md`.
 
 sloppyCAN mirrors this (`main` + `dev`, `gh-pages`, a matching promote workflow) but ships
 no service worker: stable is `https://leaukojo.github.io/sloppycan/`, dev is

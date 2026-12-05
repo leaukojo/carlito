@@ -31,8 +31,9 @@ The ground (also called the [surface](glossary.md#surface)) has two effects on a
 
 Each ground changes the coefficient of friction μ that
 [Tyres and grip](tyres.md#the-coefficient-of-friction) explains, and so the height of the peak of
-the [grip curve](glossary.md#grip-curve). A tyre on wet asphalt, for
-example, can give about half the push of the same tyre on dry asphalt.
+the [grip curve](glossary.md#grip-curve). In Carlito, an all-season tyre on wet asphalt has three
+quarters of its peak grip on dry asphalt. You can compare surfaces in the
+[grip chart below](#how-the-class-changes-grip-and-drag).
 
 Does a wider tyre grip better on soft ground? It helps there, but not because its rubber grips
 harder: the same weight is spread over a bigger patch, so the tyre presses less hard on each bit

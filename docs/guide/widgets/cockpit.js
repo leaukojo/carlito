@@ -51,13 +51,13 @@
   var CAR_CONTROLS = [
     { id: 'lights', name: 'Light switch', cls: 'an-box', page: 'controls/lamps-and-horn', pageTitle: CONTROLS_PAGE,
       wiki: 'Car_controls#Signals_and_lighting',
-      text: 'Turns the lamps on: off, clearance lamps, low beam, high beam.',
+      text: 'Selects the clearance lights, low beam or high beam. Turn it to Off to switch the lights off.',
       signal: ['lights'],
       photo: photo('light-switch.jpg', 'Close-up_on_the_headlight_switch_control_buttons.jpg', 'Shixart1985', 'CC BY 2.0'),
       shapes: [circle(58, 92, 14), thick(line(58, 92, 58, 80), 3)] },
     { id: 'indicators', name: 'Indicator stalk', cls: 'an-link', page: 'controls/lamps-and-horn', pageTitle: CONTROLS_PAGE,
       wiki: 'Automotive_lighting#Turn_signals',
-      text: 'Pushed up or down, it blinks the right or left indicators before a turn.',
+      text: 'Move the stalk up or down to flash the indicators on one side of the vehicle.',
       signal: ['turnL', 'turnR'],
       photo: photo('indicator-stalk.jpg', 'Fog_Lights_On_Stalk.jpg', 'Ehsnils', 'CC BY-SA 3.0'),
       shapes: [thick(line(132, 106, 92, 96), 5), rect(80, 90, 14, 10, 4)] },
@@ -77,7 +77,7 @@
         thick(line(184, 108, 219, 114), 5), thick(line(170, 118, 170, 153), 5)] },
     { id: 'horn', name: 'Horn', cls: 'an-box', page: 'controls/lamps-and-horn', pageTitle: CONTROLS_PAGE,
       wiki: 'Vehicle_horn',
-      text: 'The middle of the wheel: press it to sound the horn.',
+      text: 'Press the centre of the steering wheel to sound the horn.',
       signal: ['horn'],
       photo: photo('horn.jpg', 'Mitsubishi_Lancer_(2008)_–_steering_wheel.jpg', 'Acgskup', 'CC BY 4.0'),
       shapes: [circle(170, 104, 16)] },
@@ -91,16 +91,16 @@
       shapes: [rect(352, 150, 16, 70, 7)] },
     { id: 'clutch', name: 'Clutch pedal', cls: 'an-box', page: 'coupling/the-friction-clutch', pageTitle: 'Clutch and torque converter',
       wiki: 'Car_controls#Manual',
-      text: 'The left pedal disconnects the engine from the wheels, to pull away and to change gear.',
+      text: 'Press the left pedal to disconnect the engine from the wheels while you change gear. As you release it, the clutch connects them again.',
       shapes: [rect(98, 186, 30, 26, 4)], photo: PEDALS },
     { id: 'brake', name: 'Brake pedal', cls: 'an-box', page: 'brakes', pageTitle: 'Brakes',
       wiki: 'Car_controls#Braking',
-      text: 'Slows the car down, harder the more you press it.',
+      text: 'Press gently to slow the car a little. Press harder for more braking.',
       signal: ['brake'],
       shapes: [rect(144, 182, 38, 30, 4)] },
     { id: 'accel', name: 'Accelerator pedal', cls: 'an-box', page: 'engine', pageTitle: 'The engine',
       wiki: 'Car_controls#Throttle_control',
-      text: 'The right pedal asks the engine for power: the further down, the harder the car speeds up.',
+      text: 'Press the right pedal to ask the engine for more power.',
       signal: ['accel'],
       shapes: [rect(204, 168, 20, 48, 4)] }
   ];
@@ -111,7 +111,7 @@
       labels: [['P', 326, 158], ['R', 326, 174], ['N', 326, 190], ['D', 326, 206]],
       parts: {
         // gearbox.md Choosing a gear: P, R, N and D
-        gear: { wiki: 'Automatic_transmission#Gear_selectors', text: 'P parks, R reverses, N disconnects the engine, D drives forward while the gearbox picks the gear. May look very different depending on the car.',
+        gear: { wiki: 'Automatic_transmission#Gear_selectors', text: 'Choose D (drive) to go forwards. The gearbox changes gears for you. R is reverse, N is neutral and P is park.',
           signal: ['gear'],
           shapes: [rect(288, 146, 26, 74, 6), circle(301, 207, 9)],
           photo: photo('selector-auto.jpg', '2023_Audi_A4_B9_Avant_Allroad_-_gear_selector_(automatic_transmission).jpg', 'Acgskup', 'CC BY 4.0') },
@@ -125,7 +125,7 @@
       parts: {
         // controls.md Choosing a gear (MANUAL): "the byte is taken exactly"
         gear: { name: 'Gear lever', page: 'gearbox-kinds/the-manual-gearbox', pageTitle: 'Kinds of gearbox', wiki: 'Gear_stick',
-          text: 'Picks the gear: first to pull away, higher gears for more speed, R to reverse; the middle is neutral.',
+          text: 'Use first gear to pull away. Move up through the gears as the car gains speed. R is reverse, and the lever rests in neutral between the rows.',
           signal: ['gear'], photo: photo('lever-manual.jpg', 'Manual_gear_stick.jpg', 'Pommeau', 'CC BY-SA 4.0'),
           shapes: [thick(path('M284 150V170H332M300 150V190M316 150V190M332 150V190'), '3;fill:none'), circle(308, 170, 8)] },
         brake: { photo: PEDALS },
@@ -137,10 +137,10 @@
   // The garbage truck (automatic) and the semis (automated manual): two pedals, no P.
   var TRUCK_CONTROLS = [
     { id: 'lights', name: 'Light switch', cls: 'an-box', page: 'controls/lamps-and-horn', pageTitle: CONTROLS_PAGE,
-      text: 'Turns the lamps on: off, clearance lamps, low beam, high beam.', signal: ['lights'],
+      text: 'Selects the clearance lights, low beam or high beam. Turn it to Off to switch the lights off.', signal: ['lights'],
       shapes: [circle(58, 92, 14), thick(line(58, 92, 58, 80), 3)] },
     { id: 'indicators', name: 'Indicator stalk', cls: 'an-link', page: 'controls/lamps-and-horn', pageTitle: CONTROLS_PAGE,
-      text: 'Pushed up or down, it blinks the right or left indicators before a turn.', signal: ['turnL', 'turnR'],
+      text: 'Move the stalk up or down to flash the indicators on one side of the vehicle.', signal: ['turnL', 'turnR'],
       shapes: [thick(line(132, 106, 92, 96), 5), rect(80, 90, 14, 10, 4)] },
     { id: 'retarder', name: 'Retarder stalk', cls: 'an-link', page: 'brakes/the-retarder', pageTitle: 'Brakes',
       // brakes.md The retarder; contract retarder: no local key
@@ -163,7 +163,7 @@
       shapes: [rect(316, 50, 16, 24, 3)] },
     { id: 'body', name: 'Body controls', cls: 'an-box', page: 'implements/on-the-trucks', pageTitle: 'Implements and the PTO',
       // contract body_cmd: Idle, Lift, Dump, Lower (garbage truck)
-      text: 'On the garbage truck: lift the bin, dump it into the hopper, lower the arm.', signal: ['body_cmd'],
+      text: 'On the garbage truck these controls lift a bin, empty it into the hopper and lower the arm.', signal: ['body_cmd'],
       shapes: [rect(340, 52, 11, 20, 2), rect(355, 52, 11, 20, 2), rect(370, 52, 11, 20, 2)] },
     { id: 'gear', name: 'Gear selector', cls: 'an-box', page: 'gearbox', pageTitle: 'Gearbox and shifting',
       // contract gear: "the trucks park on their spring brakes", P reads as N
@@ -171,7 +171,7 @@
       signal: ['gear'], shapes: [rect(316, 92, 46, 30, 4)] },
     { id: 'handbrake', name: 'Parking brake valve', cls: 'an-box', page: 'brakes/air-and-spring-brakes', pageTitle: 'Brakes',
       // brakes.md Air and spring brakes
-      text: 'A hand valve: pulled, it lets the air out and strong springs put the rear brakes on.', signal: ['handbrake'],
+      text: 'Pull the knob to let air out of the parking brake chambers. Springs then press the rear brakes on.', signal: ['handbrake'],
       shapes: [circle(392, 104, 9), rect(388, 110, 8, 14, 2)] },
     // MANUAL only: 3 lever positions x splitter x range = 12, as many as semi_spec.tres gear_ratios
     { id: 'gearLever', name: 'Gear lever', cls: 'an-box', page: 'gearbox-kinds/the-manual-gearbox', pageTitle: 'Kinds of gearbox',
@@ -179,13 +179,13 @@
       signal: ['gear'],
       shapes: [thick(path('M326 150V190M346 150V190M326 170H346'), '3;fill:none'), circle(336, 170, 8), rect(331, 160, 10, 5, 1)] },
     { id: 'clutch', name: 'Clutch pedal', cls: 'an-box', page: 'coupling/the-friction-clutch', pageTitle: 'Clutch and torque converter',
-      text: 'Disconnects the engine to pull away and to change gear; a heavy truck\'s is stiff.',
+      text: 'Pressing the pedal disconnects the engine from the gearbox. Releasing it lets the engine drive the wheels again.',
       shapes: [rect(80, 186, 30, 26, 4)] },
     { id: 'brake', name: 'Brake pedal', cls: 'an-box', page: 'brakes/air-and-spring-brakes', pageTitle: 'Brakes',
       text: 'Lets compressed air into the brakes: the truck slows harder the more you press it.', signal: ['brake'],
       shapes: [rect(132, 182, 50, 30, 4)] },
     { id: 'accel', name: 'Accelerator pedal', cls: 'an-box', page: 'engine', pageTitle: 'The engine',
-      text: 'The right pedal asks the engine for power: the further down, the harder the truck speeds up.', signal: ['accel'],
+      text: 'Press the right pedal to ask the engine for more power. On a steep climb it can take full power just to hold your speed.', signal: ['accel'],
       shapes: [rect(204, 168, 20, 48, 4)] }
   ];
 
@@ -213,13 +213,13 @@
   // tractor's governor, differentials.md The tractor's diff lock and front-wheel drive.
   var TRACTOR_CONTROLS = [
     { id: 'lights', name: 'Light switch', cls: 'an-box', page: 'controls/lamps-and-horn', pageTitle: CONTROLS_PAGE,
-      text: 'Turns the lamps on: off, clearance lamps, low beam, high beam.', signal: ['lights'],
+      text: 'Selects the clearance lights, low beam or high beam. Turn it to Off to switch the lights off.', signal: ['lights'],
       shapes: [circle(57, 72, 12), thick(line(57, 72, 57, 62), 3)] },
     { id: 'shuttle', name: 'Shuttle lever', cls: 'an-link', page: 'gearbox', pageTitle: 'Gearbox and shifting',
       text: 'Picks forward or reverse without a stop to change gear: for loader and field work, back and forth.', signal: ['gear'],
       shapes: [thick(line(122, 104, 86, 90), 5), circle(82, 88, 7)] },
     { id: 'indicators', name: 'Indicator stalk', cls: 'an-link', page: 'controls/lamps-and-horn', pageTitle: CONTROLS_PAGE,
-      text: 'Pushed up or down, it blinks the right or left indicators before a turn.', signal: ['turnL', 'turnR'],
+      text: 'Move the stalk up or down to flash the indicators on one side of the vehicle.', signal: ['turnL', 'turnR'],
       shapes: [thick(line(178, 104, 214, 94), 5), rect(212, 88, 14, 10, 4)] },
     { id: 'key', name: 'Ignition key', cls: 'an-box', page: 'controls/one-input-for-every-vehicle', pageTitle: CONTROLS_PAGE,
       text: 'Controls the power supply: ACC (Accessory) only for electronics, IGN (Ignition) or ON to include the engine.',
@@ -231,7 +231,7 @@
       shapes: [thick(circle(150, 108, 44), 6), thick(line(138, 110, 108, 116), 5),
         thick(line(162, 110, 192, 116), 5), thick(line(150, 122, 150, 152), 5)] },
     { id: 'horn', name: 'Horn', cls: 'an-box', page: 'controls/lamps-and-horn', pageTitle: CONTROLS_PAGE,
-      text: 'The middle of the wheel: press it to sound the horn.', signal: ['horn'],
+      text: 'Press the centre of the steering wheel to sound the horn.', signal: ['horn'],
       shapes: [circle(150, 108, 14)] },
     { id: 'handbrake', name: 'Parking brake', cls: 'an-box', page: 'holding', pageTitle: 'Holding still',
       text: 'Holds the parked tractor.', signal: ['handbrake'],
@@ -269,11 +269,11 @@
       shapes: [rect(64, 184, 28, 28, 4)] },
     { id: 'brake', name: 'Brake pedals', cls: 'an-box', page: 'brakes', pageTitle: 'Brakes',
       // contract brake: one value; fwd_drive_state: the pedal engages MFWD to brake the fronts
-      text: 'One pedal per rear wheel: pressed alone, one brakes that side for a tight turn; latched together on the road.',
+      text: 'Each pedal brakes one rear wheel. In a field the driver can brake the inside wheel to help turn tightly. For road travel the pedals latch together.',
       signal: ['brake'], shapes: [rect(148, 184, 22, 28, 3), rect(174, 184, 22, 28, 3)] },
     { id: 'accel', name: 'Accelerator pedal', cls: 'an-box', page: 'engine/the-tractors-governor', pageTitle: 'The engine',
       // contract hand_throttle: "the higher of the accelerator and this sets an engine speed"
-      text: 'Sets the engine speed the governor holds; the higher of it and the hand throttle wins.', signal: ['accel'],
+      text: 'Press the pedal to raise the engine speed above the hand throttle setting. When you lift your foot, the hand throttle setting takes over again.', signal: ['accel'],
       shapes: [rect(222, 172, 16, 44, 4)] }
   ];
   // Photos (img/cockpit/tractor-*) and Wikipedia articles. Commons has few free photos of tractor

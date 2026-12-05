@@ -27,7 +27,12 @@ Real vehicles pass messages between their parts over a wiring network called a
 [CAN bus](glossary.md#can-bus). The engine reports its speed, the brakes report their
 temperature, etc. This data is then used by other components (for example, to display the vehicle speed on the dashboard).
 
-The simulator talks to a second program, [sloppyCAN](https://github.com/leaukojo/sloppycan), a CAN bus
-simulator and analysis tool that also runs in a web browser. Carlito sends sloppyCAN the same kind
-of messages, called [signals](glossary.md#signal), and sloppyCAN turns most of them into CAN
-traffic you can observe and interact with. sloppyCAN can also send commands back, such as "press the accelerator".
+Carlito exchanges named values, or signals, with sloppyCAN through a browser bridge. sloppyCAN
+encodes many of those values in CAN frames that you can observe on its bus. In the other
+direction, it decodes bus traffic into commands such as an accelerator request. [sloppyCAN](https://github.com/leaukojo/sloppycan)
+
+For example, a tractor reports both rear-wheel speed and speed over the ground. If its wheels
+are turning at the equivalent of 10 km/h while the tractor moves at 8 km/h, the driving slip
+is (10 − 8) / 10 = 20%. A bus listener can calculate that from the two speed readings.
+The browser bridge also supplies `wheel_slip` directly, so a learner can see the value in
+sloppyCAN without finding a separate slip frame in the trace. [Tractor signals](tractor.md#what-you-see-in-sloppycan)

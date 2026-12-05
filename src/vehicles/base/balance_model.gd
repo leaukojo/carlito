@@ -1,16 +1,7 @@
 class_name BalanceModel
 extends RefCounted
-## A two-axle body's steady-state handling balance as pure arithmetic over its spec, which
-## `tools/gen_kenney_vehicles.gd` reports and `measure_vehicles` prints beside its step and corner
-## readings. RayWheel pushes at the patch, so the roll centre is the ground: an axle's roll stiffness
-## is `(k / 2 + bar) * t^2` and every newton of transfer goes through it, except on a swinging
-## front axle inside its stop (`_roll_state`). Below the grip curve's peak, on a curve that rises
-## straight to it as the shipped ones do, a wheel's side force is exactly its cornering stiffness
-## times its slip. The angular damping's yaw
-## moment `I * c * r` is a term of its own, and so are roll and compliance steer, angles and not
-## grips. `limit` is free-rolling at zero steer; the corner pass, steered and driven, has its own
-## steady turn (`corner`, `corner_limit`). Derivation and calibration: `docs/handling.md` § Balance.
-## The model is a plain Dictionary (`axles`), so a what-if edits it.
+## Predicts steady-state handling from a two-axle spec. Use `limit` for the free-rolling,
+## zero-steer case and `corner_limit` to predict the driven, steered limit (`docs/handling.md` § Balance).
 
 const G := BrakeSizing.G
 ## The g a swinging front axle's LLTD is read at (`lltd`): elastic, every wheel down.

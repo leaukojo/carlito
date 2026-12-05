@@ -28,22 +28,20 @@ says meanwhile. Newest last.
   semis (and their trailers) only.
 - **Guide meanwhile:** the teaching pages describe roll stability for trucks in general.
 
-### 3. Why does the `suv` have no cornering-load shape?
-
-- **Code:** `tools/gen_kenney_vehicles.gd` sets `cornering_peak_load` 0.0 on the `suv` on purpose
-  (so its sideways peak does not move with load), while the `suv-luxury` has 2.56. No comment or
-  doc gives a reason.
-- **Docs:** `slip.md`'s simplification list gives the load shape to the cars, the vans, the rigid
-  trucks and the tractor, without an exception for the `suv`.
-- **Guide meanwhile:** `simulation.md` names the `suv` as an exception; `slip.md` is unchanged.
-
-### 4. Should the truck's air stop charging at working pressure?
+### 3. Should the truck's air stop charging at working pressure?
 
 - **Code:** the compressor adds 0.45 bar a second per tank while the engine runs, up to the
   signal's 12-bar maximum (`TruckTelemetry.AIR_MAX_BAR`); a truck starts at 7 bar. There is no
   governor that stops the compressor at a working pressure, as a real truck's does.
 - **Guide meanwhile:** the auxiliary page describes the tanks filling and emptying, without a
   cut-out pressure.
+
+### 4. Does a gear command alone take over driving?
+
+The runtime guide lists accelerator, brake and steering as the inputs that transfer driving
+to sloppyCAN. Gear sets direction once the bridge drives. To check whether gear alone also
+transfers control, send fresh gear-only messages in the sandbox and try steering locally.
+The controls page lists the three inputs both accounts agree on.
 
 ## Ideas
 
@@ -52,7 +50,7 @@ says meanwhile. Newest last.
 A scenario of [Forces on a vehicle](forces.md) could have a button that opens it in the simulator,
 with the same vehicle, speed, slope, ground, wind and driver aids. Each scenario already has an id,
 and the simulator can already open a level and a vehicle from its web address
-(`?level=<id>&vehicle=<family>`), so the missing part is the rest of the settings.
+(`?level=<id>&vehicle=<variant>`), so the missing part is the rest of the settings.
 
 ### Scenarios that the forces diagram cannot show yet
 

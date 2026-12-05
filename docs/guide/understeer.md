@@ -15,7 +15,8 @@ A car cannot be pushed round a bend by anything except its tyres, and a tyre can
 hard. So what happens when the bend asks for more than they have, and does the car slide at the
 front or at the back?
 
-In a turn, the front and rear tyres all push sideways on the road, toward the inside of the turn.
+In a turn, the front and rear tyres push sideways on the road, toward the outside of the turn.
+The road pushes back on the tyres toward the inside, turning the car.
 Each tyre does this by running at a small angle to the way it is pointing, called the
 [slip angle](slip.md#slip-angle-across-the-wheel). When the turn is tighter or the speed higher,
 the tyres must push harder, because the sideways push needed grows with the square of the speed
@@ -38,6 +39,9 @@ quarter of the sideways push.
 That is why road cars are usually built to understeer. Oversteer is harder: slowing down
 suddenly can make it worse (see below), and the right reaction, steering into the slide, is not
 the natural one.
+
+Try the [understeer example](forces.md#example-understeer) and reduce the speed by half. The same bend
+now takes only a quarter of the sideways force.
 
 ![Seen from above, three paths leave the same start and turn right. A dashed line is the turn the driver asked for. A wider blue line, understeer, runs outside it. A tighter orange line, oversteer, runs inside it, with the car turned further into the turn than its path.](img/understeer.svg "Understeer and oversteer, against the turn asked for.")
 

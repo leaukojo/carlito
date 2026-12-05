@@ -3,6 +3,33 @@
 <p class="lead">This page shows the parts the simulator models in a tractor, what each one does,
 and the signals it shares with sloppyCAN.</p>
 
+## The controls
+
+<!-- widgets/cockpit.js: its data block cites the signals behind every control -->
+<div class="widget an-widget" data-widget="cockpit" data-family="tractor"></div>
+
+<div class="widget-limits" hidden>
+
+The simulator has no clutch pedal (the powershift tractor works its clutch itself, and the CVT
+needs none) and no range lever. It always brakes both rear wheels together, and the powershift
+tractor's hill hold uses those brakes (a real one holds inside its gearbox). The key and the
+indicators are only worked by sloppyCAN (when driving locally, the key stays at Ignition).
+<!-- tractor-kenney_spec.tres coupling CLUTCH, worked by the simulator, hill_hold 2; contract brake: one value; InputRouter: "local input is always Ignition", turnL / turnR have no local source -->
+
+</div>
+
+Tractor controls and transmissions vary between models.
+
+<figure>
+<img src="img/cockpit/white-tractor-cab.jpg" alt="View through the windscreen of a White tractor, with the steering wheel and instrument panel in the foreground.">
+<figcaption>The view from a White 2-155 tractor cab. Photo: The Wicked Twisted Road, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:White_2-155_cab.jpg">Wikimedia Commons</a>.</figcaption>
+</figure>
+
+## Under the bodywork
+
+Select the gearbox on each tractor to compare them. Both can lift a tool on the rear hitch and drive it
+through the PTO shaft.
+
 <!-- widgets/anatomy.js: its data block cites the spec or code behind every part and layout -->
 <div class="widget an-widget" data-widget="anatomy" data-family="tractor"></div>
 
@@ -24,24 +51,12 @@ travel only when something on the bus asks for them.
 
 </div>
 
-## The controls
-
-<!-- widgets/cockpit.js: its data block cites the signals behind every control -->
-<div class="widget an-widget" data-widget="cockpit" data-family="tractor"></div>
-
-<div class="widget-limits" hidden>
-
-The simulator has no clutch pedal (the powershift tractor works its clutch itself, and the CVT
-needs none) and no range lever. It always brakes both rear wheels together, and the powershift
-tractor's hill hold uses those brakes (a real one holds inside its gearbox). The key and the
-indicators are only worked by sloppyCAN (when driving locally, the key stays at Ignition).
-<!-- tractor-kenney_spec.tres coupling CLUTCH, worked by the simulator, hill_hold 2; contract brake: one value; InputRouter: "local input is always Ignition", turnL / turnR have no local source -->
-
-</div>
-
 ## The family
 
-Carlito features two 7-tonne farm tractors, with a different gearbox for each. Both are governed to 40 km/h, and neither has ABS, traction or stability control; instead, they feature a diff lock and front-wheel drive as their traction aids.
+Both farm tractors weigh about seven tonnes and have a top speed of 40 km/h. One changes between 16
+gears. The other can vary its gear ratio smoothly. In soft soil the driver can engage front-wheel drive
+or lock the rear wheels together so they turn at the same speed. Neither tractor has anti-lock brakes,
+traction control or stability control.
 <!-- tractor-kenney_spec.tres, tractor-cvt_spec.tres: mass 7000, speed_limit_kmh 40; TRACTOR_BASE: "No TC either: MFWD and the diff lock are a tractor's traction aids"; VehicleCatalog.next_in_family (V); ImplementCatalog.IMPLEMENTS -->
 
 The following implements are available:
@@ -67,10 +82,13 @@ The tractors can also drive without an implement.
 
 ## What you see in sloppyCAN
 
+With a powered tool attached, compare `pto` (the switch you operate) with `pto_rpm` (how fast the shaft
+is turning).
+
 | Signal | Direction | Unit | What it shows |
 | --- | --- | --- | --- |
 | `hand_throttle` | in | % | Sets an engine speed between idle (0) and the top of the range (100). |
-| `engine_load` | out | % | Torque given over the most it can give. A plough or PTO raises it (Truck and tractor). |
+| `engine_load` | out | % | How much of the available engine torque is in use. Lower a plough into the soil and watch this rise. |
 | `engine_hours` | out | h | The engine's running time (Truck and tractor). |
 | `gear_ratio` | out | ratio | The engaged gear's ratio, without the final drive. On the CVT it moves smoothly. 0 in N or P (Truck and tractor). |
 | `axle_load` | out | kg | The weight on the rear axle, read off its springs (Truck and tractor). |
@@ -84,7 +102,7 @@ The tractors can also drive without an implement.
 | `guidance_curvature` | in | 1/km | Auto-steer: one over the turn radius, −127 to +127, negative curving left. While present it replaces `steer`. |
 | `hitch_pos` | in | % | Where to put the hitch, 0 lowered, 100 raised. |
 | `hitch_pos_actual` | out | % | Where the hitch is, as it moves towards the request. |
-| `draft_force` | out | % | The draft, as a share of the plough's rated draft. A real force, reported. |
+| `draft_force` | out | % | How hard the soil pulls back on the tool, as a percentage of the rated pull. |
 | `pto` | in | flag | Engage the PTO (Truck and tractor). |
 | `pto_state` | out | flag | The PTO is engaged and the engine is running (Truck and tractor). |
 | `pto_mode` | in | enum | 540 or 1000. |

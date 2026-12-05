@@ -124,8 +124,9 @@ when it corners too fast (see
 
 ## Wheel lift and rollover
 
-If a vehicle corners hard enough, the inside wheels carry no weight and lift off the road. A
-little more and it rolls over.
+If a vehicle corners hard enough, the inside wheels carry no weight and lift off the road. It can
+settle back onto them as the turn eases. If it keeps tipping until its centre of mass passes beyond
+the supporting wheels, gravity pulls it over.
 
 Whether a vehicle slides or tips first depends on how its grip compares with its shape. A low,
 wide car runs out of grip and slides long before it could tip, but a tall, narrow vehicle can

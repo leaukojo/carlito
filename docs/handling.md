@@ -167,17 +167,19 @@ the cornering force needs.
 
 ## Balance
 
-Tyre load laws (`load_sensitivity`, `cornering_peak_load`: `GroundDriveSpec`
-comments), the bar split's LLTD and roll steer set the balance. The laws read a reference load
-fixed at spawn (`RayWheel.reference_load`: the even corner share, a trailer's its bogie's), so a
-hopper, an implement or a kingpin moves the tyre down its law. `BalanceModel` predicts K, LLTD,
-roll and the limit margin (rear capacity over front, less 1; + = front first), printed as `pred`.
-Its springs carry `m a h + m g h phi` (`BalanceModel._roll_state`): ~9 % more roll than the side
-force alone. Roll-steer angles read their `pred` within ~2 % at held steps below the limit; the
-corner pass's roll pred, within 0.2 deg (`suv-luxury` 0.4 over). A held step is read once its tail
-settles: K reads the corner model's turn (its g, speed rate, each patch's arm about the rolled COM)
-to 0.02 deg/g at 10 % of lock, the higher locks below the limit up to 0.08 under. The linear K
-(`understeer_gradient`) runs 0.16-0.31 under: no fore-aft forces across the track, no diffs.
+Axle roll stiffness is `(spring_rate / 2 + bar) * track^2`. The roll axis is at ground level
+except at a free swinging front axle, where it passes through the pivot. Below peak grip the
+shipped curves give side force = cornering stiffness × slip. Yaw damping adds its own moment.
+
+Tyre load laws, bar split and roll steer set the balance. `RayWheel.reference_load` fixes the
+even corner load at spawn (bogie load for trailers), so hitch and hopper loads move the tyre
+along its curve. `BalanceModel` reports K, LLTD, roll and limit margin (rear/front capacity
+minus one, positive for front-first). The springs carry `m a h + m g h phi`, giving ~9 % more
+roll than side force alone. Below the limit, measured roll steer is within ~2 % of prediction
+and corner roll within 0.2 deg (`suv-luxury` 0.4 over). At settled steps the corner model uses
+measured g, speed rate and patch arms about the rolled COM. K agrees within 0.02 deg/g at
+10 % lock and reads up to 0.08 under at higher sub-limit locks. Linear K (`understeer_gradient`)
+reads 0.16–0.31 under because it omits diffs and fore-aft forces across the track.
 Sources (`c = PKY2 * Fz0 / ref`, `s` = mu lost per doubling): passenger 205/60R15 (Pacejka 2nd
 ed. Table A3.1: PKY2 2.13, Fz0 4 kN, 15 %) -> `CAR_BASE` c 2.56, s 0.10; van 185/80R14 (projectchrono `mf_185_80R14.tir`: 1.39, 3.8 kN,
 19 %) -> c 1.92 (estimate), s 0.08; truck 315/80R22.5 (projectchrono `CityBus_Pac02Tire.tir`:

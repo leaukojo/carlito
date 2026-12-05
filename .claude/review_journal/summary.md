@@ -30,6 +30,34 @@ bodies are left to each unit's review.
   (untested, maybe dead) and reword the one test comment that describes `crank_forward`.
   [high, plan, Opus]
 
+- **Paired contract check (unit 9).** Exercise matching, stale and missing sloppyCAN copies.
+  Make `--check` read-only and distinguish a skipped local check from a verified match.
+  Review how to verify the exact two release revisions before promotion. See `docs/deploying.md`. [high, plan, Opus]
+- **Gear-only bridge input (unit 8).** Send fresh gear-only messages while steering locally in
+  the sandbox. Compare an accelerator message and an expired message. Pin who drives in the
+  arbitration tests and reconcile `docs/systems.md` with `docs/guide/open_questions.md`. [medium, auto, Sonnet]
+- **Phone performance baseline (needs a phone and the deployed dev build).** Follow
+  `docs/deploying.md` § Checking the phone frame-rate target. Record the slowest reproducible
+  view against the 60 fps goal and report first-swap and first-night pauses separately. [medium, auto, Sonnet]
+- **First CAN challenge (units 9 and 12).** Follow the README's hardware-free Start Up exercise
+  from a fresh sloppyCAN Demo session. Trace a drive command through the bridge, observe the
+  telemetry on return and verify the solver reports a pass. Record any broken step. [medium, auto, Sonnet]
+- **Tipper command (unit 6).** Trace the tipper's use of the refuse body's `body_cmd` through
+  Carlito and sloppyCAN. Use the truck tipper entry in `docs/TODO.md` to assess a dedicated
+  command and how existing exercises would behave across the change. [high, plan, Opus]
+- **RAMN manual gear range (unit 9).** Check which exercises require an explicitly selected
+  gear above D6. Document the hardware limit where it matters and use the RAMN entry in
+  `docs/TODO.md` for the firmware follow-up and older-Carlito compatibility check. [medium, auto, Sonnet]
+- **Review selection (unit 22).** Use a ready item whose tagged model is unavailable to check
+  when the queue stalls. Propose a selection rule based on product risk and prerequisites
+  that preserves explicit dependencies and requested pauses. [medium, plan, Opus]
+- **Documentation measurements (unit 18).** Reproduce the docs check counting the 60 fps goal
+  and its frame-time equivalent as measured outputs. Check that a stated target passes while
+  a duplicated measured figure is still reported. [medium, auto, Sonnet]
+- **Sedan braking in the Forces widget (unit 21).** Compare the rear axle load at full pedal
+  with the recorded simulator stop. Check the widget's front tyre load sensitivity, then replay
+  its examples and verify the force sums as described in `docs/TODO.md`. [high, plan, Opus]
+
 ## Please verify (user, by driving)
 
 - An AWD car (`suv`) on a steep grade: let it roll back, then select P. It stops within a few cm

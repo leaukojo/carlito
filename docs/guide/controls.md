@@ -80,14 +80,15 @@ When sloppyCAN drives, it sends the [gear byte](glossary.md#gear-byte):
 
 ## Who drives: local or sloppyCAN
 
-When sloppyCAN is connected and sending fresh driving controls (accelerator, brake, steering or
-gear), it drives, and the keyboard, touch screen and gamepad are set aside for driving. When it is
-connected but sends no driving controls, the local controls drive, and sloppyCAN still sets the
-things it is sending, such as the lights.
+Outside a challenge, fresh accelerator, brake or steering commands from sloppyCAN give it
+control of driving. With an accessory-only connection, the keyboard, touch screen or gamepad
+still drives. The local driver keeps the headlights, brake lamps and horn while sloppyCAN
+can operate equipment such as the tractor's hitch. When messages go stale, local controls
+take over the vehicle.
 <!-- InputRouter._physics_process: "A fresh bridge carrying a driving control drives outright. A fresh bridge carrying none ... hands the driving group to local input"; blend_local_driving -->
 
-Signals that sloppyCAN does not send fall back to a safe resting value (lights off, hitch raised,
-PTO off, etc.).
+For controls that sloppyCAN owns, a missing command gives the control its resting value.
+For example, the hitch defaults to raised and the PTO to off.
 <!-- docs/systems.md: "Absent bridge keys fall to rest state (lamps off, hitch raised, PTO off, 540, open diff, 2WD, SCV shut, flaps up, disarmed, doors shut, LEDs black, body Idle)" -->
 
 ### Challenges
@@ -100,11 +101,11 @@ on.
 
 ## Lamps and horn
 
-The lights have four states: off, clearance lamps, low beam and high beam. The brake lamps follow
-the foot brake. Once sloppyCAN is connected it is the only authority on the lamps: the simulator
-shows what it sends, turn signals included, exactly as sent, and never blinks a lamp on its own
-timer. The horn can be sounded locally or with sloppyCAN's `horn`.
-<!-- contract lights "sloppyCAN is the sole authority on lamp state", turnL "mirror verbatim, never add a local blink timer"; InputRouter: "Local rear STOP follows the foot brake; sloppyCAN owns it once the bridge is live" -->
+The headlights have four states, from off through clearance lamps, low beam and high beam.
+While driving locally, pressing the foot brake lights the brake lamps. When sloppyCAN drives,
+it sends the lamp states, including each flash of a turn signal. It can sound the horn with
+`horn`.
+<!-- docs/systems.md, Input pipeline: blend_local_driving includes STOP lamp, lights and horn. -->
 
 ## The dashboard and the debug overlay
 
@@ -165,7 +166,7 @@ apply while it drives.
 | `gear` | in | enum | The gear byte. |
 | `lights`, `turnL`, `turnR`, `brakeLamp` | in | enum, flag | The lamps, shown as sent. |
 | `horn` | in | flag | Sounds on a rising edge. |
-| `throttle` | out | % | The throttle as applied, signed by direction. |
+| `throttle` | out | % | The pedal request after input arbitration. The governor and limiter can still cut fuel while this reads 100%. |
 | `steer` | out | % | The steering as applied, after the steering rate. |
 | `status` | out | bitfield | Bit 0 ignition, bit 5 handbrake, bit 6 headlights on. |
 <!-- contract/carlito_contract.json: accel, brake, steer (in), handbrake, key, gear, lights, turnL, turnR, brakeLamp, horn ("honk on rising edge"), throttle, steer (out), status bits 0, 5, 6 -->

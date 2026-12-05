@@ -88,8 +88,8 @@ node tools/godot_run.mjs -- --headless --path . res://tools/bake_levels.tscn   #
 powershell -ExecutionPolicy Bypass -File tools/preflight.ps1         # "am I safe to push?": most CI gates
 ```
 
-- **Judge a headless run by its output, never its exit code.** Clean leftovers: `ERROR: N
-  resources still in use at exit`, and ~130 leaked ObjectDB instances after an island level.
+- For gdUnit4, check the suite summary and the runner's exit status. For import, bake and smoke
+  runs, use `tools/godot_verdict.mjs` and check the expected completion markers (`docs/deploying.md`).
 - `--headless --script` runs only `extends SceneTree` scripts and cannot compile autoload
   identifiers: anything loading a vehicle or level scene is a game-mode tool scene.
 - A fresh worktree has no `.baked.scn`: bake before trusting a test there.

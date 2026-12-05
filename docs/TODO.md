@@ -39,7 +39,7 @@ Raise it to 0x18, then check the joystick step and top clamp (`ramn_sensors.c`),
 Flash it only after Carlito's gear contract is on stable: an older Carlito reads a manual-mode
 drive byte past 6 as N (`Drivetrain.normalize_byte`).
 
-## ISOBUS: trailer ISO 11992 frames from the standard (sloppyCAN side)
+## Truck trailer bus (ISO 11992-2, sloppyCAN side)
 
 ISO 11992-2 is paywalled, so EBS21 (PGN 768) and EBS22 (PGN 65220) come from secondary sources
 only, and the trailer's axle load and brake demand aren't sent: no open source gives their scaling.

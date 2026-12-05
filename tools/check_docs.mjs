@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Fails on doc references that no longer resolve. Scans every CLAUDE.md, docs/**/*.md and the
+// Fails on doc references that no longer resolve. Scans project AGENTS.md and CLAUDE.md files, docs/**/*.md and the
 // `##` doc comments of project GDScript. Inside backticks (and markdown links):
 //   - a repo path that does not exist (doc-relative, then repo-relative, then as a path suffix);
 //   - a cited `test_*` that no test defines;
@@ -39,7 +39,7 @@ for (const raw of read('tools/docs_allow.txt').split('\n')) {
 // The project-wide CLAUDE.md. Claude Code reads it from .claude/, which keeps the repo root short.
 const ROOT_CLAUDE = '.claude/CLAUDE.md';
 const SCAN_GD = /^(src|kit|tools|tests|addons\/carlito_kit)\//;
-const docs = files.filter((f) => /(^|\/)CLAUDE\.md$/.test(f) && !f.startsWith('addons/gdUnit4/')
+const docs = files.filter((f) => /(^|\/)(AGENTS|CLAUDE)\.md$/.test(f) && !f.startsWith('addons/gdUnit4/')
   || /^docs\/.*\.md$/.test(f));
 const gdFiles = files.filter((f) => f.endsWith('.gd') && SCAN_GD.test(f));
 const codeFiles = files.filter((f) => /\.(gd|tscn|tres|cfg|godot)$/.test(f));
