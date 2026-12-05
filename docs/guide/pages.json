@@ -14,6 +14,7 @@
     { "file": "resistance.md", "title": "Air and rolling resistance", "group": "Tyres and handling" },
     { "file": "conditions.md", "title": "Wind and conditions", "group": "Weather" },
     { "file": "engine.md", "title": "The engine", "group": "Engine and driveline" },
+    { "file": "electric-and-hybrid.md", "title": "Electric and hybrid vehicles", "group": "Engine and driveline" },
     { "file": "coupling.md", "title": "Clutch and torque converter", "group": "Engine and driveline" },
     { "file": "gearbox.md", "title": "Gearbox and shifting", "group": "Engine and driveline" },
     { "file": "gearbox-kinds.md", "title": "Kinds of gearbox", "group": "Engine and driveline" },

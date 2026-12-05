@@ -218,6 +218,7 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .page .figure-row figure { flex: 1 1 14rem; margin: 0; }
 .page .figure-row figure img { max-height: 14rem; }
 .page figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.4rem; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.page .photo-enlarge { display: block; width: fit-content; max-width: 100%; border-radius: 0.55rem; cursor: zoom-in; }
 
 /* ---- template blocks ---- */
 .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0 1.4rem; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -271,6 +272,45 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .widget select { min-width: 0; max-width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 5px; padding: 0.2rem 0.3rem; }
 .widget .w-readout { margin-top: 0.75rem; padding: 0.6rem 0.75rem; background: var(--code-bg); border-radius: 6px; font-variant-numeric: tabular-nums; }
 .widget .w-readout strong { font-weight: 650; }
+.engine-mode-picker { display: flex; gap: 0.4rem; }
+.engine-mode-picker button, .widget .engine-key {
+  padding: 0.35rem 0.8rem; font: inherit; border: 1px solid var(--rule);
+  border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer;
+}
+.engine-mode-picker button:hover, .widget .engine-key:not(:disabled):hover { border-color: var(--accent); }
+.engine-mode-picker button[aria-pressed="true"] {
+  border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 650;
+}
+.widget .engine-key:disabled { opacity: 0.5; cursor: default; }
+.engine-speed-demo { max-width: 34rem; margin-inline: auto; }
+.widget .engine-speed-demo .w-controls { grid-template-columns: auto minmax(0, 1fr) 3rem; }
+.widget .engine-speed-demo output { min-width: 0; }
+.engine-speed-demo svg { margin-top: 0.75rem; }
+.widget .engine-readout { display: grid; grid-template-columns: minmax(0, 1fr) 4ch; gap: 0.6rem; }
+.engine-angle { text-align: end; font-weight: 650; }
+/* Overlap the captions so the tallest one reserves space at every width. */
+.engine-stroke { display: grid; }
+.engine-stroke > * { grid-area: 1 / 1; }
+.engine-stroke > [aria-hidden="true"] { visibility: hidden; }
+.widget .engine-diagram { max-width: 34rem; margin: 0.6rem auto 0; }
+.engine-diagram [data-engine-part] { cursor: pointer; }
+.engine-part-labels text { text-decoration: underline dotted; text-underline-offset: 0.18em; }
+.engine-part-labels .engine-part-active { fill: var(--fig-blue); }
+.engine-cutaway { position: relative; }
+.engine-part-tooltip {
+  position: absolute; z-index: 5; width: min(18rem, calc(100vw - 1rem));
+  padding: 0.55rem 0.7rem; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--accent); border-radius: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+.widget .engine-bank { margin-top: 1rem; }
+.engine-timing { padding: 0.75rem; margin-top: 1rem; border-radius: 6px; background: var(--code-bg); }
+.engine-timing .w-controls { margin-top: 0; }
+.engine-timing dl {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem;
+  margin: 0.65rem 0 0; padding-top: 0.65rem; border-top: 1px solid var(--rule);
+}
+.engine-timing dt { color: var(--muted); }
+.engine-timing dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
 @media (max-width: 480px) {
   .page h1 .anchor { display: none; }
   .widget .w-controls { gap: 0.4rem 0.3rem; }

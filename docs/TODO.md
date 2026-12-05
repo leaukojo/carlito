@@ -22,6 +22,12 @@ are in `%TEMP%/carlito-gles3-471/`.
 A TRACTOR-fit `TyreCatalog` class beside `ag_lug.tres` (the picker shows from two): better on
 asphalt/gravel, worse in field/mud; factors estimated (`docs/vehicles.md` § Tyres and surfaces).
 
+## Tractor: moving off with the hand throttle
+The powershift tractor waits for the foot pedal to move off even when the hand throttle is set
+and a gear is selected. The [New Holland geared tractor procedure](https://manualzz.com/doc/54221377/new-holland-boomer-41--boomer-47-operator-s-manual)
+allows the operator to set the hand throttle and then engage the clutch to move. Check how to
+model that drive engagement for the powershift tractor. Review the CVT’s travel control separately.
+
 ## Truck: the tipper trailer's own bridge command
 Over the bridge, a semi's tipper borrows the refuse body's `body_cmd` (Lift/Dump raise, contract
 v69; `semi.gd`'s spool). Better design: a truck `tip_cmd` "in" signal (Lower / Hold / Raise, a

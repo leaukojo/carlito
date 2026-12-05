@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 348" width="420" height="348">
+<title>How a piston turns the crankshaft</title>
+<desc>One petrol cylinder is cut open. Two valves and a spark plug sit above the hot gas.
+The gas pushes the piston down. A connecting rod links the piston to the offset crankshaft pin.
+A flywheel is fixed to the right end of the crankshaft.</desc>
+<style>
+.eng-bg { fill: var(--fig-fill, #f3f1ec); }
+.eng-metal { fill: var(--fig-grid, #e3e0d8); stroke: var(--fig-ink, #1c1c1f); stroke-width: 2; }
+.eng-blue { fill: var(--fig-blue, #1d5ca8); }
+.eng-orange { fill: var(--fig-orange, #c45a12); }
+.eng-hot { fill: var(--fig-orange, #c45a12); fill-opacity: .17; }
+.eng-line { fill: none; stroke: var(--fig-ink, #1c1c1f); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.eng-leader { fill: none; stroke: var(--fig-muted, #6b6b75); stroke-width: 1.3; }
+.eng-label { fill: var(--fig-ink, #1c1c1f); font: 600 16px system-ui, sans-serif; }
+.eng-motion { fill: none; stroke: var(--fig-orange, #c45a12); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-color-scheme: dark) {
+  .eng-bg { fill: var(--fig-fill, #22242a); }
+  .eng-metal { fill: var(--fig-grid, #30323a); stroke: var(--fig-ink, #e9e7e2); }
+  .eng-blue { fill: var(--fig-blue, #8ab6ff); }
+  .eng-orange, .eng-hot { fill: var(--fig-orange, #f0a060); }
+  .eng-line { stroke: var(--fig-ink, #e9e7e2); }
+  .eng-leader { stroke: var(--fig-muted, #a6a6b0); }
+  .eng-label { fill: var(--fig-ink, #e9e7e2); }
+  .eng-motion { stroke: var(--fig-orange, #f0a060); }
+}
+</style>
+
+<rect class="eng-bg" width="420" height="348" rx="16"/>
+
+<!-- Cylinder head and cut walls -->
+<path class="eng-metal" d="M129 193V61H257V193H245V81H141V193Z"/>
+<path class="eng-hot" d="M142 82H244V137H142Z"/>
+
+<!-- Closed valves and spark plug -->
+<path class="eng-line" d="M153 51l12 28m-9 4 18-8m59-24-12 28m-9-4 18 8"/>
+<path class="eng-metal" d="M189 45h8v17h3v8h-4v13h-6V70h-4v-8h3Z"/>
+<path class="eng-orange" d="m193 86-7 12h6l-2 9 9-13h-6l3-8Z"/>
+<path class="eng-motion" d="M193 111v18m-6-6 6 6 6-6"/>
+
+<!-- Flywheel rim and face -->
+<path class="eng-metal" d="M295 218h12a19 52 0 0 1 0 104h-12a19 52 0 0 1 0-104Z"/>
+<ellipse class="eng-metal" cx="295" cy="270" rx="19" ry="52"/>
+<ellipse class="eng-line" cx="295" cy="270" rx="13" ry="43"/>
+
+<!-- Crankshaft with its pin above the main turning axis in this view -->
+<path class="eng-blue" d="M119 263h47l-7-29a9 9 0 0 1 9-11h53a9 9 0 0 1 9 7l8 33h58v14h-65a9 9 0 0 1-9-7l-8-33h-39l7 29a9 9 0 0 1-9 11h-54Z"/>
+
+<!-- Connecting rod and piston -->
+<path class="eng-metal" d="M185 158h13l12 65a14 14 0 1 1-20 2Z"/>
+<circle class="eng-blue" cx="200" cy="232" r="6"/>
+<path class="eng-metal" d="M145 137h96v36h-24l-8 9h-32l-8-9h-24Z"/>
+<path class="eng-line" d="M145 145h96m-96 8h96"/>
+<circle class="eng-line" cx="193" cy="166" r="7"/>
+
+<!-- Rotation at the flywheel end -->
+<path class="eng-motion" d="M325 227q25 41 1 77m0-10v10l10-3"/>
+
+<!-- Labels and their leader lines -->
+<g class="eng-leader">
+  <path d="M80 49h64l12 14"/>
+  <path d="M199 51h52l14-11h13"/>
+  <path d="M91 103h38"/>
+  <path d="M96 158h48"/>
+  <path d="M207 205h57"/>
+  <path d="M110 306h17l20-32"/>
+  <path d="M315 315l15 13h12"/>
+</g>
+<g class="eng-label">
+  <text x="24" y="54">Valves</text>
+  <text x="283" y="45">Spark plug</text>
+  <text x="24" y="108">Cylinder</text>
+  <text x="24" y="163">Piston</text>
+  <text x="269" y="201">Connecting<tspan x="269" dy="18">rod</tspan></text>
+  <text x="24" y="312">Crankshaft</text>
+  <text x="24" y="330">(main shaft)</text>
+  <text x="345" y="333">Flywheel</text>
+</g>
+</svg>

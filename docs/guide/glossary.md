@@ -70,7 +70,7 @@ A way of controlling a diesel engine in which the pedal (or the hand throttle) c
 speed, and the engine adds or takes away fuel to hold that speed as the load changes. Tractors
 work this way.
 
-Under load the speed sags a little, by a few percent, which is called [droop](#droop).
+With a droop governor, the speed settles a little lower as the load rises. See [droop](#droop).
 
 ### Alternator
 The small generator the engine turns, through a belt, to charge the battery and power the
@@ -353,8 +353,9 @@ Everything between the engine and the wheels: the clutch or converter, the gearb
 differentials and the shafts.
 
 ### Droop
-How much a governed engine's speed falls below its setting under full load, as a share of the
-setting. On a tractor it is a few percent.
+The steady drop in engine speed as more load is applied. It can happen even when the engine
+has torque to spare. A governor’s droop percentage describes the speed difference between
+no load and full load.
 
 ### Dual-clutch gearbox
 Two gearboxes in one case, one for the odd gears and one for the even gears, each with its own
@@ -370,7 +371,7 @@ The slowing force of the engine when the driver lifts off the accelerator in gea
 the engine, and its friction (and, on a petrol engine, sucking air past the closed throttle) holds
 them back.
 
-See [The engine](engine.md#friction-and-engine-braking).
+See [The engine](engine.md#engine-braking).
 
 ### Engine load
 How hard the engine is working. It is the torque the engine is giving, as a percentage of the most
@@ -424,8 +425,9 @@ The number sloppyCAN uses to choose a gear. 0 is neutral, 1 to 24 are the drive 
 and 255 is reverse.
 
 ### Governor
-A control that limits a speed by cutting the fuel. A road-speed governor (on trucks and many vans)
-fades the fuel as the vehicle nears its set speed; an engine governor holds an engine speed.
+A control that responds to speed. An engine governor adds or takes away fuel to keep the engine
+near a set RPM. A road-speed governor, used on trucks and many vans, reduces drive as the
+vehicle nears its set speed.
 
 See [all-speed governor](#all-speed-governor) and
 [The engine](engine.md#limits-the-rev-limiter-and-the-speed-governor).
@@ -660,7 +662,7 @@ See [Holding still](holding.md#the-park-pawl).
 The rule that turns the accelerator's position into an amount of fuel, a torque request or an
 engine speed. Petrol cars, diesel trucks and tractors often use different rules.
 
-See [The engine](engine.md#the-throttle-and-the-pedal-map).
+See [What the accelerator asks for](engine.md#what-the-accelerator-asks-for).
 
 ### Pitch
 The nose of a vehicle tipping up or down. A car pitches forward when it brakes.
@@ -705,8 +707,8 @@ stay cool on long descents. It is weak at low speed, so it cannot stop the truck
 Many trucks have one (`retarder`, `retarder_state`). See [Brakes](brakes.md#the-retarder).
 
 ### Rev limiter
-A control that cuts the fuel when the engine reaches its redline, so its moving parts are not
-pulled hard enough to break.
+A control that reduces engine drive at redline to protect the moving parts. The wheels can
+still force the engine past redline in a low gear.
 
 ### Ride frequency
 How many times a second a vehicle's body bounces up and down on its springs after a bump. Softer
@@ -924,6 +926,12 @@ See [ISO 11992](#iso-11992).
 The thick outer layer of rubber that touches the road, moulded into blocks separated by grooves.
 
 See [Tyres and grip](tyres.md#the-contact-patch).
+
+### Turbocharger
+A device near the engine that uses exhaust gas to spin a turbine. A shared shaft drives a
+compressor, which pushes extra air into the engine so it can burn more fuel per stroke.
+
+See [What is a turbocharger?](engine.md#what-is-a-turbocharger).
 
 ### Turning circle
 The smallest circle a vehicle can drive at full lock.

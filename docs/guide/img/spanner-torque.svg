@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 196" width="480" height="196" style="max-width: 34rem">
+<title>How handle length changes the twist on a nut</title>
+<style>
+.spanner-torque {
+  --spanner-bg: var(--fig-fill, #f3f1ec);
+  --spanner-metal: var(--fig-grid, #e3e0d8);
+  --spanner-ink: var(--fig-ink, #1c1c1f);
+  --spanner-push: var(--fig-blue, #1d5ca8);
+  --spanner-twist: var(--fig-orange, #c45a12);
+}
+@media (prefers-color-scheme: dark) {
+  .spanner-torque {
+    --spanner-bg: var(--fig-fill, #22242a);
+    --spanner-metal: var(--fig-grid, #30323a);
+    --spanner-ink: var(--fig-ink, #e9e7e2);
+    --spanner-push: var(--fig-blue, #8ab6ff);
+    --spanner-twist: var(--fig-orange, #f0a060);
+  }
+}
+</style>
+<g class="spanner-torque" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="480" height="196" rx="16" fill="var(--spanner-bg)"/>
+  <path d="M240 20v138" stroke="var(--spanner-metal)" stroke-width="2"/>
+
+  <!-- Both spanners fit the same-sized nut. The handles have different lengths. -->
+  <g fill="var(--spanner-metal)" stroke="var(--spanner-ink)" stroke-width="2">
+    <rect x="71" y="89" width="71" height="13" rx="6.5"/>
+    <rect x="291" y="89" width="140" height="13" rx="6.5"/>
+    <circle cx="71" cy="95.5" r="17"/>
+    <circle cx="291" cy="95.5" r="17"/>
+    <path d="M59 95.5l6-10h12l6 10-6 10H65Z M279 95.5l6-10h12l6 10-6 10h-12Z" fill="var(--spanner-bg)"/>
+  </g>
+
+  <!-- Equal arrows show equal pushes straight down at the ends of the handles. -->
+  <path d="M134 55v27m-6-7 6 7 6-7 M423 55v27m-6-7 6 7 6-7"
+        fill="none" stroke="var(--spanner-push)" stroke-width="3"/>
+
+  <g fill="none" stroke="var(--spanner-twist)">
+    <path d="M60 116a23 23 0 0 1 0-41m-7 0h7l-3 6" stroke-width="2.5"/>
+    <path d="M280 116a23 23 0 0 1 0-41m-7 0h7l-3 6" stroke-width="4"/>
+  </g>
+
+  <!-- Measure each distance from the nut's centre to the line of the push. -->
+  <g fill="none" stroke="var(--spanner-ink)" stroke-width="1.5">
+    <path d="M71 106v20 M134 103v23 M291 106v20 M423 103v23" stroke-dasharray="2 4"/>
+    <path d="M71 126h63m-6-4 6 4-6 4 M77 122l-6 4 6 4 M291 126h132m-6-4 6 4-6 4 M297 122l-6 4 6 4"/>
+  </g>
+
+  <g text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="600">
+    <g fill="var(--spanner-ink)">
+      <text x="120" y="27">Short handle</text>
+      <text x="360" y="27">Long handle</text>
+      <text x="102.5" y="120">d</text>
+      <text x="357" y="120">d</text>
+      <text x="240" y="182">Torque = F × d</text>
+    </g>
+    <g fill="var(--spanner-push)">
+      <text x="134" y="47">F</text>
+      <text x="423" y="47">F</text>
+    </g>
+    <g fill="var(--spanner-twist)">
+      <text x="120" y="152">Less twist</text>
+      <text x="360" y="152">More twist</text>
+    </g>
+  </g>
+</g>
+</svg>

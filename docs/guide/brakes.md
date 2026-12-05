@@ -160,8 +160,7 @@ with g about 10 (newtons per kilogram). For example, a loaded truck of 40,000 kg
 metres of height gains 40,000 × 10 × 500 = 200,000,000 joules. A stop from 90 km/h (25 m/s) costs
 the same truck ½ × 40,000 × 25 × 25 = 12,500,000 joules, so the descent asks as much of its brakes
 as sixteen hard stops, one after the other. A driver going down a long hill therefore uses a low
-gear, so that engine braking (see
-[Friction and engine braking](engine.md#friction-and-engine-braking)) holds the speed, and keeps the
+gear, so that [engine braking](engine.md#engine-braking) holds the speed, and keeps the
 brakes for the moments when they are needed.
 
 <details><summary>Other ways to lose speed without hot brakes</summary>
