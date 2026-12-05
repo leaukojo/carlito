@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 210" width="480" height="210" style="max-width: 34rem">
+<title>How exhaust gas drives a turbocharger</title>
+<style>
+.turbocharger { --fill: var(--fig-fill, #f3f1ec); --metal: var(--fig-grid, #e3e0d8); --ink: var(--fig-ink, #1c1c1f); --air: var(--fig-blue, #1d5ca8); --exhaust: var(--fig-orange, #c45a12); }
+@media (prefers-color-scheme: dark) {
+  .turbocharger { --fill: var(--fig-fill, #22242a); --metal: var(--fig-grid, #30323a); --ink: var(--fig-ink, #e9e7e2); --air: var(--fig-blue, #8ab6ff); --exhaust: var(--fig-orange, #f0a060); }
+}
+</style>
+<g class="turbocharger" stroke-linecap="round" stroke-linejoin="round" font-family="system-ui, sans-serif" font-size="16">
+  <rect width="480" height="210" rx="16" fill="var(--fill)"/>
+  <rect x="342" y="43" width="112" height="124" rx="12" fill="var(--metal)" stroke="var(--ink)" stroke-width="2"/>
+
+  <path d="M150 69v75m15-37h14" fill="none" stroke="var(--ink)" stroke-width="3"/>
+  <g fill="none" stroke-width="3">
+    <path d="M27 65h89m-7-6 7 6-7 6 M172 65h157m-7-6 7 6-7 6" stroke="var(--air)"/>
+    <path d="M341 145H183m7-6-7 6 7 6 M127 145H27m7-6-7 6 7 6" stroke="var(--exhaust)"/>
+  </g>
+
+  <g stroke-width="2.5">
+    <circle cx="150" cy="65" r="22" fill="var(--fill)" stroke="var(--air)"/>
+    <path d="M150 65q-10-8 0-15m0 15q8-10 15 0m-15 0q10 8 0 15m0-15q-8 10-15 0" fill="none" stroke="var(--air)"/>
+    <circle cx="150" cy="145" r="22" fill="var(--fill)" stroke="var(--exhaust)"/>
+    <path d="M150 145q-10-8 0-15m0 15q8-10 15 0m-15 0q10 8 0 15m0-15q-8 10-15 0" fill="none" stroke="var(--exhaust)"/>
+  </g>
+
+  <g fill="var(--ink)">
+    <text x="27" y="49">Air in</text>
+    <text x="150" y="33" text-anchor="middle" font-weight="600">Compressor</text>
+    <text x="251" y="49" text-anchor="middle">Compressed air</text>
+    <text x="188" y="113">Shared shaft</text>
+    <text x="398" y="111" text-anchor="middle" font-weight="600">Engine</text>
+    <text x="27" y="173">Exhaust out</text>
+    <text x="150" y="190" text-anchor="middle" font-weight="600">Turbine</text>
+    <text x="251" y="173" text-anchor="middle">Hot exhaust</text>
+  </g>
+</g>
+</svg>

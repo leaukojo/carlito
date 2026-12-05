@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 172" width="420" height="172" style="max-width: 34rem">
+<title>What goes into and comes out of a fuel-burning engine</title>
+<style>
+.engine-overview { --engine-fill: var(--fig-fill, #f3f1ec); --engine-metal: var(--fig-grid, #e3e0d8); --engine-ink: var(--fig-ink, #1c1c1f); --engine-input: var(--fig-blue, #1d5ca8); --engine-motion: var(--fig-orange, #c45a12); }
+@media (prefers-color-scheme: dark) {
+  .engine-overview { --engine-fill: var(--fig-fill, #22242a); --engine-metal: var(--fig-grid, #30323a); --engine-ink: var(--fig-ink, #e9e7e2); --engine-input: var(--fig-blue, #8ab6ff); --engine-motion: var(--fig-orange, #f0a060); }
+}
+</style>
+<g class="engine-overview" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="420" height="172" rx="16" fill="var(--engine-fill)"/>
+
+  <!-- Fuel and air enter from the left. -->
+  <path d="M78 96h51m-7-6 7 6-7 6 M78 119h51m-7-6 7 6-7 6"
+        fill="none" stroke="var(--engine-input)" stroke-width="3"/>
+
+  <!-- The shaft projects from the side of the engine. -->
+  <g fill="var(--engine-metal)" stroke="var(--engine-ink)" stroke-width="2.5">
+    <path d="M261 100h93a6 8 0 0 1 0 16h-93Z"/>
+    <ellipse cx="354" cy="108" rx="6" ry="8"/>
+    <path d="M140 85h19l9-15h67l11 15h22v40h-21l-10 12h-67l-11-12h-19Z"/>
+    <path d="M170 85h64" fill="none"/>
+  </g>
+
+  <g fill="none" stroke="var(--engine-motion)" stroke-width="3">
+    <!-- The curved arrow wraps around the shaft's axis. -->
+    <path d="M350 79c-15 0-25 13-25 29s10 29 25 29c10 0 18-7 22-17m-12 4 12-4 3 12"/>
+    <!-- Heat leaves from the upper right of the engine. -->
+    <path d="M241 64c-1-7 8-7 8-13s5-9 10-15
+             M255 68c-1-8 10-8 9-16s12-12 13-20
+             M269 69c1-7 9-8 9-15s6-6 12-13"/>
+  </g>
+
+  <g fill="var(--engine-ink)" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="600">
+    <text x="29" y="102" text-anchor="start">Fuel</text>
+    <text x="29" y="125" text-anchor="start">Air</text>
+    <text x="309" y="29">Heat</text>
+    <text x="201" y="115">Engine</text>
+    <text x="345" y="158">Turning shaft</text>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 194" width="480" height="194" style="max-width: 34rem">
+<title>How spinning weights adjust the diesel fuel supply</title>
+<style>
+.governor-figure {
+  --governor-bg: var(--fig-fill, #f3f1ec);
+  --governor-metal: var(--fig-grid, #e3e0d8);
+  --governor-ink: var(--fig-ink, #1c1c1f);
+  --governor-muted: var(--fig-muted, #6b6b75);
+  --governor-motion: var(--fig-blue, #1d5ca8);
+  --governor-fuel: var(--fig-orange, #c45a12);
+}
+@media (prefers-color-scheme: dark) {
+  .governor-figure {
+    --governor-bg: var(--fig-fill, #22242a);
+    --governor-metal: var(--fig-grid, #30323a);
+    --governor-ink: var(--fig-ink, #e9e7e2);
+    --governor-muted: var(--fig-muted, #a6a6b0);
+    --governor-motion: var(--fig-blue, #8ab6ff);
+    --governor-fuel: var(--fig-orange, #f0a060);
+  }
+}
+</style>
+<g class="governor-figure" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="480" height="194" rx="16" fill="var(--governor-bg)"/>
+  <path d="M240 16v162" stroke="var(--governor-metal)" stroke-width="2"/>
+
+  <!-- The engine drives the central shafts and the weights pivot on their hubs. -->
+  <g fill="none" stroke="var(--governor-muted)" stroke-width="3">
+    <path d="M120 93v31 M360 83v41 M104 113h32 M344 113h32"/>
+  </g>
+  <g fill="none" stroke="var(--governor-ink)" stroke-width="2.5">
+    <path d="M94 70l10 43 12-11 M146 70l-10 43-12-11"/>
+    <path d="M305 88l39 25 12-20 M415 88l-39 25-12-20"/>
+  </g>
+
+  <!-- The spring opposes the movement of the weights. -->
+  <g fill="none" stroke="var(--governor-ink)" stroke-width="2">
+    <path d="M108 41h24 M120 41v4l-10 5 20 5-20 5 20 5-20 5 20 5-10 5v17"/>
+    <path d="M348 41h24 M360 41v4l-10 4 20 4-20 4 20 4-20 4 20 4-10 4v14"/>
+  </g>
+  <g fill="var(--governor-metal)" stroke="var(--governor-ink)" stroke-width="2">
+    <rect x="106" y="97" width="28" height="9" rx="2"/>
+    <rect x="346" y="87" width="28" height="9" rx="2"/>
+    <circle cx="94" cy="70" r="10"/>
+    <circle cx="146" cy="70" r="10"/>
+    <circle cx="305" cy="88" r="10"/>
+    <circle cx="415" cy="88" r="10"/>
+  </g>
+
+  <g fill="none" stroke="var(--governor-motion)" stroke-width="2.5">
+    <path d="M57 70h21m-5-4 5 4-5 4 M183 70h-21m5-4-5 4 5 4"/>
+    <path d="M288 88h-21m5-4-5 4 5 4 M432 88h21m-5-4 5 4-5 4"/>
+  </g>
+  <g fill="none" stroke="var(--governor-muted)" stroke-width="1.3">
+    <path d="M89 46h9l10 5 M417 60v15"/>
+  </g>
+
+  <g fill="var(--governor-ink)" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="600">
+    <text x="120" y="26">RPM falls</text>
+    <text x="360" y="26">RPM rises</text>
+    <text x="62" y="51" font-size="15">Spring</text>
+    <text x="417" y="54" font-size="15">Weight</text>
+    <text x="120" y="146">Weights move in</text>
+    <text x="360" y="146">Weights swing out</text>
+    <g fill="var(--governor-fuel)">
+      <text x="120" y="174">More fuel</text>
+      <text x="360" y="174">Less fuel</text>
+    </g>
+  </g>
+</g>
+</svg>

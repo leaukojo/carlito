@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 352" width="420" height="352" style="max-width: 34rem">
+<title>Diesel engine cutaway with lubrication and mounts</title>
+<!-- Schematic section through one cylinder of a wet-sump diesel. The arrows trace oil from the pickup to the crankshaft bearing. -->
+<style>
+.ecs-art {
+  --ecs-ink: var(--fig-ink, #1c1c1f);
+  --ecs-fill: var(--fig-fill, #f3f1ec);
+  --ecs-metal: var(--fig-grid, #e3e0d8);
+  --ecs-muted: var(--fig-muted, #60636a);
+  --ecs-oil: var(--fig-green, #2e6c44);
+  --ecs-heat: var(--fig-orange, #a4490e);
+  --ecs-seal: var(--fig-blue, #1d5ca8);
+}
+@media (prefers-color-scheme: dark) {
+  .ecs-art {
+    --ecs-ink: var(--fig-ink, #e9e7e2);
+    --ecs-fill: var(--fig-fill, #22242a);
+    --ecs-metal: var(--fig-grid, #30323a);
+    --ecs-muted: var(--fig-muted, #afb1ba);
+    --ecs-oil: var(--fig-green, #92d4a6);
+    --ecs-heat: var(--fig-orange, #f0a060);
+    --ecs-seal: var(--fig-blue, #8ab6ff);
+  }
+}
+</style>
+<g class="ecs-art" stroke-linecap="round" stroke-linejoin="round" font-family="system-ui, sans-serif" font-size="14">
+  <rect width="420" height="352" rx="16" fill="var(--ecs-fill)"/>
+
+  <!-- Head, chamber and bore -->
+  <path d="M142 121V71q0-7 7-7h120q7 0 7 7v50h-51q-9-15-27-15t-27 15Z" fill="var(--ecs-metal)" stroke="var(--ecs-ink)" stroke-width="1.5"/>
+  <path d="M142 128h29v83h54v-83h51v128q0 16-17 22H157q-15-6-15-22Z" fill="var(--ecs-metal)" stroke="var(--ecs-ink)" stroke-width="1.5"/>
+  <path d="M172 213h52v25q0 5 6 10l12 10v14h-87v-14l11-10q6-5 6-10Z" fill="var(--ecs-fill)"/>
+  <path d="M142 124.5h28m56 0h50" stroke="var(--ecs-seal)" stroke-width="4"/>
+  <path d="m186 76 5 27m-9 1 17-3" stroke="var(--ecs-muted)" stroke-width="3"/>
+  <path d="m206 49 5 48" stroke="var(--ecs-muted)" stroke-width="4"/>
+  <path d="m205 51 2 20" stroke="var(--ecs-ink)" stroke-width="7"/>
+  <path d="m250 77-31 32" stroke="var(--ecs-heat)" stroke-width="4"/>
+  <path d="m250 77-13 13" stroke="var(--ecs-heat)" stroke-width="8"/>
+
+  <!-- Piston, rod and crankshaft -->
+  <path d="M173 184h50v27l-10 6h-30l-10-6Z" fill="var(--ecs-metal)" stroke="var(--ecs-ink)" stroke-width="1.5"/>
+  <path d="M174 191h48m-48 6h48" stroke="var(--ecs-muted)" stroke-width="1.4"/>
+  <path d="m198 208 12 40" stroke="var(--ecs-ink)" stroke-width="7"/>
+  <circle cx="210" cy="252" r="18" fill="var(--ecs-metal)" stroke="var(--ecs-ink)" stroke-width="1.5"/>
+  <circle cx="210" cy="252" r="6" fill="var(--ecs-fill)" stroke="var(--ecs-ink)" stroke-width="1.5"/>
+
+  <!-- Sump and two rubber mounts on the engine supports -->
+  <path d="M155 278h106l-9 48h-87Z" fill="var(--ecs-metal)" stroke="var(--ecs-ink)" stroke-width="1.5"/>
+  <path d="M162 305h92l-4 19h-84Z" fill="var(--ecs-oil)" fill-opacity=".34"/>
+  <path d="M143 244h-16l-13 16m162-16h13l13 16" fill="none" stroke="var(--ecs-ink)" stroke-width="3"/>
+  <path d="M82 279h54m146 0h42" stroke="var(--ecs-ink)" stroke-width="3"/>
+  <g fill="var(--ecs-muted)" stroke="var(--ecs-ink)" stroke-width="1.3">
+    <path d="M102 260h24l5 9-5 10h-24l-5-10Z"/>
+    <path d="M290 260h24l5 9-5 10h-24l-5-10Z"/>
+  </g>
+
+  <!-- Oil path from the sump through the pump and filter to the bearing -->
+  <g fill="none" stroke="var(--ecs-oil)" stroke-width="2.3">
+    <path d="M230 311h168v-62q0-16-22-16m17 42 5-6 5 6"/>
+    <path d="M360 216v-35m-5 23 5-6 5 6"/>
+    <path d="M341 167h-55v70h-52v15h-6m26-20-6 5 6 5"/>
+    <path d="M220 313h19"/>
+  </g>
+  <g fill="var(--ecs-metal)" stroke="var(--ecs-oil)" stroke-width="2">
+    <rect x="341" y="151" width="38" height="33" rx="5"/>
+    <circle cx="360" cy="233" r="16"/>
+  </g>
+  <g fill="none" stroke="var(--ecs-oil)" stroke-width="1.5">
+    <path d="M350 160h20m-20 7h20m-20 7h20"/>
+    <path d="M352 233a8 8 0 1 1 8 8m-4-3 4 3-4 3"/>
+  </g>
+
+  <g fill="none" stroke-width="1.2">
+    <path d="M125 85h16m-31 89h31 M72 257h19l11 8 M119 315h40" stroke="var(--ecs-muted)"/>
+    <path d="M117 125h23" stroke="var(--ecs-seal)"/>
+    <path d="M255 76h30l10-15" stroke="var(--ecs-heat)"/>
+  </g>
+  <g fill="var(--ecs-ink)">
+    <text x="22" y="90">Cylinder head</text>
+    <text x="22" y="130">Head gasket</text>
+    <text x="22" y="179">Engine block</text>
+    <text x="22" y="240">Engine</text>
+    <text x="22" y="257">mount</text>
+    <text x="22" y="320">Oil sump</text>
+    <text x="299" y="62">Glow plug</text>
+    <text x="360" y="141" text-anchor="middle">Oil filter</text>
+    <text x="360" y="267" text-anchor="middle">Oil pump</text>
+  </g>
+</g>
+</svg>
