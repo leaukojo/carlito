@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 197" width="420" height="197" class="towhm-figure" style="max-width: 34rem">
+<title>A trailer can swing, tip and lean about three different axes</title>
+<style>
+.towhm-figure {
+  --towhm-fill: var(--fig-fill, #f3f1ec);
+  --towhm-grid: var(--fig-grid, #e3e0d8);
+  --towhm-ink: var(--fig-ink, #1c1c1f);
+  --towhm-blue: var(--fig-blue, #1d5ca8);
+  --towhm-orange: var(--fig-orange, #a4490e);
+}
+@media (prefers-color-scheme: dark) {
+.towhm-figure {
+  --towhm-fill: var(--fig-fill, #22242a);
+  --towhm-grid: var(--fig-grid, #30323a);
+  --towhm-ink: var(--fig-ink, #e9e7e2);
+  --towhm-blue: var(--fig-blue, #8ab6ff);
+  --towhm-orange: var(--fig-orange, #f0a060);
+}
+}
+.towhm-figure text { font: 600 14px system-ui, sans-serif; fill: var(--towhm-ink); stroke: none }
+</style>
+<rect width="420" height="197" rx="14" fill="var(--towhm-fill)"/>
+<g fill="var(--towhm-grid)" stroke="var(--towhm-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" text-anchor="middle">
+  <!-- Dashed outlines show the starting position. Motion is exaggerated. -->
+  <path d="M140 14V182M280 14V182" stroke="var(--towhm-grid)" stroke-width="2"/>
+  <text x="70" y="24">Swing</text>
+  <text x="210" y="24">Tip</text>
+  <text x="350" y="24">Lean</text>
+  <g>
+    <text x="70" y="180">From above</text>
+    <text x="210" y="180">From the side</text>
+    <text x="350" y="180">From behind</text>
+  </g>
+  <g fill="none" stroke-dasharray="4 4" stroke-width="1.3">
+    <rect x="52" y="56" width="36" height="85" rx="3"/>
+    <rect x="174" y="70" width="80" height="32" rx="3"/>
+    <rect x="320" y="66" width="60" height="61" rx="3"/>
+  </g>
+  <g stroke="var(--towhm-blue)" fill="var(--towhm-blue)" fill-opacity=".15">
+    <g transform="rotate(-25 70 42)">
+      <path d="M52 56L70 42L88 56" fill="none"/>
+      <rect x="52" y="56" width="36" height="85" rx="3"/>
+      <path d="M47 104V122M93 104V122" stroke="var(--towhm-ink)" stroke-width="6"/>
+    </g>
+    <g transform="rotate(17 158 102)">
+      <path d="M158 102H174"/>
+      <rect x="174" y="70" width="80" height="32" rx="3"/>
+      <circle cx="231" cy="111" r="9" fill="var(--towhm-fill)" fill-opacity="1" stroke="var(--towhm-ink)" stroke-width="5"/>
+    </g>
+    <g transform="rotate(14 350 127)">
+      <rect x="320" y="66" width="60" height="61" rx="3"/>
+      <path d="M350 66V127M343 91V102M357 91V102" fill="none"/>
+      <path d="M328 131V141M372 131V141" stroke="var(--towhm-ink)" stroke-width="10"/>
+    </g>
+  </g>
+  <g stroke="var(--towhm-orange)" fill="none" stroke-width="2.4">
+    <path d="M70 154Q98 154 118 143L110 142M118 143L114 151"/>
+    <path d="M264 101Q264 119 259 133L256 125M259 133L266 128"/>
+    <path d="M349 50Q366 50 379 56L371 59M379 56L375 49"/>
+  </g>
+  <g fill="var(--towhm-orange)" stroke="var(--towhm-orange)">
+    <circle cx="70" cy="42" r="4"/>
+    <circle cx="158" cy="102" r="4"/>
+    <circle cx="350" cy="127" r="4"/>
+  </g>
+</g>
+</svg>

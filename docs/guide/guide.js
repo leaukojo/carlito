@@ -155,6 +155,24 @@
       if (def) a.setAttribute('title', def);
     });
   }
+  // Keep citation titles as ordinary links in Markdown and in browsers without popovers.
+  function upgradeSources(root) {
+    if (!('popoverTargetElement' in HTMLButtonElement.prototype)) return;
+    root.querySelectorAll('span.sources').forEach(function (sources) {
+      var links = sources.querySelectorAll('a[href]');
+      if (!links.length) return;
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'source-toggle';
+      button.textContent = links.length === 1 ? 'Source' : 'Sources';
+      var panel = document.createElement('span');
+      panel.className = 'source-panel';
+      panel.setAttribute('popover', 'auto');
+      panel.append(...links);
+      button.popoverTargetElement = panel;
+      sources.replaceChildren(button, panel);
+    });
+  }
   // Tables scroll sideways inside a wrapper on a narrow screen, so they keep their table role.
   function wrapTables(root) {
     root.querySelectorAll('.page table').forEach(function (t) {
@@ -166,9 +184,9 @@
   }
 
   // A paragraph holding only an image becomes a figure; the image title is its caption. SVG
-  // figures are inlined so they follow the page's light or dark colours.
+  // figures are inlined so they follow the page's light or dark colours. Photos open their
+  // original files.
   function upgradeFigures(root) {
-    var jobs = [];
     root.querySelectorAll('p > img').forEach(function (img) {
       var p = img.parentNode;
       if (p.childNodes.length !== 1) return;
@@ -182,8 +200,21 @@
         fc.textContent = caption;
         fig.appendChild(fc);
       }
+    });
+    var jobs = [];
+    root.querySelectorAll('img[src]').forEach(function (img) {
       var src = img.getAttribute('src');
-      if (/\.svg$/.test(src)) jobs.push(inlineSvg(img, src));
+      if (/\.svg$/i.test(src)) {
+        if (img.closest('figure')) jobs.push(inlineSvg(img, src));
+      } else if (!img.closest('a')) {
+        var link = document.createElement('a');
+        link.className = 'image-link';
+        link.href = src;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        img.before(link);
+        link.appendChild(img);
+      }
     });
     rowFigures(root);
     return Promise.all(jobs);
@@ -192,7 +223,7 @@
   // the full width, or its labels shrink past reading.
   function rowFigures(root) {
     function isPhoto(el) {
-      return el && el.tagName === 'FIGURE' && !el.querySelector('img[src$=".svg"], svg');
+      return el && el.tagName === 'FIGURE' && !el.querySelector('img[src$=".svg" i], svg');
     }
     root.querySelectorAll('figure').forEach(function (fig) {
       if (!isPhoto(fig) || fig.parentNode.classList.contains('figure-row')) return;
@@ -272,13 +303,16 @@
       .sort(function (a, b) { return rank[a.p.group] - rank[b.p.group] || a.i - b.i; })
       .map(function (x) { return x.p; });
   }
-  function buildSidebar() {
+  function buildSidebar(dividersBefore) {
     var html = '';
     var group = null;
     pages.forEach(function (p) {
       if (p.hidden) return;
       if (p.group !== group) {
-        if (group !== null) html += '</ul></details>';
+        if (group !== null) {
+          html += '</ul></details>';
+          if (dividersBefore.indexOf(p.group) !== -1) html += '<hr class="sidebar-divider" aria-hidden="true">';
+        }
         group = p.group;
         html += '<details><summary>' + escapeHtml(group) + '</summary><ul>';
       }
@@ -373,11 +407,14 @@
     }).then(function (md) {
       if (seq !== showSeq) return;
       var id = idOf(page.file);
-      content.innerHTML = '<p class="page-context">' + escapeHtml(page.group) + '</p>' +
+      content.innerHTML = '<div class="page-context"><span>' + escapeHtml(page.group) + '</span></div>' +
         '<article class="page page-' + id + '">' + marked.parse(md) + '</article>' + pager(id);
       // The article only: the pager's links are already routes, and would read as anchors.
       var article = content.querySelector('article');
       rewriteLinks(article, id);
+      upgradeSources(article);
+      var badges = article.querySelector('.badges');
+      if (badges) content.querySelector('.page-context').appendChild(badges);
       nameListItems(article);
       wrapTables(content);
       current = id;
@@ -386,7 +423,7 @@
       markSection(route.at);
       document.title = page.title + ' | Carlito Mechanics Guide';
       startWidgets(content);
-      return upgradeFigures(content).then(function () { if (seq === showSeq) scrollToAnchor(route.at); });
+      return upgradeFigures(article).then(function () { if (seq === showSeq) scrollToAnchor(route.at); });
     }).catch(function (err) {
       if (seq !== showSeq) return;
       content.innerHTML = '<h1>This page could not load</h1><p>' + escapeHtml(err.message) +
@@ -443,7 +480,7 @@
     return r.json();
   }).then(function (list) {
     pages = orderByGroup(list.pages, list.groups || []);
-    buildSidebar();
+    buildSidebar(list.dividersBefore || []);
     window.addEventListener('hashchange', show);
     show();
     glossaryReady.then(function () { applyTermTitles(content); });

@@ -89,7 +89,7 @@ simulates". This page gathers the main ones.
 - **Simplified: truck air.** Two tanks that fill and empty, with no pipes, valves or leaks.
 <!-- driver-aids.md, brakes.md -->
 
-## Towing and farm work
+## Trucks and Tractors
 
 - **Simplified: loads that move.** The tanker's liquid and the tipper's load move a centre of
   mass. There is no liquid or loose load in the simulation.

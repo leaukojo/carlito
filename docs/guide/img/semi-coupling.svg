@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 330" width="420" height="330" class="towsc-figure" style="max-width: 34rem">
+<title>Three stages of joining and separating a truck and semi-trailer</title>
+<style>
+.towsc-figure {
+  --towsc-fill: var(--fig-fill, #f3f1ec);
+  --towsc-grid: var(--fig-grid, #e3e0d8);
+  --towsc-ink: var(--fig-ink, #1c1c1f);
+  --towsc-blue: var(--fig-blue, #1d5ca8);
+  --towsc-orange: var(--fig-orange, #a4490e);
+}
+@media (prefers-color-scheme: dark) {
+.towsc-figure {
+  --towsc-fill: var(--fig-fill, #22242a);
+  --towsc-grid: var(--fig-grid, #30323a);
+  --towsc-ink: var(--fig-ink, #e9e7e2);
+  --towsc-blue: var(--fig-blue, #8ab6ff);
+  --towsc-orange: var(--fig-orange, #f0a060);
+}
+}
+.towsc-figure text { font: 600 14px system-ui, sans-serif; fill: var(--towsc-ink); stroke: none }
+</style>
+<rect width="420" height="330" rx="14" fill="var(--towsc-fill)"/>
+<g fill="var(--towsc-grid)" stroke="var(--towsc-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" text-anchor="middle">
+  <!-- States of a standard semi with access behind the cab. UK HSE, Coupling and uncoupling.
+       https://www.hse.gov.uk/workplacetransport/information/coupling.htm -->
+  <defs>
+    <g id="towsc-wheel" fill="var(--towsc-ink)">
+      <circle r="10"/>
+      <circle r="4.5" fill="var(--towsc-fill)" stroke="none"/>
+      <circle r="1.5"/>
+    </g>
+    <g id="towsc-truck">
+      <path d="M0 57V18Q0 11 9 11H47V57Z"/>
+      <path d="M3 18H25V34H3Z" fill="var(--towsc-blue)" fill-opacity=".2"/>
+      <path d="M32 19V49H46M23 39H17M1 44H8V53H1" fill="none"/>
+      <rect x="-2" y="54" width="114" height="9" rx="2"/>
+      <rect x="42" y="57" width="30" height="13" rx="3"/>
+      <path d="M78 54V48H105V54Z" fill="var(--towsc-blue)" stroke="var(--towsc-blue)"/>
+      <use href="#towsc-wheel" x="21" y="65"/>
+      <use href="#towsc-wheel" x="91" y="65"/>
+    </g>
+    <g id="towsc-trailer">
+      <rect x="201" y="3" width="196" height="45" rx="2" fill="var(--towsc-blue)" fill-opacity=".13" stroke="var(--towsc-blue)"/>
+      <path d="M209 10H389M209 41H389M389 3V47M201 48H397" stroke="var(--towsc-blue)"/>
+      <path d="M217 48V55" stroke="var(--towsc-orange)" stroke-width="5"/>
+      <path d="M327 48V61H387V48M258 48V57H263V48M263 57L275 48"/>
+      <use href="#towsc-wheel" x="335" y="65"/>
+      <use href="#towsc-wheel" x="357" y="65"/>
+      <use href="#towsc-wheel" x="379" y="65"/>
+    </g>
+    <path id="towsc-leg" d="M260 57V73M254 73H266" stroke="var(--towsc-orange)" stroke-width="3.5"/>
+    <path id="towsc-ground" d="M12 76H405" stroke="var(--towsc-grid)" stroke-width="2"/>
+  </defs>
+  <text x="210" y="18">Parked on landing legs</text>
+  <g transform="translate(0 25)">
+    <use href="#towsc-ground"/>
+    <use href="#towsc-truck" x="25"/>
+    <use href="#towsc-trailer"/>
+    <use href="#towsc-leg"/>
+  </g>
+  <text x="210" y="128">Kingpin locked, legs down</text>
+  <g transform="translate(0 135)">
+    <use href="#towsc-ground"/>
+    <use href="#towsc-truck" x="126"/>
+    <use href="#towsc-trailer"/>
+    <use href="#towsc-leg"/>
+  </g>
+  <text x="210" y="238">Lines connected, legs up</text>
+  <g transform="translate(0 245)">
+    <use href="#towsc-ground"/>
+    <use href="#towsc-truck" x="126"/>
+    <use href="#towsc-trailer"/>
+    <path d="M174 24Q188 50 201 24M174 31Q188 57 201 31" stroke="var(--towsc-orange)" stroke-width="2.4" fill="none"/>
+    <path d="M260 57V60M254 60H266" stroke="var(--towsc-orange)" stroke-width="3.5"/>
+  </g>
+</g>
+</svg>

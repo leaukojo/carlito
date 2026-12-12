@@ -3,7 +3,7 @@
 <p class="lead">This page explains why a vehicle pushed too hard in a turn either runs wide or
 swings its tail out, and what decides which.</p>
 
-<div class="badges"><span class="label">Which vehicles have this</span>
+<div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Every car">Car</span>
 <span class="badge yes" title="The rigid trucks and the semi tractor units">Truck</span>
 <span class="badge yes" title="The tractors, on their tyres">Tractor</span>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 262" width="420" height="262">
+  <title>A dog clutch in two positions</title>
+  <desc>The blue collar slides on a hub fixed to the wheel shaft. Its fingers enter matching pockets in the gear and lock the gear to the shaft.</desc>
+  <!-- Simplified axial cutaway. Two dogs and pockets are visible. -->
+  <style>
+    .dog-title{font:600 16px system-ui,sans-serif;fill:var(--fig-ink,#1c1c1f)}
+    .dog-text{font:14px system-ui,sans-serif;fill:var(--fig-ink,#1c1c1f)}
+    .dog-metal{fill:var(--fig-grid,#dcd9d1);stroke:var(--fig-ink,#1c1c1f);stroke-width:1.4}
+    .dog-gear{fill:var(--fig-fill,#f3f1ec);stroke:var(--fig-ink,#1c1c1f);stroke-width:1.4}
+    .dog-collar{fill:var(--fig-blue,#1d5ca8)}
+    .dog-leader{fill:none;stroke:var(--fig-muted,#6b6b75);stroke-width:1.25}
+    .dog-drive{fill:none;stroke:var(--fig-orange,#c45a12);stroke-width:3}
+    .dog-drive-tip{fill:var(--fig-orange,#c45a12)}
+    @media(prefers-color-scheme:dark){
+      .dog-title,.dog-text{fill:var(--fig-ink,#e9e7e2)}
+      .dog-metal{fill:var(--fig-grid,#3d414d);stroke:var(--fig-ink,#e9e7e2)}
+      .dog-gear{fill:var(--fig-fill,#22242a);stroke:var(--fig-ink,#e9e7e2)}
+      .dog-collar{fill:var(--fig-blue,#8ab6ff)}
+      .dog-leader{stroke:var(--fig-muted,#a6a6b0)}
+      .dog-drive{stroke:var(--fig-orange,#f0a060)}
+      .dog-drive-tip{fill:var(--fig-orange,#f0a060)}
+    }
+  </style>
+  <defs>
+    <g id="dog-shaft-gear">
+      <rect class="dog-metal" x="28" y="59" width="363" height="12" rx="3"/>
+      <rect class="dog-metal" x="85" y="46" width="150" height="13" rx="2"/>
+      <rect class="dog-metal" x="85" y="71" width="150" height="13" rx="2"/>
+      <path class="dog-gear" d="M261 25H302V18H323V54H261V48H276V37H261Z
+                               M261 105H302V112H323V76H261V82H276V93H261Z"/>
+      <rect class="dog-metal" x="261" y="54" width="62" height="5"/>
+      <rect class="dog-metal" x="261" y="71" width="62" height="5"/>
+    </g>
+    <path id="dog-sliding-collar" class="dog-collar" d="M115 29H169V38H186V47H115Z M115 101H169V92H186V83H115Z"/>
+  </defs>
+  <text class="dog-title" x="28" y="20">Gear free on its bearing</text>
+  <g transform="translate(0 15)">
+    <use href="#dog-shaft-gear"/>
+    <use href="#dog-sliding-collar"/>
+    <path class="dog-leader" d="M115 28L91 21H57 M180 38L186 24H212 M292 60L337 48H369 M131 85L114 102H84"/>
+    <text class="dog-text" x="28" y="18">Collar</text>
+    <text class="dog-text" x="187" y="19">Dogs</text>
+    <text class="dog-text" x="337" y="42">Bearing</text>
+    <text class="dog-text" x="42" y="106">Hub</text>
+    <path class="dog-leader" d="M200 42H248L241 37M248 42L241 47"/>
+  </g>
+  <text class="dog-title" x="28" y="154">Dogs lock the gear to the shaft</text>
+  <g transform="translate(0 147)">
+    <use href="#dog-shaft-gear"/>
+    <use href="#dog-sliding-collar" x="88"/>
+    <path class="dog-drive" d="M322 24H291V41H247V65H377"/>
+    <path class="dog-drive-tip" d="M377 60L386 65L377 70Z"/>
+    <text class="dog-text" x="393" y="93" text-anchor="end">Drive to wheels</text>
+  </g>
+</svg>

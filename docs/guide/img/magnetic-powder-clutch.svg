@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 226" width="448" height="226" style="max-width:34rem">
+<title>Magnetic powder in the gap between two moving surfaces</title>
+<style>
+.powder-drive { animation: powder-drive 8s linear infinite }
+.powder-driven { animation: powder-driven 8s linear infinite }
+.powder-on { animation: powder-on 8s linear infinite }
+.powder-off { animation: powder-off 8s linear infinite }
+@keyframes powder-drive { to { transform: translateX(384px) } }
+@keyframes powder-driven {
+  0%,25% { transform: translateX(0); animation-timing-function: cubic-bezier(.33,0,.67,.34) }
+  35% { transform: translateX(19.2px) }
+  75% { transform: translateX(172.8px); animation-timing-function: cubic-bezier(.33,.66,.67,1) }
+  85%,100% { transform: translateX(192px) }
+}
+@keyframes powder-on { 0%,20%,80%,100% { opacity:0 } 28%,72% { opacity:1 } }
+@keyframes powder-off { 0%,20%,80%,100% { opacity:1 } 28%,72% { opacity:0 } }
+</style>
+<defs>
+  <clipPath id="powder-window"><rect x="20" y="55" width="408" height="120" rx="9"/></clipPath>
+  <pattern id="powder-loose" width="96" height="64" patternUnits="userSpaceOnUse" y="83">
+    <path d="M8 11h.1M27 24h.1M41 8h.1M59 18h.1M78 9h.1M90 24h.1M7 40h.1M21 53h.1M42 38h.1M53 56h.1M71 37h.1M86 51h.1"
+      stroke="var(--fig-muted,#59616b)" stroke-width="8" stroke-linecap="round"/>
+  </pattern>
+  <pattern id="powder-chains" width="24" height="64" patternUnits="userSpaceOnUse" y="83">
+    <path d="M12 0V64" stroke="var(--fig-muted,#59616b)" stroke-width="3"/>
+    <path d="M12 4V64" stroke="var(--fig-ink,#1c1c1f)" stroke-dasharray=".1 7.9" stroke-linecap="round" stroke-width="7.5"/>
+  </pattern>
+  <path id="powder-stripes" d="M-384 0H432" stroke="white" stroke-opacity=".8" stroke-width="20" stroke-dasharray="5 43"/>
+</defs>
+<rect width="448" height="226" rx="16" fill="var(--fig-fill,#f3f1ec)"/>
+<g clip-path="url(#powder-window)">
+  <rect x="20" y="55" width="408" height="28" fill="#b95713"/>
+  <rect x="20" y="147" width="408" height="28" fill="#2567ad"/>
+  <g class="powder-drive">
+    <use href="#powder-stripes" y="69"/>
+    <rect class="powder-on" x="-384" y="83" width="816" height="64" fill="url(#powder-chains)"/>
+  </g>
+  <rect class="powder-off" x="20" y="83" width="408" height="64" fill="url(#powder-loose)"/>
+  <g class="powder-driven"><use href="#powder-stripes" y="161"/></g>
+</g>
+<g font-family="system-ui,sans-serif" font-size="17" font-weight="600" fill="var(--fig-ink,#1c1c1f)">
+  <text x="21" y="36">Engine side</text>
+  <text x="21" y="204">Gearbox side</text>
+  <g text-anchor="end">
+    <text class="powder-off" x="427" y="36">Current off</text>
+    <text class="powder-on" x="427" y="36" fill="var(--fig-green,#2e7d32)">Current on</text>
+    <text class="powder-off" x="427" y="204">Loose grains</text>
+    <text class="powder-on" x="427" y="204">Chains form</text>
+  </g>
+</g>
+</svg>

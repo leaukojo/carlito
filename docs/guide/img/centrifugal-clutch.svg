@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 202" width="420" height="202" style="max-width: 34rem">
+<title>A centrifugal clutch at idle and at higher speed</title>
+<style>
+.centrifugal-art {
+  --cent-fill: var(--fig-fill, #f3f1ec);
+  --cent-metal: var(--fig-grid, #e3e0d8);
+  --cent-ink: var(--fig-ink, #1c1c1f);
+  --cent-shoe: var(--fig-orange, #a4490e);
+  --cent-drum: var(--fig-blue, #1d5ca8);
+}
+@media (prefers-color-scheme: dark) {
+  .centrifugal-art {
+    --cent-fill: var(--fig-fill, #22242a);
+    --cent-metal: var(--fig-grid, #30323a);
+    --cent-ink: var(--fig-ink, #e9e7e2);
+    --cent-shoe: var(--fig-orange, #f0a060);
+    --cent-drum: var(--fig-blue, #8ab6ff);
+  }
+}
+</style>
+<g class="centrifugal-art" stroke-linecap="round" stroke-linejoin="round" font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle">
+  <rect width="420" height="202" rx="16" fill="var(--cent-fill)"/>
+  <path d="M210 20v162" stroke="var(--cent-metal)"/>
+  <g fill="var(--cent-ink)" font-size="16">
+    <text x="109" y="30">At idle</text>
+    <text x="311" y="30">At higher speed</text>
+  </g>
+
+  <g transform="translate(109 102)">
+    <circle r="59" fill="none" stroke="var(--cent-drum)" stroke-width="8"/>
+    <circle r="18" fill="var(--cent-metal)" stroke="var(--cent-ink)" stroke-width="1.5"/>
+    <circle r="7" fill="var(--cent-ink)"/>
+    <path d="M-34-34a48 48 0 0 1 68 0l-10 10a34 34 0 0 0-48 0Z M-34 34a48 48 0 0 0 68 0l-10-10a34 34 0 0 1-48 0Z" fill="var(--cent-shoe)"/>
+    <path d="M0-18v-2l-4-2 8-2-8-2 8-2-4-2v-4 M0 18v2l-4 2 8 2-8 2 8 2-4 2v4" fill="none" stroke="var(--cent-ink)" stroke-width="1.3"/>
+  </g>
+
+  <g transform="translate(311 102)">
+    <circle r="59" fill="none" stroke="var(--cent-drum)" stroke-width="8"/>
+    <circle r="18" fill="var(--cent-metal)" stroke="var(--cent-ink)" stroke-width="1.5"/>
+    <circle r="7" fill="var(--cent-ink)"/>
+    <path d="M-39-39a55 55 0 0 1 78 0l-10 10a41 41 0 0 0-58 0Z M-39 39a55 55 0 0 0 78 0l-10-10a41 41 0 0 1-58 0Z" fill="var(--cent-shoe)"/>
+    <path d="M0-18v-3l-4-3 8-3-8-3 8-3-4-3v-5 M0 18v3l-4 3 8 3-8 3 8 3-4 3v5" fill="none" stroke="var(--cent-ink)" stroke-width="1.3"/>
+    <path d="M27-8v-16m-4 4 4-4 4 4 M27 8v16m-4-4 4 4 4-4" fill="none" stroke="var(--cent-shoe)" stroke-width="2"/>
+  </g>
+
+  <g font-size="14">
+    <text x="109" y="186" fill="var(--cent-ink)">Shoes clear the drum</text>
+    <text x="311" y="186" fill="var(--cent-ink)">Shoes press on the drum</text>
+  </g>
+</g>
+</svg>

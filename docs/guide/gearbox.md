@@ -5,155 +5,201 @@
 <p class="lead">This page explains how a gearbox lets one engine both crawl up a hill and cruise
 on a motorway, and how a gear is chosen.</p>
 
-<div class="badges"><span class="label">Which vehicles have this</span>
+<div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Six-speed automatics; the racing cars a six-speed sequential">Car</span>
 <span class="badge yes" title="Six-speed automatics on the rigid trucks; twelve-speed automated gearboxes on the semis">Truck</span>
 <span class="badge yes" title="A sixteen-speed powershift, or a stepless CVT">Tractor</span>
 </div>
 
-An engine gives its best push only within a band of speeds, and a car has to go from a crawl to
-a motorway. If the engine were joined straight to the wheels, a car that could climb a steep hill
-could not also drive fast, and the other way round. How can one engine do both?
+An engine works well over a limited range of RPM. A gearbox lets it use that range across
+many road speeds, from pulling away to cruising efficiently. See [The torque curve](engine.md#the-torque-curve).
 
-## Two gears: trading speed for strength
+![At the same input speed and torque, low gear gives lower output speed and more torque, illustrated by a car towing a trailer uphill. High gear gives higher output speed and less torque, illustrated by the same car cruising on a highway.](img/gearbox-overview.svg)
 
-A [gear](glossary.md#gear) is a wheel with teeth around its edge. Put two gears side by side so
-that their teeth fit between each other, and turning one turns the other: each tooth pushes the
-next one along. Gears that fit together like this are said to mesh. Two meshed gears turn in
-opposite directions.
-
-When the two gears are different sizes, they turn at different speeds. Every tooth that passes on
-one gear passes on the other, so a gear with 10 teeth has to turn three times to turn a gear with
-30 teeth once. That is a [gear ratio](glossary.md#gear-ratio) of 3.
-
-The big gear turns three times more slowly, but it twists three times harder. A twisting force
-like this is called [torque](glossary.md#torque). A long spanner works the same way: your hand
-travels a long way round for a small turn of the nut, and the nut gets a strong twist. So a gear
-pair trades speed for twist, or twist for speed. Nothing comes free: what is gained in one is paid
-for in the other (and a little is lost to friction on the way). For example, if the small gear
-turns at 3,000 rpm with a twist of 10 N·m, the big one turns at 1,000 rpm with a twist of about 30
-N·m. The power (twist times speed) is the same on both sides.
-
-![A small gear with 10 teeth meshed with a big gear with 30 teeth. They turn in opposite directions. An orange dot marks one tooth on each.](img/gear-pair.svg "A gear pair with a ratio of 3.")
+<span id="two-gears-trading-speed-for-strength"></span>
 
 ## What a gear does
 
-<figure>
-<img src="img/bicycle-cassette-sprockets.jpg" alt="The rear wheel of a racing bicycle with a stack of ten sprockets, from a small one to a large one, beside the chain and rear derailleur">
-<figcaption>A bicycle's rear sprockets. Photo: Cjp24, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Bicycle_cassette_-_10-speed.jpg">Wikimedia Commons</a>.</figcaption>
-</figure>
+When a small gear drives a gear with three times as many teeth, the output turns at one
+third of the input speed and delivers three times the torque before losses. See
+[Gears and gear ratios](mechanical-basics.md#gears-and-gear-ratios).
 
-On a bicycle, a small front sprocket and a big rear one make pedalling easy but slow (good for a
-hill). A big front sprocket and a small rear one make it hard but fast. A gearbox does the same
-for an engine.
+<div class="widget" data-widget="gear-pair"></div>
 
-Each gear has a gear ratio: how many times the engine turns for one
-turn of the gearbox's output. After the gearbox, a second fixed set of gears (the
-[final drive](glossary.md#final-drive)) turns the wheels. Multiply the two and you have how many
-times the engine turns for each turn of the wheels. For example, this can be about 18 in a car's
-first gear, and about 3.6 in its sixth. So a "higher" gear has a smaller ratio: the engine turns
-fewer times for each turn of the wheels.
-<!-- sedan_spec.tres gear_ratios 4.5 ... 0.925; final_drive 3.9 (CAR_BASE): 17.6 and 3.6 -->
+That extra torque is why a car uses a low gear to pull away. It gives the wheels a stronger
+push while the [clutch or torque converter](coupling.md#why-a-coupling-is-needed) lets
+the engine keep turning. As the car gains speed, the engine would soon reach its RPM limit
+in that gear. Shifting up lets the wheels turn faster at the same engine RPM, which suits
+cruising when the car needs less wheel torque.
 
-The same ratio works on torque, the other way round, as with the two gears above. A low gear turns
-the engine many times per wheel turn and multiplies its torque by as much, so the wheels push hard
-but the vehicle moves slowly. For example, with a ratio of 18 an engine giving 150 N·m can give the
-wheels about 2,700 N·m (a little less after friction in the gears), but the wheels turn 18 times
-slower than the engine. In a high gear with a ratio of 3.6 the same engine gives only about
-540 N·m, and the wheels turn five times faster. So a higher gear is not "more power": it gives a
-lower push at a higher speed, for the same power from the engine.
+### Bicycle gears
 
-Why not use the highest gear all the time, then? Because the push is too weak to pull away or
-climb, and the engine would be turning slowly, where it is weakest. And why not the lowest? The
-engine would hit its redline at a low road speed, burning fuel and making noise for very little
-speed. A gearbox lets the driver (or the computer) keep the engine in the speeds where it works
-well, whatever the road speed.
+On a bicycle with one front sprocket, a larger rear sprocket gives the wheel more torque
+and fewer turns for each pedal revolution. A smaller one lets you go faster at the same
+pedalling speed. While you pedal, the selected rear sprocket turns with the rear wheel.
+Bicycle gearing is usually given in wheel turns per pedal turn.
+
+<div class="widget" data-widget="bicycle-gears"></div>
+
+## Where the final drive fits
+
+In a car, truck or tractor, the [final drive](glossary.md#final-drive) adds a fixed reduction
+between the gearbox and the driven wheels. It is often built into the same assembly as the
+[differential](differentials.md).
+
+![Power runs from the engine through the clutch or torque converter, the gearbox and the final drive. The differential then passes it to the left and right driven wheels.](img/final-drive-path.svg "The gearbox changes ratio. The final drive keeps the same ratio in every gear.")
+
+Multiply the selected gear ratio by the final-drive ratio to get the **overall ratio**.
+With the coupling locked and the vehicle going straight, this is how many times the engine
+turns for one turn of the driven wheels. One Carlito car has an overall ratio of about
+18 in first and 3.6 in sixth. A higher gear uses a smaller ratio, so at the same road
+speed the engine turns more slowly.
+<!-- sedan_spec.tres gear_ratios 4.5 ... 0.925; final_drive 3.9: 17.6 and 3.6 -->
+
+The overall ratio also multiplies torque. With 150 N·m at the engine, a ratio of 18 gives
+the driven wheels about 2,700 N·m in total before losses. A ratio of 3.6 gives 540 N·m
+and turns the wheels five times as fast at the same engine RPM.
+
+<details class="gear-ratio-examples"><summary>First and top gear ratios on real vehicles</summary>
+
+These are overall ratios at the driven wheels, including the final drive. A ratio of
+16:1 means 16 engine turns for one wheel turn.
+
+| Vehicle | First | Top |
+| --- | ---: | ---: |
+| Small car · 2019 Honda Fit LX, 6-speed manual <span class="sources">[Honda specifications](https://hondanews.com/en-US/honda-automobiles/releases/release-6998143a5e4e4959a22b0455b466cef8-2019-honda-fit-specifications-features)</span> | 15.99:1 | 3.36:1 (6th) |
+| Race car · CUPRA Leon VZ TCR, SADEV ST90-17 <span class="sources">[CUPRA workshop manual](https://vwgroupmotorsport-onlineplatform.com/storage/downloads/240416_LEON_VZ_TCR_Workshop_Manual_v1%5B444%5D.pdf#page=19)</span> | 9.02:1 | 3.25:1 (6th) |
+| Truck · Volvo FH 500 I-Save, I-Shift AT2812F and 2.31 axle <span class="sources">[TRUCKER road test](https://www.volvotrucks.com/content/dam/volvo-trucks/markets/master/home/news/press-releases/2022/may/volvo-fh-with-i-save-fuel-economy-winner-in-several-tests/TRUCKER-Volvo-I-Save-test-EN.pdf#page=6)</span> | 34.51:1 | 2.31:1 (12th) |
+| Tractor · John Deere 1010 Utility, serial 31001 and up <span class="sources">[John Deere service manual](https://www.jensales.com/content/ppp/john-deere-tractor-service-manual-jd-s-sm2033.pdf#page=4)</span> | 150:1 | 23:1 (5th) |
+
+</details>
+
+### Why trucks and tractors often have more gears
+
+A loaded truck needs enough torque to start on a steep grade and a high gear to cruise
+at low RPM. Close steps between gears help it climb without letting engine RPM fall too
+far on an upshift.
+<span class="sources">[Volvo Trucks on low gearing](https://www.volvotrucks.com/en-en/news-stories/stories/2018/may/I-shift-crawler-gears.html)</span>
+
+A tractor needs slow gears for field work and faster ones for the road. Close steps let it
+pick a ground speed while keeping the engine at the RPM an implement needs. The John Deere
+7R e23, for example, has ten gears in its main field range of 5–16 km/h.
+<span class="sources">[John Deere 7R brochure](https://www.deere.com/assets/pdfs/region-1/products/tractors/7R_Brochure.pdf#page=13)</span>
+
+A passenger car usually has less load to move and fewer jobs that call for an exact slow
+speed, so it can cover everyday driving with fewer ratios.
+
+## Speed and torque by gear
 
 <div class="widget" data-widget="gear-speed"></div>
 
 <div class="widget-limits" hidden>
 
-Each bar runs from idle to the redline in that gear. The push is the engine's full-throttle
-torque at this speed through the gears, with the clutch locked and a tenth of the power lost in
-the gears. It leaves out the torque converter, the tyres' grip and the air, and the governors that
-stop the simulator's `semi` at 90 km/h and its tractor at 40.
-<!-- widgets/gear-speed.js header; VehicleSpec.efficiency 0.9; semi_spec.tres speed_limit_kmh 90, tractors 40 -->
+Speed assumes a locked coupling. Drive torque comes from the full-throttle engine
+curve with 10% lost through the driveline. The acceleration estimate leaves out
+road resistance and traction limits. Speed at redline is set by gearing alone.
+<!-- widgets/gear-speed.js; VehicleSpec.efficiency 0.9 -->
 
 </div>
 
-## Choosing a gear: P, R, N and D
+<span id="choosing-a-gear-p-r-n-and-d"></span>
 
-The selector of an automatic usually has four positions:
+## Choosing a gear
 
-- **P, park.** A steel tooth (the [park pawl](glossary.md#park-pawl)) locks the gearbox's output,
-  so the wheels cannot turn. A brake could do the same, but a tooth in a notch holds with no
-  force from the driver and cannot fade. Heavy trucks often have no P, and park on their spring
-  brakes instead.
-- **R, reverse.** A reverse gear turns the wheels backwards.
-- **N, neutral.** No gear is joined, so the engine turns freely and the vehicle can roll.
-- **D, drive.** The gearbox picks the forward gear itself.
+### Manual
 
-With a manual gearbox, the driver picks each gear with a lever and a clutch pedal (see
-[The manual gearbox](gearbox-kinds.md#the-manual-gearbox)).
+The driver presses the [clutch pedal](coupling.md#the-friction-clutch), moves the lever to a
+numbered gear and lets the clutch back up to reconnect the engine. **N** is Neutral and
+**R** is Reverse. A manual car uses its parking brake to hold it when parked.
 
-## How the automatic chooses a gear
+Some manual gearboxes lock out Reverse while the car is moving forward. In a manual,
+selecting too low a forward gear and letting the clutch up can force the engine past
+its redline. <span class="sources">[Honda owner's manual, reverse lockout](https://techinfo.honda.com/rjanisis/pubs/OM/R0144D/R0144DOM.pdf#page=326)</span> · [The rev limiter](engine.md#limits-the-rev-limiter-and-the-speed-governor).
+
+### Automatic
+
+The selector usually offers **P** for Park, **R** for Reverse, **N** for Neutral and
+**D** for Drive. In D, the gearbox chooses the forward gear. In P, a **parking pawl**
+hooks into a toothed wheel on the gearbox output to hold it still. Heavy trucks often
+use a separate parking brake and have no P position. See
+[Automatic gear selector](driving-basics.md#automatic-gear-selector) and
+[Holding still](holding.md#the-park-pawl).
+
+![Two views of a parking pawl and the toothed parking gear on the output shaft. The pawl clears the teeth out of Park and rotates into a gap when Park is selected.](img/parking-pawl.svg "In Park, the pawl catches between two teeth and stops the output shaft from turning.")
+
+#### Changing selector position while moving
+
+- **Park at 60 km/h.** An electronic selector can reject the request. In some mechanical
+  designs the pawl skips across the moving teeth. Selecting Park while moving can damage
+  the transmission.
+  <span class="sources">[GM parking mechanism](https://patents.google.com/patent/US5630339A/en)</span>
+- **Reverse at 60 km/h.** A protected gearbox can refuse Reverse or select Neutral.
+  If reverse drive does engage while the car is moving forward, the sudden load can
+  damage the transmission or cause a loss of control.
+- **Neutral or Drive.** In Neutral the vehicle coasts without engine power or engine
+  braking. If you reselect Drive while rolling forward, the gearbox chooses a forward
+  gear for the current speed.
+
+Stop before selecting Park or changing direction.
+<span class="sources">[Toyota electronic selector](https://www.toyota.com/content/dam/toyotaowners/digital-owners-manual-v2/en/om47f65u/chapter/ch04se020403.html) ·
+[Toyota driving instructions](https://www.toyota.com/content/dam/toyotaowners/digital-owners-manual-v2/en/om02688u/chapter/ch04se010401.html)</span>
+
+#### How the automatic chooses a gear
 
 The rules that an automatic follows are called its [shift policy](glossary.md#shift-policy).
 
-- **Light pedal, early shifts.** When driving gently, it changes up at low rpm, to keep the engine
-  slow, quiet and thrifty. With the pedal fully down, it holds each gear until close to the
-  redline, because the driver is asking for as much power as possible.
-- **No hunting.** The rpm for changing up and down are kept apart. Otherwise a car cruising at
-  just the rpm where the gearbox changes up would change up, find that the engine is now below
-  the rpm for changing down, change down, and so on, flicking back and forth between two gears.
+- **Light pedal, early shifts.** When driving gently, it changes up at low RPM to keep the engine
+  slow, quiet and thrifty. With the pedal fully down, it can hold a gear longer to make more
+  power available for acceleration.
+- **Avoiding gear hunting.** The upshift and downshift thresholds are spaced apart.
+  If an upshift drops the engine below the downshift threshold, the gearbox can change
+  straight back down and repeat the cycle.
 - **Kickdown.** Pressing the accelerator most of the way down makes the automatic drop one or more
-  gears at once. A lower gear multiplies the torque more and lets the engine spin nearer its best
-  speed, so the car pulls harder at once (for example, when overtaking).
+  gears at once. A lower gear multiplies torque more and raises the engine RPM toward
+  the range where it can make more power, so the car accelerates harder.
 - **Hills.** On a climb, it avoids changing up into a gear that could not hold the speed: the
   higher gear would push too weakly, the car would slow, and the gearbox would have to change
   straight back down. When braking down a long hill, it can change down so that the engine helps
-  to brake ([engine braking](engine.md#friction-and-engine-braking)).
+  to brake ([engine braking](engine.md#engine-braking)).
 - **Starting gear.** Heavy trucks and tractors do not always start in first. First gear can push
   far harder than a light or flat start needs, and every gear skipped saves time, wear and fuel.
   They use the highest gear that can still pull away cleanly, which depends on the load and the
   slope.
-- **Skipping gears.** Gearboxes with twelve or sixteen close gears often skip some when the load
-  allows it (for example, going from sixth straight to eighth), because the engine's speed would
-  hardly change from one to the next.
+- **Skipping gears.** A gearbox with many closely spaced gears can skip a gear if the engine
+  can still pull after the larger drop in RPM. A lightly loaded truck might go straight from
+  sixth to eighth.
 
 ## What happens during a change
 
 ![A graph of engine speed against road speed for a saloon car in five gears. In each gear the engine's speed climbs along a line to about 5,900 rpm, then drops at the upshift to a lower speed in the next gear, making a sawtooth.](img/gears-rpm-sawtooth.svg "Engine speed against road speed, through five gears.")
 
-The wheels keep turning at the speed of the road, so a new gear means a new engine speed. For
-example, at 100 km/h an engine might turn at 4,100 rpm in fourth gear and at 3,200 in fifth. When
-the car changes up, the engine has to slow down from 4,100 to 3,200 as it joins the new gear
-(and speed up again on a change down). How far it drops is set by the two gears' ratios:
+At the same road speed, an upshift slows the engine and a downshift speeds it up. With the
+coupling locked before and after the shift, the change in engine RPM depends on the two gear ratios.
 
-new engine speed = old engine speed × new gear's ratio ÷ old gear's ratio
+<div class="formula"><math display="block">
+  <mtext>New RPM</mtext><mo>=</mo><mtext>old RPM</mtext><mo>×</mo>
+  <mfrac><mtext>new gear ratio</mtext><mtext>old gear ratio</mtext></mfrac>
+</math></div>
 
-With ratios of 1.43 in fourth and 1.11 in fifth, that is 4,100 × 1.11 ÷ 1.43 = about 3,200 rpm.
+Example — shifting from fourth to fifth at 100 km/h.
+
+<div class="formula"><math display="block">
+  <mrow><mn>4,100</mn><mtext> rpm</mtext></mrow><mo>×</mo><mfrac><mn>1.11</mn><mn>1.43</mn></mfrac>
+  <mo>≈</mo><mrow><mn>3,200</mn><mtext> rpm</mtext></mrow>
+</math></div>
 <!-- sedan at 100 km/h: 27.8 m/s ÷ wheel_radius 0.36 × (1.431 or 1.109) × final_drive 3.9 × 60/2π ≈ 4,100 and 3,200 rpm -->
-Gearboxes with many gears close together (a truck's twelve, a tractor's sixteen) make each drop
-small, so the engine stays near its best speed. How the change is handled depends on the kind of
-gearbox.
-<!-- semi_spec.tres steps 1.21-1.24; tractor-kenney 7 → 6.275 is 1.12 -->
 
-If the engine's speed does not match the new gear when the drive is joined, the coupling has to
-drag the engine to the right speed, which jerks the car and heats the clutch. This is why, on an
-upshift, the gearbox's computer cuts the engine's fuel so that it slows to the new speed more
-quickly, and on a downshift gives it a burst of fuel to spin it up to the new speed first (a
-skilled driver with a manual gearbox does the same with the accelerator).
+If the engine speed differs from what the new gear calls for, the
+[coupling](coupling.md) brings the two speeds together.
+In a manual, releasing the clutch quickly with a large speed difference can jerk the
+car and heat the clutch. Before reconnecting, the driver can let the RPM fall on an
+upshift or tap the accelerator to raise it on a downshift. Many automatic gearboxes
+coordinate the engine and clutches to smooth the change.
 
-- **Automatic.** Clutches inside the gearbox hand the drive from one gear to the next (one lets go
-  as the other takes up), so the drive never stops. The engine is briefly given less fuel so that
-  it can slow to its new speed.
-- **Powershift** (tractors). This is also clutch to clutch, so the tractor keeps pulling through
-  the change. You can feel a jolt as each gear takes up.
-- **Automated manual** (semi trucks). A computer works a clutch and an ordinary gearbox. It cuts
-  the fuel, opens the clutch, changes gear, closes the clutch, and brings the fuel back gradually.
-  The drive stops for a moment on every change.
-- **Sequential** (racing cars). The change is very quick, with a short ignition cut.
+Tractors can [keep pulling through a powershift](gearbox-kinds.md#the-powershift).
+Race cars can [shift quickly with a sequential gearbox](gearbox-kinds.md#the-sequential-gearbox).
+An [automated manual](gearbox-kinds.md#the-automated-manual) opens its clutch to shift, so there
+is a brief pause in drive.
 
 ## The stepless gearbox
 

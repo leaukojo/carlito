@@ -1,9 +1,36 @@
 # The tractors
 
-<p class="lead">This page shows the parts the simulator models in a tractor, what each one does,
-and the signals it shares with sloppyCAN.</p>
+<p class="lead">This page introduces farm tractors and shows how one tractor can plough a field,
+mow grass and pull a trailer.</p>
+
+## What makes it a farm tractor?
+
+The word **tractor** can mean two things. On the road, a [tractor unit](truck.md) is the truck
+at the front of a semi-trailer. On a farm, a tractor pulls tools, lifts them and supplies power
+to run them. These tools are called [implements](glossary.md#implement).
+
+Farm tractors come in different shapes to suit the work. A **compact tractor** fits into small
+spaces around a yard. A **utility tractor** handles everyday jobs like moving hay. A **row-crop
+tractor** can run its wheels between rows of plants. Some large field tractors run on tracks.
+<span class="sources">[John Deere tractor types and uses](https://www.deere.com/en/tractors/)</span>
+
+## What connects at the back?
+
+- A **plough** hangs from three arms called the [three-point hitch](glossary.md#hitch).
+  The arms lower the plough into the soil and lift it out again.
+- A **mower** hangs on the same hitch. It also needs a spinning shaft called the
+  [power take-off](glossary.md#pto) (PTO) to turn its blades.
+- A **farm trailer** rides on its own wheels. The tractor pulls it from a low bar called the
+  [drawbar](glossary.md#drawbar). On a tipper, oil under pressure lifts the trailer body to
+  empty it. This use of liquid to move something is called **hydraulics**.
+
+See [Towing](towing.md) for how a trailer follows the tractor around a corner and
+[Implements and the PTO](implements.md) for how the tools work.
 
 ## The controls
+
+See [Driving basics](driving-basics.md#the-controls) for the controls shared with cars.
+The tractor cockpit also shows the hand throttle and the switches for the hitch and powered tools.
 
 <!-- widgets/cockpit.js: its data block cites the signals behind every control -->
 <div class="widget an-widget" data-widget="cockpit" data-family="tractor"></div>

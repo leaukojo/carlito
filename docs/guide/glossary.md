@@ -108,7 +108,7 @@ like [anti-dive](#anti-dive), with sloping links at the rear.
 The angle between a towing vehicle and its trailer, seen from above. It is zero when the two are
 in a straight line.
 
-Too much articulation is a [jackknife](#jackknife). See [Towing](towing.md).
+During a [jackknife](#jackknife) this angle grows out of control. See [Towing](towing.md).
 
 ### Articulated steering
 Steering by bending the whole vehicle in the middle, as some large tractors and loaders do.
@@ -161,8 +161,9 @@ when the engine is not running.
 Its voltage is sent as `battery`.
 
 ### Bias ratio
-How unevenly a limited-slip or Torsen-type differential may split its torque. The slower wheel may
-take up to this many times the faster wheel's torque, and a ratio of 1 is an open differential.
+The maximum ratio of torque between a differential's two outputs. A ratio of 2.5:1 lets the
+better-supported output receive up to 2.5 times the torque the other output can support. An open
+differential has a ratio of 1:1.
 
 ### Bicycle angle
 A single steering angle that stands for the angles of the two front wheels. Picture the car as a
@@ -283,7 +284,7 @@ little away from the wind.
 See [Air and rolling resistance](resistance.md#side-force-and-crosswind).
 
 ### CVT
-A continuously variable transmission, a gearbox with no fixed gears whose ratio changes smoothly.
+A continuously variable transmission, whose ratio can change smoothly over a range.
 The engine can then stay at the speed that suits it while the vehicle speeds up.
 
 On a tractor with one, the driver's pedal asks for a ground speed and the gearbox finds the ratio.
@@ -339,8 +340,8 @@ For example, about 0.65 m² for a saloon. A truck's is several times larger.
 <!-- sedan_spec.tres drag_area 0.65 -->
 
 ### Drawbar
-A rigid bar on the front of a trailer, ending in an eye that drops over a pin low on the back of a
-tractor. The trailer pivots on that one pin.
+A rigid bar on the front of a trailer. A pin through the eye at its end lets the trailer
+pivot behind the tractor.
 
 It carries much less of the trailer's weight than a truck's [fifth wheel](#fifth-wheel). See
 [Towing](towing.md).
@@ -394,6 +395,12 @@ See [Towing](towing.md).
 The last fixed set of gears before the wheels, in the axle. Together with the gearbox's ratio it
 sets how many times the engine turns for each turn of the wheels.
 
+### Fluid coupling
+A device that passes turning force between two bladed wheels through circulating fluid. Some
+early automatic gearboxes used one to let the engine turn while the car was stopped.
+
+See [Fluid coupling](coupling.md#fluid-coupling).
+
 ### Friction ellipse
 The limit on a tyre's total force, drawn as an oval with the push along the road on one axis and
 the push sideways on the other. A tyre can use all its grip for braking, all for turning, or a mix,
@@ -412,7 +419,7 @@ It is sent as `fuel_rate`.
 A wheel with teeth around its edge. Two gears whose teeth fit together turn each other, and a
 small one turns a big one more slowly but with more [torque](#torque).
 
-See [Gearbox and shifting](gearbox.md#two-gears-trading-speed-for-strength).
+See [Gears and gear ratios](mechanical-basics.md#gears-and-gear-ratios).
 
 ### Gear ratio
 How many times the engine turns for each turn of the gearbox's output. A low gear has a large
@@ -517,10 +524,10 @@ Its flow is sent as `scv_flow`.
 
 ### Hydrostatic drive
 A drive through oil, in which a pump turned by the engine pushes oil to a motor that turns the
-output. Its speed can be set to anything, including zero and backwards.
+output. Varying the pump flow lets the motor speed up, slow down or reverse.
 
-A tractor's [CVT](#cvt) uses one for part of its power. See
-[Kinds of gearbox](gearbox-kinds.md#the-tractors-power-split-cvt).
+A [hydrostatic transmission](gearbox-kinds.md#hydrostatic-transmission-hst) uses this as its main
+drive path. A [power-split CVT](gearbox-kinds.md#the-tractors-power-split-cvt) pairs it with a gear path.
 
 ## I
 
@@ -531,6 +538,10 @@ The slowest speed an engine runs at by itself, with no pedal pressed.
 A machine a tractor carries or pulls, such as a plough, a harrow, a mower or a spreader.
 
 See [Implements and the PTO](implements.md).
+
+### Impeller
+The bladed wheel that sets a fluid in motion. In a [torque converter](#torque-converter), the engine
+turns this wheel (also called the pump) to send oil toward the [turbine](#turbine).
 
 ### Inertia
 An object's resistance to changing how it moves. A heavy vehicle takes more force to speed up,
@@ -551,8 +562,8 @@ on [J1939](#j1939).
 The message set heavy trucks use on their CAN bus. Parts of a tractor's network use it too.
 
 ### Jackknife
-A towing vehicle and its trailer folding towards each other until they touch, like a pocket knife
-closing.
+A truck or tractor and its trailer swinging towards each other out of control, like a pocket
+knife closing. They may hit each other before the slide stops.
 
 See [Towing](towing.md#jackknife).
 
@@ -575,8 +586,9 @@ How hard a vehicle is being pushed sideways, usually in a corner, in metres per 
 It is sent as `accLat`.
 
 ### Limited-slip differential
-A differential that lets the two wheels turn at different speeds, but sends more torque to the
-slower wheel when one starts to spin. A Torsen is one kind.
+A differential that lets its outputs turn at different speeds while resisting the speed
+difference. This lets it send more drive torque to the side with more grip when pulling away.
+A Torsen is one kind.
 
 See [Differentials and four-wheel drive](differentials.md#limited-slip-and-torsen-type-differentials).
 
@@ -590,8 +602,11 @@ See [Slip and the grip curve](slip.md#a-tyre-pressed-harder-grips-more-but-not-i
 How far the steering can turn the wheels, in degrees. Full lock is as far as it goes.
 
 ### Lock-up clutch
-A clutch inside a torque converter that joins its two halves solidly once the car is moving, so
-no power is lost to the oil's slip.
+A friction clutch that connects the engine-driven cover of a torque converter to its turbine.
+When fully engaged, it makes the converter's input and output turn together and eliminates the
+power loss from slip between them.
+
+See [Add the lock-up clutch](coupling.md#add-the-lock-up-clutch).
 
 ## M
 
@@ -636,6 +651,14 @@ wheels. The longer the vehicle, the more they cut inside.
 
 See [Towing](towing.md#the-trailer-cuts-inside-a-turn).
 
+### One-way clutch
+A clutch that grips when one part tries to turn a certain way relative to the other, and lets it
+turn freely the other way. In a torque converter it holds the [stator](#stator) still as the car
+pulls away and lets it turn with the oil when the impeller and turbine speeds are close.
+
+See [Freewheeling and one-way clutches](mechanical-basics.md#freewheeling-and-one-way-clutches) and
+[Let the stator turn one way](coupling.md#let-the-stator-turn-one-way).
+
 ### Open differential
 A plain [differential](#differential) that always gives the two wheels the same torque. If one
 wheel loses grip, the other gets no more than the slipping one, so the vehicle can be stuck with
@@ -679,7 +702,7 @@ Automatic gearboxes are built from them. See
 How fast work is done, in watts (W) or kilowatts (kW). An engine's power is its torque times how
 fast it turns, so the same torque gives more power at a higher rpm.
 
-See [The engine](engine.md#torque-and-rpm).
+See [Power from a turning shaft](mechanical-basics.md#power-from-a-turning-shaft).
 
 ### Powershift
 A tractor gearbox that changes gear under load, clutch to clutch, without the driver pressing a
@@ -749,6 +772,8 @@ See [Weight transfer and rollover](weight-transfer.md).
 ### Rpm
 Revolutions per minute, how many full turns a shaft makes in a minute. A car engine idles at
 about 900 rpm, for example.
+
+See [Rotational speed](mechanical-basics.md#rotational-speed).
 
 ## S
 
@@ -822,16 +847,23 @@ An engine stalls when a load slows it until it stops, for example when a clutch 
 fast in too high a gear.
 
 ### Stall speed
-The engine speed a car with a [torque converter](#torque-converter) reaches when it is held still
-on the brakes with the accelerator fully pressed. It is about 2,400 rpm on a saloon, for example.
-
-Nothing stalls: the oil in the converter simply holds the engine back at that speed. See
-[Clutch and torque converter](coupling.md#the-torque-converter).
+The engine speed reached at full throttle with the [torque converter](#torque-converter)'s
+turbine held stationary. In Carlito's saloon it is about 2,400 rpm.
 <!-- Drivetrain.stall_rpm: 2375 on the sedan -->
+
+See [Stall speed](coupling.md#stall-speed).
 
 ### Static friction
 The grip that holds a still tyre in place before it starts to slide. A parked car is held by the
 small springy give of the rubber in each tyre's contact patch.
+
+### Stator
+
+The ring of blades that redirects oil from the turbine back into the impeller in a
+[torque converter](#torque-converter). When held still, the stator helps the converter deliver
+more torque to the turbine.
+
+See [Add a stator](coupling.md#add-a-stator).
 
 ### Steering taper
 A simplification used in driving simulators, in which the steering lock gets smaller as the speed
@@ -884,17 +916,16 @@ radiator. A pellet of wax inside it melts and expands as it heats, which opens t
 See [Fuel, coolant, battery and air](auxiliary.md).
 
 ### Torque
-Turning force, how hard something twists, in newton-metres. An engine makes torque; a brake
-resists it.
+The turning effect of a force, measured in newton-metres.
 
-See [The engine](engine.md#torque-and-rpm).
+See [Torque](mechanical-basics.md#torque).
 
 ### Torque converter
-A fluid coupling between an engine and an automatic gearbox, in which oil thrown by one half turns
-the other half. The car can sit still in gear with the engine running, and at low speed the
-converter also multiplies the engine's torque.
+An oil-driven device between an engine and an automatic gearbox. It adds a third set of blades
+(a stator) to the [fluid coupling](#fluid-coupling), so it can multiply the engine's torque when
+the car pulls away. The car can sit still in gear with the engine running.
 
-See [Clutch and torque converter](coupling.md#the-torque-converter).
+See [Torque converter](coupling.md#torque-converter).
 
 ### Torque curve
 A graph of the most torque an engine can give at each engine speed, with the accelerator pressed
@@ -903,9 +934,9 @@ all the way down.
 See [The engine](engine.md#the-torque-curve).
 
 ### Torsen
-A kind of [limited-slip differential](#limited-slip-differential) that uses worm gears. It can send
-the slower side up to a fixed multiple of the faster side's torque, but only while torque goes
-through it.
+A kind of [limited-slip differential](#limited-slip-differential) that uses friction from loaded
+helical gears to bias torque. The torque it can deliver to the better-supported side depends on
+how much torque the other side can support and on the [bias ratio](#bias-ratio).
 
 ### Track
 The distance between the left and right wheels of one axle.
@@ -926,6 +957,10 @@ See [ISO 11992](#iso-11992).
 The thick outer layer of rubber that touches the road, moulded into blocks separated by grooves.
 
 See [Tyres and grip](tyres.md#the-contact-patch).
+
+### Turbine
+A bladed wheel that moving fluid turns. In a [torque converter](#torque-converter), oil from the
+[impeller](#impeller) turns the turbine, which drives the gearbox input shaft.
 
 ### Turbocharger
 A device near the engine that uses exhaust gas to spin a turbine. A shared shaft drives a

@@ -3,7 +3,7 @@
 <p class="lead">This page explains how braking, accelerating and cornering move a vehicle's
 weight between its wheels, and when it tips.</p>
 
-<div class="badges"><span class="label">Which vehicles have this</span>
+<div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Every car and van">Car</span>
 <span class="badge yes" title="Every truck, semi and trailer">Truck</span>
 <span class="badge yes" title="Both tractors, with or without an implement">Tractor</span>
@@ -16,15 +16,10 @@ moves to one side, the vehicle tips over.
 
 ## Why weight moves
 
-If you stand on a bus that brakes suddenly, you lurch forward: your feet are slowed by the floor,
-but the rest of you carries on. The same happens to a vehicle. Its tyres slow it at road level, but
-most of its mass sits higher up, at its [centre of mass](glossary.md#centre-of-mass). That mass
-carries on forward, so it presses the front tyres down and lifts weight off the rear ones. This is
-called [weight transfer](glossary.md#weight-transfer). A tall box standing on a trolley does the
-same when the trolley stops suddenly: it tips forward.
-
-It is worth saying what weight transfer is not: the car does not get heavier or lighter. The
-total weight the tyres carry stays the same, and only its share between the wheels changes.
+During braking, the road pushes backwards at the tyres, below the vehicle's
+[centre of mass](glossary.md#centre-of-mass). That push slows the vehicle and tips its nose down.
+The front tyres carry more of the load, and the rear tyres carry less. This change in the
+share of the load is called [weight transfer](glossary.md#weight-transfer).
 
 It happens in every direction:
 
@@ -45,16 +40,23 @@ Put together, the load that moves is:
 
 <div class="formula"><math display="block"><mi>ΔF</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mo>×</mo><mi>a</mi><mo>×</mo><mi>h</mi></mrow><mi>L</mi></mfrac></math></div>
 
-Here *m* is the vehicle's mass (in kilograms), *a* its acceleration (in metres per second per
-second, and braking and cornering are accelerations too), *h* the height of its centre of mass and
+Here *m* is the vehicle's mass (in kilograms), *a* its
+[acceleration](mechanical-basics.md#speed-and-acceleration) (in m/s²), *h* the height of its centre of mass and
 *L* the distance between the wheels (the wheelbase for braking and accelerating, the track for
 cornering, both in metres). *ΔF* is the load, in [newtons](glossary.md#newton), added to the
 wheels at one end and taken off the other.
 
-For example, a 1,000 kg car brakes at 8 m/s² (about 0.8 g) with its centre of mass 0.5 m high and
-a wheelbase of 2.5 m: 1,000 × 8 × 0.5 ÷ 2.5 = 1,600 newtons. That is about the weight of 160 kg
-moved from the rear tyres to the front ones, out of a total weight of about 9,800 newtons. Raise
-the centre of mass to 1 m, as in a tall van, and the same braking moves twice as much.
+Example — a 1,000 kg car braking at 8 m/s². Its centre of mass is 0.5 m high and its wheelbase
+is 2.5 m.
+
+<div class="formula"><math display="block">
+  <mi>ΔF</mi><mo>=</mo>
+  <mfrac><mrow><mrow><mn>1,000</mn><mtext> kg</mtext></mrow><mo>×</mo><mrow><mn>8</mn><mtext> m/s²</mtext></mrow><mo>×</mo><mrow><mn>0.5</mn><mtext> m</mtext></mrow></mrow><mrow><mn>2.5</mn><mtext> m</mtext></mrow></mfrac>
+  <mo>=</mo><mrow><mn>1,600</mn><mtext> N</mtext></mrow>
+</math></div>
+
+That is about the weight of 160 kg moved from the rear tyres to the front. With the centre
+of mass twice as high, the same braking moves twice the load.
 
 <div class="widget" data-widget="weight-transfer"></div>
 
@@ -72,41 +74,35 @@ heavy moves twice the load, and it also weighs twice as much.
 
 ### Where the formula comes from
 
-<details><summary>Newton's laws of motion in brief</summary>
+Apply [Newton's second law](mechanical-basics.md#newtons-laws-of-motion) to the braking
+example above to find the road's force on the car, treating braking as the only horizontal force.
 
-1. **First law.** A body stays still, or keeps moving at the same speed in the same direction,
-   unless a force acts on it. Its resistance to a change is its [inertia](glossary.md#inertia).
-2. **Second law.** A force gives a body an acceleration: force = mass × acceleration. The same push
-   speeds up a body twice as heavy half as fast. It holds for turning too: a
-   [torque](glossary.md#torque) sets a body turning, and a body that is not starting to turn has
-   all its torques cancelling out.
-3. **Third law.** When one body pushes on another, the other pushes back just as hard, the opposite
-   way. A braking tyre pushes the road forward, and the road pushes the tyre back.
+<div class="formula"><math display="block">
+  <mrow><mn>1,000</mn><mtext> kg</mtext></mrow><mo>×</mo><mrow><mn>8</mn><mtext> m/s²</mtext></mrow>
+  <mo>=</mo><mrow><mn>8,000</mn><mtext> N</mtext></mrow>
+</math></div>
 
-</details>
+The road's push acts 0.5 m below the centre of mass. That gives a nose-down
+[torque](mechanical-basics.md#torque).
 
-Two of Newton's laws of motion are at work. A body keeps moving as it was unless a force changes
-that (the first law; this resistance is the body's [inertia](glossary.md#inertia)), and the force
-it takes is the body's mass × its acceleration (the second law). To slow the 1,000 kg car above at
-8 m/s², the road has to push back on its tyres with 1,000 × 8 = 8,000 newtons.
+<div class="formula"><math display="block">
+  <mrow><mn>8,000</mn><mtext> N</mtext></mrow><mo>×</mo><mrow><mn>0.5</mn><mtext> m</mtext></mrow>
+  <mo>=</mo><mrow><mn>4,000</mn><mtext> N·m</mtext></mrow>
+</math></div>
 
-That push acts at the road, but the mass it slows sits higher up, at the centre of mass. A push
-that is not in line with the mass does more than slow it: it also tries to turn it. That is why the
-tall box on a stopping trolley tips forward: its foot is slowed while its top carries on. The
-road's push slows the car from 0.5 m below its centre of mass, so it tries to tip the car
-nose-down. The size of a turning effect is its [torque](glossary.md#torque): the force × the
-distance from where it acts, here 8,000 × 0.5 = 4,000 newton-metres.
-
-The car does not tip over, because the road answers with a turning effect of its own: it pushes up
-harder on the front tyres and less on the rear ones. A change of *ΔF* at each end, a wheelbase
-apart, makes a torque of *ΔF* × *L*. The car settles where the two balance (a body that is not
-starting to turn has its torques cancel, which is the second law again, applied to turning):
+The road pushes up harder on the front tyres and less on the rear ones. A change of *ΔF* at each
+end, a wheelbase apart, makes a nose-up torque of *ΔF* × *L*. Once the car settles, the two
+torques balance.
 
 <div class="formula"><math display="block"><mi>ΔF</mi><mo>×</mo><mi>L</mi><mo>=</mo><mi>m</mi><mo>×</mo><mi>a</mi><mo>×</mo><mi>h</mi></math></div>
 
-That is the formula above, written another way: 1,600 × 2.5 = 4,000. The car's resistance to being
-turned (its inertia in pitch) is not in it. That inertia only decides how quickly the nose dips when
-the brakes come on, not how much load has moved once it has.
+<div class="formula"><math display="block">
+  <mrow><mn>1,600</mn><mtext> N</mtext></mrow><mo>×</mo><mrow><mn>2.5</mn><mtext> m</mtext></mrow>
+  <mo>=</mo><mrow><mn>4,000</mn><mtext> N·m</mtext></mrow>
+</math></div>
+
+The car's resistance to pitching determines how quickly the nose dips when the brakes come on.
+The equation gives the load transfer once the car settles.
 
 ## The suspension's part
 
@@ -133,18 +129,31 @@ wide car runs out of grip and slides long before it could tip, but a tall, narro
 reach its tipping point while its tyres still grip. That tipping point is called the
 [rollover threshold](glossary.md#rollover-threshold).
 
-The inside wheels lift when the load moved sideways equals half the total weight (*ΔF* = *m* ×
-*g* ÷ 2, with *g* = 9.8 m/s², the acceleration of gravity), which happens at a sideways
-acceleration of:
+The inside wheels lift when the load moved sideways equals half the total weight. Here *L*
+is the track, *h* is the height of the centre of mass, and *g* is 9.8 m/s².
 
-<div class="formula"><math display="block"><msub><mi>a</mi><mtext>lift</mtext></msub><mo>=</mo><mfrac><mrow><mi>g</mi><mo>×</mo><mi>L</mi></mrow><mrow><mn>2</mn><mo>×</mo><mi>h</mi></mrow></mfrac></math></div>
+<div class="formula"><math display="block">
+  <msub><mi>a</mi><mtext>lift</mtext></msub><mo>=</mo>
+  <mfrac><mrow><mi>g</mi><mo>×</mo><mi>L</mi></mrow><mrow><mn>2</mn><mo>×</mo><mi>h</mi></mrow></mfrac>
+</math></div>
 
-with *L* the track. For example, a car with a track of 1.6 m and a centre of mass 0.5 m high
-reaches it at 9.8 × 1.6 ÷ (2 × 0.5) = about 16 m/s², more than its tyres can give on a dry road
-(about 10 m/s²), so it slides first. A loaded truck with a track of 2 m and a centre of mass 2 m
-high reaches it at 9.8 × 2 ÷ (2 × 2) = 4.9 m/s², about half a g, and its tyres can easily give
-that much. It tips first. (Real vehicles
-lean on their springs, which moves the centre of mass outwards and lowers the figure a little.)
+Example — a car and a loaded truck.
+
+<div class="formula"><math display="block">
+  <mtext>Car</mtext><mo>=</mo>
+  <mfrac><mrow><mrow><mn>9.8</mn><mtext> m/s²</mtext></mrow><mo>×</mo><mrow><mn>1.6</mn><mtext> m</mtext></mrow></mrow><mrow><mn>2</mn><mo>×</mo><mrow><mn>0.5</mn><mtext> m</mtext></mrow></mrow></mfrac>
+  <mo>≈</mo><mrow><mn>16</mn><mtext> m/s²</mtext></mrow>
+</math></div>
+
+<div class="formula"><math display="block">
+  <mtext>Truck</mtext><mo>=</mo>
+  <mfrac><mrow><mrow><mn>9.8</mn><mtext> m/s²</mtext></mrow><mo>×</mo><mrow><mn>2</mn><mtext> m</mtext></mrow></mrow><mrow><mn>2</mn><mo>×</mo><mrow><mn>2</mn><mtext> m</mtext></mrow></mrow></mfrac>
+  <mo>=</mo><mrow><mn>4.9</mn><mtext> m/s²</mtext></mrow>
+</math></div>
+
+On dry asphalt the car runs out of grip before it reaches its lifting threshold. The truck can
+reach its threshold while its tyres still grip. Body roll moves the centre of mass outward and
+lowers the threshold a little.
 
 The same threshold can be seen another way. The weight pulls the centre of mass down, and the body
 carrying on pushes it outwards. Added together, they make one push that leans outwards, more the

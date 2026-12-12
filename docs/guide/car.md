@@ -5,17 +5,9 @@ the signals it shares with sloppyCAN.</p>
 
 ## The controls
 
-<!-- widgets/cockpit.js: its data block cites the signals behind every control -->
-<div class="widget an-widget" data-widget="cockpit"></div>
-
-<div class="widget-limits" hidden>
-
-The simulator has no clutch pedal: it works the clutch for you, also when shifting by hand. The
-key and the indicators are only worked by sloppyCAN (when driving locally, the key stays at
-Ignition).
-<!-- InputRouter: "local input is always Ignition"; turnL / turnR have no local source -->
-
-</div>
+See the interactive [car cockpit](driving-basics.md#the-controls) for the pedals, switches and
+manual and automatic layouts. [Controls and who drives](controls.md#choosing-a-gear) describes
+how Carlito uses them.
 
 ## Under the bodywork
 

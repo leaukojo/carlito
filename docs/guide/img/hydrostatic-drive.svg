@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 153" width="420" height="153">
+<title>The two oil lines of a hydrostatic transmission</title>
+<!-- Simplified closed loop, based on Danfoss AX152886481277en-000101 pp. 8–9. Omits the support circuit. -->
+<style>
+.hg-text{font:600 14px system-ui,sans-serif;fill:var(--fig-ink,#1c1c1f);text-anchor:middle}
+.hg-note{font:13px system-ui,sans-serif;fill:var(--fig-muted,#6b6b75);text-anchor:middle}
+.hg-body{fill:var(--fig-fill,#f3f1ec);stroke:var(--fig-ink,#1c1c1f);stroke-width:1.5}
+.hg-shaft{fill:none;stroke:var(--fig-ink,#1c1c1f);stroke-width:5}
+.hg-oil{fill:none;stroke:var(--fig-blue,#1d5ca8);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.hg-direction{fill:var(--fig-blue,#1d5ca8)}
+@media(prefers-color-scheme:dark){
+  .hg-text{fill:var(--fig-ink,#e9e7e2)}.hg-note{fill:var(--fig-muted,#a6a6b0)}
+  .hg-body{fill:var(--fig-fill,#22242a);stroke:var(--fig-ink,#e9e7e2)}
+  .hg-shaft{stroke:var(--fig-ink,#e9e7e2)}
+  .hg-oil{stroke:var(--fig-blue,#8ab6ff)}.hg-direction{fill:var(--fig-blue,#8ab6ff)}
+}
+</style>
+<text class="hg-note" x="210" y="18">Oil to motor</text>
+<path class="hg-oil" d="M127 61V30H293V61M293 95V125H127V95"/>
+<path class="hg-direction" d="M216 30L203 23V37ZM203 125L216 118V132Z"/>
+<text class="hg-note" x="210" y="146">Oil back to pump</text>
+<path class="hg-shaft" d="M18 78H85M335 78H402"/>
+<text class="hg-note" x="44" y="64">Engine</text>
+<text class="hg-note" x="376" y="64">Wheels</text>
+<rect class="hg-body" x="80" y="55" width="94" height="46" rx="7"/>
+<rect class="hg-body" x="246" y="55" width="94" height="46" rx="7"/>
+<text class="hg-text" x="127" y="75">Variable</text>
+<text class="hg-text" x="127" y="91">oil pump</text>
+<text class="hg-text" x="293" y="75">Hydraulic</text>
+<text class="hg-text" x="293" y="91">motor</text>
+</svg>

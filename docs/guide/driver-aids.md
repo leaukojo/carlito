@@ -2,10 +2,11 @@
 
 # ABS, traction and stability control
 
-<p class="lead">This page explains how ABS, traction control and stability control watch each
-wheel and keep the tyres from sliding.</p>
+<p class="lead">The anti-lock braking system (ABS) helps you steer while braking.
+Traction control (TC) limits wheelspin as you accelerate. Electronic stability control (ESC)
+helps the car follow the bend when it starts to slide.</p>
 
-<div class="badges"><span class="label">Which vehicles have this</span>
+<div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="ABS, traction and stability control on every road car and van; one racing car has only traction control, the other nothing">Car</span>
 <span class="badge yes" title="ABS, traction control and stability control on every truck, with roll stability; ABS and roll control on the semi-trailers">Truck</span>
 <span class="badge no" title="None: a farm tractor's driver works the diff lock and front drive by hand">Tractor</span>
@@ -15,63 +16,81 @@ A tyre grips best just before it starts to slide. A driver braking hard on a wet
 where that point is for each of four tyres, let alone hold them all there. How does a modern car
 manage it?
 
-## All three aim at the same point
+## When do the aids step in?
 
-[Slip and the grip curve](slip.md#the-grip-curve) shows the grip curve: grip rises with slip to a
-peak, then falls away. A tyre held at the peak gives the most force it can. Past it, the tyre
-slides, grips less, and slides more. The aids try to keep the tyres from going past that peak.
+On a dry road, you can drive all day without any of the three stepping in. They keep watching
+even when they have nothing to correct. What matters is how much grip you ask for compared with
+[how much the tyres have](slip.md#the-grip-curve).
 
-A person needs a good part of a second to notice a wheel locking and react, and by then the wheel
-has long since gone past the peak. A computer that reads a sensor on every wheel can check them
-many times a second and act long before a person could. The driver aids use that speed:
-ABS while braking, traction control while accelerating, and stability control when the whole
-vehicle starts to slide or tip.
+Imagine crossing a patch of black ice. Even with your foot steady on the pedal, a driven wheel
+can start spinning as you accelerate, so TC cuts power. If you're braking gently instead, the
+same drop in grip can bring a wheel close to locking and trigger ABS. In a bend, the rear tyres
+might reach the ice while the front tyres are back on dry road. The tail starts to swing out
+and ESC can step in even if you're pressing neither pedal.
 
-One thing they cannot do is add grip: the road and the tyres decide how much there is, and the aids
-only help the driver use it (see
-[Sharing grip between braking and turning](slip.md#sharing-grip-between-braking-and-turning)).
-A car with every aid still slides on ice if the driver asks for more than the ice can give.
+None of the three can add grip. The tyres have to
+[share what they have between braking and turning](slip.md#sharing-grip-between-braking-and-turning).
 
 ## ABS
 
-![A graph of speed over one second of hard braking. The car's speed falls smoothly. A locked wheel's speed drops to zero within a fraction of a second. An ABS wheel's speed dips and recovers about five times, staying close to the car's speed.](img/abs-wheel-speeds.svg "Wheel speeds in a hard stop, locked and with ABS.")
+A locked wheel stops turning while the car is still moving. Turn the steering wheel and the
+locked front tyres keep sliding in much the same direction. To steer again, they need to roll.
 
-[ABS](glossary.md#abs) (anti-lock braking system) releases a wheel's brake just enough to keep the
-wheel turning, when braking hard would lock it. How does it know? Each wheel has a sensor that
-reports how fast it turns. A wheel about to lock slows down much faster than the car does, and
-slower than the other wheels. When the computer sees that, it lets the brake go for a moment, so the
-wheel speeds up again and its grip comes back, and then it applies the brake again. It repeats this
-many times a second, and the driver feels it as a judder in the pedal.
+![Four wheel-speed sensors report to the ABS unit, which can adjust brake pressure separately at each wheel.](img/abs-sensors.svg "How ABS can ease one brake while the other three keep braking.")
 
-ABS has two benefits:
+Each sensor measures **how fast its wheel turns**. The [ABS](glossary.md#abs) computer uses those
+readings to estimate how fast the car is moving. If one wheel slows much faster than the car,
+the computer opens a valve to reduce pressure at that brake. As the wheel picks up speed again,
+the computer builds pressure back up. It can repeat this many times a second.
+<!-- https://www.bosch-mobility.com/en/solutions/braking-systems/antilock-braking-system/ -->
 
-- **A shorter stop on most surfaces**, because the tyre stays near its peak instead of sliding.
-- **Steering while braking**, because a turning tyre can still push sideways while a locked one
-  cannot ([see the forces](forces.md#example-emergency-stop)). This is the main benefit: a driver
-  can brake as hard as possible and still steer round the obstacle.
+### Why did drivers learn to pump the brakes?
 
-The shorter stop is not always true. On loose gravel or deep snow, a locked wheel digs in and
-pushes a wedge of material ahead of it, which helps to stop the car, so a car without ABS can stop
-in a shorter distance (see [The grip curve](slip.md#the-grip-curve)). The car with ABS keeps its
-steering, which is usually worth more.
+Before ABS, drivers were often taught to press and release the brake pedal repeatedly in a skid.
+Each release gave locked wheels a chance to roll again, so the driver could steer. The drawback
+was that lifting off eased **all four** brakes, even on wheels that still had grip.
 
-<details><summary>What the driver feels, and what to do</summary>
+**In an emergency stop with four-wheel ABS, press hard and hold the pedal down.** Steer where
+you want to go. You may hear a rattle or feel the pedal pulse as ABS works. Keep the pressure
+on so the system can adjust each brake. Pumping the pedal interrupts that braking.
+<!-- https://www.pa.gov/agencies/dmv/driver-services/pennsylvania-drivers-manual/online-drivers-manual/special-circumstances-and-emergencies -->
 
-When ABS acts, the pedal pulses under the foot and a noise comes from the brakes. This is normal,
-and it means the system is working. The driver should keep pressing hard and steer, because
-letting up or pumping the pedal (the old advice for cars without ABS) only takes the braking away.
+### How far does the car travel?
 
-</details>
+Compare two hard stops from 100 km/h. Both speeds below are **car speeds over the road**.
+Without ABS, all four wheels lock in this example. Move the time slider to see how fast that
+car is still sliding when the car with ABS stops. The distances show how far each car has
+travelled by that instant. The friction force is the backwards push
+of the road on all four tyres together. The bars show that force in kilonewtons (kN)
+while each car is braking. They stay on screen after the cars stop.
+
+<div class="widget" data-widget="abs-stop"></div>
+
+<div class="widget-limits" hidden>
+
+This example uses the 1,150 kg sedan on level ground. Ideal ABS holds the tyres at peak grip.
+Locked tyres slide at 80% of that peak on [Carlito's grip curve](slip.md#the-grip-curve).
+Both stops start with full braking. The calculation leaves out reaction time, air drag,
+rolling resistance and limits on brake force.
+<!-- widgets/abs-stop.js -->
+
+</div>
+
+On pavement, keeping the tyres near peak grip usually shortens the stop. On loose gravel or
+deep snow, a locked wheel can push up a wedge of material that slows the car even faster.
+The main benefit of ABS is that you can still [steer while braking](forces.md#example-emergency-stop).
 
 ## Traction control
 
-Traction control does for driving what ABS does for braking: it stops a driven wheel from spinning
+Traction control limits wheelspin as you accelerate. It steps in
 when the driver asks for more than the tyre can take
 ([see the forces](forces.md#example-pulling-away)). A spinning wheel has passed the peak of the grip
 curve, so it pushes less and the car accelerates less, and on ice or mud it digs itself in. The
 system sees it the same way ABS does: a driven wheel turning much faster than the car is moving
 (compared with the other wheels) is spinning. Depending on the vehicle, it reduces the engine's
-torque, brakes the spinning wheel, or both. On trucks, this system is often called ASR.
+torque, brakes the spinning wheel, or both. You may also see traction
+control called **ASR**, short for *anti-slip regulation*.
+<!-- Volkswagen Polo, Safety https://www.volkswagen-newsroom.com/en/the-new-polo-international-driving-presentation-3102/download#page=44 -->
 
 Braking one spinning wheel helps for a second reason. The ordinary
 [differential](differentials.md) sends the same torque to both driven wheels, so a wheel on ice
@@ -105,13 +124,19 @@ wheel whose pull turns the car the way it needs.
 - In both cases, it can also reduce the engine's torque, which slows the car and gives the tyres
   more grip to spare.
 
-It is normally inactive at very low speed.
+### How do the three work together?
 
-<!-- photo: a stability control warning lamp flashing on a dashboard -->
+In many cars, one electronic control unit (ECU) runs all three functions. You may hear it
+called the **ABS/ESC module** or the **ESP unit** (electronic stability program). It shares
+wheel-speed readings and brake valves across all three jobs and can ask the engine computer
+to reduce torque.
+<!-- https://www.bosch-mobility.com/en/solutions/braking-systems/electronic-stability-program/ -->
 
-Stability control cannot do more than the tyres allow. It helps most when the car is only a little
-past the limit, and a driver who is going far too fast for the road is still going to leave it
-(see [Understeer and oversteer](understeer.md) for the slides it catches).
+Suppose you brake in a left bend and the tail swings out. ESC wants more braking on the right
+front wheel to straighten the car. If that wheel starts to lock, ABS limits the pressure there.
+Both are working at once. Accelerate out of the bend and TC can limit wheelspin while ESC
+still checks whether the car is [turning as intended](understeer.md).
+<!-- docs/sources.md § Stability control, R140 6.3 [178] -->
 
 ### Roll stability on trucks
 
@@ -137,14 +162,38 @@ sensors can.
 
 ## The dashboard lamps
 
-Vehicles tell the driver what the aids are doing with warning lamps. The exact names vary.
+![A button showing a car with two wavy skid marks and OFF below it, beside an amber ABS warning lamp in a circle.](img/esc-off.svg "Two common dashboard symbols. Only the one on the left is a button.")
 
-| Lamp | Usually means |
+### Can I switch ABS off?
+
+Most road cars have no ABS switch. The skidding-car **OFF** button usually changes traction
+or stability control. For example, on some Hyundais a brief press limits traction control
+and a longer press disables both TC and ESC. ABS stays on.
+
+Leave the aids on for normal driving, including on icy roads. If you're stuck in deep snow
+or mud, traction control can cut power just when you need a little wheelspin to get moving.
+If your owner's manual allows it, use the button briefly to get free, then switch the aids
+back on. Check the manual for what a press does in your car.
+<!-- https://ownersmanual.hyundai.com/full_webhelp/MEa/2026/en_US/idde8129c14df.html -->
+
+### What lights up?
+
+On **real dashboards**, several lamps light briefly at start-up as a check. After that,
+these are common meanings. Some cars use the same skidding-car symbol for TC and ESC.
+
+| Real vehicle | What the driver sees |
 | --- | --- |
-| ESC | Flashing: stability control is acting. Steady: it is switched off or has a fault. |
-| TC | Traction control is switched off or has a fault. |
-| ABS | ABS has a fault. |
-| Trailer ABS | The trailer's ABS has a fault. |
+| Skidding car | Flashes when TC or ESC intervenes. A steady light can indicate a fault. |
+| Skidding car with OFF | Traction or stability control has been limited or switched off. |
+| ABS | A light that stays on warns of a possible ABS fault. Have the system checked. |
+| Trailer ABS | A persistent warning on a truck can indicate a fault in the trailer's ABS. |
+<!-- https://ownersmanual.hyundai.com/full_pdf/NX4OB/2026/en_US#page=88 -->
+
+**Carlito's dashboard** uses letters. ESC flashes during an intervention and stays lit when
+switched off. TC lights for the traction-control off switch. Neither switch disables ABS.
+On the cab-over semi, **ABS** lights while the trailer's ABS is working. On the conventional
+semi, **TRLR ABS** repeats the lamp signal sent by sloppyCAN.
+<!-- src/ui/dashboard.gd LAMP_COMPUTED, LAMP_INPUT_FIELDS and contract/carlito_contract.json trailer_abs, trailer_abs_lamp -->
 
 ## What Carlito simulates
 
@@ -176,9 +225,7 @@ The parameters the simulator uses for this, and where each is set, are listed in
   out in advance. It does nothing below 20 km/h or in reverse, and roll stability steps in at 70 %
   of the lift point measured for each truck and load.
   <!-- StabilityControl header, MIN_SPEED, ROLL_SHARE 0.7; GroundDriveSpec.esc_reference_k, esc_roll_lift_g -->
-- **Lamps without faults.** The aids never fail. The semi's ABS lamp shows that the trailer's ABS
-  is acting, instead of a fault.
-  <!-- dashboard.gd trailer_abs "ABS" -->
+- **No simulated failures.** See [the dashboard lamps](#the-dashboard-lamps) for what the lights show.
 - **No brake assist** that adds pedal for a panicking driver.
 - **No aid follows a fitted tyre's own peak**: all tyres share one curve, so the aids always aim
   at the same slip.
@@ -205,7 +252,7 @@ The parameters the simulator uses for this, and where each is set, are listed in
 
 ## Related
 
-- [Slip and the grip curve](slip.md): the grip peak all three aids aim at.
+- [Slip and the grip curve](slip.md): how grip changes as a tyre slides.
 - [Brakes](brakes.md): the hardware they work through.
 - [Understeer and oversteer](understeer.md): the slides stability control catches.
 - [Glossary](glossary.md): every term on this page.

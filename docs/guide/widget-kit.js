@@ -180,8 +180,9 @@
     if (c.sig) html += '<span class="an-sig">' + c.sig + '</span>';
     var P = c.photo;
     if (P) {
-      html = '<div class="w-card-text">' + html + '</div><figure class="w-photo"><img src="' + P.src +
-        '" alt="Photo: ' + c.name + '" loading="lazy"><figcaption>Photo: <a href="' + P.page +
+      html = '<div class="w-card-text">' + html + '</div><figure class="w-photo">' +
+        '<a class="image-link" href="' + P.src + '" target="_blank" rel="noopener"><img src="' + P.src +
+        '" alt="Photo: ' + c.name + '" loading="lazy"></a><figcaption>Photo: <a href="' + P.page +
         '" target="_blank" rel="noopener">' + P.author + '</a>, ' + P.licence + '</figcaption></figure>';
     }
     info.classList.toggle('w-card', !!P);

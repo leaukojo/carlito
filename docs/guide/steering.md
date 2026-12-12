@@ -3,7 +3,7 @@
 <p class="lead">This page follows a steering request from the driver's hands to each front
 wheel, and explains how that turns the vehicle.</p>
 
-<div class="badges"><span class="label">Which vehicles have this</span>
+<div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Every car, van and racing car">Car</span>
 <span class="badge yes" title="The rigid trucks and the semi tractor units; trailers are not steered">Truck</span>
 <span class="badge yes" title="Both tractors, plus auto-steer">Tractor</span>
@@ -59,11 +59,25 @@ Both must be true, so the bicycle rolls round a circle whose centre, the turn ce
 the two lines meet. Each tyre pushes sideways, at right angles to itself, so both pushes point
 towards the turn centre: they are what bend the car's path into that circle.
 
-That single angle is called the [bicycle angle](glossary.md#bicycle-angle). It sets the size of
-the turn: the radius at the rear axle is the [wheelbase](glossary.md#wheelbase) divided by the
-tangent of the angle. A longer wheelbase, or a smaller angle, gives a wider circle. For example,
-a car with a wheelbase of 2.5 m and its front wheel angled 10 degrees circles at about
-2.5 ÷ 0.18 = 14 m radius at the rear axle, and at 20 degrees at about 2.5 ÷ 0.36 = 7 m.
+That single angle is called the [bicycle angle](glossary.md#bicycle-angle). A longer
+[wheelbase](glossary.md#wheelbase) or a smaller angle gives the rear axle a wider circle.
+
+<div class="formula"><math display="block">
+  <mtext>Turn radius</mtext><mo>=</mo>
+  <mfrac><mtext>wheelbase</mtext><mrow><mi>tan</mi><mo>(</mo><mtext>bicycle angle</mtext><mo>)</mo></mrow></mfrac>
+</math></div>
+
+Example — two steering angles with a 2.5 m wheelbase.
+
+<div class="formula"><math display="block">
+  <mfrac><mrow><mn>2.5</mn><mtext> m</mtext></mrow><mrow><mi>tan</mi><mo>(</mo><mrow><mn>10</mn><mtext>°</mtext></mrow><mo>)</mo></mrow></mfrac>
+  <mo>≈</mo><mrow><mn>14</mn><mtext> m</mtext></mrow>
+</math></div>
+
+<div class="formula"><math display="block">
+  <mfrac><mrow><mn>2.5</mn><mtext> m</mtext></mrow><mrow><mi>tan</mi><mo>(</mo><mrow><mn>20</mn><mtext>°</mtext></mrow><mo>)</mo></mrow></mfrac>
+  <mo>≈</mo><mrow><mn>7</mn><mtext> m</mtext></mrow>
+</math></div>
 
 The rear wheels run round a smaller circle than the front ones, so they cut inside the path the
 front wheels took. That is why a long truck has to swing wide at a corner so that its rear
@@ -153,14 +167,29 @@ number, the tighter the turn:
 | 10 | 100 m | a gentle curve |
 | 100 | 10 m | a tight turn, as at the end of a field |
 
-It is 1,000 divided by the turn radius in metres, so its unit is written 1/km ("per kilometre").
+Curvature is the inverse of the turn radius, expressed in 1/km.
 
-The steering then works out the wheel angle that drives that curve, which depends on the tractor's
-wheelbase, and turns the wheels to it. The driver still works the speed. Why send a curvature and
-not an angle? The same curvature makes any tractor follow the same path, whatever its wheelbase,
-while the same angle would give a different circle for each. For example, a curvature of 100 asks
-for a circle of 10 m radius, and a tractor with a 2.5 m wheelbase needs about 14 degrees of angle for it
-(the tangent is 2.5 ÷ 10 = 0.25) but one with a 3 m wheelbase needs about 17.
+<div class="formula"><math display="block">
+  <mtext>Curvature</mtext><mo>=</mo><mfrac><mn>1</mn><mtext>turn radius in km</mtext></mfrac>
+</math></div>
+
+The steering works out the wheel angle for the requested curve, and the driver controls the speed.
+The same curvature makes two tractors follow the same path even if their wheelbases differ.
+
+Example — a curvature of 100 per kilometre gives a 10 m radius. The two tractors need
+different bicycle angles.
+
+<div class="formula"><math display="block">
+  <mi>arctan</mi><mo>(</mo>
+  <mfrac><mrow><mn>2.5</mn><mtext> m</mtext></mrow><mrow><mn>10</mn><mtext> m</mtext></mrow></mfrac>
+  <mo>)</mo><mo>≈</mo><mrow><mn>14</mn><mtext>°</mtext></mrow>
+</math></div>
+
+<div class="formula"><math display="block">
+  <mi>arctan</mi><mo>(</mo>
+  <mfrac><mrow><mn>3</mn><mtext> m</mtext></mrow><mrow><mn>10</mn><mtext> m</mtext></mrow></mfrac>
+  <mo>)</mo><mo>≈</mo><mrow><mn>17</mn><mtext>°</mtext></mrow>
+</math></div>
 
 ## What Carlito simulates
 

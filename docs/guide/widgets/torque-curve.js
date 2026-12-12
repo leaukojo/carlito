@@ -27,7 +27,7 @@
       curve: [[800, 550], [1200, 680], [1600, 700], [2000, 640], [2200, 560], [2350, 0]] }
   ];
   // Plot frame (viewBox units): torque scale on the left, power on the right.
-  var X0 = 56, X1 = 366, Y0 = 214, Y1 = 30;
+  var X0 = 54, X1 = 386, Y0 = 188, Y1 = 46;
 
   function torqueAt(curve, rpm) {
     if (rpm <= curve[0][0]) return curve[0][1];
@@ -81,7 +81,7 @@
       for (var i = 0; i < VEHICLES.length; i++) if (VEHICLES[i].id === id) setVehicle(VEHICLES[i]);
     });
 
-    var svg = el('svg', { viewBox: '0 0 420 262', role: 'img',
+    var svg = el('svg', { class: 'tq-chart', viewBox: '0 0 440 236', role: 'img',
       'aria-label': 'The engine\'s full-throttle torque and its power against engine speed, with a marker at the chosen speed' }, root);
 
     var uid = 'tq' + Math.random().toString(36).slice(2, 8);
@@ -110,37 +110,44 @@
       xMax = v.red > 4000 ? Math.ceil(v.red / 1000) * 1000 : Math.ceil(v.red / 500) * 500;
       tMaxAxis = niceMax(pk.torque * 1.08);
       pMaxAxis = niceMax(pk.kw * 1.08);
-      var xStep = xMax > 4000 ? 1000 : 500;
+      var xStep = xMax > 4000 ? 2000 : xMax > 2500 ? 1000 : 500;
 
+      el('rect', { x: X0, y: Y1, width: X1 - X0, height: Y0 - Y1, fill: 'var(--bg)' }, svg);
       el('rect', { x: X0, y: Y1, width: px(v.idle) - X0, height: Y0 - Y1, fill: 'var(--fig-fill)' }, svg);
-      [0.5, 1].forEach(function (f) {
-        el('line', { x1: X0, y1: Y0 - (Y0 - Y1) * f, x2: X1, y2: Y0 - (Y0 - Y1) * f, stroke: 'var(--fig-grid)' }, svg);
-        text(svg, X0 - 6, Y0 - (Y0 - Y1) * f + 4, fmt(tMaxAxis * f), { 'text-anchor': 'end', fill: 'var(--fig-blue)' });
-        text(svg, X1 + 6, Y0 - (Y0 - Y1) * f + 4, fmt(pMaxAxis * f), { fill: 'var(--fig-orange)' });
+      [0, 0.25, 0.5, 0.75, 1].forEach(function (fraction) {
+        var y = Y0 - (Y0 - Y1) * fraction;
+        el('line', { x1: X0, y1: y, x2: X1, y2: y, stroke: 'var(--fig-grid)' }, svg);
       });
-      text(svg, X0 - 6, Y0 + 4, '0', { 'text-anchor': 'end' });
+      [0, 0.5, 1].forEach(function (fraction) {
+        var y = Y0 - (Y0 - Y1) * fraction + 4;
+        text(svg, X0 - 8, y, fmt(tMaxAxis * fraction), { 'text-anchor': 'end', fill: 'var(--fig-blue)' });
+        text(svg, X1 + 8, y, fmt(pMaxAxis * fraction), { fill: 'var(--fig-orange)' });
+      });
       for (var r = 0; r <= xMax; r += xStep) {
-        text(svg, px(r), Y0 + 17, fmt(r), { 'text-anchor': 'middle' });
+        text(svg, px(r), Y0 + 19, fmt(r), { 'text-anchor': 'middle' });
       }
-      el('path', { d: 'M' + X0 + ',' + (Y1 - 6) + ' L' + X0 + ',' + Y0 + ' L' + X1 + ',' + Y0 + ' L' + X1 + ',' + (Y1 - 6),
-        fill: 'none', stroke: 'var(--fig-ink)', 'stroke-width': 1.5 }, svg);
-      el('line', { x1: px(v.red), y1: Y1, x2: px(v.red), y2: Y0, stroke: 'var(--fig-muted)', 'stroke-dasharray': '3 3' }, svg);
-      text(svg, px(v.idle) - 4, Y0 - 6, 'idle', { 'text-anchor': 'end' });
-      text(svg, px(v.red) - 3, Y1 - 5, 'redline', { 'text-anchor': 'end' });
-      text(svg, (X0 + X1) / 2, Y0 + 36, 'engine speed, rpm', { 'text-anchor': 'middle', fill: 'var(--fig-ink)', 'font-weight': 600 });
-      text(svg, X0, 12, 'torque, N·m', { fill: 'var(--fig-blue)', 'font-weight': 600 });
-      text(svg, (X0 + X1) / 2, 12, 'power, kW', { 'text-anchor': 'middle', fill: 'var(--fig-orange)', 'font-weight': 600 });
+      el('line', { x1: px(v.red), y1: Y1, x2: px(v.red), y2: Y0, stroke: 'var(--fig-red)', 'stroke-dasharray': '3 3' }, svg);
+      text(svg, px(v.idle) - 5, Y0 - 8, 'Idle', { 'text-anchor': 'end' });
+      text(svg, px(v.red), Y1 - 7, 'Redline', { 'text-anchor': 'end', fill: 'var(--fig-red)' });
+      text(svg, (X0 + X1) / 2, Y0 + 41, 'Engine speed (rpm)', { 'text-anchor': 'middle', fill: 'var(--fig-ink)', 'font-weight': 600 });
+
+      el('line', { x1: X0, y1: 16, x2: X0 + 20, y2: 16, stroke: 'var(--fig-blue)', 'stroke-width': 2.75, 'stroke-linecap': 'round' }, svg);
+      text(svg, X0 + 28, 20, 'Torque (N·m)', { fill: 'var(--fig-blue)', 'font-weight': 650 });
+      text(svg, X1 - 28, 20, 'Power (kW)', { 'text-anchor': 'end', fill: 'var(--fig-orange)', 'font-weight': 650 });
+      el('line', { x1: X1 - 20, y1: 16, x2: X1, y2: 16, stroke: 'var(--fig-orange)', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }, svg);
 
       var tPts = v.curve.map(function (p) { return px(p[0]) + ',' + pyT(p[1]); }).join(' ');
       var pPts = [];
       for (var q = v.idle; q <= v.red; q += 10) pPts.push(px(q) + ',' + pyP(powerW(torqueAt(v.curve, q), q) / 1000));
+      el('polygon', { points: tPts + ' ' + px(v.red) + ',' + Y0 + ' ' + px(v.idle) + ',' + Y0,
+        fill: 'var(--fig-blue)', 'fill-opacity': 0.07 }, svg);
+      guide = el('line', { y1: Y1, y2: Y0, stroke: 'var(--fig-muted)', 'stroke-width': 1, 'stroke-dasharray': '2 3' }, svg);
       el('polyline', { points: pPts.join(' '), fill: 'none', stroke: 'var(--fig-orange)', 'stroke-width': 2.5,
-        'stroke-dasharray': '6 4', 'stroke-linejoin': 'round' }, svg);
-      el('polyline', { points: tPts, fill: 'none', stroke: 'var(--fig-blue)', 'stroke-width': 3.5, 'stroke-linejoin': 'round' }, svg);
-
-      guide = el('line', { y1: Y1, y2: Y0, stroke: 'var(--fig-ink)', 'stroke-width': 1, 'stroke-dasharray': '2 3' }, svg);
-      pDot = el('circle', { r: 6, fill: 'var(--fig-orange)', stroke: 'var(--surface)', 'stroke-width': 2 }, svg);
-      tDot = el('circle', { r: 6, fill: 'var(--fig-blue)', stroke: 'var(--surface)', 'stroke-width': 2 }, svg);
+        'stroke-dasharray': '5 4', 'stroke-linejoin': 'round' }, svg);
+      el('polyline', { points: tPts, fill: 'none', stroke: 'var(--fig-blue)', 'stroke-width': 2.75,
+        'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+      pDot = el('circle', { r: 5, fill: 'var(--fig-orange)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
+      tDot = el('circle', { r: 5, fill: 'var(--fig-blue)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
     }
 
     function draw() {

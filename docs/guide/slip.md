@@ -2,7 +2,7 @@
 
 <p class="lead">This page explains slip, the grip curve, how a tyre shares its grip between braking and turning, and how load changes it.</p>
 
-<div class="badges"><span class="label">Which vehicles have this</span>
+<div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Every car, van and racing car">Car</span>
 <span class="badge yes" title="The rigid trucks, the semis and every trailer">Truck</span>
 <span class="badge yes" title="Both tractors and the farm trailer">Tractor</span>
@@ -35,9 +35,12 @@ Slip is measured in two directions (along the wheel and across it).
 ![Three wheels: rolling, spinning and locked. Under each, a bar for the car's speed and a bar for the tyre surface's speed.](img/slip-ratio.svg "Slip ratio: the tyre surface's speed against the car's.")
 
 The [slip ratio](glossary.md#slip-ratio) compares how fast the tyre's surface is turning with how
-fast the car is moving over the road. In words:
+fast the car is moving over the road.
 
-slip ratio = (speed of the tyre's surface − speed of the car) ÷ speed of the car
+<div class="formula"><math display="block">
+  <mtext>Slip ratio</mtext><mo>=</mo>
+  <mfrac><mrow><mtext>tyre surface speed</mtext><mo>−</mo><mtext>road speed</mtext></mrow><mtext>road speed</mtext></mfrac>
+</math></div>
 
 - **0**: rolling freely. The two speeds match.
 - **Above 0**: the tyre turns faster than the car moves. Every tyre the engine turns does this a
@@ -46,8 +49,12 @@ slip ratio = (speed of the tyre's surface − speed of the car) ÷ speed of the 
 - **Below 0**: the tyre turns slower than the car moves. Every braking tyre does this a little.
   At **−1** the wheel has stopped while the car still moves: it is locked and skidding.
 
-For example, a car moves at 20 m/s while it brakes, and its tyre surface turns at 18 m/s. The
-slip ratio is (18 − 20) ÷ 20 = −0.1.
+Example — a car braking at a road speed of 20 m/s.
+
+<div class="formula"><math display="block">
+  <mfrac><mrow><mrow><mn>18</mn><mtext> m/s</mtext></mrow><mo>−</mo><mrow><mn>20</mn><mtext> m/s</mtext></mrow></mrow><mrow><mn>20</mn><mtext> m/s</mtext></mrow></mfrac>
+  <mo>=</mo><mo>−</mo><mn>0.1</mn>
+</math></div>
 
 Why does the tyre turn at a different speed from the car at all? In the patch, the tread sticks
 to the road and does not move over it. The tyre's body, which the tread hangs from, carries on
@@ -167,13 +174,24 @@ A tyre has only one budget of grip, because it has only one patch of rubber and 
 only hold so hard, whichever way it is asked to. It can spend all of it on braking, all on
 turning, or part on each. Doing both at once is called [combined slip](glossary.md#combined-slip).
 
-Take a simple case, in which the tyre can pass 2,500 newtons in any direction. If 1,500 newtons
-are already used for braking, what is left for turning? The two forces add up at right angles,
-like the two short sides of a triangle, and the total cannot pass 2,500. So the turning force is
-at most √(2,500² − 1,500²) = √(6,250,000 − 2,250,000) = √4,000,000 = 2,000 newtons. Braking at
-1,500 newtons (60 % of the budget) takes only 500 newtons from the turning (20 %), but the more
-you brake, the faster the rest shrinks, and at 2,500 newtons of braking nothing is left to turn
-with.
+In the simple case where the tyre's limit is the same in every direction, the braking and
+turning forces form the two short sides of a right triangle. Pythagoras gives the turning force
+still available.
+
+<div class="formula"><math display="block">
+  <mtext>Turning limit</mtext><mo>=</mo>
+  <msqrt><msup><mtext>grip limit</mtext><mn>2</mn></msup><mo>−</mo><msup><mtext>braking force</mtext><mn>2</mn></msup></msqrt>
+</math></div>
+
+Example — a tyre with a grip limit of 2,500 N already brakes with 1,500 N.
+
+<div class="formula"><math display="block">
+  <msqrt><msup><mrow><mo>(</mo><mrow><mn>2,500</mn><mtext> N</mtext></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo>(</mo><mrow><mn>1,500</mn><mtext> N</mtext></mrow><mo>)</mo></mrow><mn>2</mn></msup></msqrt>
+  <mo>=</mo><mrow><mn>2,000</mn><mtext> N</mtext></mrow>
+</math></div>
+
+The harder you brake, the faster the turning force available shrinks. At the braking limit,
+there is no force left for turning.
 
 In this simple case the limit is a circle. A real tyre rarely grips exactly as hard sideways as
 along the wheel, so the limit is drawn as an oval, with the road direction on one axis and

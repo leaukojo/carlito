@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" width="420" height="280">
 <title>A torque converter's torque multiplication against its speed ratio</title>
-<!-- TorqueConverter.torque_ratio: stall_ratio (2.0 on the cars and vans) at speed ratio 0, falling
-     linearly to 1.0 at COUPLING_POINT 0.9, 1.0 past it. Lock-up closes past the coupling point.
-     Plot: x = 60 + 330*sr, y = 220 - 160*(ratio - 0.5)/1.75 ... drawn on ratio 0..2.2. -->
+<!-- TorqueConverter.torque_ratio: stall_ratio (2.0 on the cars and vans) at speed ratio 0,
+     falling linearly to 1.0 at COUPLING_POINT 0.9, 1.0 past it. The shaded range meets the
+     speed condition for lock-up. Other conditions still apply. -->
 <style>
 .cv-t{font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-ink,#1c1c1f)}
 .cv-s{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-muted,#6b6b75)}
@@ -29,7 +29,7 @@
 <text class="cv-s" x="72" y="190">at stall the wheels are held and the engine</text>
 <text class="cv-s" x="72" y="206">runs at its stall speed</text>
 <text class="cv-orange-t" x="352" y="160" text-anchor="end">coupling point</text>
-<text class="cv-s" x="373" y="36" text-anchor="middle">lock-up</text>
+<text class="cv-s" x="373" y="36" text-anchor="middle">can lock</text>
 <text class="cv-s" x="54" y="64" text-anchor="end">2</text>
 <text class="cv-s" x="54" y="144" text-anchor="end">1</text>
 <text class="cv-s" x="54" y="224" text-anchor="end">0</text>

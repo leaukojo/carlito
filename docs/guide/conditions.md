@@ -3,7 +3,7 @@
 <p class="lead">This page explains how wind is described, and how the wind and the time of day
 affect driving.</p>
 
-<div class="badges"><span class="label">Which vehicles have this</span>
+<div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Wind: drag and side force through the air">Car</span>
 <span class="badge yes" title="Wind: drag and side force; a box trailer catches the most">Truck</span>
 <span class="badge yes" title="Wind: drag and side force">Tractor</span>

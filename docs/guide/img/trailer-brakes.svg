@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 218" width="420" height="218">
+<title>Wheel brakes and trailer air lines on a semi</title>
+<style>
+.tbr-bg{fill:var(--bg,#fbfcfe)}
+@media (prefers-color-scheme:dark){.tbr-bg{fill:var(--bg,#152435)}}
+.tbr-rig{--line:var(--fig-ink,#1c1c1f);--body:var(--fig-fill,#f1eee7);--service:var(--fig-blue,#1d5ca8);--supply:var(--fig-red,#b3261e);--brake:var(--fig-orange,#c45a12);font:600 13px system-ui,sans-serif;fill:var(--line)}
+@media(prefers-color-scheme:dark){.tbr-rig{--line:var(--fig-ink,#e9e7e2);--body:var(--fig-fill,#26282e);--service:var(--fig-blue,#8ab6ff);--supply:var(--fig-red,#f08a80);--brake:var(--fig-orange,#f0a060)}}
+</style>
+<rect class="tbr-bg" width="100%" height="100%" rx="12"/>
+<defs>
+  <g id="tbr-wheel">
+    <circle r="16" fill="var(--line)"/>
+    <circle r="10" fill="var(--brake)" stroke="var(--body)" stroke-width="1.5"/>
+    <circle r="4" fill="var(--line)"/>
+  </g>
+</defs>
+<g class="tbr-rig">
+  <g stroke="var(--line)" stroke-width="1.6" fill="var(--body)" stroke-linejoin="round">
+    <path d="M10 143V96L25 62H76V128H147V143Z"/>
+    <path d="M18 95L29 69H54V95Z" fill="var(--line)"/>
+    <path d="M107 57H409V126H107Z"/>
+    <rect x="178" y="130" width="60" height="24" rx="12"/>
+    <rect x="263" y="130" width="22" height="22" rx="4"/>
+  </g>
+  <g fill="none" stroke-width="3" stroke-linejoin="round">
+    <path stroke="var(--supply)" d="M76 103Q90 120 107 103H207V130"/>
+    <path stroke="var(--service)" d="M76 82Q90 99 107 82H274V130" stroke-dasharray="7 3"/>
+    <path stroke="var(--line)" d="M238 141H263M285 141H300V115H385V139M348 115V139M311 115V139"/>
+  </g>
+  <g transform="translate(0 148)">
+    <use href="#tbr-wheel" x="37"/><use href="#tbr-wheel" x="118"/>
+    <use href="#tbr-wheel" x="311"/><use href="#tbr-wheel" x="348"/><use href="#tbr-wheel" x="385"/>
+  </g>
+  <g fill="none" stroke-width="1.4">
+    <path stroke="var(--service)" d="M128 22V82"/>
+    <path stroke="var(--supply)" d="M185 45V103"/>
+    <path stroke="var(--line)" d="M207 155V177M274 153V197"/>
+    <path stroke="var(--brake)" d="M37 166V173H118V166M78 173V184M311 166V173H385V166M348 173V184"/>
+  </g>
+  <text x="87" y="17" fill="var(--service)">Service line</text>
+  <text x="145" y="40" fill="var(--supply)">Supply line</text>
+  <g text-anchor="middle">
+    <text x="207" y="190">Air tank</text>
+    <text x="274" y="211">Relay valve</text>
+    <text x="78" y="199" fill="var(--brake)">Truck brakes</text>
+    <text x="348" y="199" fill="var(--brake)">Trailer brakes</text>
+  </g>
+</g>
+</svg>

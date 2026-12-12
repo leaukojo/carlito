@@ -5,7 +5,7 @@
 <p class="lead">This page explains how the simulator merges local controls and sloppyCAN into one
 set of controls, who drives, and what its settings change.</p>
 
-<div class="badges"><span class="label">Which vehicles have this</span>
+<div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Every vehicle">Car</span>
 <span class="badge yes" title="Every vehicle">Truck</span>
 <span class="badge yes" title="Every vehicle">Tractor</span>
@@ -56,6 +56,8 @@ touch screen's stick, a gamepad and sloppyCAN already move smoothly, so they are
 ## Choosing a gear
 
 The GARAGE has a GEARBOX setting: AUTOMATIC or MANUAL.
+See [Driving basics](driving-basics.md#automatic-gear-selector) for the letters on a car's
+gear selector.
 
 With local controls:
 

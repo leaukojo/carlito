@@ -3,7 +3,7 @@
 <p class="lead">This page explains the two forces that always hold a vehicle back (air drag and
 rolling resistance), and when each one is the larger.</p>
 
-<div class="badges"><span class="label">Which vehicles have this</span>
+<div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Drag, side force and rolling resistance; downforce on the two racing cars">Car</span>
 <span class="badge yes" title="Drag, side force and rolling resistance on the trucks and every trailer">Truck</span>
 <span class="badge yes" title="Drag, side force and the higher rolling resistance of lugged tyres">Tractor</span>
@@ -22,9 +22,21 @@ the air in its way, and the air, which has mass and so resists being set moving,
 
 Why does the push grow so fast with speed? Go twice as fast, and two things double at once. In
 every second, the vehicle meets twice as much air, and it throws each bit of that air aside twice
-as hard. Twice as much air, flung twice as hard, makes four times the force: the drag grows with
-the square of the speed. For example, if the air pushes back with 100 newtons at 50 km/h, it pushes
-with about 400 newtons at 100 km/h and about 900 at 150.
+as hard. For the same vehicle and air density, drag grows with the square of the speed through
+the air.
+
+<div class="formula"><math display="block">
+  <mfrac><mtext>new drag</mtext><mtext>old drag</mtext></mfrac><mo>=</mo>
+  <msup><mrow><mo>(</mo><mfrac><mtext>new air speed</mtext><mtext>old air speed</mtext></mfrac><mo>)</mo></mrow><mn>2</mn></msup>
+</math></div>
+
+Example — a vehicle with 100 N of drag at 50 km/h.
+
+<div class="formula"><math display="block">
+  <mrow><mn>100</mn><mtext> N</mtext></mrow><mo>×</mo>
+  <msup><mrow><mo>(</mo><mfrac><mrow><mn>100</mn><mtext> km/h</mtext></mrow><mrow><mn>50</mn><mtext> km/h</mtext></mrow></mfrac><mo>)</mo></mrow><mn>2</mn></msup>
+  <mo>=</mo><mrow><mn>400</mn><mtext> N</mtext></mrow>
+</math></div>
 
 The engine feels it even more strongly. The power it has to give is the force times the speed, and
 both rise, so doubling the speed against the air takes about eight times the power. This is why a
@@ -48,12 +60,25 @@ saloon's.
 ### Drag is measured against the air, not the road
 
 What matters for drag is the speed through the **air**, rather than over the ground. A vehicle
-driving into a headwind meets the air faster than the road shows. For example, a car doing 100
-km/h into a 20 km/h headwind meets the air at 120 km/h, so the drag is not 20 % higher but about
-44 % higher (because 1.2 × 1.2 = 1.44). With a 20 km/h tailwind the car meets the air at only 80
-km/h, and the drag falls by more than a third. A headwind therefore costs more than a tailwind
-gives back, which is why a wind lowers the top speed and raises the fuel consumption even on a
-journey that goes out and back.
+driving into a headwind meets the air faster than the road shows.
+
+Example — at 100 km/h, a 20 km/h headwind raises the air speed to 120 km/h. A tailwind of the
+same strength lowers it to 80 km/h.
+
+<div class="formula"><math display="block">
+  <mtext>Headwind drag ratio</mtext><mo>=</mo>
+  <msup><mrow><mo>(</mo><mfrac><mrow><mn>120</mn><mtext> km/h</mtext></mrow><mrow><mn>100</mn><mtext> km/h</mtext></mrow></mfrac><mo>)</mo></mrow><mn>2</mn></msup>
+  <mo>=</mo><mn>1.44</mn>
+</math></div>
+
+<div class="formula"><math display="block">
+  <mtext>Tailwind drag ratio</mtext><mo>=</mo>
+  <msup><mrow><mo>(</mo><mfrac><mrow><mn>80</mn><mtext> km/h</mtext></mrow><mrow><mn>100</mn><mtext> km/h</mtext></mrow></mfrac><mo>)</mo></mrow><mn>2</mn></msup>
+  <mo>=</mo><mn>0.64</mn>
+</math></div>
+
+The headwind adds 44 % to the drag, and the tailwind takes away 36 %. The effect on drag
+therefore adds up over a journey out and back.
 
 The drag acts as if it pushed at one point of the body, called the centre of pressure. If that
 point is above the centre of mass, the backward push also has a turning effect, like pushing the

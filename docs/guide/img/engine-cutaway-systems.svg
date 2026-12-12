@@ -27,22 +27,25 @@
   <rect width="420" height="352" rx="16" fill="var(--ecs-fill)"/>
 
   <!-- Head, chamber and bore -->
-  <path d="M142 121V71q0-7 7-7h120q7 0 7 7v50h-51q-9-15-27-15t-27 15Z" fill="var(--ecs-metal)" stroke="var(--ecs-ink)" stroke-width="1.5"/>
-  <path d="M142 128h29v83h54v-83h51v128q0 16-17 22H157q-15-6-15-22Z" fill="var(--ecs-metal)" stroke="var(--ecs-ink)" stroke-width="1.5"/>
-  <path d="M172 213h52v25q0 5 6 10l12 10v14h-87v-14l11-10q6-5 6-10Z" fill="var(--ecs-fill)"/>
-  <path d="M142 124.5h28m56 0h50" stroke="var(--ecs-seal)" stroke-width="4"/>
-  <path d="m186 76 5 27m-9 1 17-3" stroke="var(--ecs-muted)" stroke-width="3"/>
-  <path d="m206 49 5 48" stroke="var(--ecs-muted)" stroke-width="4"/>
-  <path d="m205 51 2 20" stroke="var(--ecs-ink)" stroke-width="7"/>
-  <path d="m250 77-31 32" stroke="var(--ecs-heat)" stroke-width="4"/>
-  <path d="m250 77-13 13" stroke="var(--ecs-heat)" stroke-width="8"/>
+  <path d="M142 121V71q0-7 7-7h120q7 0 7 7v50h-40q-9-15-27-15t-27 15Z" fill="var(--ecs-metal)" stroke="var(--ecs-ink)" stroke-width="1.5"/>
+  <path d="M142 128h40v91q0 8-7 14l-10 10q-3 3-3 8v12q0 10 10 10h74q10 0 10-10v-12q0-5-3-8l-10-10q-7-6-7-14v-91h40v128q0 16-17 22H157q-15-6-15-22Z"
+        fill="var(--ecs-metal)" stroke="var(--ecs-ink)" stroke-width="1.5"/>
+  <path d="M142 124.5h39m56 0h39" stroke="var(--ecs-seal)" stroke-width="4"/>
+  <path d="m188 76 6 34m-8 3 15-6" stroke="var(--ecs-muted)" stroke-width="3"/>
+  <path d="M209 49v57" stroke="var(--ecs-muted)" stroke-width="4"/>
+  <path d="M209 51v20" stroke="var(--ecs-ink)" stroke-width="7"/>
+  <path d="m250 77-24 40" stroke="var(--ecs-heat)" stroke-width="4"/>
+  <path d="m250 77-10 16" stroke="var(--ecs-heat)" stroke-width="8"/>
 
-  <!-- Piston, rod and crankshaft -->
-  <path d="M173 184h50v27l-10 6h-30l-10-6Z" fill="var(--ecs-metal)" stroke="var(--ecs-ink)" stroke-width="1.5"/>
-  <path d="M174 191h48m-48 6h48" stroke="var(--ecs-muted)" stroke-width="1.4"/>
-  <path d="m198 208 12 40" stroke="var(--ecs-ink)" stroke-width="7"/>
-  <circle cx="210" cy="252" r="18" fill="var(--ecs-metal)" stroke="var(--ecs-ink)" stroke-width="1.5"/>
-  <circle cx="210" cy="252" r="6" fill="var(--ecs-fill)" stroke="var(--ecs-ink)" stroke-width="1.5"/>
+  <!-- The bore, wrist pin and main bearing share a centerline. The rod joins the offset crankpin. -->
+  <circle cx="209" cy="251" r="21" fill="var(--ecs-metal)" stroke="var(--ecs-ink)" stroke-width="1.5"/>
+  <circle cx="209" cy="251" r="8" fill="var(--ecs-fill)" stroke="var(--ecs-ink)" stroke-width="1.5"/>
+  <path d="M209 208l11 32" stroke="var(--ecs-ink)" stroke-width="7"/>
+  <circle cx="220" cy="240" r="6" fill="var(--ecs-metal)" stroke="var(--ecs-ink)" stroke-width="1.5"/>
+  <circle cx="220" cy="240" r="2.5" fill="var(--ecs-ink)"/>
+  <path d="M184 184h50v27l-10 6h-30l-10-6Z" fill="var(--ecs-metal)" stroke="var(--ecs-ink)" stroke-width="1.5"/>
+  <path d="M185 191h48m-48 6h48" stroke="var(--ecs-muted)" stroke-width="1.4"/>
+  <circle cx="209" cy="208" r="4" fill="var(--ecs-fill)" stroke="var(--ecs-ink)" stroke-width="1.5"/>
 
   <!-- Sump and two rubber mounts on the engine supports -->
   <path d="M155 278h106l-9 48h-87Z" fill="var(--ecs-metal)" stroke="var(--ecs-ink)" stroke-width="1.5"/>
@@ -58,7 +61,7 @@
   <g fill="none" stroke="var(--ecs-oil)" stroke-width="2.3">
     <path d="M230 311h168v-62q0-16-22-16m17 42 5-6 5 6"/>
     <path d="M360 216v-35m-5 23 5-6 5 6"/>
-    <path d="M341 167h-55v70h-52v15h-6m26-20-6 5 6 5"/>
+    <path d="M341 167h-55v70h-46v14h-23m38-19-6 5 6 5"/>
     <path d="M220 313h19"/>
   </g>
   <g fill="var(--ecs-metal)" stroke="var(--ecs-oil)" stroke-width="2">

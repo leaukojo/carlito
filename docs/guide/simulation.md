@@ -234,13 +234,42 @@ Per vehicle:
   <!-- sedan side_area 4.16 -->
 - **Where the air pushes** (`aero_centre`): the point where drag acts.
 - **Downforce area** (`downforce_area`): the racing cars' wings press down with about half their
-  weight at 200 km/h. For example, on the `race`: ½ × 1.225 × 55.6² × 2.24 = about 4,200 N,
-  against a weight of 900 × 9.8 = about 8,800 N. The push goes through the springs, so it adds
-  grip only by pressing the tyres down harder.
+  weight at 200 km/h. The push goes through the springs and presses the tyres down harder.
   <!-- VehicleMath.aero_downforce; race_spec.tres, race-future_spec.tres downforce_area 2.24; race mass 900, race-future 850 -->
 - **Rolling resistance** (`rolling_resistance`): about 1 % of the load for the cars, less for the
   trucks, and about 2 % for the tractors.
   <!-- sedan_spec.tres rolling_resistance 0.012; semi_spec.tres 0.007; tractor 0.02 -->
+
+<details><summary>Compare downforce and weight at 200 km/h</summary>
+
+Example — the `race` at 200 km/h (55.6 m/s). Start with the air's dynamic pressure.
+
+<div class="formula"><math display="block">
+  <mfrac>
+    <mrow>
+      <mrow><mn>1.225</mn><mtext> kg/m³</mtext></mrow><mo>×</mo>
+      <msup><mrow><mo>(</mo><mrow><mn>55.6</mn><mtext> m/s</mtext></mrow><mo>)</mo></mrow><mn>2</mn></msup>
+    </mrow>
+    <mn>2</mn>
+  </mfrac>
+  <mo>≈</mo><mrow><mn>1.89</mn><mtext> kPa</mtext></mrow>
+</math></div>
+
+Multiply by the downforce area to get the force from the wings.
+
+<div class="formula"><math display="block">
+  <mrow><mn>1.89</mn><mtext> kPa</mtext></mrow><mo>×</mo><mrow><mn>2.24</mn><mtext> m²</mtext></mrow>
+  <mo>≈</mo><mrow><mn>4.2</mn><mtext> kN</mtext></mrow>
+</math></div>
+
+Its weight is
+
+<div class="formula"><math display="block">
+  <mrow><mn>900</mn><mtext> kg</mtext></mrow><mo>×</mo><mrow><mn>9.8</mn><mtext> N/kg</mtext></mrow>
+  <mo>≈</mo><mrow><mn>8.8</mn><mtext> kN</mtext></mrow>
+</math></div>
+
+</details>
 
 Per tyre class and per surface:
 
@@ -510,10 +539,10 @@ Per level:
 
 Simulation-wide:
 
-- **Engine efficiency** (`FUEL_INDICATED_EFFICIENCY`): the fuel burned is the torque the fuel
-  adds (the engine's net torque plus its friction), times the engine's speed, divided by an
-  efficiency: 0.41 for petrol and 0.45 for diesel, the same at every speed and load. For example,
-  the `sedan` idles at about a third of a litre an hour, which is just its friction at idle.
+- **Engine efficiency** (`FUEL_INDICATED_EFFICIENCY`): the
+  [fuel power equation](auxiliary.md#how-much-is-burned) uses 0.41 for petrol and 0.45 for diesel
+  at every speed and load. At idle, the `sedan` burns about a third of a litre an hour to
+  overcome its own friction.
   <!-- VehicleTelemetry.fuel_rate_lph, FUEL_INDICATED_EFFICIENCY [0.41, 0.45]; docs/drivetrain.md Fuel: the sedan idles at 0.34 L/h -->
 - **Tank size** (`FUEL_TANK_FULL_LOAD_S`): each tank lasts 500 seconds (a little over eight
   minutes) at full fuel at the engine's rated speed, so the gauge visibly falls. The burn that

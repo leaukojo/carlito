@@ -1,5 +1,4 @@
-// Wheels in a turn: pick a vehicle, set the turn's radius and the speed, and see the circle each
-// wheel follows round the one turning centre and how fast each wheel rolls.
+// Compare driven-wheel speeds on the same turn with an open differential or a solid axle.
 // Plain JS and SVG, no libraries.
 // Figures, all read from the simulator's specs (GroundDriveSpec.wheel_positions: x is half the
 // track, z the axle's place; max_steer_deg; driven_front / driven_rear; wheel_radius):
@@ -10,10 +9,10 @@
 //   tractor-kenney_spec.tres front x 0.782, rear x 0.896, z -1.227 and 1.353 (wheelbase 2.58 m);
 //                            max_steer_deg 38; rear-wheel drive, the front axle engageable;
 //                            wheel_radius 0.537, rear 0.805
-// Geometry only (no tyre slip): the rear wheels roll round the turning centre on the rear axle's
-// line, each front wheel round the same centre (Ackermann). A wheel's speed = the speed at the
-// middle of the rear axle x its radius / the turn's radius. The tightest radius keeps the inner
-// front wheel within max_steer_deg: wheelbase / tan(max) + half the front track, rounded up.
+// A wheel's free-rolling speed = rear axle midpoint speed x wheel path radius / turn radius.
+// The solid axle comparison holds the path fixed and sets both driven wheels to their mean
+// free-rolling speed. This illustrates scrub, without solving for tyre forces or a new path.
+// The tightest radius keeps the inner front wheel within max_steer_deg.
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
@@ -56,8 +55,7 @@
       for (var i = 0; i < VEHICLES.length; i++) if (VEHICLES[i].id === id) setVehicle(VEHICLES[i]);
     });
 
-    var svg = el('svg', { viewBox: '0 0 420 250', role: 'img',
-      'aria-label': 'The vehicle seen from above turning left, with the circle each wheel follows round the turning centre' }, root);
+    var svg = el('svg', { viewBox: '0 0 420 250', role: 'img' }, root);
     var clipId = 'dtc' + Math.random().toString(36).slice(2, 8);
     var defs = el('defs', {}, svg);
     var clip = el('clipPath', { id: clipId }, defs);
@@ -71,10 +69,14 @@
       '<label for="' + uid + '-r">Turn radius</label><input id="' + uid + '-r" type="range" step="0.5">' +
       '<output for="' + uid + '-r"></output>' +
       '<label for="' + uid + '-v">Speed</label><input id="' + uid + '-v" type="range" min="5" max="40" step="1" value="20">' +
-      '<output for="' + uid + '-v"></output>';
+      '<output for="' + uid + '-v"></output>' +
+      '<label for="' + uid + '-diff">Driven axle</label><select id="' + uid + '-diff">' +
+      '<option value="open">With differential</option><option value="solid">Without differential</option>' +
+      '</select><span></span>';
     root.appendChild(controls);
     var rIn = controls.querySelectorAll('input')[0];
     var vIn = controls.querySelectorAll('input')[1];
+    var diff = controls.querySelector('select');
     var outs = controls.querySelectorAll('output');
 
     var readout = document.createElement('div');
@@ -86,6 +88,7 @@
     function draw() {
       var R = parseFloat(rIn.value);
       var kmh = parseFloat(vIn.value);
+      var solid = diff.value === 'solid';
       var s = SCALE;
       var FY = RY - v.L * s;     // the front axle's line
       var cx = CX - R * s;       // the turning centre, on the rear axle's line
@@ -98,6 +101,13 @@
         [CX - v.tf / 2 * s, FY, Math.sqrt(Math.pow(R - v.tf / 2, 2) + v.L * v.L), true, true],
         [CX + v.tf / 2 * s, FY, Math.sqrt(Math.pow(R + v.tf / 2, 2) + v.L * v.L), false, true]
       ];
+      var firstDriven = v.driven === 'front' ? 2 : 0;
+      var rolling = wheels.slice(firstDriven, firstDriven + 2).map(function (w) { return kmh * w[2] / R; });
+      var lockedSpeed = (rolling[0] + rolling[1]) / 2;
+      var speeds = solid ? [lockedSpeed, lockedSpeed] : rolling;
+      svg.setAttribute('aria-label', solid
+        ? 'Vehicle turning left with a solid driven axle. The left tyre scrubs backwards and the right tyre scrubs forwards at the contact patch.'
+        : 'Vehicle turning left. The driven wheels roll at different speeds with a differential.');
       wheels.forEach(function (w) {
         el('circle', { cx: cx, cy: RY, r: w[2] * s, fill: 'none',
           stroke: w[3] ? 'var(--fig-blue)' : 'var(--fig-orange)', 'stroke-width': 2,
@@ -113,10 +123,17 @@
       var bw = Math.max(v.tf, v.tr) * s + 6;
       el('rect', { x: CX - bw / 2, y: FY - 0.75 * s, width: bw, height: v.L * s + 1.5 * s, rx: 8,
         fill: 'var(--fig-fill)', stroke: 'var(--fig-muted)', 'stroke-width': 1.5 }, layer);
+      var left = wheels[firstDriven];
+      var right = wheels[firstDriven + 1];
+      el('path', { d: 'M' + left[0] + ' ' + left[1] + 'H' + right[0],
+        stroke: 'var(--fig-ink)', 'stroke-width': 3 }, layer);
+      if (!solid) {
+        el('circle', { cx: CX, cy: left[1], r: 5, fill: 'var(--fig-fill)', stroke: 'var(--fig-ink)', 'stroke-width': 2 }, layer);
+      }
       wheels.forEach(function (w, i) {
         var rad = w[4] ? v.rf : v.rr;
         var len = 2 * rad * s, wid = Math.max(6, 0.32 * rad * s);
-        var driven = v.driven === (w[4] ? 'front' : 'rear');
+        var driven = i === firstDriven || i === firstDriven + 1;
         var g = el('g', { transform: 'translate(' + w[0] + ' ' + w[1] + ')' }, layer);
         if (w[4]) {
           var steer = Math.atan(v.L / (w[3] ? R - v.tf / 2 : R + v.tf / 2)) * 180 / Math.PI;
@@ -124,30 +141,26 @@
         }
         el('rect', { x: -wid / 2, y: -len / 2, width: wid, height: len, rx: 2,
           fill: driven ? 'var(--fig-ink)' : 'var(--surface)', stroke: 'var(--fig-ink)', 'stroke-width': 1.5 }, g);
+        if (solid && driven) {
+          // Contact-patch motion relative to the road is opposite the tread speed error.
+          var slip = rolling[i - firstDriven] - lockedSpeed;
+          var length = Math.min(36, 9 + Math.abs(slip) * 4);
+          var x = (w[3] ? -1 : 1) * (wid / 2 + 9);
+          var y = -Math.sign(slip) * length / 2;
+          el('path', { d: 'M' + x + ' ' + (-y) + 'V' + y + 'm-3.5 ' + (Math.sign(slip) * 5) +
+            'l3.5 ' + (-Math.sign(slip) * 5) + 'l3.5 ' + (Math.sign(slip) * 5),
+            fill: 'none', stroke: 'var(--fig-ink)', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, g);
+        }
       });
       if (centreSeen) {
         el('circle', { cx: cx, cy: RY, r: 4.5, fill: 'var(--fig-ink)' }, layer);
-        text(layer, cx, RY + 20, 'turning centre', { 'text-anchor': cx < 60 ? 'start' : 'middle', fill: 'var(--fig-ink)' });
-      } else {
-        text(layer, 10, RY + 4, '← turning centre, ' + one(R) + ' m', { fill: 'var(--fig-ink)' });
+        text(layer, cx, RY + 20, 'Turn centre', { 'text-anchor': cx < 60 ? 'start' : 'middle', fill: 'var(--fig-ink)' });
       }
-      text(layer, 412, 18, 'inner wheels', { 'text-anchor': 'end', fill: 'var(--fig-blue)', 'font-weight': 600 });
-      text(layer, 412, 36, 'outer wheels', { 'text-anchor': 'end', fill: 'var(--fig-orange)', 'font-weight': 600 });
-      text(layer, 412, 54, 'dashed: front', { 'text-anchor': 'end' });
-      text(layer, 412, 72, 'filled: driven', { 'text-anchor': 'end' });
+      if (solid) text(layer, 411, 240, 'Arrows show tyre scrub', { 'text-anchor': 'end', fill: 'var(--fig-ink)' });
 
       outs[0].textContent = one(R) + ' m';
       outs[1].textContent = kmh + ' km/h';
-      var sp = wheels.map(function (w) { return kmh * w[2] / R; });
-      var dr = v.driven === 'front' ? [sp[2], sp[3], wheels[2][2], wheels[3][2], v.tf] : [sp[0], sp[1], wheels[0][2], wheels[1][2], v.tr];
-      var faster = Math.round((dr[1] / dr[0] - 1) * 100);
-      var frontFarther = Math.round(((wheels[2][2] + wheels[3][2]) / (wheels[0][2] + wheels[1][2]) - 1) * 100);
-      readout.innerHTML = '<strong>The outer driven wheel (' + v.driven + ') rolls ' + faster + ' % faster than the inner one.</strong><br>' +
-        'Rear wheels: inner ' + one(sp[0]) + ' km/h, outer ' + one(sp[1]) + ' km/h. ' +
-        'Front wheels: inner ' + one(sp[2]) + ' km/h, outer ' + one(sp[3]) + ' km/h.<br>' +
-        'The front wheels travel ' + (frontFarther < 1 ? 'less than 1' : frontFarther) + ' % farther than the rear ones.<br>' +
-        'Joined by one solid shaft, the two driven wheels would have to scrub about ' + one(2 * Math.PI * dr[4]) +
-        ' m on every full circle (2π × the ' + one(dr[4]) + ' m between them), however wide the circle.';
+      readout.innerHTML = '<strong>Left</strong> ' + one(speeds[0]) + ' km/h · <strong>Right</strong> ' + one(speeds[1]) + ' km/h';
     }
 
     function setVehicle(chosen) {
@@ -160,6 +173,7 @@
     }
     rIn.addEventListener('input', draw);
     vIn.addEventListener('input', draw);
+    diff.addEventListener('change', draw);
     setVehicle(VEHICLES[0]);
   }
 

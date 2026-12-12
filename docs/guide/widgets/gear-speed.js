@@ -1,5 +1,5 @@
-// Gear against speed: pick a vehicle, a gear and an engine speed, and see the road speed that
-// gear gives and how hard the driven wheels push. Plain JS and SVG, no libraries.
+// Compare road speed, drive torque and ideal acceleration at idle, selected RPM and redline.
+// Plain JS and SVG, no libraries.
 // Figures, all read from the game's specs:
 //   sedan_spec.tres    gear_ratios 4.5 2.903 1.975 1.431 1.109 0.925; final_drive 3.9 and
 //                      efficiency 0.9 (CAR_BASE); wheel_radius 0.36; idle 900, redline 6800
@@ -11,8 +11,9 @@
 //   tractor-kenney_spec.tres  gear_ratios 7 ... 1.357 (16); final_drive 12.299 at the 0.805 m
 //                      driven rear (GroundDriveSpec.drive_radius); idle 800, redline 2350; mass 7000
 // Road speed = rpm x 2 pi / 60 x radius / (gear x final drive) (Drivetrain.wheel_engine_rpm, in
-// reverse). Wheel push = torque x gear x final drive x efficiency / radius (Drivetrain.wheel_torque),
-// with the clutch locked: no converter multiplication, no grip limit, no drag.
+// reverse). Wheel torque = engine torque x gear x final drive x efficiency (Drivetrain.wheel_torque).
+// Ideal acceleration = wheel torque / radius / mass, with the coupling locked and without limiters,
+// traction limits, or resistance.
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
@@ -84,10 +85,30 @@
     var rIn = controls.querySelectorAll('input')[1];
     var outs = controls.querySelectorAll('output');
 
-    var readout = document.createElement('div');
-    readout.className = 'w-readout';
-    readout.setAttribute('aria-live', 'polite');
-    root.appendChild(readout);
+    var results = document.createElement('div');
+    results.className = 'gear-speed-results';
+    results.innerHTML = `
+      <table aria-label="Speed, wheel torque and acceleration in the selected gear">
+        <thead><tr>
+          <th scope="col">Engine speed</th>
+          <th scope="col">Road speed<small>km/h</small></th>
+          <th scope="col">Wheel torque<small>N·m</small></th>
+          <th scope="col">Theoretical acceleration</th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row">Idle (minimum)<small></small></th><td></td><td></td><td><span></span><small></small></td></tr>
+          <tr class="gear-speed-selected" aria-live="polite" aria-atomic="true">
+            <th scope="row">Selected RPM<small></small></th><td></td><td></td><td><span></span><small></small></td>
+          </tr>
+          <tr><th scope="row">Redline (maximum)<small></small></th><td></td><td></td><td><span></span><small></small></td></tr>
+        </tbody>
+      </table>`;
+    root.appendChild(results);
+    var rows = results.querySelectorAll('tbody tr');
+    var note = document.createElement('p');
+    note.className = 'gear-speed-note';
+    note.textContent = 'Full throttle with the coupling locked, before limiters act. Maximum speed is the gearing limit.';
+    root.appendChild(note);
 
     var v = VEHICLES[0];
     // The chart for one vehicle is built once (`build`); a gear or rpm change only restyles two
@@ -141,16 +162,18 @@
       marker.setAttribute('cx', px(sp)); marker.setAttribute('cy', TOP + gear * row + row / 2);
 
       outs[0].textContent = 'D' + (gear + 1);
-      outs[1].textContent = Math.round(rpm) + ' rpm';
-      var torque = torqueAt(v.curve, rpm);
-      var push = torque * v.ratios[gear] * v.fd * EFF / v.r;
-      var accel = push / v.mass;
-      readout.innerHTML = '<strong>D' + (gear + 1) + ' at ' + Math.round(rpm) + ' rpm is about ' + Math.round(sp) + ' km/h.</strong><br>' +
-        'Gear ratio ' + v.ratios[gear] + ', times the final drive ' + v.fd + ': the engine turns ' +
-        (v.ratios[gear] * v.fd).toFixed(1) + ' times for each turn of the wheels.<br>' +
-        'Full throttle here gives about ' + Math.round(torque) + ' N·m at the engine and a push of about ' +
-        (push >= 10000 ? Math.round(push / 1000) + ' kN' : (Math.round(push / 10) * 10) + ' N') + ' at the tyres: ' +
-        'enough to speed the bare vehicle up by about ' + accel.toFixed(1) + ' m/s² if the tyres could take it.';
+      outs[1].textContent = rpm.toLocaleString('en-GB') + ' rpm';
+      var reduction = v.ratios[gear] * v.fd;
+      [v.idle, rpm, v.red].forEach(function (atRpm, i) {
+        var cells = rows[i].cells;
+        var torque = torqueAt(v.curve, atRpm) * reduction * EFF;
+        var accel = torque / (v.r * v.mass);
+        cells[0].querySelector('small').textContent = atRpm.toLocaleString('en-GB') + ' rpm';
+        cells[1].textContent = kmh(v, gear, atRpm).toFixed(1);
+        cells[2].textContent = Math.round(torque).toLocaleString('en-GB');
+        cells[3].querySelector('span').textContent = (accel * 3.6).toFixed(1) + ' km/h per s';
+        cells[3].querySelector('small').textContent = accel.toFixed(1) + ' m/s²';
+      });
     }
     function setVehicle(chosen) {
       v = chosen;

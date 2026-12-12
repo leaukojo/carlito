@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 176" width="540" height="176" class="gearbox-overview" style="max-width: 34rem">
+<title>What the gearbox does</title>
+<desc>At the same input speed and torque, low gear gives a slower output with more torque, and high gear gives a faster output with less torque. A car tows a small trailer uphill in low gear and cruises on a highway in high gear.</desc>
+<style>
+.gearbox-overview {
+  --go-paper: #f3f1ec;
+  --go-surface: #fffefa;
+  --go-ink: #232831;
+  --go-muted: #505966;
+  --go-line: #a2aab4;
+  --go-blue: #235fa7;
+  --go-blue-fill: #e7f0fb;
+  --go-sky: #e5edf5;
+  --go-grass: #c1cdb4;
+  --go-hill: #53644e;
+  --go-asphalt: #566374;
+  --go-car: #2867a7;
+  --go-cycle: 8s;
+  font-family: system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  .gearbox-overview {
+    --go-paper: #20232a;
+    --go-surface: #292d35;
+    --go-ink: #eceff4;
+    --go-muted: #c0c9d5;
+    --go-line: #808c9d;
+    --go-blue: #9ac5ff;
+    --go-blue-fill: #263c56;
+    --go-sky: #334355;
+    --go-grass: #576a53;
+    --go-hill: #a9bb9f;
+    --go-asphalt: #596677;
+    --go-car: #6da9e7;
+  }
+}
+.gearbox-overview text { fill: var(--fig-ink, var(--go-ink)); text-anchor: middle; }
+.gearbox-overview .go-block {
+  fill: var(--bg, var(--go-surface));
+  stroke: var(--fig-grid, var(--go-line));
+  stroke-width: 1.3;
+}
+.gearbox-overview .go-gearbox {
+  fill: var(--accent-soft, var(--go-blue-fill));
+  stroke: var(--fig-blue, var(--go-blue));
+  stroke-width: 1.6;
+}
+.gearbox-overview .go-heading { font-size: 17px; font-weight: 650; }
+.gearbox-overview .go-gear-label,
+.gearbox-overview .go-caption { fill: var(--fig-blue, var(--go-blue)); font-weight: 600; }
+.gearbox-overview .go-gear-label { font-size: 15px; }
+.gearbox-overview .go-caption { font-size: 14px; }
+.gearbox-overview .go-static-scenes { display: none; }
+
+.gearbox-overview .go-low { animation: gearbox-overview-low var(--go-cycle) step-end infinite; }
+.gearbox-overview .go-high { animation: gearbox-overview-high var(--go-cycle) step-end infinite; }
+.gearbox-overview .go-climbing { animation: gearbox-overview-climb var(--go-cycle) linear infinite; }
+.gearbox-overview .go-stripes { animation: gearbox-overview-stripes .18s linear infinite; }
+.gearbox-overview .go-posts { animation: gearbox-overview-posts .38s linear infinite; }
+@keyframes gearbox-overview-low { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes gearbox-overview-high { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes gearbox-overview-climb {
+  0% { transform: translate(-13px, 3.79px); }
+  50%, 100% { transform: translate(13px, -3.79px); }
+}
+@keyframes gearbox-overview-stripes { to { transform: translateX(-20px); } }
+@keyframes gearbox-overview-posts { to { transform: translateX(-42px); } }
+@media (prefers-reduced-motion: reduce) {
+  .gearbox-overview .go-low,
+  .gearbox-overview .go-high { display: none; animation: none; }
+  .gearbox-overview .go-climbing,
+  .gearbox-overview .go-stripes,
+  .gearbox-overview .go-posts { animation: none; }
+  .gearbox-overview .go-static-scenes { display: inline; }
+  .gearbox-overview .go-heading-gearbox { transform: translateY(10px); }
+}
+</style>
+<defs>
+  <clipPath id="go-scene-window"><rect width="168" height="65" rx="5"/></clipPath>
+  <symbol id="go-car" viewBox="0 0 60 30">
+    <path d="M2 16L7 11L10 5Q11 2 15 2H33Q38 2 41 5L48 12L55 13Q59 14 59 18V23Q59 25 56 25H4Q2 25 2 23Z"
+          fill="var(--go-car)" stroke="#20344a" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M9 11L13 5H25V11Z M28 5H33Q36 5 39 8L42 11H28Z" fill="#d8ecff"/>
+    <path d="M53 17H58" stroke="#ffe6a3" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M3 17H6" stroke="#f58073" stroke-width="2.5" stroke-linecap="round"/>
+    <g fill="#222b35">
+      <circle cx="14" cy="24" r="5.4"/>
+      <circle cx="46" cy="24" r="5.4"/>
+    </g>
+    <g fill="#b9c6d5">
+      <circle cx="14" cy="24" r="2.3"/>
+      <circle cx="46" cy="24" r="2.3"/>
+    </g>
+  </symbol>
+  <g id="go-hill">
+    <rect width="168" height="65" fill="var(--go-sky)"/>
+    <path d="M0 63L168 14V65H0Z" fill="var(--go-grass)"/>
+    <path d="M0 63L168 14" stroke="var(--go-hill)" stroke-width="2"/>
+  </g>
+  <g id="go-tow-car" transform="translate(90 36.75) rotate(-16.26)">
+    <path d="M-45 -10L-37 -7H-27" fill="none" stroke="#303c47" stroke-width="2"/>
+    <rect x="-66" y="-25" width="20" height="13" rx="1" fill="#d4a975" stroke="#715237"/>
+    <path d="M-64 -14L-48 -23" fill="none" stroke="#95704b" stroke-width="1.4"/>
+    <rect x="-70" y="-13" width="27" height="6" rx="1.5" fill="#677889" stroke="#303c47"/>
+    <circle cx="-57" cy="-5.5" r="5" fill="#222b35"/>
+    <circle cx="-57" cy="-5.5" r="2" fill="#b9c6d5"/>
+    <use href="#go-car" x="-30" y="-30" width="60" height="30"/>
+  </g>
+  <g id="go-highway">
+    <rect width="168" height="65" fill="var(--go-sky)"/>
+    <path d="M0 41H168V65H0Z" fill="var(--go-asphalt)"/>
+    <path d="M0 41H168" stroke="var(--go-grass)" stroke-width="2"/>
+  </g>
+  <path id="go-lane-markers" d="M0 59H200" fill="none" stroke="#eef0ee" stroke-width="2.1" stroke-dasharray="10 10"/>
+  <path id="go-roadside-posts" d="M12 31V40 M54 31V40 M96 31V40 M138 31V40 M180 31V40 M222 31V40"
+        fill="none" stroke="var(--go-hill)" stroke-width="2"/>
+  <g id="go-highway-car">
+    <use href="#go-car" x="54" y="21" width="60" height="30"/>
+  </g>
+</defs>
+
+<rect width="540" height="176" rx="15" fill="var(--fig-fill, var(--go-paper))"/>
+<g fill="var(--fig-muted, var(--go-muted))">
+  <path d="M158 88H178 M302 88H323" fill="none" stroke="var(--fig-muted, var(--go-muted))" stroke-width="1.7"/>
+  <path d="M178 83L187 88L178 93Z M323 83L332 88L323 93Z"/>
+</g>
+
+<rect class="go-block" x="16" y="53" width="142" height="70" rx="8"/>
+<text class="go-heading" x="87" y="84">Limited range of<tspan x="87" dy="21">speed &amp; torque</tspan></text>
+
+<rect class="go-gearbox" x="187" y="53" width="115" height="70" rx="7"/>
+<text class="go-heading go-heading-gearbox" x="244.5" y="82">Gearbox</text>
+<text class="go-gear-label go-low" x="244.5" y="106">Low gear</text>
+<text class="go-gear-label go-high" x="244.5" y="106" opacity="0">High gear</text>
+
+<rect class="go-block" x="332" y="12" width="192" height="152" rx="8"/>
+<text class="go-heading" x="428" y="36">Wider range of<tspan x="428" dy="20">speed &amp; torque</tspan></text>
+<g transform="translate(344 65)">
+  <g class="go-low" clip-path="url(#go-scene-window)">
+    <use href="#go-hill"/>
+    <g class="go-climbing"><use href="#go-tow-car"/></g>
+  </g>
+  <g class="go-high" clip-path="url(#go-scene-window)" opacity="0">
+    <use href="#go-highway"/>
+    <use class="go-posts" href="#go-roadside-posts"/>
+    <use class="go-stripes" href="#go-lane-markers"/>
+    <use href="#go-highway-car"/>
+  </g>
+</g>
+<text class="go-caption go-low" x="428" y="151">Low speed · high torque</text>
+<text class="go-caption go-high" x="428" y="151" opacity="0">High speed · low torque</text>
+
+<g class="go-static-scenes">
+  <g transform="translate(344 72) scale(.48)" clip-path="url(#go-scene-window)">
+    <use href="#go-hill"/>
+    <use href="#go-tow-car"/>
+  </g>
+  <g transform="translate(431.36 72) scale(.48)" clip-path="url(#go-scene-window)">
+    <use href="#go-highway"/>
+    <use href="#go-roadside-posts"/>
+    <use href="#go-lane-markers"/>
+    <use href="#go-highway-car"/>
+  </g>
+  <g font-size="12">
+    <text x="384.32" y="121">Low speed<tspan x="384.32" dy="15">High torque</tspan></text>
+    <text x="471.68" y="121">High speed<tspan x="471.68" dy="15">Low torque</tspan></text>
+  </g>
+</g>
+</svg>

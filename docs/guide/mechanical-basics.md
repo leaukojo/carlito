@@ -1,0 +1,142 @@
+# Mechanical engineering basics
+
+<p class="lead">This page explains force, motion, torque and power using examples from vehicles
+and everyday machines.</p>
+
+## Force, mass and weight
+
+A [force](glossary.md#newton) is a push or a pull. It has a size, measured in newtons (N), and a
+direction. Several forces can act on an object at once. Their sum is the **net force**. Two equal
+forces on the same object in opposite directions give zero net force.
+
+**Mass**, measured in kilograms (kg), tells you how much an object resists a change in its
+motion. **Weight** is the force of gravity on that mass. On Earth, gravity pulls with about
+9.8 N per kilogram, so a 10 kg bag weighs about 98 N. The bag has the same mass on the Moon
+and weighs less there. The [centre of mass](glossary.md#centre-of-mass) is the balance point.
+A high centre of mass helps explain why a tall vehicle can [tip over](weight-transfer.md#wheel-lift-and-rollover).
+
+## Speed and acceleration
+
+Speed tells you how fast something moves. Velocity includes its direction. **Acceleration**
+is how quickly velocity changes, measured in metres per second per second (m/s²). If a car's
+speed rises by 2 m/s every second, it is accelerating at 2 m/s². Slowing down is acceleration
+too. So is taking a bend at steady speed, because the car changes direction.
+
+One **g** is about 9.8 m/s², the acceleration of a falling object near Earth's surface when
+air resistance is small. A car braking at 1 g loses about 35 km/h of speed per second.
+
+## Newton's laws of motion
+
+1. **Inertia.** With zero net force, an object stays still or keeps moving at the same speed
+   and in the same direction. A car cruising at a steady speed has a forward push from its
+   driven tyres that balances the forces holding it back.
+2. **Force and acceleration.** Net force equals mass × acceleration. The same push accelerates
+   a loaded shopping trolley less than an empty one. To give a 1,000 kg car an acceleration of
+   2 m/s², the net force must be 2,000 N.
+3. **Action and reaction.** When one object pushes on another, the second pushes back equally
+   hard in the opposite direction. As a driven tyre pushes the road backwards, the road pushes
+   the tyre forwards. Those forces act on different objects.
+
+See how these forces add up in [Forces on a vehicle](forces.md).
+
+## Friction
+
+**Friction** acts along the place where two surfaces touch. It resists them sliding past
+each other. A box can stay on a gently tilted board because friction holds it still. Tilt the
+board further and the box can begin to slide. Friction still acts against the slide as it moves.
+The same principle lets a tyre push on a road that it is gripping. [Tyres and grip](tyres.md#grip-comes-from-friction)
+shows what happens where the rubber meets the road.
+
+## Torque
+
+[Torque](glossary.md#torque) measures how strongly a force tries to turn something. With a
+spanner, a push at right angles to the handle gives **torque = force × distance from the nut**.
+A 20 N push at 0.25 m gives 5 newton-metres (N·m). The same push twice as far from the nut gives
+twice the torque.
+
+![Two spanners turn identical nuts. The same force pushes on each handle, farther from the nut on the longer handle.](img/spanner-torque.svg "The same push gives a stronger twist with a longer handle.")
+
+On a fixed axis, a net torque changes how fast something rotates. A wheel can turn at a steady
+rate when the torque driving it balances the torque resisting it.
+
+## Rotational speed
+
+A **shaft** is a rod that carries rotation and torque. Its rotational speed is often given
+in **revolutions per minute** (rpm). At 900 rpm it makes 900 full turns in a minute, or 15 each
+second. A turn is 360 degrees, or 2π radians. One radian marks off a piece of the circle's edge
+as long as its radius. To convert rpm to radians per second, multiply by 2π and divide by 60.
+
+A toy car's wheels can spin fast in the air and stop on thick carpet. A tractor's wheels can
+turn slowly while pulling a heavy trailer. Rotational speed tells you how fast a wheel turns.
+Torque tells you how hard it twists.
+
+## Work, energy and power
+
+A force does **work** when it moves something. If you push in the direction of motion, the
+work equals the force times the distance. A 20 N push over 2 m transfers 40 joules (J) of energy.
+**Power** is how fast work is done. One watt (W) is one joule per second. A kilowatt is 1,000 W,
+and one mechanical horsepower is about 0.75 kW.
+
+### Energy of motion
+
+Anything that moves has **kinetic energy**. For the motion of a whole object, it equals half its
+mass times its speed squared. Doubling the speed gives four times the energy. For example, a
+1,000 kg car at 100 km/h (about 28 m/s) has about 400,000 J of energy from its forward motion.
+
+<div class="formula"><math display="block">
+  <mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mrow><mn>1,000</mn><mtext> kg</mtext></mrow><mo>×</mo>
+  <msup><mrow><mo>(</mo><mrow><mn>28</mn><mtext> m/s</mtext></mrow><mo>)</mo></mrow><mn>2</mn></msup>
+  <mo>≈</mo><mrow><mn>400,000</mn><mtext> J</mtext></mrow>
+</math></div>
+
+### Power from a turning shaft
+
+Power rises with torque or rotational speed when the other stays the same. For torque *T*
+in newton-metres and rotational speed *n* in rpm, power *P* in watts is
+
+<div class="formula"><math display="block">
+  <mi>P</mi><mo>=</mo><mi>T</mi><mo>×</mo><mi>n</mi><mo>×</mo>
+  <mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mn>60</mn></mfrac>
+</math></div>
+
+## Gears and gear ratios
+
+A **gear** is a wheel with teeth around its edge. When two gears fit together, or mesh, the
+teeth of one push on the teeth of the other. The two gears in the drawing turn in opposite
+directions. Each full turn of the gear with 10 teeth moves the gear with 30 teeth a third of
+a turn. The input makes three turns for each output turn, so the **gear ratio** is 3 to 1.
+
+![A small gear with 10 teeth meshes with a big gear with 30 teeth. They turn in opposite directions.](img/gear-pair.svg "A gear pair with a ratio of 3 to 1.")
+
+If the small gear spins at 3,000 rpm with 10 N·m of torque, the large one turns at 1,000 rpm
+with about 30 N·m. The output turns three times slower and twists three times harder, with
+the same power in an ideal gear pair. A real pair loses a little power to friction.
+See [Gearbox and shifting](gearbox.md#what-a-gear-does) for how a vehicle uses this trade.
+
+## Freewheeling and one-way clutches
+
+On a bicycle, pedalling forward drives the rear wheel. Stop pedalling and the wheel can keep
+rolling while the pedals stay still. The wheel **freewheels** because it can turn faster than the
+part driving it. A **one-way clutch**, also called an **overrunning clutch**, locks when its two
+parts try to turn one way relative to each other and releases when they try to turn the other
+way. Both parts can be turning in the same direction, as when the rear wheel overtakes the
+sprocket.
+
+Some bicycle hubs use a ratchet whose pawls click over the teeth when the wheel overruns. A
+**sprag clutch** uses small cam-shaped pieces between two smooth rings. The cams stand taller
+across the gap when tipped one way, so they wedge and hold the rings together. Tipped the other
+way, they sit lower in the gap and let the rings move past each other. Other one-way clutches
+use rollers that wedge against ramps.
+<span class="sources">[Formsprag's diagrams of both designs](https://www.formsprag.com/-/media/Project/Altramotion/shared/files/Literature/brand/formsprag-clutch/catalogs/mcc-p-7043-fc-en-us-web.pdf#page=6)</span>
+
+![Two close-ups of a sprag between a fixed lower ring and an upper ring. A rightward push on the upper ring tips the sprag upright so it wedges. With leftward motion, the sprag leans over and the upper ring can move past it.](img/sprag-clutch.svg "The view flattens a short stretch of the two rings to show how a sprag tips.")
+
+The [engine starter](engine.md#starting-changing-speed-and-stopping) uses this principle. The
+starter motor drives a small gear that turns the engine. As soon as the engine fires, it can spin
+that gear faster than the starter drives it. The clutch lets the gear overrun, protecting the
+starter motor until the gear pulls out of mesh.
+<span class="sources">[DENSO's starter overview](https://www.denso-am.eu/products/rotating-electrics)</span>
+
+A [torque converter stator](coupling.md#let-the-stator-turn-one-way) uses the same principle with
+one ring fixed. The clutch holds the stator when oil pushes it backwards and lets it turn when
+the oil pushes it forwards.

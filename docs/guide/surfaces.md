@@ -2,7 +2,7 @@
 
 <p class="lead">This page explains how grip depends on both the ground and the tyre.</p>
 
-<div class="badges"><span class="label">Which vehicles have this</span>
+<div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Every car and van">Car</span>
 <span class="badge yes" title="Every truck and trailer">Truck</span>
 <span class="badge yes" title="Both tractors and the farm trailer, on lug tyres">Tractor</span>

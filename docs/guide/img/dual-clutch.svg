@@ -1,40 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 196" width="420" height="196">
-<title>A dual-clutch gearbox driving in second gear, with third already chosen on the other half</title>
-<!-- Drawn, not game data: no vehicle in the game has a dual-clutch gearbox. Odd gears on one clutch, even gears on the other. -->
-<style>
-.dc-t{font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-ink,#1c1c1f)}
-.dc-s{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-muted,#6b6b75)}
-.dc-k{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-ink,#1c1c1f)}
-.dc-b{fill:var(--fig-fill,#f3f1ec);stroke:var(--fig-ink,#1c1c1f);stroke-width:1.5}
-.dc-pw{fill:none;stroke:var(--fig-orange,#c45a12);stroke-width:3;stroke-linejoin:round}
-.dc-idle{fill:none;stroke:var(--fig-muted,#6b6b75);stroke-width:2;stroke-dasharray:5 3;stroke-linejoin:round}
-.dc-on{fill:var(--fig-orange,#c45a12)}
-.dc-off{fill:var(--fig-muted,#6b6b75)}
-.dc-ah{fill:var(--fig-orange,#c45a12)}
-.dc-ih{fill:var(--fig-muted,#6b6b75)}
-.dc-go{font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-orange,#c45a12)}
-.dc-wait{font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-blue,#1d5ca8)}
-.dc-dim{font:14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-muted,#6b6b75)}
-@media (prefers-color-scheme:dark){
-.dc-t{fill:var(--fig-ink,#e9e7e2)}.dc-s{fill:var(--fig-muted,#a6a6b0)}.dc-k{fill:var(--fig-ink,#e9e7e2)}.dc-b{fill:var(--fig-fill,#22242a);stroke:var(--fig-ink,#e9e7e2);stroke-width:1.5}.dc-pw{fill:none;stroke:var(--fig-orange,#f0a060);stroke-width:3;stroke-linejoin:round}.dc-idle{fill:none;stroke:var(--fig-muted,#a6a6b0);stroke-width:2;stroke-dasharray:5 3;stroke-linejoin:round}.dc-on{fill:var(--fig-orange,#f0a060)}.dc-off{fill:var(--fig-muted,#a6a6b0)}.dc-ah{fill:var(--fig-orange,#f0a060)}.dc-ih{fill:var(--fig-muted,#a6a6b0)}.dc-go{fill:var(--fig-orange,#f0a060)}.dc-wait{fill:var(--fig-blue,#8ab6ff)}.dc-dim{fill:var(--fig-muted,#a6a6b0)}}
-</style>
-<defs><marker id="dc-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dc-ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="dc-i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dc-ih" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-<rect class="dc-b" x="6" y="80" width="64" height="40" rx="6"/><text class="dc-k" x="38" y="105" text-anchor="middle">engine</text>
-<path class="dc-idle" d="M70,100 H84 V50 H100"/>
-<path class="dc-pw" d="M70,100 H84 V150 H100"/>
-<rect class="dc-off" x="100" y="32" width="5" height="36"/><rect class="dc-off" x="113" y="32" width="5" height="36"/>
-<text class="dc-s" x="109" y="24" text-anchor="middle">open</text>
-<rect class="dc-on" x="100" y="132" width="5" height="36"/><rect class="dc-on" x="105" y="132" width="5" height="36"/>
-<text class="dc-s" x="105" y="186" text-anchor="middle">closed</text>
-<path class="dc-idle" d="M118,50 H142" marker-end="url(#dc-i)"/>
-<path class="dc-pw" d="M110,150 H142" marker-end="url(#dc-a)"/>
-<rect class="dc-b" x="146" y="30" width="126" height="40" rx="6"/>
-<text x="170" y="55" text-anchor="middle" class="dc-dim">1st</text><text x="209" y="55" text-anchor="middle" class="dc-wait">3rd</text><text x="248" y="55" text-anchor="middle" class="dc-dim">5th</text>
-<rect class="dc-b" x="146" y="130" width="126" height="40" rx="6"/>
-<text x="170" y="155" text-anchor="middle" class="dc-go">2nd</text><text x="209" y="155" text-anchor="middle" class="dc-dim">4th</text><text x="248" y="155" text-anchor="middle" class="dc-dim">6th</text>
-<text class="dc-s" x="209" y="88" text-anchor="middle">3rd chosen, waiting</text>
-<text class="dc-s" x="209" y="122" text-anchor="middle">driving in 2nd</text>
-<path class="dc-idle" d="M272,50 H300 V96"/>
-<path class="dc-pw" d="M272,150 H300 V100 H332" marker-end="url(#dc-a)"/>
-<text class="dc-k" x="338" y="105">wheels</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 394" width="420" height="394">
+  <title>Two pedals, two clutches, one upshift</title>
+  <!-- A road dual-clutch transmission, drawn as two parallel paths. No simulator values. -->
+  <style>
+    .dc-label,.dc-heading,.dc-wait,.dc-drive{font:14px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fig-ink,var(--dc-ink))}
+    .dc-heading,.dc-wait,.dc-drive{font-weight:700}
+    .dc-wait{fill:var(--fig-blue,var(--dc-blue))}
+    .dc-drive{fill:var(--fig-orange,var(--dc-orange))}
+    .dc-box,.dc-pedal,.dc-drive-box,.dc-wait-box,.dc-select{fill:var(--fig-fill,var(--dc-fill));stroke:var(--fig-muted,var(--dc-muted));stroke-width:1.5}
+    .dc-drive-box{stroke:var(--fig-orange,var(--dc-orange));stroke-width:2}
+    .dc-wait-box,.dc-select{stroke:var(--fig-blue,var(--dc-blue))}
+    .dc-wait-box{stroke-dasharray:4 3}
+    .dc-rule{stroke:var(--fig-grid,var(--dc-grid))}
+    .dc-tread{stroke:var(--fig-muted,var(--dc-muted));stroke-width:1.5;stroke-linecap:round}
+    .dc-path,.dc-closed,.dc-idle,.dc-open{fill:none;stroke:var(--fig-orange,var(--dc-orange));stroke-width:3;stroke-linejoin:round}
+    .dc-idle,.dc-open{stroke:var(--fig-muted,var(--dc-muted));stroke-width:2}
+    .dc-idle{stroke-dasharray:4 4}
+    .dc-closed,.dc-open{stroke-width:5}
+    .dc-root{--dc-ink:#1c1c1f;--dc-muted:#6b6b75;--dc-fill:#f3f1ec;--dc-grid:#dbd8d1;--dc-blue:#1d5ca8;--dc-orange:#a1490d}
+    @media (prefers-color-scheme:dark){
+      .dc-root{--dc-ink:#e9e7e2;--dc-muted:#a6a6b0;--dc-fill:#22242a;--dc-grid:#40434d;--dc-blue:#8ab6ff;--dc-orange:#f0a060}
+    }
+  </style>
+  <defs>
+    <g id="dc-endpoints">
+      <rect class="dc-box" x="14" y="62" width="61" height="32" rx="6"/>
+      <text class="dc-label" x="44.5" y="83" text-anchor="middle">Engine</text>
+      <rect class="dc-box" x="343" y="62" width="63" height="32" rx="6"/>
+      <text class="dc-label" x="374.5" y="83" text-anchor="middle">Wheels</text>
+    </g>
+  </defs>
+  <g class="dc-root">
+    <rect class="dc-box" x="25" y="17" width="127" height="43" rx="7"/>
+    <rect class="dc-select" x="122" y="23" width="24" height="31" rx="4"/>
+    <text class="dc-label" x="42" y="44" text-anchor="middle">P</text>
+    <text class="dc-label" x="73" y="44" text-anchor="middle">R</text>
+    <text class="dc-label" x="103" y="44" text-anchor="middle">N</text>
+    <text class="dc-wait" x="134" y="44" text-anchor="middle">D</text>
+    <text class="dc-label" x="88.5" y="82" text-anchor="middle">Gear selector</text>
+    <path class="dc-pedal" d="M203 31 h49 q4 0 4 4 v20 q0 4 -4 4 h-49 q-4 0 -4 -4 v-20 q0 -4 4 -4Z"/>
+    <path class="dc-tread" d="M208 40 h39 M208 49 h39"/>
+    <text class="dc-label" x="227.5" y="82" text-anchor="middle">Brake</text>
+    <path class="dc-pedal" d="M336 16 h21 q4 0 4 4 l-4 35 q0 4 -4 4 h-21 q-4 0 -4 -4 l4 -35 q0 -4 4 -4Z"/>
+    <path class="dc-tread" d="M338 27 h15 M337 35 h15 M336 43 h15 M335 51 h15"/>
+    <text class="dc-label" x="345" y="82" text-anchor="middle">Accelerator</text>
+    <path class="dc-rule" d="M14 97 H406"/>
+
+    <g transform="translate(0 101)">
+      <text class="dc-heading" x="14" y="16">Driving in second</text>
+      <path class="dc-idle" d="M91 78 V50 H118 M132 50 H174 M304 50 H325 V78"/>
+      <path class="dc-path" d="M75 78 H91 V108 H174 M304 108 H325 V78 H341 M335 73 L341 78 L335 83"/>
+      <path class="dc-open" d="M118 39 V61 M132 39 V61"/>
+      <path class="dc-closed" d="M124 97 V119 M129 97 V119"/>
+      <text class="dc-label" x="125" y="32" text-anchor="middle">Odd clutch open</text>
+      <text class="dc-label" x="125" y="139" text-anchor="middle">Even clutch closed</text>
+      <rect class="dc-wait-box" x="174" y="34" width="130" height="32" rx="6"/>
+      <text class="dc-wait" x="239" y="55" text-anchor="middle">3rd ready</text>
+      <rect class="dc-drive-box" x="174" y="92" width="130" height="32" rx="6"/>
+      <text class="dc-drive" x="239" y="113" text-anchor="middle">2nd driving</text>
+      <use href="#dc-endpoints"/>
+    </g>
+    <path class="dc-rule" d="M14 247 H406"/>
+
+    <g transform="translate(0 247)">
+      <text class="dc-heading" x="14" y="16">Driving in third</text>
+      <path class="dc-idle" d="M91 78 V108 H118 M132 108 H174 M304 108 H325 V78"/>
+      <path class="dc-path" d="M75 78 H91 V50 H174 M304 50 H325 V78 H341 M335 73 L341 78 L335 83"/>
+      <path class="dc-closed" d="M124 39 V61 M129 39 V61"/>
+      <path class="dc-open" d="M118 97 V119 M132 97 V119"/>
+      <text class="dc-label" x="125" y="32" text-anchor="middle">Odd clutch closed</text>
+      <text class="dc-label" x="125" y="139" text-anchor="middle">Even clutch open</text>
+      <rect class="dc-drive-box" x="174" y="34" width="130" height="32" rx="6"/>
+      <text class="dc-drive" x="239" y="55" text-anchor="middle">3rd driving</text>
+      <rect class="dc-wait-box" x="174" y="92" width="130" height="32" rx="6"/>
+      <text class="dc-wait" x="239" y="113" text-anchor="middle">4th ready</text>
+      <use href="#dc-endpoints"/>
+    </g>
+  </g>
 </svg>

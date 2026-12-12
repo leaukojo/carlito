@@ -5,7 +5,7 @@
 <p class="lead">This page explains the five ways a tractor carries, pulls and powers its tools,
 and the forces each one brings.</p>
 
-<div class="badges"><span class="label">Which vehicles have this</span>
+<div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge no" title="No implements">Car</span>
 <span class="badge some" title="The garbage truck's PTO drives its refuse body; the tipper semi-trailer's PTO raises it">Truck</span>
 <span class="badge yes" title="Four implements and a trailer, on the hitch, the PTO, the hydraulics and the implement bus">Tractor</span>
@@ -52,10 +52,21 @@ tools made by different makers fit the same pattern.
 
 A carried tool is heavy and hangs behind the rear axle. The rear axle then acts like the pivot of a
 see-saw: a weight behind it pushes down on the rear tyres, and, like a child on one end of a
-see-saw, it lifts weight off the front ones. For example, a tool of 1,000 kg hanging 1.5 m behind
-the rear axle, on a tractor whose axles are 2.5 m apart, takes about 600 kg off the front axle
-(1,000 kg × 1.5 m ÷ 2.5 m) and puts about 1,600 kg on the rear axle (its own weight plus that
-amount). The farther behind the axle the tool hangs, the greater the effect.
+see-saw, it lifts weight off the front ones. The farther behind the axle the tool hangs, the
+greater the effect.
+
+Example — a 1,000 kg tool centred 1.5 m behind the rear axle on a tractor with a 2.5 m wheelbase.
+The axle loads are expressed as equivalent masses.
+
+<div class="formula"><math display="block">
+  <mtext>Front loss</mtext><mo>=</mo>
+  <mfrac><mrow><mrow><mn>1,000</mn><mtext> kg</mtext></mrow><mo>×</mo><mrow><mn>1.5</mn><mtext> m</mtext></mrow></mrow><mrow><mn>2.5</mn><mtext> m</mtext></mrow></mfrac>
+  <mo>=</mo><mrow><mn>600</mn><mtext> kg</mtext></mrow>
+</math></div>
+<div class="formula"><math display="block">
+  <mtext>Rear gain</mtext><mo>=</mo><mrow><mn>1,000</mn><mtext> kg</mtext></mrow><mo>+</mo>
+  <mrow><mn>600</mn><mtext> kg</mtext></mrow><mo>=</mo><mrow><mn>1,600</mn><mtext> kg</mtext></mrow>
+</math></div>
 
 On a steep climb, the extra weight on the rear tyres can stop the rear wheels from spinning
 ([see the forces](forces.md#example-tractor-wheels-spin)), because a tyre pressed harder grips
@@ -79,15 +90,46 @@ cut and turned over. That pull is called the [draft](glossary.md#draft). It depe
 - **The speed.** Soil thrown aside faster takes more force to throw, so the draft rises as the
   tractor goes faster, and more so the faster it already goes.
 
-For example, a plough that pulls back with 22,000 newtons at 25 cm deep pulls with about 11,000
-newtons at 12.5 cm. If the same plough speeds up from 7 to 10 km/h, its draft rises by more than
-a quarter, to some 29,000 newtons.
-<!-- plough.gd RATED_DRAFT_N 22410 at 25 cm (SHARE_DEPTH_M) and 7 km/h; DRAFT_SHAPE (652, 0, 5.1): (652 + 5.1 × 100) / (652 + 5.1 × 49) = 1162 / 902 = 1.29, × 22.4 kN = 28.9 kN -->
+The agricultural machinery standard estimates the draft *D* in newtons. For a plough, enter
+speed *S* in km/h, cut width *W* in metres and depth *d* in centimetres. The soil factor *F*
+depends on the soil texture, and *A*, *B* and *C* depend on the tool.
+<span class="sources">[ASAE D497.5, §4.1 and Table 1](https://www.tractoresymaquinas.com/wp-content/uploads/2021/07/ASABE_D497.5.pdf#page=3)</span>
 
-Engineers estimate draft with a standard formula from tests of many tools in many soils: the pull
-grows in step with the width and the depth, is multiplied by a factor for the soil, and rises with
-the speed.
-<!-- ASABE D497 draft = soil factor × (A + B S + C S²) × width × depth, as quoted in docs/sources.md [45] (Hefele and Oksanen, EcoTIM, arXiv 2604.17991; secondary, not reopened for this page) -->
+<div class="formula"><math display="block">
+  <mi>D</mi><mo>=</mo><mi>F</mi><mo>×</mo><mo>(</mo><mi>A</mi><mo>+</mo><mrow><mi>B</mi><mi>S</mi></mrow>
+  <mo>+</mo><mrow><mi>C</mi><msup><mi>S</mi><mn>2</mn></msup></mrow><mo>)</mo><mo>×</mo><mi>W</mi><mo>×</mo>
+  <mi>d</mi>
+</math></div>
+
+Example — a 1.42 m mouldboard plough in medium-textured soil (*F* = 0.70, *A* = 652, *B* = 0,
+*C* = 5.1) at 7 km/h and 25 cm deep.
+
+<div class="formula"><math display="block">
+  <mn>0.70</mn><mo>·</mo><mo>(</mo><mn>652</mn><mo>+</mo><mn>5.1</mn><mo>·</mo>
+  <msup><mn>7</mn><mn>2</mn></msup><mo>)</mo><mo>·</mo><mn>1.42</mn><mo>·</mo><mn>25</mn><mo>≈</mo>
+  <mrow><mn>22.4</mn><mtext> kN</mtext></mrow>
+</math></div>
+<!-- plough.gd RATED_DRAFT_N 22410, SHARE_DEPTH_M 0.25, DRAFT_SHAPE (652, 0, 5.1) -->
+
+<details><summary>Compare shallower and faster passes</summary>
+
+At 7 km/h and 12.5 cm deep.
+
+<div class="formula"><math display="block">
+  <mrow><mn>22.4</mn><mtext> kN</mtext></mrow><mo>×</mo>
+  <mfrac><mrow><mn>12.5</mn><mtext> cm</mtext></mrow><mrow><mn>25</mn><mtext> cm</mtext></mrow></mfrac>
+  <mo>≈</mo><mrow><mn>11.2</mn><mtext> kN</mtext></mrow>
+</math></div>
+
+At 10 km/h and 25 cm deep.
+
+<div class="formula"><math display="block">
+  <mrow><mn>22.4</mn><mtext> kN</mtext></mrow><mo>×</mo>
+  <mfrac><mrow><mn>652</mn><mo>+</mo><mn>5.1</mn><mo>·</mo><msup><mn>10</mn><mn>2</mn></msup></mrow><mrow><mn>652</mn><mo>+</mo><mn>5.1</mn><mo>·</mo><msup><mn>7</mn><mn>2</mn></msup></mrow></mfrac>
+  <mo>≈</mo><mrow><mn>28.9</mn><mtext> kN</mtext></mrow>
+</math></div>
+
+</details>
 
 Draft is a force that the tyres must answer, since the tractor can only pull as hard as its tyres
 can push on the field. For example, a tractor pressing on the ground with 50,000 newtons (all four
@@ -122,13 +164,21 @@ the engine speed without a foot on the pedal) before the tool starts work.
 
 Why does the engine not slow down when the tool bites? A driven tool takes a lot of power from the
 engine, and the tractor's [all-speed governor](glossary.md#all-speed-governor) answers with more
-fuel to hold the speed that was set, which shows as a higher engine load. Power is the shaft's
-torque times its speed:
+fuel to hold the set speed, which shows as a higher engine load. Use the shaft torque *T* in
+N·m and the shaft speed *n* in rpm to get the power *P* at the PTO in watts.
 
-power (watts) = torque (newton-metres) × speed (revolutions per minute) × 2π ÷ 60
+<div class="formula"><math display="block">
+  <mi>P</mi><mo>=</mo><mi>T</mi><mo>×</mo><mi>n</mi><mo>×</mo>
+  <mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mn>60</mn></mfrac>
+</math></div>
 
-For example, a tool that needs 500 N·m at 540 rpm takes 500 × 540 × 2π ÷ 60, about 28,000 watts
-(28 kW) from the engine, before the tractor has pulled anything.
+Example — a tool taking 500 N·m at 540 rpm.
+
+<div class="formula"><math display="block">
+  <mrow><mn>500</mn><mtext> N·m</mtext></mrow><mo>×</mo>
+  <mfrac><mrow><mn>540</mn><mo>×</mo><mn>2</mn><mi>π</mi></mrow><mn>60</mn></mfrac><mtext> rad/s</mtext>
+  <mo>≈</mo><mrow><mn>28</mn><mtext> kW</mtext></mrow>
+</math></div>
 
 <details><summary>Why a PTO shaft is guarded</summary>
 
@@ -145,14 +195,20 @@ The [hydraulic remote](glossary.md#hydraulic-remote), or SCV (selective control 
 pressurised oil from the tractor's pump to a ram on the tool. It is used to open the gate of a
 spreader's hopper, tip a trailer's body, etc. Oil is used because a liquid cannot be squashed, so
 the pressure the pump makes passes along thin, bendable hoses to the ram, and the ram's wide
-piston turns that pressure into a large push, with no shaft in between:
+piston turns that pressure into a large push.
 
-push = pressure × area of the piston
+<div class="formula"><math display="block">
+  <mtext>Push</mtext><mo>=</mo><mtext>pressure</mtext><mo>×</mo><mtext>piston area</mtext>
+</math></div>
 
-For example, oil at 200 bar presses with 20 newtons on every square millimetre. A piston 5 cm
-across has an area of about 2,000 square millimetres, so it pushes with about 20 × 2,000 = 40,000
-newtons, enough to lift four tonnes. The pump is driven by the engine, so there is no flow when
-the engine is stopped.
+Example — oil at 200 bar (20 N/mm²) pushes on a 5 cm piston (about 2,000 mm²).
+
+<div class="formula"><math display="block">
+  <mrow><mn>20</mn><mtext> N/mm²</mtext></mrow><mo>×</mo><mrow><mn>2,000</mn><mtext> mm²</mtext></mrow>
+  <mo>≈</mo><mrow><mn>40</mn><mtext> kN</mtext></mrow>
+</math></div>
+
+The engine drives the pump, so the pump stops supplying oil when the engine stops.
 
 ## The implement bus
 
@@ -168,7 +224,7 @@ Trucks can have a PTO too. On a garbage truck, it drives the pump of the refuse 
 mechanism that lifts and empties bins). The truck needs a PTO because the body's pump must work
 while the truck stands still with its wheels not turning. While the PTO works, the engine is held
 at a set speed above idle, so that the pump turns fast enough. The body often has its own network,
-separate from the truck's. A [tipper semi-trailer](towing.md#moving-loads) uses the truck's PTO to
+separate from the truck's. A [tipper semi-trailer](truck.md#moving-loads) uses the truck's PTO to
 raise its body.
 
 ## What Carlito simulates

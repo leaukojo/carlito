@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 378" width="420" height="378">
+<title>Dry disc brake, drum brake, racing pad and wet multi-disc brake</title>
+<!-- Original schematics. Dimensions and part counts are illustrative. -->
+<style>
+.bh-title{font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fig-ink,#1c1c1f)}
+.bh-label{font:13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fig-ink,#1c1c1f)}
+.bh-frame{fill:none;stroke:var(--fig-grid,#e3e0d8)}
+.bh-link{fill:none;stroke:var(--fig-muted,#6b6b75);stroke-width:1.2;stroke-linejoin:round}
+.bh-metal{fill:var(--fig-fill,#f1eee7);stroke:var(--fig-ink,#1c1c1f);stroke-width:1.6}
+.bh-fixed{fill:var(--fig-muted,#6b6b75)}
+.bh-rotating{fill:var(--fig-blue,#1d5ca8)}
+.bh-friction{fill:var(--fig-orange,#c45a12)}
+.bh-shoe{fill:none;stroke:var(--fig-orange,#c45a12);stroke-width:7}
+.bh-push{fill:none;stroke:var(--fig-orange,#c45a12);stroke-width:2}
+@media (prefers-color-scheme:dark){
+.bh-title,.bh-label{fill:var(--fig-ink,#e9e7e2)}
+.bh-frame{stroke:var(--fig-grid,#30323a)}
+.bh-link{stroke:var(--fig-muted,#a6a6b0)}
+.bh-metal{fill:var(--fig-fill,#26282e);stroke:var(--fig-ink,#e9e7e2)}
+.bh-fixed{fill:var(--fig-muted,#a6a6b0)}
+.bh-rotating{fill:var(--fig-blue,#8ab6ff)}
+.bh-friction{fill:var(--fig-orange,#f0a060)}
+.bh-shoe,.bh-push{stroke:var(--fig-orange,#f0a060)}
+}
+</style>
+<defs>
+  <marker id="bh-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+    <path class="bh-friction" d="M0 0 6 3 0 6Z"/>
+  </marker>
+</defs>
+<rect class="bh-frame" x="5" y="5" width="200" height="166" rx="10"/>
+<rect class="bh-frame" x="215" y="5" width="200" height="166" rx="10"/>
+<rect class="bh-frame" x="5" y="181" width="200" height="192" rx="10"/>
+<rect class="bh-frame" x="215" y="181" width="200" height="192" rx="10"/>
+
+<text class="bh-title" x="105" y="29" text-anchor="middle">Dry disc brake</text>
+<path class="bh-metal" d="M69 96V57Q69 44 82 44H128Q141 44 141 57V96H121V59H89V96Z"/>
+<rect class="bh-rotating" x="100" y="54" width="10" height="72" rx="2"/>
+<rect class="bh-friction" x="89" y="65" width="9" height="29" rx="2"/>
+<rect class="bh-friction" x="112" y="65" width="9" height="29" rx="2"/>
+<path class="bh-push" d="M56 79H86" marker-end="url(#bh-arrow)"/>
+<path class="bh-push" d="M154 79H124" marker-end="url(#bh-arrow)"/>
+<path class="bh-link" d="M79 139V111L93 96M133 139V114H112"/>
+<text class="bh-label" x="79" y="155" text-anchor="middle">Pads</text>
+<text class="bh-label" x="133" y="155" text-anchor="middle">Disc</text>
+
+<text class="bh-title" x="315" y="29" text-anchor="middle">Drum brake</text>
+<circle class="bh-metal" cx="315" cy="87" r="48"/>
+<circle class="bh-link" cx="315" cy="87" r="42"/>
+<circle class="bh-fixed" cx="315" cy="87" r="8"/>
+<path class="bh-shoe" d="M294 55A38 38 0 0 0 294 119M336 55A38 38 0 0 1 336 119"/>
+<path class="bh-push" d="M301 87H282" marker-end="url(#bh-arrow)"/>
+<path class="bh-push" d="M329 87H348" marker-end="url(#bh-arrow)"/>
+<path class="bh-link" d="M285 139V134L295 123M346 139V132L352 118"/>
+<text class="bh-label" x="285" y="155" text-anchor="middle">Shoes</text>
+<text class="bh-label" x="346" y="155" text-anchor="middle">Drum</text>
+
+<text class="bh-title" x="105" y="205" text-anchor="middle">Racing pad</text>
+<path class="bh-metal" d="M33 263H45L54 252Q105 224 156 252L165 263H177V276H33Z"/>
+<path class="bh-friction" d="M45 276H165L157 291Q105 302 53 291Z"/>
+<path class="bh-link" d="M40 280V306H62V312M123 299V339"/>
+<text class="bh-label" x="62" y="326" text-anchor="middle">Backing plate</text>
+<text class="bh-label" x="123" y="354" text-anchor="middle">Friction layer</text>
+
+<text class="bh-title" x="315" y="205" text-anchor="middle">Wet multi-disc brake</text>
+<rect class="bh-metal" x="241" y="223" width="148" height="91" rx="6"/>
+<path class="bh-rotating" fill-opacity=".15" d="M243 245Q254 240 265 245T287 245T309 245T331 245T353 245T375 245Q381 248 387 245V308Q387 312 383 312H247Q243 312 243 308Z"/>
+<path class="bh-rotating" d="M230 264H400V274H230Z"/>
+<path class="bh-fixed" d="M286 225H293V260H286ZM312 225H319V260H312ZM338 225H345V260H338ZM286 278H293V312H286ZM312 278H319V312H312ZM338 278H345V312H338Z"/>
+<path class="bh-rotating" d="M273 240H280V299H273ZM299 240H306V299H299ZM325 240H332V299H325ZM351 240H358V299H351Z"/>
+<path class="bh-push" d="M248 256H271" marker-end="url(#bh-arrow)"/>
+<path class="bh-push" d="M248 282H271" marker-end="url(#bh-arrow)"/>
+<path class="bh-link" d="M269 320V309L276 300M361 320V308H345M315 346V315L327 305"/>
+<text class="bh-label" x="269" y="335" text-anchor="middle">Axle discs</text>
+<text class="bh-label" x="361" y="335" text-anchor="middle">Fixed plates</text>
+<text class="bh-label" x="315" y="362" text-anchor="middle">Oil bath</text>
+</svg>

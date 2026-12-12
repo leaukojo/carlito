@@ -3,7 +3,7 @@
 <p class="lead">This page explains how the suspension holds the body up and keeps every tyre
 pressed onto the road, so it can grip.</p>
 
-<div class="badges"><span class="label">Which vehicles have this</span>
+<div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Springs, dampers, anti-roll bars and link geometry on every car and van">Car</span>
 <span class="badge yes" title="Springs and dampers on every truck and trailer; anti-roll bars on the semis and trailers; anti-squat on the rigid trucks">Truck</span>
 <span class="badge some" title="No springs: its stiff tyres are the suspension, and the front axle swings on a pivot">Tractor</span>

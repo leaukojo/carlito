@@ -17,6 +17,9 @@ the two semi tractor units.
 
 | Page | File | Covers |
 | --- | --- | --- |
+| How to read this guide | [reading-guide.md](reading-guide.md) | where to start and where to look up a topic |
+| Driving basics | [driving-basics.md](driving-basics.md) | pedals and steering, the car cockpit, automatic and manual selectors, dashboard and lamps |
+| Mechanical engineering basics | [mechanical-basics.md](mechanical-basics.md) | motion, Newton's laws, friction, torque, rotational speed, energy, power and gears |
 | Tyres and grip | [tyres.md](tyres.md) | contact patch, sources of grip, coefficient of friction, tyre types, inflation pressure |
 | Slip and the grip curve | [slip.md](slip.md) | slip ratio, slip angle, grip curve, combined slip, load sensitivity |
 | Steering and Ackermann | [steering.md](steering.md) | steering rate, lock and its speed taper, the bicycle angle, Ackermann, roll and compliance steer, auto-steer |
@@ -25,15 +28,18 @@ the two semi tractor units.
 | Weight transfer and rollover | [weight-transfer.md](weight-transfer.md) | load moving between wheels, rollover thresholds |
 | Understeer and oversteer | [understeer.md](understeer.md) | which end lets go first, what sets the balance, lift-off and power effects, stability control |
 | The engine | [engine.md](engine.md) | torque curve, rpm, idle, limiter, governor, pedal map, engine braking, fuel burn |
-| Clutch and torque converter | [coupling.md](coupling.md) | friction clutch, converter, creep, lock-up, launch |
-| Gearbox and shifting | [gearbox.md](gearbox.md) | gear byte, automatic and manual, the shift policy, kickdown, AMT, powershift, CVT, park |
-| Kinds of gearbox | [gearbox-kinds.md](gearbox-kinds.md) | gear pairs, dog clutches, manual, AMT, sequential, dual-clutch, planetary automatic, powershift, belt and power-split CVT |
+| Clutch and torque converter | [coupling.md](coupling.md) | friction clutch, converter, creep, lock-up, dual clutch, launch |
+| Other couplings | [other-couplings.md](other-couplings.md) | wet multi-plate, centrifugal and magnetic powder clutches |
+| Gearbox and shifting | [gearbox.md](gearbox.md) | gear byte, final drive, shift policy, kickdown, AMT, powershift and CVT |
+| Kinds of gearbox | [gearbox-kinds.md](gearbox-kinds.md) | gear pairs, dog clutches, manual, AMT, sequential, dual-clutch, planetary automatic, powershift, belt CVT, hydrostatic, power-split CVT and hybrid e-CVT |
 | Differentials and four-wheel drive | [differentials.md](differentials.md) | open, limited-slip and Torsen diffs, diff lock, MFWD, centre diffs |
 | Brakes | [brakes.md](brakes.md) | brake hardware, bias, handbrake, heat and fade, retarder, spring brakes, air |
 | ABS, traction and stability control | [driver-aids.md](driver-aids.md) | ABS, TC/ASR, ESC, roll stability, their lamps |
 | Holding still | [holding.md](holding.md) | hill-start assist, auto hold, the tractor's hill hold, park pawl, CVT standstill |
 | Air and rolling resistance | [resistance.md](resistance.md) | drag, side force, downforce, rolling resistance |
-| Towing | [towing.md](towing.md) | fifth wheel and drawbar, trailers, articulation, jackknife, trailer brakes, trailer bus |
+| The trucks | [truck.md](truck.md) | rigid trucks, tractor units, semi-trailers and moving loads, controls and signals |
+| The tractors | [tractor.md](tractor.md) | farm tractor types, tools and attachments, controls and signals |
+| Towing | [towing.md](towing.md) | fifth wheel and drawbar, articulation, jackknife, trailer brakes, trailer bus |
 | Implements and the PTO | [implements.md](implements.md) | three-point hitch, draft, PTO, hydraulic remote, ISOBUS |
 | Wind and conditions | [conditions.md](conditions.md) | wind, gusts, wind direction, day and night |
 | Fuel, coolant, battery and air | [auxiliary.md](auxiliary.md) | the simple labelled models |
@@ -41,7 +47,7 @@ the two semi tractor units.
 | Controls and who drives | [controls.md](controls.md) | key easing, gear selection, bridge or local input, lamps and horn, the settings and SANDBOX switches |
 | How the simulation works | [simulation.md](simulation.md) | how the simulator computes each topic, and its values |
 | Forces on a vehicle | [forces.md](forces.md) | every force on a body, together, in an interactive drawing |
-| Vehicle pages | [car.md](car.md), [truck.md](truck.md), [tractor.md](tractor.md) | which systems each family has |
+| The cars | [car.md](car.md) | which systems the cars have |
 | What the simulator keeps simple | [simplifications.md](simplifications.md) | compromises and things not modelled |
 
 ## Wheels and tyres
@@ -156,8 +162,8 @@ the two semi tractor units.
 | Tow host, coupling profiles (fifth wheel, drawbar) | semis; tractor | `src/vehicles/base/tow_host.gd`, `coupling_profile.gd`, `src/vehicles/truck/fifth_wheel.gd`, `src/vehicles/tractor/drawbar.gd` | towing |
 | Towed body on its own wheels, articulation, jackknife stop | semi-trailers, farm tipper | `src/vehicles/base/towed_body.gd`, `articulation.gd` | towing |
 | Trailer brakes (demand, lag, own ABS, spring brakes) | semi-trailers, farm tipper | `TowedBody` | towing |
-| Trailer bus (ISO 11992) and its absence (J2497) | `semi` has it, `semi-conventional` does not | `semi.gd` | towing |
-| Trailer loads: tipper body, tanker surge | tipper and tanker trailers | `src/vehicles/truck/trailers/` | towing |
+| ISO 11992 trailer data and the simulated J2497 ABS warning | `semi` reports trailer data, sloppyCAN sets the warning lamp | `semi.gd`, `src/input/sources/bridge_source.gd`, `src/ui/dashboard.gd` | towing |
+| Trailer loads: tipper body, tanker surge | tipper and tanker trailers | `src/vehicles/truck/trailers/` | truck, towing |
 | Three-point hitch and its four-bar linkage | tractor | `three_point_hitch.gd`, `hitch_linkage.gd` | implements |
 | Draft force in soil | tractor with plough or harrow | `TractorVehicle._apply_draft`, `ImplementBase.draft_rating` | implements |
 | PTO as engine load | tractor; garbage truck body pump | `Drivetrain.accessory_torque`, `src/vehicles/truck/refuse_body.gd` | implements, truck |

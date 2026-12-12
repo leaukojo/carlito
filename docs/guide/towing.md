@@ -2,84 +2,106 @@
 
 # Towing
 
-<p class="lead">This page explains how a trailer moves as a second body on a pivot, why it cuts
-inside turns, how it brakes and how a rig jackknifes.</p>
+<p class="lead">This page shows how a trailer turns behind a truck or farm tractor, how the two
+brake together and why they can slide into a V on ice.</p>
 
-<div class="badges"><span class="label">Which vehicles have this</span>
+<div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge no" title="The cars tow nothing">Car</span>
 <span class="badge some" title="The two semi tractor units, on a fifth wheel; the rigid trucks tow nothing">Truck</span>
 <span class="badge yes" title="A farm tipper trailer on a drawbar">Tractor</span>
 </div>
 
-A truck pulling a long trailer needs a wider road to turn, takes longer to stop, and can fold in
-two on ice, although the truck itself is the same as when it drives alone. Why does a trailer
-change so much?
+The truck clears the corner, but the trailer wheels climb the kerb. How can that happen when
+the two are fastened together?
 
 ## Two bodies and a joint
 
+The truck and trailer together are called a **rig**. Each has its own weight, tyres and
+[suspension](suspension.md). The joint between them lets them point in different directions.
+They can swing round a corner, tip over a crest or lean as one side goes over a bump.
+How far each can move relative to the other depends on the joint.
+
+![Three views of the joint showing a turn from above, a change of slope from the side and sideways lean from behind.](img/hitch-motion.svg "The dashed outlines show where the trailer started.")
+
+### Fifth wheel
+
 <figure>
-<img src="img/fifth-wheel-plate.jpg" alt="The back of a semi tractor unit seen from behind: a large round steel plate with a V-shaped slot at its front, mounted over the rear axles">
-<figcaption>A fifth wheel plate on a tractor unit. Photo: Acroterion, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Fifth_wheel_IHC_truck_MD1.jpg">Wikimedia Commons</a>.</figcaption>
+<img src="img/fifth-wheel-plate.jpg" alt="A steel plate over the truck’s rear axles with a V-shaped slot opening towards the back of the truck.">
+<figcaption>A fifth wheel on a tractor unit. Photo by Acroterion, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Fifth_wheel_IHC_truck_MD1.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
 
-<!-- photo: a farm trailer's drawbar eye over the tractor's pin -->
+On a [tractor unit](truck.md), the [fifth wheel](glossary.md#fifth-wheel) is a greased plate
+that supports the front of a semi-trailer. A steel pin under the trailer, the
+[kingpin](glossary.md#kingpin), locks into the plate. The trailer can swing a long way round
+that pin. The broad, flat surfaces keep the two leaning together, so if the truck leans to the
+left, the trailer tends to lean left too.
 
-A truck with a trailer is no longer one vehicle. A trailer does not move as one block with the
-vehicle pulling it: it has its own weight, its own [suspension](suspension.md), its own tyres and
-its own brakes. The two bodies meet at one point, a joint that lets the trailer swing from side to
-side, tip up and down over a crest, and lean a little. Whatever the truck does, the trailer
-answers a moment later and in its own way.
+The weight on the plate presses down on the truck's driven wheels. That gives them
+[more grip](slip.md#a-tyre-pressed-harder-grips-more-but-not-in-proportion). Without a trailer,
+those wheels carry less weight and can spin more easily on a slippery road.
 
-Two common kinds of joint are:
+![The open slot guides the kingpin into the fifth wheel. A cutaway shows the lock holding the pin while the trailer rests on the plate.](img/fifth-wheel.svg "The plate takes the weight and the lock holds the kingpin.")
 
-- **The [fifth wheel](glossary.md#fifth-wheel)**, on semi trucks. A heavy greased plate on the back
-  of the truck takes a steel pin (the [kingpin](glossary.md#kingpin)) under the front of the
-  trailer. The front of the trailer rests on the plate, so the truck carries a large part of the
-  trailer's weight. The trailer can swing far to each side, but can barely lean compared to the
-  truck.
-- **The [drawbar](glossary.md#drawbar)**, on tractors. A bar on the trailer ends in an eye that
-  drops over a pin low on the tractor's back. It carries much less of the trailer's weight, and it
-  lets the trailer tip and lean more, which suits rough farm tracks.
+### Drawbar
 
-You might expect the weight on the fifth wheel to be only a burden for the truck. It is useful:
-it presses on the truck's driven rear wheels, and a driven wheel that is pressed harder can push
-harder before it slips (see
-[Slip and the grip curve](slip.md#a-tyre-pressed-harder-grips-more-but-not-in-proportion)). This
-is why a truck running with no trailer can have poor traction on a slippery road: its driven axle
-carries little weight. A drawbar hands the tractor much less of its trailer's weight, so a
-tractor gets less of this help.
+On a farm trailer, the [drawbar](glossary.md#drawbar) ends in a ring called an **eye**.
+In the hitch shown below, a pin passes through the tractor's fork and the eye.
+The trailer carries most of its weight on its own wheels. This joint lets the trailer
+lean more independently of the [farm tractor](tractor.md), useful on uneven ground.
+
+![A pin through the upper arm of the tractor’s fork, the trailer’s drawbar eye and the lower arm holds them together.](img/drawbar.svg "The drawbar pivots around the pin.")
 
 ## The trailer cuts inside a turn
 
-![A tractor unit seen from above, turned to the right, with a semi-trailer behind it pointing straight back. The two meet at the kingpin on the tractor's fifth wheel. The angle between their centre lines is the articulation angle.](img/articulation.svg "The articulation angle, at the kingpin.")
+On a slow, steady turn, the truck points round the corner before the trailer does. Seen from
+above, the angle between them is the [articulation angle](glossary.md#articulation).
+It is zero when they are in a straight line.
 
-The angle between the truck and the trailer is called the
-[articulation](glossary.md#articulation) angle. In a turn, the trailer does not follow the truck's
-path: its wheels run on a smaller circle, inside the path of the cab's front wheels. This is
-called [off-tracking](glossary.md#off-tracking).
+The truck's rear wheels already take a shorter path than its front wheels, just as
+[a car's do](steering.md#one-angle-the-bicycle-model). Now the joint pulls the trailer
+round the bend. Its wheels follow an even tighter circle. This is called
+[off-tracking](glossary.md#off-tracking). The further the wheels are behind the joint,
+the more room the driver needs to leave by the inside kerb.
 
-Why? At low speed, each axle rolls along the direction its wheels point, so every axle runs square
-to a line from the one centre the whole rig turns about. A car's rear wheels already cut a little
-inside its front wheels for this reason (see
-[Steering and Ackermann](steering.md#one-angle-the-bicycle-model)). A trailer adds a second step:
-its axles trail behind the joint, and they are always pulled a little towards the inside of the
-turn, as a toy pulled on a string round a corner cuts across it. The longer the trailer, the more
-it cuts inside.
+![The truck and trailer point in different directions at the kingpin. The trailer axle follows a smaller circle than the truck’s front axle.](img/rig-corner-paths.svg "The rig bends at the kingpin and the trailer wheels cut inside.")
 
-For example, take a cab whose front wheels follow a circle with a radius of 12 metres, with its
-rear axle 4 metres behind them, the joint above the rear axle, and the trailer's axles 8 metres
-behind the joint. Each body runs square to the line from its rear axle to the centre, so that
-line, the body and the line from the centre to the point ahead on the body make a right-angled
-triangle, and each radius follows from Pythagoras:
+<details><summary>Worked example — how far inside does the trailer run?</summary>
 
-- the rear axle: √(12² − 4²) = √(144 − 16) = √128, about 11.3 metres;
-- the trailer's axles: √(128 − 8²) = √(128 − 64) = √64 = 8 metres.
+Imagine the middle of the truck's front axle following a circle of radius 12 m. The joint
+sits over the rear axle, 4 m behind the front one. Count the trailer's axles as one axle
+at their middle, 8 m behind the joint.
 
-So the trailer's wheels run 12 − 8 = 4 metres inside the cab's front wheels. That is why a truck
-driver swings wide before a tight corner: otherwise the trailer would climb the kerb, or hit
-whatever stands on the inside of the corner.
+![Two right triangles share the radius from the turn centre to the joint, about 11.3 m. With 4 m between truck axles and 8 m from kingpin to trailer axle, the path radius falls from 12 m to 8 m.](img/rig-turn-dimensions.svg "Measure each radius from the same centre of the turn.")
 
-![A truck and trailer turning left, seen from above. Two paths curve round one turning centre: the cab's front wheels on the outer one, the trailer's rear wheels on a clearly smaller one inside it.](img/rig-corner-paths.svg "In a turn, the trailer cuts inside the cab's path.")
+At low speed, assume the wheels roll without sliding sideways. Each fixed axle points
+towards the centre of the circle, at right angles to the body. That gives us two right
+triangles. For each one, Pythagoras gives the shorter radius.
+
+<div class="formula"><math display="block">
+  <mtext>Axle radius</mtext><mo>=</mo>
+  <msqrt><msup><mtext>radius ahead</mtext><mn>2</mn></msup><mo>−</mo><msup><mtext>distance back</mtext><mn>2</mn></msup></msqrt>
+</math></div>
+
+For the truck's rear axle, work out the square of the radius first.
+
+<div class="formula"><math display="block">
+  <msup><mrow><mo>(</mo><mrow><mn>12</mn><mtext> m</mtext></mrow><mo>)</mo></mrow><mn>2</mn></msup>
+  <mo>−</mo>
+  <msup><mrow><mo>(</mo><mrow><mn>4</mn><mtext> m</mtext></mrow><mo>)</mo></mrow><mn>2</mn></msup>
+  <mo>=</mo><mrow><mn>128</mn><mtext> m²</mtext></mrow>
+</math></div>
+
+The truck's rear radius is therefore about 11.3 m. Use its squared radius in the trailer calculation.
+
+<div class="formula"><math display="block">
+  <mtext>Trailer</mtext><mo>=</mo>
+  <msqrt><mrow><mn>128</mn><mtext> m²</mtext></mrow><mo>−</mo><msup><mrow><mo>(</mo><mrow><mn>8</mn><mtext> m</mtext></mrow><mo>)</mo></mrow><mn>2</mn></msup></msqrt>
+  <mo>=</mo><mrow><mn>8</mn><mtext> m</mtext></mrow>
+</math></div>
+
+The two paths are 12 m − 8 m = **4 m** apart, measured at the axle centres.
+
+</details>
 
 <div class="widget" data-widget="off-tracking"></div>
 
@@ -96,98 +118,108 @@ are drawn to about the bodies' size.
 
 </div>
 
-## The trailers
-
-Common semi-trailers include boxes, tippers, tankers and flatbeds. A loaded trailer can weigh
-several times as much as the truck pulling it: for example, three times, for a loaded box trailer
-of 24 tonnes behind a tractor unit of 8 tonnes. A semi with no trailer is called a
-[bobtail](glossary.md#bobtail).
-<!-- box_spec.tres mass 24000; semi_spec.tres mass 8000 -->
-
-### Moving loads
-
-Some loads move while driving, which moves the centre of mass:
-
-- **Tankers.** The liquid keeps moving forward when the rig brakes, as water in a bucket keeps
-  going when the bucket stops. It surges forward when the rig brakes and back when it accelerates,
-  a little behind the change. A big mass sloshing about shoves the whole rig, so the driver has to
-  brake and corner gently.
-- **Tippers.** When the body tips up, the load rises and moves back. This puts a heavy mass high
-  above the ground, which makes the rig top-heavy (see
-  [Weight transfer and rollover](weight-transfer.md#wheel-lift-and-rollover)), so a tipper should
-  only be raised when stopped, and only driven very slowly while raised.
-
-<details><summary>Why tankers have walls inside</summary>
-
-A tank that is part full surges badly, because the liquid has room to build up speed. So many
-tankers are split into several smaller compartments, or have plates with holes (baffles) inside,
-which break up the sloshing. A tank that is completely full does not surge, because the liquid has
-nowhere to go.
-
-</details>
-
 ## Coupling and uncoupling
 
-To couple a semi-trailer, the truck reverses under the trailer's front. The V-shaped slot at the
-back of the fifth wheel guides the kingpin to the middle of the plate, where a jaw locks round it.
-The driver then connects the air lines and the electrical cables, and raises the trailer's landing
-legs (the trailer's own props, which hold its front up while it is not on a truck). A drawbar
-trailer is coupled by dropping its eye over the pin. Both are done with the vehicle stopped.
+A parked semi-trailer stands on its rear wheels and two front supports called **landing legs**.
+Coupling means joining the truck to the trailer. The key question in both directions is
+what holds up the front of the trailer.
+
+![First the trailer stands on its legs. Next the fifth wheel locks around the pin with the legs still down. Finally the lines are connected and the legs raised.](img/semi-coupling.svg "Read down to couple and up to uncouple.")
+
+**Coupling.** With the trailer's parking brake on, the truck backs under the front of the
+trailer. The slot guides the kingpin into the lock. The driver checks that the lock holds,
+connects the air hoses and electrical cables, then raises the legs. The fifth wheel now
+supports the front.
+
+**Uncoupling.** On firm, level ground, the driver sets both parking brakes and lowers the
+legs. The driver disconnects and stows the hoses and cables, releases the fifth wheel lock
+and slowly pulls the truck clear. The legs take the weight as the plate slides out.
+
+This shows how the parts work. For the checks and precautions on a standard semi-trailer,
+see the [HSE coupling and uncoupling guide](https://www.hse.gov.uk/WORKPLACETRANSPORT/information/coupling.htm).
 
 ## Trailer brakes
 
-A trailer must brake itself. Why? When a rig brakes, everything in it wants to carry on forward. A
-trailer that weighs twice as much as the truck has twice as much to stop. If only the truck
-braked, the trailer would shove it forward from behind through the joint, and on a slippery road
-it could fold the rig in two.
+Imagine stopping an 8-tonne truck with a 24-tonne [box trailer](truck.md#the-trailers).
+The trailer has three times as much mass. To slow down at the same rate on level ground,
+it needs about three times as much braking force. If its brakes do too little, it pushes
+the truck through the fifth wheel. If they do too much, it pulls back on the truck.
+<!-- semi_spec.tres mass 8000, box_spec.tres mass 24000. Illustrative force split ignores other forces. -->
 
-- The truck sends the trailer a brake demand when the driver brakes (or when its roll stability
-  control does). The trailer's brakes are matched to the truck's, so that neither end pushes the
-  other.
-- Air brakes take a moment to react (a fraction of a second), because the air has to travel along
-  the hose to the trailer and fill the brake chambers.
-- Semi-trailers can have their own ABS and roll control
-  (see [ABS, traction and stability control](driver-aids.md#roll-stability-on-trucks)).
-- When the truck's parking brake goes on, or its air runs low, the trailer's spring brakes apply
-  too.
+![A truck and semi-trailer seen from the side. Brakes sit inside the wheels on both vehicles. Two hoses lead to the trailer’s air tank and relay valve, which feeds the wheel brakes.](img/trailer-brakes.svg "Each vehicle has brakes at its own wheels.")
 
-The truck's retarder is an exception: it brakes only the truck, and asks nothing of the trailer
-(see [Brakes](brakes.md#the-retarder)). When it is used with a heavy trailer, the trailer pushes on
-the truck, and on a slippery road that push can be enough to start a jackknife.
+### How the pedal reaches the trailer
+
+On a typical air-braked semi, two hoses cross the gap behind the cab.
+
+- The **supply line** fills a tank on the trailer with compressed air.
+- The **service line** tells the trailer how hard to brake. Pressing the pedal harder raises
+  the pressure in this hose. A **relay valve** on the trailer responds by letting air from
+  the nearby tank into the brake chambers at the wheels.
+
+This saves time because the air that works the brakes is already close to them.
+There is still a short delay while pressure builds. The trailer can also have its own
+[ABS and roll control](driver-aids.md#roll-stability-on-trucks).
+<!-- California Commercial Driver Handbook §6.2 https://www.dmv.ca.gov/portal/uploads/2020/06/comlhdbk.pdf#page=119 -->
+
+### How different makes work together
+
+Manufacturers can use different brakes and still agree on how much slowing a given signal
+should produce. For example, [UN Regulation 13, Annex 10](https://eur-lex.europa.eu/eli/reg/2026/746/oj/eng/pdf#page=106)
+sets a range of acceptable braking force
+relative to the weight on the axles for a given control pressure. Truck and trailer makers
+can test their vehicles separately against those ranges.
+
+A trailer with **load sensing** can use the air pressure in its suspension to estimate how
+much weight its axles carry. For the same pedal push it sends less pressure to the wheel
+brakes when empty than when loaded. The match is approximate. Even a well-matched pair
+can tug at the joint as the brakes come on.
+<!-- UN R13 Annex 10 diagrams 3 and 4A https://eur-lex.europa.eu/eli/reg/2026/746/oj/eng/pdf#page=111
+WABCO Trailer EBS C/D, load sensing https://www.wabco-customercentre.com/catalog/docs/8150100203.pdf#page=28 -->
+
+The [retarder](brakes.md#the-retarder) acts on the truck's driveline. When used alone it
+slows the truck while the trailer keeps pushing. That can matter on ice.
 
 ### Jackknife
 
-A [jackknife](glossary.md#jackknife) is a rig folding up, like a pocket knife. The driver sees the
-trailer swing into view in the mirror on one side while the cab turns the other way, more and more
-quickly, until the two bodies fold together.
+A [jackknife](glossary.md#jackknife) happens when the truck and trailer swing towards
+each other out of control. From above, the straight rig bends into a V like a closing
+pocket knife. The front corner of the trailer can hit the back of the cab long before
+the two sides lie alongside each other. Even if they never touch, it is still a jackknife.
 
-Why does it build up so fast? It starts when the truck's rear wheels lose their sideways grip,
-most often because they lock while braking on ice or snow (a locked tyre has almost no sideways
-grip, see [Slip and the grip curve](slip.md#sharing-grip-between-braking-and-turning)). The back of
-the truck starts to slide out. The trailer keeps moving straight on with all its weight and pushes
-on the joint, which is now off to one side of the truck's line, so it pushes the back of the truck
-further sideways. That swings the truck further, so the push gets more sideways still, and so on,
-until the truck meets the trailer. Once it has begun, it is very hard to stop.
+![Seen from above, the truck’s rear wheels slide sideways. As the trailer pushes forward the truck turns across its path, forming a V.](img/jackknife.svg "How a skid at the truck’s rear wheels can fold the rig.")
 
-So engineers and drivers work on keeping it from beginning. ABS on the truck keeps its rear wheels
-turning, so they keep their sideways grip. Trailer brakes that do their share stop the trailer from
-pushing. And a driver on a slippery road brakes gently, and early.
+One way this starts is when the truck's rear wheels lock on ice and
+[lose sideways grip](slip.md#sharing-grip-between-braking-and-turning).
+The back of the truck slides out. The trailer keeps pushing straight ahead, now at an
+angle to the truck. That push turns the truck further across the trailer's path, making
+the angle grow even faster.
 
-A related slide is the trailer swinging out on its own. It happens when the trailer's wheels lock
-and lose their sideways grip, so that the trailer slews round behind the truck.
-
-<!-- photo: a jackknifed truck and trailer seen from above (a road-safety training photograph) -->
+ABS helps the truck's wheels keep rolling and the trailer's own brakes reduce the push.
+If the trailer wheels lock instead, the rear of the trailer can swing out to the side.
+<!-- California Commercial Driver Handbook §§2.18–2.19 and 6.1 https://www.dmv.ca.gov/portal/uploads/2020/06/comlhdbk.pdf -->
 
 ## The trailer link
 
-European trucks talk to their trailers over a data link on the trailer's electrical connector
-(ISO 11992). The truck sends its brake demand, and the trailer reports back its axle load, how hard
-its brakes have applied, and whether its ABS or roll control is acting. This lets the truck know
-what it is pulling: a trailer's weight changes the braking a lot, and only the trailer's own
-sensors know it.
+The air hoses and the electrical cable do different jobs. What goes through the cable
+depends on the equipment at both ends.
 
-In North America, the connector carries only power. The trailer can still report one thing, an ABS
-warning lamp, which is sent along the power line.
+**North America.** On a conventional air-braked rig the service hose carries the brake
+request. The electrical connector (SAE J560) supplies power for lights and equipment.
+Computers can also send messages **both ways over the same wire that supplies power**.
+This use of power line communication is known as **PLC4TRUCKS**
+([SAE J2497](https://saemobilus.sae.org/standards/j2497_202603-power-line-carrier-communication-commercial-vehicles)).
+
+For example, the trailer can ask the truck to light a warning on the dashboard if its
+anti-lock brakes have a fault. A workshop can also use a compatible adapter to run
+diagnostic tests through the power connection. The warning lamp is one use of the link.
+<span class="sources">[WABCO trailer ABS diagnostic example, section 3.6.1](https://www.zf.com/products/media/automotive/cv/literature_downloads_wna/trailer_solutions/abs___rss_technical_publications_/TP18007_Trailer_iABS_-2S1M_Standard_and_Premium_InstallationInstructions_102025.pdf#page=22)</span>
+
+**Europe.** On rigs with compatible electronic braking systems (EBS), a separate pair of
+wires in the ISO 7638 plug carries [ISO 11992](glossary.md#iso-11992) messages. The truck
+can send the brake request electronically as well as through the service hose. The trailer
+can report axle load and ABS activity. Compressed air still works the wheel brakes.
+<!-- UN R13 §5.1.3.6 and Annex 16 https://eur-lex.europa.eu/eli/reg/2026/746/oj/eng/pdf -->
 
 ## What Carlito simulates
 
@@ -217,19 +249,15 @@ The parameters the simulator uses for this, and where each is set, are listed in
   standing for its front corner meeting the back of the cab. The drawbar stops at 57°, a little
   before the tipper's front corner would meet the tractor's rear tyre.
   <!-- Articulation.JACKKNIFE_MAX_DEG 75 ("a labelled model of trailer-against-cab contact"); drawbar.gd SWING_MAX_DEG 57 (contact at about 61) -->
-- **A trailer link on one truck.** The `semi` has the European link. The `semi-conventional` has
-  none, so its trailer signals read zero.
-  <!-- VehicleSpec.trailer_bus_equipped -->
-- **Five trailers only**, each with a fixed load:
-
-| Trailer | Towed by | Weight, about | What is special |
-| --- | --- | --- | --- |
-| Box | the semis | 24 t | A full load in a tall box: the most side area for a crosswind. |
-| Tipper | the semis | 19 t | A body that tips up to empty, worked by the truck's PTO. |
-| Tanker | the semis | 21 t | Its liquid surges forward and back as the rig brakes and accelerates. |
-| Flatbed | the semis | 14 t | The lightest: an open deck. |
-| Farm tipper | the tractors | 10 t | A tipping farm trailer on a drawbar, worked by the tractor's hydraulics. |
-<!-- docs/truck.md Four trailers: box 24 000, tipper 19 000, tanker 21 000, flatbed 14 000 kg; docs/tractor.md: farm_tipper "a 10 t towed body" -->
+- **Both semis brake the trailer.** The foot pedal and roll control request trailer braking.
+  The retarder alone sends no request. The trailer's spring brakes follow the parking brake
+  and also apply when air runs low.
+- **Different dashboard data.** Only `semi` reports the ISO 11992 outputs below. On
+  `semi-conventional` they stay at zero even as the trailer brakes. Carlito represents
+  J2497 with just the warning lamp input. It does not exchange real PLC messages.
+  <!-- semi.gd _tick_extras, VehicleSpec.trailer_bus_equipped, bridge_source.gd trailer_abs_lamp -->
+- **Fixed loads.** See [the trailers](truck.md#the-trailers) for their weights and
+  [moving loads](truck.md#moving-loads) for what happens when a tanker brakes or a tipper lifts.
 
 </details>
 
@@ -237,14 +265,14 @@ The parameters the simulator uses for this, and where each is set, are listed in
 
 | Signal | Direction | Unit | What it shows |
 | --- | --- | --- | --- |
-| `trailer_connected` | out | flag | A trailer is coupled and has answered on the trailer link. False on the `semi-conventional`, which has no link, even with a trailer on (Truck). |
+| `trailer_connected` | out | flag | A trailer is coupled on the ISO 11992 link. Always false on `semi-conventional`, even with a trailer attached (Truck). |
 | `trailer_axle_load` | out | kg | The weight on the trailer's axles, from its own springs (Truck). |
 | `trailer_brake_demand` | out | % | The brake demand sent to the trailer. Not the retarder (Truck). |
 | `trailer_brake_applied` | out | % | How hard the trailer's brakes have actually applied. It trails the demand (Truck). |
 | `trailer_abs` | out | flag | The trailer's ABS is holding a wheel (Truck). |
 | `trailer_vdc` | out | flag | The trailer's roll control is braking it (Truck). |
 | `trailer_ebs_fault` | in | flag | A trailer brake fault set by sloppyCAN, for the dashboard (Truck). |
-| `trailer_abs_lamp` | in | flag | The American trailer ABS lamp, set by sloppyCAN (Truck). |
+| `trailer_abs_lamp` | in | flag | Trailer ABS fault warning set by sloppyCAN. Separate from ABS acting during a stop (Truck). |
 | `air_primary`, `air_secondary` | out | bar | The brake tanks, which a coupled trailer draws on too (Truck). |
 <!-- contract/carlito_contract.json: trailer_connected, trailer_axle_load, trailer_brake_demand, trailer_brake_applied, trailer_abs, trailer_vdc, trailer_ebs_fault, trailer_abs_lamp, air_primary, air_secondary -->
 
@@ -252,6 +280,7 @@ The farm tipper on the tractor has no trailer link of its own.
 
 ## Related
 
+- [The trucks](truck.md#the-trailers) and [The tractors](tractor.md) introduce the vehicles and their loads.
 - [Glossary](glossary.md): every term on this page.
 - [Steering and Ackermann](steering.md): why a vehicle's rear wheels cut inside its front wheels.
 - [Brakes](brakes.md): the air and spring brakes the trailer shares.

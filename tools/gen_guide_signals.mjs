@@ -4,7 +4,7 @@
 // guide page's sloppyCAN table:
 //     node tools/gen_guide_signals.mjs
 //     node tools/gen_guide_signals.mjs --check   # the gates' form: exit 1 when the page is stale
-// "What it is" is the contract desc's first sentence, parentheses removed. "More" links the first
+// "What it is" defaults to the contract desc's first sentence, parentheses removed. "More" links the first
 // topic page (pages.json order) whose "What you see in sloppyCAN" table names the signal, else
 // the vehicle family page whose table does.
 
@@ -41,10 +41,15 @@ function firstSentence(desc) {
   return s.replace(/\|/g, '\\|');
 }
 
+// The single lamp describes Carlito's coverage, not the scope of SAE J2497 (see Towing).
+const guideDescriptions = {
+  trailer_abs_lamp: 'Trailer ABS fault warning. Carlito models only this lamp on the two-way SAE J2497 power line link.',
+};
+
 const rows = contract.signals.filter((s) => s.vehicles.some((v) => LAND.includes(v))).map((s) => {
   const p = home[s.name];
   return `| \`${s.name}\` | ${s.dir} | ${s.unit} | ${LAND.filter((v) => s.vehicles.includes(v)).join(', ')} | ` +
-    `${firstSentence(s.desc || '')} | ${p ? `[${p.title}](${p.file})` : ''} |`;
+    `${guideDescriptions[s.name] ?? firstSentence(s.desc || '')} | ${p ? `[${p.title}](${p.file})` : ''} |`;
 });
 
 const out = `# All sloppyCAN signals

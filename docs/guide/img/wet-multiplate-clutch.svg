@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 878" width="460" height="878" style="max-width:36rem">
+<title>Wet clutch cutaway, side section and plate connections</title>
+<style>
+.wet-slide { animation: wet-close 10s ease-in-out infinite }
+.wet-in { animation: wet-drive 10s linear infinite }
+.wet-out { animation: wet-follow 10s linear infinite }
+@keyframes wet-close {
+  0%,15%,95%,100% { transform: translateX(var(--apart)) }
+  35%,75% { transform: translateX(var(--closed)) }
+}
+@keyframes wet-drive { to { transform: rotate(900deg) } }
+@keyframes wet-follow {
+  0%,35% { transform: rotate(0deg); animation-timing-function: cubic-bezier(.33,0,.67,.34) }
+  45% { transform: rotate(45deg) }
+  75% { transform: rotate(315deg); animation-timing-function: cubic-bezier(.33,.66,.67,1) }
+  85%,100% { transform: rotate(360deg) }
+}
+.wet-first { --apart:50px; --closed:10px }
+.wet-second { --apart:100px; --closed:20px }
+.wet-third { --apart:150px; --closed:30px }
+.wet-fourth { --apart:200px; --closed:40px }
+.wet-piston { --apart:238px; --closed:58px }
+</style>
+<defs>
+  <linearGradient id="wet-steel" x2="0" y2="1">
+    <stop stop-color="#647383"/><stop offset=".32" stop-color="#e6edf3"/>
+    <stop offset=".68" stop-color="#98a5b4"/><stop offset="1" stop-color="#445060"/>
+  </linearGradient>
+  <linearGradient id="wet-light" x2=".7" y2="1">
+    <stop stop-color="white" stop-opacity=".38"/><stop offset=".55" stop-color="white" stop-opacity="0"/>
+    <stop offset="1" stop-opacity=".26"/>
+  </linearGradient>
+  <!-- The shaft points 30 degrees down. Circular faces project to ellipses. -->
+  <clipPath id="wet-near-33"><path d="M0-33a19.05 33 0 0 0 0 66V100H-70V-100H0Z"/></clipPath>
+  <clipPath id="wet-near-25"><path d="M0-25a14.43 25 0 0 0 0 50V100H-70V-100H0Z"/></clipPath>
+  <clipPath id="wet-near-29"><path d="M0-29a16.74 29 0 0 0 0 58V100H-70V-100H0Z"/></clipPath>
+  <path id="wet-tick" d="M0-67v28M0 67V39" stroke="white" stroke-width="6"/>
+  <g id="wet-orange" color="#d56820">
+    <path d="M0-80h-10a46.19 80 0 0 0 0 160H0Z" fill="#994411"/>
+    <g transform="scale(.57735 1)">
+      <circle r="80" fill="currentColor" stroke="#86360b" stroke-width="2"/>
+      <g class="wet-in">
+        <use href="#wet-tabs"/><use href="#wet-tabs" transform="rotate(90)"/>
+        <circle r="55" fill="none" stroke="#ffb66b" stroke-width="31" stroke-dasharray="25 3.8"/>
+        <use href="#wet-tick"/>
+      </g>
+    </g>
+  </g>
+  <g id="wet-blue">
+    <path d="M0-72h-10a41.57 72 0 0 0 0 144H0Z" fill="#174579"/>
+    <g transform="scale(.57735 1)">
+      <circle r="72" fill="#286bb9" stroke="#174579" stroke-width="2"/>
+      <circle r="55" fill="none" stroke="#5599df" stroke-width="31"/>
+      <g class="wet-out"><use href="#wet-tick"/></g>
+    </g>
+  </g>
+  <g id="wet-ram">
+    <path d="M0-64h-18a36.95 64 0 0 0 0 128H0Z" fill="url(#wet-steel)" stroke="#445060"/>
+    <ellipse rx="36.95" ry="64" fill="#98a5b4" stroke="#445060"/>
+    <ellipse rx="31" ry="54" fill="url(#wet-light)" stroke="#dbe4ed" stroke-width="2"/>
+  </g>
+  <!-- Draw the far faces behind the hub, then just the near halves in front of it. -->
+  <g id="wet-stack">
+    <use href="#wet-orange"/>
+    <g class="wet-slide wet-first"><use href="#wet-blue"/></g>
+    <g class="wet-slide wet-second"><use href="#wet-orange"/></g>
+    <g class="wet-slide wet-third"><use href="#wet-blue"/></g>
+    <g class="wet-slide wet-fourth"><use href="#wet-orange"/></g>
+    <g class="wet-slide wet-piston"><use href="#wet-ram"/></g>
+  </g>
+  <g id="wet-front">
+    <use href="#wet-orange" clip-path="url(#wet-near-33)"/>
+    <g class="wet-slide wet-first"><use href="#wet-blue" clip-path="url(#wet-near-25)"/></g>
+    <g class="wet-slide wet-second"><use href="#wet-orange" clip-path="url(#wet-near-33)"/></g>
+    <g class="wet-slide wet-third"><use href="#wet-blue" clip-path="url(#wet-near-25)"/></g>
+    <g class="wet-slide wet-fourth"><use href="#wet-orange" clip-path="url(#wet-near-33)"/></g>
+    <g class="wet-slide wet-piston"><use href="#wet-ram" clip-path="url(#wet-near-29)"/></g>
+  </g>
+
+  <g id="wet-section">
+    <path d="M-77 0v-15h53v-84h270v15H-10V0Z" fill="#c75a15"/>
+    <path d="M-4 0v-25h260v10h29V0Z" fill="#286bb9"/>
+    <g fill="#f39445" stroke="#86360b" stroke-width="1.2">
+      <rect x="-10" y="-91" width="10" height="58"/>
+      <g class="wet-slide wet-second"><rect x="-10" y="-91" width="10" height="58"/></g>
+      <g class="wet-slide wet-fourth"><rect x="-10" y="-91" width="10" height="58"/></g>
+    </g>
+    <g fill="#609fe3" stroke="#174579" stroke-width="1.2">
+      <g class="wet-slide wet-first"><rect x="-10" y="-72" width="10" height="54"/></g>
+      <g class="wet-slide wet-third"><rect x="-10" y="-72" width="10" height="54"/></g>
+    </g>
+    <g class="wet-slide wet-piston">
+      <rect x="-18" y="-64" width="18" height="35" fill="url(#wet-steel)" stroke="#445060"/>
+    </g>
+  </g>
+  <g id="wet-tabs" fill="#f39445" stroke="#86360b" stroke-width="1.5">
+    <path d="M-9-78V-91H9V-78M-9 78V91H9V78"/>
+    <path d="M-9-78V-91H9V-78M-9 78V91H9V78" transform="rotate(45)"/>
+  </g>
+  <g id="wet-teeth" fill="#609fe3" stroke="#174579" stroke-width="1.5">
+    <path d="M-5-29V-18H5V-29M-5 29V18H5V29"/>
+    <path d="M-5-29V-18H5V-29M-5 29V18H5V29" transform="rotate(45)"/>
+  </g>
+</defs>
+<g class="wet-pack">
+  <rect width="460" height="878" rx="16" fill="var(--fig-fill,#f3f1ec)"/>
+  <g transform="translate(119 122) rotate(30)">
+    <path d="M-106-15H-20V15H-106a8.66 15 0 0 1 0-30" fill="#c75a15"/>
+    <path d="M-106-15H-20V15H-106a8.66 15 0 0 1 0-30" fill="url(#wet-light)"/>
+    <!-- Engine shaft, back wall and the far half of the drum. -->
+    <path d="M-10-99h-14a57.16 99 0 0 0 0 198h14Z" fill="#a8430b"/>
+    <ellipse cx="-10" rx="57.16" ry="99" fill="#c75a15"/>
+    <path d="M-10-99H246a57.16 99 0 0 1 0 198H-10Z" fill="#e57926" opacity=".2"/>
+    <path d="M-10-84H246a48.5 84 0 0 1 0 168H-10" fill="none" stroke="#c75a15" stroke-width="2"/>
+    <path d="M-10-99H246v15H-10ZM-10 84H246v15H-10Z" fill="#c75a15"/>
+    <path d="M246-99a57.16 99 0 0 1 0 198v-15a48.5 84 0 0 0 0-168Z" fill="#ed8b45"/>
+    <use href="#wet-stack"/>
+    <path d="M-4-25H256V25H-4Z" fill="#286bb9"/>
+    <path d="M-4-25H256V25H-4Z" fill="url(#wet-light)"/>
+    <ellipse cx="256" rx="14.43" ry="25" fill="#174579"/>
+    <path d="M256-15H346V15H256a8.66 15 0 0 1 0-30" fill="#286bb9"/>
+    <ellipse cx="346" rx="8.66" ry="15" fill="#174579"/>
+    <g transform="translate(346) scale(.57735 1)"><path class="wet-out" d="M0-13V13" stroke="white" stroke-width="3"/></g>
+    <use href="#wet-front"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="17" font-weight="600" fill="var(--fig-ink,#1c1c1f)">
+    <circle cx="240" cy="27" r="7" fill="#c75a15"/><text x="256" y="33">Engine and drum</text>
+    <circle cx="240" cy="54" r="7" fill="#286bb9"/><text x="256" y="60">Gearbox and hub</text>
+    <circle cx="297" cy="81" r="7" fill="#98a5b4"/><text x="313" y="87">Piston</text>
+    <path d="M20 342H440M20 623H440" stroke="var(--fig-grid,#d1cfc9)"/>
+    <text x="22" y="370">Side section</text>
+    <text x="420" y="370" text-anchor="end">Outer drum</text>
+    <path d="M363 375v17M38 552v-48" fill="none" stroke="var(--fig-muted,#59616b)" stroke-width="1.5"/>
+    <text x="22" y="572">Engine</text>
+    <text x="22" y="592">shaft</text>
+    <text x="22" y="651">End views</text>
+    <g text-anchor="middle">
+      <text x="120" y="855">Outer tabs</text>
+      <text x="340" y="855">Inner teeth</text>
+    </g>
+  </g>
+  <g transform="translate(110 490) scale(1.15 1)">
+    <use href="#wet-section"/>
+    <use href="#wet-section" transform="scale(1 -1)"/>
+    <path d="M-77 0H55M191 0H285" stroke="white" stroke-opacity=".7" stroke-dasharray="8 4 2 4"/>
+  </g>
+  <text x="251" y="496" font-family="system-ui,sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="white">Gearbox hub</text>
+  <g transform="translate(120 749) scale(.88)">
+    <g class="wet-in">
+      <circle r="91.5" stroke="#c75a15" stroke-width="15" fill="none"/>
+      <circle r="56.5" stroke="#f39445" stroke-width="47" fill="none"/>
+      <use href="#wet-tabs"/><use href="#wet-tabs" transform="rotate(90)"/>
+      <use href="#wet-tick"/>
+    </g>
+  </g>
+  <g transform="translate(340 749) scale(.88)">
+    <g class="wet-out">
+      <circle r="25" fill="#286bb9"/>
+      <circle r="50" stroke="#609fe3" stroke-width="44" fill="none"/>
+      <use href="#wet-teeth"/><use href="#wet-teeth" transform="rotate(90)"/>
+      <use href="#wet-tick"/>
+    </g>
+  </g>
+</g>
+</svg>

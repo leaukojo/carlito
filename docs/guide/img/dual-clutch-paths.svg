@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 144" width="440" height="144" style="max-width:34rem">
+<title>Two paths through a dual-clutch gearbox</title>
+<rect width="440" height="144" rx="16" fill="var(--fig-fill,#f3f1ec)"/>
+<g fill="none" stroke="var(--fig-muted,#59616b)" stroke-width="2">
+  <path d="M100 72H122V39H145M122 72V105H145M245 39H284M245 105H284"/>
+  <path d="M139 33l6 6-6 6m0 54l6 6-6 6M278 33l6 6-6 6m0 54l6 6-6 6"/>
+  <rect x="16" y="50" width="84" height="44" rx="8" stroke="var(--fig-orange,#a4490e)"/>
+  <g stroke="var(--fig-blue,#1d5ca8)">
+    <rect x="147" y="17" width="98" height="44" rx="8"/>
+    <rect x="147" y="83" width="98" height="44" rx="8"/>
+    <rect x="286" y="17" width="138" height="44" rx="8"/>
+    <rect x="286" y="83" width="138" height="44" rx="8"/>
+  </g>
+</g>
+<g fill="var(--fig-ink,#1c1c1f)" font-family="system-ui,sans-serif" font-size="17" font-weight="600" text-anchor="middle">
+  <text x="58" y="78">Engine</text>
+  <text x="196" y="45">Clutch 1</text><text x="355" y="45">Odd gears</text>
+  <text x="196" y="111">Clutch 2</text><text x="355" y="111">Even gears</text>
+</g>
+</svg>

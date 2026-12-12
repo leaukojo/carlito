@@ -11,12 +11,11 @@ The two worked examples are [Slip and the grip curve](slip.md) and [Steering and
 
 1. **Title**: the idea in a few plain words, as a level-1 heading.
 2. **Lead**: one sentence, starting "This page ...", saying which ideas the page covers, in a
-   `<p class="lead">` paragraph. It is an abstract for a teacher looking for the page a student
-   needs, not the opener. Every page has one. It fits on two lines at full width (about 125
-   characters; three lines at most). The opener (a hook, a question, a "why it matters") is free
-   and goes in plain paragraphs after the badges.
-3. **Which vehicles have this**: one badge per family, all three, always in the same order: Car,
-   Truck, Tractor. Each badge's hover text says which members and how.
+   `<p class="lead">` paragraph. It helps a teacher find the page a student needs. Aim for two
+   lines at full width. The opener follows in plain paragraphs.
+3. **Vehicle badges**: add Car, Truck and Tractor in that order when the page describes equipment
+   or behaviour that the simulator models. Each badge's hover text says which members have it
+   and how. The guide displays the badges to the right of the section name.
 4. **The explanation**, in `##` sections, one idea per section, about the real mechanics only
    (not how the simulator computes them). Where it fits (never forced), a section can go from what
    the driver notices, to why it happens, to what engineers do about it. A figure sits at the
@@ -36,6 +35,9 @@ The two worked examples are [Slip and the grip curve](slip.md) and [Steering and
    Left out when the diagram cannot show it.
 8. **Related**: links to the glossary and to the pages next to this one.
 
+The two Basics pages cover background knowledge. Their sections follow the order in which the
+reader needs the ideas.
+
 ## Skeleton
 
 Copy this into a new file and fill it in. HTML blocks need the blank lines shown, so the Markdown
@@ -46,7 +48,7 @@ inside them is still read as Markdown.
 
 <p class="lead">This page explains ..., in one sentence of two lines at most.</p>
 
-<div class="badges"><span class="label">Which vehicles have this</span>
+<div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Which ones, and how">Car</span>
 <span class="badge yes" title="...">Truck</span>
 <span class="badge some" title="Only some of them, or only partly: say which">Tractor</span>
@@ -103,12 +105,15 @@ The parameters the simulator uses for this, and where each is set, are listed in
 - **Correct the usual misconceptions.** Where readers commonly get an idea wrong, say so and say
   why (for example, "mu is not a property of the tyre alone: it belongs to the tyre and the
   ground together", or "ABS does not add grip").
-- **Easy worked math.** Where a formula helps, give it with one small worked example in round
-  numbers, marked as an example (for example, "a tyre pressed down with 2,500 N, with a mu of 1,
-  can push with about 2,500 N; on ice, with a mu of 0.1, only about 250 N").
-- **Plain language.** Short sentences, one idea at a time. Every technical word is explained the
-  first time it appears and linked to the glossary. A comparison from everyday life (a bicycle, a
-  shopping trolley, a kitchen scale) when it helps, never as decoration.
+- **Easy worked math.** Set longer formulas on their own line with [MathML](#formulas). A simple
+  relation such as A = B + C can stay inline. Mark a worked example with a short setup and show
+  the substituted values and the result in an equation. Include units where they apply.
+  Use a [collapsed box](#boxes) for worked examples that need several steps or more context.
+- **Plain language.** Use short sentences and one idea at a time. Link to the first explanation
+  of a technical term in the Basics pages or glossary. Explain how it applies to the chapter's
+  subject. Put general mechanics in [Mechanical engineering basics](mechanical-basics.md) and
+  shared cockpit knowledge in [Driving basics](driving-basics.md). Vehicle pages describe the
+  controls and equipment specific to their family.
 - **No talking down.** No "imagine your favourite toy", no exclamation marks, no "fun fact", no
   emoji. Aim for a good museum panel or encyclopedia entry.
 - **Newcomer first.** The reader is learning, not auditing the model. The main text carries what
@@ -165,7 +170,8 @@ pages wait in `docs/guide-drafts/`).
 ### Figures
 
 - A figure is a Markdown image on its own line. The alt text describes the drawing for a reader
-  who cannot see it; the title (in quotes) becomes the caption.
+  who cannot see it. The title (in quotes) becomes the caption. Images open their original file
+  in a new tab, including photos in credited figure blocks and SVG drawings.
 - Drawings are SVG files in `img/`, drawn by hand or computed from the simulator's numbers, with a
   comment inside naming those numbers. Photos and screenshots are JPEG or PNG; the screenshots in
   the repository's `docs/img/` may be copied into `img/` where one helps.
@@ -226,6 +232,20 @@ unit as the contract does or as its everyday symbol (`m/s^2` as m/s²). Say whic
 it when not all do. A vehicle page lists only its family's own signals, then links
 [All sloppyCAN signals](signals.md), which `tools/gen_guide_signals.mjs` generates.
 
+### Formulas
+
+Wrap display math in `<div class="formula">` and put a `<math display="block">` inside it.
+Leave a blank line before and after the wrapper. Use `<mi>` for symbols, `<mn>` for numbers,
+`<mo>` for operators and `<mtext>` for labels and units. Group the terms on each side of a
+fraction with `<mrow>` when that side contains several terms.
+
+```html
+<div class="formula"><math display="block">
+  <mtext>Current</mtext><mo>=</mo>
+  <mfrac><mtext>power</mtext><mtext>voltage</mtext></mfrac>
+</math></div>
+```
+
 ### Boxes
 
 `<div class="box note">` for a side note that must not be missed.
@@ -241,6 +261,9 @@ thread, such as a word's second meaning.
 - To another page: `[Steering and Ackermann](steering.md)`. To a term:
   `[slip ratio](glossary.md#slip-ratio)`. The guide turns these into its own page addresses. A
   glossary link shows with a dotted underline, and its entry pops up on hover.
+- Put supporting references just after the sentence they support. Wrap the Markdown links in
+  `<span class="sources">[Source title](https://example.com)</span>`. Use ` · ` between links
+  inside the same span. The guide shows one Source or Sources button for each group.
 - To a Forces on a vehicle example, opened with it chosen:
   `([see the forces](forces.md#example-emergency-stop))`, beside the sentence it illustrates. The ids are the `id`s of `PRESETS` in `widgets/forces.js`;
   a page that needs a case none of them draws adds a preset there, its values checked with

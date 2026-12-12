@@ -5,63 +5,62 @@
 <p class="lead">This page explains how brakes turn speed into heat and fade when hot, the
 handbrake, and a truck's retarder and air brakes.</p>
 
-<div class="badges"><span class="label">Which vehicles have this</span>
+<div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Disc brakes (drums at the rear of the pickups and SUVs), a handbrake on the rear">Car</span>
 <span class="badge yes" title="Air brakes with spring parking brakes, plus a retarder; the trailers brake too">Truck</span>
 <span class="badge yes" title="Wet disc brakes in the rear axle's oil">Tractor</span>
 </div>
 
-A car moving at motorway speed carries a great deal of energy of motion, and stopping it means
-getting rid of all of that energy. Energy cannot simply disappear, so where does it go? A brake
-turns it into heat, and the question for a brake is then how much heat it can take.
-
 ## Brakes turn movement into heat
 
+Start with a **dry disc brake**, the kind on the front wheels of most cars. A caliper squeezes
+a pad against each face of a disc that turns with the wheel. The rubbing slows the wheel and
+heats the pads and disc. The road pushes backwards on the tyre to slow the car.
+
+Take the 1,000 kg car at 100 km/h from [Energy of motion](mechanical-basics.md#energy-of-motion).
+Putting all 400,000 J into 10 kg of steel would warm it by about 80 °C. At twice the speed,
+the car has four times as much energy to shed. Braking at the same force removes
+the same amount of energy per metre, so the car also needs about four times the braking distance.
+
+### Brake hardware
+
+- A **drum brake** uses two curved shoes that push out against the inside of a drum. The drum
+  turns with the wheel and encloses the parts that rub, so they get less cooling airflow than an
+  exposed disc. Trucks can use either drums or discs.
+  <span class="sources">[FMCSA on drum and disc brakes](https://www.fmcsa.dot.gov/carrier-safety/carrier-safety-resources/motorcoach-brake-systems-and-safety-technologies)</span>
+- **Racing pads** still squeeze a dry disc. Some pad compounds keep their friction at the higher
+  temperatures reached when a racing car brakes hard lap after lap.
+  <span class="sources">[Brembo racing pad compounds](https://www.brembo.com/en/solutions/for-your-car/rb-pads?sc_lang=en)</span>
+- A **wet multi-disc brake**, as used on some farm tractors, squeezes a stack of discs inside a
+  housing. The discs that turn with the axle rub against plates held by the housing. Oil bathes
+  the stack and carries heat away from it.
+  <span class="sources">[John Deere axle manual](https://studylib.net/doc/27689055/john-deer--jdaxles-700-series) ·
+  [Coalinga College tractor brake guide](https://workforce.libretexts.org/Courses/Coalinga_College/Tractor_Operations_(AG14)/03:_Tractor_Drive_Control_and_Auxiliary_Systems/3.12:_Brake_Systems-_Controlling_Momentum)</span>
+
+![Four drawings show pads squeezing a dry disc, curved shoes pushing out inside a drum, the friction layer on a racing pad, and axle discs clamping against fixed plates in an oil-filled housing.](img/brake-hardware.svg "The surfaces that rub in disc and drum brakes.")
+
+<details><summary>Photos of disc and drum brakes</summary>
+
+<div class="figure-row">
 <figure>
-<img src="img/brake-disc-caliper.jpg" alt="A car's front disc brake with the wheel removed: a flat metal disc on the hub, and a caliper straddling its edge">
+<img src="img/brake-disc-caliper.jpg" alt="A car's front disc brake with the wheel removed. A flat metal disc sits on the hub, and a caliper straddles its edge.">
 <figcaption>A disc brake with the wheel off. Photo: Riley from Christchurch, New Zealand, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Alarm_bells!_(25681917701).jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
-
 <figure>
-<img src="img/drum-brake-shoes-backplate.jpg" alt="A mechanic lying beside a jacked-up wheel hub with the brake drum removed, showing the two curved brake shoes and their return springs on the round backing plate">
+<img src="img/drum-brake-shoes-backplate.jpg" alt="A mechanic lying beside a jacked-up wheel hub with the brake drum removed. Two curved shoes and their return springs sit on the round backing plate.">
 <figcaption>A drum brake with the drum off. Photo: Theo van Haren Noman / Anefo, CC0, <a href="https://commons.wikimedia.org/wiki/File:Automontage_Fordgarage,_Bestanddeelnr_901-0686.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
+</div>
 
-A car's brake squeezes pads against a disc that turns with the wheel. The rubbing (friction) slows
-the wheel, and the tyre then slows the car. Every bit of the car's energy of motion ends up as heat
-in the pads and the disc.
+</details>
 
-How much heat? The energy of motion is
+### The tyre grip limit
 
-energy of motion = ½ × mass × speed²
-
-with the mass in kilograms and the speed in metres per second, which gives joules. For example, a
-car of 1,000 kg at 100 km/h (about 28 m/s) carries ½ × 1,000 × 28 × 28, roughly 400,000 joules.
-If all of that went into 10 kg of steel, the steel would warm by about 80 °C, within a few
-seconds.
-
-You might expect a car at twice the speed to ask twice as much of its brakes. It asks four times
-as much, because the speed is squared: at 50 km/h the same car carries only about 100,000 joules,
-a quarter of what it carries at 100 km/h. The same square sets the stopping distance: the tyres
-can only push back with so much force, and each metre of braking at that force takes away the
-same amount of energy, so four times the energy takes about four times the distance.
-
-Other kinds of brake do the same job in different ways:
-
-- **Drums**: shoes press on the inside of a drum. The drum is closed, so dirt and water stay out,
-  but for the same reason the heat is trapped inside it. They are common on trucks.
-- **Racing pads**: pads and discs made of materials that keep their grip when very hot, as brakes
-  on a racing car get during hard braking from high speed.
-- **Wet discs**: discs bathed in oil inside the axle, as on farm tractors. Sealed in oil, they stay
-  clean in mud and wear very slowly, and the oil carries the heat away.
-
-How hard a brake can squeeze is given as a torque (in newton-metres), like an engine's. Brakes are
-normally strong enough to lock their wheels on a dry road, so the tyres set the limit and not the
-brakes. So, against a common belief, a brake stronger than that does not stop a vehicle in a
-shorter distance, because a tyre can push on the road with at most μ times its load (see
-[the coefficient of friction](tyres.md#the-coefficient-of-friction)), and the brake cannot ask more
-than that. Braking harder only locks the wheels, or makes ABS step in
-([see the forces](forces.md#example-emergency-stop)).
+Brakes apply [torque](mechanical-basics.md#torque) to resist wheel rotation. Healthy brakes can
+usually ask for more force than the tyres can deliver, even on a dry road. The limit at each
+tyre is about its load times μ, the [coefficient of friction](tyres.md#the-coefficient-of-friction).
+Once the tyres reach their grip limit, pressing harder tends to lock the wheels or make ABS step
+in (see [the forces in an emergency stop](forces.md#example-emergency-stop)).
 
 This is why road vehicles rarely brake at much more than 1 [g](glossary.md#units): with a μ of
 about 1, the tyres cannot pull the vehicle back by more than about its own weight. On ice, with a
@@ -69,111 +68,222 @@ about 1, the tyres cannot pull the vehicle back by more than about its own weigh
 
 ### Front and rear
 
-When a car brakes, its weight moves onto the front wheels, as passengers lean forward in a bus
-(see [Weight transfer](weight-transfer.md#why-weight-moves)). The front tyres are pressed harder,
-so they can take more braking, and the rear ones, pressed less, can take less. The braking is
-therefore shared unevenly between front and rear, with more at the front. That split is called the
-[brake bias](glossary.md#brake-bias).
+When a car brakes, [weight transfer](weight-transfer.md#why-weight-moves) gives the front tyres
+more grip and the rear tyres less. The split of braking force is called
+[brake bias](glossary.md#brake-bias), and it usually favours the front.
 
-The split also decides what happens in a panic stop. If the front wheels lock first, the car loses
-its steering but keeps going straight. If the rear wheels lock first, they lose their sideways
-grip and the back swings round, which is much harder to catch (see
-[Slip and the grip curve](slip.md#sharing-grip-between-braking-and-turning)). So makers set the bias to
-favour the front. Because a loaded vehicle puts its weight in a different place from an empty one,
-some vehicles change the split while driving, with valves or electronics.
+In a hard stop without ABS, a locked tyre skids and loses most of its sideways grip.
+If the front wheels lock first in a bend, the steering loses its effect and the car runs wide.
+If the rear wheels lock first, the front tyres still pull the nose into the bend, while
+the tail slides out and the car can spin. This is why keeping the rear wheels from locking
+first helps the car stay stable.
+[Understeer and oversteer](understeer.md#which-end-lets-go-first).
+<span class="sources">[Brake force distribution study](https://ietresearch.onlinelibrary.wiley.com/doi/full/10.1049/iet-est.2019.0039)</span>
+
+On some pickups, a **load-sensing proportioning valve** uses a linkage to the rear axle to
+read the height of the rear suspension. Cargo compresses the springs and moves the linkage
+so the valve allows higher rear brake pressure than it does with an empty bed.
+<span class="sources">[Lexus technical training on load-sensing valves](https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Brakes%20-%2008%20Hydraulic%20Control.pdf#page=9)</span>
+
+**Electronic brake-force distribution** uses wheel-speed sensors and the valves in the
+[ABS](driver-aids.md#abs) unit. If the rear wheels start slowing too much relative to the
+fronts, the controller can hold or reduce rear pressure while front pressure rises. A loaded
+rear axle can do more braking before it reaches that point.
+<span class="sources">[Continental's description of electronic brake-force distribution](https://patents.google.com/patent/US7322660B2/en)</span>
+
+![Two cars entering the same left bend, marked by dotted lines. With its front wheels locked, the first car travels nearly straight. With its rear wheels locked, the second car points more into the bend as its tail slides out.](img/brake-axle-lock.svg "Which wheels lock first changes how the car slides.")
 
 ### The pedal
 
-Brakes are stronger than the tyres can use, so if the pedal shared out their strength evenly over
-its travel, a light push would already lock the wheels. The pedal is instead designed so that a
-light push gives gentle braking that is easy to control, whatever the strength of the brakes
-behind it. So half the pedal does not mean half of the brakes' strength, and only a fully pressed
-pedal asks for everything they have.
+In a typical hydraulic system, pressing the pedal builds brake pressure. Pressing harder
+builds more, and the booster adds force to help your foot. The pedal and booster determine
+how much pressure builds for a given pedal position. How quickly the car then slows also
+depends on its mass and how much grip the tyres have.
+<span class="sources">[Bosch's guide to brake boost and pedal feel](https://www.bosch-mobility.com/en/solutions/braking-systems/ibooster/)</span>
 
 ## The handbrake
 
-The [handbrake](glossary.md#handbrake) usually works the rear wheels only, and a mechanical one is
-not controlled by ABS. It is meant to park the vehicle, and the law requires it to hold the vehicle
-on a slope.
+The [handbrake](glossary.md#handbrake) holds the vehicle still when parked, including on a slope.
+A conventional cable lever usually works the rear wheels only. It pulls on the brakes
+mechanically, outside the hydraulic circuit that [ABS](driver-aids.md#abs) controls.
+<span class="sources">[HELLA's guide to handbrake cables](https://www.hella.com/techworld/uk/technical/brakes/brake-line-and-hand-brake-cables/)</span>
 
-When pulled while moving, it can lock the rear wheels. A locked tyre has almost no sideways grip,
-so the back of the car swings round. Combined with a turn of the steering wheel, this makes a
-handbrake turn.
+The handbrake holds by friction. With enough engine force, a front-wheel-drive car can pull
+itself forward on its front tyres and drag the braked rears.
 
-The handbrake is a brake rather than a lock. A strong enough engine can drag the vehicle through
-it, especially on a front-wheel-drive car: the engine drives the front wheels, and the handbrake
-holds only the rear ones, so it is not working against the engine directly.
+A **handbrake turn** uses that rear-wheel slide to swing the tail out and rotate the car
+sharply. Some drift drivers use a brief handbrake pull to start a **drift**, a controlled
+slide. Once the lever is released, throttle keeps the driven rear tyres slipping and steering
+controls the car's angle. Some competition cars use a separate hydraulic handbrake.
+<span class="sources">[Formula DRIFT's guide to competition hardware](https://news.formulad.com/2019/fd-news/10-car-mods-used-for-professional-drifting/) ·
+[Engineering survey of drift entry and sustained slides](https://www.mdpi.com/2673-9909/5/2/33)</span>
+
+<figure>
+<img src="img/car-oversteer-wet.jpg" alt="A car drifting on a wet track with its tail swung out and its body angled away from its path">
+<figcaption>A drift demonstration on a wet track. Photo: Raimond Spekking, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Mercedes_AMG_CLS_55_-_Demonstration_of_drifting_1b.jpg">Wikimedia Commons</a>.</figcaption>
+</figure>
 
 ## One brake, two ways to apply it
 
-On many cars, the handbrake has no brake of its own: the pedal and the lever reach the same rear
-brakes by two routes. The pedal pushes brake fluid down a pipe, and the fluid pushes a piston that
-presses the pads onto the disc. The lever pulls a steel cable, and the cable works a small
-mechanism in the same caliper that pushes the same piston. A truck does the same with air and a
-spring: the pedal lets air into the brake chamber, and the parking spring pushes the same rod to
-the same shoes.
+On many cars, the pedal and the handbrake lever use the same rear pads. The pedal sends fluid
+pressure to a piston in the caliper. The lever pulls a steel cable that moves the piston
+through a mechanical linkage. If the pedal heats the pads and disc, the handbrake uses the
+same hot surfaces. A truck can share its wheel brakes in much the same way, with air pressure
+for the pedal and a spring for parking.
+<span class="sources">[ATE's combined-caliper diagram](https://www.ate-brakes.com/media/1759/ate_svb15.pdf#page=12)</span>
 
-So the two share everything that rubs and heats. If the pedal has made the brake hot, the lever
-finds it hot too.
+A cable provides a simple mechanical route that works independently of the foot brake.
+The lever pulls progressively, and its ratchet clicks into place to hold the pull after
+you let go. The assisted foot brake gives finer control while moving and works all four wheels.
+<span class="sources">[U.S. light-vehicle brake standard, parking brake requirements](https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol6/xhtml/CFR-2024-title49-vol6-sec571-135.html)</span>
 
-Some cars are different: they park on a small drum brake inside the rear disc's hub, which has its
-own lining that the foot brake does not heat.
+![A rear disc brake seen edge on. A solid fluid line from the pedal and a dashed cable from the handbrake lever both reach the caliper. The caliper holds orange pads on both sides of the grey disc.](img/brake-two-ways.svg "The pedal's fluid and the lever's cable act on one brake.")
 
-![A rear disc brake seen edge on. The disc turns with the wheel hub; a caliper straddles its rim with a pad on each side. A brake fluid pipe from the pedal and a steel cable from the handbrake lever both end at the caliper's one piston, which presses the same pads. The pads carry one temperature and one fade for both.](img/brake-two-ways.svg "One brake, two routes: the pedal's fluid and the lever's cable.")
+<details><summary>When the handbrake has its own brake</summary>
+
+Some cars use a **drum-in-hat** parking brake. The raised centre of the rear disc forms a small
+drum. The foot brake clamps pads around the outer disc, and the parking brake spreads a
+separate pair of shoes inside the drum. The foot brake makes heat at the outer disc. Some
+of that heat can reach the parking shoes through the metal the two brakes share.
+<span class="sources">[ATE's drum-in-hat diagram](https://www.ate-brakes.com/media/1759/ate_svb15.pdf#page=13)</span>
+
+![A rear brake from the side with the centre opened to show two curved parking shoes. The foot brake caliper grips the outer disc while the parking shoes push outward against the inside wall of the central drum.](img/brake-drum-in-hat.svg "The parking shoes sit inside the centre of the rear disc.")
+
+Another layout mounts a second, smaller caliper with its own pads on the rear disc just for
+parking.
+<span class="sources">[Wilwood's two-caliper layout](https://www.wilwood.com/PDF/Flyers/fl572.pdf#page=2)</span>
+
+</details>
 
 ## Heat and fade
 
-![A flow diagram. A moving vehicle sends energy through a braked wheel that is still turning into the brake (pads and disc, or shoes and drum). From the brake it goes to the air, faster the faster the vehicle moves, and a hot disc also glows heat away. Two dashed paths lead elsewhere: a locked wheel, where the tyre skids and the brake stays cool, and the retarder and engine braking, which slow the vehicle and heat no brake.](img/brake-heat-path.svg "Where a stop's energy goes.")
+### Where the energy goes
 
-![A graph of braking force left against brake temperature for four kinds of brake. Drums start to lose force at about 180 °C and are down to half at about 480 °C. Pads on discs hold full force to 400 °C, then fall to half by 750 °C. Racing pads hold to 650 °C. A tractor's wet discs fade from an oil temperature of 90 °C.](img/brake-fade.svg "An example of fade for four kinds of brake.")
-<!-- BrakeThermal PAD, RACE, DRUM, WET curves -->
+In a firm stop on level ground using friction brakes alone, most of the energy goes straight
+into the wheel brakes. The tyres transmit the force that slows the vehicle. With ideal, lossless rolling,
+the contact point is momentarily still against the road, so that force produces no tyre heat.
+Real tyres warm even while coasting. The rubber flexes where it meets the road and gives back
+only part of the energy as it springs back. That loss is part of rolling resistance.
+<span class="sources">[OpenStax on rolling motion](https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion) ·
+[National Academies on tyre rolling resistance](https://www.nationalacademies.org/read/11620/chapter/5)</span>
 
-Every stop turns the vehicle's movement into heat in the brakes. The air then cools them down,
-faster when the vehicle is moving fast, because more air flows past the brake each second (and the
-hotter the brake is compared with the air, the faster it loses heat). A single stop from high
-speed makes the brakes hot for a few seconds, but they cool again before the next one. The trouble
-comes when stops follow each other, or when one lasts for minutes, because the heat arrives faster
-than the air can take it away.
+Under hard braking the wheel turns more slowly than it would in pure rolling. This
+[braking slip](slip.md#slip-ratio-along-the-wheel) puts more heat into the tyre and road. Once
+a wheel locks, its disc or drum stops turning. The rubbing surfaces of that brake stop producing
+heat while the skidding tyre and road take that wheel's share of the braking energy. Other wheels
+can still turn and heat their brakes.
+<span class="sources">[Study of tyre energy losses under braking](https://link.springer.com/article/10.1007/s11012-025-01983-7)</span>
 
-When a brake gets hot enough, its lining grips less and the brake
-[fades](glossary.md#brake-fade): the same pedal gives less braking. The lining is a mixture of
-materials, and when it gets very hot some of them start to break down, so it rubs less well. The
-temperature where this begins depends on the hardware. Drums fade earlier than discs (a disc sits
-in the open air, while a drum keeps its heat inside), and racing pads much later. Wet discs fade
-when their oil gets hot.
+Air drag also takes energy, especially at high speed. In a gentle slowdown, drag and rolling
+resistance can account for more of the energy because the brakes do less work per metre. With
+[engine braking](engine.md#engine-braking) or a [retarder](#the-retarder), some of the energy
+heats the engine or the retarder's cooling system. With regenerative braking, some goes back
+into the battery and some warms the electrical system. A full or cold battery may accept less,
+so the wheel brakes may have more work to do.
+<span class="sources">[Tesla Model 3 owner's manual on regenerative braking](https://www.tesla.com/ownersmanual/model3/en_us/GUID-3DFFB071-C0F6-474D-8A45-17BE1A006365.html)</span>
 
-Fade is not the same as wear. A faded brake has not worn out: it recovers once it has cooled down.
-The danger is that the driver, feeling the car slow less, presses harder, and that makes the brake
-hotter still.
+<div class="widget" data-widget="brake-energy-split"></div>
 
-A locked wheel does not heat its brake, because the brake is not turning, so nothing rubs. The
-skidding tyre is doing the slowing then. Engine braking and retarders do not heat the brakes
-either, because they slow the vehicle somewhere else.
+<div class="widget-limits" hidden>
 
-This is why long descents are hard on brakes ([see the forces](forces.md#example-truck-downhill)).
-A vehicle going down a hill at a steady speed gains energy from the height it loses, and if only the
-brakes hold it back, all of that energy becomes heat in them, for minutes on end:
+Each case shows where 100 kJ goes, with example shares for air drag, rolling resistance and any
+auxiliary brake. All braking wheels use the same slip, and wheel inertia is ignored. Of the energy
+left after air drag, the slip fraction goes to tyre and road scrub. Rolling losses fall with wheel
+speed in this model. Regeneration combines stored energy and electrical losses. These are
+illustrative energy balances. They do not predict stopping distance or brake temperature.
 
-energy from the height lost = mass × g × height
+</div>
 
-with g about 10 (newtons per kilogram). For example, a loaded truck of 40,000 kg going down 500
-metres of height gains 40,000 × 10 × 500 = 200,000,000 joules. A stop from 90 km/h (25 m/s) costs
-the same truck ½ × 40,000 × 25 × 25 = 12,500,000 joules, so the descent asks as much of its brakes
-as sixteen hard stops, one after the other. A driver going down a long hill therefore uses a low
-gear, so that [engine braking](engine.md#engine-braking) holds the speed, and keeps the
-brakes for the moments when they are needed.
+### What fade changes
 
-<details><summary>Other ways to lose speed without hot brakes</summary>
+Air flowing past a hot brake carries heat away. Cooling takes time. With closely spaced stops or
+minutes of continuous braking, heat can build up faster than the brake can shed it.
 
-- **Runaway truck ramps.** On some long mountain roads, a steep gravel bed rises beside the road.
-  A truck whose brakes have faded can steer onto it, and the loose gravel and the slope slow it
-  down.
-- **Exhaust brakes.** Some trucks close a valve in the exhaust pipe, so that the engine has to
-  push against the trapped gas. This works like engine braking, only stronger.
-- **Regenerative braking.** An electric car can run its motor as a generator when slowing down.
-  Part of the energy of motion goes back into the battery instead of becoming heat.
+A hot lining can lose friction, so the same pedal pressure produces less braking torque. This
+loss is called [brake fade](glossary.md#brake-fade). On drum brakes, the metal drum can also
+expand away from the shoes, reducing their effective grip. Braking can recover as the hardware
+cools, although severe overheating can damage it.
+<span class="sources">[California Commercial Driver Handbook, §5.4.5](https://www.dmv.ca.gov/portal/file/california-commercial-driver-handbook-pdf/#page=112)</span>
+
+Fade reduces the **maximum torque** the brake can deliver. If the hot brakes can still make the
+tyres reach their grip limit, the shortest braking distance stays about the same. Once the
+brakes fall below that limit, even full pedal leaves some grip unused. The vehicle slows less
+and needs more distance to stop.
+
+<details><summary>Example with a tyre grip limit of 8 kN</summary>
+
+Suppose cold brakes can deliver 12 kN of force at the tyres. The road can take 8 kN, so 8 kN
+sets the limit. If the hot brakes can still deliver 10 kN, you can still reach 8 kN. If they
+fade to 6 kN, the best you can get is 6 kN. From the same speed, that means about a third more
+braking distance (8 ÷ 6), assuming constant force and ignoring air drag.
 
 </details>
+
+![A graph shows the maximum brake torque as a share of cold torque, with a separate curve for drums, road disc pads, racing pads and wet discs. Each curve drops as temperature rises past its fade threshold.](img/brake-fade.svg "Example fade curves from Carlito, with cold brake torque set to 1.")
+<!-- BrakeThermal PAD, RACE, DRUM, WET curves -->
+
+### Long descents
+
+A vehicle going downhill at steady speed loses height without losing speed, so the energy
+released by gravity must go somewhere. Drag, rolling resistance and any auxiliary braking take
+their shares. The wheel brakes turn the rest into heat for as long as they are applied
+([see the forces](forces.md#example-truck-downhill)).
+
+<div class="formula"><math display="block">
+  <mtext>Energy gained</mtext><mo>=</mo><mtext>mass</mtext><mo>×</mo><mi>g</mi><mo>×</mo>
+  <mtext>height lost</mtext>
+</math></div>
+
+Here *g* is the strength of gravity, about 10 N/kg.
+
+For a loaded truck descending 500 m, the calculation is
+
+<div class="formula"><math display="block">
+  <mrow><mn>40,000</mn><mtext> kg</mtext></mrow><mo>×</mo><mrow><mn>10</mn><mtext> N/kg</mtext></mrow>
+  <mo>×</mo><mrow><mn>500</mn><mtext> m</mtext></mrow><mo>=</mo><mrow><mn>200</mn><mtext> MJ</mtext></mrow>
+</math></div>
+
+<details><summary>Compare the descent with a stop from 90 km/h</summary>
+
+For the same truck, the energy of one stop from 90 km/h (25 m/s) is
+
+<div class="formula"><math display="block">
+  <mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mrow><mn>40,000</mn><mtext> kg</mtext></mrow><mo>×</mo>
+  <msup><mrow><mo>(</mo><mrow><mn>25</mn><mtext> m/s</mtext></mrow><mo>)</mo></mrow><mn>2</mn></msup>
+  <mo>=</mo><mrow><mn>12.5</mn><mtext> MJ</mtext></mrow>
+</math></div>
+
+That makes the descent equivalent to 16 such stops.
+
+</details>
+
+Modern passenger cars can still fade on a long descent. Vented discs help shed heat, and some
+cars can compensate for early fade by adding brake pressure. The brakes can still overheat if
+the driver holds the pedal down for long enough. In a combustion car, a lower gear gives more
+engine braking and reduces the heat the wheel brakes have to handle.
+<span class="sources">[Brembo on disc ventilation](https://www.brembo.com/en/news-archive/ford-car-braking-solutions) ·
+[Hyundai Tucson owner's manual on descents](https://ownersmanual.hyundai.com/full_webhelp/NX4/2025/en_GN/idb86669fc73d.html) ·
+[Tesla Model 3 owner's manual on hydraulic fade compensation](https://www.tesla.com/ownersmanual/model3/en_us/GUID-3DFFB071-C0F6-474D-8A45-17BE1A006365.html)</span>
+
+A loaded semi can still overheat its brakes too. Air disc brakes handle repeated braking heat
+better than drums, whose expansion adds to fade. A suitable low gear increases the braking
+effect of the engine, and a retarder can take more of the load where fitted. The pedal brakes
+then have more capacity for slowing the truck when needed.
+<span class="sources">[Bendix on air disc heat management](https://www.bendix.com/media/en/2025/releases/bendix-tech-tips-getting-the-most-from-your-air-disc-brakes.pdf) ·
+[California Commercial Driver Handbook, §5.4.6](https://www.dmv.ca.gov/portal/file/california-commercial-driver-handbook-pdf/#page=112)</span>
+
+<details><summary>Other ways a truck loses speed</summary>
+
+- **Exhaust brakes.** Some trucks restrict the exhaust flow, so the engine has to work harder to
+  push the gas out. This increases engine braking.
+  <span class="sources">[Pacbrake on exhaust brake operation](https://pacbrakeoem.com/products/brakes/fixed-orifice-exhaust-brakes/operation/)</span>
+- **Runaway truck ramps.** On some mountain roads, a steep gravel bed rises beside the road.
+  The loose gravel and the slope slow a truck that enters after losing braking power.
+  <span class="sources">[Federal Highway Administration on truck escape ramps](https://safety.fhwa.dot.gov/cmv_rtc/cmv_rtc.pdf#page=25)</span>
+
+</details>
+
+### Repeated stops
 
 <div class="widget" data-widget="brake-energy"></div>
 
@@ -181,37 +291,64 @@ brakes for the moments when they are needed.
 
 The vehicles are the simulator's `sedan`, `race`, `garbage-truck` and `tractor-kenney`, with
 their own brake split, the heat each brake holds and its kind of brake. All the energy of motion
-goes into the brakes, shared between front and rear as the brake force is; in reality the air and
-the tyres' rolling take a little of it. Nothing cools between the stops, so real brakes take more
-stops to get this hot. Each brake is one lump of metal at one temperature, and the tractor's is
-the oil its brakes sit in. Masses above each vehicle's own are for exploring.
+goes into the brakes in proportion to the front and rear brake forces. The model ignores cooling
+between stops and treats each brake as one lump of metal at one temperature. For the tractor,
+that temperature is the temperature of the oil its brakes sit in. Masses above each vehicle's
+own are for exploring.
 <!-- widgets/brake-energy.js: brake_bias_front, brake_heat_capacity(_rear), brake_fade_curve(_rear) of each spec; BrakeThermal curves -->
 
 </div>
 
 ### The handbrake on a hot brake
 
-When it shares the rear brakes, the handbrake fades with them, so it is no help after a long
-descent on the foot brake. A truck with hot drums may no longer hold on a steep slope with its
-parking brake, and can creep until they cool. A gearbox's parking lock (where there is one) does
-not fade, because it is a steel tooth and not a rubbing lining (see
-[Holding still](holding.md#the-park-pawl)).
+When the handbrake shares the rear brakes, it applies the same hot pads or shoes. Its ability to
+hold the vehicle can suffer too. Commercial driver guidance warns that applying the parking
+brakes when they are very hot can damage them.
+<span class="sources">[Oregon Commercial Driver Manual](https://www.oregon.gov/odot/DMV/Pages/Online_CDL_Manual_2/Section_5.aspx)</span>
 
-On a car, the brake fluid can also boil on a long descent. Fluid cannot be squashed, which is how
-the pedal's push reaches the pads, but the bubbles of vapour that boiling makes can be squashed.
-The pedal then goes soft and sinks, because part of the push is lost compressing bubbles. A cable
-handbrake does not use the fluid, so it still works.
+Brake fluid can also boil on a long descent. A pedal normally pushes on nearly incompressible
+fluid, which carries the pressure to the brakes. Vapour bubbles compress, so the pedal can feel
+soft or sink while the brakes apply less force. A cable handbrake bypasses the fluid, but its
+holding force still depends on the condition of the pads or shoes it applies.
+<span class="sources">[Brembo on brake fluid and vapour lock](https://www.brembo.com/en/solutions/for-your-car/brake-fluid-car)</span>
+
+<details><summary>What happens if you select Park while moving?</summary>
+
+A [park pawl](holding.md#the-park-pawl) is a metal catch that drops into a toothed wheel on the
+driveline to hold the vehicle after it stops. The catch carries the load through metal teeth, so
+lining fade does not affect it. In a mechanically selected system, the catch can bounce over the
+spinning teeth. If it does engage while the vehicle is moving, it locks the driveline abruptly and
+the shock can damage the transmission.
+<span class="sources">[Honda parking lock study](https://www.jstage.jst.go.jp/article/hondatechnicalreview/18/1/18_2006_18_1_20/_supplement/_download/18_2006_18_1_20_1.pdf#page=4) ·
+[Honda transmission manual](https://techinfo.honda.com/rjanisis/pubs/OM/PR9898/PR9898O00132A.pdf#page=7)</span> ·
+[Park pawl diagram](gearbox.md#automatic)
+
+On a shift-by-wire vehicle, pressing P sends a request to the controller. The controller can
+refuse it while the vehicle is moving. Some Hondas, for example, ask the driver to stop first.
+<span class="sources">[Honda owner's manual](https://techinfo.honda.com/rjanisis/pubs/OM/AH/BT6N1919OM/enu/BT6N1919OM.PDF#page=89)</span>
+
+Some Park buttons also have a separate emergency function. On the Tesla Model 3, holding Park
+while driving commands the wheel brakes to slow the car.
+<span class="sources">[Tesla Model 3 owner's manual](https://www.tesla.com/ownersmanual/model3/en_us/GUID-3DFFB071-C0F6-474D-8A45-17BE1A006365.html)</span>
+
+</details>
 
 ## The retarder
 
-A [retarder](glossary.md#retarder) is an extra brake inside a truck's driveline. A common kind is
-a paddle wheel turning in oil, which slows the drive shaft without touching the wheel brakes. The
-oil resists the paddles, and the faster they turn, the more it resists. It can hold a truck back
-down a long hill without making the brakes fade. Because its force falls with the shaft's speed, it
-is weak at low speed, so it cannot bring a truck to a stop.
+A [retarder](glossary.md#retarder) is an extra brake in a truck's driveline that takes work off
+the wheel brakes on long descents. In a common oil-filled design, two bladed wheels face one
+another. The **rotor** turns with the driveline and throws oil outwards. The fixed **stator**
+slows the oil and sends it back towards the rotor. Pushing the oil around that loop resists the
+driveline's rotation. The oil heats up and the truck's cooling system takes that heat away.
+<span class="sources">[Driventic's retarder cutaway and operation](https://www.driventic.com/products/truck/retarder)</span>
 
-It only acts on the driven wheels. On a semi, it only brakes the tractor unit, and the heavy
-trailer pushes on (see [Towing](towing.md#trailer-brakes)).
+Brake torque depends on rotor speed and how much oil is in the chamber. Torque falls as the
+rotor slows, so the wheel brakes finish the stop. The retarder acts through the driven wheels.
+On a semi, that means the heavy trailer still pushes on the tractor unit.
+<span class="sources">[Driventic on retarder torque](https://www.driventic.com/products/truck/retarder)</span> ·
+[Towing and trailer brakes](towing.md#trailer-brakes)
+
+![In a cutaway of an oil retarder, the rotor on the driveline faces the stator fixed to the housing. Oil flows out through the rotor and back through the stator. The truck's cooling system removes heat from the oil.](img/oil-retarder.svg "Oil circulates between the rotating and fixed blades.")
 
 ## Air and spring brakes
 

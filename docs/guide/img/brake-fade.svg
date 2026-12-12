@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 310" width="420" height="310">
-<title>How much braking force is left as each kind of brake heats up</title>
+<title>Maximum brake torque relative to cold torque as each kind of brake heats up</title>
 <!-- BrakeThermal fade curves (degC, factor on the cold torque), flat before the first point and after the last:
      DRUM (177,1) (316,0.8) (480,0.5); PAD (400,1) (465,0.86) (615,0.86) (750,0.5); RACE (650,1) (850,0.7);
      WET (90,1) (190,0.75), read off the sump. Factor axis 0.4..1, temperature 0..850 degC. -->
@@ -37,7 +37,7 @@
 <polyline class="fd-c fd-green" points="56.0,40.0 319.1,40.0 400.0,123.0 400.0,123.0"/>
 <polyline class="fd-c fd-red" points="56.0,40.0 92.4,40.0 132.9,109.2 400.0,109.2"/>
 <text class="fd-t" x="228.0" y="242" text-anchor="middle">brake temperature, °C</text>
-<text class="fd-t" x="14" y="123.0" text-anchor="middle" transform="rotate(-90 14 123.0)">braking force left</text>
+<text class="fd-t" x="56" y="23">Maximum brake torque</text>
 <rect class="fd-orange-f" x="62" y="264" width="14" height="4"/><text class="fd-s" x="82" y="270">Drums: rigid trucks</text>
 <rect class="fd-blue-f" x="232" y="264" width="14" height="4"/><text class="fd-s" x="252" y="270">Disc pads: cars, semis</text>
 <rect class="fd-green-f" x="62" y="286" width="14" height="4"/><text class="fd-s" x="82" y="292">Racing pads</text>

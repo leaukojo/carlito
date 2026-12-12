@@ -110,8 +110,8 @@
     { id: 'auto', name: 'AUTO', aria: 'with an automatic gearbox', omit: ['clutch'],
       labels: [['P', 326, 158], ['R', 326, 174], ['N', 326, 190], ['D', 326, 206]],
       parts: {
-        // gearbox.md Choosing a gear: P, R, N and D
-        gear: { wiki: 'Automatic_transmission#Gear_selectors', text: 'Choose D (drive) to go forwards. The gearbox changes gears for you. R is reverse, N is neutral and P is park.',
+        // driving-basics.md Automatic gear selector
+        gear: { wiki: 'Automatic_transmission#Gear_selectors', text: 'Selects a driving direction, neutral or park. In Drive the gearbox changes gears for you.',
           signal: ['gear'],
           shapes: [rect(288, 146, 26, 74, 6), circle(301, 207, 9)],
           photo: photo('selector-auto.jpg', '2023_Audi_A4_B9_Avant_Allroad_-_gear_selector_(automatic_transmission).jpg', 'Acgskup', 'CC BY 4.0') },

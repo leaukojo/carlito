@@ -37,7 +37,7 @@
     { id: 'tractor', icon: 'tractor', name: 'Farm tractor', mass: 7000, mMin: 5000, mMax: 15000, vMax: 40, v: 40,
       bias: 0, cF: 0, cR: 93000, curve: 'wet' }
   ];
-  // Plot frame (viewBox units): temperature across, braking force up.
+  // Plot frame (viewBox units): temperature across, maximum brake torque up.
   var X0 = 56, X1 = 404, Y0 = 186, Y1 = 22, TMAX = 900;
 
   function fade(pts, t) {
@@ -80,7 +80,7 @@
     });
 
     var svg = el('svg', { viewBox: '0 0 420 226', role: 'img',
-      'aria-label': 'The fade curve of the chosen kind of brake, braking force against temperature, with a marker at the brake\'s temperature after the stops' }, root);
+      'aria-label': 'Maximum brake torque against temperature, with a marker at the brake\'s temperature after the stops' }, root);
     [0.5, 1].forEach(function (f) {
       el('line', { x1: X0, y1: py(f), x2: X1, y2: py(f), stroke: 'var(--fig-grid)' }, svg);
     });
@@ -96,8 +96,7 @@
       text(svg, px(t), Y0 + 18, String(t), { 'text-anchor': t === 0 ? 'start' : t === 900 ? 'end' : 'middle' });
     });
     text(svg, (X0 + X1) / 2, Y0 + 34, 'brake temperature, °C', { 'text-anchor': 'middle', fill: 'var(--fig-ink)', 'font-weight': 600 });
-    text(svg, 12, (Y0 + Y1) / 2, 'braking force', { 'text-anchor': 'middle', fill: 'var(--fig-ink)', 'font-weight': 600,
-      transform: 'rotate(-90 12 ' + (Y0 + Y1) / 2 + ')' });
+    text(svg, X0, Y1 - 8, 'Maximum brake torque', { fill: 'var(--fig-ink)', 'font-weight': 600 });
     var curve = el('polyline', { fill: 'none', stroke: 'var(--fig-blue)', 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
     var curveLabel = text(svg, X1, py(1) - 8, '', { 'text-anchor': 'end', fill: 'var(--fig-blue)', 'font-weight': 600 });
     var steps = el('g', {}, svg);
@@ -153,9 +152,8 @@
 
       var which = v.cF > 0 ? (front ? 'Each front brake' : 'Each rear brake') : 'Each rear brake';
       var where = v.curve === 'wet' ? ' (the oil it sits in)' : '';
-      var state;
-      if (f >= 0.999) state = 'full braking force.';
-      else state = Math.round(f * 100) + ' % of its braking force: the brake is fading.';
+      var state = Math.round(f * 100) + ' % of the brake\'s cold maximum torque.';
+      if (f < 0.999) state += ' If the brakes can no longer reach the tyres\' grip limit, braking distance increases.';
       var after = temp > TMAX ? 'over ' + TMAX + ' °C' : 'about ' + fmt(temp) + ' °C';
       readout.innerHTML =
         '<strong>Energy of motion: ½ × ' + fmt(m) + ' kg × (' + ms.toFixed(1) + ' m/s)² ≈ ' + energy(e) + '.</strong><br>' +

@@ -1,38 +1,12 @@
 # About this guide
 
-## Carlito
-
 Carlito is a driving simulator that runs in a web browser.
-This guide is here to teach about the mechanics that it implements.
+It's not a video game: the mechanics that move a car in real life are properly simulated (engine torque curve, tyre grip, etc.).
 
-A simulator could move a car by sliding it across the screen, but Carlito does not do that.
-Each wheel touches the ground, each tyre grips or slides, each engine turns at a real speed through a real gearbox.
-When a tyre slips in the simulation, it is because the forces on it were more than its grip could hold (as in a real car).
+This started as a side project to learn about the Godot engine.
+It doubled as an opportunity to learn more about AI coding tools (Claude Code, Codex, etc.).
+The more I worked on its development, the more I realized I either did not know about some mechanics or did not understand them well enough to be able to explain them to a 12-year-old (in both automotive mechanics and computer simulations). So this guide serves as an attempt to use AI to write the ideal guide to explain everything about automotive topics and simulations.
 
-## Examples of questions this guide answers
-
-- [Why does a tyre need to slip to grip at all?](slip.md#a-tyre-needs-slip-to-grip)
-- [How does ABS keep a wheel turning when you brake hard?](driver-aids.md#abs)
-- [Why does a hot brake stop less well?](brakes.md#heat-and-fade)
-- [Why do the two wheels on an axle need to turn at different speeds?](differentials.md#why-wheels-need-to-turn-at-different-speeds)
-- [Why does the tractor's engine labour when the plough goes in?](implements.md#draft-pulling-through-the-soil)
-- [What makes an articulated truck jackknife?](towing.md#jackknife)
-- [Why does an automatic car creep forward when you let go of the brake?](coupling.md#creep)
-- [What tips a vehicle over in a tight turn?](weight-transfer.md#wheel-lift-and-rollover)
-- [Which end of a car lets go first in a corner?](understeer.md#which-end-lets-go-first)
-
-## CAN bus signals
-
-Real vehicles pass messages between their parts over a wiring network called a
-[CAN bus](glossary.md#can-bus). The engine reports its speed, the brakes report their
-temperature, etc. This data is then used by other components (for example, to display the vehicle speed on the dashboard).
-
-Carlito exchanges named values, or signals, with sloppyCAN through a browser bridge. sloppyCAN
-encodes many of those values in CAN frames that you can observe on its bus. In the other
-direction, it decodes bus traffic into commands such as an accelerator request. [sloppyCAN](https://github.com/leaukojo/sloppycan)
-
-For example, a tractor reports both rear-wheel speed and speed over the ground. If its wheels
-are turning at the equivalent of 10 km/h while the tractor moves at 8 km/h, the driving slip
-is (10 − 8) / 10 = 20%. A bus listener can calculate that from the two speed readings.
-The browser bridge also supplies `wheel_slip` directly, so a learner can see the value in
-sloppyCAN without finding a separate slip frame in the trace. [Tractor signals](tractor.md#what-you-see-in-sloppycan)
+AI is mostly used to generate visualization gadgets, illustrations, and a gallery of images.
+It's not a "one-shot, auto-generated" guide. I did review each page manually, and they required many iterations.
+That said, this project remains a side project for learning, so do not expect professional quality. Consider this more like a dev journal or a collection of "polished" AI summaries.

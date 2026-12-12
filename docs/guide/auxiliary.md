@@ -5,7 +5,7 @@
 <p class="lead">This page explains how fuel use follows engine load, and how the cooling, the
 battery and a truck's air keep a vehicle running.</p>
 
-<div class="badges"><span class="label">Which vehicles have this</span>
+<div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Every car and van: fuel, coolant and battery">Car</span>
 <span class="badge yes" title="Every truck: fuel, coolant, battery, engine load, an hour meter, and two air tanks for the brakes">Truck</span>
 <span class="badge yes" title="Both tractors: fuel, coolant, battery, engine load and an hour meter">Tractor</span>
@@ -30,24 +30,40 @@ its own reading on the dashboard. What does each reading tell the driver, and wh
 Burning fuel releases a known amount of energy for each litre, but an engine turns only part of it
 into work. Most of it becomes heat, which leaves through the exhaust and the cooling system.
 
-So how much fuel is burned depends on how much work the engine is doing, not on how far the
-pedal is pressed. In words:
+Fuel power is the energy the fuel supplies each second. At steady speed, the engine's output
+covers the power needed at the wheels and the losses in the gears.
 
-fuel power = (power to the wheels + power lost inside the engine) ÷ efficiency
+<div class="formula"><math display="block">
+  <mtext>Fuel power</mtext><mo>=</mo>
+  <mfrac><mrow><mtext>engine output</mtext><mo>+</mo><mtext>engine friction</mtext></mrow><mtext>efficiency</mtext></mfrac>
+</math></div>
 
-The power lost inside the engine is its own friction: the pistons rubbing in their cylinders, the
-pumps, and the air the engine must suck in and push out. The efficiency is the share of the fuel's
-energy that the burning turns into push on the pistons, a little over two fifths for a petrol
-engine (for example).
+Engine friction includes the pistons rubbing, the pumps, and the work of moving air through the
+engine. Efficiency is the share of the fuel's energy that becomes work at the pistons. The example
+uses 0.41 for petrol.
 <!-- VehicleTelemetry FUEL_INDICATED_EFFICIENCY petrol 0.41 -->
 
-For example, a car on a flat motorway at about 100 km/h needs about 12 kilowatts at its wheels
-(about 14 at the engine, because the gears lose some), and its engine loses about 6 more to
-friction. That is 20 kilowatts, and at an efficiency of 0.41, the fuel must supply 20 ÷ 0.41 =
-about 49 kilowatts, which is 49,000 joules every second. A litre of petrol holds about 31 million
-joules, so in an hour (3,600 seconds) the car burns 49,000 × 3,600 ÷ 31,000,000 = about 5.7 litres.
-In that hour it covers 100 km, so it uses 5.7 litres per 100 km.
+<details><summary>Worked example at 100 km/h</summary>
+
+On a flat motorway, about 12 kW at the wheels takes about 14 kW at the engine. Engine friction
+takes another 6 kW.
+
+<div class="formula"><math display="block">
+  <mfrac><mrow><mrow><mn>14</mn><mtext> kW</mtext></mrow><mo>+</mo><mrow><mn>6</mn><mtext> kW</mtext></mrow></mrow><mn>0.41</mn></mfrac>
+  <mo>≈</mo><mrow><mn>49</mn><mtext> kW</mtext></mrow>
+</math></div>
+
+Petrol supplies about 31,000 kJ per litre. At 100 km/h the car covers 100 km in 3,600 s.
+
+<div class="formula"><math display="block">
+  <mfrac><mrow><mrow><mn>49</mn><mtext> kJ/s</mtext></mrow><mo>×</mo><mrow><mn>3,600</mn><mtext> s</mtext></mrow></mrow><mrow><mn>31,000</mn><mtext> kJ/L</mtext></mrow></mfrac>
+  <mo>≈</mo><mrow><mn>5.7</mn><mtext> L</mtext></mrow>
+</math></div>
+
+Fuel use is about **5.7 L/100 km**.
 <!-- the sedan in sixth (widgets/fuel-burn.js): rolling 135 N + air 307 N at 27.8 m/s; friction 23 N·m at 2660 rpm; petrol 41.05 MJ/kg x 0.757 kg/L -->
+
+</details>
 
 This explains several things a driver notices:
 
@@ -136,10 +152,24 @@ engine is off. If the consumers ask for more current than the alternator can giv
 everything switched on, for example), the battery makes up the difference and the voltage sags a
 little.
 
-Which consumers count? Electrical power is the voltage times the current, so the current a lamp
-draws is its power divided by the voltage. For example, a 55-watt halogen headlamp at 14 volts
-draws 55 ÷ 14 = about 4 amperes, while a 5-watt tail lamp draws about 0.4. The headlamps, the
-heater fans and the rear window heater are the big consumers, and the small lamps hardly count.
+A lamp's current draw depends on its power and the supply voltage.
+
+<div class="formula"><math display="block">
+  <mtext>Current</mtext><mo>=</mo><mfrac><mtext>power</mtext><mtext>voltage</mtext></mfrac>
+</math></div>
+
+Example — a headlamp and a tail lamp on the same 14 V supply.
+
+<div class="formula"><math display="block">
+  <mfrac><mrow><mn>55</mn><mtext> W</mtext></mrow><mrow><mn>14</mn><mtext> V</mtext></mrow></mfrac>
+  <mo>≈</mo><mrow><mn>4</mn><mtext> A</mtext></mrow>
+</math></div>
+<div class="formula"><math display="block">
+  <mfrac><mrow><mn>5</mn><mtext> W</mtext></mrow><mrow><mn>14</mn><mtext> V</mtext></mrow></mfrac><mo>≈</mo>
+  <mrow><mn>0.4</mn><mtext> A</mtext></mrow>
+</math></div>
+
+The headlamps, heater fans and rear window heater are the big consumers.
 <!-- lamp_set.gd BULB_LOW_W 55, BULB_TAIL_W 5 (the UN ECE R37 ratings) -->
 
 ## A truck's air
@@ -156,13 +186,20 @@ it is the air that holds them off.
 
 ## Engine load
 
-Trucks and tractors report their [engine load](glossary.md#engine-load): the torque the engine is
-giving, as a percentage of the most it can give at any speed. In words:
+Trucks and tractors report their [engine load](glossary.md#engine-load) as a percentage. Peak
+torque is the highest torque anywhere on the engine's torque curve.
 
-engine load = torque the engine gives ÷ the largest torque on its torque curve
+<div class="formula"><math display="block">
+  <mtext>Engine load</mtext><mo>=</mo>
+  <mfrac><mtext>delivered torque</mtext><mtext>peak torque</mtext></mfrac>
+</math></div>
 
-For example, an engine whose best is 2,000 newton-metres, giving 500, works at 500 ÷ 2,000 = 25 %
-load.
+Example — an engine delivering 500 N·m.
+
+<div class="formula"><math display="block">
+  <mfrac><mrow><mn>500</mn><mtext> N·m</mtext></mrow><mrow><mn>2,000</mn><mtext> N·m</mtext></mrow></mfrac>
+  <mo>=</mo><mrow><mn>25</mn><mtext>%</mtext></mrow>
+</math></div>
 
 A plough, the [PTO](glossary.md#pto) driving a machine, a hill or a headwind all raise it, because
 each one asks the engine for more torque to keep the vehicle going. It is never zero while the

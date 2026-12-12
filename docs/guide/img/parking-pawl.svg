@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="420" height="220" class="parking-pawl" style="max-width: 34rem">
+<title>Parking pawl clear of the parking gear and engaged with it</title>
+<style>
+.parking-pawl {
+  --pp-fill: var(--fig-fill, #f3f1ec);
+  --pp-metal: var(--fig-grid, #e3e0d8);
+  --pp-ink: var(--fig-ink, #1c1c1f);
+  --pp-pawl: var(--fig-orange, #a4490e);
+  --pp-motion: var(--fig-blue, #1d5ca8);
+}
+@media (prefers-color-scheme: dark) {
+  .parking-pawl {
+    --pp-fill: var(--fig-fill, #22242a);
+    --pp-metal: var(--fig-grid, #30323a);
+    --pp-ink: var(--fig-ink, #e9e7e2);
+    --pp-pawl: var(--fig-orange, #f0a060);
+    --pp-motion: var(--fig-blue, #8ab6ff);
+  }
+}
+</style>
+<defs>
+  <g id="parking-pawl-gear" stroke="var(--pp-ink)" stroke-width="1.6">
+    <path fill="var(--pp-metal)" stroke-linejoin="round"
+      d="M107.2 84.1 L109.5 76.3 L121.6 79.6 L119.6 87.5 L125.2 90.7 L131.1 85.1 L139.9 93.9 L134.3 99.8 L137.5 105.4 L145.4 103.4 L148.7 115.5 L140.9 117.8 L140.9 124.2 L148.7 126.5 L145.4 138.6 L137.5 136.6 L134.3 142.2 L139.9 148.1 L131.1 156.9 L125.2 151.3 L119.6 154.5 L121.6 162.4 L109.5 165.7 L107.2 157.9 L100.8 157.9 L98.5 165.7 L86.4 162.4 L88.4 154.5 L82.8 151.3 L76.9 156.9 L68.1 148.1 L73.7 142.2 L70.5 136.6 L62.6 138.6 L59.3 126.5 L67.1 124.2 L67.1 117.8 L59.3 115.5 L62.6 103.4 L70.5 105.4 L73.7 99.8 L68.1 93.9 L76.9 85.1 L82.8 90.7 L88.4 87.5 L86.4 79.6 L98.5 76.3 L100.8 84.1Z"/>
+    <circle cx="104" cy="121" r="12" fill="var(--pp-fill)"/>
+    <circle cx="104" cy="121" r="3" fill="var(--pp-ink)"/>
+  </g>
+  <g id="parking-pawl-arm" stroke="var(--pp-pawl)" stroke-width="1.9">
+    <path d="M42 69H105L110 74V80L106 85H99L96 77L43 89
+             C30 91 27 69 42 69Z" fill="var(--pp-pawl)" fill-opacity=".23" stroke-linejoin="round"/>
+    <circle cx="42" cy="79" r="4" fill="var(--pp-fill)"/>
+  </g>
+</defs>
+<rect width="420" height="220" rx="16" fill="var(--pp-fill)"/>
+<path d="M210 15v190" stroke="var(--pp-metal)" stroke-width="2"/>
+<use href="#parking-pawl-gear"/>
+<use href="#parking-pawl-arm" transform="rotate(-22 42 79)"/>
+<use href="#parking-pawl-gear" x="210"/>
+<use href="#parking-pawl-arm" x="210"/>
+<path d="M115 105a19 19 0 0 1 5 29m-2-6 2 6 6-2"
+      fill="none" stroke="var(--pp-motion)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M269 58l9 10 M353 151l-9-4 M375 107h-30l-21 11" fill="none" stroke="var(--pp-ink)" stroke-width="1.2"/>
+<g fill="var(--pp-ink)" font-family="system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">
+  <text x="104" y="28">Out of Park</text>
+  <text x="314" y="28">In Park</text>
+  <text x="104" y="201">Output free to turn</text>
+  <text x="314" y="201">Output locked</text>
+  <text x="251" y="55" font-size="15" fill="var(--pp-pawl)">Pawl</text>
+  <text x="369" y="165" font-size="15">Parking<tspan x="369" dy="17">gear</tspan></text>
+  <text x="375" y="84" font-size="15">Output<tspan x="375" dy="17">shaft</tspan></text>
+</g>
+</svg>

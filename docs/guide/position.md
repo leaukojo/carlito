@@ -5,7 +5,7 @@
 <p class="lead">This page explains how a vehicle measures where it is, which way it points, how
 fast and how far it goes, and how it is shaken.</p>
 
-<div class="badges"><span class="label">Which vehicles have this</span>
+<div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Every car and van: GPS position, heading, speed, odometer, accelerations, turning rate and impacts">Car</span>
 <span class="badge yes" title="Every truck: all of these, plus an hour meter">Truck</span>
 <span class="badge yes" title="Both tractors: all of these, plus an hour meter and a true ground speed beside the wheel speed">Tractor</span>
@@ -24,9 +24,14 @@ gone?
 A [GPS](glossary.md#gps) receiver works out its position from the signals of satellites orbiting
 about 20,000 km above the Earth. Each satellite carries a very precise clock, and keeps sending
 out the time on its clock and where it is. The signal travels at the speed of light, about
-300,000 km each second, so the time it takes to arrive gives the satellite's distance. For example,
-a signal from a satellite straight overhead, about 20,000 km away, takes about 20,000 ÷ 300,000 =
-0.07 seconds to arrive.
+300,000 km each second, so the time it takes to arrive gives the satellite's distance.
+
+Example — the travel time from a satellite straight overhead.
+
+<div class="formula"><math display="block">
+  <mfrac><mrow><mn>20,000</mn><mtext> km</mtext></mrow><mrow><mn>300,000</mn><mtext> km/s</mtext></mrow></mfrac>
+  <mo>≈</mo><mrow><mn>0.07</mn><mtext> s</mtext></mrow>
+</math></div>
 <!-- Wikipedia, "Global Positioning System": "Orbiting at an altitude of approximately 20,200 km" -->
 
 Knowing its distance from one satellite, the receiver knows only that it sits somewhere on a sphere
@@ -46,8 +51,12 @@ lines of longitude all meet at the poles. Near Paris, for example, a degree of l
 about two thirds as long as one of latitude.
 <!-- VehicleTelemetry METERS_PER_DEG_LAT 111320; cos(48.86 deg) = 0.66 -->
 
-So a position to the metre needs many decimal places. A hundred-thousandth of a degree of
-latitude (0.00001°) is 111 km ÷ 100,000 = about 1.1 metres.
+Five decimal places of latitude give a resolution of about one metre.
+
+<div class="formula"><math display="block">
+  <mrow><mn>0.00001</mn><mtext>°</mtext></mrow><mo>×</mo><mrow><mn>111</mn><mtext> km/°</mtext></mrow>
+  <mo>≈</mo><mrow><mn>1.1</mn><mtext> m</mtext></mrow>
+</math></div>
 
 <details><summary>How a navigation system carries on in a tunnel</summary>
 
@@ -86,13 +95,20 @@ Most vehicles measure speed from how fast their wheels turn. That goes wrong whe
 [slip](slip.md#slip-ratio-along-the-wheel): a spinning wheel turns faster than the vehicle moves,
 and a locked wheel does not turn at all while the vehicle still slides. So a tractor, whose driven
 wheels always slip a little when it pulls, can also measure its true speed over the ground (with a
-radar pointed at the ground, or with GPS). The difference between the two tells it how much the
-wheels slip. In words:
+radar pointed at the ground, or with GPS). For a tractor pulling in the field, the difference
+between the two gives the driving slip.
 
-wheel slip = (wheel speed − ground speed) ÷ wheel speed
+<div class="formula"><math display="block">
+  <mtext>Wheel slip</mtext><mo>=</mo>
+  <mfrac><mrow><mtext>wheel speed</mtext><mo>−</mo><mtext>ground speed</mtext></mrow><mtext>wheel speed</mtext></mfrac>
+</math></div>
 
-For example, a tractor whose wheels turn as if at 10 km/h while it moves over the field at
-8.5 km/h has a wheel slip of (10 − 8.5) ÷ 10 = 15 %.
+Example — a tractor moving at 8.5 km/h.
+
+<div class="formula"><math display="block">
+  <mfrac><mrow><mrow><mn>10</mn><mtext> km/h</mtext></mrow><mo>−</mo><mrow><mn>8.5</mn><mtext> km/h</mtext></mrow></mrow><mrow><mn>10</mn><mtext> km/h</mtext></mrow></mfrac>
+  <mo>=</mo><mrow><mn>15</mn><mtext>%</mtext></mrow>
+</math></div>
 
 A car's speedometer usually reads a little high, and that is on purpose. In Europe the law says
 it may never show less than the true speed, so makers set it to read slightly over, to stay on
@@ -103,12 +119,19 @@ the safe side as the tyres wear and their size changes.
 
 The [odometer](glossary.md#odometer) adds up the distance travelled. A car usually counts the
 turns of a wheel and multiplies them by the distance one turn covers, which is the tyre's
-circumference:
+circumference.
 
-distance = turns of the wheel × π × the tyre's diameter
+<div class="formula"><math display="block">
+  <mtext>Distance</mtext><mo>=</mo><mtext>wheel turns</mtext><mo>×</mo><mi>π</mi><mo>×</mo>
+  <mtext>tyre diameter</mtext>
+</math></div>
 
-For example, a tyre 72 cm across covers 3.14 × 0.72 = about 2.26 m in one turn, so it turns about
-1,000 ÷ 2.26 = 442 times in a kilometre.
+Example — 442 turns of a tyre 72 cm across.
+
+<div class="formula"><math display="block">
+  <mn>442</mn><mo>×</mo><mi>π</mi><mo>×</mo><mrow><mn>0.72</mn><mtext> m</mtext></mrow><mo>≈</mo>
+  <mrow><mn>1,000</mn><mtext> m</mtext></mrow>
+</math></div>
 <!-- sedan_spec.tres wheel_radius 0.36 -->
 
 The odometer only counts turns; it is told once how far each turn goes. So anything that changes
@@ -135,11 +158,17 @@ machines are serviced by hours rather than by kilometres.
 
 ## Acceleration and turning
 
-An [accelerometer](glossary.md#accelerometer) measures acceleration, along the vehicle (speeding up or braking) and across it
-(cornering). Inside is a tiny mass held by springs. When the vehicle speeds up, the case has to
-push the mass along with it, the springs bend, and how far they bend gives the acceleration. For
-example, a car braking from 100 km/h (about 28 m/s) to a stop in 4 seconds loses 28 ÷ 4 = 7 m/s
-every second, an acceleration of 7 m/s², or about 0.7 [g](glossary.md#units).
+An [accelerometer](glossary.md#accelerometer) measures [acceleration](mechanical-basics.md#speed-and-acceleration)
+along and across the vehicle. Inside is a tiny mass held by springs. When the vehicle speeds up,
+the case has to push the mass along with it. How far the springs bend gives the acceleration.
+
+Example — braking from 100 km/h (about 28 m/s) to a stop in 4 s.
+
+<div class="formula"><math display="block">
+  <mtext>Average deceleration</mtext><mo>=</mo>
+  <mfrac><mrow><mn>28</mn><mtext> m/s</mtext></mrow><mrow><mn>4</mn><mtext> s</mtext></mrow></mfrac>
+  <mo>=</mo><mrow><mn>7</mn><mtext> m/s²</mtext></mrow>
+</math></div>
 
 You might expect an accelerometer standing still to read zero. It does not: an accelerometer
 pointing up reads 1 g on a parked car, because the ground pushes the car (and the tiny mass) up
@@ -150,19 +179,38 @@ braking.
 <!-- Wikipedia, "Accelerometer": "An accelerometer at rest relative to the Earth's surface will indicate approximately 1 g upwards"; "an accelerometer that is in free fall will measure zero acceleration" -->
 
 A gyroscope measures the [yaw rate](glossary.md#yaw): how fast the vehicle turns, seen from above.
-It is usually given in radians per second. A radian is the angle at which an arc is as long as the
-circle's radius, so a full turn is 2 × π = about 6.28 radians. For example, a car that goes once
-round a roundabout in 20 seconds turns at 6.28 ÷ 20 = about 0.31 radians per second (18° each
-second). [Stability control](driver-aids.md#stability-control) compares this with how fast the
-steering asks the car to turn.
+It is usually given in [radians per second](mechanical-basics.md#rotational-speed).
+
+Example — one lap of a roundabout in 20 s.
+
+<div class="formula"><math display="block">
+  <mtext>Average yaw rate</mtext><mo>=</mo>
+  <mfrac><mrow><mn>6.28</mn><mtext> rad</mtext></mrow><mrow><mn>20</mn><mtext> s</mtext></mrow></mfrac>
+  <mo>≈</mo><mrow><mn>0.31</mn><mtext> rad/s</mtext></mrow>
+</math></div>
+
+[Stability control](driver-aids.md#stability-control) compares the measured yaw rate with how
+fast the steering asks the car to turn.
 
 ## Impacts
 
-A crash or a hard landing is a very short, very large acceleration. For example, a car at about
-50 km/h (14 m/s) that stops in half a metre of crumpling bonnet slows at roughly 14² ÷ (2 × 0.5)
-= about 200 m/s², or 20 g, far more than braking or a bump in the road ever gives. That is how a
-vehicle tells a crash from a pothole: its crash sensors watch for such jolts, and fire the airbags
-within a fraction of a second.
+A crash or a hard landing is a very short, very large acceleration. If the deceleration stays
+constant during the impact, its magnitude is
+
+<div class="formula"><math display="block">
+  <mtext>Deceleration</mtext><mo>=</mo>
+  <mfrac><msup><mtext>impact speed</mtext><mn>2</mn></msup><mrow><mn>2</mn><mo>×</mo><mtext>stopping distance</mtext></mrow></mfrac>
+</math></div>
+
+Example — a car hits at about 50 km/h (14 m/s) and stops in 0.5 m.
+
+<div class="formula"><math display="block">
+  <mfrac><msup><mrow><mo>(</mo><mrow><mn>14</mn><mtext> m/s</mtext></mrow><mo>)</mo></mrow><mn>2</mn></msup><mrow><mn>2</mn><mo>×</mo><mrow><mn>0.5</mn><mtext> m</mtext></mrow></mrow></mfrac>
+  <mo>≈</mo><mrow><mn>200</mn><mtext> m/s²</mtext></mrow>
+</math></div>
+
+That is about 20 [g](glossary.md#units), far more than normal braking. Crash sensors watch
+for jolts like this to decide when to fire the airbags.
 
 ## What Carlito simulates
 

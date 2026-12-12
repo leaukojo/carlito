@@ -2,7 +2,7 @@
 
 <p class="lead">This page explains the contact patch, where grip comes from, the coefficient of friction, tyre types and the air in a tyre.</p>
 
-<div class="badges"><span class="label">Which vehicles have this</span>
+<div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Every car, van and racing car">Car</span>
 <span class="badge yes" title="The rigid trucks, the semis and every trailer">Truck</span>
 <span class="badge yes" title="Both tractors and the farm trailer">Tractor</span>
@@ -33,7 +33,7 @@ touches the road), what the ground is made of, and how much the tyre slips on it
 ![Rubber pushed to the right wraps around a road stone. The stone’s slope pushes back. A magnified view of the same boundary shows short-range attractions between nearby rubber and road molecules.](img/tyre-grip-sources.svg "The two sources of grip, close up.")
 
 [Grip](glossary.md#grip) is a tyre's ability to push on the ground without sliding away. It comes
-from friction between the rubber and the road.
+from [friction](mechanical-basics.md#friction) between the rubber and the road.
 
 Rubber is good at this because it is soft, and that softness helps in two ways.
 
@@ -89,15 +89,21 @@ more easily than a tyre on a road (why trains use them anyway is under
 
 How hard a tyre can push along the ground before it slides depends on two things: how hard it is
 pressed onto the ground, and its
-[coefficient of friction](glossary.md#coefficient-of-friction), written μ (the Greek letter mu):
+[coefficient of friction](glossary.md#coefficient-of-friction), written μ (the Greek letter mu).
+Grip is the largest push the tyre can make before it slides.
 
-grip = μ × the force pressing the tyre down
+<div class="formula"><math display="block">
+  <mtext>Grip</mtext><mo>=</mo><mi>μ</mi><mo>×</mo><mtext>load on the tyre</mtext>
+</math></div>
 
-Grip is a force, in newtons: the largest push the tyre can make before it slides.
+Example — a tyre under a load of 2,500 N on dry asphalt, where μ is about 1.
 
-On dry asphalt, a car tyre has a μ of about 1. For example, each tyre of a 1,000 kg car is
-pressed down with about 2,500 newtons (a quarter of the car's weight), so it can push with about
-2,500 newtons before it slides. Truck tyres have less, and racing slicks have more.
+<div class="formula"><math display="block">
+  <mn>1</mn><mo>×</mo><mrow><mn>2,500</mn><mtext> N</mtext></mrow><mo>=</mo>
+  <mrow><mn>2,500</mn><mtext> N</mtext></mrow>
+</math></div>
+
+Truck tyres usually have a lower μ, and racing slicks have a higher one.
 
 A μ of 1 is often thought to be a limit, but it is not. Hard materials such as wood or metal
 sliding on a flat surface stay below it, but rubber that sticks, or a stud that digs into ice,
@@ -110,11 +116,11 @@ Two ways to picture μ:
   asphalt) and 45 with 1 (dry asphalt). Each degree costs more than the last: a μ of 2 reaches
   only 63 degrees, and no μ is enough for a vertical wall, because there the car's weight no
   longer presses the tyres onto it at all (see [Holding still](holding.md#the-tyre-holds-first)).
-- **The hardest a car can brake or turn**, which is μ × 1 g (and the hardest it can speed up, if
-  all four wheels are driven). One g (9.8 m/s²) is how
-  fast a falling object speeds up; a car braking at 1 g loses about 35 km/h every second. The
-  car's mass does not matter, because its weight is both what presses the tyres down and what
-  they have to move. Racing cars beat this limit with wings, which press the tyres down harder
+- **The hardest a car can brake or turn**, which is μ × [1 g](mechanical-basics.md#speed-and-acceleration)
+  (and the hardest it can speed up, if all four wheels are driven). The
+  car's mass cancels out if μ stays fixed. In practice, adding load can
+  [reduce μ a little](slip.md#a-tyre-pressed-harder-grips-more-but-not-in-proportion).
+  Racing cars beat this limit with wings, which press the tyres down harder
   without adding any mass (see [Downforce](resistance.md#downforce-on-racing-cars)).
 
 Is μ a property of the tyre? Not on its own. It describes how two surfaces get on together: here,
@@ -170,12 +176,21 @@ See [Ground and tyre types](surfaces.md) for the grounds and tyres the simulator
 ## Air pressure
 
 A tyre holds the car up with the air inside it. The tyre flattens until the air pressure, acting
-over the patch, balances the force pressing the tyre down, so as a rough estimate:
+over the patch, balances the force pressing the tyre down. This gives a rough estimate of its area.
 
-patch area ≈ the force pressing the tyre down ÷ the air pressure
+<div class="formula"><math display="block">
+  <mtext>Patch area</mtext><mo>≈</mo>
+  <mfrac><mtext>load on the tyre</mtext><mtext>air pressure</mtext></mfrac>
+</math></div>
 
-For example, 2,500 newtons on a tyre at 2.5 bar (250,000 newtons per square metre) gives a patch
-of about 0.01 m², or 10 × 10 cm.
+Example — a tyre at 2.5 bar (250,000 N/m²) under a load of 2,500 N.
+
+<div class="formula"><math display="block">
+  <mfrac><mrow><mn>2,500</mn><mtext> N</mtext></mrow><mrow><mn>250,000</mn><mtext> N/m²</mtext></mrow></mfrac>
+  <mo>=</mo><mrow><mn>0.01</mn><mtext> m²</mtext></mrow>
+</math></div>
+
+That is about the area of a 10 cm square.
 
 A bigger patch does not mean much more grip: the largest push is still μ × the force pressing the
 tyre down, only spread over more rubber. What a wrong pressure mostly changes is the tyre's heat

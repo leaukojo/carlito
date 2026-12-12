@@ -1,9 +1,68 @@
 # The trucks
 
-<p class="lead">This page shows the parts the simulator models in a truck, what each one does, and
-the signals it shares with sloppyCAN.</p>
+<p class="lead">This page introduces the main kinds of truck, what they carry and how a load
+can move as the truck drives.</p>
+
+## Where does the load sit?
+
+Look behind the **cab**, where the driver sits. On a **rigid truck**, the cab and the body that
+carries the load share one frame. A garbage truck collects rubbish in that body. A fire engine
+carries pumps and hoses.
+
+A **tractor unit** is a truck built to pull a trailer. On a **cab-over** truck the driver sits
+above the engine. On a **conventional** truck the engine sits out in front under a bonnet.
+Both can pull the same trailer. A [farm tractor](tractor.md) is a different machine.
+
+## The trailers
+
+Look for the wheels on a **semi-trailer**. They're near the back. The front rests on a plate
+called the [fifth wheel](glossary.md#fifth-wheel) behind the cab, so the truck carries part
+of the load. The truck and trailer together are a **rig**. A tractor unit driving alone is
+called a [bobtail](glossary.md#bobtail).
+
+Carlito's four semi-trailers each have a fixed load. The weights below include the trailer itself.
+
+| Trailer | Weight | What it carries |
+| --- | --- | --- |
+| Box | 24 t | Goods inside a tall, enclosed body. Its broad sides catch the most crosswind. |
+| Tipper | 19 t | Loose material such as gravel. The front of the body lifts to empty it out of the back. |
+| Tanker | 21 t | Liquid in a tank. |
+| Flatbed | 14 t | Loads such as timber or machinery on an open deck. |
+<!-- TrailerCatalog.TRAILERS and DESC, trailers/*_spec.tres mass -->
+
+The loaded box trailer weighs three times as much as the 8 t truck pulling it. That helps
+explain why the [trailer needs brakes of its own](towing.md#trailer-brakes).
+<!-- box_spec.tres mass 24000, semi_spec.tres mass 8000 -->
+
+### Moving loads
+
+When a **tanker** brakes, the liquid keeps moving towards the front, like water in a bucket
+when you stop walking. That rush of liquid is called **surge**. It gives the truck an extra
+push just as the driver is trying to slow down. When the truck accelerates, the liquid moves
+towards the back of the tank.
+
+<details><summary>Why tankers have walls inside</summary>
+
+In a partly filled tank, liquid has room to rush from one end to the other. Solid walls divide
+the tank into separate compartments. Plates with holes, called **baffles**, let liquid pass
+through more slowly. They reduce the surge along the tank. Liquid can still slosh from side
+to side in a turn.
+<span class="sources">[California Commercial Driver Handbook, section 8.2](https://dmv.ca.gov/web/eng_pdf/comlhdbk.pdf#page=140)</span>
+
+![Side views of a braking tanker. In an open tank liquid piles up at the front. With two baffles, smaller waves form between the plates and liquid passes through their holes.](img/tanker-baffles.svg "How baffles slow the rush of liquid when a tanker brakes.")
+
+</details>
+
+On a **tipper**, the truck's engine [powers a pump](implements.md#on-the-trucks) that lifts
+the body. As the body rises, the load moves up and back. The rig becomes **top-heavy**, meaning
+that much of its weight is high above the ground. It takes less of a sideways push to
+[tip it over](weight-transfer.md#wheel-lift-and-rollover).
+<!-- docs/truck.md, Coupling, refusal, spawn countdown. Carlito shifts the centre of mass for both loads. -->
 
 ## The controls
+
+See [Driving basics](driving-basics.md#the-controls) for the controls shared with cars.
+The truck cockpit also shows the retarder, parking brake valve and equipment switches.
 
 <!-- widgets/cockpit.js: its data block cites the signals behind every control -->
 <div class="widget an-widget" data-widget="cockpit" data-family="truck"></div>
@@ -21,7 +80,7 @@ These photographs show truck controls. The layout and fittings vary between truc
 
 <figure>
 <img src="img/cockpit/truck-clutch-pedal.jpg" alt="Right-hand-drive Mack truck cab, with the steering wheel, dashboard and three pedals visible.">
-<figcaption>Inside a right-hand-drive Mack Granite: the clutch is on the left, the brake in the middle and the accelerator on the right. Photo: Panoha, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Inside_Mack_Granite.JPG">Wikimedia Commons</a>.</figcaption>
+<figcaption>Inside a right-hand-drive Mack Granite. Photo: Panoha, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Inside_Mack_Granite.JPG">Wikimedia Commons</a>.</figcaption>
 </figure>
 
 <figure>
@@ -46,8 +105,9 @@ its centre of mass.
 
 Two layouts stand for four trucks. The fire truck is the garbage truck without the refuse body:
 heavier, and governed faster. The `semi-conventional`, a bonneted American
-tractor unit, tows the same trailers with no trailer data link: its trailer signals read zero,
-and the one thing its trailer can report is the `trailer_abs_lamp` warning lamp, set by sloppyCAN.
+tractor unit, tows the same trailers. Carlito sets its ISO 11992 readings to zero and lets
+sloppyCAN control the trailer ABS warning through `trailer_abs_lamp`. See
+[The trailer link](towing.md#the-trailer-link) for how real trucks exchange messages.
 <!-- firetruck_spec.tres mass 12000, speed_limit_kmh 110, no `arm` mesh (TruckVehicle._find_rig); conventional_spec.tres trailer_bus_equipped false; contract trailer_abs_lamp (j2497) -->
 
 On a truck, `pto_state`, `trailer_axle_load`, `trailer_brake_applied`, `twd` and `tws` reach
@@ -64,16 +124,6 @@ frames. The two semis carry the front of a separate trailer on a coupling behind
 All four use the same set of physics.
 <!-- fuel_type 1, driven_rear (GroundDriveSpec default), hill_hold 1 in every truck spec; SemiTractor.cycle_implement: box, tipper, tanker, flatbed, bobtail -->
 
-The following semi-trailers are available:
-
-- **Box** (24 t): a full load in a tall box, which catches the most crosswind.
-- **Tipper** (19 t): a body that tips up to empty, worked by the truck's PTO.
-- **Tanker** (21 t): its liquid surges forward and back when braking and accelerating.
-- **Flatbed** (14 t): an open deck, and the lightest trailer.
-
-The semi trucks can also drive without a trailer (this is called a [bobtail](glossary.md#bobtail)).
-<!-- TrailerCatalog.TRAILERS and DESC; trailers/*_spec.tres mass -->
-
 <details><summary>Truck list</summary>
 
 | Vehicle | What it is | Weight, about | Gearbox | Governed to |
@@ -81,7 +131,7 @@ The semi trucks can also drive without a trailer (this is called a [bobtail](glo
 | `garbage-truck` | Refuse truck with a front-loading arm | 8 t | 6-speed automatic | 85 km/h |
 | `firetruck` | Fire engine | 12 t | 6-speed automatic | 110 km/h |
 | `semi` | Cab-over tractor unit with a trailer data link | 8 t | 12-speed AMT | 90 km/h |
-| `semi-conventional` | Bonneted tractor unit, no trailer data link | 8 t | 12-speed AMT | 105 km/h |
+| `semi-conventional` | Bonneted tractor unit without ISO 11992 | 8 t | 12-speed AMT | 105 km/h |
 <!-- garbage-truck_spec.tres mass 8000, speed_limit_kmh 85; firetruck_spec.tres 12000, 110; semi_spec.tres 8000, 90; conventional_spec.tres 8000, 105; gear_ratios 6 / 12 -->
 
 </details>

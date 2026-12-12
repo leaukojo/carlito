@@ -315,7 +315,7 @@
       text: 'The plate the trailer\'s kingpin locks into: the trailer rests on it and pivots about it.' },
     // SemiTractor.cycle_implement: box, tipper, tanker, flatbed, bobtail;
     // trailer_axle_load: VehicleTelemetry.axle_load_kg(trailer.bogie_suspension_force())
-    trailer: { name: 'Semi-trailer', page: 'towing/the-trailers', pageTitle: 'Towing',
+    trailer: { name: 'Semi-trailer', page: 'truck/the-trailers', pageTitle: 'The trucks',
       text: 'A box, tipper, tanker or flatbed trailer, a second body joined to the truck at the fifth wheel.',
       send: ['trailer_axle_load'] },
     // trailers/*_spec.tres abs_equipped, trailer_roll_equipped; TowedBody.brake_applied,

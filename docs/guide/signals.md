@@ -29,8 +29,8 @@ sloppyCAN to the simulator. Out: sent by the simulator.</p>
 | `gear_top` | out | count | car, truck, tractor | The tallest drive byte this vehicle's gearbox selects: a stepped box's ratio count, a CVT's range count. | [Gearbox and shifting](gearbox.md) |
 | `throttle` | out | % | car, truck, tractor | The arbitrated pedal, not the fuel the engine receives: where fitted, the governor, limiter and shift cut act after it, and the delivered fuel shows in engine_load / fuel_rate. | [Air and rolling resistance](resistance.md) |
 | `yaw` | out | rad/s | car, truck, tractor | Yaw rate. | [Steering and Ackermann](steering.md) |
-| `accLong` | out | m/s^2 | car, truck, tractor | Longitudinal acceleration. | [Forces on a vehicle](forces.md) |
-| `accLat` | out | m/s^2 | car, truck, tractor | Lateral acceleration. | [Forces on a vehicle](forces.md) |
+| `accLong` | out | m/s^2 | car, truck, tractor | Longitudinal acceleration. | [Tyres and grip](tyres.md) |
+| `accLat` | out | m/s^2 | car, truck, tractor | Lateral acceleration. | [Tyres and grip](tyres.md) |
 | `steer` | out | % | car, truck, tractor | Steering as applied by the sim. | [Steering and Ackermann](steering.md) |
 | `slip` | out | ratio | car, truck, tractor | Tire slip PER AXLE, each wheel's slip read as one size: its longitudinal slip ratio and its side slip together, the pair the tyre model reads, averaged over the axle. | [Slip and the grip curve](slip.md) |
 | `ground` | out | flag | car, truck, tractor | Wheels on ground. | [Position, heading and distance](position.md) |
@@ -65,7 +65,7 @@ sloppyCAN to the simulator. Out: sent by the simulator.</p>
 | `ground_speed` | out | km/h | tractor | ISO ground-based speed: the chassis' own forward velocity, independent of the wheels. | [Slip and the grip curve](slip.md) |
 | `wheel_slip` | out | % | tractor | Wheel slip: how far wheel_speed runs ahead of ground_speed, as a percentage of wheel_speed. | [Slip and the grip curve](slip.md) |
 | `engine_hours` | out | h | truck, tractor | Hour meter: engine running time, accumulated while the key is at Ignition. | [Fuel, coolant, battery and air](auxiliary.md) |
-| `draft_force` | out | % | tractor | Draft: the rearward pull of an implement working IN the soil, as a percentage of the tractor's rated draft. | [Forces on a vehicle](forces.md) |
+| `draft_force` | out | % | tractor | Draft: the rearward pull of an implement working IN the soil, as a percentage of the tractor's rated draft. | [Implements and the PTO](implements.md) |
 | `guidance_curvature` | in | 1/km | tractor | Guidance curvature command: the reciprocal of the turn radius the guidance system wants the tractor to drive, negative = curving left. | [Steering and Ackermann](steering.md) |
 | `scv_flow` | in | % | tractor | Selective control valve flow command: how far the tractor's hydraulic remote is opened, 0 = closed. | [Implements and the PTO](implements.md) |
 | `twd` | out | deg | car, truck, tractor | True wind direction: the compass bearing the wind comes FROM, which is what every marine and weather instrument reads. | [Wind and conditions](conditions.md) |
@@ -79,7 +79,7 @@ sloppyCAN to the simulator. Out: sent by the simulator.</p>
 | `air_secondary` | out | bar | truck | Service brake air pressure, circuit 2. | [Brakes](brakes.md) |
 | `retarder_state` | out | % | truck | Retarder torque as actually applied to the driven axle, read out of the driveline rather than echoed from the request: the speed fade and the anti-lock traction cap have already happened. | [Brakes](brakes.md) |
 | `gear_ratio` | out | ratio | truck, tractor | Actual gear ratio: the gearbox's input speed over its output, final drive excluded, unsigned. | [Gearbox and shifting](gearbox.md) |
-| `axle_load` | out | kg | truck, tractor | Drive-axle load. | [Forces on a vehicle](forces.md) |
+| `axle_load` | out | kg | truck, tractor | Drive-axle load. | [Suspension](suspension.md) |
 | `body_cmd` | in | enum | truck | Refuse body command on the BODY network — CiA 422 'CleANopen', the CANopen application profile for municipal vehicles, standardized as EN 16815:2019. | [The trucks](truck.md) |
 | `body_state` | out | enum | truck | Refuse body state as reported by the body's CiA 422 functional unit and translated to the chassis by the gateway. | [The trucks](truck.md) |
 | `body_pos` | out | % | truck | Arm travel, 0 = stowed, 100 = fully raised up and back over the cab. | [The trucks](truck.md) |
@@ -93,4 +93,4 @@ sloppyCAN to the simulator. Out: sent by the simulator.</p>
 | `trailer_brake_applied` | out | % | truck | The service brake level the trailer has actually reached, towed-to-towing. | [Towing](towing.md) |
 | `trailer_abs` | out | flag | truck | Trailer ABS active. | [ABS, traction and stability control](driver-aids.md) |
 | `trailer_vdc` | out | flag | truck | Trailer VDC active. | [ABS, traction and stability control](driver-aids.md) |
-| `trailer_abs_lamp` | in | flag | truck | Trailer ABS telltale over SAE J2497 / PLC4TRUCKS — the ENTIRE North American truck/trailer protocol, in one bit. | [Towing](towing.md) |
+| `trailer_abs_lamp` | in | flag | truck | Trailer ABS fault warning. Carlito models only this lamp on the two-way SAE J2497 power line link. | [Towing](towing.md) |

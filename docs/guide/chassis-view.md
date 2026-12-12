@@ -50,9 +50,13 @@ The arrows' scale is set by the vehicle's weight, not by what the tyres carry th
 bump or a landing changes the arrows, never the scale.
 
 The bar's full length is a slip ratio of 1: a locked wheel, or one spinning at twice the road
-speed. Its length follows the square root of the slip, so that the small slips where a tyre does
-its work still show. For example, the grip curve's peak, at a slip of 0.12, reads √0.12 = about
-0.35 of the bar. A tyre working at its best therefore shows a short bar, not a long one.
+speed. Its length follows the square root of the slip magnitude so small slips still show.
+
+Example — the fraction of the bar filled at the grip curve's peak.
+
+<div class="formula"><math display="block">
+  <msqrt><mn>0.12</mn></msqrt><mo>≈</mo><mrow><mn>35</mn><mtext>%</mtext></mrow>
+</math></div>
 <!-- ARROW_LEN 20 px for weight / count; SPIN_LEN at a slip ratio of 1, sqrt scale: 0.12 reads 0.35 -->
 
 ## The differentials
