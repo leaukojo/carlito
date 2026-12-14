@@ -31,7 +31,7 @@
       <circle r="4" fill="var(--fig-ink)"/>`;
   }
 
-  function diagram(ratio, label) {
+  function diagram(ratio, gearName, label) {
     var inputX = OUTPUT_X - RADIUS_PER_TOOTH * INPUT_TEETH * (1 + ratio);
     return `<div class="gear-pair-panel" data-ratio="${ratio}">
       <svg viewBox="0 0 244 86" aria-hidden="true" focusable="false">
@@ -50,7 +50,7 @@
           </g>
         </g>
       </svg>
-      <div class="gear-pair-label"><strong>${ratio}:1</strong> · ${label}</div>
+      <div class="gear-pair-label"><strong>${gearName} · ${ratio}:1</strong><br>${label}</div>
     </div>`;
   }
 
@@ -58,8 +58,8 @@
     root.innerHTML = `
       <div class="gear-pair-board">
         <div class="gear-pair-panels">
-          ${diagram(1, 'Fast, easily stopped')}
-          ${diagram(3, 'Slow, pushes through')}
+          ${diagram(1, 'High gear', 'Fast, easily stopped')}
+          ${diagram(3, 'Low gear', 'Slow, pushes through')}
         </div>
         <div class="coupling-controls gear-pair-controls">
           <button type="button" data-obstacle>Add an obstacle</button>

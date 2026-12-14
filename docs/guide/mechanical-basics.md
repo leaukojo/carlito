@@ -1,3 +1,5 @@
+[AI-GENERATED CONTENT AWAITING HUMAN REVIEW]
+
 # Mechanical engineering basics
 
 <p class="lead">This page explains force, motion, torque and power using examples from vehicles

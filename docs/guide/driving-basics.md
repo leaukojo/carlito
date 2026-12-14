@@ -1,3 +1,5 @@
+[AI-GENERATED CONTENT AWAITING HUMAN REVIEW]
+
 # Driving basics
 
 <p class="lead">This page explains the pedals, steering wheel, gear selector and dashboard you

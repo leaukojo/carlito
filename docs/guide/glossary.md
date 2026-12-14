@@ -301,6 +301,13 @@ Working out where a vehicle is from where it last was, how far it has travelled 
 of direction since. Small errors add up, so the position drifts until a fix (such as GPS)
 corrects it.
 
+### Detent
+A catch that holds a moving part in a set position until you push it past a point of
+resistance. In a gearbox, a spring can press a ball into a notch in the selector rail.
+You feel a click through the lever as the ball settles into the notch.
+
+See [Kinds of gearbox](gearbox-kinds.md#from-the-gear-lever-to-the-collar).
+
 ### Diff lock
 A lock that joins both wheels of an axle so they must turn at the same speed. It stops one wheel
 spinning uselessly in mud while the other stands still, but it scrubs the tyres in a turn.
@@ -431,6 +438,13 @@ See [Gearbox and shifting](gearbox.md#what-a-gear-does).
 The number sloppyCAN uses to choose a gear. 0 is neutral, 1 to 24 are the drive gears, 254 is park
 and 255 is reverse.
 
+### Gear hunting
+When an automatic gearbox keeps shifting back and forth between two gears. On a climb,
+the car might gain speed in fourth, shift into fifth, slow down and shift back into
+fourth, only to repeat the cycle.
+
+See [How the automatic chooses a gear](gearbox-kinds.md#how-the-automatic-chooses-a-gear).
+
 ### Governor
 A control that responds to speed. An engine governor adds or takes away fuel to keep the engine
 near a set RPM. A road-speed governor, used on trucks and many vans, reduces drive as the
@@ -516,9 +530,9 @@ tractors, are serviced by hours rather than by distance.
 It is sent as `engine_hours`.
 
 ### Hydraulic remote
-A tractor outlet that sends oil under pressure to a trailer or implement, to work a ram (for
-example, to open a spreader's gate or tip a farm trailer). It is also called an SCV, for selective
-control valve.
+A tractor outlet controlled by a selective control valve (SCV). Oil under pressure moves a
+piston inside a cylinder on the tool. The rod attached to the piston can open a spreader's
+gate or tip a farm trailer.
 
 Its flow is sent as `scv_flow`.
 
@@ -712,8 +726,8 @@ Sixteen forward gears is not unusual. See [Kinds of gearbox](gearbox-kinds.md#th
 
 ### PTO
 Power take-off, a spinning shaft at the back of a tractor that drives an implement's moving parts.
-It runs at a standard speed, often 540 or 1000 turns a minute, and its power is a load on the
-engine.
+With an engine-driven PTO, the selected gear gives the rated shaft speed (often 540 or 1,000
+turns a minute) at a particular engine speed. If the engine slows, the shaft slows too.
 
 It is sent as `pto`, `pto_mode` and `pto_rpm`. See [Implements and the PTO](implements.md).
 <!-- contract pto_mode enum 540 / 1000 -->
@@ -732,6 +746,11 @@ Many trucks have one (`retarder`, `retarder_state`). See [Brakes](brakes.md#the-
 ### Rev limiter
 A control that reduces engine drive at redline to protect the moving parts. The wheels can
 still force the engine past redline in a low gear.
+
+### Rev matching
+Adjusting the engine speed to match the RPM needed in the new gear at the current
+road speed. This makes the shift smoother and reduces clutch slip. The driver or
+the car's computer can do it. See [What happens during a gear change](gearbox.md#what-happens-during-a-gear-change).
 
 ### Ride frequency
 How many times a second a vehicle's body bounces up and down on its springs after a bump. Softer
@@ -791,7 +810,7 @@ See [Kinds of gearbox](gearbox-kinds.md#the-sequential-gearbox).
 The rules an automatic gearbox uses to decide when to change gear, from the road speed, the pedal
 and whether the vehicle is climbing.
 
-See [Gearbox and shifting](gearbox.md#how-the-automatic-chooses-a-gear).
+See [Kinds of gearbox](gearbox-kinds.md#how-the-automatic-chooses-a-gear).
 
 ### Signal
 One named value passed between Carlito and sloppyCAN, such as the engine speed `rpm` or the brake
@@ -893,11 +912,11 @@ the swing.
 See [Suspension](suspension.md#the-tractor-tyres-as-springs-and-a-swinging-axle).
 
 ### Synchroniser
-A small cone on each collar of a manual gearbox that rubs on the gear first, like a brake, until
-gear and shaft turn at the same speed. The [dog clutch](#dog-clutch) can then slide in without a
-crunch.
+A mechanism that uses friction to speed up or slow down a gear until it turns
+at the same speed as the shaft. In a common design, a ring presses against a
+cone on the gear before the [dog clutch](#dog-clutch) engages.
 
-See [Kinds of gearbox](gearbox-kinds.md#the-manual-gearbox).
+See [Synchronising speeds](gearbox-kinds.md#synchronising-speeds).
 
 ## T
 

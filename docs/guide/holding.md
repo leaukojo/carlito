@@ -150,10 +150,10 @@ ends up as heat.
 
 ### The park pawl
 
-Stop the car before [selecting P](gearbox.md#changing-selector-position-while-moving).
+Stop the car before [selecting P](driving-basics.md#automatic-gear-selector).
 In a typical automatic, a steel catch called the [park pawl](glossary.md#park-pawl) fits
 between two teeth on the gearbox output and locks it. See
-[the pawl in and out of Park](gearbox.md#automatic).
+[the pawl in and out of Park](gearbox-kinds.md#the-parking-pawl).
 
 Imagine a front-wheel-drive car with an [open differential](differentials.md#the-open-differential).
 The pawl holds the **average** speed of the two front wheels at zero. To roll downhill together

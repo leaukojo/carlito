@@ -223,6 +223,18 @@ can report axle load and ABS activity. Compressed air still works the wheel brak
 
 ## What Carlito simulates
 
+Carlito offers four semi-trailers for the [trucks](truck.md#the-trailers) and a drawbar
+trailer for the [farm tractors](tractor.md). Each carries a fixed load.
+
+| Trailer | Coupling | What is special |
+| --- | --- | --- |
+| Box | Fifth wheel | A full load in a tall box: the most side area for a crosswind. |
+| Tipper | Fifth wheel | A body that tips up to empty, worked by the truck's PTO. |
+| Tanker | Fifth wheel | Its liquid surges forward and back as the rig brakes and accelerates. |
+| Flatbed | Fifth wheel | The lightest: an open deck. |
+| Farm tipper | Drawbar | A tipping farm trailer on a drawbar, worked by the tractor's hydraulics. |
+<!-- Keep "What is special" identical to TrailerCatalog.DESC and ImplementCatalog.DESC. -->
+
 The parameters the simulator uses for this, and where each is set, are listed in
 [How the simulation works](simulation.md#towing):
 

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="294" viewBox="0 0 440 294">
+  <title>The back of a tractor, ready for an implement</title>
+  <desc>The three blue link ends form a triangle around the PTO shaft. The drawbar is below it. Hydraulic couplers and an ISOBUS socket flank the top link mount.</desc>
+  <style>
+    .fc { color:var(--fig-ink,#1f2b3c); fill:var(--fig-fill,#edf2f8); stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round }
+    .fc text { font:600 16px system-ui,sans-serif; fill:currentColor; stroke:none }
+    .fc .link { color:var(--fig-blue,#2d5a86) }
+    .fc .oil { color:var(--fig-red,#b3261e) }
+    .fc .bus { color:var(--fig-green,#2e7d32) }
+    .fc .pto { color:var(--fig-orange,#c45a12) }
+    .fc .metal { color:var(--fig-muted,#526178) }
+    .fc .solid { fill:currentColor; stroke:none }
+    .fc .line { fill:none; stroke-width:1.6; paint-order:stroke; }
+    .fc .halo { fill:none; stroke:var(--bg,#fbfcfe); stroke-width:5 }
+  </style>
+  <defs>
+    <g id="fc-wheel">
+      <rect x="91" y="78" width="54" height="164" rx="15" fill="var(--fig-grid,#d8e1ed)"/>
+      <path d="M92 97l26 16 26-16M92 126l26 16 26-16M92 155l26 16 26-16M92 184l26 16 26-16M92 213l26 16 26-16"
+            fill="none" stroke-width="6" opacity=".45"/>
+      <path d="M86 84V68q0-9 10-9h56v25z"/>
+      <rect x="95" y="65" width="28" height="12" rx="4" fill="currentColor"/>
+      <path d="M106 65v12" stroke="var(--fig-fill,#edf2f8)"/>
+    </g>
+    <g id="fc-arm">
+      <path class="metal" d="M174 116l-17 79" stroke-width="6"/>
+      <path class="link" d="M192 180l-54 45" stroke-width="11"/>
+      <circle class="link" cx="138" cy="225" r="10" stroke-width="5"/>
+    </g>
+    <path id="fc-top" d="M77 132H204"/>
+    <path id="fc-power" d="M240 174H356"/>
+  </defs>
+  <g class="fc">
+    <g class="metal">
+      <path d="M129 146h182v31H129zM144 65l9-48h134l9 48z"/>
+      <path d="M198 54V43q0-6 6-6h32q6 0 6 6v11M186 53h68" stroke-width="4"/>
+      <path d="M141 20l6-10h146l6 10zM145 60h150l-12 56H157z"/>
+      <path d="M184 91h72v98l-15 19h-42l-15-19z"/>
+      <use href="#fc-wheel"/>
+      <use href="#fc-wheel" transform="translate(440 0) scale(-1 1)"/>
+      <rect x="166" y="91" width="108" height="28" rx="4" fill="var(--fig-grid,#d8e1ed)"/>
+      <path d="M211 119V99h18v20" stroke-width="3"/>
+    </g>
+    <g class="oil">
+      <rect x="174" y="97" width="26" height="16" rx="3"/>
+      <circle cx="181" cy="105" r="4.5"/><circle cx="193" cy="105" r="4.5"/>
+      <circle class="solid" cx="181" cy="105" r="2"/><circle class="solid" cx="193" cy="105" r="2"/>
+      <path class="halo" d="M64 46h56l53 49"/><path class="line" d="M64 46h56l53 49"/>
+      <text x="5" y="18">Hydraulic<tspan x="5" dy="19">remote</tspan></text>
+    </g>
+    <g class="bus">
+      <circle cx="253" cy="105" r="8.5" stroke-width="2"/>
+      <path d="M249 101h.1m4 0h.1m4 0h.1M248 105h.1m5 0h.1m5 0h.1M249 109h.1m4 0h.1m4 0h.1" stroke-width="2"/>
+      <path class="halo" d="M262 97l58-51h56"/><path class="line" d="M262 97l58-51h56"/>
+      <text x="435" y="18" text-anchor="end">ISOBUS<tspan x="435" dy="19">socket</tspan></text>
+    </g>
+    <g class="link">
+      <path d="M220 104v28" stroke-width="13"/>
+      <circle cx="220" cy="132" r="10" stroke-width="5"/>
+      <use href="#fc-arm"/><use href="#fc-arm" transform="translate(440 0) scale(-1 1)"/>
+      <use class="halo" href="#fc-top"/><use class="line" href="#fc-top"/>
+      <text x="5" y="137">Top link</text>
+      <path class="line" d="M138 240v14h43m121-14v14h-43"/>
+      <text x="138" y="275" text-anchor="middle">Lower link</text>
+      <text x="302" y="275" text-anchor="middle">Lower link</text>
+    </g>
+    <g class="pto">
+      <path d="M201 178v-19q0-7 7-7h24q7 0 7 7v19" fill="none" stroke-width="4"/>
+      <circle cx="220" cy="174" r="12" stroke-width="4"/>
+      <circle class="solid" cx="220" cy="174" r="6"/>
+      <use class="halo" href="#fc-power"/><use class="line" href="#fc-power"/>
+      <text x="398" y="169" text-anchor="middle">PTO<tspan x="398" dy="19">shaft</tspan></text>
+    </g>
+    <path d="M210 199h20l5 46q0 12-15 12t-15-12z" stroke-width="3"/>
+    <ellipse class="solid" cx="220" cy="244" rx="7" ry="5"/>
+    <path d="M220 259v12"/>
+    <text x="220" y="288" text-anchor="middle">Drawbar</text>
+  </g>
+</svg>

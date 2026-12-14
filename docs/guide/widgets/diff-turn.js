@@ -4,11 +4,6 @@
 // track, z the axle's place; max_steer_deg; driven_front / driven_rear; wheel_radius):
 //   sedan_spec.tres          front and rear x 0.63, z -0.822 and 0.762 (wheelbase 1.584 m);
 //                            max_steer_deg 38; front-wheel drive; wheel_radius 0.36
-//   semi_spec.tres           front x 0.72, rear x 0.62, z -2.65 and 0.95 (wheelbase 3.60 m);
-//                            max_steer_deg 24; rear-wheel drive; wheel_radius 0.36
-//   tractor-kenney_spec.tres front x 0.782, rear x 0.896, z -1.227 and 1.353 (wheelbase 2.58 m);
-//                            max_steer_deg 38; rear-wheel drive, the front axle engageable;
-//                            wheel_radius 0.537, rear 0.805
 // A wheel's free-rolling speed = rear axle midpoint speed x wheel path radius / turn radius.
 // The solid axle comparison holds the path fixed and sets both driven wheels to their mean
 // free-rolling speed. This illustrates scrub, without solving for tyre forces or a new path.
@@ -16,18 +11,10 @@
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
-  var VEHICLES = [
-    { id: 'car', icon: 'car', name: 'Saloon car (front-wheel drive)', L: 1.584, tf: 1.26, tr: 1.26,
-      rf: 0.36, rr: 0.36, maxSteer: 38, driven: 'front' },
-    { id: 'semi', icon: 'semi', name: 'Semi truck (rear-wheel drive)', L: 3.60, tf: 1.44, tr: 1.24,
-      rf: 0.36, rr: 0.36, maxSteer: 24, driven: 'rear' },
-    { id: 'tractor', icon: 'tractor', name: 'Farm tractor (rear-wheel drive, front drive on demand)', L: 2.58, tf: 1.564, tr: 1.792,
-      rf: 0.537, rr: 0.805, maxSteer: 38, driven: 'rear' }
-  ];
+  var CAR = { L: 1.584, tf: 1.26, tr: 1.26, radius: 0.36, maxSteer: 38 };
   var R_MAX = 40;
   var CX = 300, RY = 196; // the middle of the rear axle, in viewBox units
-  // viewBox units per metre, the same for every vehicle so their sizes compare; the turning
-  // centre stays in view up to about 11 m.
+  // ViewBox units per metre. The turning centre stays in view up to about 11 m.
   var SCALE = 26;
 
   function el(name, attrs, parent) {
@@ -49,11 +36,6 @@
 
   function make(root) {
     root.innerHTML = '';
-    GuideKit.vehiclePicker(root, VEHICLES.map(function (x) {
-      return { id: x.id, icon: x.icon, name: x.name };
-    }), VEHICLES[0].id, function (id) {
-      for (var i = 0; i < VEHICLES.length; i++) if (VEHICLES[i].id === id) setVehicle(VEHICLES[i]);
-    });
 
     var svg = el('svg', { viewBox: '0 0 420 250', role: 'img' }, root);
     var clipId = 'dtc' + Math.random().toString(36).slice(2, 8);
@@ -84,7 +66,7 @@
     readout.setAttribute('aria-live', 'polite');
     root.appendChild(readout);
 
-    var v;
+    var v = CAR;
     function draw() {
       var R = parseFloat(rIn.value);
       var kmh = parseFloat(vIn.value);
@@ -101,7 +83,7 @@
         [CX - v.tf / 2 * s, FY, Math.sqrt(Math.pow(R - v.tf / 2, 2) + v.L * v.L), true, true],
         [CX + v.tf / 2 * s, FY, Math.sqrt(Math.pow(R + v.tf / 2, 2) + v.L * v.L), false, true]
       ];
-      var firstDriven = v.driven === 'front' ? 2 : 0;
+      var firstDriven = 2; // The saloon drives the front wheels.
       var rolling = wheels.slice(firstDriven, firstDriven + 2).map(function (w) { return kmh * w[2] / R; });
       var lockedSpeed = (rolling[0] + rolling[1]) / 2;
       var speeds = solid ? [lockedSpeed, lockedSpeed] : rolling;
@@ -131,7 +113,7 @@
         el('circle', { cx: CX, cy: left[1], r: 5, fill: 'var(--fig-fill)', stroke: 'var(--fig-ink)', 'stroke-width': 2 }, layer);
       }
       wheels.forEach(function (w, i) {
-        var rad = w[4] ? v.rf : v.rr;
+        var rad = v.radius;
         var len = 2 * rad * s, wid = Math.max(6, 0.32 * rad * s);
         var driven = i === firstDriven || i === firstDriven + 1;
         var g = el('g', { transform: 'translate(' + w[0] + ' ' + w[1] + ')' }, layer);
@@ -163,18 +145,13 @@
       readout.innerHTML = '<strong>Left</strong> ' + one(speeds[0]) + ' km/h · <strong>Right</strong> ' + one(speeds[1]) + ' km/h';
     }
 
-    function setVehicle(chosen) {
-      v = chosen;
-      var rMin = minRadius(v);
-      rIn.min = String(rMin);
-      rIn.max = String(R_MAX);
-      rIn.value = String(Math.max(rMin, 8));
-      draw();
-    }
+    rIn.min = String(minRadius(v));
+    rIn.max = String(R_MAX);
+    rIn.value = '8';
     rIn.addEventListener('input', draw);
     vIn.addEventListener('input', draw);
     diff.addEventListener('change', draw);
-    setVehicle(VEHICLES[0]);
+    draw();
   }
 
   window.GuideWidgets = window.GuideWidgets || {};

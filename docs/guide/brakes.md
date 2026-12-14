@@ -321,7 +321,7 @@ spinning teeth. If it does engage while the vehicle is moving, it locks the driv
 the shock can damage the transmission.
 <span class="sources">[Honda parking lock study](https://www.jstage.jst.go.jp/article/hondatechnicalreview/18/1/18_2006_18_1_20/_supplement/_download/18_2006_18_1_20_1.pdf#page=4) ·
 [Honda transmission manual](https://techinfo.honda.com/rjanisis/pubs/OM/PR9898/PR9898O00132A.pdf#page=7)</span> ·
-[Park pawl diagram](gearbox.md#automatic)
+[Park pawl diagram](gearbox-kinds.md#the-parking-pawl)
 
 On a shift-by-wire vehicle, pressing P sends a request to the controller. The controller can
 refuse it while the vehicle is moving. Some Hondas, for example, ask the driver to stop first.

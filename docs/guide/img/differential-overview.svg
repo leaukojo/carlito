@@ -1,39 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 196" width="420" height="196" class="differential-overview" style="max-width: 34rem">
-<title>One driven axle in a left turn</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 400" width="580" height="400"
+     class="drive-overview" style="max-width:36rem;margin-inline:auto">
+<title>Rear-wheel drive viewed from above, front of the car to the left</title>
 <style>
-.differential-overview {
-  --do-fill: var(--fig-fill, #f3f1ec);
-  --do-metal: var(--fig-grid, #e3e0d8);
-  --do-ink: var(--fig-ink, #1c1c1f);
-  --do-drive: var(--fig-blue, #1d5ca8);
-}
-@media (prefers-color-scheme: dark) {
-  .differential-overview {
-    --do-fill: var(--fig-fill, #22242a);
-    --do-metal: var(--fig-grid, #30323a);
-    --do-ink: var(--fig-ink, #e9e7e2);
-    --do-drive: var(--fig-blue, #8ab6ff);
-  }
+.drive-overview {
+  --axle-ink: var(--fig-ink, #1f2b3c);
+  --axle-line: var(--fig-muted, #526178);
+  background: var(--fig-fill, #edf2f8);
+  border-radius: 14px;
 }
 </style>
-<rect width="420" height="196" rx="16" fill="var(--do-fill)"/>
-<g fill="var(--do-metal)" stroke="var(--do-ink)" stroke-width="1.7" stroke-linejoin="round">
-  <path d="M205 41h10v64h-10z M96 101h228v10H96z"/>
-  <rect x="138" y="85" width="144" height="42" rx="10"/>
-  <rect x="57" y="67" width="42" height="78" rx="8"/>
-  <rect x="321" y="67" width="42" height="78" rx="8"/>
+<defs>
+  <linearGradient id="axle-steel" x2="0" y2="1">
+    <stop stop-color="#839aac"/><stop offset=".28" stop-color="#edf4fa"/>
+    <stop offset=".68" stop-color="#aabfcf"/><stop offset="1" stop-color="#70899e"/>
+  </linearGradient>
+  <linearGradient id="axle-blue" x2="0" y2="1">
+    <stop stop-color="#21659a"/><stop offset=".3" stop-color="#94d8ff"/>
+    <stop offset=".7" stop-color="#3892cd"/><stop offset="1" stop-color="#145984"/>
+  </linearGradient>
+  <pattern id="axle-tread" width="54" height="17" patternUnits="userSpaceOnUse">
+    <rect width="54" height="17" fill="#303d4b"/>
+    <path d="M0 3l15 7 12-6 12 6 15-7" fill="none" stroke="#687b8d" stroke-width="3"/>
+    <path d="M15 0v17M39 0v17" stroke="#152230" stroke-width="4"/>
+  </pattern>
+  <!-- Each wheel and its half-shaft share the same centre line. -->
+  <g id="axle-end" stroke="#22384a" stroke-width="1.6">
+    <rect x="73" y="-8" width="153" height="16" fill="url(#axle-blue)"/>
+    <path d="M63-23h17v7h9v32h-9v7H63z" fill="url(#axle-steel)"/>
+    <rect x="18" y="-65" width="54" height="130" rx="13" fill="url(#axle-tread)" stroke="#8597a8"/>
+  </g>
+</defs>
+<!-- The body and undriven front wheels establish the viewing direction. -->
+<g stroke="var(--axle-line)" stroke-width="2" fill="none" opacity=".55">
+  <path d="M21 200Q21 100 47 75Q70 49 135 49H464Q526 49 544 73
+           Q558 87 558 200T544 327Q526 351 464 351H135Q70 351 47 325Q21 300 21 200Z"
+        fill="var(--fig-grid,#d8e1ed)" fill-opacity=".45"/>
+  <path d="M39 114Q43 82 82 73L67 112L39 133Z M39 286Q43 318 82 327L67 288L39 267Z"
+        fill="#edc25c"/>
+  <path d="M514 67Q542 70 544 111H530Z M514 333Q542 330 544 289H530Z" fill="#e1554b"/>
+  <path d="M180 84Q145 200 180 316L243 288Q221 200 243 112Z
+           M398 112L484 90Q506 200 484 310L398 288Q422 200 398 112Z"
+        fill="var(--fig-blue,#2d5a86)" fill-opacity=".12" opacity=".6"/>
+  <path d="M192 81L244 101H393L444 81Z M192 319L244 299H393L444 319Z"
+        fill="var(--axle-line)" fill-opacity=".2"/>
+  <g transform="translate(130 71) rotate(-90) scale(.6)">
+    <rect x="-27" y="-65" width="54" height="130" rx="13" fill="url(#axle-tread)"/>
+  </g>
+  <g transform="translate(130 329) rotate(-90) scale(.6)">
+    <rect x="-27" y="-65" width="54" height="130" rx="13" fill="url(#axle-tread)"/>
+  </g>
 </g>
-<path d="M64 81h28m-28 12h28m-28 13h28m-28 13h28m-28 12h28
-         M328 81h28m-28 12h28m-28 13h28m-28 13h28m-28 12h28"
-      fill="none" stroke="var(--do-ink)" stroke-linecap="round" opacity=".5"/>
-<path d="M210 44v33m-4-5 4 5 4-5 M134 106h-27m5-4-5 4 5 4 M286 106h27m-5-4 5 4-5 4"
-      fill="none" stroke="var(--do-drive)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<g fill="var(--do-ink)" font-family="system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">
-  <text x="210" y="29">Drive from gearbox</text>
-  <text x="210" y="112">Differential</text>
-  <text x="78" y="168">Inner wheel</text>
-  <text x="342" y="168">Outer wheel</text>
-  <text x="78" y="187">Turns slower</text>
-  <text x="342" y="187">Turns faster</text>
+<!-- Rotate the entire driveline together so the propeller shaft runs along the car. -->
+<g transform="translate(449 200) scale(.6) rotate(-90) translate(-260 -224)"
+   stroke="#22384a" stroke-width="1.7" stroke-linejoin="round">
+  <g transform="translate(240 0) rotate(90)">
+    <rect x="-72" y="-10" width="236" height="20" fill="url(#axle-blue)"/>
+  </g>
+  <g fill="url(#axle-steel)" transform="translate(0 -126)">
+    <path d="M191 17h98v27l-19 14h-60l-19-14z"/>
+    <path d="M186 14h108v9H186zM209 54h62v8h-62zM224 62h32v12h-32zM224 266h32v9h-32z"/>
+    <path d="M203 28v14m12-14v21m12-21v21m13-21v21m13-21v21m12-21v21m12-21v14" stroke="#526c81" stroke-width="3"/>
+  </g>
+  <use href="#axle-end" transform="translate(0 224)"/>
+  <use href="#axle-end" transform="translate(520 224) scale(-1 1)"/>
+  <!-- Closed differential case with the ring mounted on its left flange. -->
+  <g transform="translate(260 224)">
+    <path fill="url(#axle-steel)"
+          d="M-52-17h11v-25h12v9h52l20 15h12v36H43L23 33h-52v9h-12V17h-11z"/>
+    <path d="M-29-33v66M23-33v66" stroke="#526c81" stroke-width="3"/>
+  </g>
+  <!-- Show the far edge of the ring behind the half-shaft. -->
+  <g fill="#ffb34b" stroke="#824611">
+    <path d="M211 185h8v30h-8zM211 233h8v30h-8z" fill="#cf7822"/>
+    <path d="M211 161h8l7 20v10h-15zM211 287h8l7-20v-10h-15z"/>
+    <path fill="#5ec7bc" stroke="#175b60" d="M231 150h18v9h12l-7 21h-28l-7-21h12z"/>
+    <path stroke="#175b60" d="M229 161l4 16m7-16v16m11-16-4 16"/>
+    <path d="M214 170l6 13m-6 95 6-13"/>
+  </g>
+</g>
+<g stroke="var(--axle-line)" stroke-width="1.6" fill="none" stroke-linejoin="round">
+  <path d="M209 33v22l52 66v53M337 163v47M375 33v78l32 22h42
+           M373 266h9l31-52M346 369v-40l79-102M504 369V235l-40-35"/>
+</g>
+<g font-family="system-ui,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="var(--axle-ink)">
+  <text x="209" y="26">Gearbox</text>
+  <text x="337" y="155">Drive shaft</text>
+  <text x="331" y="273">Pinion</text>
+  <text x="346" y="391">Ring gear</text>
+  <text x="375" y="26">Half-shaft</text>
+  <text x="504" y="391">Differential</text>
 </g>
 </svg>

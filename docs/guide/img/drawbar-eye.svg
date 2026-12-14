@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="306" viewBox="0 0 420 306" class="eye-iso">
+  <title>One pin through the fork and the towing eye</title>
+  <desc>The fork extends from the tractor at upper left. The trailer drawbar extends to the lower right. Its eye sits between the arms of the fork. The gap is exaggerated to show the pin through the eye.</desc>
+  <style>
+    .eye-iso {
+      --ei-ink:var(--fig-ink,#1f2b3c); --ei-top:var(--fig-fill,#edf2f8);
+      --ei-edge:var(--fig-grid,#d8e1ed); --ei-metal:var(--fig-muted,#526178);
+      --ei-blue:var(--fig-blue,#2d5a86); --ei-pin:var(--fig-orange,#c45a12);
+    }
+    @media (prefers-color-scheme:dark) {
+      .eye-iso {
+        --ei-ink:var(--fig-ink,#edf2f8); --ei-top:var(--fig-fill,#243345);
+        --ei-edge:var(--fig-grid,#394b61); --ei-metal:var(--fig-muted,#a6b6ca);
+        --ei-blue:var(--fig-blue,#98ceff); --ei-pin:var(--fig-orange,#ffad65);
+      }
+    }
+    .eye-iso text { font:600 15px system-ui,sans-serif; stroke:none; fill:currentColor }
+  </style>
+  <!-- Isometric projection. The axial separation is expanded to show the three bores. -->
+  <defs>
+    <g id="ei-arm">
+      <path fill="var(--ei-edge)" d="M-135-48L-26 15A37 21.36 0 0 0 37 0V14A37 21.36 0 0 1-26 29L-135-34Z"/>
+      <path fill="var(--ei-top)" d="M-135-48L-83-78L26-15A37 21.36 0 0 1 37 0A37 21.36 0 0 1-26 15Z"/>
+      <ellipse rx="15" ry="8.66" fill="var(--ei-metal)"/>
+    </g>
+    <g id="ei-shaft" stroke="var(--ei-pin)" fill="var(--ei-pin)">
+      <path d="M-11-58H11V0A11 6.35 0 0 1-11 0Z"/>
+      <path d="M-6-58V2" stroke="var(--ei-top)" opacity=".4" stroke-width="3"/>
+    </g>
+  </defs>
+  <g stroke="var(--ei-ink)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M73 42L125 12V166L73 196Z" fill="var(--ei-metal)"/>
+    <path d="M73 42L93 54V207L73 196Z" fill="var(--ei-edge)"/>
+    <use href="#ei-shaft" x="208" y="284"/>
+    <path d="M187 276H229" stroke-width="3"/>
+    <use href="#ei-arm" x="208" y="230"/>
+    <use href="#ei-shaft" x="208" y="230"/>
+    <g stroke="var(--ei-blue)" transform="translate(208 160)">
+      <path fill="var(--ei-blue)" d="M-43 0A43 24.83 0 0 0 13 23.7L116 83V98L13 38.7A43 24.83 0 0 1-43 15Z"/>
+      <path fill="var(--ei-edge)" d="M116 83L146 66V81L116 98Z"/>
+      <path fill="var(--ei-top)" d="M13 23.7A43 24.83 0 1 1 41 7.5L146 66L116 83Z"/>
+      <path fill="var(--ei-blue)" fill-opacity=".25" d="M13 23.7A43 24.83 0 1 1 41 7.5L146 66L116 83Z"/>
+      <ellipse rx="23" ry="13.28" fill="var(--ei-blue)"/>
+      <path d="M-19 7.5Q0-4 19 7.5Q0 19-19 7.5" fill="var(--ei-top)"/>
+    </g>
+    <use href="#ei-shaft" x="208" y="166"/>
+    <use href="#ei-arm" x="208" y="90"/>
+    <use href="#ei-shaft" x="208" y="90"/>
+    <g stroke="var(--ei-pin)" fill="var(--ei-pin)">
+      <path d="M186 29A22 12.7 0 0 0 230 29V41A22 12.7 0 0 1 186 41Z"/>
+      <ellipse cx="208" cy="29" rx="22" ry="12.7" fill="var(--ei-top)"/>
+      <ellipse cx="208" cy="29" rx="22" ry="12.7" fill-opacity=".45"/>
+    </g>
+    <g color="var(--ei-ink)" fill="none">
+      <path d="M64 96H43V71"/>
+      <text x="7" y="42">Tractor<tspan x="7" dy="18">fork</tspan></text>
+    </g>
+    <g color="var(--ei-pin)" stroke="currentColor">
+      <path d="M225 60L255 34H280" fill="none"/>
+      <text x="286" y="39">Pin</text>
+    </g>
+    <g color="var(--ei-blue)" stroke="currentColor" fill="none">
+      <path d="M247 143L278 116H300M308 253L329 282H350"/>
+      <text x="306" y="121">Towing eye</text>
+      <text x="355" y="278">To the<tspan x="355" dy="18">trailer</tspan></text>
+    </g>
+  </g>
+</svg>

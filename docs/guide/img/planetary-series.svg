@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 186" width="460" height="186">
+  <title>One planetary set and two sets in series</title>
+  <desc>The first set reduces twelve turns to three. The second set speeds those three turns up to four, giving a combined ratio of three to one.</desc>
+  <style>
+    .series { font: 15px system-ui, sans-serif; fill: var(--fig-ink, CanvasText); text-anchor: middle }
+    .series .heading { font-weight: 650; text-anchor: start }
+    .series .ratio { font-weight: 700; text-anchor: end }
+    .series .shaft { fill: none; stroke: var(--fig-muted, #75879a); stroke-width: 2 }
+    .series .low { color: var(--fig-blue, #3275ab) }
+    .series .high { color: var(--fig-green, #398657) }
+    .series rect { fill: var(--fig-fill, #edf2f8); stroke: currentColor; stroke-width: 1.6 }
+    .series .gear { fill: currentColor; font-weight: 650 }
+  </style>
+  <g class="series">
+    <g class="heading">
+      <text x="6" y="18">One set</text>
+      <text x="6" y="115">Two sets in series</text>
+    </g>
+    <g class="ratio">
+      <text x="454" y="18">4:1</text>
+      <text x="454" y="115">4:1 × 3:4 = 3:1</text>
+    </g>
+    <path d="M6 94H454" stroke="var(--fig-grid, #ccd5de)"/>
+    <g class="shaft">
+      <path d="M70 55H92m-6 -5 6 5-6 5M181 55H386m-6 -5 6 5-6 5"/>
+      <path d="M70 152H92m-6 -5 6 5-6 5M181 152H275m-6 -5 6 5-6 5M368 152H386m-6 -5 6 5-6 5"/>
+    </g>
+    <text x="36" y="60">12 turns</text>
+    <text x="36" y="157">12 turns</text>
+    <g class="low">
+      <rect x="97" y="31" width="84" height="48" rx="7"/>
+      <rect x="97" y="128" width="84" height="48" rx="7"/>
+      <g class="gear">
+        <text x="139" y="51">Low</text>
+        <text x="139" y="70">4:1</text>
+        <text x="139" y="148">Low</text>
+        <text x="139" y="167">4:1</text>
+      </g>
+    </g>
+    <text x="228" y="143">3 turns</text>
+    <g class="high">
+      <rect x="280" y="128" width="88" height="48" rx="7"/>
+      <g class="gear">
+        <text x="324" y="148">Overdrive</text>
+        <text x="324" y="167">3:4</text>
+      </g>
+    </g>
+    <text x="423" y="60">3 turns</text>
+    <text x="423" y="157">4 turns</text>
+  </g>
+</svg>

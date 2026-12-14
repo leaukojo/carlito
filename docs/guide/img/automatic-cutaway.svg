@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 348" width="620" height="348">
+  <title>Inside a conventional automatic gearbox in low gear</title>
+  <desc>The converter drives the sun through a closed clutch. A brake holds the ring, so the planet carrier turns the output more slowly. Oil pressure applies the clutch and brake.</desc>
+  <style>
+    svg:root:has(.auto-cut) { color-scheme:light dark; background:Canvas }
+    .auto-cut { font:600 17px system-ui,sans-serif; text-anchor:middle; fill:var(--fig-ink,#202831);
+      --ac-line:var(--fig-muted,#566572); --ac-oil:var(--fig-blue,#1464ac) }
+    @media (prefers-color-scheme:dark) {
+      .auto-cut { fill:var(--fig-ink,#eee); --ac-line:var(--fig-muted,#abb9c5); --ac-oil:var(--fig-blue,#86c4ff) }
+    }
+  </style>
+  <defs>
+    <linearGradient id="ac-steel" x2="0" y2="1">
+      <stop stop-color="#8294a6"/><stop offset=".17" stop-color="#cfdae4"/>
+      <stop offset=".33" stop-color="#f3f7fa"/><stop offset=".7" stop-color="#95a6b6"/>
+      <stop offset=".92" stop-color="#64768a"/><stop offset="1" stop-color="#b3c0cb"/>
+    </linearGradient>
+    <linearGradient id="ac-gold" x2="0" y2="1">
+      <stop stop-color="#cc7622"/><stop offset=".25" stop-color="#ffdb8a"/>
+      <stop offset=".52" stop-color="#ffb443"/><stop offset=".89" stop-color="#ce7015"/>
+      <stop offset="1" stop-color="#ffbf55"/>
+    </linearGradient>
+    <linearGradient id="ac-blue" x2="0" y2="1">
+      <stop stop-color="#91d8ff"/><stop offset=".5" stop-color="#389fe5"/><stop offset="1" stop-color="#11578f"/>
+    </linearGradient>
+    <g id="ac-half" stroke="#526579" stroke-width="1.4">
+      <!-- The cut edge of the bell housing and the gearbox case. -->
+      <path fill="url(#ac-steel)" d="M76 -114H93V-108H170Q196 -108 218 -94L238 -83H434L485 -39L520 -22V-10H493L487 -20L430 -72H235L210 -85Q192 -97 170 -97H88V-26H76Z"/>
+      <path fill="url(#ac-steel)" d="M493 -23H522V-10H493ZM476 -31H486V-10H476ZM70 -115H80V-100H70Z"/>
+      <!-- Converter cover and two facing rows of curved vanes. -->
+      <path fill="url(#ac-gold)" stroke="#9e5718" d="M94 0V-51Q94 -91 140 -91H158Q205 -91 205 -49V-21H194V-49Q194 -81 158 -81H140Q104 -81 104 -49V0Z"/>
+      <path fill="#d7e8f1" d="M146 -80C93 -82 93 -16 146 -16ZM153 -80C206 -82 206 -16 153 -16Z"/>
+      <g fill="none" stroke="#68859c" stroke-width="3">
+        <path d="M145 -74Q118 -67 111 -48M145 -63Q121 -55 115 -36M145 -52Q124 -42 123 -27M145 -41Q132 -32 134 -21"/>
+        <path d="M154 -74Q181 -67 188 -48M154 -63Q178 -55 184 -36M154 -52Q175 -42 176 -27M154 -41Q167 -32 165 -21"/>
+      </g>
+      <path fill="url(#ac-gold)" stroke="#9e5718" d="M145 -78H149V-8H128V-14L145 -22ZM151 -81H155V-23L195 -21V-16H170L151 -18Z"/>
+      <!-- Alternating clutch plates connect the input drum and inner hub. -->
+      <path fill="url(#ac-gold)" stroke="#9e5718" d="M225 -8V-54H302V-45H235V-8ZM252 -23H308V-8H252Z"/>
+      <path fill="url(#ac-blue)" stroke="#175a91" d="M236 -44H248V-25H236Z"/>
+      <path fill="url(#ac-steel)" d="M248 -44H254V-24H248ZM260 -45H266V-27H260ZM272 -45H278V-27H272ZM284 -45H290V-27H284ZM296 -45H302V-27H296Z"/>
+      <path fill="#ca762c" stroke="#92511a" d="M254 -41H260V-23H254ZM266 -41H272V-23H266ZM278 -41H284V-23H278ZM290 -41H296V-23H290Z"/>
+      <!-- The brake fixes the ring to the case. The carrier picks up the planet pins. -->
+      <rect x="353" y="-72" width="64" height="12" rx="2" fill="url(#ac-blue)" stroke="#175a91"/>
+      <path fill="#45576b" d="M342 -60H427V-53H342Z"/>
+      <path fill="url(#ac-steel)" d="M354 -56H414V-49H406V-53H398V-49H390V-53H382V-49H374V-53H366V-49H354Z"/>
+      <use href="#ac-gear" x="384" y="-35" fill="url(#ac-steel)"/>
+      <path fill="url(#ac-gold)" stroke="#99521b" d="M369 -40H439V-30H369Z"/>
+    </g>
+    <g id="ac-gear">
+      <rect x="-22" y="-16" width="44" height="32" rx="2"/>
+      <path d="M-21 -11H21M-21 -5H21M-21 2H21M-21 9H21" fill="none" stroke-width="2" opacity=".65"/>
+      <path d="M-21 -9H21M-21 -3H21M-21 4H21M-21 11H21" stroke="#fff" opacity=".5"/>
+    </g>
+  </defs>
+  <g class="auto-cut" stroke-linejoin="round">
+    <g transform="translate(0 166)">
+      <path fill="#8394a9" opacity=".12" d="M83 -104H175L236 -78H431L509 -15V15L431 78H236L175 104H83Z"/>
+      <use href="#ac-half"/>
+      <use href="#ac-half" transform="scale(1 -1)"/>
+      <g fill="url(#ac-gold)" stroke="#99521b" stroke-width="1.4">
+        <rect x="20" y="-10" width="85" height="20" rx="2"/>
+        <rect x="128" y="-9" width="107" height="18" rx="2"/>
+        <rect x="297" y="-9" width="88" height="18" rx="2"/>
+        <use href="#ac-gear" x="384"/>
+        <rect x="429" y="-44" width="14" height="88" rx="3"/>
+        <rect x="443" y="-10" width="141" height="20" rx="2"/>
+        <path d="M584 -18L611 0L584 18Z"/>
+      </g>
+      <path d="M36 -5L43 0L36 5M48 -5L55 0L48 5M547 -5L554 0L547 5M559 -5L566 0L559 5" stroke="#7b4313" stroke-width="2.6" fill="none"/>
+    </g>
+    <g fill="none" stroke="var(--ac-line)" stroke-width="1.4">
+      <path d="M149 34V78M274 34V116M385 34V100M504 56H468L403 125"/>
+    </g>
+    <g fill="var(--ac-line)">
+      <circle cx="149" cy="78" r="3"/><circle cx="274" cy="116" r="3"/>
+      <circle cx="385" cy="100" r="3"/><circle cx="403" cy="125" r="3"/>
+    </g>
+    <text x="149" y="24">Torque converter</text>
+    <text x="274" y="24">Clutch</text>
+    <text x="385" y="24">Brake</text>
+    <text x="525" y="24">Planetary</text><text x="525" y="44">gear set</text>
+    <text x="34" y="141">Engine</text>
+    <text x="566" y="141">Output</text>
+    <g stroke="var(--ac-oil)" fill="none" stroke-width="3" stroke-linecap="round">
+      <path d="M286 284V265H242V207M343 284V265H385V241" stroke-dasharray="5 6"/>
+      <path d="M236 214L242 205L248 214M379 248L385 239L391 248"/>
+      <rect x="250" y="284" width="130" height="40" rx="8" stroke-width="1.7"/>
+    </g>
+    <text x="315" y="310" fill="var(--ac-oil)">Oil valves</text>
+  </g>
+</svg>

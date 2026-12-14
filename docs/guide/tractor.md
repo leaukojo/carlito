@@ -1,3 +1,5 @@
+[AI-GENERATED CONTENT AWAITING HUMAN REVIEW]
+
 # The tractors
 
 <p class="lead">This page introduces farm tractors and shows how one tractor can plough a field,

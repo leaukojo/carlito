@@ -1,3 +1,5 @@
+[AI-GENERATED CONTENT AWAITING HUMAN REVIEW]
+
 # The cars
 
 <p class="lead">This page shows the parts the simulator models in a car, what each one does, and

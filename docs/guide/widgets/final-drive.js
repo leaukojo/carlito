@@ -1,286 +1,219 @@
-// Animated section through a representative rear axle with a 4:1 final drive.
+// Straight bevel gears. The axle runs along X and the prop shaft along Z.
 (function () {
   'use strict';
+  var tau = 2 * Math.PI;
+  var ratio = 4;
+  var pinionTeeth = 10;
 
-  var FINAL_DRIVE = 4;
-  var TURN_OFFSET = 0.34; // Half the rear track divided by the axle midpoint's turn radius
-  var RPM_PER_ANIMATION_TURN = 2400;
-  var CUTAWAY_WIDTH = 600;
-  var CUTAWAY_HEIGHT = 243;
-  var TAU = 2 * Math.PI;
-  var widgetCount = 0;
+  function model() {
+    var vertices = [];
+    var steel = [.53, .65, .76], blue = [.18, .54, .84];
+    var gold = [.98, .61, .19], teal = [.19, .73, .66];
+
+    function face(a, b, c, d, color, input) {
+      var u = b.map((v, i) => v - a[i]);
+      var v = d.map((v, i) => v - a[i]);
+      var n = [u[1]*v[2] - u[2]*v[1], u[2]*v[0] - u[0]*v[2], u[0]*v[1] - u[1]*v[0]];
+      var length = Math.hypot(...n);
+      for (var p of [a, b, c, a, c, d]) {
+        vertices.push(...p, ...n.map(x => x / length), ...color, +input);
+      }
+    }
+
+    // Both positive angles lift the point of contact towards +Y.
+    function point(input, axis, radius, angle) {
+      var y = radius * Math.sin(angle), r = radius * Math.cos(angle);
+      return input ? [-r, y, axis] : [axis, y, r];
+    }
+
+    // Sweep a closed axial profile around the selected shaft.
+    function sweep(input, profile, color, count = 64, offset = 0) {
+      function section(i) {
+        return profile.map(([x, r]) => point(input, x, r, offset + tau * i / count));
+      }
+      var a = section(0);
+      for (var i = 0; i < count; i++) {
+        var b = section(i + 1);
+        for (var j = 0; j < a.length; j++) {
+          var k = (j + 1) % a.length;
+          face(a[j], b[j], b[k], a[k], color, input);
+        }
+        a = b;
+      }
+    }
+
+    // The pitch cones share an apex at the origin. At their outer ends
+    // the pitch radii are 1 and 1/4. Taper each tooth towards the apex.
+    function gear(input, count, color) {
+      var pitch = tau / count;
+      var offset = input ? pitch / 2 : 0;
+      function edge(scale, height) {
+        return input ? [scale * (1 - height / ratio), scale * (1 / ratio + height)]
+          : [scale * (-1 / ratio + height), scale * (1 + height / ratio)];
+      }
+      var root = edge(1, -.041), tip = edge(1, .036);
+      var inner = edge(.74, -.041), innerTip = edge(.74, .036);
+      sweep(input, input ? [root, inner, [.74, .075], [1.02, .075], [1.02, .19]]
+        : [root, inner, [-.225, .55], [-.39, .55], [-.39, .97]], color, count * 2);
+      for (var i = 0; i < count; i++) {
+        function row(base, top) {
+          function at(p, fraction) {
+            return point(input, p[0], p[1], offset + (i + fraction) * pitch);
+          }
+          return [at(base, -.31), at(top, -.15), at(top, .15), at(base, .31)];
+        }
+        var a = row(root, tip), b = row(inner, innerTip);
+        var paint = i === Math.floor(count / 4) ? [1, .96, .82] : color;
+        face(...a, paint, input);
+        face(...b, paint, input);
+        for (var j = 0; j < 3; j++) face(a[j], a[j+1], b[j+1], b[j], paint, input);
+      }
+    }
+    gear(false, pinionTeeth * ratio, gold);
+    gear(true, pinionTeeth, teal);
+    sweep(true, [[.74,.001],[.74,.10],[1.08,.10],[1.08,.13],[1.15,.13],
+      [1.15,.09],[2.45,.09],[2.45,.001]], steel);
+    sweep(false, [[-.64,.08],[-.64,.18],[-.50,.18],[-.39,.59],[-.22,.59],
+      [-.22,.44],[.28,.44],[.52,.27],[.56,.18],[.72,.18],[.72,.08]], steel);
+    for (var side of [-1, 1]) {
+      sweep(false, [[side*.62,.001],[side*.62,.096],[side*2.25,.096],[side*2.25,.001]], blue);
+    }
+    return new Float32Array(vertices);
+  }
+
+  function renderer(gl) {
+    var program = gl.createProgram();
+    function shader(type, source) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, source);
+      gl.compileShader(s);
+      gl.attachShader(program, s);
+    }
+    shader(gl.VERTEX_SHADER, `
+      attribute vec3 position, normal, paint;
+      attribute float pinion;
+      uniform float angle;
+      uniform bool overhead;
+      varying vec3 color;
+      void main() {
+        float t = angle * mix(1.0 / ${ratio}.0, 1.0, pinion);
+        float c = cos(t), s = sin(t);
+        mat3 rotation = pinion > 0.5 ? mat3(c,-s,0, s,c,0, 0,0,1)
+                                    : mat3(1,0,0, 0,c,-s, 0,s,c);
+        vec3 p = rotation * position;
+        vec3 eye = overhead ? vec3(0,1,0) : normalize(vec3(.48,.72,.68));
+        vec3 right = overhead ? vec3(1,0,0) : normalize(cross(vec3(0,1,0), eye));
+        vec3 up = cross(eye, right);
+        vec2 view = vec2(dot(right,p), dot(up,p));
+        vec2 xy = overhead ? view * 96.0 + vec2(0,70) : view * 126.0 + vec2(26,35);
+        gl_Position = vec4(xy / vec2(320,180), -dot(eye,p) / 4.0, 1);
+        vec3 n = rotation * normal;
+        if (dot(n, eye) < 0.0) n = -n;
+        vec3 light = normalize(vec3(.3,1,.55));
+        float shine = pow(max(0.0, dot(n, normalize(eye + light))), 24.0);
+        color = paint * (.48 + .59 * max(0.0, dot(n,light))) + .22 * shine;
+      }`);
+    shader(gl.FRAGMENT_SHADER, `
+      precision mediump float;
+      varying vec3 color;
+      void main() { gl_FragColor = vec4(color, 1); }`);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    gl.enable(gl.DEPTH_TEST);
+    var mesh = model();
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, mesh, gl.STATIC_DRAW);
+    ['position', 'normal', 'paint', 'pinion'].forEach(function (name, i) {
+      var loc = gl.getAttribLocation(program, name);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, i === 3 ? 1 : 3, gl.FLOAT, false, 40, i * 12);
+    });
+    var angle = gl.getUniformLocation(program, 'angle');
+    var overhead = gl.getUniformLocation(program, 'overhead');
+    return function (turns, fromAbove) {
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.uniform1i(overhead, fromAbove);
+      gl.uniform1f(angle, turns * tau);
+      gl.drawArrays(gl.TRIANGLES, 0, mesh.length / 10);
+    };
+  }
 
   function make(root) {
-    var id = 'final-drive-' + ++widgetCount;
     root.innerHTML = `
-      <canvas class="driveline-cutaway-scene" width="${CUTAWAY_WIDTH}" height="${CUTAWAY_HEIGHT}" role="img"
-        aria-label="Schematic cutaway. The pinion drives the ring gear fastened to the carrier.
-          Inside the carrier, two spider gears mesh with the side gears on the left and right half-shafts."></canvas>
-      <div class="driveline-cutaway-speeds">
-        <div><span>Left wheel</span><strong data-wheel-speed="left"></strong><small data-wheel-path="left"></small></div>
-        <div><span>Pinion → carrier</span><strong data-final-drive-speeds></strong><small>${FINAL_DRIVE}:1 final drive</small></div>
-        <div><span>Right wheel</span><strong data-wheel-speed="right"></strong><small data-wheel-path="right"></small></div>
+      <div class="hst-controls">
+        <div role="group" aria-label="Final drive view">
+          <button type="button" aria-pressed="true">Angled</button>
+          <button type="button" aria-pressed="false">From above</button>
+        </div>
+      </div>
+      <div style="position:relative">
+        <canvas width="1280" height="720" style="width:100%;display:block" role="img"
+          aria-label="The drive shaft ends at the green pinion. Its ten teeth mesh with the forty teeth of the orange ring gear on the differential. Blue half-shafts extend to either side."></canvas>
+        <svg viewBox="0 0 640 360" style="position:absolute;inset:0" aria-hidden="true">
+          <g data-view="angled">
+            <path stroke="currentColor" stroke-width="1.6" fill="none"
+              d="M136 144H182L253 208 M113 312H137L188 292
+                 M427 32H401L365 60 M468 109H438L391 150"/>
+            <g fill="currentColor" font-size="23" font-weight="600">
+              <text x="52" y="151">Pinion</text>
+              <text x="29" y="340">Drive shaft</text>
+              <text x="436" y="39">Ring gear</text>
+              <text x="475" y="116">Differential</text>
+            </g>
+          </g>
+          <g data-view="above" style="display:none">
+            <path stroke="currentColor" stroke-width="1.6" fill="none"
+              d="M160 52V110 M480 52V110 M204 163H240L289 136
+                 M404 163H383L338 133 M242 231H273L307 199 M387 289H320"/>
+            <g fill="currentColor" font-size="23" font-weight="600">
+              <text x="160" y="41" text-anchor="middle">Half-shaft</text>
+              <text x="480" y="41" text-anchor="middle">Half-shaft</text>
+              <text x="196" y="170" text-anchor="end">Ring gear</text>
+              <text x="412" y="170">Differential</text>
+              <text x="234" y="238" text-anchor="end">Pinion</text>
+              <text x="395" y="296">Drive shaft</text>
+            </g>
+          </g>
+        </svg>
       </div>
       <div class="w-controls">
-        <label for="${id}-speed">Pinion speed</label>
-        <input id="${id}-speed" type="range" min="0" max="4000" step="100" value="1200">
-        <output for="${id}-speed" aria-live="off"></output>
-      </div>
-      <fieldset class="driveline-picker">
-        <legend>Path</legend>
-        <div class="driveline-options driveline-path">
-          <label><input type="radio" name="${id}-turn" value="1">
-            <span><b aria-hidden="true">↰</b> Left turn</span></label>
-          <label><input type="radio" name="${id}-turn" value="0" checked>
-            <span><b aria-hidden="true">↑</b> Straight</span></label>
-          <label><input type="radio" name="${id}-turn" value="-1">
-            <span><b aria-hidden="true">↱</b> Right turn</span></label>
-        </div>
-      </fieldset>`;
-
+        <span>Pinion <strong></strong></span>
+        <input type="range" aria-label="Pinion turns" min="0" max="${ratio}" step="0.01" value="0">
+        <span>Ring <strong></strong></span>
+      </div>`;
     var canvas = root.querySelector('canvas');
-    var context = canvas.getContext('2d');
-    var paint = context && cutawayPainter(context);
-    var speed = root.querySelector('input[type="range"]');
-    var output = root.querySelector('output');
-    var showSpeeds = cutawayReadout(root);
-    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var phase = { prop: 0, carrier: 0, left: 0, right: 0, spider: 0 };
-    var parts = ['prop', 'carrier', 'left', 'right'];
-    var visible = !('IntersectionObserver' in window);
-    var result, previous, frame = null;
-
+    var gl = canvas.getContext('webgl', { antialias: true });
+    if (!gl) {
+      root.textContent = 'The 3D view needs WebGL. The pinion has 10 teeth and the ring gear has 40.';
+      return;
+    }
+    var draw = renderer(gl);
+    var buttons = root.querySelectorAll('button');
+    var labels = root.querySelectorAll('[data-view]');
+    var fromAbove = false;
+    buttons.forEach(function (button, i) {
+      button.addEventListener('click', function () {
+        fromAbove = i === 1;
+        buttons.forEach(function (item, j) {
+          item.setAttribute('aria-pressed', i === j);
+          labels[j].style.display = i === j ? '' : 'none';
+        });
+        update();
+      });
+    });
+    var slider = root.querySelector('input');
+    var values = root.querySelectorAll('strong');
     function update() {
-      var prop = speed.valueAsNumber;
-      var carrier = prop / FINAL_DRIVE;
-      var turn = Number(root.querySelector('input[name="' + id + '-turn"]:checked').value);
-      result = {
-        prop: prop,
-        carrier: carrier,
-        left: carrier * (1 - turn * TURN_OFFSET),
-        right: carrier * (1 + turn * TURN_OFFSET),
-        turn: turn
-      };
-      output.value = whole(prop) + ' rpm';
-      speed.setAttribute('aria-valuetext', output.value);
-      showSpeeds(result);
+      var turns = slider.valueAsNumber;
+      draw(turns, fromAbove);
+      values[0].textContent = turns.toFixed(2);
+      values[1].textContent = (turns / ratio).toFixed(2);
+      slider.setAttribute('aria-valuetext', turns + ' pinion turns, ' + turns / ratio + ' ring gear turns');
     }
-
-    function draw(now) {
-      frame = null;
-      if (!canvas.isConnected || !visible) return;
-      var elapsed = previous === undefined ? 0 : Math.min((now - previous) / 1000, 0.05);
-      previous = now;
-      var rate = elapsed * (reducedMotion.matches ? 0.25 : 1) * TAU / RPM_PER_ANIMATION_TURN;
-      parts.forEach(function (part) { phase[part] = (phase[part] + result[part] * rate) % TAU; });
-      // Equal illustrative side and spider gears spin at the carrier-relative side speed.
-      phase.spider = (phase.spider + (result.right - result.carrier) * rate) % TAU;
-
-      var cssWidth = canvas.clientWidth;
-      if (cssWidth > 0) {
-        var width = Math.round(cssWidth * Math.min(window.devicePixelRatio || 1, 2));
-        var height = Math.round(width * CUTAWAY_HEIGHT / CUTAWAY_WIDTH);
-        if (canvas.width !== width || canvas.height !== height) {
-          canvas.width = width;
-          canvas.height = height;
-        }
-        context.setTransform(width / CUTAWAY_WIDTH, 0, 0, height / CUTAWAY_HEIGHT, 0, 0);
-        paint(result, phase, cssWidth);
-      }
-      frame = requestAnimationFrame(draw);
-    }
-
-    speed.addEventListener('input', update);
-    root.querySelector('.driveline-picker').addEventListener('change', update);
+    slider.addEventListener('input', update);
+    canvas.addEventListener('webglcontextrestored', function () { draw = renderer(gl); update(); });
     update();
-    if (!paint) return;
-    if (visible) {
-      frame = requestAnimationFrame(draw);
-    } else {
-      var observer = new IntersectionObserver(function (entries) {
-        if (!canvas.isConnected) {
-          observer.disconnect();
-          return;
-        }
-        visible = entries[0].isIntersecting;
-        if (visible && frame === null) {
-          previous = undefined;
-          frame = requestAnimationFrame(draw);
-        }
-      });
-      observer.observe(canvas);
-    }
-  }
-
-  function cutawayReadout(root) {
-    var finalDrive = root.querySelector('[data-final-drive-speeds]');
-    var wheelSpeeds = root.querySelectorAll('[data-wheel-speed]');
-    var wheelPaths = root.querySelectorAll('[data-wheel-path]');
-    return function (result) {
-      finalDrive.textContent = whole(result.prop) + ' → ' + whole(result.carrier) + ' rpm';
-      wheelSpeeds.forEach(function (element) {
-        element.textContent = whole(result[element.dataset.wheelSpeed]) + ' rpm';
-      });
-      wheelPaths.forEach(function (element) {
-        var inside = element.dataset.wheelPath === (result.turn > 0 ? 'left' : 'right');
-        element.textContent = result.turn ? (inside ? 'Inside' : 'Outside') : '';
-        element.dataset.position = result.turn ? (inside ? 'inside' : 'outside') : '';
-      });
-    };
-  }
-
-  function cutawayPainter(ctx) {
-    var metal = '#7698ad';
-    var drive = '#83ddd9';
-    var side = '#ffda8b';
-    var spider = '#b7b0fd';
-
-    // The x-axis runs across the axle. The pinion runs at right angles to it along y.
-    function point(p) {
-      return [293 + 1.7 * p[0] + 0.76 * p[1], 113 - 1.18 * p[2] + 0.52 * p[1] - 0.12 * p[0]];
-    }
-
-    function path(points) {
-      points.forEach(function (p, i) {
-        var xy = point(p);
-        if (i) ctx.lineTo(xy[0], xy[1]);
-        else ctx.moveTo(xy[0], xy[1]);
-      });
-    }
-
-    function line(points, color, width) {
-      ctx.beginPath();
-      path(points);
-      ctx.strokeStyle = color;
-      ctx.lineWidth = width;
-      ctx.stroke();
-    }
-
-    function aroundAxle(x, radius, angle) {
-      return [x, radius * Math.cos(angle), radius * Math.sin(angle)];
-    }
-
-    function arc(at, radius, start, span, steps) {
-      return Array.from({ length: steps + 1 }, function (_, i) {
-        return at(radius, start + span * i / steps);
-      });
-    }
-
-    function gear(at, angle, teeth, radius, color, hole) {
-      var outline = [];
-      for (var tooth = 0; tooth < teeth; tooth++) {
-        var start = angle + tooth * TAU / teeth;
-        outline.push(at(radius - 2.7, start), at(radius, start + 0.18 * TAU / teeth),
-          at(radius, start + 0.62 * TAU / teeth), at(radius - 2.7, start + 0.80 * TAU / teeth));
-      }
-      ctx.beginPath();
-      path(outline);
-      ctx.closePath();
-      if (hole) {
-        path(arc(at, hole, 0, TAU, 40));
-        ctx.closePath();
-      }
-      ctx.fillStyle = '#182a3a';
-      ctx.fill('evenodd');
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-      line([at(hole || radius * 0.24, angle), at(radius - 1, angle)], color, 3.5);
-    }
-
-    function sideGear(sign, angle) {
-      function faceAt(x) { return function (r, a) { return aroundAxle(x * sign, r, a); }; }
-      gear(faceAt(34), angle, 12, 28, side);
-      line([aroundAxle(sign * 34, 24, angle), aroundAxle(sign * 22, 18, angle)], side, 2);
-      gear(faceAt(22), angle, 12, 20, side);
-    }
-
-    function spiderGear(sign, carrier, phase) {
-      var c = Math.cos(carrier), s = Math.sin(carrier);
-      function faceAt(distance) {
-        return function (radius, angle) {
-          var cross = radius * Math.sin(angle);
-          return [radius * Math.cos(angle), distance * sign * c - cross * s, distance * sign * s + cross * c];
-        };
-      }
-      gear(faceAt(27), phase * sign, 12, 22, spider);
-      gear(faceAt(18), phase * sign, 12, 15, spider);
-    }
-
-    function axleArrow(x, angle, color) {
-      function at(radius, a) { return aroundAxle(x, radius, a); }
-      line(arc(at, 21, angle - 1.65, 1.48, 12), color, 3.5);
-      ctx.beginPath();
-      path([at(21, angle + 0.18), at(26, angle - 0.29), at(16, angle - 0.29)]);
-      ctx.closePath();
-      ctx.fillStyle = color;
-      ctx.fill();
-    }
-
-    function label(text, x, y, anchor, font) {
-      var xy = point(anchor);
-      ctx.font = '600 ' + font + 'px system-ui, sans-serif';
-      ctx.textBaseline = 'middle';
-      ctx.textAlign = 'center';
-      var width = ctx.measureText(text).width + 10;
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.lineTo(xy[0], xy[1]);
-      ctx.strokeStyle = '#8aa8bd';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      ctx.fillStyle = '#142737';
-      ctx.fillRect(x - width / 2, y - font / 2 - 3, width, font + 6);
-      ctx.fillStyle = '#e9f4fa';
-      ctx.fillText(text, x, y);
-    }
-
-    return function paint(result, phase, width) {
-      ctx.fillStyle = '#142737';
-      ctx.fillRect(0, 0, CUTAWAY_WIDTH, CUTAWAY_HEIGHT);
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-
-      // The ring gear is fixed to the carrier rails around the open center.
-      function ring(r, a) { return aroundAxle(-42, r, a); }
-      gear(ring, phase.carrier, 48, 60, drive, 47);
-      [0, Math.PI].forEach(function (offset) {
-        var angle = phase.carrier + offset;
-        line([aroundAxle(-42, 47, angle), aroundAxle(41, 36, angle)], metal, 4);
-      });
-      line(arc(function (r, a) { return aroundAxle(41, r, a); }, 36, 0, TAU, 32), metal, 2);
-      line([[-116, 0, 0], [-31, 0, 0]], side, 6);
-      line([[31, 0, 0], [116, 0, 0]], side, 6);
-
-      var pin = phase.carrier;
-      line([aroundAxle(0, 35, pin), aroundAxle(0, 35, pin + Math.PI)], metal, 5);
-      var nearerSpider = Math.cos(pin) >= 0 ? 1 : -1;
-      spiderGear(-nearerSpider, pin, phase.spider);
-      sideGear(-1, phase.left);
-      sideGear(1, phase.right);
-      spiderGear(nearerSpider, pin, phase.spider);
-
-      // The visible pinion face sits under the ring gear's teeth.
-      line([[-44, 22, -53], [-44, 86, -53]], drive, 7);
-      gear(function (r, a) {
-        return [-44 + r * Math.cos(a), 30, -53 + r * Math.sin(a)];
-      }, -phase.prop, 12, 15, drive);
-
-      if (result.carrier > 0) {
-        axleArrow(-115, phase.left, result.turn < 0 ? side : drive);
-        axleArrow(115, phase.right, result.turn > 0 ? side : drive);
-      }
-      var font = Math.max(14, 10 * CUTAWAY_WIDTH / width);
-      label('Ring gear', 91, 28, [-42, -18, 54], font);
-      label('Pinion', 108, 206, [-44, 30, -53], font);
-      label('Spider gears', 350, 25, aroundAxle(0, 24, pin + (nearerSpider < 0 ? Math.PI : 0)), font);
-      label('Carrier', 486, 69, [41, 0, 36], font);
-      label('Side gears', 475, 180, [22, 0, -12], font);
-    };
-  }
-
-  function whole(value) {
-    return Math.round(value).toLocaleString('en');
   }
 
   window.GuideWidgets = window.GuideWidgets || {};

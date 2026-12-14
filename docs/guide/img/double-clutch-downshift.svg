@@ -1,94 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 480" width="420" height="480">
-  <title>Double-clutch downshift from third to second</title>
-  <desc>In third gear drive reaches the wheels. The first press of the clutch pedal lets the driver select neutral. With the clutch pedal up in neutral, a brief press of the accelerator spins up the gearbox input. A second press of the clutch pedal lets the driver select second gear. The driver lets the pedal up to resume drive.</desc>
-  <!-- Original state sequence based on Eaton Fuller driver instructions TRDR-0300, p. 10. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 198" width="376" height="198">
+  <title>Downshift from 3 to 2</title>
+  <desc>Release the clutch pedal in neutral, then tap the accelerator to raise both engine and gearbox input speed from 1,500 to 2,000 RPM.</desc>
+  <!-- Shift sequence from Eaton Fuller TRDR-0300. Speeds are illustrative. -->
   <style>
-    .dbl-title{font:600 15px system-ui,sans-serif;fill:var(--fig-ink,#1c1c1f)}
-    .dbl-text{font:14px system-ui,sans-serif;fill:var(--fig-ink,#1c1c1f)}
-    .dbl-label{font:14px system-ui,sans-serif;fill:var(--fig-muted,#6b6b75)}
-    .dbl-panel{fill:var(--fig-fill,#f3f1ec)}
-    .dbl-body{fill:var(--fig-grid,#dcd9d1);stroke:var(--fig-ink,#1c1c1f);stroke-width:1.5}
-    .dbl-off{fill:none;stroke:var(--fig-muted,#6b6b75);stroke-width:2}
-    .dbl-drive{fill:none;stroke:var(--fig-orange,#c45a12);stroke-width:3}
-    .dbl-revs{fill:none;stroke:var(--fig-blue,#1d5ca8);stroke-width:3}
-    .dbl-tip{fill:var(--fig-orange,#c45a12)}
+    .dc-chart{font:14px system-ui,sans-serif;font-variant-numeric:tabular-nums;fill:var(--fig-ink,#1c1c1f);text-anchor:middle}
+    .dbl-label{text-anchor:start}
+    .dc-title{font-size:16px;font-weight:700}
+    .dc-band{fill:var(--fig-blue,#1d5ca8);fill-opacity:.1}
+    .dbl-path{fill:none;stroke:var(--fig-muted,#6b6b75);stroke-width:1.5}
+    .dc-knobs{fill:var(--fig-blue,#1d5ca8)}
+    .dc-gears{fill:var(--fig-fill,#f3f1ec);font-weight:700}
+    .dc-focus{fill:var(--fig-blue,#1d5ca8);font-weight:650}
+    .dc-press{fill:var(--fig-orange,#c45a12);font-weight:650}
     @media(prefers-color-scheme:dark){
-      .dbl-title,.dbl-text{fill:var(--fig-ink,#e9e7e2)}
-      .dbl-label{fill:var(--fig-muted,#a6a6b0)}
-      .dbl-panel{fill:var(--fig-fill,#22242a)}
-      .dbl-body{fill:var(--fig-grid,#3d414d);stroke:var(--fig-ink,#e9e7e2)}
-      .dbl-off{stroke:var(--fig-muted,#a6a6b0)}
-      .dbl-drive{stroke:var(--fig-orange,#f0a060)}
-      .dbl-revs{stroke:var(--fig-blue,#8ab6ff)}
-      .dbl-tip{fill:var(--fig-orange,#f0a060)}
+      svg:root{background:#18191d}
+      .dc-chart{fill:var(--fig-ink,#e9e7e2)}
+      .dbl-path{stroke:var(--fig-muted,#a6a6b0)}
+      .dc-band,.dc-knobs,.dc-focus{fill:var(--fig-blue,#8ab6ff)}
+      .dc-gears{fill:var(--fig-fill,#22242a)}
+      .dc-press{fill:var(--fig-orange,#f0a060)}
     }
   </style>
-  <defs>
-    <g id="dbl-panel">
-      <rect class="dbl-panel" x="8" y="0" width="404" height="82" rx="8"/>
-      <path class="dbl-off" d="M92 55H135M157 55H214M276 55H355"/>
-      <path class="dbl-body" d="M37 46H49L54 42H85V46H92V64H85L80 70H54L47 65H37Z"/>
-      <path class="dbl-off" d="M63 42V36H77"/>
-      <rect class="dbl-body" x="214" y="41" width="62" height="28" rx="6"/>
-      <circle class="dbl-body" cx="368" cy="55" r="13"/>
-      <circle class="dbl-off" cx="368" cy="55" r="6"/>
+  <g class="dc-chart">
+    <text class="dc-title dbl-label" x="4" y="20">Downshift · 3 → 2</text>
+    <text class="dc-focus" x="370" y="20" style="text-anchor:end">Tap in neutral</text>
+    <rect class="dc-band" x="214" y="29" width="52" height="166" rx="8"/>
+    <path class="dbl-path" d="M136 51H344M165 47l4 4-4 4M217 47l4 4-4 4M269 47l4 4-4 4M321 47l4 4-4 4"/>
+    <g class="dc-knobs">
+      <circle cx="136" cy="51" r="14"/><circle cx="188" cy="51" r="14"/>
+      <circle cx="240" cy="51" r="14"/><circle cx="292" cy="51" r="14"/><circle cx="344" cy="51" r="14"/>
     </g>
-    <rect id="dbl-clutch-plate" class="dbl-body" x="0" y="42" width="5" height="26" rx="1"/>
-    <g id="dbl-clutch-open">
-      <use href="#dbl-clutch-plate" x="135"/><use href="#dbl-clutch-plate" x="152"/>
+    <g class="dbl-label">
+      <text x="4" y="56">Gear</text>
+      <text x="4" y="88">Clutch pedal</text>
+      <text x="4" y="113">Accelerator</text>
+      <text x="4" y="151">Engine RPM</text>
+      <text x="4" y="178">Gearbox RPM</text>
     </g>
-    <g id="dbl-clutch-closed">
-      <path class="dbl-off" d="M135 55H157"/>
-      <use href="#dbl-clutch-plate" x="141"/><use href="#dbl-clutch-plate" x="146"/>
+    <path class="dbl-path" opacity=".35" d="M4 128H372"/>
+    <g class="dc-gears" transform="translate(0 56)">
+      <text x="136">3</text>
+      <text x="188">N</text>
+      <text x="240">N</text>
+      <text x="292">2</text>
+      <text x="344">2</text>
     </g>
-    <g id="dbl-drive-to-wheels">
-      <path class="dbl-drive" d="M92 55H139M153 55H214M276 55H348"/>
-      <path class="dbl-tip" d="M347 50L355 55L347 60Z"/>
+    <g transform="translate(0 88)">
+      <text x="136">Up</text>
+      <text x="188" class="dc-press">Down</text>
+      <text x="240">Up</text>
+      <text x="292" class="dc-press">Down</text>
+      <text x="344">Up</text>
     </g>
-    <path id="dbl-neutral" class="dbl-off" d="M276 55H295M310 55H355M298 49L307 61M307 49L298 61"/>
-  </defs>
-  <g class="dbl-label" text-anchor="middle">
-    <text x="66" y="24">Engine</text>
-    <text x="146" y="24">Clutch</text>
-    <text x="245" y="24">Gearbox</text>
-    <text x="368" y="24">Wheels</text>
-  </g>
-  <g transform="translate(0 34)">
-    <use href="#dbl-panel"/>
-    <use href="#dbl-clutch-closed"/>
-    <use href="#dbl-drive-to-wheels"/>
-    <text class="dbl-title" x="24" y="22">Start in third gear</text>
-    <text class="dbl-text" x="245" y="60" text-anchor="middle">3rd</text>
-  </g>
-  <g transform="translate(0 122)">
-    <use href="#dbl-panel"/>
-    <use href="#dbl-clutch-open"/>
-    <path class="dbl-panel" d="M285 48H315V62H285Z"/>
-    <use href="#dbl-neutral"/>
-    <text class="dbl-title" x="24" y="22">1. Press the clutch pedal and select neutral</text>
-    <text class="dbl-text" x="245" y="60" text-anchor="middle">N</text>
-  </g>
-  <g transform="translate(0 210)">
-    <use href="#dbl-panel"/>
-    <use href="#dbl-clutch-closed"/>
-    <path class="dbl-revs" d="M92 55H141M151 55H214M109 47V38L105 42M109 38L113 42"/>
-    <path class="dbl-panel" d="M285 48H315V62H285Z"/>
-    <use href="#dbl-neutral"/>
-    <text class="dbl-title" x="24" y="22">2. Release the clutch pedal and tap the accelerator</text>
-    <text class="dbl-text" x="245" y="60" text-anchor="middle">N</text>
-    <text class="dbl-label" x="152" y="75" text-anchor="middle">Input speeds up</text>
-  </g>
-  <g transform="translate(0 298)">
-    <use href="#dbl-panel"/>
-    <use href="#dbl-clutch-open"/>
-    <text class="dbl-title" x="24" y="22">3. Press the clutch pedal again and select second</text>
-    <text class="dbl-text" x="245" y="60" text-anchor="middle">2nd</text>
-  </g>
-  <g transform="translate(0 386)">
-    <use href="#dbl-panel"/>
-    <use href="#dbl-clutch-closed"/>
-    <use href="#dbl-drive-to-wheels"/>
-    <text class="dbl-title" x="24" y="22">4. Release the clutch pedal to resume drive</text>
-    <text class="dbl-text" x="245" y="60" text-anchor="middle">2nd</text>
+    <g transform="translate(0 113)">
+      <text x="136">Off</text>
+      <text x="188">Off</text>
+      <text x="240" class="dc-focus">Tap</text>
+      <text x="292">Off</text>
+      <text x="344">Off</text>
+    </g>
+    <g transform="translate(0 151)">
+      <text x="136">1,500</text>
+      <text x="188">1,500</text>
+      <text x="240" class="dc-focus">2,000</text>
+      <text x="292">2,000</text>
+      <text x="344">2,000</text>
+    </g>
+    <g transform="translate(0 178)">
+      <text x="136">1,500</text>
+      <text x="188">1,500</text>
+      <text x="240" class="dc-focus">2,000</text>
+      <text x="292">2,000</text>
+      <text x="344">2,000</text>
+    </g>
   </g>
 </svg>

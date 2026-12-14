@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="220" viewBox="0 0 440 220">
+  <title>A hydraulic remote extending the rod of a double-acting cylinder</title>
+  <desc>The valve sends oil from the pump into the left chamber. The piston moves right, pushing the rod out and sending oil from the right chamber back through the valve to the tank.</desc>
+  <style>
+    .hr { color:var(--fig-ink,#1f2b3c); fill:var(--fig-fill,#edf2f8); stroke:currentColor; stroke-width:2; stroke-linejoin:round }
+    .hr text { font:600 16px system-ui,sans-serif; fill:currentColor; stroke:none }
+    .hr .pressure { color:var(--fig-red,#b3261e) }
+    .hr .return { color:var(--fig-blue,#2d5a86) }
+    .hr .hose { fill:none; stroke-width:6 }
+    .hr .solid { fill:currentColor; stroke:none }
+  </style>
+  <g class="hr">
+    <text x="12" y="86">Pump</text>
+    <text x="12" y="158">Tank</text>
+    <path d="M101 83L80 36" stroke-width="5"/>
+    <circle class="solid" cx="80" cy="36" r="8"/>
+    <rect x="72" y="76" width="58" height="79" rx="6"/>
+    <path d="M101 158v17" stroke-width="1.5"/>
+    <text x="101" y="193" text-anchor="middle">Valve</text>
+    <g class="pressure">
+      <path class="hose" d="M12 99h135q14 0 14-14V65q0-14 14-14h30q14 0 14 14v19"/>
+      <path class="solid" d="M93 89l17 10-17 10zM179 41l17 10-17 10z"/>
+      <text x="133" y="30">Pressure hose</text>
+      <rect x="201" y="84" width="64" height="64" fill="currentColor" fill-opacity=".22" stroke="none"/>
+    </g>
+    <g class="return">
+      <path class="hose" d="M327 148v15q0 14-14 14H175q-14 0-14-14v-16q0-14-14-14H12"/>
+      <path class="solid" d="M109 123l-17 10 17 10zM254 167l-17 10 17 10z"/>
+      <text x="244" y="205" text-anchor="middle">Return hose</text>
+      <rect x="281" y="84" width="66" height="64" fill="currentColor" fill-opacity=".22" stroke="none"/>
+    </g>
+    <path d="M281 107h123v18H281z"/>
+    <circle cx="405" cy="116" r="14"/>
+    <circle cx="405" cy="116" r="5"/>
+    <path d="M350 107V82H198v68h152v-25" fill="none" stroke-width="7"/>
+    <path d="M209 82h20m88 68h20" stroke="var(--fig-fill,#edf2f8)" stroke-width="7"/>
+    <path class="pressure" d="M219 79v8" stroke-width="6"/>
+    <path class="return" d="M327 145v8" stroke-width="6"/>
+    <path class="solid" d="M264 85h18v62h-18z"/>
+    <path d="M273 96V64h14" fill="none" stroke="var(--fig-fill,#edf2f8)" stroke-width="5"/>
+    <path d="M273 96V64h14" fill="none" stroke-width="1.5"/>
+    <text x="291" y="69">Piston</text>
+    <path d="M363 91h50" stroke-width="4"/>
+    <path class="solid" d="M406 82l16 9-16 9z"/>
+    <text x="390" y="155" text-anchor="middle">Rod</text>
+  </g>
+</svg>

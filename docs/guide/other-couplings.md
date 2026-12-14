@@ -1,7 +1,7 @@
 # Other couplings
 
 <p class="lead">This page continues <a href="coupling.md">Clutch and torque converter</a>
-with three alternatives for getting a vehicle moving.</p>
+with three alternatives.</p>
 
 The **wet multi-plate clutch** and the **centrifugal clutch** both use
 [friction](coupling.md#the-friction-clutch). One squeezes a stack of plates together,

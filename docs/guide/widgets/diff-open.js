@@ -1,252 +1,246 @@
-// Open bevel differential in cutaway. Equal illustrative side and spider tooth counts
-// make spider spin on its pin equal to the speed difference of a side gear from the carrier.
+// Open differential cutaway. Equal tooth counts give a 1:1 ratio between
+// spider spin and side gear rotation relative to the carrier.
 (function () {
   'use strict';
-
-  const TEETH = 12;
-  const CARRIER_RPM = 120;
-  const MODES = {
-    straight: {
-      offset: 0,
-      text: 'The ring gear turns the carrier. Its cross-pin carries the spider gears around the axle. Both side gears match the carrier speed, so the spiders stay still on the pin.'
-    },
-    turn: {
-      offset: 30,
-      text: 'As the left wheel slows, the spider gears spin on the pin as the carrier turns. The left side gear slows by exactly as much as the right one speeds up.'
-    },
-    held: {
-      offset: CARRIER_RPM,
-      text: 'With the left side gear held, the spider gears roll against it. The right side gear turns twice as fast as the carrier.'
-    }
-  };
   const TAU = 2 * Math.PI;
-  let nextId = 0;
+  const RPM = 120;
+  const blue = [.17, .54, .89], green = [.12, .74, .56];
+  const steel = [.55, .65, .77], gold = [1, .64, .19], mark = [1, .96, .81];
 
-  function project([x, y, z]) {
-    const depth = z * 0.84 - x * 0.54;
-    return [
-      (226 + x * 0.84 + z * 0.54).toFixed(1),
-      (126 - y * 0.94 + depth * 0.34).toFixed(1)
-    ].join(' ');
-  }
-
-  function line(a, b) {
-    return 'M' + project(a) + 'L' + project(b);
-  }
-
-  function profile(point, phase, count) {
-    const vertices = [];
-    for (let tooth = 0; tooth < count; tooth++) {
-      [[-.5, 0], [-.28, 0], [-.18, 3], [.18, 3], [.28, 0]].forEach(function ([offset, tip]) {
-        vertices.push(project(point(phase + (tooth + offset) * TAU / count, tip)));
-      });
+  // Build each part along X. The shader orients it on the axle or cross-pin.
+  function model() {
+    const data = [];
+    let orientation = 0, spin = 0;
+    function quad(a, b, c, d, color) {
+      const [x, y, z] = b.map((v, i) => v - a[i]);
+      const [u, v, w] = d.map((v, i) => v - a[i]);
+      const normal = [y*w - z*v, z*u - x*w, x*v - y*u];
+      const length = Math.hypot(...normal);
+      const n = normal.map(t => t / length);
+      for (const p of [a, b, c, a, c, d]) data.push(...p, ...n, ...color, orientation, spin);
     }
-    return 'M' + vertices.join('L') + 'Z';
+
+    function point(x, r, a, offset = 0) {
+      return [x, offset + r * Math.cos(a), r * Math.sin(a)];
+    }
+
+    function lathe(profile, color, offset = 0, paint = null) {
+      const row = a => profile.map(([x, r]) => point(x, r, a, offset));
+      let prev = row(0);
+      for (let i = 1; i <= 64; i++) {
+        const next = row(i * TAU / 64);
+        for (let j = 0; j < prev.length; j++) {
+          const k = (j + 1) % prev.length;
+          quad(prev[j], prev[k], next[k], next[j], paint ? paint(i - 1, j) : color);
+        }
+        prev = next;
+      }
+    }
+
+    // Matching 45-degree pitch cones. Offset the spiders by half a tooth
+    // so each tooth enters a space on both facing gears.
+    function bevel(spider) {
+      const color = spider ? green : blue;
+      const pitch = TAU / 16;
+      const markedTooth = 3;
+      lathe([[.51,.44],[1.07,.93],[1.13,.86],[1.13,.17],[.51,.17]], color, 0,
+        (segment, edge) => {
+          // Continue the marked tooth over the rim and across the flat face.
+          const tooth = Math.floor((segment + (spider ? 0 : 2)) / 4);
+          return (edge === 1 || edge === 2) && tooth === markedTooth ? mark : color;
+        });
+      for (let i = 0; i < 16; i++) {
+        const angle = (i + (spider ? .5 : 0)) * pitch;
+        function row(scale) {
+          const at = (h, f) => point(scale * (1 - h), scale * (1 + h), angle + f * pitch);
+          return [at(-.075,-.32), at(.058,-.15), at(.058,.15), at(-.075,.32)];
+        }
+        const outer = row(1), inner = row(.48);
+        const paint = i === markedTooth ? mark : color;
+        quad(...outer, paint);
+        quad(...inner, paint);
+        for (let j = 0; j < 3; j++) quad(outer[j], inner[j], inner[j+1], outer[j+1], paint);
+      }
+    }
+
+    // Exaggerate the clearance so the side gears remain distinct from the carrier.
+    const plate = 1.72, opening = .67, supportEnd = plate + .06;
+    for (const angle of [0, Math.PI]) {
+      orientation = angle;
+      lathe([[plate,opening],[plate,1.38],[plate+.13,1.38],[plate+.17,1.31],[plate+.17,opening]], steel);
+      lathe([[-supportEnd,.001],[-supportEnd,.095],[supportEnd,.095],[supportEnd,.001]], steel, 1.32);
+      spin = 1;
+      lathe([[.51,.001],[.51,.17],[1.18,.17],[1.18,.23],[1.29,.23],
+        [1.29,.16],[3.02,.16],[3.02,.001]], blue, 0, i => i >= 13 && i <= 15 ? mark : blue);
+      bevel(false);
+      orientation += Math.PI / 2;
+      spin = -1;
+      bevel(true);
+      spin = 0;
+    }
+    orientation = Math.PI / 2;
+    lathe([[-1.43,.001],[-1.43,.165],[1.43,.165],[1.43,.001]], gold);
+    return new Float32Array(data);
   }
 
-  function sidePoint(x, radius, angle) {
-    return [x, radius * Math.cos(angle), radius * Math.sin(angle)];
-  }
-
-  function spiderPoint(distance, radius, phase, angle) {
-    const transverse = -radius * Math.sin(angle);
-    return [
-      radius * Math.cos(angle),
-      distance * Math.cos(phase) - transverse * Math.sin(phase),
-      distance * Math.sin(phase) + transverse * Math.cos(phase)
-    ];
-  }
-
-  function gear(id, colour) {
-    return `
-      <g data-gear="${id}" fill="none" stroke="${colour}" stroke-linejoin="round">
-        <path data-rim fill="var(--fig-fill)" stroke-width="1.5"/>
-        <path data-flanks opacity=".62"/>
-        <path data-face fill="${colour}" fill-opacity=".22" stroke-width="1.5"/>
-        <path data-index stroke-width="3.5" stroke-linecap="round"/>
-      </g>`;
+  function renderer(gl) {
+    const program = gl.createProgram();
+    function shader(type, source) {
+      const part = gl.createShader(type);
+      gl.shaderSource(part, source);
+      gl.compileShader(part);
+      gl.attachShader(program, part);
+    }
+    shader(gl.VERTEX_SHADER, `
+      attribute vec3 position, normal, paint;
+      attribute vec2 part;
+      uniform float orbit, relative;
+      varying vec3 color;
+      vec3 rotateX(vec3 p, float a) {
+        float c = cos(a), s = sin(a);
+        return vec3(p.x, c*p.y - s*p.z, s*p.y + c*p.z);
+      }
+      vec3 transformPart(vec3 p) {
+        p = rotateX(p, part.y * relative);
+        float c = cos(part.x), s = sin(part.x);
+        return rotateX(vec3(c*p.x - s*p.y, s*p.x + c*p.y, p.z), orbit);
+      }
+      void main() {
+        vec3 eye = normalize(vec3(.24,.22,1));
+        vec3 right = normalize(cross(vec3(0,1,0), eye));
+        vec3 up = cross(eye, right);
+        vec3 p = transformPart(position);
+        gl_Position = vec4(dot(p,right)/3.35, dot(p,up)/1.78, -dot(p,eye)/4.0, 1);
+        vec3 n = transformPart(normal);
+        if (dot(n,eye) < 0.0) n = -n;
+        vec3 light = normalize(vec3(-.45,.85,.65));
+        float shine = pow(max(0.0, dot(n, normalize(eye + light))), 26.0);
+        color = paint * (.48 + .58 * max(0.0, dot(n,light))) + .23 * shine;
+      }`);
+    shader(gl.FRAGMENT_SHADER, `
+      precision mediump float;
+      varying vec3 color;
+      void main() { gl_FragColor = vec4(color, 1); }`);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    gl.enable(gl.DEPTH_TEST);
+    const mesh = model();
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, mesh, gl.STATIC_DRAW);
+    ['position', 'normal', 'paint', 'part'].forEach((name, i) => {
+      const loc = gl.getAttribLocation(program, name);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, i === 3 ? 2 : 3, gl.FLOAT, false, 44, i * 12);
+    });
+    const orbit = gl.getUniformLocation(program, 'orbit');
+    const relative = gl.getUniformLocation(program, 'relative');
+    return (angle, difference) => {
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.uniform1f(orbit, angle);
+      gl.uniform1f(relative, difference);
+      gl.drawArrays(gl.TRIANGLES, 0, mesh.length / 11);
+    };
   }
 
   function make(root) {
-    const id = 'diff-open-' + (++nextId);
     root.innerHTML = `
-      <svg viewBox="0 0 452 253" role="img" aria-label="Cutaway of an open differential. The input ring gear and carrier carry the spider gears on a cross-pin between two side gears. Each side gear drives a wheel shaft.">
-        <rect width="452" height="253" rx="12" fill="var(--fig-fill)"/>
-        <path d="${line([-137, 0, 0], [137, 0, 0])}" stroke="var(--fig-muted)" stroke-dasharray="3 4"/>
-        <path data-ring fill="var(--fig-blue)" fill-opacity=".12" stroke="var(--fig-blue)" stroke-width="1.5" fill-rule="evenodd"/>
-        <path data-ring-index fill="none" stroke="var(--fig-blue)" stroke-width="4" stroke-linecap="round"/>
-        <path data-carrier fill="none" stroke="var(--fig-blue)" stroke-width="4" stroke-linecap="round" opacity=".68"/>
-        <path d="${line([-132, 0, 0], [-43, 0, 0])}${line([43, 0, 0], [132, 0, 0])}"
-          stroke="var(--fig-orange)" stroke-width="8" stroke-linecap="round"/>
-        <g fill="var(--fig-fill)" stroke="var(--fig-orange)" stroke-width="1.5">
-          <path d="${profile(a => sidePoint(-132, 11, a), 0, 18)}"/>
-          <path d="${profile(a => sidePoint(132, 11, a), 0, 18)}"/>
-          <path data-left-index stroke-width="2.5" stroke-linecap="round"/>
-          <path data-right-index stroke-width="2.5" stroke-linecap="round"/>
-        </g>
-        <g data-gears>
-          ${gear('left', 'var(--fig-orange)')}
-          ${gear('right', 'var(--fig-orange)')}
-          ${gear('spider-a', 'var(--fig-green)')}
-          ${gear('spider-b', 'var(--fig-green)')}
-        </g>
-        <g fill="none" stroke="var(--fig-muted)" stroke-width="1.15">
-          <path d="M111 37L${project(sidePoint(-55, 63, -.5))} M96 173L${project([-111, 0, 0])} M360 88L${project([111, 0, 0])}"/>
-        </g>
-        <g fill="var(--fig-ink)" font-size="16">
-          <text x="19" y="32">Input ring gear</text>
-          <text x="19" y="188">Left wheel shaft</text>
-          <text x="433" y="82" text-anchor="end">Right wheel shaft</text>
-        </g>
-        <g font-size="15" fill="var(--fig-ink)">
-          <circle cx="25" cy="227" r="4" fill="var(--fig-blue)"/>
-          <text x="37" y="232">Carrier &amp; cross-pin</text>
-          <circle cx="213" cy="227" r="4" fill="var(--fig-orange)"/>
-          <text x="225" y="232">Side gears</text>
-          <circle cx="333" cy="227" r="4" fill="var(--fig-green)"/>
-          <text x="345" y="232">Spider gears</text>
-        </g>
-      </svg>
-      <div class="w-controls">
-        <label for="${id}-mode">Driving</label>
-        <select id="${id}-mode">
-          <option value="straight">Straight ahead</option>
-          <option value="turn">Left turn</option>
-          <option value="held">Left wheel held</option>
-        </select>
-        <span></span>
+      <div class="hst-controls diff-modes">
+        <div role="group" aria-label="Driving condition">
+          <button type="button" value="0">Straight ahead</button>
+          <button type="button" value="30">Left turn</button>
+          <button type="button" value="-30">Right turn</button>
+          <button type="button" value="120">Left wheel held</button>
+          <button type="button" value="-120">Right wheel held</button>
+        </div>
       </div>
-      <div class="coupling-controls" style="margin-top: .65rem">
-        <button type="button" data-play>Play rotation</button>
-        <button type="button" data-step>Step rotation</button>
+      <div class="coupling-controls diff-toolbar">
+        <button type="button" data-play>Play</button>
+        <button type="button" data-step>Step</button>
+        <label><input type="checkbox"> Follow carrier</label>
       </div>
-      <div class="w-readout" aria-live="polite">
-        <div data-speeds></div>
-        <div data-result></div>
+      <div class="diff-scene">
+        <canvas width="1340" height="712" role="img"
+          aria-label="Two blue side gears face each other on the half-shafts. Two green spider gears mesh with both of them on a gold pin across the grey carrier."></canvas>
+      </div>
+      <div class="diff-key">
+        <span style="--part:#338ce1">Side gears</span>
+        <span style="--part:#22b78c">Spider gears</span>
+        <span style="--part:#f8a332">Pin</span>
+        <span style="--part:#91a6bf">Carrier</span>
+      </div>
+      <div class="driveline-cutaway-speeds" aria-live="polite">
+        <div><span>Left wheel</span><strong></strong></div>
+        <div><span>Carrier</span><strong>${RPM} rpm</strong></div>
+        <div><span>Right wheel</span><strong></strong></div>
       </div>`;
-    const svg = root.querySelector('svg');
-    const control = root.querySelector('select');
+    const canvas = root.querySelector('canvas');
+    const modes = root.querySelectorAll('.diff-modes button');
+    const follow = root.querySelector('input[type="checkbox"]');
     const play = root.querySelector('[data-play]');
-    const layer = svg.querySelector('[data-gears]');
-    const gears = Array.from(layer.children, function (group) {
-      return {
-        group,
-        rim: group.querySelector('[data-rim]'),
-        face: group.querySelector('[data-face]'),
-        flanks: group.querySelector('[data-flanks]'),
-        index: group.querySelector('[data-index]')
-      };
-    });
-    const ring = svg.querySelector('[data-ring]');
-    const ringIndex = svg.querySelector('[data-ring-index]');
-    const casePath = svg.querySelector('[data-carrier]');
-    const leftIndex = svg.querySelector('[data-left-index]');
-    const rightIndex = svg.querySelector('[data-right-index]');
-    const speeds = root.querySelector('[data-speeds]');
-    const result = root.querySelector('[data-result]');
-    let mode = MODES.straight;
-    let carrier = 0;
-    let relative = 0;
-    let visible = !('IntersectionObserver' in window);
-    let playing = false;
-    let frame = null;
-    let lastTime = 0;
-
-    function drawGear(part, point, phase) {
-      part.rim.setAttribute('d', profile((a, t) => point(39, 39 + t, a), phase, TEETH));
-      part.face.setAttribute('d', profile((a, t) => point(22, 22 + t, a), phase, TEETH));
-      const edges = [];
-      for (let tooth = 0; tooth < TEETH; tooth++) {
-        const a = phase + tooth * TAU / TEETH;
-        edges.push(line(point(39, 42, a), point(22, 25, a)));
-      }
-      part.flanks.setAttribute('d', edges.join(''));
-      part.index.setAttribute('d', line(point(39, 42, phase), point(22, 25, phase)));
+    const speeds = root.querySelectorAll('strong');
+    let angle = 0, relative = 0, offset = 0;
+    let playing = false, visible = true, frame = null, previous;
+    const gl = canvas.getContext('webgl', { antialias: true });
+    if (!gl) {
+      root.querySelector('.diff-toolbar').remove();
+      root.querySelector('.diff-scene').remove();
+      root.querySelector('.diff-key').remove();
     }
-
+    let render = gl && renderer(gl);
     function draw() {
-      const shell = (angle, radius) => sidePoint(-55, radius, angle);
-      ring.setAttribute('d', profile((a, t) => shell(a, 64 + t), carrier, 36) +
-        profile(a => shell(a, 55), 0, 18));
-      ringIndex.setAttribute('d', line(shell(carrier, 55), shell(carrier, 66)));
-      const pin = a => sidePoint(0, 61, a);
-      const brackets = [carrier, carrier + Math.PI].map(function (a) {
-        return line(shell(a, 61), sidePoint(55, 61, a));
-      });
-      casePath.setAttribute('d', brackets.join('') + line(pin(carrier), pin(carrier + Math.PI)));
-
-      const left = carrier - relative;
-      const right = carrier + relative;
-      drawGear(gears[0], (d, r, a) => sidePoint(-d, r, a), left);
-      drawGear(gears[1], sidePoint, right);
-      leftIndex.setAttribute('d', line([-132, 0, 0], sidePoint(-132, 8, left)));
-      rightIndex.setAttribute('d', line([132, 0, 0], sidePoint(132, 8, right)));
-      for (let i = 0; i < 2; i++) {
-        const orbit = carrier + i * Math.PI;
-        drawGear(gears[2 + i], (d, r, a) => spiderPoint(d, r, orbit, a), Math.PI / TEETH - relative);
-      }
-      // Put the far spider behind the side gears and the near spider in front.
-      const nearIndex = (Math.sin(carrier) * .84 * .94 + Math.cos(carrier) * .34) > 0 ? 2 : 3;
-      const far = gears[nearIndex === 2 ? 3 : 2].group;
-      const near = gears[nearIndex].group;
-      if (layer.firstElementChild !== far) layer.prepend(far);
-      if (layer.lastElementChild !== near) layer.appendChild(near);
+      if (render) render(follow.checked ? 0 : angle, relative);
     }
-
-    function advance(angle) {
-      carrier = (carrier + angle) % TAU;
-      relative = (relative + angle * mode.offset / CARRIER_RPM) % TAU;
+    function advance(delta) {
+      angle = (angle + delta) % TAU;
+      relative = (relative + delta * offset / RPM) % TAU;
       draw();
     }
-
     function tick(now) {
       frame = null;
       if (!root.isConnected) return;
-      // Slow the drawing down so the motion is easy to follow.
-      advance(Math.min((now - lastTime) / 1000, .05) * TAU / 5);
-      lastTime = now;
+      // Slow motion, one carrier revolution every eight seconds.
+      advance(Math.min(now - previous, 50) * TAU / 8000);
+      previous = now;
       frame = requestAnimationFrame(tick);
     }
-
-    function syncAnimation() {
+    function sync() {
       if (playing && visible && frame === null) {
-        lastTime = performance.now();
+        previous = performance.now();
         frame = requestAnimationFrame(tick);
       } else if ((!playing || !visible) && frame !== null) {
         cancelAnimationFrame(frame);
         frame = null;
       }
     }
-
-    function selectMode() {
-      mode = MODES[control.value];
-      speeds.textContent = 'Left ' + (CARRIER_RPM - mode.offset) + ' rpm · Carrier ' + CARRIER_RPM +
-        ' rpm · Right ' + (CARRIER_RPM + mode.offset) + ' rpm';
-      result.textContent = mode.text;
+    function selectMode(button) {
+      modes.forEach(item => item.setAttribute('aria-pressed', item === button));
+      offset = Number(button.value);
+      speeds[0].textContent = RPM - offset + ' rpm';
+      speeds[2].textContent = RPM + offset + ' rpm';
+      draw();
     }
-
-    play.addEventListener('click', function () {
+    play.addEventListener('click', () => {
       playing = !playing;
-      play.textContent = playing ? 'Pause rotation' : 'Play rotation';
-      syncAnimation();
+      play.textContent = playing ? 'Pause' : 'Play';
+      sync();
     });
-    root.querySelector('[data-step]').addEventListener('click', function () {
-      advance(Math.PI / 6);
+    root.querySelector('[data-step]')?.addEventListener('click', () => {
+      if (playing) play.click();
+      advance(TAU / 24);
     });
-    control.addEventListener('change', selectMode);
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(function ([entry]) {
-        if (!root.isConnected) {
-          observer.disconnect();
-          return;
-        }
+    follow.addEventListener('change', draw);
+    modes.forEach(button => button.addEventListener('click', () => selectMode(button)));
+    canvas.addEventListener('webglcontextrestored', () => { render = renderer(gl); draw(); });
+    if (gl && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!root.isConnected) observer.disconnect();
         visible = entry.isIntersecting;
-        syncAnimation();
+        sync();
       });
-      observer.observe(svg);
+      observer.observe(canvas);
     }
-    selectMode();
-    draw();
+    selectMode(modes[0]);
   }
 
   window.GuideWidgets = window.GuideWidgets || {};

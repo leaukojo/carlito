@@ -1,9 +1,6 @@
-[AI-GENERATED CONTENT AWAITING HUMAN REVIEW]
-
 # Kinds of gearbox
 
-<p class="lead">This page explains how stepped gearboxes, belt CVTs and hydrostatic drives
-change the speed and torque that reach the wheels.</p>
+<p class="lead">This page continues <a href="gearbox.md">Gearbox and shifting</a> and explains how gearboxes work.</p>
 
 <div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="An automatic with a torque converter; the two racing cars a sequential gearbox">Car</span>
@@ -11,187 +8,394 @@ change the speed and torque that reach the wheels.</p>
 <span class="badge yes" title="A powershift on one tractor; a power-split CVT on the other">Tractor</span>
 </div>
 
-A stepped gearbox uses a large [gear ratio](gearbox.md) to pull away in first and a smaller one
-to cruise in top gear. In between, the old gear has to let go while the new one takes over. Some
-gearboxes briefly interrupt the drive. Others can keep the wheels pulling through the change.
+## Manual gearbox
 
-## Inside a gearbox: shafts, gears and collars
+A gearbox typically has two [shafts](mechanical-basics.md#rotational-speed) and many pairs of gears that stay meshed **all the time**.
 
-<figure>
-<img src="img/tractor-cutaway.jpg" alt="Side view of a cutaway John Deere tractor, with the cab above the exposed gears beneath the driver's seat.">
-<figcaption>A cutaway John Deere 3350 tractor: the gears are visible beneath the driver's seat. Photo: Kozuch, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:John_Deere_3350_tractor_cut_cabin.JPG">Wikimedia Commons</a>.</figcaption>
+<figure class="gearbox-pairs">
+<img src="img/gearbox-pairs.png" width="1500" height="1020" alt="Two pairs of helical gears mesh across parallel shafts. On the left, a small gear drives a much larger one. On the right, the gears are closer in size.">
 </figure>
 
-A simple gearbox has two [shafts](mechanical-basics.md#rotational-speed), one turned by the engine and one
-that turns the wheels. Each gear pair has one gear on each shaft, and every pair stays meshed all
-the time.
+<details><summary>Why are the gear teeth slanted?</summary>
 
-The gears on the engine's shaft are fixed to it. On the wheel shaft, each gear sits on a bearing
-and can spin freely around the shaft. Between two gears sits a collar that turns with the shaft
+Look at the teeth on the gears. On a **spur gear**, they run parallel
+to the shaft. On a **helical gear**, like the ones in the illustration above, they wrap around
+at an angle.
+
+That angle lets each pair of teeth touch at one end first. As the gears turn, contact
+spreads across the tooth, so the pair takes up the load gradually. This makes the gearbox
+run more smoothly and quietly.
+
+For simplicity, we will often use spur gears in our illustrations.
+
+</details>
+
+Whenever the input shaft turns, **all gears spin**, even in neutral. The gears fixed
+to the input shaft turn together. The gears on the output shaft spin at different speeds
+because each pair has a different [ratio](mechanical-basics.md#gears-and-gear-ratios). Each sits on a bearing so it can spin freely around
+the shaft.
+
+Between the two gears on the output shaft sits a collar that turns with the shaft
 and can slide along it. Its stubby teeth, called dogs, make a
 [dog clutch](glossary.md#dog-clutch). Slide the collar towards a gear and the dogs fit into
-matching pockets, locking the gear to the shaft. Drive now goes through that pair while the
-other pairs keep spinning freely.
+matching pockets, locking the gear to the shaft. The output shaft now turns at the speed of
+the selected gear. The other gear keeps spinning at its own speed.
 
-- **Neutral.** Neither gear is locked to the wheel shaft. With the clutch engaged, the engine
-  keeps turning both gear pairs while the wheel shaft can turn independently.
-- **Reverse** uses a third small gear, the idler, between a pair. Two meshed gears turn opposite
-  ways, so with three gears in a row the last turns the same way as the first. That reverses the
-  wheels' shaft compared with a forward gear.
+<div class="figure-row dog-views">
+<figure>
+<a class="image-link" href="img/dog-clutch-free.png" target="_blank" rel="noopener">
+<svg class="figure-svg" viewBox="0 -80 1000 750" role="img" aria-label="The blue collar sits to the left on a splined hub. Its dogs face the pockets in the side of the helical gear across a gap.">
+  <image href="img/dog-clutch-free.png" width="1000" height="610"/>
+  <path id="dog-free-lines" d="M162 0V70L264 203 M439 0V75L462 240 M844 0V60L782 134 M532 588V540L663 398"/>
+  <use href="#dog-free-lines"/>
+  <text x="162" y="-24">Collar</text>
+  <text x="439" y="-24">Dogs</text>
+  <text x="844" y="-24">Gear</text>
+  <text x="532" y="640">Pocket</text>
+</svg>
+</a>
+<figcaption><strong>Disengaged.</strong> The gear spins freely on its bearing.</figcaption>
+</figure>
+<figure>
+<a class="image-link" href="img/dog-clutch-locked.png" target="_blank" rel="noopener">
+<svg class="figure-svg" viewBox="0 -80 1000 750" role="img" aria-label="The blue collar has slid right along the splined hub. Its dogs now fit into the gear's pockets, locking the gear to the output shaft.">
+  <image href="img/dog-clutch-locked.png" width="1000" height="610"/>
+  <path id="dog-locked-lines" d="M222 0V96L332 250 M746 0V62L664 214 M179 588V503L135 366 M623 588V540L557 412"/>
+  <use href="#dog-locked-lines"/>
+  <text x="222" y="-24">Splined hub</text>
+  <text x="746" y="-24">Dogs engaged</text>
+  <text x="179" y="640">Output shaft</text>
+  <text x="623" y="640">Collar</text>
+</svg>
+</a>
+<figcaption><strong>Engaged.</strong> The gear and shaft spin together.</figcaption>
+</figure>
+</div>
 
-![Two cutaways of the same dog clutch. The separated collar leaves the gear free on its bearing. Sliding the collar right fits the blue dogs into the gear and opens an orange drive path through the hub to the shaft.](img/dog-clutch.svg "A sliding dog clutch locks a loose gear to the shaft.")
-
-Slide the blue collar between first, neutral and second. The dashed wheel-side gears spin on
-their bearings. The orange line traces the drive when the collar locks a gear to the shaft.
+## Selecting a gear
 
 <div class="widget" data-widget="manual-gearbox"></div>
 
-<div class="widget-limits" hidden>
+## More than two gear pairs
 
-The engine turns at a steady speed, and the wheel shaft is shown stopped in neutral. A car
-already rolling in neutral still turns the wheel shaft. The diagram skips the clutch pedal
-and the time it takes the synchroniser to match speeds.
+This illustration shows how the same principle applies to a gearbox with 6 positions.
 
-</div>
+<div class="widget" data-widget="manual-gearbox" data-gears="6"></div>
 
-## The manual gearbox
+## Reverse gear
 
-<figure>
-<img src="img/gearbox-cutaway-manual.jpg" alt="A manual car gearbox cut open, showing pairs of gears of different sizes stacked along parallel shafts">
-<figcaption>A cutaway Porsche manual gearbox. Photo by BerndB, brightened on <a href="https://commons.wikimedia.org/wiki/File:Porsche-gearbox-cutaway.jpg">Wikimedia Commons</a> by Geek3, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
-</figure>
+In a forward gear, the input and output gears mesh directly and turn in opposite directions.
+In reverse, an **idler gear** between them makes the output turn the same way as the input.
 
-In a [manual gearbox](glossary.md#manual-gearbox), the driver slides the collars by hand, with a
-gear lever. Changing gear takes three movements.
+<div class="widget" data-widget="manual-gearbox" data-mode="reverse"></div>
+
+<span id="the-manual-gearbox"></span>
+
+## From the gear lever to the collar
+
+In a [manual gearbox](glossary.md#manual-gearbox), moving the gear lever sideways
+in neutral selects a **selector rail**. Moving the lever forwards or backwards
+slides that rail along its axis.
+
+Each rail carries a **shift fork** that fits into a groove around a collar.
+As the rail slides, the fork moves the collar along the shaft. In some five-speed
+gearboxes, the same fork moves the collar one way to engage fifth and the other
+way to engage reverse. In the middle position, the collar engages neither gear.
+
+<div class="widget" data-widget="shift-linkage"></div>
+
+Changing gear takes three movements.
 
 1. Press the clutch pedal to open the [clutch](glossary.md#clutch) and disconnect the engine
    from the gearbox.
 2. Move the lever to disengage the old gear and slide a collar towards the new gear.
-3. Let the clutch pedal up smoothly so the engine takes up the drive.
+3. Let the clutch pedal up smoothly so the engine takes up the drive. If you accidentally
+   select too low a gear, the wheels can spin the engine past its
+   [redline](engine.md#limits-the-rev-limiter-and-the-speed-governor) as the clutch engages.
+   Drivers call this a **money shift** because the damage can be expensive to repair.
+   <span class="sources">[Road & Track on a money shift](https://www.roadandtrack.com/news/a71792993/ferrari-12-cilindri-manual/) · [How a downshift can damage an engine](https://www.roadandtrack.com/car-culture/a35784551/let-this-gr-yariss-blown-engine-be-a-warning-about-the-danger-of-the-overrev/)</span>
 
-As the collar approaches the new gear, the two are usually turning at different speeds. A
-[synchroniser](glossary.md#synchroniser) uses friction to match them. The sliding sleeve pushes
-a blocker ring against a cone on the gear. The ring stops the sleeve while the cone is slipping.
-Once the speeds match, the ring's teeth line up and the sleeve can slide past them into the
-gear's dog teeth.
-<span class="sources">[Manual Drive Trains and Axles](https://www.g-wonlinetextbooks.com/manual-drive-trains-and-axles-2021/175)</span>
+<details><summary>What prevents an accidental gear change?</summary>
 
-![Three cutaways show the blue synchroniser sleeve approaching the green blocker ring, the ring pressing on the cone while it blocks the sleeve, and the sleeve sliding past the ring into the gear dog teeth once the speeds match.](img/gearbox-synchroniser.svg "The synchroniser matches speeds before the dogs engage.")
+- A **[detent](glossary.md#detent)** holds a selector rail in position. A spring pushes
+  a ball into a notch in the rail, producing the click you feel through the lever.
+- A **rail interlock** prevents two gears from engaging at once. When one rail moves
+  out of neutral, the interlock holds the others in neutral.
 
-<details><summary>Double clutching, for gearboxes without synchronisers</summary>
+<span class="sources">[T-5 detent assembly](https://charm.li/GMC/1989/S15%2FT15%202WD%20P%2FU%20V6-262%204.3L/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul/Assemble/Warner%20T-5%20%2877MM%29%205%20Speed/) · [Selector rail interlock](https://www.govinfo.gov/content/pkg/GOVPUB-W-6dfc6e0375832e323235f7e009fd2f76/pdf/GOVPUB-W-6dfc6e0375832e323235f7e009fd2f76.pdf#page=41)</span>
 
-Some truck gearboxes leave speed matching to the driver. Double clutching works on upshifts and
-downshifts. In both cases, the first press of the clutch pedal lets the driver select neutral.
-Letting the pedal up in neutral reconnects the engine to the gearbox input. The driver lets both
-slow down for an upshift or briefly presses the accelerator to speed them up for a downshift.
-The second press of the clutch pedal lets the driver select the new gear once the speeds match.
-<span class="sources">[Eaton Fuller driver instructions](https://www.eaton.com/content/dam/eaton/products/transmissions/vehicle-transmissions/driver-instructions/eaton-fuller-transmission-trdr-0300-driver-instructions-en-us.pdf#page=14)</span>
+**Can reverse engage while the car is moving forwards?**
 
-![Five states in a downshift from third to second. The engine drives in third. The first clutch pedal press opens the clutch for neutral. The driver releases the pedal and taps the accelerator in neutral to speed up the gearbox input. The second pedal press opens the clutch while the driver selects second. The driver releases the pedal and drive resumes.](img/double-clutch-downshift.svg "A double-clutch downshift from third to second.")
+Yes. The protections vary by gearbox. A mechanical lockout at the lever
+requires a deliberate movement to select reverse. It works the same way at any speed.
+
+- **Lift-up ring.** A tab blocks the lever from entering the reverse slot. Lifting
+  the ring under the knob raises the tab above the stop.
+- **Push-down lever.** On some cars, pressing the whole lever down clears the stop.
+- **Lockout cam.** On some five-speeds with R below fifth, a cam blocks a straight
+  pull from fifth into reverse. Moving the lever sideways in neutral and back into
+  the 5–R slot pushes the cam aside.
+
+<span class="sources">[Ford, lift-up ring](https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G2143626&Uid=G2143616&variantid=9196&languageCode=en&countryCode=USA) · [Mazda, push-down lever](https://owners-manual.mazda.com/gen/en/cx-3/cx-3_8ga8ee17f.pdf#page=168) · [Mazda, cam mechanism](https://foxed.ca/rx7manual/2003mazdarx8/esicont/en/srvc/html/BHE051117570T02.html)</span>
+
+![With the ring down, a tab on the lever meets a fixed stop. Lifting the ring raises the tab so it can pass over the stop towards reverse.](img/reverse-lockout.svg "A lift-up reverse lockout, seen from the side.")
+
+A **speed-sensitive lockout** can block reverse even after the lever clears a
+mechanical stop. On the 2007 Honda Civic Si, an electric actuator blocks reverse
+at 20 km/h or more and releases the block at 15 km/h or less. That leaves a range
+of speeds where the car is still moving and the driver can select reverse.
+<span class="sources">[Civic Si, reverse lockout operation](https://charm.li/Honda/2007/Civic%20Si%20L4-2.0L/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Gear%20Lockout/Description%20and%20Operation/)</span>
 
 </details>
 
-Opening the clutch interrupts drive to the wheels. Even a brief interruption lets a vehicle lose
-speed on a steep hill or a tractor slow down when pulling a plough.
+## Synchronising speeds
+
+When changing gears, the selected gear and the shaft to which it must be locked are generally rotating at different speeds. Attempting to connect them directly would cause their engagement teeth to collide, producing a grinding noise and potentially damaging the components. At this point, the clutch has already been disengaged, disconnecting the input shaft from the engine. This reduces the [rotational inertia](glossary.md#inertia) that the [synchroniser](glossary.md#synchroniser) (also called a synchromesh unit) must overcome, making it easier to adjust the rotational speeds.
+
+As the driver selects a gear, the synchroniser sleeve slides towards the selected gear. The sleeve rotates together with the shaft but is free to slide along it. As it moves, small components called struts push the synchroniser ring against a cone-shaped friction surface on the gear.
+
+The [friction](mechanical-basics.md#friction) between the synchroniser ring and the gear's cone-shaped surface gradually eliminates the difference in [rotational speed](mechanical-basics.md#rotational-speed) between the gear and the shaft. Depending on the gear change, this involves accelerating or slowing down rotating components inside the gearbox. During this process, the synchroniser ring temporarily prevents the sleeve from moving further, avoiding premature engagement.
+
+Once the gear and the shaft are rotating at the same speed, the synchroniser ring no longer blocks the sleeve. The sleeve can then slide further and engage with the small engagement teeth on the gear, mechanically locking it to the shaft. The gear change is now complete, and the clutch can be re-engaged to resume the transmission of [power](glossary.md#power) from the engine.
+
+The widget below lets you visualise this process.
+
+<span id="blocker-ring"></span>
+
+<div class="widget" data-widget="synchroniser"></div>
+
+Synchronisers are found in almost all modern manual passenger car gearboxes, typically on every forward gear. [Reverse gear](#reverse-gear), however, is not always synchronised, which is one reason why the vehicle should be completely stationary before selecting it. Some older vehicles, heavy-duty trucks and specialised racing gearboxes use non-synchronised transmissions.
+In these gearboxes, the driver may need to match rotational speeds manually by adjusting the engine speed and using a technique called [double-clutching](#double-clutching).
+In a racing car, the [dogs](glossary.md#dog-clutch) can engage faster because the
+driver does not need to wait for a synchroniser to match speeds. In a heavy truck, leaving out
+the rings and cones saves space. On Volvo’s [I-Shift](#the-automated-manual), the computer matches
+speeds for the driver.
+<span class="sources">[Pfitzner on racing gearboxes](https://www.ppgearbox.com/h-pattern-gearsets) · [Volvo Trucks on I-Shift](https://www.volvotrucks.in/content/volvo-trucks/india/en-in/trucks/features/i-shift)</span>
+
+<details><summary>Still views of the parts and tooth contact</summary>
+
+These simplified views omit the struts. The white mark follows a sleeve tooth
+and the black mark follows a ring tooth in the end views.
+
+![Sleeve, splined hub, brass blocker ring and gear with its cone and dogs, from left to right.](img/synchroniser-exploded.png)
+
+![Cutaway of the sleeve over the hub and the ring on the cone.](img/synchroniser-section.png)
+
+<div class="syn-stills">
+<svg viewBox="0 0 680 680" role="img" aria-label="Blocked. A brass tooth obstructs the marked blue tooth.">
+  <g id="syn-sleeve"><image href="img/synchro-sleeve.png" width="680" height="680"/><path d="M340 38V118" stroke="white" stroke-width="9"/></g>
+  <g id="syn-brass" transform="rotate(2 340 340)"><image href="img/synchro-blocker.png" width="680" height="680"/><path d="M340 104V167" stroke="#40260c" stroke-width="10"/></g>
+</svg>
+<svg viewBox="0 0 680 680" role="img" aria-label="Aligned. A gap now faces the marked blue tooth.">
+  <use href="#syn-sleeve"/>
+  <use href="#syn-brass" transform="rotate(7 340 340)"/>
+</svg>
+</div>
+
+![From above, the blue sleeve tooth meets a brass tooth, passes through the gap and engages the steel dogs. Here the dogs are already lined up.](img/synchroniser-teeth.svg)
+
+</details>
+
+<details><summary>What happens if you move the lever without pressing the clutch pedal?</summary>
+
+In a conventional manual car, moving the gear lever without pressing the clutch pedal can have
+several consequences:
+
+- **Disengaging the current gear:** The engagement teeth may be under load due to the torque
+  transmitted by the engine, making it difficult to move the lever into neutral.
+- **Engaging another gear:** The synchroniser must overcome the rotational inertia of both the
+  gearbox components and the engine. It may also have to work against the torque produced by the
+  engine.
+- **Forcing the gear lever:** The resulting friction can generate excessive heat on the
+  synchroniser's relatively small friction surface, causing accelerated wear or permanent
+  damage. Forced engagement may also damage the engagement teeth.
+- **Matching rotational speeds correctly:** If the driver accurately adjusts the engine speed,
+  it is possible to change gears smoothly without disengaging the clutch. This technique is
+  called clutchless shifting.
+
+The clutch therefore serves two important purposes during a gear change: removing the
+transmitted torque to facilitate disengagement and disconnecting the engine's rotational inertia
+to facilitate synchronisation.
+
+<span class="sources">[Honda, shifting a manual](https://techinfo.honda.com/rjanisis/pubs/OM/AH/AAC0606OM/enu/AC0606OM.PDF#page=171) · [Saturn, clutch release and gear clash](https://charm.li/Saturn/2006/ION%20L4-2.2L%20VIN%20F/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Testing%20and%20Inspection/Symptom%20Related%20Diagnostic%20Procedures/Diagnosis%20By%20Symptom/Transmission%20Gear%20Clash%20When%20Shifting%20Gears/MU3%20-%20Manual%20Transaxle/)</span>
+
+</details>
+
+<details id="double-clutching"><summary>Double-clutching, for gearboxes without synchronisers</summary>
+
+Some truck gearboxes leave speed matching to the driver. Double-clutching works on upshifts and
+downshifts. In both cases, the first press of the clutch pedal lets the driver select neutral.
+Letting the pedal up in neutral reconnects the engine to the gearbox input shaft.
+For an upshift, the driver lets both slow down. For a downshift, the driver waits until
+the clutch reconnects so a tap on the accelerator speeds up the input shaft too.
+The second press of the clutch pedal lets the driver select the new gear once the speeds match.
+<span class="sources">[Eaton Fuller driver instructions](https://www.eaton.com/content/dam/eaton/products/transmissions/vehicle-transmissions/driver-instructions/eaton-fuller-transmission-trdr-0300-driver-instructions-en-us.pdf#page=14)</span>
+
+<figure class="double-clutch">
+<div class="double-clutch-steps">
+<img src="img/double-clutch-downshift.svg" alt="Third to second. Press the clutch to select neutral. Release the pedal, then tap the accelerator to raise engine and gearbox input speed from 1,500 to 2,000 RPM. Press the clutch again, select second and release it.">
+<img src="img/double-clutch-upshift.svg" alt="Second to third. Press the clutch to select neutral. Release it and wait for engine and gearbox input speed to fall from 2,000 to 1,500 RPM. Press the clutch again, select third and release it.">
+</div>
+<figcaption>Read each shift from left to right. Gearbox RPM is the speed of the input shaft. These examples assume steady road speed and ignore small RPM changes while the clutch pedal is down.</figcaption>
+</figure>
+
+</details>
 
 ## The automated manual
 
-An [automated manual](glossary.md#amt), or AMT, has the same insides as a manual gearbox: shafts,
-gear pairs, collars and one clutch. Motors or air cylinders do the work of the driver's hand and
-foot, and a computer decides when to change.
+An [automated manual transmission](glossary.md#amt) (AMT) is essentially a conventional
+[manual gearbox](glossary.md#manual-gearbox) in which clutch operation and gear selection
+are performed automatically. Its internal mechanical components are largely the same as
+those of a manual transmission, but electric, hydraulic or pneumatic actuators replace
+the driver's operation of the clutch pedal and gear lever. As a result, the driver
+generally has only **two pedals**: the accelerator and the brake.
 
-AMTs are common on semi trucks, often with twelve gears. During a shift, the computer reduces
-engine torque, takes the gearbox out of the old gear and matches speeds for the new one. The
-truck briefly stops pulling while the gearbox changes over. The computer also works the clutch
-when the truck pulls away from rest.
-<span class="sources">[Volvo Trucks on I-Shift](https://stpi.it.volvo.com/STPIFiles/Volvo/FactSheet/AT2412_Eng_02_324355777.pdf#page=2)</span>
+An electronic control unit determines when to change gears based on factors such as
+vehicle speed, engine speed, accelerator position and engine load.
+
+During a typical gear change, the system reduces [engine torque](glossary.md#torque),
+disengages the clutch, selects the next gear, re-engages the clutch and restores engine
+torque. It can also adjust engine speed to facilitate gear engagement.
+
+AMTs are particularly common in modern heavy-duty trucks, where automating gear changes
+reduces driver workload and helps optimise fuel consumption.
+
+- Compared with a **conventional manual transmission**, an AMT is easier to operate
+  and can provide more consistent gear changes.
+- Compared with a [torque converter](coupling.md#torque-converter) automatic transmission
+  or a [dual-clutch transmission](#the-dual-clutch-gearbox) (DCT), a **single-clutch AMT**
+  generally offers simpler mechanical construction, lower manufacturing costs and good
+  mechanical efficiency.
+- Its main disadvantage is that **power transmission is interrupted during gear changes**,
+  which can make acceleration feel less continuous and gear changes less comfortable.
+- **Low-speed manoeuvring** can also be less smooth, as the system must carefully
+  control [clutch slip](coupling.md#the-friction-clutch).
+
+<span class="sources">[Volvo on I-Shift controls](https://www.volvotrucks.in/content/volvo-trucks/india/en-in/trucks/features/i-shift) · [Volvo’s comparison of torque during a shift](https://www.volvotrucks.com/en-en/news-stories/stories/2016/oct/one-minute-ishift-dual-clutch.html)</span>
 
 <figure>
 <img src="img/anatomy/truck-gearbox-amt.jpg" alt="A Volvo I-Shift gear-change unit removed from the gearbox, with three curved shift forks protruding from its housing.">
 <figcaption>The Volvo I-Shift unit that moves the shift forks. Photo by Panoha, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:I_shift_gear_change_unit.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
 
+## The dual-clutch gearbox
+
+We explained the dual-clutch mechanism in [Clutch and torque converter](coupling.md#dual-clutch).
+
+A [dual-clutch transmission](glossary.md#dual-clutch-gearbox) (DCT) is mechanically similar
+to two manual gearboxes combined into a single unit. It typically features **two concentric
+input shafts**, with one passing through the hollow centre of the other.
+
+Each input shaft is connected to its own clutch and serves a different set of gears,
+generally odd-numbered gears on one shaft and even-numbered gears on the other.
+Both sets of gears transmit power to a common [final drive](glossary.md#final-drive).
+
+Like a conventional manual gearbox, most DCTs use [synchronisers](#synchronising-speeds)
+and sliding sleeves to engage gears. However, these are operated automatically by actuators.
+
+Because the two input shafts can rotate independently, two different gears can be
+mechanically engaged simultaneously without locking the gearbox, provided their clutches
+are not both fully engaged. This arrangement allows the **next gear to be selected in
+advance** while the current gear is still transmitting power.
+
+![The blue inner shaft runs through the hollow orange shaft. Clutch 1 is closed and drives third gear. Fourth is already connected to the output shaft, but clutch 2 is open.](img/dual-clutch-shafts.svg "Third gear drives the wheels. The output shaft turns the fourth-gear pair and the hollow shaft while clutch 2 stays open.")
+
 ## The sequential gearbox
 
-A [sequential gearbox](glossary.md#sequential-gearbox) uses a shift drum to select gears. Each
-click of the lever turns the drum one step. A pin on each shift fork follows a groove cut into the
-drum. As the drum turns, the bends in the groove push the fork sideways, sliding its collar into
-or out of gear. Each drum position sets the forks for one gear, so a driver going from second to
-fifth clicks through third and fourth in order.
-<span class="sources">[Honda's shift drum and forks](https://www.hondaxl250k3.com/library/Honda_Common_Service_Manual.pdf#page=203)</span>
+A [sequential transmission](glossary.md#sequential-gearbox) is a gearbox in which gears
+must be selected in a **predetermined order**. Unlike a conventional
+[manual gearbox](#manual-gearbox) with an H-pattern gear lever, the driver cannot
+directly select any desired gear.
 
-Racing cars and motorbikes use sequential gearboxes. On some race cars, the engine controller
-briefly cuts spark or fuel on an upshift. The drop in torque lets the collar release the old gear.
-The engine resumes pulling once the next gear engages, even if the driver's foot stays on the
-accelerator.
-<span class="sources">[Pfitzner Performance Gearboxes on sequential shifts](https://www.ppgearbox.com/sequential-systems)</span>
+Instead, moving the gear lever in one direction selects the next higher gear, while
+moving it in the opposite direction selects the next lower gear. For example, shifting
+from second to fourth requires passing through third gear.
 
-![Two views of a shift drum above an output shaft. In third, the fork pin sits at the left of the drum groove and the fork holds the collar against third gear. After one click, a later section of the groove moves under the pin and pushes the fork and collar to the right, against fourth gear.](img/sequential-shift-drum.svg "One click of the lever turns the drum and slides the collar from third to fourth. The drawing shows one fork and its groove.")
+In a typical mechanical sequential gearbox, gear selection is controlled by a rotating
+component called a **selector drum**. Grooves machined into the drum guide the
+[shift forks](#from-the-gear-lever-to-the-collar), which move the
+[engagement sleeves](#selecting-a-gear) into the appropriate positions. Each movement
+of the gear lever rotates the drum by a fixed amount, mechanically controlling the
+disengagement of the current gear and the engagement of the next one.
+
+Sequential gearboxes are particularly common in motorcycles and purpose-built racing cars.
+
+- Their **main advantages** are fast and consistent gear selection, simple lever movements
+  and a reduced risk of accidentally selecting the wrong gear.
+- Their **main disadvantage** is the inability to skip gears directly, which makes them
+  less flexible than conventional H-pattern manual gearboxes in everyday driving.
+
+![Four gear pairs mesh between the input and output shafts. The left fork stays centred between first and second. As the drum turns, its curved groove moves the right fork and collar from third to fourth.](img/sequential-four-speed.svg "The right-hand collar releases third gear and locks fourth to the output shaft. The left fork stays put because its pin follows a straight section of the groove. Gold marks the pair carrying the drive.")
 
 <figure>
 <img src="img/gearbox-sequential-aprilia.jpg" alt="The Aprilia RS 250 gearbox removed from its case, with two parallel rows of meshing gears on a workbench.">
 <figcaption>The removable sequential gearbox from an Aprilia RS 250 motorcycle. Photo by Helfer1982, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Kassettengetriebe_Aprilia_RS_250.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
 
-## The dual-clutch gearbox
-
-A [dual-clutch gearbox](glossary.md#dual-clutch-gearbox) is two gearboxes in one case, each with
-its own clutch. One half holds the odd gears (first, third, fifth), the other the even gears
-(second, fourth, sixth). While the car drives in second through one clutch, the other half
-can get third ready with its clutch open. To shift, the computer eases off the clutch for second
-as the clutch for third takes the load. With the next gear already selected, the car can keep
-pulling through the handover.
-<span class="sources">[Volkswagen on the dual-clutch gearbox](https://www.volkswagen.com.au/en/brand-experience/technology/engines/dsg-transmission.html)</span>
-
-To drive a road car with a dual-clutch gearbox, hold the brake and select D (Drive), then release
-the brake and use the accelerator to pull away. There is no clutch pedal. The computer operates
-both clutches and chooses the gears in D. If the car has `+` and `−` paddles, the driver can use
-them to request an upshift or downshift while the computer still works the clutches.
-<span class="sources">[Hyundai's dual-clutch driving controls](https://ownersmanual.hyundai.com/full_webhelp/CN7/2025/en_US/id347dc80de81.html)</span>
-
-![Driver controls show a gear selector in Drive and two pedals, brake and accelerator. The first gearbox view highlights the engine driving the wheels through the closed even-gear clutch and second gear, while third waits behind the open odd-gear clutch. After the handover the odd-gear clutch is closed and third drives the wheels, while fourth can wait behind the open even-gear clutch.](img/dual-clutch.svg "The two clutches trade jobs during the shift from second to third.")
-
 ## The automatic gearbox
 
-![The engine turns a torque converter, which passes drive through a clutch and two planetary gear sets to the output shaft. Blue dashed lines from the oil valves lead to the clutch and a brake on the second gear set.](img/automatic-layout.svg "Drive passes through the converter and gear sets. Oil pressure applies the clutches and brakes.")
+![Cutaway of an automatic gearbox in low gear. From left to right, the engine drives the torque converter, the closed clutch drives the sun gear and the planet carrier turns the output shaft. Blue lines lead from the oil valves to the clutch and brake.](img/automatic-cutaway.svg "Follow the gold parts from the engine to the output shaft. In this low gear, oil pressure closes the clutch and applies the brake to hold the ring gear still.")
+
+![Exploded isometric view of the torque converter, clutch plates, planetary gear set and output shaft. A blue brake band wraps around the ring gear. The three pins of the carrier line up with the centres of the planet gears.](img/automatic-isometric.svg "The same gearbox with the case removed and the parts spread apart. The carrier’s three pins fit into the planet gears. In low gear, the carrier turns the output shaft.")
 
 A conventional [automatic gearbox](glossary.md#automatic-gearbox) receives drive from the engine
-through a [torque converter](coupling.md#torque-converter). Oil pressure applies clutches
+through a [torque converter](coupling.md#fluid-coupling). Oil pressure applies clutches
 that connect rotating parts and brakes that hold parts against the gearbox case. The
 combination of clutches and brakes in use determines how power passes through the
 [planetary gear sets](glossary.md#planetary-gear-set).
 <span class="sources">[Toyota technical training on the torque converter, gear sets and oil valves](https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2001%20Fundamentals%20of%20Automatic%20Transmissions.pdf#page=3)</span>
 
+<div class="figure-row planetary-views">
+<figure>
+<img src="img/planetary-parts.svg" alt="Front view of a planetary gear set. Three green planet gears mesh with the central orange sun gear and the inner teeth of the outer ring gear. The blue carrier joins the three planet pins.">
+</figure>
+<figure>
+<img src="img/planetary-shafts.svg" alt="Isometric view of the orange input shaft connected to the sun gear and the blue output shaft connected to the carrier. Three green planet gears mesh with the sun and the outer ring gear.">
+</figure>
+</div>
+
 A planetary set has a sun gear in the middle, planet gears around it, and a ring gear with teeth
 facing inwards. The carrier is a frame that holds the planets' pins. Each planet can spin on its
-pin and travel around the sun when the carrier turns. The teeth stay meshed during a shift.
+pin and travel around the sun when the carrier turns.
+<span class="sources">[Toyota technical training on simple planetary gear operation](https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2021%20Automatic%20Transmission%20Basics.pdf#page=8)</span>
 
 - **Low gear.** A brake holds the ring. The sun drives the planets, which roll around inside the
   ring and turn the carrier more slowly than the sun.
-- **Direct drive.** A clutch joins the sun to the ring. The whole set turns together at the
-  input speed.
+- **Reduction.** The brake releases the ring and another brake holds the sun. The engine
+  now drives the ring. The planets roll around the fixed sun and turn the carrier.
+- **Direct drive.** Both input clutches close, joining the sun and ring to the engine.
+  The whole set turns together at the input speed.
 - **Reverse.** A brake holds the carrier, so the planets spin on fixed pins. The sun drives the
   ring in the opposite direction.
 
-<span class="sources">[Toyota technical training on simple planetary gear operation](https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2021%20Automatic%20Transmission%20Basics.pdf#page=8)</span>
+
+<div class="widget" data-widget="planetary-drive"></div>
+
+The buttons switch instantly, but a real gearbox transfers the load gradually. Two
+clutches can briefly share the load while one slips. For a shift from **Low gear** to
+**Direct drive** in this example, the sun clutch stays closed. Oil pressure eases off
+the ring brake as pressure builds in the ring clutch. The clutch starts to turn the
+ring while its plates still slip. Once the ring catches up with the sun, the plates
+lock together and the brake is fully released. This gradual transfer reduces the jolt
+the driver feels during the shift.
+<span class="sources">[Clutch pressure and torque transfer during an upshift](https://www.nature.com/articles/s41598-022-17413-7)</span>
 
 <details><summary>Work out the low and reverse gear ratios</summary>
 
-With the ring held, the ratio gives the sun's turns per turn of the carrier.
+The illustration uses a 90-tooth ring and a 30-tooth sun. The buttons show input turns
+to output turns. A minus sign means the output turns in the opposite direction.
+
+**Low gear (4:1).** The sun clutch closes and the brake holds the ring. The sun turns
+four times for each turn of the carrier.
 
 <div class="formula"><math display="block">
   <mtext>Low gear ratio</mtext><mo>=</mo><mn>1</mn><mo>+</mo>
-  <mfrac><mtext>ring teeth</mtext><mtext>sun teeth</mtext></mfrac>
-</math></div>
-
-The illustration uses a 90-tooth ring and a 30-tooth sun.
-
-<div class="formula"><math display="block">
+  <mfrac><mtext>ring teeth</mtext><mtext>sun teeth</mtext></mfrac><mo>=</mo>
   <mn>1</mn><mo>+</mo><mfrac><mn>90</mn><mn>30</mn></mfrac><mo>=</mo><mn>4</mn>
 </math></div>
 
-With the carrier held, the ring turns in the opposite direction, once for every three turns of
-the sun.
+**Reverse (−3:1).** The sun clutch stays closed, but the brake now holds the carrier.
+Three turns of the sun drive the ring one turn backwards.
 
 <div class="formula"><math display="block">
   <mtext>Reverse ratio</mtext><mo>=</mo><mo>−</mo>
@@ -199,61 +403,221 @@ the sun.
   <mfrac><mn>90</mn><mn>30</mn></mfrac><mo>=</mo><mo>−</mo><mn>3</mn>
 </math></div>
 
+**Reverse (−1:3).** The brake still holds the carrier. Closing the ring clutch instead
+swaps the input and output, so the ratio flips. One turn of the ring drives the sun
+three turns backwards.
+
+<div class="formula"><math display="block">
+  <mtext>Reverse ratio</mtext><mo>=</mo><mo>−</mo>
+  <mfrac><mtext>sun teeth</mtext><mtext>ring teeth</mtext></mfrac><mo>=</mo><mo>−</mo>
+  <mfrac><mn>30</mn><mn>90</mn></mfrac><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac>
+</math></div>
+
 <span class="sources">[Gear ratio derivations](https://www.tec-science.com/mechanical-power-transmission/planetary-gear/transmission-ratios-of-planetary-gears-willis-equation/)</span>
 
 </details>
 
-A production automatic can combine several sets to get more ratios. On a clutch-to-clutch
-shift, oil pressure eases off one clutch while another takes up the load.
+The planetary set above has five possible forward ratios. The lowest gear has the
+largest ratio (**4:1**) and the highest gear has the smallest (**1:4**, or **0.25:1**).
 
-<div class="widget" data-widget="planetary-gears"></div>
+A production automatic can combine several sets to get more ratios. For example,
+connect the first carrier to the carrier of a second set. Hold the second sun still
+and take the output from its ring. This adds a **3:4** overdrive after the **4:1**
+reduction. The ratios multiply, giving **3:1** between the original 4:1 and 4:3.
 
-<div class="widget-limits" hidden>
+![One set turns 12 input turns into 3 output turns. A second set in overdrive turns those 3 turns into 4.](img/planetary-series.svg "With the same 12 input turns, the second set increases the output from 3 turns to 4.")
 
-The drawing shows one ideal gear set. A production automatic can link several sets and use
-different input and output connections in each gear. The animation shows steady rotation in
-the chosen gear at a slow speed.
+In modern passenger cars, conventional automatics usually have more forward gears
+than manuals. Many have eight, nine or ten, while most manuals have five or six.
+The extra gears can give smaller steps between ratios, a wider range, or both.
 
-</div>
+### The parking pawl
+
+A [parking pawl](glossary.md#park-pawl) is a mechanical locking device found in most
+automatic transmissions. When the driver selects the
+[Park (P)](driving-basics.md#automatic-gear-selector) position, a small metal lever
+called the parking pawl engages with a toothed wheel connected to the transmission's
+output shaft. This prevents the output shaft from rotating and therefore prevents
+the [driven wheels](holding.md#the-park-pawl) from turning normally, keeping the
+vehicle stationary.
+
+If the pawl is not immediately aligned with a gap between the teeth, a spring-loaded
+mechanism maintains pressure on it until the output shaft rotates slightly and
+engagement becomes possible. This explains why a vehicle may move a few centimetres
+after the driver selects Park and releases the brake pedal.
+
+Although the parking pawl is designed to hold the vehicle stationary, it is not
+intended to stop a moving vehicle. Selecting Park while moving can cause severe
+mechanical damage if engagement occurs. Furthermore, when parking on a slope, the
+vehicle's weight can place considerable load on the pawl, making it difficult to
+disengage. It is therefore preferable to apply the
+[parking brake](holding.md#the-handbrake-and-spring-brakes) before releasing the
+brake pedal, so that the vehicle is held by the brakes rather than relying solely on
+the parking pawl.
+
+![Two views of a parking pawl and the toothed parking gear on the output shaft. The pawl clears the teeth out of Park and rotates into a gap when Park is selected.](img/parking-pawl.svg "In Park, the pawl catches between two teeth and stops the output shaft from turning.")
+
+### How the automatic chooses a gear
+
+The rules that an automatic follows are called its [shift policy](glossary.md#shift-policy).
+
+- **Light pedal, early shifts.** When driving gently, it changes up at low RPM to keep the engine
+  slow, quiet and thrifty. With the pedal fully down, it can hold a gear longer to make more
+  power available for acceleration.
+- **Avoiding [gear hunting](glossary.md#gear-hunting).** The upshift and downshift
+  thresholds are spaced apart.
+  If an upshift drops the engine below the downshift threshold, the gearbox can change
+  straight back down and repeat the cycle.
+- **Kickdown.** Pressing the accelerator most of the way down makes the automatic drop one or more
+  gears at once. A lower gear multiplies torque more and raises the engine RPM toward
+  the range where it can make more power, so the car accelerates harder.
+- **Hills.** On a climb, it avoids changing up into a gear that could not hold the speed: the
+  higher gear would push too weakly, the car would slow, and the gearbox would have to change
+  straight back down. When braking down a long hill, it can change down so that the engine helps
+  to brake ([engine braking](engine.md#engine-braking)).
+- **Starting gear.** Heavy trucks and tractors do not always start in first. First gear can push
+  far harder than a light or flat start needs, and every gear skipped saves time, wear and fuel.
+  They use the highest gear that can still pull away cleanly, which depends on the load and the
+  slope.
+- **Skipping gears.** A gearbox with many closely spaced gears can skip a gear if the engine
+  can still pull after the larger drop in RPM. A lightly loaded truck might go straight from
+  sixth to eighth.
+
+Many automatic gearboxes coordinate the engine and clutches to smooth the change.
+
+<details><summary>Why conventional automatic transmissions are more common than AMTs</summary>
+
+An [automated manual transmission](#the-automated-manual) (AMT) is mechanically
+simpler and generally costs less to manufacture. Conventional automatic transmissions
+(ATs) are more common in passenger cars because they usually give a smoother,
+more comfortable ride.
+
+**During a gear change**, a single-clutch AMT briefly interrupts the flow of power
+to the wheels. The brief dip in acceleration is especially noticeable when you
+press the accelerator hard. A conventional AT can keep transmitting power as it
+gradually releases one clutch or brake and applies another.
+
+**At low speeds**, the [torque converter](coupling.md#torque-converter) lets the
+car [creep](coupling.md#creep) without having to slip a friction clutch. That
+makes it easier to move off smoothly on a slope, ease into a parking space or
+inch forward in heavy traffic.
+
+In passenger cars, these advantages often justify the extra mechanical complexity
+and manufacturing cost. AMTs remain popular in heavy-duty trucks, where fuel
+efficiency, operating costs and mechanical simplicity carry more weight.
+
+</details>
 
 ## The powershift
 
-A [powershift](glossary.md#powershift) can keep a tractor pulling a plough through the soil while
-it changes gear. A [wet clutch pack](other-couplings.md#wet-multi-plate-starting-clutch) uses an oil-driven piston to
-squeeze alternating plates together so two shafts can drive as one. During a shift, oil fills
-the piston chamber for the next clutch. As that clutch starts to grip, the old clutch releases.
-The plates can slip during the brief overlap. That lets both gear paths carry some torque while
-their speeds differ.
+The [manual gearboxes](#manual-gearbox) and [single-clutch AMTs](#the-automated-manual)
+described earlier share a drawback. Both **briefly interrupt the flow of power**
+to the wheels during a gear change. Most passenger cars can coast through that
+short pause. Tractors and heavy construction equipment often work against
+considerable resistance. When a tractor pulls a plough through heavy soil, even
+a brief loss of pulling force can slow it considerably or bring it to a stop.
+
+A [powershift transmission](glossary.md#powershift) can **change gear under load**
+while the engine continues to drive the wheels. Where a manual gearbox uses a
+single clutch and [sliding sleeves](#from-the-gear-lever-to-the-collar), a
+powershift uses several hydraulically operated clutches to select different
+paths for power through the gearbox.
+
+These are typically [wet multi-plate clutches](other-couplings.md#wet-multi-plate-starting-clutch).
+The plates run in oil, which carries away the heat they generate as they slip.
+Hydraulic actuation makes it easy for a computer to control how firmly each
+clutch grips. For a smooth shift, the computer gradually reduces the pressure
+on one clutch as it builds up pressure on the next.
 <span class="sources">[Case powershift clutch control](https://patents.google.com/patent/US6205875B1/en)</span>
 
-<div class="widget" data-widget="powershift"></div>
+### How eight clutches give sixteen gears
 
-<div class="widget-limits" hidden>
+In this example, the engine drives two sets of gears in series. One of four
+clutches selects a speed step (1 to 4). One of four more selects a **range**
+(A to D). The two [ratios](glossary.md#gear-ratio) multiply. Each range gives the tractor another
+set of four speeds, so four steps and four ranges give **16 forward gears**.
+<span class="sources">[Tractor powershift with four steps and four ranges, table 3](https://patents.google.com/patent/US5117702A/en)</span>
 
-This example shows two gear paths and one clutch per path. A real powershift can apply several
-clutches in each gear. The bars and drive paths show the order of the handover. Their sizes are
-illustrative.
+<div class="widget" data-widget="powershift-ranges"></div>
 
-</div>
+### Can the tractor keep pulling across a range change?
+
+Powershift transmissions fall into two main categories.
+
+- A **partial powershift** (also called a semi-powershift) lets the tractor
+  shift under load within a range. Changing ranges interrupts the drive.
+  In the example above, the tractor keeps pulling from third to fourth but
+  briefly loses drive from fourth to fifth.
+- A **full powershift** lets the tractor shift under load through all its
+  forward gears, including the change from fourth to fifth.
+
+<span class="sources">[Farmers Weekly on full and semi-powershifts](https://www.fwi.co.uk/machinery/tractors/understanding-cvt-and-powershift-transmissions-when-buying-a-tractor)</span>
+
 
 ## The CVT: no steps at all
 
-A [CVT](glossary.md#cvt), a continuously variable transmission, can change its ratio smoothly
-instead of stepping from one gear to the next. Some designs combine that stepless adjustment with
-gears for launch or for different speed ranges.
+A **continuously variable transmission** ([CVT](glossary.md#cvt)) is a transmission that can continuously adjust
+its gear ratio within a defined range, rather than switching between a fixed number of gear
+ratios. This allows the transmission to adjust the relationship between engine speed and
+wheel speed without performing conventional gear changes.
 
 ### The belt CVT
 
-One common design uses a belt and two pulleys. Each pulley is two cones facing each other,
-with the belt running in the groove between them. Push the two cones together and the belt is
-squeezed outwards, so it runs round a bigger circle. Pull them apart and it sinks to a smaller
-circle. As one pulley grows, the other shrinks, so the belt stays tight.
+The most common type of CVT in passenger cars uses two variable-diameter pulleys connected
+by a metal belt or chain. Each pulley consists of two cone-shaped halves that can move
+closer together or further apart. When the two halves move closer together, the belt is
+forced outwards, increasing the **effective diameter** of the pulley. Conversely, when the
+halves move apart, the belt moves towards the centre, reducing its effective diameter.
 
-A small circle on the engine pulley and a big one on the output pulley give a reduction like
-first gear. As the belt rides higher on the engine pulley and lower on the output, the output
-turns faster for the same engine speed. This lets the engine hold a steady speed while the
-vehicle accelerates. Move the slider to see both pulleys change together.
+By simultaneously increasing the effective diameter of one pulley and decreasing that of
+the other, the transmission continuously varies its ratio. When the input pulley has a
+small effective diameter and the output pulley has a large effective diameter, the
+transmission provides a large speed reduction and torque multiplication, equivalent to a
+low gear. Reversing this arrangement produces a higher transmission ratio in the sense of a
+higher gear. An electronic control unit typically regulates hydraulic pressure to adjust
+the pulleys and maintain sufficient clamping force to prevent the belt or chain from
+slipping.
 
+Compared with conventional transmissions, a CVT provides smooth acceleration without
+interruptions caused by gear changes. It also allows the engine to operate at a rotational
+speed that is particularly favourable for fuel efficiency or power output, independently of
+vehicle speed within the available ratio range. However, the friction between the belt and
+pulleys and the hydraulic pressure required to maintain clamping force introduce energy
+losses. Belt-driven CVTs also have practical torque limitations, and their ability to
+maintain a constant engine speed during acceleration can feel unusual to drivers accustomed
+to conventional gear changes.
+<span class="sources">[SAE on clamping force and energy losses in a pushbelt CVT](https://saemobilus.sae.org/articles/innovative-self-optimising-clamping-force-strategy-pushbelt-cvt-2009-01-1537)</span>
+
+<div class="widget" data-widget="belt-cvt"></div>
+
+<details><summary>What sets the ratio?</summary>
+
+In a car like the Nissan Juke, the transmission computer chooses a ratio based on road
+speed and how far you press the accelerator. On many scooters, it happens mechanically.
+As the engine spins faster, small weights roll outwards along ramps and push the engine
+pulley halves together. A spring on the other pulley pushes back. The belt settles
+where those forces balance.
+<span class="sources">[Nissan Juke service manual, shift control, TM-95](https://www.nicoclub.com/service-manual?fsm_download=Juke%2F2012%2FTM.pdf#page=95) · [Polini on scooter variators](https://www.polini.com/en/technical-area/transmission/)</span>
+
+</details>
+
+<div class="figure-row">
+<figure>
+<img src="img/cvt-pulley.jpg" width="303" height="417" alt="A notched belt between two smooth metal pulley faces. The shaft runs left to right through the gap below the belt.">
+<figcaption>Here the shaft runs sideways. The two discs on either side of the belt are the upper and lower cones in the drawing. <a href="https://commons.wikimedia.org/wiki/File:CVT-Fliehkraft.JPG">Thomas Ihle</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
+</figure>
+<figure>
+<img src="img/cvt-van-doorne.jpg" width="2048" height="1365" alt="Two wide black belts running between pairs of silver pulley halves at the rear of a racing car.">
+<figcaption>Look at the lower right pulley. The belt sits deep in the groove, leaving much of the sloping face exposed. <a href="https://commons.wikimedia.org/wiki/File:Van_Doorne_transmission.jpg">Mark van Seeters</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption>
+</figure>
+</div>
+
+Scooters often use rubber belts. Some cars use a steel **pushbelt** instead. Hundreds
+of small steel pieces ride on flexible steel bands. Each piece pushes the next one
+along as the belt travels between the pulleys.
+<span class="sources">[Bosch on steel pushbelts](https://www.bosch-mobility.com/en/solutions/transmission-technology/pushbelt/)</span>
+
+<div class="figure-row">
 <figure>
 <img src="img/cvt-scooter.jpg" width="649" height="487" alt="The open transmission of a scooter with a dark rubber belt around the engine pulley at left and driven pulley by the rear wheel at right.">
 <figcaption>A scooter CVT with the cover off. Photo by Hpridal, public domain. <a href="https://commons.wikimedia.org/wiki/File:Skutr_variator.jpg">Wikimedia Commons</a>.</figcaption>
@@ -263,74 +627,275 @@ vehicle accelerates. Move the slider to see both pulleys change together.
 <img src="img/cvt-toyota-cutaway.jpg" width="875" height="1805" alt="A cutaway Toyota CVT showing a metal belt between two shiny pulley halves near the top of the unit.">
 <figcaption>A Toyota Super CVT-i cutaway. The label points to the metal belt. Photo by Hatsukari715, cropped by Lord van Tasm, public domain. <a href="https://commons.wikimedia.org/wiki/File:Toyota_Super_CVT-i_01_(cropped).JPG">Wikimedia Commons</a>.</figcaption>
 </figure>
-
-<div class="widget" data-widget="belt-cvt"></div>
-
-<div class="widget-limits" hidden>
-
-The cutaway hides the front of each upper cone so you can see the belt. Both halves of a pulley
-move symmetrically in this drawing. The displayed ratio is for the two pulleys alone.
-
 </div>
 
-<details><summary>See the pulley cones edge-on</summary>
+<details><summary>How does a belt CVT go into reverse?</summary>
 
-![In the low setting, the engine pulley halves are apart and the belt sits near the hub. The output pulley halves are close and the belt sits farther out. The high setting reverses the pulley positions.](img/cvt-belt.svg "The two extremes of a belt CVT, seen face-on and edge-on.")
+A conventional belt-driven CVT can continuously vary its transmission ratio but cannot reverse its direction of rotation by adjusting the pulleys alone. A separate reversing mechanism is therefore required, typically consisting of a planetary gearset combined with hydraulically operated friction clutches and brakes. This mechanism allows the transmission to select forward, neutral or reverse independently of the pulley ratio.
+
+Although conventional gears with an idler gear could achieve the same result, a planetary gearset offers a particularly compact arrangement, with its input and output sharing the same axis. Selecting forward or reverse simply requires operating friction clutches or brakes, allowing smooth engagement and easy automation using the hydraulic and electronic control systems already present in the CVT.
+
+<span class="sources">[Diagram of a forward/reverse selector, TM-77](https://www.nicoclub.com/service-manual?fsm_download=Juke%2F2012%2FTM.pdf#page=77)</span>
+
+</details>
+
+<details><summary>What other kinds of CVT are there?</summary>
+
+Some CVTs also use a separate gear to pull away or several gears to cover different
+speed ranges.
+<span class="sources">[Toyota on the launch gear in its Direct Shift-CVT](https://global.toyota/en/mobility/tnga/powertrain2018/cvt/)</span>
+
+- A **chain CVT** uses a steel chain between two variable-width pulleys. The chain
+  rides higher or lower just like the belt in the drawing.
+- A **toroidal CVT** has rollers between two curved discs. Tilting the rollers moves
+  their contact points to different radii on the discs, changing the ratio.
+- **Hydrostatic** drives vary oil flow. **Power-split** designs combine gears with
+  a hydraulic drive or an electric motor-generator, as the examples below show.
+
+<span class="sources">[Subaru on its chain CVT](https://www.subaru.com/vehicles/compare-ascent-vs-forester.html) · [Nissan on the toroidal EXTROID CVT](https://www.nissan-global.com/PDF/tcvt_e.pdf#page=4)</span>
 
 </details>
 
 ### Hydrostatic transmission (HST)
 
-In a [hydrostatic transmission](glossary.md#hydrostatic-drive), the engine turns an oil pump.
-Oil flows to a hydraulic motor, spins its output shaft, then returns to the pump. A tilting plate
-inside the pump sets how much oil moves on each turn. Tilt it farther and the motor turns faster.
-At the centre there is no drive flow. Tilt it the other way and oil flows around the loop in the
-opposite direction, so the motor turns backwards. The engine keeps turning the same way.
+A [hydrostatic transmission](glossary.md#hydrostatic-drive) (HST) transmits power through
+pressurized hydraulic fluid rather than directly through mechanical gears or belts. The engine
+drives a hydraulic pump, which circulates fluid through a hydraulic motor. The motor converts
+this hydraulic energy back into rotational mechanical energy to drive the wheels.
+
+Unlike the driver of a conventional car, the operator typically has two independent controls.
+
+- The **engine throttle** is a pedal or hand lever that controls engine speed.
+- The **transmission control** is a pedal or hand lever that controls the transmission ratio
+  and the direction of travel.
+
+On a tractor, for example, the operator can set a constant engine speed with the hand throttle
+and then control the tractor's travel speed with the HST pedal. Pressing the pedal farther
+increases travel speed without requiring a change in engine speed. Depending on the design,
+the operator selects forward or reverse using two separate pedals, opposite ends of a single
+rocking pedal, or a hand lever.
+
+The transmission control adjusts the **displacement** of the hydraulic pump (the volume of
+fluid it delivers per revolution). At a given engine speed, increasing the displacement
+increases the flow of fluid and therefore the rotational speed of the hydraulic motor.
+Reversing the flow reverses the motor's direction of rotation. When the transmission control
+returns to neutral, the pump displacement drops to zero, allowing the engine to continue
+running without driving the wheels.
 <span class="sources">[Danfoss on hydrostatic drive](https://assets.danfoss.com/documents/latest/50061/AX152886481277en-000101.pdf#page=8)</span>
 
-Some compact tractors and ride-on mowers have separate forward and reverse pedals. Pressing either
-pedal farther increases travel speed. You can creep up to a pile with the engine running fast
-enough to power the loader.
-<span class="sources">[John Deere on the 2025R compact tractor](https://www.deere.com/en-us/products-and-solutions/tractors/compact-tractors/2025r-compact-tractor-mtuxmuxw)</span>
+Many hydrostatic tractors also have a range selector (for example, low, medium, or high)
+that selects a mechanical reduction ratio. Within each range, the operator can adjust
+travel speed continuously without changing gears.
+<span class="sources">[Mahindra 1626 operator's manual, speed ratio control pedal and range shift lever](https://www.mahindrausa.com/wp-content/uploads/2024/03/1626-Operator-Manual_compressed-compressed.pdf)</span>
 
-![The engine drives a variable oil pump. Two oil lines connect the pump to a hydraulic motor, which turns the wheels. The arrows show oil leaving the pump on the top line and returning on the bottom line.](img/hydrostatic-drive.svg "A hydrostatic drive. Reversing oil flow reverses the motor.")
+Hydrostatic transmissions are particularly common in compact tractors, wheel loaders, and
+other machinery that requires precise speed control and frequent shifts between forward and
+reverse. They provide smooth acceleration, excellent low-speed maneuverability, and the
+ability to vary travel speed independently of engine speed. However, friction and internal
+fluid leakage cause energy losses and generate heat, making hydrostatic transmissions
+generally less suitable for vehicles traveling at high speeds over long distances.
+
+<div class="widget" data-widget="hydrostatic"></div>
+
+<details><summary>How does the hydraulic pump vary its displacement?</summary>
+
+A common design uses an **axial-piston pump**. Several pistons sit in a circle inside a
+rotating cylinder block. As the block rotates, the pistons slide back and forth against
+an inclined plate called a **swashplate**, alternately drawing in and expelling hydraulic
+fluid.
+
+Changing the angle of the swashplate changes the distance each piston travels and therefore
+the volume of fluid the pump delivers per revolution.
+
+- Increasing the angle increases the pump displacement.
+- Setting the angle to zero reduces the pump displacement to zero.
+- Tilting the swashplate in the opposite direction reverses the fluid flow.
+
+The transmission pedal or lever controls this angle, either mechanically or through a
+hydraulic or electronic control system.
+
+Some hydrostatic transmissions also use a variable-displacement hydraulic motor to provide
+a wider range of transmission ratios.
+
+</details>
+
+<details><summary>How does the oil circulate between the pump and motor?</summary>
+
+In a typical closed-loop hydrostatic transmission, two hydraulic lines connect the pump
+and motor. Fluid travels from the pump to the motor through one line and returns to the
+pump through the other.
+
+Each cylinder in an axial-piston pump or motor has a single opening at its base. The
+rotating cylinder block rests against a stationary **valve plate** containing two
+crescent-shaped openings, each connected to one of the hydraulic lines.
+
+As the cylinder block rotates, each cylinder opening alternately lines up with the two
+openings in the valve plate. Fluid can therefore enter and leave through the same cylinder
+opening at different stages of the rotation, much like water entering and leaving a
+syringe through its tip.
+
+When the flow reverses, the high-pressure and return lines exchange roles.
+
+In practice, a supplementary hydraulic circuit usually replenishes fluid lost through
+internal leakage and helps maintain cooling and lubrication.
+
+</details>
+
+<details><summary>How does hydraulic pressure make the motor rotate?</summary>
+
+An axial-piston hydraulic motor operates on essentially the opposite principle to an
+axial-piston pump.
+
+Pressurized fluid enters the cylinders and pushes their pistons against an inclined
+swashplate. Because the plate is inclined, its reaction force has a sideways component
+that produces [torque](glossary.md#torque) on the cylinder block.
+
+Think of pushing down on a bicycle pedal. When the pedal is ahead of the crank's center,
+a straight downward push turns the crank.
+
+The cylinder block turns the output shaft attached to it. As the pistons continue around
+the swashplate, the plate pushes them back into their cylinders, expelling fluid through
+the return line.
+
+Several pistons operate at different stages of this cycle, producing continuous rotation.
+<span class="sources">[VŠB Technical University of Ostrava on axial piston motors, figure 5.28](https://www.fs.vsb.cz/export/sites/fs/338/.content/galerie-souboru/Fluid-Mechanism_Hydraulic-Mechanism.pdf#page=97)</span>
+
+For a given motor displacement, two factors determine the motor's speed and torque.
+
+- **Fluid flow** determines how fast the motor rotates.
+- The **pressure difference** between the two hydraulic lines determines how much torque
+  the motor produces.
+
+</details>
+
+<details><summary>How does a hydrostatic transmission multiply torque?</summary>
+
+Like a conventional gearbox, a hydrostatic transmission can trade rotational speed for
+torque.
+
+Reducing the pump displacement reduces the motor's rotational speed relative to the
+engine speed. It also reduces the engine torque required to produce a given output torque.
+
+Consider an ideal hydrostatic transmission with a fixed-displacement motor and a maximum
+pump displacement equal to the motor displacement.
+
+| Pump speed | Pump displacement | Motor speed | Input torque | Output torque |
+| ---------: | ----------------: | ----------: | -----------: | ------------: |
+|  2,000 rpm |              100% |   2,000 rpm |       80 N·m |        80 N·m |
+|  2,000 rpm |               50% |   1,000 rpm |       40 N·m |        80 N·m |
+|  2,000 rpm |               25% |     500 rpm |       20 N·m |        80 N·m |
+
+At 25% displacement, the motor turns at a quarter of the pump's speed, and the
+transmission multiplies the input torque by four. This is comparable to selecting a
+lower gear in a conventional gearbox.
+
+In practice, energy losses reduce the actual torque multiplication, and the maximum
+hydraulic pressure the system can sustain limits the output torque.
+
+</details>
+
+<details><summary>What happens if the vehicle cannot move?</summary>
+
+If an obstacle blocks the vehicle and the wheels can't turn, pressing the HST pedal
+makes the pump try to circulate oil through a motor that can't rotate. Because the oil
+is nearly incompressible, pressure rises rapidly on the pump's outlet side. The growing
+pressure difference increases both the torque the motor produces and the load on the
+engine.
+
+A **pressure relief valve** can protect the transmission by letting oil bypass the
+motor at a preset pressure. Forcing oil through the valve converts much of the power
+driving the pump into heat. Some transmissions automatically reduce pump displacement
+to limit pressure and heat buildup. Others also adjust displacement to keep the engine
+from stalling.
+<span class="sources">[Danfoss on pressure controls](https://assets.danfoss.com/documents/latest/284995/BC152886483346en-000202.pdf#page=12) · [Danfoss on pump power control](https://assets.danfoss.com/documents/latest/436737/BC392357424228en-000301.pdf#page=40)</span>
+
+**Easing off the pedal can help if the engine is struggling.** Reducing pump
+displacement increases torque multiplication, so the engine needs less torque to
+produce the same torque at the motor. If the motor is already delivering the maximum
+torque allowed by the pressure limit, easing off won't increase it further.
+
+With a separate engine throttle, pressing the HST pedal farther is more like selecting
+a higher gear than asking the engine for more power.
+
+</details>
+
+<details><summary>How is an HST different from a torque converter?</summary>
+
+Although both devices transmit power through fluid, they operate on fundamentally
+different principles.
+
+A [torque converter](glossary.md#torque-converter) transfers power through fluid
+circulating between an impeller and a turbine. Its speed ratio depends on operating
+conditions, particularly the load on its output. It cannot independently select a
+transmission ratio or reverse the direction of rotation, which is why it's usually
+paired with a gearbox.
+
+A hydrostatic transmission uses a positive-displacement pump and motor. By controlling
+the pump displacement, the operator can deliberately vary the transmission ratio,
+reverse the direction of rotation, and stop driving the wheels while the engine
+continues running.
+
+An HST can therefore perform the functions of a [clutch](glossary.md#clutch), a
+continuously variable gearbox, and a reversing mechanism without requiring separate
+devices for these functions. Some vehicles nevertheless retain a mechanical clutch
+to disconnect the engine from the transmission.
+<span class="sources">[Mahindra 1626 operator's manual, hydrostatic drive clutch](https://www.mahindrausa.com/wp-content/uploads/2024/03/1626-Operator-Manual_compressed-compressed.pdf#page=43)</span>
+
+</details>
 
 ### The tractor's power-split CVT
 
-A power-split tractor CVT sends some of the engine's power through ordinary gears and some through
-a hydrostatic drive. A planetary gear set brings the paths together. Changing the speed of the
-hydraulic motor changes the output speed smoothly.
+When a tractor reaches thicker grass, the driver may want to slow down while the mower
+keeps spinning at the same speed. A **power-split CVT** (also called a **hydromechanical
+CVT**) lets the tractor change ground speed while the engine and [PTO](glossary.md#pto)
+hold steady.
 
-The oil path can cancel the gear path exactly, so the output can stand still while the engine
-runs. That is how the tractor holds itself on a slope without its brakes: an
-[active standstill](glossary.md#active-standstill). To cover every speed from a crawl to the
-road, the gearbox also has a few mechanical ranges, and it changes between them as it drives,
-with no gap in the pull (see [The stepless gearbox](gearbox.md#the-stepless-gearbox)).
+The engine's power splits into two paths that meet at a [planetary gearset](glossary.md#planetary-gear-set).
+In one arrangement, the mechanical gears drive the **ring**, while a
+[hydrostatic transmission](#hydrostatic-transmission-hst) drives the **sun**.
+The **planet carrier** drives the wheels through the final drive.
+<span class="sources">[Two power paths in a tractor CVT, second range](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0308493)</span>
 
-![A diagram. The engine's power splits into two paths. The upper path goes through gears with a fixed ratio. The lower path goes through an oil pump and an oil motor, whose speed can be anything. A planetary gear set adds the two paths and drives the wheels.](img/power-split.svg "The tractor's power-split CVT.")
+Within each range, the ring turns at a fixed speed as long as engine speed stays
+constant. Shifting to a higher range makes the ring turn faster. The carrier's speed is a
+weighted average of the ring and sun speeds, with the weights set by their tooth counts.
+Speeding up the sun in the same direction as the ring makes the carrier turn faster
+without a gear change.
+
+<div class="widget" data-widget="planetary-drive" data-layout="split"></div>
+
+The more power goes through the gears directly, the less passes through the hydraulic
+system, where conversion losses are higher. Many tractor CVTs switch mechanical ranges
+to keep those losses low from field speeds to road speeds. The extra gears, clutches,
+and controls add to the cost of building and repairing the transmission.
 
 ### The hybrid e-CVT
 
-In a power-split hybrid such as the Toyota Prius, a planetary gear set links the engine, a
-motor-generator and the drive to the wheels. Controlling the motor-generator's speed lets the
-computer vary the engine's speed while road speed stays the same. A second electric motor can
-drive the wheels as well.
-<span class="sources">[Toyota technical training on the Prius power split](https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Hybrid%20Diagnosis%20-%2011%20Principles%20of%20Operation.pdf#page=3)</span>
+Like a tractor's power-split CVT, a hybrid power-split e-CVT uses a planetary gearset to combine a mechanical power path with a continuously variable power path. However, instead of using a hydrostatic system to control the transmission ratio, it uses an electrical system. This allows the engine speed to vary independently of the vehicle speed, without physically changing gears.
+
+The system combines a petrol engine with two electric motor-generators, both capable of producing mechanical power or generating electricity. The first (MG1) is connected to the sun gear of the planetary gearset and primarily controls the effective transmission ratio. By resisting the rotation of the sun gear while it is turning, it can also generate electricity from the engine's power. The second (MG2) is mechanically connected to the transmission output and primarily drives the wheels or recovers energy during braking. (Unlike petrol engines, electric motors can produce torque from a standstill, rotate in either direction and stop producing torque while continuing to rotate, allowing them to remain permanently connected without requiring a clutch.)
+
+As with a tractor's power-split CVT, some of the engine's power can reach the wheels directly through a mechanical path, while another portion follows an alternative path (in this case, being converted into electrical power by MG1 and back into mechanical power by MG2). Unlike conventional CVTs, this system requires neither variable-diameter pulleys nor a hydrostatic transmission. The details of how the petrol engine, motor-generators and battery work together will be explained in the hybrid vehicles section of this guide.
 
 ## Comparison
 
-| Gearbox | Often found on | During a change |
+| Transmission | Typical applications | How the ratio changes |
 | --- | --- | --- |
-| Manual | Cars, vans, older trucks and tractors | The driver opens the clutch: the drive stops for a moment |
-| Automated manual | Semi trucks | The computer briefly interrupts the drive while it selects a gear |
-| Sequential | Racing cars, motorbikes | A very short break in the drive |
-| Dual-clutch | Cars, especially sporty ones | One clutch takes over from the other: the drive hardly stops |
-| Automatic | Cars, vans, refuse and fire trucks | On a clutch-to-clutch shift, one clutch takes up the load as the other releases |
-| Powershift | Tractors | Clutch to clutch, sometimes with a small jolt |
-| Belt CVT | Cars and scooters | Pulleys vary the ratio smoothly |
-| Hydrostatic (HST) | Compact tractors and ride-on mowers | Oil flow varies the speed and direction |
-| Power-split CVT | Tractors | The hydraulic path varies speed within each mechanical range |
-| Power-split e-CVT | Hybrids such as the Prius | Motor-generator speed varies the effective ratio |
+| [Manual (MT)](#manual-gearbox) | Cars, vans, older trucks and tractors | The driver disengages the clutch and selects another gear, briefly interrupting power transmission. |
+| [Automated manual (AMT)](#the-automated-manual) | Heavy-duty trucks, some cars | The computer performs the gear change, briefly interrupting power transmission. |
+| [Dual-clutch (DCT)](#the-dual-clutch-gearbox) | Passenger and sports cars | One clutch takes over from the other, with little or no interruption in power transmission. |
+| [Sequential](#the-sequential-gearbox) | Racing cars, motorcycles | Gears are selected in order, typically with a very brief interruption in power transmission. |
+| [Conventional automatic (AT)](#the-automatic-gearbox) | Cars, vans, buses and vocational trucks | Internal clutches and brakes change the gear ratio while maintaining power transmission during most shifts. |
+| [Powershift](#the-powershift) | Tractors, construction machinery | Internal friction clutches change the gear ratio under load. |
+| [Belt CVT](#the-belt-cvt) | Cars, scooters | Variable-diameter pulleys continuously adjust the transmission ratio. |
+| [Hydrostatic (HST)](#hydrostatic-transmission-hst) | Compact tractors, ride-on mowers | Hydraulic pump displacement controls speed and direction. |
+| [Hydromechanical power-split CVT](#the-tractors-power-split-cvt) | Agricultural tractors | A variable hydraulic path combined with a mechanical path continuously adjusts the transmission ratio. |
+| [Power-split e-CVT](#the-hybrid-e-cvt) | Hybrid cars such as the Prius | Motor-generator speed control continuously adjusts the effective transmission ratio. |
+
+These categories are not necessarily mutually exclusive. **Sequential** describes a gear
+selection method, **powershift** describes the ability to change gears under load, and
+**CVT** describes the ability to vary the transmission ratio continuously. They do not all
+describe the same aspect of transmission design.
 
 ## What Carlito simulates
 
@@ -368,6 +933,13 @@ The parameters the simulator uses for this, and where each is set, are listed in
 | `gear_ratio` | out | ratio | The engaged gear's ratio, without the final drive. It steps on the AMT and the powershift, and moves smoothly on the CVT. 0 in N or P (Truck and tractor). |
 | `rpm` | out | rev/min | Engine speed. On a stepped gearbox it drops at each upshift. |
 <!-- contract/carlito_contract.json: gear (out), gear_ratio, rpm -->
+
+## Gallery
+
+<figure>
+<img src="img/gearbox-cutaway-manual.jpg" alt="A manual car gearbox cut open, showing pairs of gears of different sizes stacked along parallel shafts">
+<figcaption>A cutaway Porsche manual gearbox. Photo by BerndB, brightened on <a href="https://commons.wikimedia.org/wiki/File:Porsche-gearbox-cutaway.jpg">Wikimedia Commons</a> by Geek3, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
+</figure>
 
 ## Related
 

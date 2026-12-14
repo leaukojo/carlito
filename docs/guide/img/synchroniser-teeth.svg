@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="572" viewBox="0 0 420 572">
+  <title>How the blocker ring controls the passage of a sleeve tooth</title>
+  <desc>Looking down at the teeth, the blue sleeve moves right. Its bevel meets a brass tooth while the cone slips. Once the speeds match, the ring turns slightly and the blue tooth passes through the gap between the brass teeth and into the gap between the steel dogs.</desc>
+  <defs>
+    <linearGradient id="st-blue" x2="0" y2="1">
+      <stop stop-color="#4fa4df"/><stop offset=".22" stop-color="#2386c3"/>
+      <stop offset="1" stop-color="#09538f"/>
+    </linearGradient>
+    <linearGradient id="st-brass" x2="0" y2="1">
+      <stop stop-color="#ffe5a3"/><stop offset=".35" stop-color="#f5ba50"/>
+      <stop offset="1" stop-color="#c98021"/>
+    </linearGradient>
+    <linearGradient id="st-steel" x2="0" y2="1">
+      <stop stop-color="#dce8f4"/><stop offset=".3" stop-color="#b0c4d8"/>
+      <stop offset="1" stop-color="#7991aa"/>
+    </linearGradient>
+    <!-- Tooth pitch 84. With the ring offset by 22, the bevels meet along x - y = 108. -->
+    <g id="st-ring-tooth">
+      <path d="M152 0L170-18H228V18H170Z" fill="url(#st-brass)" stroke="#865219"/>
+      <path d="M152 0L170-18V0Z" fill="#ffebaf"/>
+      <path d="M152 0H170V18Z" fill="#a76117"/>
+    </g>
+    <g id="st-dog">
+      <path d="M270 0L288-18H400V18H288Z" fill="url(#st-steel)" stroke="#425b72"/>
+      <path d="M270 0L288-18V0Z" fill="#ecf3fa"/>
+      <path d="M270 0H288V18Z" fill="#536c85"/>
+    </g>
+    <g id="st-ring">
+      <use href="#st-ring-tooth" y="22"/>
+      <use href="#st-ring-tooth" y="106"/>
+    </g>
+    <g id="st-dogs">
+      <use href="#st-dog" y="22"/>
+      <use href="#st-dog" y="106"/>
+    </g>
+    <g id="st-sleeve">
+      <path d="M-200 46H154L172 64L154 82H-200Z" fill="url(#st-blue)" stroke="#124b7d"/>
+      <path d="M154 46L172 64H154Z" fill="#86ccff"/>
+      <path d="M154 82L172 64H154Z" fill="#104b82"/>
+    </g>
+    <clipPath id="st-window"><rect x="20" width="382" height="150"/></clipPath>
+    <path id="st-push" d="M48 62H114V56L128 64L114 72V66H48Z" fill="white"/>
+  </defs>
+  <g font-family="system-ui,sans-serif" fill="var(--fig-ink,#1f2b3c)" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M20 228H400M20 404H400" stroke="var(--fig-grid,#d8e1ed)"/>
+    <g font-size="18" font-weight="600">
+      <text x="20" y="21">1. The ring blocks the sleeve</text>
+      <text x="20" y="257">2. The ring rotates a few degrees</text>
+      <text x="20" y="433">3. The sleeve fits between the dogs</text>
+    </g>
+    <g font-size="16" text-anchor="middle">
+      <text x="75" y="53">Sleeve tooth</text>
+      <text x="190" y="53">Blocker ring</text>
+      <text x="335" y="53">Gear dogs</text>
+      <path d="M75 60V104M190 60V84M335 60V68" stroke="var(--fig-muted,#526178)"/>
+    </g>
+    <g transform="translate(0 68)" clip-path="url(#st-window)">
+      <use href="#st-dogs"/>
+      <use href="#st-ring" y="22"/>
+      <use href="#st-sleeve"/>
+      <use href="#st-push"/>
+      <path d="M154 46L170 62" stroke="#fff" stroke-width="7"/>
+      <path d="M154 46L170 62" stroke="#b63316" stroke-width="4"/>
+    </g>
+    <g transform="translate(0 267)" clip-path="url(#st-window)">
+      <use href="#st-dogs"/>
+      <use href="#st-ring"/>
+      <use href="#st-sleeve"/>
+      <path d="M244 48V19H238L246 5L254 19H248V48Z" fill="var(--fig-ink,#1f2b3c)"/>
+      <path d="M181 64H362" stroke="var(--fig-blue,#2d5a86)" stroke-width="2" stroke-dasharray="6 5"/>
+    </g>
+    <g transform="translate(0 443)" clip-path="url(#st-window)">
+      <use href="#st-dogs"/>
+      <use href="#st-ring"/>
+      <use href="#st-sleeve" x="190"/>
+      <use href="#st-push" x="188"/>
+    </g>
+  </g>
+</svg>

@@ -28,6 +28,14 @@ and a gear is selected. The [New Holland geared tractor procedure](https://manua
 allows the operator to set the hand throttle and then engage the clutch to move. Check how to
 model that drive engagement for the powershift tractor. Review the CVT’s travel control separately.
 
+## Investigate semi-truck gearing on loaded hill starts
+Both semis use a narrower ratio spread than the Volvo ATO2612 they draw on
+(6.50 to 0.69 versus 11.73 to 0.79, [source 94](sources.md)). Does this limit
+their ability to pull away uphill with the loaded box trailer? Compare wheel force
+and the steepest grade each can start on against a real rig at a similar gross weight.
+Account for engine torque, final drive, tyre radius, clutch slip and available grip.
+Use the [launch and gradeability measurements](vehicle_measurements.md) as a baseline.
+
 ## Truck: the tipper trailer's own bridge command
 Over the bridge, a semi's tipper borrows the refuse body's `body_cmd` (Lift/Dump raise, contract
 v69; `semi.gd`'s spool). Better design: a truck `tip_cmd` "in" signal (Lower / Hold / Raise, a

@@ -1,31 +1,31 @@
-// Illustrative two-speed constant-mesh gearbox. Tooth counts and speed are teaching values.
+// Illustrative two- and six-speed constant-mesh gearboxes. Tooth counts and speed are teaching values.
 (function () {
   'use strict';
 
-  var SHAFT_GAP = 72;
-  var INPUT_SPEED = 96; // degrees per second
+  var INPUT_RPM = 14; // Slow enough to follow the rotation marks.
   var GEAR_PAIRS = [
     { x: 115, input: 16, output: 32 },
-    { x: 255, input: 24, output: 24 }
+    { x: 269, input: 20, output: 28 }
   ];
-  var COLLAR_POSITION = [128, 185, 242];
+  // The same 48-tooth total keeps the shaft spacing constant. The steps
+  // get closer towards the two overdrive gears.
+  var SIX_SPEED = [
+    { x: 67, input: 12, output: 36 },
+    { x: 181, input: 17, output: 31 },
+    { x: 259, input: 20, output: 28 },
+    { x: 373, input: 23, output: 25 },
+    { x: 447, input: 26, output: 22 },
+    { x: 561, input: 28, output: 20 }
+  ];
   var GEARS = ['First', 'Neutral', 'Second'];
-  var VIEWS = {
-    side: { origin: [40, 64], x: [1, 0], y: [0, 1.13], z: [0.36, 0] },
-    isometric: { origin: [57, 36], x: [0.943, 0.544], y: [-0.943, 0.544], z: [0, -1.089] }
-  };
   var widgetCount = 0;
 
-  function project(view, x, y, z) {
-    return view.origin.map(function (axis, i) {
-      return Math.round(axis + x * view.x[i] + y * view.y[i] + z * view.z[i]);
-    });
-  }
-
-  function faceTransform(view, x, y) {
-    var center = project(view, x, y, 0);
-    return `matrix(${view.y.join(' ')} ${view.z.join(' ')} ${center.join(' ')})`;
-  }
+  // Work along the shafts, then rotate the whole assembly. In this projection
+  // the second axis is 120 degrees from the first and the third points up-left.
+  var GAP = 72;
+  var DX = -GAP * 0.544;
+  var DY = GAP * 0.943;
+  var FACE = 'matrix(-.544 .943 -.544 -.943 0 0)';
 
   function gearOutline(teeth) {
     var points = [];
@@ -33,236 +33,342 @@
       [-0.5, -0.23, -0.12, 0.12, 0.23].forEach(function (offset, edge) {
         var angle = (tooth + offset) * 2 * Math.PI / teeth;
         var radius = 1.5 * teeth + (edge === 2 || edge === 3 ? 1.6 : -1.8);
-        points.push([Math.cos(angle) * radius, Math.sin(angle) * radius].map(function (component) {
-          return component.toFixed(2);
-        }).join(','));
+        points.push([Math.cos(angle) * radius, Math.sin(angle) * radius]);
       });
     }
-    return points.join(' ');
+    return points;
   }
 
-  function drawGear(x, y, teeth, name, free) {
-    var outline = gearOutline(teeth);
+  // Join each visible edge of the rotating outline to its matching edge
+  // on the rear face. The two faces are 12 drawing units apart.
+  function gearSides(points, degrees) {
+    var angle = degrees * Math.PI / 180;
+    var a = Math.cos(angle) + Math.sin(angle);
+    var b = Math.cos(angle) - Math.sin(angle);
+    var path = '';
+    var x, y;
+    for (var i = 0; i <= points.length; i++) {
+      var p = points[i % points.length];
+      var nextX = Math.round(-.544 * (a * p[0] + b * p[1]) * 10) / 10;
+      var nextY = Math.round(.943 * (b * p[0] - a * p[1]) * 10) / 10;
+      if (i && nextY < y) {
+        path += `M${x - 6} ${y}h12L${nextX + 6} ${nextY}h-12Z`;
+      }
+      x = nextX;
+      y = nextY;
+    }
+    return path;
+  }
+
+  function gear(id, teeth, rotation) {
     var radius = 1.5 * teeth;
-    var stroke = 'var(--fig-ink)';
+    var shape = id + '-' + rotation;
     return `
-      <g data-face-x="${x - 7}" data-face-y="${y}">
-        <g data-rotation="${name}">
-          <polygon points="${outline}" fill="var(--fig-grid)" stroke="${stroke}" stroke-width="1.1"/>
+      <g color="var(--fig-ink)" data-gear="${rotation}">
+        <defs><polygon id="${shape}" points="${gearOutline(teeth).join(' ')}"/></defs>
+        <g transform="translate(-6 0) ${FACE}">
+          <g data-rotation="${rotation}">
+            <use href="#${shape}" fill="var(--fig-grid)" stroke="var(--fig-muted)"/>
+          </g>
         </g>
-      </g>
-      <g data-face-x="${x}" data-face-y="${y}">
-        <g data-rotation="${name}">
-          <polygon data-gear="${name}" points="${outline}" fill="var(--fig-fill)" stroke="${stroke}" stroke-width="1.4"${free ? ' stroke-dasharray="3 2"' : ''}/>
-          <path d="M10 0H${radius - 6}" stroke="${stroke}" stroke-width="2.8" stroke-linecap="round"/>
-          <circle cx="${-radius + 7}" r="2.5" fill="${stroke}"/>
+        <path data-sides="${rotation}" data-teeth="${teeth}" fill="var(--fig-grid)"
+          stroke="var(--fig-muted)" stroke-width=".7" stroke-linejoin="round"/>
+        <g transform="translate(6 0) ${FACE}">
+          <g data-rotation="${rotation}">
+            <use href="#${shape}" fill="var(--fig-fill)" stroke="currentColor" stroke-width="1.4"/>
+            <circle r="${radius - 4}" fill="currentColor" fill-opacity="var(--tint, .05)" stroke="currentColor"/>
+            <path d="M13 0H${radius - 6}" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="${-radius + 7}" r="2.4" fill="currentColor"/>
+          </g>
+          <circle r="11" fill="var(--fig-grid)" stroke="currentColor" stroke-width="2"/>
         </g>
-        <circle r="7" fill="var(--fig-grid)" stroke="${stroke}" stroke-width="1.5"/>
-        <circle r="${free ? 3.4 : 6}" fill="${stroke}"/>
       </g>`;
   }
 
-  function make(root) {
-    var id = 'manual-gearbox-' + ++widgetCount;
-    root.innerHTML = `
-      <div class="coupling-controls">
-        <div class="coupling-controls" role="group" aria-label="Gearbox view">
-          <button type="button" data-view="side" aria-pressed="true">Side</button>
-          <button type="button" data-view="isometric" aria-pressed="false">Isometric</button>
-        </div>
-        <button type="button" data-play></button>
-      </div>
-      <svg data-diagram viewBox="0 0 420 270" aria-hidden="true" focusable="false">
-        <defs>
-          <marker id="${id}-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-            <path d="M0 0L6 3L0 6Z" fill="var(--fig-orange)"/>
-          </marker>
-        </defs>
-        <g fill="none" stroke="var(--fig-ink)" stroke-width="5" stroke-linecap="round">
-          <path data-input-shaft/><path data-output-shaft/>
-        </g>
-        <g data-face-x="40" data-face-y="0"><circle r="16" fill="var(--fig-grid)" stroke="var(--fig-ink)" stroke-width="2"/></g>
-        <g data-face-x="48" data-face-y="0"><circle r="16" fill="var(--fig-fill)" stroke="var(--fig-ink)" stroke-width="2"/></g>
-        ${GEAR_PAIRS.map(function (pair, i) {
-          return drawGear(pair.x, 0, pair.input, 'fixed' + i, false) +
-            drawGear(pair.x, SHAFT_GAP, pair.output, 'loose' + i, true);
-        }).join('')}
-        <path data-collar-body stroke="var(--fig-blue)" stroke-width="15" stroke-linecap="round"/>
-        <g data-collar-face>
-          <circle r="13" fill="var(--fig-blue)" stroke="var(--fig-fill)" stroke-width="1.5"/>
-          <g data-rotation="collar">
-            <path d="M4 0H10" stroke="var(--bg)" stroke-width="2.8" stroke-linecap="round"/>
-            <circle cx="-8" r="1.8" fill="var(--bg)"/>
+  // A round section seen end-on projects to an ellipse. The flanks carry
+  // longitudinal marks so the shaft's spin is visible between the gears.
+  function cylinder(start, end, radius, color, stripes) {
+    var rx = .77 * radius;
+    var ry = 1.334 * radius;
+    return `
+      <g fill="${color}" stroke="var(--fig-muted)" stroke-width=".9">
+        <path d="M${start} ${-ry}H${end}V${ry}H${start}A${rx} ${ry} 0 0 1 ${start} ${-ry}Z"/>
+        <ellipse cx="${end}" rx="${rx}" ry="${ry}"/>
+        <path d="M${start} ${-ry + 2}H${end}" stroke="white" stroke-opacity=".45" stroke-width="1.6"/>
+        ${stripes ? `<path data-stripes="${stripes}" data-start="${start}" data-end="${end}"
+          data-radius="${radius}" stroke="${color === 'var(--fig-blue)' ? 'var(--bg)' : 'var(--fig-ink)'}"
+          stroke-width="2" fill="none"/>` : ''}
+      </g>`;
+  }
+
+  function shaft(start, end, rotation) {
+    return cylinder(start, end, 6, 'var(--fig-grid)', rotation) + `
+      <g transform="translate(${end} 0) ${FACE}">
+        <path data-rotation="${rotation}" d="M0 0H5" stroke="var(--fig-ink)" stroke-width="2"/>
+      </g>`;
+  }
+
+  function collar(id) {
+    var blue = 'var(--fig-blue)';
+    return `<g data-collar>
+      <clipPath id="${id}-sleeve"><path d="M-34 -25H33V-12H21A6.93 12 0 0 0 21 12H33V25H-34Z"/></clipPath>
+      <g clip-path="url(#${id}-sleeve)">
+      ${cylinder(-21, -14, 12, blue, 'output')}
+      ${cylinder(-14, -6, 17, blue, 'output')}
+      ${cylinder(-6, 6, 14, blue, 'output')}
+      ${cylinder(6, 14, 17, blue, 'output')}
+      ${cylinder(14, 21, 12, blue, 'output')}
+      </g>
+    </g>`;
+  }
+
+  function speedLabel(x, y, rpm, name, shaft) {
+    return `<g data-speed="${name}" transform="translate(${x} ${y})" color="var(--fig-ink)">
+      ${shaft ? `<text y="-14" fill="var(--fig-ink)">${shaft}</text>` : ''}
+      <rect x="-30" y="-9" width="60" height="18" rx="4" fill="currentColor" fill-opacity=".08"/>
+      <text data-rpm y="4.5" fill="currentColor" font-weight="600">${rpm} RPM</text>
+    </g>`;
+  }
+
+  function gearRPM(pair) {
+    return INPUT_RPM * pair.input / pair.output;
+  }
+
+  function shaftAssembly(id, pairs, output, end) {
+    var rotation = output ? 'output' : 'input';
+    var parts = shaft(output ? pairs[0].x - 63 : 0, pairs[0].x - 6, rotation);
+    pairs.forEach(function (pair, i) {
+      var name = (output ? 'loose' : 'fixed') + i;
+      parts += `<g transform="translate(${pair.x} 0)">${gear(id, pair[rotation], name)}</g>`;
+      var next = pairs[i + 1];
+      var stop = next ? next.x - 6 : end;
+      if (output && i % 2 === 0) {
+        parts += cylinder(pair.x + 6, stop, 9, 'var(--fig-grid)', 'output');
+        parts += collar(id + '-' + i);
+      } else {
+        parts += shaft(pair.x + 6, stop, rotation);
+      }
+    });
+    return parts;
+  }
+
+  // Face-on comparison. Keep shaft spacing and the 2:1 reduction the same.
+  function reverseView(reverse) {
+    var input = reverse ? 14 : 16;
+    var output = 2 * input;
+    var idler = 12;
+    var x = 36, y = 76;
+    var title = reverse ? 'Reverse' : 'Forward';
+    var description = reverse
+      ? 'The input turns clockwise, the idler anticlockwise and the output clockwise.'
+      : 'The input turns clockwise and the output anticlockwise.';
+
+    function wheel(cx, cy, teeth, phase, clockwise, color) {
+      var radius = 1.5 * teeth;
+      var r = radius * .56;
+      var sign = clockwise ? 1 : -1;
+      var period = 60 * teeth / (INPUT_RPM * input);
+      return `<g transform="translate(${cx} ${cy})" color="var(--fig-${color})">
+        <g transform="rotate(${phase})">
+          <g class="reverse-rotor" style="animation-duration:${period}s;animation-direction:${clockwise ? 'normal' : 'reverse'}">
+            <polygon points="${gearOutline(teeth).join(' ')}" fill="currentColor" fill-opacity=".12" stroke="currentColor"/>
+            <path d="M${r + 2} 0H${radius - 5}" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="${radius - 5}" r="2.3" fill="currentColor"/>
           </g>
         </g>
-        <path data-drive fill="none" stroke="var(--fig-orange)" stroke-width="3.5" stroke-linejoin="round"
-          marker-end="url(#${id}-arrow)" />
-        <g fill="var(--fig-ink)" font-size="15">
-          <text data-label="engine">Engine</text>
-          <text data-label="first" text-anchor="middle">1st pair</text>
-          <text data-label="second" text-anchor="middle">2nd pair</text>
-          <text data-label="wheels">To wheels</text>
+        <circle r="4" fill="var(--fig-grid)" stroke="currentColor"/>
+        <g transform="scale(${sign} 1)" fill="currentColor">
+          <path d="M${-r} 0A${r} ${r} 0 1 1 ${r} 0" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M${r - 3.5} -1h7l-3.5 6Z"/>
         </g>
-      </svg>
+      </g>`;
+    }
+
+    var outputPhase = 180 / output;
+    var extra = '';
+    if (reverse) {
+      // Locate the idler at the intersection of the two pitch-distance circles.
+      var a = 1.5 * (input + idler);
+      var b = 1.5 * (idler + output);
+      var dx = (a * a - b * b + GAP * GAP) / (2 * GAP);
+      var dy = Math.sqrt(a * a - dx * dx);
+      // A tooth on one gear faces a gap on its neighbour at each contact.
+      var first = Math.atan2(-dy, dx) * 180 / Math.PI;
+      var second = Math.atan2(dy, GAP - dx) * 180 / Math.PI;
+      var phase = ((input + idler) * first - 180) / idler;
+      outputPhase = ((idler + output) * second - idler * phase - 180) / output;
+      extra = wheel(x + dx, y - dy, idler, phase, false, 'green') +
+        '<text x="55" y="16" fill="var(--fig-green)">Idler</text>';
+    }
+    return `<div><strong>${title}</strong>
+      <svg viewBox="0 0 165 146" role="img" aria-label="${description}" text-anchor="middle" font-size="10" fill="var(--fig-ink)">
+        ${wheel(x, y, input, 0, true, 'blue')}
+        ${extra}
+        ${wheel(x + GAP, y, output, outputPhase, reverse, 'orange')}
+        <text x="${x}" y="140">Input</text>
+        <text x="${x + GAP}" y="140">Output</text>
+      </svg></div>`;
+  }
+
+  function make(root) {
+    if (root.dataset.mode === 'reverse') {
+      root.innerHTML = reverseView(false) + reverseView(true);
+      return;
+    }
+    var id = 'manual-gearbox-' + ++widgetCount;
+    var six = root.dataset.gears === '6';
+    var pairs = six ? SIX_SPEED : GEAR_PAIRS;
+    var end = six ? 642 : 394;
+    var controls = six ? `
+      <div class="coupling-controls gear-selector" role="group" aria-label="Select a gear">
+        ${[0, 1, 2, 3, 4, 5, 6].map(function (n) {
+          return `<button type="button" data-select="${n}" aria-label="${n ? 'Gear ' + n : 'Neutral'}">${n || 'N'}</button>`;
+        }).join('')}
+      </div>` : `
       <div class="w-controls">
         <label for="${id}-collar">Slide the collar</label>
         <input id="${id}-collar" type="range" min="0" max="2" step="1" value="2">
         <output for="${id}-collar"></output>
-      </div>
-      <div class="w-readout" aria-live="polite">
-        <strong data-state></strong> <span data-explanation></span>
       </div>`;
+    root.innerHTML = `
+      <svg data-diagram viewBox="${six ? '-10 0 676 237' : '0 -14 401 300'}" aria-hidden="true" focusable="false">
+        <g transform="${six ? 'translate(53 34) rotate(9)' : 'translate(47 36) rotate(20)'}">
+          ${shaftAssembly(id, pairs, false, six ? 609 : 326)}
+          <g transform="translate(${DX} ${DY})">
+            ${shaftAssembly(id, pairs, true, end)}
+          </g>
+          <path data-drive fill="none" stroke="var(--fig-orange)" stroke-width="2.6" stroke-linejoin="round"/>
+        </g>
+        ${six ? '' : `
+        <g font-size="13" text-anchor="middle">
+          ${speedLabel(47, 13, INPUT_RPM, 'input', 'Input shaft')}
+          ${speedLabel(163, 26, INPUT_RPM, 'fixed0')}
+          ${speedLabel(309, 73, INPUT_RPM, 'fixed1')}
+          ${speedLabel(83, 211, gearRPM(GEAR_PAIRS[0]), 'loose0')}
+          ${speedLabel(229, 257, gearRPM(GEAR_PAIRS[1]), 'loose1')}
+          ${speedLabel(355, 273, 0, 'output', 'Output shaft')}
+        </g>`}
+      </svg>
+      ${controls}`;
 
     var svg = root.querySelector('[data-diagram]');
-    var viewButtons = Array.from(root.querySelectorAll('[data-view]'));
-    var play = root.querySelector('[data-play]');
     var slider = root.querySelector('input');
-    var collarValue = root.querySelector('output');
-    var state = root.querySelector('[data-state]');
-    var explanation = root.querySelector('[data-explanation]');
-    var inputShaft = svg.querySelector('[data-input-shaft]');
-    var outputShaft = svg.querySelector('[data-output-shaft]');
-    var collarBody = svg.querySelector('[data-collar-body]');
-    var collarFace = svg.querySelector('[data-collar-face]');
+    var buttons = root.querySelectorAll('[data-select]');
+    var sleeves = svg.querySelectorAll('[data-collar]');
     var drive = svg.querySelector('[data-drive]');
-    var outputGears = GEAR_PAIRS.map(function (pair, i) {
+    var outputRPM = svg.querySelector('[data-speed="output"] [data-rpm]');
+    var rotors = Array.from(svg.querySelectorAll('[data-rotation]'));
+    var sides = Array.from(svg.querySelectorAll('[data-sides]'), function (el) {
+      return { el: el, points: gearOutline(Number(el.dataset.teeth)) };
+    });
+    var stripes = Array.from(svg.querySelectorAll('[data-stripes]'));
+    var outputGears = pairs.map(function (_, i) {
       return svg.querySelector('[data-gear="loose' + i + '"]');
     });
-    var faces = Array.from(svg.querySelectorAll('[data-face-x]'));
-    var rotors = Array.from(svg.querySelectorAll('[data-rotation]'));
-    var labels = {
-      engine: svg.querySelector('[data-label="engine"]'),
-      first: svg.querySelector('[data-label="first"]'),
-      second: svg.querySelector('[data-label="second"]'),
-      wheels: svg.querySelector('[data-label="wheels"]')
-    };
-    var motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var view = VIEWS.side;
-    var angles = {
-      fixed0: 0, fixed1: 0,
-      loose0: 180 / GEAR_PAIRS[0].output - 180,
-      loose1: 180 / GEAR_PAIRS[1].output - 180,
-      collar: 28
-    };
-    var playing = !motionPreference.matches;
-    var visible = !('IntersectionObserver' in window);
+    var angles = { input: 0, output: 0 };
+    pairs.forEach(function (pair, i) {
+      // Centre a tooth gap opposite the input tooth at the mesh point.
+      angles['loose' + i] = 180 / pair.output - 180;
+    });
+    var selected = null;
     var frame = null;
     var previousTime = null;
-    var slot = 2;
 
-    function line(points) {
-      return 'M' + points.map(function (point) {
-        return project(view, point[0], point[1], point[2] || 0).join(' ');
-      }).join('L');
-    }
-
-    function locate(label, x, y, z, dx, dy) {
-      var position = project(view, x, y, z);
-      label.setAttribute('x', position[0] + dx);
-      label.setAttribute('y', position[1] + dy);
-    }
-
-    function selectedPair() {
-      return slot === 1 ? null : GEAR_PAIRS[slot / 2];
-    }
-
-    function positionParts() {
-      var collar = COLLAR_POSITION[slot];
-      var pair = selectedPair();
-      var isSide = view === VIEWS.side;
-      svg.setAttribute('viewBox', isSide ? '0 0 420 215' : '0 0 420 298');
-      inputShaft.setAttribute('d', line([[8, 0], [295, 0]]));
-      outputShaft.setAttribute('d', line([[67, SHAFT_GAP], [351, SHAFT_GAP]]));
-      faces.forEach(function (face) {
-        face.setAttribute('transform', faceTransform(view, Number(face.dataset.faceX), Number(face.dataset.faceY)));
-      });
-      collarFace.setAttribute('transform', faceTransform(view, collar + 7, SHAFT_GAP));
-      collarBody.setAttribute('d', line([[collar - 9, SHAFT_GAP], [collar + 6, SHAFT_GAP]]));
-      drive.setAttribute('display', pair ? 'inline' : 'none');
-      if (pair) {
-        drive.setAttribute('d', line([[8, 0], [pair.x, 0], [pair.x, SHAFT_GAP], [350, SHAFT_GAP]]));
+    // Only the collar for the selected gear moves away from centre.
+    function selectGear(number) {
+      selected = pairs[number - 1] || null;
+      if (slider) {
+        var label = GEARS[slider.valueAsNumber];
+        root.querySelector('output').textContent = label;
+        slider.setAttribute('aria-valuetext', label);
+        outputRPM.textContent = (selected ? gearRPM(selected) : 0) + ' RPM';
       }
-      outputGears.forEach(function (gear, i) {
-        var engaged = pair === GEAR_PAIRS[i];
-        gear.setAttribute('stroke-dasharray', engaged ? 'none' : '3 2');
-        gear.setAttribute('stroke', engaged ? 'var(--fig-orange)' : 'var(--fig-ink)');
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-pressed', Number(button.dataset.select) === number);
       });
-      locate(labels.engine, 0, 0, 0, -13, -22);
-      locate(labels.first, GEAR_PAIRS[0].x, 0, 0, 4, isSide ? -39 : -43);
-      locate(labels.second, GEAR_PAIRS[1].x, 0, 0, 4, isSide ? -52 : -58);
-      locate(labels.wheels, 350, SHAFT_GAP, 0, isSide ? -54 : -23, isSide ? 26 : 21);
-    }
-
-    function updateCollar() {
-      slot = slider.valueAsNumber;
-      var label = GEARS[slot];
-      collarValue.textContent = label;
-      slider.setAttribute('aria-valuetext', label);
-      state.textContent = label + (slot === 1 ? '.' : ' gear.');
-      explanation.textContent = slot === 1
-        ? 'Both dashed gears spin freely. The engine drives as far as the loose gears.'
-        : 'The blue collar locks this gear to the wheel shaft. Follow the orange drive path. The dashed gear keeps spinning freely.';
-      positionParts();
+      sleeves.forEach(function (sleeve, i) {
+        var left = pairs[2 * i];
+        var right = pairs[2 * i + 1];
+        var center = (left.x + right.x) / 2;
+        if (selected === left) center = left.x + 27;
+        if (selected === right) center = right.x - 27;
+        sleeve.setAttribute('transform', 'translate(' + center + ' 0)');
+      });
+      var pair = selected;
+      drive.setAttribute('display', pair ? 'inline' : 'none');
+      if (pair) drive.setAttribute('d', `M0 0H${pair.x}l${DX} ${DY}H${end + DX}`);
+      outputGears.forEach(function (el, i) {
+        var free = pair !== pairs[i];
+        el.setAttribute('color', free ? 'var(--fig-green)' : 'var(--fig-orange)');
+        el.style.setProperty('--tint', free ? '.32' : '.05');
+        if (six) return;
+        var speed = svg.querySelector('[data-speed="loose' + i + '"]');
+        speed.setAttribute('color', free ? 'var(--fig-green)' : 'var(--fig-ink)');
+        speed.querySelector('rect').setAttribute('stroke', free ? 'currentColor' : 'none');
+      });
     }
 
     function drawMotion() {
+      sides.forEach(function (side) {
+        side.el.setAttribute('d', gearSides(side.points, angles[side.el.dataset.sides]));
+      });
       rotors.forEach(function (rotor) {
         rotor.setAttribute('transform', 'rotate(' + angles[rotor.dataset.rotation] + ')');
+      });
+      stripes.forEach(function (path) {
+        var data = path.dataset;
+        var d = '';
+        // Only the near half of each cylinder is visible.
+        for (var i = 0; i < 3; i++) {
+          var angle = (angles[data.stripes] + 120 * i - 45) * Math.PI / 180;
+          if (Math.cos(angle) <= 0) continue;
+          var x = -.77 * data.radius * Math.cos(angle);
+          var y = -1.334 * data.radius * Math.sin(angle);
+          d += `M${+data.start + x} ${y}H${+data.end + x}`;
+        }
+        path.setAttribute('d', d);
       });
     }
 
     function step(now) {
-      frame = null;
-      if (!root.isConnected || !playing || !visible) return;
-      var turn = previousTime === null ? 0 : Math.min((now - previousTime) / 1000, 0.05) * INPUT_SPEED;
+      if (!root.isConnected) return;
+      var turn = previousTime === null ? 0 : Math.min((now - previousTime) / 1000, 0.05) * INPUT_RPM * 6;
       previousTime = now;
-      var pair = selectedPair();
-      angles.fixed0 = (angles.fixed0 + turn) % 360;
-      angles.fixed1 = angles.fixed0;
-      GEAR_PAIRS.forEach(function (gears, i) {
-        angles['loose' + i] = (angles['loose' + i] - turn * gears.input / gears.output) % 360;
+      angles.input = (angles.input + turn) % 360;
+      var pair = selected;
+      if (pair) angles.output = (angles.output - turn * pair.input / pair.output) % 360;
+      pairs.forEach(function (gears, i) {
+        angles['fixed' + i] = angles.input;
+        var name = 'loose' + i;
+        angles[name] = (angles[name] - turn * gears.input / gears.output) % 360;
       });
-      if (pair) angles.collar = (angles.collar - turn * pair.input / pair.output) % 360;
       drawMotion();
       frame = requestAnimationFrame(step);
     }
 
-    function updatePlay() {
-      play.textContent = playing ? 'Pause' : 'Play';
-      if (frame !== null) cancelAnimationFrame(frame);
-      frame = null;
-      previousTime = null;
-      if (playing && visible) frame = requestAnimationFrame(step);
-    }
-
-    viewButtons.forEach(function (button) {
+    if (slider) slider.addEventListener('input', function () {
+      selectGear([1, 0, 2][slider.valueAsNumber]);
+    });
+    buttons.forEach(function (button) {
       button.addEventListener('click', function () {
-        view = VIEWS[button.dataset.view];
-        viewButtons.forEach(function (other) {
-          other.setAttribute('aria-pressed', String(button === other));
-        });
-        positionParts();
+        selectGear(Number(button.dataset.select));
       });
     });
-    slider.addEventListener('input', updateCollar);
-    play.addEventListener('click', function () {
-      playing = !playing;
-      updatePlay();
-    });
+    selectGear(2);
     if ('IntersectionObserver' in window) {
       var observer = new IntersectionObserver(function (entries) {
         if (!root.isConnected) {
           observer.disconnect();
           return;
         }
-        visible = entries[entries.length - 1].isIntersecting;
-        updatePlay();
+        cancelAnimationFrame(frame);
+        previousTime = null;
+        if (entries[entries.length - 1].isIntersecting) frame = requestAnimationFrame(step);
       });
       observer.observe(svg);
+    } else {
+      frame = requestAnimationFrame(step);
     }
-    drawMotion();
-    updateCollar();
-    updatePlay();
   }
 
   window.GuideWidgets = window.GuideWidgets || {};

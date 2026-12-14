@@ -1,9 +1,7 @@
-[AI-GENERATED CONTENT AWAITING HUMAN REVIEW]
-
 # Differentials and four-wheel drive
 
 <p class="lead">This page explains how a differential lets two driven wheels turn at different
-speeds, and what that costs in grip.</p>
+speeds.</p>
 
 <div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="An open or limited-slip diff on every driven axle; a centre diff on the four-wheel-drive cars">Car</span>
@@ -11,218 +9,180 @@ speeds, and what that costs in grip.</p>
 <span class="badge yes" title="A lockable rear diff and engageable front-wheel drive">Tractor</span>
 </div>
 
-One shaft from the engine can drive both wheels on an axle. In a corner, those two wheels need
-different speeds to roll freely. The differential lets them do both.
+The [gearbox](gearbox.md) sends power through its output shaft to the **driven wheels**, the wheels that propel the vehicle.
+In some vehicles, all four wheels are driven. On most passenger vehicles, only the front wheels or rear wheels are driven.
+A **drive axle** is an axle that receives engine torque to drive the wheels.
 
-![The gearbox drives an open differential on one axle. The differential drives both wheels, and in a left turn the inner wheel turns more slowly than the outer wheel.](img/differential-overview.svg "An open differential on the driven axle of a two-wheel-drive vehicle in a left turn.")
+The main components involved, in order, are:
 
-## Why wheels need to turn at different speeds
+- **Drive shaft (propeller shaft):** carries power from the gearbox to the drive axle when they are separated.
+- **[Final drive](#the-final-drive):** provides a fixed gear reduction between the gearbox and the wheels.
+- **Differential:** distributes torque between two wheels while allowing different rotational speeds.
+- **Axle shafts (half-shafts):** transmit torque from the differential to the wheels.
 
-<div class="widget" data-widget="diff-turn"></div>
+In many front-wheel-drive cars, the gearbox, final drive and differential are combined into a single assembly called a **transaxle**.
 
-<div class="widget-limits" hidden>
+![The drive shaft runs from the gearbox to the pinion at right angles to the rear axle. The pinion drives the ring gear on the differential, which turns the wheels through two half-shafts.](img/differential-overview.svg "Rear-wheel drive, viewed from above. The pinion and ring gear form the final drive.")
 
-The drawing uses the wheelbase, tracks and steering limits of Carlito's saloon, semi and farm
-tractor. Speed is measured at the middle of the rear axle. Both modes follow the same low-speed
-turn. With a differential, the tyres roll freely. With a solid axle, both driven tyres share the
-average of their free-rolling tread speeds. The marks show where the tread scrubs along the road.
-The drawing holds the turn radius fixed even though a real vehicle can run wider.
-<!-- widgets/diff-turn.js header: GroundDriveSpec.wheel_positions, max_steer_deg -->
+<details id="which-wheels-are-driven"><summary>Which wheels are typically driven</summary>
 
-</div>
+| Vehicle | Typical driven wheels |
+| --- | --- |
+| Small and family cars | Front wheels |
+| Traditional sports cars | Rear wheels |
+| Commercial delivery trucks | Rear wheels |
+| Heavy trucks | One or more rear axles |
+| Agricultural tractors | Rear wheels, often assisted by the front wheels |
+| Off-road vehicles | All four wheels |
 
-When two people walk round a corner arm in arm, the one on the outside has to take longer steps.
-Wheels are the same. In a slow turn, they roll round the same centre. With equal-size tyres, the
-outside wheel must spin faster to cover its longer path in the same time.
+Front-wheel-drive (FWD) vehicles have a differential at the front; rear-wheel-drive (RWD) vehicles have one at the rear. Conventional vehicles driving both axles generally have a differential at each axle.
 
-<div class="formula"><math display="block">
-  <mfrac><mtext>outer wheel speed</mtext><mtext>inner wheel speed</mtext></mfrac><mo>=</mo>
-  <mfrac><mtext>outer path radius</mtext><mtext>inner path radius</mtext></mfrac>
-</math></div>
-
-Take a tight turn with a 5 m inner path radius and a 6.5 m outer path radius.
-
-<div class="formula"><math display="block">
-  <mfrac><mrow><mn>6.5</mn><mtext> m</mtext></mrow><mrow><mn>5</mn><mtext> m</mtext></mrow></mfrac>
-  <mo>=</mo><mn>1.3</mn>
-</math></div>
-
-The outer wheel spins 30 % faster. The difference is much smaller on a wide motorway bend.
-[Ackermann steering](steering.md#two-wheels-two-circles-ackermann-steering) points
-the front wheels along those different paths by steering the inner wheel through a larger angle.
-It sets the direction of the wheels. The differential accommodates their different rolling
-speeds, even on a rear axle where neither wheel steers.
-
-An undriven pair can roll freely. A pair joined by a solid shaft shares one speed, so at least
-one tyre has to scrub along the road. That wears the tyres and makes the vehicle harder to turn.
-A [differential](glossary.md#differential) passes drive to both wheels while letting each turn at
-its own speed. Try both settings in the drawing at the same radius and vehicle speed.
-
-Some toy slot cars use a solid rear axle with one gear driving both wheels. That keeps the drive
-simple, and the guide slot keeps the car on its path as the rear tyres scrub in a bend.
-<span class="sources">[Slot.It solid-axle kit](https://slotcarcorner.com/products/slot-it-kk15b-rear-axle-kit-for-scalextric-gt)</span>
-
-Some early tractors dispensed with a differential too. The Fageol 9-12 drove both rear wheels
-through separate hub clutches. To turn, the driver released the inside wheel's clutch so it could
-slow down. A modern farm tractor can get the benefit of driving both wheels together for straight
-pulling on soft ground by engaging its [diff lock](#the-tractors-diff-lock-and-front-wheel-drive).
-With the lock engaged, the tyres scrub in a turn and the tractor tends to run wider.
-<span class="sources">[Fageol 9-12](https://www.farmcollector.com/looking-back/hamilton-walking-tractor-zb0z2003zhur/) ·
-[John Deere operator's manual](https://techinfo-omview.apps-prod-vpn.us.e06.c01.johndeerecloud.com/legacy/cceomview/omm144042_d0/Output/OMM144042_D05.html)</span>
-
-<details><summary>Does Carlito model rear-tyre scrub with the tractor's diff locked?</summary>
-
-Yes. In a full-steering test on flat asphalt at 5 km/h, the standard tractor's rear-axle turning
-radius grows from about 3.6 m with the diff open to 5.2 m with it locked. The test uses rear-wheel
-drive and no implement.
-With the lock engaged, both rear wheels turn at the same speed. The inside tread runs faster
-than the road beneath it and the outside tread runs slower.
-
-Try it with **K** to toggle the rear lock and **F6** to open the
-[chassis view](chassis-view.md#arrows-and-bars-on-the-tyres). The double line across the rear axle
-confirms the lock. In this turn, the inside slip bar points up and the outside bar points down.
-At a crawl, the bars can be short. The stripes only appear once a tyre passes its grip peak.
-Both tyres stay below that threshold in the test, even as they scrub.
-<!-- Headless tractor-kenney circle at 60 Hz, MeasureRig.drive, mean of seconds 8–12 on flat asphalt. -->
+For how the driven wheels affect handling, see [Weight transfer](weight-transfer.md) and [Sharing grip](slip.md#sharing-grip-between-braking-and-turning).
 
 </details>
 
 ## The final drive
 
-The propeller shaft turns the pinion. The pinion drives the larger ring gear, which is bolted
-to the differential carrier. In this 4:1 example the pinion turns four times per carrier turn,
-and the two wheel speeds average to the carrier speed even in a corner.
+The final drive provides an additional, fixed gear reduction after the gearbox. This reduction is deliberately chosen by the vehicle manufacturer to match the drivetrain's rotational speed and torque to the vehicle's intended use.
+
+In a typical rear-wheel-drive vehicle, the drive shaft turns a small gear called the **pinion**.
+Its teeth mesh with those of a larger **ring gear** bolted to the rotating case of the differential (the **carrier**).
+This pair of gears turns the drive through 90°. The differential then drives the two half-shafts.
+
+The final drive and differential usually share a housing, but we show them separately here to highlight the different roles.
 
 <div class="widget" data-widget="final-drive"></div>
 
-## The open differential
+## The differential
 
-Inside the carrier, spider gears mesh with the two side gears, one connected to each wheel.
-In a straight line, the carrier carries the spiders around with it and both side gears turn
-at the carrier's speed. In a turn, the spiders also spin on the cross-pin, slowing one side
-gear by the same amount they speed up the other. The average of the two wheel speeds still
-matches the carrier's speed.
+### Why wheels need to turn at different speeds
 
-Compare **Straight ahead** and **Left turn** in the drawing. Step the rotation to see whether the
-spider gears turn on the cross-pin as they travel around the axle.
+<div class="widget" data-widget="diff-turn"></div>
+
+When a vehicle turns, the outside wheel travels a longer distance than the inside wheel. It must therefore rotate faster.
+[Ackermann steering](steering.md#two-wheels-two-circles-ackermann-steering) lets the front wheels steer at different angles. The differential lets the wheels turn at different speeds, even on an axle that does not steer.
+
+If two driven wheels are rigidly connected, one or both tyres must scrub against the ground in a turn. This increases tyre wear, makes steering harder and stresses the drivetrain. A [differential](glossary.md#differential) solves this problem.
+
+Undriven wheels can rotate independently, so they do not require a differential (an undriven wheel turns freely on its own bearings).
+
+Some early agricultural tractors, such as the Fageol 9-12, operated without a differential. Instead, each rear wheel had its own clutch. To turn, the driver disengaged the inside wheel's clutch, allowing it to rotate more slowly.
+<span class="sources">[Fageol 9-12](https://www.farmcollector.com/looking-back/hamilton-walking-tractor-zb0z2003zhur/)</span>
+
+
+### The open differential
+
+The [open differential](glossary.md#open-differential) is the simplest and most common type, particularly in ordinary passenger cars.
+
+#### Inside the carrier
+
+Each half-shaft ends in a **side gear**. The two side gears face each other, with a gap between them. Each turns with its own wheel.
+
+A **spider gear** is a small gear that sits in that gap. Its teeth mesh with both side gears. It can spin freely on a pin that runs across the carrier at right angles to the half-shafts. Two spider gears often share the same pin, one at each end.
+
+<details><summary>Why use two spider gears if one is enough?</summary>
+
+One spider gear is enough to let the wheels turn at different speeds. Two gears on opposite ends of the pin share the load and push on opposite sides of each side gear. This reduces stress on the teeth and helps keep the assembly balanced. Heavy-duty differentials often use four spider gears for the same reasons.
+
+</details>
+
+
+<div class="widget" data-widget="diff-racks"></div>
 
 <div class="widget" data-widget="diff-open"></div>
+
+#### Driving straight
+
+The ring gear turns the carrier. The carrier takes the pin and the spider gears around with it. When both wheels turn at the same speed, each spider gear pushes both side gears along without spinning on its pin.
+
+#### Turning a corner
+
+In a left turn, the left wheel takes the shorter path. As its side gear slows down, the teeth of each spider gear roll along it. This makes the spider gear spin on its pin. On the opposite side of the spider gear, its teeth push the right side gear ahead.
+
+The right wheel gains exactly as much speed as the left wheel loses. If the carrier turns at 120 rpm and the left wheel turns at 90 rpm, the right wheel turns at 150 rpm. The carrier speed is the average of the two wheel speeds.
+
 
 <figure>
 <img src="img/differential-cutaway.jpg" alt="A car differential housing cut open, showing the bevel gears inside and the shafts running out to each side">
 <figcaption>A differential cut open. Photo: DrJunge, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Differentialgetriebe2.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
 
-In an ideal [open differential](glossary.md#open-differential), each spider gear pushes equally
-on the two side gears. The wheels get equal torque even when they turn at different speeds.
+#### Torque at the wheels
 
-It has one weakness. Once wheel speeds settle, the grip of the more slippery tyre limits how
-much drive torque both wheels can use. If one wheel is on ice or off the ground, it can spin while
-the other gets too little torque to move the vehicle.
+The pin pushes through the centre of the spider gear, so its push cannot spin the gear. The side gears push back at opposite edges. One push tends to spin the spider gear clockwise, the other anticlockwise.
 
-For example, let each driven wheel be pressed onto the ground with 2,500 N, one on dry road (a μ
-of 1) and one on ice (a μ of 0.1, see [Tyres and grip](tyres.md#the-coefficient-of-friction)).
-The wheel on ice can push with only about 250 N before it slips. An open differential gives the
-dry wheel the same torque. With equal-size tyres, that gives 250 N on dry road too, for about
-500 N in all. The dry wheel has enough grip for 2,500 N on its own.
+The spider gear is free to spin on its pin. Ignoring friction, the pin cannot resist that spin. So when the spider gear is stationary on the pin or spinning at a steady rate, the two side gears must balance each other’s turning effects.
 
-It is often said that an open differential "sends all the power to the wheel that spins". It
-sends both wheels the same torque. The spinning wheel does take most of the power, but only
-because it turns much faster (power is torque times speed), and that power goes into spinning the
-tyre on the ice, not into moving the vehicle.
+Imagine straightening each side gear into a toothed bar called a **rack**. Both racks push at the same distance from the pin, so their forces must be equal to balance. A 100 N push from the pin gives a 50 N reaction along each rack.
+The spider gear pushes back just as hard on each side gear. Equal forces acting at equal radii give **equal torque**.
 
-Open differentials are common in everyday cars because they are simple and let the wheels turn
-freely in a corner. Brake-based [traction control](driver-aids.md#traction-control) can help on
-ice. The brake on the spinning wheel adds resistance, and the open differential can now deliver
-more torque to both sides. Only the tyre on the dry side can use that extra torque to push the car.
+An open differential delivers approximately equal torque to both wheels. If one wheel is on ice or in mud and can support very little torque, the other also receives very little torque, even if it has excellent grip. One wheel may spin while the vehicle remains stationary.
+
+It is often said that an open differential sends all the power to the spinning wheel. In reality, both wheels receive approximately equal torque. Because power is torque multiplied by rotational speed, the faster-spinning wheel receives more power, even though it contributes little to moving the vehicle.
+
 <span class="sources">[Eaton's open differential overview](https://www.eaton.com/br/en-us/products/differentials-traction-control/open-differential.html)</span>
 
-## Limited-slip and Torsen-type differentials
+### Limited-slip and Torsen-type differentials
 
-A [limited-slip differential](glossary.md#limited-slip-differential) (LSD) still lets the wheels
-turn at different speeds, but it resists the difference. A clutch-type LSD uses friction plates
-to couple the outputs. In a preloaded design, springs press the plates together even before you
-apply drive torque. That lets it send some torque to the wheel on the ground when the other is
-lifted. A [Torsen](glossary.md#torsen) is also an LSD. Its helical gears generate friction under
-load, so its ability to bias torque grows with the load the outputs can support.
-<span class="sources">[Eaton clutch LSD](https://www.eaton.com/content/dam/eaton/products/differentials-traction-control/Eaton-Performance-Brochure-Web.pdf#page=14) ·
+With an open differential, the wheel with the least grip limits how hard the other wheel can pull. Even if you ease off the accelerator until the wheel on ice stops spinning, the tyre on dry road still has grip to spare.
+
+[Traction control](driver-aids.md#traction-control) can brake the wheel on ice. The extra resistance lets the open differential deliver more torque to both wheels. But the split stays equal, so the wheel on dry road still gets only half the available axle torque.
+
+A [limited-slip differential](glossary.md#limited-slip-differential) (LSD) can send more torque to the wheel on dry road than to the one on ice without applying the brakes.
+
+A **clutch-type LSD** uses friction plates to resist differences in wheel speed. A **[Torsen](glossary.md#torsen)** uses friction in its gears under load and can split torque unevenly before either wheel spins.
+<span class="sources">[Bosch traction control](https://www.bosch-mobility.com/en/company/milestones/) ·
+[WABCO truck traction control (ASR)](https://www.zf.com/products/media/automotive/cv/literature_downloads_wna/truck_solutions/abs_maintenance_manuals_/MM0112_web.pdf#page=16) ·
+[Eaton clutch LSD](https://www.eaton.com/content/dam/eaton/products/differentials-traction-control/Eaton-Performance-Brochure-Web.pdf#page=14) ·
 [Torsen's explanation](https://torsen.com/how-it-works/)</span>
 
-A [torque bias ratio](glossary.md#bias-ratio) describes how much more torque the better-supported
-output can receive. With a ratio of 2.5:1 and equal-size tyres, the wheel on dry road in the ice
-example can push with up to 625 N while the ice wheel pushes with 250 N, for 875 N in all. A fully
-locked axle can use both tyres' full grip, up to 2,750 N here if the engine supplies enough torque.
-The lock also makes it harder to turn.
-<span class="sources">[Torsen's bias ratio definition](https://torsen.com/faqs/what-is-tbr/)</span>
+#### Torque bias ratio
+
+Suppose the tyre on ice can support 100 N·m and the axle has 350 N·m available. Without brake assistance, an open differential can deliver only 100 N·m to each wheel before the tyre on ice slips. If the brake supplies another 75 N·m of resistance, each half-shaft can carry 175 N·m.
+
+An LSD with a [torque bias ratio](glossary.md#bias-ratio) of 2.5:1 can deliver up to 2.5 times as much torque to one wheel as to the other. With the same 350 N·m available, that gives 100 N·m on ice and 2.5 × 100 = 250 N·m on dry road.
+
+If one wheel lifts off the ground, an LSD that relies on torque bias alone has no resistance to multiply (2.5 × 0 = 0 N·m). Traction control can supply that resistance by braking the airborne wheel. Some clutch-type LSDs use springs to press the plates together even without drive torque. This **preload** lets them keep transmitting torque when one wheel lifts.
+<span class="sources">[Clutch-type LSDs and torque bias](https://iris.unibs.it/retrieve/54fe2cb8-3209-4060-8525-26c4857fb937/LSD_EL_29_3_02.pdf#page=10) ·
+[Torsen's bias ratio definition](https://torsen.com/faqs/what-is-tbr/) ·
+[Torsen on brake load](https://torsen.com/ask-torsen-torque-bias-ratio-functional-questions/)</span>
+
+### Locking differentials
+
+A locking differential solves the lifted-wheel problem by letting you connect the two half-shafts directly. With the **[diff lock](glossary.md#diff-lock)** engaged, the wheel on the ground can take the full axle torque even when the airborne wheel offers no resistance.
+
+The trade-off comes when you turn. The outside wheel needs to travel farther, but the lock forces both wheels to turn at the same speed. On firm ground, at least one tyre has to scrub across the surface.
 
 ![Three pairs of bars show tyre force on ice and dry road. Open gives both tyres 250 N. A 2.5:1 bias allows 625 N on dry road. A lock allows the full 2,500 N on dry road.](img/differential.svg "One wheel on ice and one on dry road with enough drive torque to reach each limit.")
 
-Set the left tyre's grip to zero to see what happens when it lifts. At zero load, the ideal Torsen
-has nothing to multiply. Add brake torque on that side and watch how much drive torque each design
-can now send to the right tyre. The brake supplies resistance at the shaft while the left tyre's
-grip stays the same.
-<span class="sources">[Torsen on brake load](https://torsen.com/ask-torsen-torque-bias-ratio-functional-questions/)</span>
-
-<div class="widget" data-widget="diff-bias"></div>
-
-<div class="widget-limits" hidden>
-
-This is a steady traction-limit example with enough drive torque to reach the limits shown. It
-models a fixed clutch preload and an ideal torque bias ratio. Actual clutch differentials can
-also increase clamping force under load. Carlito models torque-dependent bias without a separate
-clutch preload.
-
-</div>
-
-### Limited slip and traction control
-
-An LSD is part of the driveline. It can keep more drive going to a tyre with grip, such as when
-the inside tyre unloads as a sports car accelerates out of a corner or when a pickup has one
-wheel on loose ground. An electronic [traction control system](driver-aids.md#traction-control)
-uses wheel-speed sensors and responds to spin by reducing motor or engine torque, braking a
-spinning wheel, or both. It is common on road cars and also used on trucks, where it is often
-called ASR. A vehicle can have both systems. Braking a spinning wheel can help even a mechanical
-LSD, as the drawing shows.
-<span class="sources">[Eaton's LSD applications](https://www.eaton.com/content/dam/eaton/products/differentials-traction-control/Eaton-Performance-Brochure-Web.pdf#page=14) ·
-[Bosch traction control](https://www.bosch-mobility.com/en/company/milestones/) ·
-[WABCO truck traction control](https://www.zf.com/products/media/automotive/cv/literature_downloads_wna/truck_solutions/abs_maintenance_manuals_/MM0112_web.pdf#page=16)</span>
-
 ## From half-shaft to wheel
 
-Each side of the differential drives its own half-shaft, which turns a wheel hub. In a common
-design, ridges called **splines** on the shaft fit into matching grooves in the hub so the
-shaft and hub turn together. The wheel bolts to the hub, which turns on a wheel bearing.
+Each half-shaft drives a **wheel hub**, to which the wheel is attached. Wheel bearings allow the hub to rotate freely.
 <span class="sources">[SKF wheel hub drawings](https://cdn.skfmediahub.skf.com/api/public/0941c5affd030090/pdf_preview_medium/SKF_Bearings_and_CR_Seals_Specification_Handbook_-_2018_pdf_preview_medium.pdf#page=225)</span>
 
-With independent rear suspension, a wheel can rise over a bump while the differential stays
-fixed to the body. The half-shaft changes angle as the wheel moves. A **constant-velocity joint**
-(CV joint) lets the two sides of the joint turn at the same speed even at an angle. The joint
-nearest the differential often also lets the shaft slide in and out as the distance to the hub
-changes.
+Where the wheels move independently with the suspension or turn with the steering, **constant-velocity joints (CV joints)** allow torque to be transmitted through shafts operating at changing angles.
 <span class="sources">[GKN's guide to half-shafts and CV joints](https://www.gknautomotive.com/globalassets/downloads/aftermarket-download-archive-files/driveshafts-technology/driveshafts_technology_spidan_gb.pdf#page=4)</span>
 
-## Which wheels are driven
+## The tractor's diff lock and front-wheel drive
 
-| Layout | Often found on | At the limit |
-| --- | --- | --- |
-| Front-wheel drive | Small and family cars | The front tyres both steer and drive, so they run out of grip first. |
-| Rear-wheel drive | Sports and racing cars, vans, pickups, trucks, tractors | The tail can step out under power. |
-| Four-wheel drive | SUVs, tractors with front drive engaged | The drive is spread over four tyres, which helps on loose ground. |
+Agricultural tractors often work on soft, muddy or uneven ground. They commonly have two additional controls:
 
-Why does a front-wheel-drive car run wide when it is accelerated hard out of a corner, while a
-rear-wheel-drive one steps out at the tail? Under hard acceleration, weight moves to the rear
-([see weight transfer](weight-transfer.md)), so the front tyres are pressed less, and a
-front-wheel-drive car asks them to steer as well as drive. The rear tyres are pressed harder,
-which suits driving, but on a rear-wheel-drive car they spend their grip on driving, and with
-little left for turning the tail swings round (see
-[Sharing grip](slip.md#sharing-grip-between-braking-and-turning)).
+- **Rear [diff lock](glossary.md#diff-lock):** locks both rear axle shafts to the same speed, allowing the wheel with grip to keep pulling. The tractor becomes harder to turn and tends to follow a wider path, so the lock is generally disengaged before turning.
+- **Selectable front-wheel drive ([MFWD](glossary.md#mfwd)):** typically connects the front and rear axles through a clutch at a fixed speed ratio, without a centre differential. All four wheels can then contribute to pulling the tractor. On firm ground this can cause drivetrain wind-up.
+
+<span class="sources">[John Deere operator's manual](https://techinfo-omview.apps-prod-vpn.us.e06.c01.johndeerecloud.com/legacy/cceomview/omm144042_d0/Output/OMM144042_D05.html)</span>
+
+Some tractors have brakes only on the rear axle and automatically engage front-wheel drive during braking, allowing the rear brakes to slow the front wheels through the drivetrain.
+
+The rear differential lock connects the left and right wheels; front-wheel drive connects the two axles. They serve different purposes and can often be used together.
+
+## All-wheel drive (AWD) and four-wheel drive (4WD)
+
+Both terms describe systems capable of driving all four wheels. AWD is more commonly associated with passenger cars and 4WD with off-road vehicles, but the terminology is not universal.
 
 ### The centre differential
 
-In a turn, the fronts travel farther on average than the rears. On a four-wheel drive system that
-uses a [centre differential](glossary.md#centre-differential), each axle differential lets its left
-and right wheels differ in speed. The centre differential does the same for the front and rear
-driveshafts. A Torsen-type centre differential can also bias torque towards the axle with more grip.
+During a turn, the front wheels generally travel farther than the rear wheels. A [centre differential](glossary.md#centre-differential) accommodates the resulting difference in axle speeds, just as an axle differential accommodates the difference between left and right wheels. It can be open, limited-slip (including Torsen-type), or lockable.
 
 <div class="widget" data-widget="diff-centre"></div>
 
@@ -234,32 +194,23 @@ amount of tyre scrub and driveline wind-up depends on grip and how much the driv
 
 </div>
 
-Try a tighter turn and lock the centre. On firm ground, the shafts and gears can twist under the
-load until a tyre scrubs. On loose ground, the surface gives more easily, and tying both axles
-together lets the axle with grip keep pulling even if the other spins. Some full-time four-wheel
-drive systems have a selectable centre lock for this reason.
+There are three common approaches:
+
+- **Permanent drive:** both axles receive torque during normal driving, not necessarily equally. A centre differential or another suitable mechanism accommodates speed differences.
+- **Automatically engaged drive:** a controlled coupling sends torque to the other axle when additional traction is needed or anticipated.
+- **Rigidly connected drive:** the front and rear axles are connected at a fixed speed ratio, as in traditional selectable 4WD and many tractors.
+
+Rigidly connected drive should generally not be used on dry, high-grip roads. The axles need different speeds in a turn, but the connection prevents this. On loose ground the tyres can slip to compensate; on firm ground torsional stress builds up in the drivetrain. This is called **drivetrain wind-up**.
+
+Some permanent 4WD systems have a lockable centre differential. A centre lock connects the front and rear axles; an axle lock connects the left and right wheels.
 <span class="sources">[Toyota full-time 4WD manual](https://www.toyota.com/content/dam/toyotaowners/digital-owners-manual-v2/en/om35c28u/chapter/ch04se050426.html)</span>
 
-With three equal-split open differentials, one wheel on ice can still leave the vehicle stuck.
-The axle with the slippery wheel can take little torque, so the centre sends little to the other
-axle too. Four driven wheels help a vehicle get moving. Braking and turning already use all four
-tyres' grip, whichever wheels the engine drives.
+With three equal-split open differentials, a vehicle can become stuck if just one wheel loses all grip: the affected axle limits the torque that the centre differential can deliver to the other axle.
+With the centre differential locked, the rear axle can still drive the vehicle forward. An AWD system with a controlled coupling can engage the rear axle automatically. Even with all three differentials open, [traction control](driver-aids.md#traction-control) can brake the airborne wheel so the other three wheels can pull.
 
-## The tractor's diff lock and front-wheel drive
+In permanent AWD with three equal-split open differentials and identical final drives, each axle gets half the torque and each wheel gets a quarter. If one wheel lifts, all four receive almost no steady torque until the brake supplies resistance. With enough braking and grip, the three grounded wheels can use **up to three quarters of the available drive torque** between them.
 
-A tractor works where grip is poor, so it has two controls that most cars do not.
-
-- **The rear [diff lock](glossary.md#diff-lock).** When engaged, it joins the two rear wheels into
-  one solid shaft. Both turn at the same speed whatever the grip, so the wheel with grip does the
-  pulling. A locked axle scrubs its tyres in a turn, so it is meant for straight work in the field.
-- **Front-wheel drive ([MFWD](glossary.md#mfwd)).** When engaged, it gears the front axle to the
-  rear through a clutch, with no centre differential, so all four wheels drive. The whole
-  tractor's weight then presses on driven tyres, so together they can push harder. The clutch
-  holds the front and rear driveshafts to a fixed speed ratio. In a tight turn the front axle
-  travels farther, which can wind up the driveline on firm ground.
-
-Tractors often have brakes only on the rear axle. They can engage front-wheel drive when the foot
-brake is pressed, so that the drive shaft brakes the front wheels too.
+Four-wheel drive improves driving traction, but does not inherently improve braking grip, since ordinary two-wheel-drive cars already brake all four wheels.
 
 ## What Carlito simulates
 
