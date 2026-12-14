@@ -136,6 +136,43 @@ A **clutch-type LSD** uses friction plates to resist differences in wheel speed.
 [Eaton clutch LSD](https://www.eaton.com/content/dam/eaton/products/differentials-traction-control/Eaton-Performance-Brochure-Web.pdf#page=14) ·
 [Torsen's explanation](https://torsen.com/how-it-works/)</span>
 
+<details id="clutch-lsd"><summary>How can a clutch-type LSD give one wheel more torque?</summary>
+
+The spider gears still push equally on both side gears. A clutch adds a second way for the carrier to push on each side gear.
+
+<div class="widget" data-widget="diff-clutch"></div>
+
+On each side, a grey plate turns with the carrier and a blue plate turns with the side gear. A spring presses their flat faces together.
+
+The plates stay in contact, but they can slide past each other so the wheels can turn at different speeds.
+When you drive straight ahead and both wheels turn at the same speed, the plates turn together, so they lose no energy to sliding friction.
+
+If one wheel starts spinning faster than the other under acceleration, friction between the plates helps the wheel with grip pull harder. The trade-off is that the same friction resists the speed difference the wheels need in a turn. As the plates slide, they generate heat and gradually wear out.
+<span class="sources">[Eaton Posi clutch packs](https://www.eaton.com/content/dam/eaton/products/differentials-traction-control/Eaton-Performance-Brochure-Web.pdf#page=14)</span>
+
+</details>
+
+<details id="torsen"><summary>How does a Torsen get friction without clutch plates?</summary>
+
+Like the open differential above, the **Torsen T-2** has a rotating carrier and a side gear on each half-shaft. What changes is how the two side gears are connected.
+
+In the open differential, each spider gear meshes with both side gears. In the T-2, small gears called **pinions** do that job in pairs. They spin on axes parallel to the half-shafts.
+
+<div class="widget" data-widget="diff-open" data-torsen></div>
+
+Press **Play**. The green pinion meshes with the left side gear, the gold one with the right. Where they overlap in the middle, they mesh with each other and turn in opposite directions. Select **All pairs** to see how several pairs share the load.
+
+These gears have angled teeth, called **helical teeth**. The close-up below shows one side gear. Start with straight teeth for comparison, then select **Angled teeth** to see how its neighbour pushes on it.
+
+<div class="widget" data-widget="diff-torsen"></div>
+
+The gear presses against the carrier much as the clutch plates above press against each other. Friction at that contact can hold one side back and help drive the other.
+
+With little drive torque, the gears press only lightly against the carrier, so the wheels can easily turn at different speeds. Accelerate out of a bend and the extra pressure lets the differential send more torque to the wheel with grip, even before the other wheel starts to spin.
+<span class="sources">[Torsen T-2 cutaway](https://terminator-cobra.com/Torsen%20T-2%20Technical%20Sheet.pdf#page=1) · [How Torsen gears generate friction](https://torsen.com/how-it-works/)</span>
+
+</details>
+
 #### Torque bias ratio
 
 Suppose the tyre on ice can support 100 N·m and the axle has 350 N·m available. Without brake assistance, an open differential can deliver only 100 N·m to each wheel before the tyre on ice slips. If the brake supplies another 75 N·m of resistance, each half-shaft can carry 175 N·m.
@@ -149,7 +186,18 @@ If one wheel lifts off the ground, an LSD that relies on torque bias alone has n
 
 ### Locking differentials
 
-A locking differential solves the lifted-wheel problem by letting you connect the two half-shafts directly. With the **[diff lock](glossary.md#diff-lock)** engaged, the wheel on the ground can take the full axle torque even when the airborne wheel offers no resistance.
+A locking differential solves the lifted-wheel problem by forcing the two half-shafts to turn together. With the **[diff lock](glossary.md#diff-lock)** engaged, the wheel on the ground can take the full axle torque even when the airborne wheel offers no resistance.
+
+<details id="locking-mechanism"><summary>How does the diff lock work?</summary>
+
+Start with an open differential. In this design, a sliding ring carries two pins through the grey carrier. Select **Lock** to slide the pins into the blue side gear on the right.
+
+<div class="widget" data-widget="diff-clutch" data-lock></div>
+
+Why does locking one side lock both? The right side gear now turns with the carrier, so the green spider gears can no longer spin on their pin. That leaves the left side gear no way to turn faster or slower either.
+<span class="sources">[Tractor differential lock, figure 79](https://manuals.plus/m/04dd007bfdf0afe1fab8c00a25fe2c61a6931dce158f6b74ea92e60b161f61f0.pdf#page=83)</span>
+
+</details>
 
 The trade-off comes when you turn. The outside wheel needs to travel farther, but the lock forces both wheels to turn at the same speed. On firm ground, at least one tyre has to scrub across the surface.
 

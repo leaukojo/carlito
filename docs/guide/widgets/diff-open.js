@@ -1,5 +1,4 @@
-// Open differential cutaway. Equal tooth counts give a 1:1 ratio between
-// spider spin and side gear rotation relative to the carrier.
+// Open and T-2 differential cutaways. All gear speeds are relative to the carrier.
 (function () {
   'use strict';
   const TAU = 2 * Math.PI;
@@ -8,9 +7,15 @@
   const steel = [.55, .65, .77], gold = [1, .64, .19], mark = [1, .96, .81];
 
   // Build each part along X. The shader orients it on the axle or cross-pin.
-  function model() {
+  function model(torsen) {
     const data = [];
-    let orientation = 0, spin = 0;
+    const batches = [];
+    let orientation = 0, spin = 0, first = 0;
+    function batch(y = 0, z = 0, extra = false) {
+      const end = data.length / 11;
+      batches.push({ first, count: end - first, y, z, extra });
+      first = end;
+    }
     function quad(a, b, c, d, color) {
       const [x, y, z] = b.map((v, i) => v - a[i]);
       const [u, v, w] = d.map((v, i) => v - a[i]);
@@ -63,6 +68,11 @@
       }
     }
 
+    if (torsen) {
+      parallelGears(lathe, quad, point, batch, rate => { spin = rate; });
+      return { vertices: new Float32Array(data), batches };
+    }
+
     // Exaggerate the clearance so the side gears remain distinct from the carrier.
     const plate = 1.72, opening = .67, supportEnd = plate + .06;
     for (const angle of [0, Math.PI]) {
@@ -80,10 +90,68 @@
     }
     orientation = Math.PI / 2;
     lathe([[-1.43,.001],[-1.43,.165],[1.43,.165],[1.43,.001]], gold);
-    return new Float32Array(data);
+    batch();
+    return { vertices: new Float32Array(data), batches };
   }
 
-  function renderer(gl) {
+  function parallelGears(lathe, quad, point, batch, setSpin) {
+    // 24 teeth on a side gear, 12 on a pinion. Opposite helix hands
+    // give the same axial pitch at each of the three meshes.
+    function gear(start, end, rate, phase, color, marker) {
+      setSpin(rate);
+      const count = 24 / Math.abs(rate), radius = count * .03;
+      const pitch = TAU / count, root = radius - .067;
+      lathe([[start,.001],[start,root],[end,root],[end,.001]], color);
+      for (let tooth = 0; tooth < count; tooth++) {
+        // Mark opposite teeth so a reference stays visible as the gear turns.
+        const paint = tooth % (count / 2) === marker ? mark : color;
+        function section(x) {
+          const angle = phase + tooth * pitch - rate * x * .68;
+          const at = (r, f) => point(x, r, angle + f * pitch);
+          return [at(root-.006,-.32), at(radius+.048,-.13),
+            at(radius+.048,.13), at(root-.006,.32)];
+        }
+        let prev = section(start);
+        quad(...prev, paint);
+        for (let i = 1; i <= 18; i++) {
+          const next = section(start + (end - start) * i / 18);
+          for (let j = 0; j < 3; j++) quad(prev[j], prev[j+1], next[j+1], next[j], paint);
+          prev = next;
+        }
+        quad(...prev, paint);
+      }
+    }
+
+    // Cut away the carrier wall to expose the overlapping ends of each pair.
+    for (const sign of [-1, 1]) {
+      const x = sign * 1.48;
+      lathe([[x,.27],[x,1.54],[x+sign*.11,1.54],[x+sign*.11,.27]], steel);
+    }
+    batch();
+    for (const sign of [-1, 1]) {
+      setSpin(sign);
+      lathe([[sign*.08,.001],[sign*.08,.19],[sign*3.04,.19],[sign*3.04,.001]],
+        blue, 0, i => i % 16 < 2 ? mark : blue);
+    }
+    const spread = Math.asin(.36 / 1.08);
+    const front = Math.PI / 2;
+    // At each pitch contact, centre one tooth opposite a gap. Repeating
+    // the pair every 120 degrees preserves the phase of both tooth counts.
+    const left = (36 * (front - spread) - Math.PI) / 12;
+    const right = (24 * (front + Math.PI / 2) - Math.PI) / 12 - left;
+    gear(-1.48, -.38, -1, 0, blue, 5);
+    gear(.38, 1.48, 1, (36 * (front + spread) - Math.PI - 12 * right) / 24, blue, 2);
+    batch();
+    for (let i = 0; i < 3; i++) {
+      const mid = front + i * TAU / 3;
+      gear(-1.48, .32, 2, left + i * TAU / 3, green, 1);
+      batch(1.08 * Math.cos(mid - spread), 1.08 * Math.sin(mid - spread), i > 0);
+      gear(-.32, 1.48, -2, right + i * TAU / 3, gold, 3);
+      batch(1.08 * Math.cos(mid + spread), 1.08 * Math.sin(mid + spread), i > 0);
+    }
+  }
+
+  function renderer(gl, torsen) {
     const program = gl.createProgram();
     function shader(type, source) {
       const part = gl.createShader(type);
@@ -95,6 +163,7 @@
       attribute vec3 position, normal, paint;
       attribute vec2 part;
       uniform float orbit, relative;
+      uniform vec2 centre;
       varying vec3 color;
       vec3 rotateX(vec3 p, float a) {
         float c = cos(a), s = sin(a);
@@ -109,7 +178,7 @@
         vec3 eye = normalize(vec3(.24,.22,1));
         vec3 right = normalize(cross(vec3(0,1,0), eye));
         vec3 up = cross(eye, right);
-        vec3 p = transformPart(position);
+        vec3 p = transformPart(position) + rotateX(vec3(0.0, centre), orbit);
         gl_Position = vec4(dot(p,right)/3.35, dot(p,up)/1.78, -dot(p,eye)/4.0, 1);
         vec3 n = transformPart(normal);
         if (dot(n,eye) < 0.0) n = -n;
@@ -125,9 +194,9 @@
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
     gl.enable(gl.DEPTH_TEST);
-    const mesh = model();
+    const { vertices, batches } = model(torsen);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, mesh, gl.STATIC_DRAW);
+    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
     ['position', 'normal', 'paint', 'part'].forEach((name, i) => {
       const loc = gl.getAttribLocation(program, name);
       gl.enableVertexAttribArray(loc);
@@ -135,15 +204,21 @@
     });
     const orbit = gl.getUniformLocation(program, 'orbit');
     const relative = gl.getUniformLocation(program, 'relative');
-    return (angle, difference) => {
+    const centre = gl.getUniformLocation(program, 'centre');
+    return (angle, difference, allPairs) => {
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.uniform1f(orbit, angle);
       gl.uniform1f(relative, difference);
-      gl.drawArrays(gl.TRIANGLES, 0, mesh.length / 11);
+      for (const part of batches) {
+        if (part.extra && !allPairs) continue;
+        gl.uniform2f(centre, part.y, part.z);
+        gl.drawArrays(gl.TRIANGLES, part.first, part.count);
+      }
     };
   }
 
   function make(root) {
+    const torsen = root.hasAttribute('data-torsen');
     root.innerHTML = `
       <div class="hst-controls diff-modes">
         <div role="group" aria-label="Driving condition">
@@ -157,7 +232,8 @@
       <div class="coupling-controls diff-toolbar">
         <button type="button" data-play>Play</button>
         <button type="button" data-step>Step</button>
-        <label><input type="checkbox"> Follow carrier</label>
+        ${torsen ? '<label><input type="checkbox" data-pairs> All pairs</label>' : ''}
+        <label><input type="checkbox" data-follow> Follow carrier</label>
       </div>
       <div class="diff-scene">
         <canvas width="1340" height="712" role="img"
@@ -165,8 +241,8 @@
       </div>
       <div class="diff-key">
         <span style="--part:#338ce1">Side gears</span>
-        <span style="--part:#22b78c">Spider gears</span>
-        <span style="--part:#f8a332">Pin</span>
+        <span style="--part:#22b78c">${torsen ? 'Left pinion' : 'Spider gears'}</span>
+        <span style="--part:#f8a332">${torsen ? 'Right pinion' : 'Pin'}</span>
         <span style="--part:#91a6bf">Carrier</span>
       </div>
       <div class="driveline-cutaway-speeds" aria-live="polite">
@@ -176,7 +252,12 @@
       </div>`;
     const canvas = root.querySelector('canvas');
     const modes = root.querySelectorAll('.diff-modes button');
-    const follow = root.querySelector('input[type="checkbox"]');
+    const follow = root.querySelector('[data-follow]');
+    const pairs = root.querySelector('[data-pairs]');
+    if (torsen) {
+      follow.checked = true;
+      canvas.setAttribute('aria-label', 'Parallel green and gold pinions mesh in the middle. Each drives one blue side gear.');
+    }
     const play = root.querySelector('[data-play]');
     const speeds = root.querySelectorAll('strong');
     let angle = 0, relative = 0, offset = 0;
@@ -187,9 +268,9 @@
       root.querySelector('.diff-scene').remove();
       root.querySelector('.diff-key').remove();
     }
-    let render = gl && renderer(gl);
+    let render = gl && renderer(gl, torsen);
     function draw() {
-      if (render) render(follow.checked ? 0 : angle, relative);
+      if (render) render(follow.checked ? 0 : angle, relative, pairs?.checked);
     }
     function advance(delta) {
       angle = (angle + delta) % TAU;
@@ -230,8 +311,9 @@
       advance(TAU / 24);
     });
     follow.addEventListener('change', draw);
+    pairs?.addEventListener('change', draw);
     modes.forEach(button => button.addEventListener('click', () => selectMode(button)));
-    canvas.addEventListener('webglcontextrestored', () => { render = renderer(gl); draw(); });
+    canvas.addEventListener('webglcontextrestored', () => { render = renderer(gl, torsen); draw(); });
     if (gl && 'IntersectionObserver' in window) {
       const observer = new IntersectionObserver(([entry]) => {
         if (!root.isConnected) observer.disconnect();
@@ -240,7 +322,7 @@
       });
       observer.observe(canvas);
     }
-    selectMode(modes[0]);
+    selectMode(modes[torsen ? 1 : 0]);
   }
 
   window.GuideWidgets = window.GuideWidgets || {};
