@@ -2,8 +2,8 @@
 
 # Holding still
 
-<p class="lead">This page explains why a stationary vehicle can slide on a slope, how hill-start
-assist and auto hold work, and the limits of a transmission's parking lock.</p>
+<p class="lead">This page explains how vehicles are held stationary during temporary stops
+and when parked.</p>
 
 <div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Hill-start assist, auto hold, parking brake and parking pawl">Car</span>
@@ -11,107 +11,99 @@ assist and auto hold work, and the limits of a transmission's parking lock.</p>
 <span class="badge yes" title="Hill hold on some powershifts; active standstill on some CVTs">Tractor</span>
 </div>
 
-## How hard the slope pulls
+At a red light, the driver can hold the car still by pressing the brake pedal.
+Some cars can do this automatically. When parking, the vehicle must remain
+stationary even after the engine has been switched off.
 
-A 20% slope rises 20 metres for every 100 metres measured horizontally. This is an angle
-of about 11°. A 100% slope is 45°, not vertical.
+## Holding a vehicle on a slope
 
-On a slope, gravity has two effects: it pulls the vehicle downhill and presses it
-against the road. On a 20% slope, the downhill force is one fifth of the force pressing
-the vehicle against the road.
+A car parked on an icy hill can slide downhill even with all four wheels locked.
+As with [braking](brakes.md#the-tyre-grip-limit), the tyres must have enough grip
+to transmit the required force to the road.
 
-### The tyre holds first
+A 20% slope rises 20 metres for every 100 metres measured horizontally.
+On such a slope, the force pulling the vehicle downhill is 20% of the force
+pressing it against the road. To hold the vehicle with all four wheels locked,
+the tyres therefore need a [coefficient of friction](tyres.md#the-coefficient-of-friction)
+of at least 0.20, assuming the same coefficient at every wheel.
 
-Locking the wheels does not necessarily stop the vehicle from moving. The tyres must
-also have enough grip to resist the downhill force. If all the wheels are held, a 20%
-slope requires a [coefficient of friction](tyres.md#the-coefficient-of-friction) of at
-least 0.20, assuming the tyres all have the same coefficient.
-
-A parking brake that holds only the rear wheels cannot make use of the front tyres'
-grip. If the rear wheels carry half the load, they need a coefficient of at least 0.40
-to hold the same slope.
+If the parking brake holds only the rear wheels and they carry half the load,
+the required coefficient doubles to 0.40.
 
 <div class="widget" data-widget="holding-slope"></div>
 
 <div class="widget-limits" hidden>
 
-The car is already stationary, the brakes are strong enough to hold all four wheels, and
-each tyre carries one quarter of the load. The widget uses Carlito's
-[tyre and ground values](surfaces.md#how-the-class-changes-grip-and-drag). Real ice varies.
-Weight distribution, tipping and stopping distance are not modelled.
+The car is stationary, all four wheels are held and each carries one quarter of
+the load. The widget uses Carlito's
+[tyre and ground values](surfaces.md#how-the-class-changes-grip-and-drag).
+It does not model weight distribution, tipping or stopping distance.
 
 </div>
 
 <details><summary>Does a heavier vehicle slide sooner?</summary>
 
-Doubling the mass doubles both the downhill force and the available grip if the
-coefficient of friction remains constant. The steepest slope the tyres can hold
-therefore remains the same, although the brakes must resist twice the torque.
+If the coefficient of friction remains constant, doubling the vehicle's mass
+doubles both the downhill force and the available grip. The steepest slope it
+can hold remains the same.
 
-In reality, [tyre load sensitivity](slip.md#a-tyre-pressed-harder-grips-more-but-not-in-proportion)
-can reduce the coefficient as the load increases. Compare the two ends of the mass slider
-on ice at a 12% grade, with and without load sensitivity enabled.
+However, [tyre load sensitivity](slip.md#a-tyre-pressed-harder-grips-more-but-not-in-proportion)
+can reduce the coefficient as the load increases. The widget illustrates this effect.
 
 </details>
 
-## Rolling back on a hill start
-
-When starting uphill, there may be a moment between releasing the brake and developing
-enough driving torque to move forward. Even an automatic's
-[creep](coupling.md#creep) may not be enough on a steep slope.
-
-In a manual car, the driver can use the handbrake to hold the vehicle while gradually
-engaging the [clutch](coupling.md#the-friction-clutch), then release the handbrake as
-the engine begins to pull the car uphill.
+## Temporary stops
 
 ### Hill-start assist
 
-Hill-start assist keeps the service brakes applied briefly after the driver releases
-the brake pedal. The brakes are released as the vehicle pulls away or after a short
-timeout, usually a few seconds. In many cars, the function uses the same hydraulic
-valves introduced in [How ABS works](driver-aids.md#how-abs-works).
+When starting uphill, a car may roll backwards as the driver moves their foot
+from the brake to the accelerator. In a manual car, the handbrake can hold the
+car until the [clutch](coupling.md#the-friction-clutch) begins to transmit enough
+torque to move uphill.
 
-<span class="sources">[Mazda on hill launch assist](https://owners-manual.mazda.com/gen/en/mazda6/mazda6_8eb2eo14k/contents/05050300.html)</span>
+**Hill-start assist** does this automatically by maintaining brake pressure
+for a few seconds after the driver releases the pedal. In many cars it uses the
+same hydraulic valves as [ABS](driver-aids.md#how-abs-works).
+
+<span class="sources">[Mazda on hill launch assist](https://owners-manual.mazda.com/gen/en/mazda6/mazda6_8eb2eo14k/contents/05050107.html)</span>
 
 ### Auto hold
 
-Auto hold also keeps the brakes applied after the driver releases the pedal, but is
-designed for longer stops, including on level roads. At a red light, for example,
-the driver can leave an automatic car in D without keeping a foot on the brake.
+Unlike hill-start assist, **auto hold** is designed to hold the vehicle throughout
+a temporary stop, even on level ground. In an automatic car, this allows the
+driver to wait at a red light in D without keeping a foot on the brake.
 
-The function is usually enabled with a button. The brakes release when the driver
-starts to move off, and some systems automatically transfer the hold to the electric parking
-brake after a prolonged stop or when the ignition is switched off.
+The function is usually enabled with a button. It releases the brakes when
+the driver moves off. Some systems transfer the hold to the electric parking
+brake when the engine is switched off.
 
-<span class="sources">[Mazda on AUTOHOLD](https://owners-manual.mazda.com/gen/en/cx-5/cx-5_8hd5ee18k/contents/05050700.html)</span>
+<span class="sources">[Mazda on AUTOHOLD](https://www.mazdausa.com/static/manuals/2023/cx-5/contents/05050700.html?hw=hold&kw=hold)</span>
 
 ### The tractor's hill hold
 
-Some [powershift](gearbox-kinds.md#the-powershift) tractors, such as the Valtra N and T
-Series, can remain stationary on a hill in a driving mode without the operator
-keeping a foot on the brake or clutch pedal. This is useful when repeatedly stopping
-and starting during field or loader work.
+Some [powershift](gearbox-kinds.md#the-powershift) tractors, such as the Valtra N
+and T Series, can hold themselves on a slope without the operator pressing
+the brake or clutch pedal.
 
-<span class="sources">[Valtra on its powershift HillHold function](https://www.valtra.com/blog/technology/what-exactly-is-the-powershift-revolution.html)</span>
+<span class="sources">[Valtra on HillHold](https://www.valtra.com/blog/technology/what-exactly-is-the-powershift-revolution.html)</span>
 
 ### Active standstill on a CVT tractor
 
-A [power-split CVT](gearbox-kinds.md#the-tractors-power-split-cvt) can do something
-quite different. Its mechanical and hydraulic paths can turn at speeds that cancel
-each other at the output. The engine keeps running while the transmission holds the
-tractor stationary. Changing the transmission ratio lets it move away smoothly.
+A tractor with a [power-split CVT](gearbox-kinds.md#the-tractors-power-split-cvt)
+can use the transmission itself to remain stationary. The mechanical and
+hydraulic paths turn at speeds that cancel each other at the output, while
+the engine continues to run. This is called **active standstill**.
 
 <span class="sources">[Fendt on active stop control](https://www.fendt.com/uk/agricultural-machinery/tractors/fendt-200-vario)</span>
 
 <details><summary>Does active standstill consume fuel?</summary>
 
-A stationary wheel delivers no mechanical [power](mechanical-basics.md#power-from-a-turning-shaft),
-even when it exerts considerable torque. Its rotational speed is zero.
-
-Inside the CVT, however, components may still be turning, and the hydraulic pump
-must compensate for internal leakage. Holding a heavy load can require higher
-hydraulic pressure, increasing these losses. The engine supplies the energy, which
-is dissipated as heat.
+A stationary wheel transmits torque but no mechanical
+[power](mechanical-basics.md#power-from-a-turning-shaft).
+Inside the CVT, however, components are still turning and oil leaks through
+small internal clearances in the hydraulic circuit. The engine supplies the
+energy needed to overcome these losses. Holding a heavier load can increase
+hydraulic pressure and therefore the energy lost as heat.
 
 <span class="sources">[Power losses in a tractor's hydrostatic transmission](https://www.mdpi.com/2077-0472/15/22/2325)</span>
 
@@ -119,39 +111,38 @@ is dissipated as heat.
 
 ## Parking
 
-Hill-start assist, auto hold and active standstill are intended for temporary stops.
-For parking, vehicles use mechanisms designed to hold them without a running engine.
+### The handbrake and spring brakes
+
+The [parking brake](brakes.md#the-handbrake) holds a parked car, usually by
+applying the rear brakes. Heavy trucks generally use
+[spring brakes](brakes.md#air-and-spring-brakes), which remain applied even
+without compressed air.
+
+In a manual car, leaving the transmission in a low gear provides additional
+resistance to rolling because the wheels must turn the stopped engine.
+In most automatic cars, selecting P engages a
+[parking pawl](gearbox-kinds.md#the-parking-pawl).
+
+<span class="sources">[The Highway Code on parking on hills](https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252)</span>
 
 ### The park pawl
 
-The [parking pawl](gearbox-kinds.md#the-parking-pawl) in an automatic transmission
-locks its output shaft, rather than the individual wheels.
+The parking pawl locks the transmission's output shaft, not each wheel
+individually. In a front-wheel-drive car, using both Park and the rear parking
+brake allows all four tyres to contribute to holding the vehicle.
+
+<details><summary>How can a car roll downhill in Park?</summary>
 
 As explained in the [open differential](differentials.md#the-open-differential)
-section, locking the differential's carrier does not prevent its two wheels from
-turning in opposite directions. On a front-wheel-drive car parked on a slope, if one
-front tyre is on ice, it can slide and turn backwards while the other rolls downhill.
-The parking pawl remains engaged throughout.
+section, the two driven wheels can turn in opposite directions even when the
+differential's carrier is locked.
 
-![Two driven wheels viewed from the same side. Both move downhill to the right. The tyre on dry road rolls clockwise while the tyre on ice slips and turns anticlockwise.](img/park-on-ice.svg "The pawl stays engaged even as the car moves downhill.")
+If one front tyre is on ice, the other can roll downhill while the icy tyre
+slides and turns backwards. The parking pawl remains engaged.
 
-Both front wheels could also slide downhill without turning at all if neither tyre
-has enough grip.
+![Two driven wheels viewed from the same side. The tyre on dry road rolls downhill while the tyre on ice slides and rotates in the opposite direction.](img/park-on-ice.svg "The pawl stays engaged even as the car moves downhill.")
 
-### The handbrake and spring brakes
-
-The [parking brake](brakes.md#the-handbrake) usually holds the rear wheels of a car.
-On a front-wheel-drive car, using it together with Park allows all four tyres to
-help hold the vehicle, and applying it before releasing the foot brake reduces the
-load on the pawl.
-
-A manual car has no parking pawl. Leaving it in a low gear with the clutch engaged
-adds resistance from the stopped engine, providing a backup to the parking brake.
-
-Most heavy trucks instead rely on [spring parking brakes](brakes.md#air-and-spring-brakes),
-which remain applied without a supply of compressed air.
-
-<span class="sources">[The Highway Code on parking on hills](https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252)</span>
+</details>
 
 ## What Carlito simulates
 
