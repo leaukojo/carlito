@@ -21,6 +21,8 @@
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
   var AMBIENT = 20;
+  // Illustrative fixed grip threshold: cold brakes have 1.5 times the torque needed for grip.
+  var GRIP = 2 / 3;
   var CURVES = {
     pad: { name: 'pads on discs', pts: [[400, 1], [465, 0.86], [615, 0.86], [750, 0.5]] },
     race: { name: 'racing pads', pts: [[650, 1], [850, 0.7]] },
@@ -66,9 +68,6 @@
   function fmt(n) {
     return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
-  function energy(j) {
-    return j >= 1e6 ? (j / 1e6).toFixed(1) + ' MJ' : fmt(j / 1000) + ' kJ';
-  }
 
   function make(root) {
     root.innerHTML = '';
@@ -80,7 +79,7 @@
     });
 
     var svg = el('svg', { viewBox: '0 0 420 226', role: 'img',
-      'aria-label': 'Maximum brake torque against temperature, with a marker at the brake\'s temperature after the stops' }, root);
+      'aria-label': 'Available brake torque against temperature, with a fixed illustrative tyre grip limit' }, root);
     [0.5, 1].forEach(function (f) {
       el('line', { x1: X0, y1: py(f), x2: X1, y2: py(f), stroke: 'var(--fig-grid)' }, svg);
     });
@@ -89,14 +88,19 @@
     });
     el('path', { d: 'M' + X0 + ',' + (Y1 - 6) + ' L' + X0 + ',' + Y0 + ' L' + (X1 + 4) + ',' + Y0,
       fill: 'none', stroke: 'var(--fig-ink)', 'stroke-width': 1.5 }, svg);
-    text(svg, X0 - 6, py(1) + 4, 'full', { 'text-anchor': 'end' });
-    text(svg, X0 - 6, py(0.5) + 4, 'half', { 'text-anchor': 'end' });
+    text(svg, X0 - 6, py(1) + 4, '100%', { 'text-anchor': 'end' });
+    text(svg, X0 - 6, py(0.5) + 4, '50%', { 'text-anchor': 'end' });
     text(svg, X0 - 6, Y0 + 4, '0', { 'text-anchor': 'end' });
     [0, 300, 600, 900].forEach(function (t) {
       text(svg, px(t), Y0 + 18, String(t), { 'text-anchor': t === 0 ? 'start' : t === 900 ? 'end' : 'middle' });
     });
     text(svg, (X0 + X1) / 2, Y0 + 34, 'brake temperature, °C', { 'text-anchor': 'middle', fill: 'var(--fig-ink)', 'font-weight': 600 });
-    text(svg, X0, Y1 - 8, 'Maximum brake torque', { fill: 'var(--fig-ink)', 'font-weight': 600 });
+    text(svg, X0, Y1 - 8, 'Available brake torque (% of cold)', { fill: 'var(--fig-ink)', 'font-weight': 600 });
+    el('line', { x1: X0, x2: X1, y1: py(GRIP), y2: py(GRIP),
+      stroke: 'var(--fig-green)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, svg);
+    text(svg, X0 + 7, py(GRIP) + 15, 'Tyre grip limit', {
+      fill: 'var(--fig-green)', 'font-weight': 600
+    });
     var curve = el('polyline', { fill: 'none', stroke: 'var(--fig-blue)', 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
     var curveLabel = text(svg, X1, py(1) - 8, '', { 'text-anchor': 'end', fill: 'var(--fig-blue)', 'font-weight': 600 });
     var steps = el('g', {}, svg);
@@ -133,7 +137,6 @@
       var dR = v.cR > 0 ? e * (1 - v.bias) / 2 / v.cR : 0;
       var front = dF >= dR;
       var rise = front ? dF : dR;
-      var share = front ? v.bias : 1 - v.bias;
       var temp = AMBIENT + n * rise;
       var f = fade(c.pts, temp);
 
@@ -150,18 +153,14 @@
       guide.setAttribute('x1', x); guide.setAttribute('x2', x);
       dot.setAttribute('cx', x); dot.setAttribute('cy', py(f));
 
-      var which = v.cF > 0 ? (front ? 'Each front brake' : 'Each rear brake') : 'Each rear brake';
-      var where = v.curve === 'wet' ? ' (the oil it sits in)' : '';
-      var state = Math.round(f * 100) + ' % of the brake\'s cold maximum torque.';
-      if (f < 0.999) state += ' If the brakes can no longer reach the tyres\' grip limit, braking distance increases.';
-      var after = temp > TMAX ? 'over ' + TMAX + ' °C' : 'about ' + fmt(temp) + ' °C';
+      var after = temp > TMAX ? '>' + TMAX + ' °C' : fmt(temp) + ' °C';
+      var limited = f < GRIP;
       readout.innerHTML =
-        '<strong>Energy of motion: ½ × ' + fmt(m) + ' kg × (' + ms.toFixed(1) + ' m/s)² ≈ ' + energy(e) + '.</strong><br>' +
-        'From half this speed it would be ' + energy(e / 4) + ', a quarter as much.<br>' +
-        which + where + ' takes half of its axle\'s ' + Math.round(share * 100) + ' % share, about ' +
-        energy(e * share / 2) + ', and warms by about ' +
-        (rise < 10 ? rise.toFixed(1) : fmt(rise)) + ' °C a stop.<br>' +
-        'After ' + (n === 1 ? 'one stop' : n + ' stops with no time to cool') + ': ' + after + ', ' + state;
+        '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.5rem">' +
+        '<span>Brake temperature: <strong>' + after + '</strong></span>' +
+        '<span>Available torque: <strong>' + Math.round(f * 100) + '%</strong></span>' +
+        '</div><strong style="color:var(--fig-' + (limited ? 'red' : 'green') + ')">' +
+        (limited ? 'Brake-limited' : 'Tyre grip-limited') + '</strong>';
     }
     function setVehicle(chosen) {
       v = chosen;
