@@ -43,11 +43,16 @@ The ABS computer compares the wheel speeds and how quickly they change to estima
 speed of the vehicle. If a wheel slows much faster than the vehicle can reasonably be
 slowing, it may be about to lock.
 
-In a conventional hydraulic braking system, pressure created by the driver travels through
-an ABS hydraulic modulator before reaching the wheel brakes. Electrically operated valves
-allow the computer to reduce, hold or increase pressure at individual brakes independently
-of the driver's pedal movement. When the wheel recovers, pressure builds again. This cycle
-can repeat many times per second.
+Pressing the brake pedal operates the **[master cylinder](brakes.md#the-pedal)**, which
+pressurises the brake fluid. In older cars without ABS, this pressure was transmitted to
+the wheel brakes without electronic regulation. In most modern cars, an ABS hydraulic
+modulator sits between the master cylinder and the wheel brakes.
+
+![Two hydraulic braking systems compared. In the older design, the master cylinder supplies the wheel brakes directly. In the modern design, the ABS computer receives wheel-speed signals and operates the hydraulic modulator to regulate the pressure at each wheel brake.](img/abs-hydraulic-layout.svg "ABS adds individual brake-pressure control to the hydraulic braking system. The two independent hydraulic safety circuits and brake booster are omitted for clarity.")
+
+Electrically operated valves allow the computer to reduce, hold or increase pressure
+at individual brakes independently of the driver's pedal movement. When the wheel
+recovers, pressure builds again. This cycle can repeat many times per second.
 
 Heavy trucks use the same principle, but regulate compressed air instead of hydraulic
 fluid (see [Brakes](brakes.md)).
