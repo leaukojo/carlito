@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 218" width="420" height="218" class="park-on-ice" style="max-width: 34rem">
-<title>The two driven wheels in Park, seen from the same side</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" width="420" height="420" class="park-on-ice" style="max-width: 34rem">
+<title>A front-wheel-drive car moves downhill in Park; its two front wheels rotate in opposite directions</title>
 <style>
 .park-on-ice {
   --pi-ink: var(--fig-ink, #1c1c1f);
@@ -25,9 +25,42 @@
     <path d="M40 -18L52 -4L57 -23Z" fill="currentColor"/>
   </g>
 </defs>
-<g font-family="system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="var(--pi-ink)">
-  <text x="193" y="23">Car moves downhill</text>
-  <path d="M286 14H343V10L359 16L343 22V18H286Z"/>
+<g font-family="system-ui, sans-serif" font-size="14" fill="var(--pi-ink)" text-anchor="middle">
+  <text x="210" y="19" font-weight="600">Downhill →</text>
+  <rect x="20" y="35" width="380" height="147" rx="8" fill="var(--pi-ink)" opacity=".055"/>
+  <path d="M20 35H400 M20 182H400" stroke="var(--pi-ink)" opacity=".35" stroke-width="1.5"/>
+  <rect x="240" y="35" width="160" height="43" rx="6" fill="var(--pi-road)" opacity=".15"/>
+  <path d="M263 41l12 12 M292 41l12 12 M321 41l12 12 M350 41l12 12 M379 41l12 12" stroke="var(--pi-road)" opacity=".45" stroke-width="1.5"/>
+  <text x="367" y="69" fill="var(--pi-road)">Ice</text>
+  <g opacity=".25" fill="none" stroke="var(--pi-ink)" stroke-width="1.5" stroke-dasharray="5 4">
+    <rect x="47" y="60" width="230" height="96" rx="20"/>
+    <rect x="69" y="54" width="36" height="15" rx="4"/>
+    <rect x="69" y="147" width="36" height="15" rx="4"/>
+    <rect x="219" y="54" width="36" height="15" rx="4"/>
+    <rect x="219" y="147" width="36" height="15" rx="4"/>
+  </g>
+  <g transform="translate(60 0)">
+    <rect x="47" y="60" width="230" height="96" rx="20" fill="var(--fig-paper, #e7e7e7)" stroke="var(--pi-ink)" stroke-width="2"/>
+    <path d="M106 72H199L221 89V127L199 144H106L93 127V89Z" fill="var(--pi-road)" fill-opacity=".12" stroke="var(--pi-ink)" stroke-width="1.5"/>
+    <path d="M116 72V144 M199 72V144" stroke="var(--pi-ink)" opacity=".65"/>
+    <path d="M237 69H264 M237 147H264" stroke="var(--pi-road)" stroke-width="3"/>
+    <g fill="var(--pi-ink)">
+      <rect x="69" y="54" width="36" height="15" rx="4"/>
+      <rect x="69" y="147" width="36" height="15" rx="4"/>
+      <rect x="219" y="54" width="36" height="15" rx="4"/>
+      <rect x="219" y="147" width="36" height="15" rx="4"/>
+    </g>
+    <path d="M237 70V146" stroke="var(--pi-ink)" stroke-dasharray="4 3" stroke-width="1.5"/>
+    <rect x="218" y="96" width="38" height="24" rx="5" fill="var(--pi-ink)"/>
+    <text x="237" y="113" fill="var(--fig-paper, #e7e7e7)" font-size="14" font-weight="700">P</text>
+    <path d="M280 108H322 M313 101L322 108L313 115" fill="none" stroke="var(--pi-slip)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="367" y="170">Dry road</text>
+  <text x="210" y="199" font-size="13">Dashed outline: previous position</text>
+</g>
+<g transform="translate(0 202)" font-family="system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="var(--pi-ink)">
+  <text x="210" y="23">Front wheels (side views)</text>
+
   <path d="M210 45V204" stroke="var(--pi-ink)" opacity=".22"/>
   <g transform="translate(105 104) rotate(10)">
     <path d="M-83 42H83" stroke="var(--pi-ink)" stroke-width="3"/>
@@ -42,6 +75,6 @@
   <text x="105" y="183">Dry road</text>
   <text x="105" y="205" fill="var(--pi-road)">Rolls downhill</text>
   <text x="315" y="183">Ice</text>
-  <text x="315" y="205" fill="var(--pi-slip)">Spins in reverse</text>
+  <text x="315" y="205" font-size="15" fill="var(--pi-slip)">Slides, spins backwards</text>
 </g>
 </svg>

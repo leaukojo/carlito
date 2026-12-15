@@ -176,16 +176,22 @@ holding the vehicle.
 
 </details>
 
-<details><summary>How can a car roll downhill in Park?</summary>
+<details><summary>Why Park alone may not be enough</summary>
+
+Imagine a front-wheel-drive car parked on a slope in P, without the parking
+brake applied.
 
 As explained in the [open differential](differentials.md#the-open-differential)
-section, the two driven wheels can turn in opposite directions even when the
-differential's carrier is locked.
+section, the differential transmits approximately equal torque to both wheels.
+If one front tyre is on ice, the holding torque at both wheels is limited by
+the grip of that tyre, even if the other is on dry asphalt.
 
-If one front tyre is on ice and the slope is steep enough, the other can
-roll downhill while the icy tyre slides and turns backwards. The parking pawl remains engaged.
+If the slope is steep enough, the wheel on asphalt can roll downhill while
+the wheel on ice slides and rotates in the opposite direction. The two wheels
+rotate at equal speeds in opposite directions, so the transmission's output
+shaft remains stationary and the parking pawl remains engaged.
 
-![Two driven wheels viewed from the same side. The tyre on dry road rolls downhill while the tyre on ice slides and rotates in the opposite direction.](img/park-on-ice.svg "The pawl stays engaged even as the car moves downhill.")
+![Top view of a car moving downhill with one front tyre on ice, followed by side views showing the two front wheels rotating in opposite directions.](img/park-on-ice.svg "The pawl stays engaged even as the car moves downhill.")
 
 </details>
 
