@@ -1,5 +1,3 @@
-[AI-GENERATED CONTENT AWAITING HUMAN REVIEW]
-
 # ABS, traction and stability control
 
 <p class="lead">This page explains how ABS, traction control and stability control work.</p>
