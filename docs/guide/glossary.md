@@ -932,7 +932,7 @@ that each stand for a kind of ground. Anything that is not painted terrain count
 A valve that keeps the coolant inside the engine until it is warm, then lets it through to the
 radiator. A pellet of wax inside it melts and expands as it heats, which opens the valve.
 
-See [Fuel, coolant, battery and air](auxiliary.md).
+See [Fuel](fuel.md), [Engine cooling](cooling.md), [Electrical supply and instruments](auxiliary.md) and [Compressed-air supply](truck-air.md).
 
 ### Torque
 The turning effect of a force, measured in newton-metres.

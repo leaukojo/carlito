@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 253" width="460" height="253" role="img" aria-labelledby="fuel-rate-title fuel-rate-desc">
+<title id="fuel-rate-title">Fuel consumption per hour at steady speed</title><desc id="fuel-rate-desc">Carlito saloon, flat road, no wind, automatic gear selection as in fuel-burn.js. A separate point at zero shows neutral idle.</desc>
+<!-- Data calculated using the unchanged docs/guide/widgets/fuel-burn.js solve and autoGear logic, sampling at 5 km/h from 10 to 150. -->
+<style>text{font:12px system-ui,sans-serif;fill:var(--fig-ink,#25252a)} .axis{stroke:var(--fig-ink,#25252a);stroke-width:1.4;fill:none}.curve{stroke:var(--fig-blue,#1d5ca8);stroke-width:2.8;fill:none;stroke-linejoin:round}.dot{fill:var(--fig-orange,#b86711)}@media(prefers-color-scheme:dark){text{fill:var(--fig-ink,#e9e7e2)}.axis{stroke:var(--fig-ink,#e9e7e2)}.curve{stroke:var(--fig-blue,#8ab6ff)}.dot{fill:var(--fig-orange,#f6af65)}}</style>
+<text x="60" y="17" font-weight="600">Fuel used per hour (L/h)</text>
+<path d="M60 200.00 H440" stroke="var(--fig-grid,#d5d8dc)"/><text x="51" y="204.00" text-anchor="end">0</text>
+<path d="M60 179.25 H440" stroke="var(--fig-grid,#d5d8dc)"/><text x="51" y="183.25" text-anchor="end">2</text>
+<path d="M60 158.50 H440" stroke="var(--fig-grid,#d5d8dc)"/><text x="51" y="162.50" text-anchor="end">4</text>
+<path d="M60 137.75 H440" stroke="var(--fig-grid,#d5d8dc)"/><text x="51" y="141.75" text-anchor="end">6</text>
+<path d="M60 117.00 H440" stroke="var(--fig-grid,#d5d8dc)"/><text x="51" y="121.00" text-anchor="end">8</text>
+<path d="M60 96.25 H440" stroke="var(--fig-grid,#d5d8dc)"/><text x="51" y="100.25" text-anchor="end">10</text>
+<path d="M60 75.50 H440" stroke="var(--fig-grid,#d5d8dc)"/><text x="51" y="79.50" text-anchor="end">12</text>
+<path d="M60 54.75 H440" stroke="var(--fig-grid,#d5d8dc)"/><text x="51" y="58.75" text-anchor="end">14</text>
+<path d="M60 34.00 H440" stroke="var(--fig-grid,#d5d8dc)"/><text x="51" y="38.00" text-anchor="end">16</text>
+<path class="axis" d="M60 30 V200 H444"/>
+<text x="60" y="218" text-anchor="middle">0</text>
+<text x="136" y="218" text-anchor="middle">30</text>
+<text x="212" y="218" text-anchor="middle">60</text>
+<text x="288" y="218" text-anchor="middle">90</text>
+<text x="364" y="218" text-anchor="middle">120</text>
+<text x="440" y="218" text-anchor="middle">150</text>
+<text x="250" y="241" text-anchor="middle">Road speed (km/h)</text>
+<polyline class="curve" points="85.33,192.73 98.00,192.33 110.67,188.48 123.33,189.59 136.00,189.96 148.67,187.46 161.33,187.43 174.00,184.93 186.67,184.14 199.33,181.41 212.00,178.39 224.67,175.07 237.33,171.41 250.00,167.39 262.67,163.01 275.33,158.23 288.00,153.03 300.67,147.39 313.33,141.30 326.00,134.73 338.67,127.67 351.33,120.08 364.00,111.95 376.67,103.26 389.33,93.99 402.00,84.11 414.67,73.61 427.33,62.47 440.00,50.66"/>
+<circle class="dot" cx="60" cy="196.42" r="4.5"/>
+<text x="68" y="187.42">Neutral idle</text>
+</svg>

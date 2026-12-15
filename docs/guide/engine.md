@@ -97,7 +97,7 @@ computer asks for less (even if you do not touch the pedal).
 At a steady idle, the engine makes just enough torque to overcome its own friction and
 run whatever it’s driving. Even with nothing else to drive, it still burns fuel to
 overcome friction, move air and pump oil. Much of that fuel’s energy leaves as heat in
-the exhaust or through the cooling system. An ideal shaft with no load or friction
+the exhaust or through the [cooling system](cooling.md). See [Fuel](fuel.md#idling-and-driving) for a comparison with driving. An ideal shaft with no load or friction
 would need no power to keep spinning.
 
 Some commercial trucks use a higher working engine speed while stationary to supply
@@ -225,6 +225,14 @@ as the vehicle slows.
 
 When you switch the engine off at a standstill, fuel stops flowing and friction brings
 the crankshaft to a stop.
+
+### Engine load
+
+The dashboard of a truck or tractor may show engine load as a percentage. The accelerator position tells the engine's computer what the driver wants; load tells us how hard the engine is actually working. A tractor's governor can maintain the same engine speed while a plough encounters harder soil: the governor supplies more fuel, the engine produces more torque, and the load reading rises without the pedal moving.
+
+Different instruments define their percentages differently. A torque percentage may compare delivered torque with a fixed reference torque, while another load reading may compare it with the torque available at the current RPM. A load reading is not necessarily zero at idle, and it does not directly measure fuel consumption.
+
+In Carlito, the truck and tractor signal is a J1939-style torque percentage: the full-load curve torque at the current RPM multiplied by the controller's delivered fuel fraction, divided by the engine's peak reference torque. This excludes the separate motoring term in the crank torque calculation. A powered implement raises the fuel demand. For the consequences for fuel use, see [Fuel](fuel.md#how-much-is-burned).
 
 <span id="stopping-or-stalling"></span><span id="what-makes-an-engine-stall"></span>
 
@@ -499,7 +507,7 @@ There are two limiters in a vehicle:
   the cylinders and the passages where oil and coolant flow.
 - **Radiator.** Coolant picks up heat as a pump moves it through the block and head.
   Air flowing over the radiator's fins carries that heat away, and the cooler coolant
-  returns to the engine. See [Coolant](auxiliary.md#coolant) for how the thermostat and
+  returns to the engine. See [Engine cooling](cooling.md) for how the thermostat and
   fan help control engine temperature.
 - **Oil pump, filter and sump.** In a typical engine, oil collects in the sump, a pan
   underneath the engine. The pump sends it through a filter and on to moving parts.

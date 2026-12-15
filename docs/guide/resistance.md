@@ -44,7 +44,7 @@ car that is happy at 100 km/h drinks fuel at 160, and why a top speed cannot be 
 fitting a stronger engine: doubling the power adds only about a quarter to the top speed.
 
 Slower is not always cheaper, though. An engine burns some fuel just to keep itself turning,
-however slowly the car goes ([see Fuel](auxiliary.md#how-much-is-burned)), and a slow car spreads
+however slowly the car goes ([see Fuel](fuel.md#litres-per-hour-and-litres-per-100-km)), and a slow car spreads
 that cost over fewer kilometres. So each car has a middle speed, in its top gear, at which it
 goes furthest on a litre: faster, the air costs more; slower, the engine's own upkeep does.
 

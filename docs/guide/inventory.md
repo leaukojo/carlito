@@ -42,7 +42,7 @@ the two semi tractor units.
 | Towing | [towing.md](towing.md) | fifth wheel and drawbar, articulation, jackknife, trailer brakes, trailer bus |
 | Implements and the PTO | [implements.md](implements.md) | three-point hitch, draft, PTO, hydraulic remote, ISOBUS |
 | Wind and conditions | [conditions.md](conditions.md) | wind, gusts, wind direction, day and night |
-| Fuel, coolant, battery and air | [auxiliary.md](auxiliary.md) | the simple labelled models |
+| Fuel, cooling, electrical supply and compressed air | [Fuel](fuel.md), [Engine cooling](cooling.md), [Electrical supply](auxiliary.md), [Compressed-air supply](truck-air.md) | the simple labelled models |
 | Position, heading and distance | [position.md](position.md) | GPS, heading, odometer, hour meter, acceleration and impact |
 | Controls and who drives | [controls.md](controls.md) | key easing, gear selection, bridge or local input, lamps and horn, the settings and SANDBOX switches |
 | How the simulation works | [simulation.md](simulation.md) | how the simulator computes each topic, and its values |

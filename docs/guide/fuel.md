@@ -1,0 +1,135 @@
+[AI-GENERATED CONTENT AWAITING HUMAN REVIEW]
+
+# Fuel
+
+<p class="lead">How fuel reaches the engine, why consumption changes as you drive, and what the dashboard readings mean.</p>
+
+<div class="badges" role="group" aria-label="Vehicle families">
+<span class="badge yes" title="Combustion-engine cars and vans">Car</span>
+<span class="badge yes" title="Diesel trucks">Truck</span>
+<span class="badge yes" title="Diesel tractors">Tractor</span>
+</div>
+
+## The tank and the gauge
+
+Fuel is stored in a tank, usually well away from the engine. A pump sends it through a filter to the engine's fuel system. The [injectors](engine.md#changing-speed) meter the small quantities needed for combustion.
+
+[ILLUSTRATION PLACEHOLDER] Fuel tank, pump, fuel filter, fuel line and float sender; show the float at two levels and the corresponding gauge readings.
+
+In a common fuel level sender, a float rises and falls on the surface of the fuel. Its arm moves a contact along a resistor. The changing resistance tells the electronics how high the fuel is in the tank. The gauge responds slowly so that fuel sloshing in a corner or on a hill does not make the needle swing. A low-fuel warning appears before the tank runs dry.
+
+<figure>
+<img src="img/dashboard-fuel-temperature-gauges.jpg" alt="Honda instrument panel with fuel level gauge marked E and F and coolant temperature gauge marked C and H, next to the speedometer">
+<figcaption>Fuel and coolant temperature gauges. Photo: OKJaguar, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Honda_Pilot_dashboard.jpg">Wikimedia Commons</a>.</figcaption>
+</figure>
+
+## How much is burned
+
+A litre of petrol contains about 31 million joules of chemical energy. Only some of that energy reaches the wheels. Hot exhaust and the cooling system carry away much of the rest; friction and equipment driven by the engine also consume power.
+
+![Illustrative energy split for a conventional petrol car in mixed driving: roughly 70 per cent engine losses, 10 per cent drivetrain and accessories, and 20 per cent reaching the wheels.](img/fuel-energy-split.svg)
+
+These proportions vary with the engine and driving conditions. At idle, none of the fuel's energy moves the vehicle. On a motorway, the wheels generally receive a larger share.
+
+<span class="sources">[US Department of Energy: where the energy goes](https://www.fueleconomy.gov/feg/atv.shtml)</span>
+
+### Idling and driving
+
+The engine needs fuel even when the car is stationary. Its pistons, bearings and pumps must keep moving, and a petrol engine must draw air past its partly closed throttle. Combustion releases much more energy than is needed for that mechanical work; much of the energy leaves as heat. The fuel does not all go into overcoming friction.
+
+Consider a car which burns 0.8 L/h at idle and uses 6 L/100 km at a steady 100 km/h:
+
+| Situation | Fuel per hour | Fuel in 10 minutes |
+| --- | ---: | ---: |
+| Idling | 0.8 L | 0.13 L |
+| Driving at 100 km/h | 6 L | 1 L |
+
+This example is illustrative, not a measurement of a particular car. Idling requires much less fuel per hour, but it gets the car nowhere. Engine size, temperature and accessories such as air conditioning affect both figures. The US Department of Energy gives approximately 0.95–1.9 L/h as a broad idling estimate; small warm engines with little accessory load can use less.
+
+<span class="sources">[US Department of Energy: driving more efficiently](https://www.fueleconomy.gov/feg/driveHabits.jsp)</span>
+
+### Slowing down without burning fuel
+
+**A moving car can keep its engine turning without burning any fuel.**
+
+When you release the accelerator in gear, the direction of power transmission can reverse. Instead of the engine turning the wheels, the moving wheels turn the engine through the gearbox. In many modern injection engines, the computer stops injecting fuel entirely while the wheels keep the engine sufficiently above idle speed. This is called **deceleration fuel cut-off**.
+
+Shift to neutral, and the connection to the wheels is lost. The engine must now burn fuel to keep itself turning at idle. This is why shifting to neutral on a descent where you need to slow down can actually increase fuel consumption, as well as removing [engine braking](engine.md#engine-braking).
+
+Fuel injection resumes before the engine falls to idle; cold engines and other operating conditions can also prevent fuel cut-off. Coasting in gear slows the car more quickly than coasting with the engine disconnected. If you need to maintain momentum rather than slow down, the overall fuel use depends on the whole journey, not just whether the instantaneous reading is zero. Some automatic cars manage a separate sailing mode themselves. Do not select neutral to coast downhill: keeping the vehicle under control comes first.
+
+<span class="sources">[Mitsubishi service information on deceleration fuel shut-off](https://mitsubishitechinfo.com/data/DG/2022/02/HTML/N502040A10002600USA.htm) · [Highway Code, rule 122 on coasting](https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158)</span>
+
+### Waiting at a red light
+
+When the vehicle is stationary, its wheels can no longer keep the engine turning. Fuel cut-off during a descent and fuel use while waiting at a light are therefore two different situations.
+
+- **Manual:** for an ordinary wait, select neutral, release the clutch pedal and hold the car with the brake. Leaving a gear selected with the clutch fully pressed also disconnects the engine, but keeps the clutch release mechanism loaded. For a very brief stop, remaining ready to move off can be appropriate.
+- **Conventional automatic:** in D, a [torque converter](coupling.md#the-torque-converter) may still transmit a small torque to the stationary wheels. The brakes prevent movement, but the engine has to keep circulating oil in the converter. N usually removes some of that load. For a normal short stop, leaving the selector in D and holding the brake is the intended operation of many automatics. Repeatedly selecting N is not necessary. For a longer wait, follow the vehicle's handbook and secure the vehicle.
+- **Stop-start systems:** many cars switch the engine off automatically at a stop and restart when the driver is ready to move. Depending on the design, selecting N or releasing the brake changes this behaviour. Some dual-clutch and automatic transmissions also disconnect the drive internally while stopped.
+
+See [Holding still](holding.md#temporary-stops) for the ways the brakes keep the vehicle stationary.
+
+<span class="sources">[Toyota: stopping and parking](https://www.toyota.com/content/dam/toyotaowners/digital-owners-manual-v2/en/om0e310u/chapter/ch04se010401.html) · [Toyota: stop-start operation](https://www.toyota.com/content/dam/toyotaowners/digital-owners-manual-v2/en/om35c07u/chapter/ch04se050412.html)</span>
+
+### Litres per hour and litres per 100 km
+
+Fuel consumption can be displayed in two ways:
+
+- **L/h** measures how quickly fuel is leaving the tank right now. It works at any speed, including when the vehicle is stopped. It is particularly useful on tractors, which may spend hours operating machinery without travelling far.
+- **L/100 km** measures how much fuel is used to cover a given distance. It is useful for comparing road journeys.
+
+At 10 km/h, it takes ten hours to cover 100 km. At 50 km/h, it takes only two. Even if the faster car uses more fuel each hour, it may use less fuel to finish the trip. At zero speed, litres per 100 km has no finite meaning.
+
+The graph below shows the modelled hourly fuel consumption of Carlito's saloon on level ground, at a steady speed in the gear selected by the existing fuel widget. Its idle point is shown separately: the engine idles in neutral.
+
+![Fuel consumption in litres per hour versus steady road speed on level ground in the Carlito saloon model. The line rises from low road speeds to about 5.7 L/h at 100 km/h and rises faster at higher speeds. A separate dot at zero indicates neutral idle.](img/fuel-rate-speed.svg)
+
+At low speeds, the engine's own losses continue for the entire journey, and low gears can keep the engine spinning relatively fast. At high speeds, the car needs much more power to push air out of its way: doubling the speed roughly quadruples the air resistance and requires about eight times the aerodynamic power. See [Air and rolling resistance](resistance.md).
+
+These effects explain why the curve in litres per 100 km has a minimum even though the car generally burns more fuel each hour as it goes faster. Real engines also change their efficiency with RPM and load, and transmission ratios differ, so there is no single most economical speed for every car.
+
+### Gears, hills and loads
+
+At a given road speed, a higher gear lets the engine turn more slowly while supplying the same power to the wheels. This can reduce engine friction and pumping losses. A gear can also be too high: the engine may shake or be unable to supply the torque required, and a lower gear is then necessary.
+
+A climb adds the work of lifting the vehicle. A heavier vehicle takes more energy to climb or accelerate and usually has more rolling resistance, but extra mass by itself does not increase aerodynamic drag. A headwind or roof box changes the work needed to push through the air. Going downhill, gravity supplies some of the required power and can eventually drive the engine instead.
+
+Try changing the speed, slope and gear below. Compare the hourly fuel rate in the readout with the fuel per 100 km on the graph. At 0 km/h, note how the engine still uses fuel.
+
+<div class="widget" data-widget="fuel-burn"></div>
+
+<div class="widget-limits" hidden>
+
+The car is Carlito's `sedan`, at steady speed with no wind. The curve selects the highest feasible gear that keeps the engine above 1,200 rpm where possible; the marker uses the selected gear. Gear changes explain the steps in the curve. The separate hourly graph uses the same steady-state calculation on level ground. Neither graph is a measured fuel economy map.
+
+The model uses a constant indicated petrol efficiency of 0.41. Its other losses vary with RPM and road load; a real engine's indicated efficiency also varies. At a standstill it assumes neutral idle. On a steep enough descent, braking absorbs power beyond the engine's own losses. Air conditioning and most electrical loads are not included.
+
+</div>
+
+## What Carlito simulates
+
+| Reading | How it is obtained |
+| --- | --- |
+| Fuel rate | Calculated from engine speed and the fuel actually delivered by the drivetrain controller, using the model's fuel energy and indicated efficiency. |
+| Tank level | Fuel consumption reduces the amount remaining in a deliberately scaled-down tank. |
+
+<details><summary>Model parameters and limitations</summary>
+
+The indicated efficiency is fixed at 0.41 for petrol and 0.45 for diesel. The tank holds 500 seconds' worth of fuel at rated full power, so the gauge moves visibly in a short session. An empty tank does not stop the engine. See [simulation parameters](simulation.md#fuel-coolant-battery-and-air).
+
+</details>
+
+## What you see in sloppyCAN
+
+| Signal | Direction | Unit | What it shows |
+| --- | --- | --- | --- |
+| `fuel` | out | % | Remaining fuel; warning below 15 %. |
+| `fuel_rate` | out | L/h | Modelled instantaneous fuel consumption. |
+
+## Related
+
+- [The engine](engine.md)
+- [Air and rolling resistance](resistance.md)
+- [Engine cooling](cooling.md)
+- [Electrical supply and instruments](auxiliary.md)

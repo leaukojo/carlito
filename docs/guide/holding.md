@@ -57,6 +57,8 @@ The widget below illustrates these effects, ignoring tyre load sensitivity for s
 
 ## Temporary stops
 
+The transmission does not have to be shifted to neutral at every red light. See [Waiting at a red light](fuel.md#waiting-at-a-red-light) for how fuel consumption and transmission load differ in manual and automatic cars.
+
 ### Hill-start assist
 
 When starting uphill, a car may roll backwards as the driver moves their foot

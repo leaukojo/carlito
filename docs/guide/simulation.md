@@ -540,7 +540,7 @@ Per level:
 Simulation-wide:
 
 - **Engine efficiency** (`FUEL_INDICATED_EFFICIENCY`): the
-  [fuel power equation](auxiliary.md#how-much-is-burned) uses 0.41 for petrol and 0.45 for diesel
+  [fuel model](fuel.md#what-carlito-simulates) uses 0.41 for petrol and 0.45 for diesel
   at every speed and load. At idle, the `sedan` burns about a third of a litre an hour to
   overcome its own friction.
   <!-- VehicleTelemetry.fuel_rate_lph, FUEL_INDICATED_EFFICIENCY [0.41, 0.45]; docs/drivetrain.md Fuel: the sedan idles at 0.34 L/h -->

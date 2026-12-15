@@ -17,8 +17,8 @@ sloppyCAN to the simulator. Out: sent by the simulator.</p>
 | `turnL` | in | flag | car, truck, tractor | Left turn signal. | [Controls and who drives](controls.md) |
 | `turnR` | in | flag | car, truck, tractor | Right turn signal. | [Controls and who drives](controls.md) |
 | `horn` | in | flag | car, truck, tractor | Horn button; honk on rising edge. | [Controls and who drives](controls.md) |
-| `checkEngine` | in | flag | car, truck, tractor | Check-engine warning LED. | [Fuel, coolant, battery and air](auxiliary.md) |
-| `battery` | in | flag | car, truck, tractor | Battery warning LED. | [Fuel, coolant, battery and air](auxiliary.md) |
+| `checkEngine` | in | flag | car, truck, tractor | Check-engine warning LED. | [Electrical supply and instruments](auxiliary.md) |
+| `battery` | in | flag | car, truck, tractor | Battery warning LED. | [Electrical supply and instruments](auxiliary.md) |
 | `brakeLamp` | in | flag | car, truck, tractor | Rear stop-lamp state, from the RAMN 0x1BB brake bit. | [Brakes](brakes.md) |
 | `tcs_off` | in | flag | car | Traction control off request. | [Slip and the grip curve](slip.md) |
 | `esc_off` | in | flag | car, truck | Electronic stability control off request. | [Understeer and oversteer](understeer.md) |
@@ -42,10 +42,10 @@ sloppyCAN to the simulator. Out: sent by the simulator.</p>
 | `odo` | out | km | car, truck, tractor | Odometer. | [Position, heading and distance](position.md) |
 | `status` | out | bitfield | car, truck, tractor | Status bitfield. | [Weight transfer and rollover](weight-transfer.md) |
 | `impact` | out | m/s^2 | car, truck, tractor | Impact event magnitude. | [Position, heading and distance](position.md) |
-| `fuel` | out | % | car, truck, tractor | Fuel level. | [Fuel, coolant, battery and air](auxiliary.md) |
-| `coolant` | out | degC | car, truck, tractor | Coolant temperature. | [Fuel, coolant, battery and air](auxiliary.md) |
+| `fuel` | out | % | car, truck, tractor | Fuel level. | [Fuel](fuel.md) |
+| `coolant` | out | degC | car, truck, tractor | Coolant temperature. | [Engine cooling](cooling.md) |
 | `brake_temp` | out | degC | car, truck, tractor | Brake temperature: the HOTTEST friction brake on the powered unit. | [Brakes](brakes.md) |
-| `battery` | out | V | car, truck, tractor | Battery/pack terminal voltage. | [Fuel, coolant, battery and air](auxiliary.md) |
+| `battery` | out | V | car, truck, tractor | Battery/pack terminal voltage. | [Electrical supply and instruments](auxiliary.md) |
 | `speed_limit` | out | km/h | car, truck, tractor | Road-speed governor: the maximum road speed this vehicle is allowed to make, 0 = ungoverned. | [The engine](engine.md) |
 | `hitch_pos` | in | % | tractor | Requested rear hitch position. | [Implements and the PTO](implements.md) |
 | `pto` | in | flag | truck, tractor | PTO engage request. | [Implements and the PTO](implements.md) |
@@ -64,7 +64,7 @@ sloppyCAN to the simulator. Out: sent by the simulator.</p>
 | `wheel_speed` | out | km/h | tractor | ISO wheel-based speed: the driveline's own speed, from the mean spin of the rear axle through the tire radius. | [Slip and the grip curve](slip.md) |
 | `ground_speed` | out | km/h | tractor | ISO ground-based speed: the chassis' own forward velocity, independent of the wheels. | [Slip and the grip curve](slip.md) |
 | `wheel_slip` | out | % | tractor | Wheel slip: how far wheel_speed runs ahead of ground_speed, as a percentage of wheel_speed. | [Slip and the grip curve](slip.md) |
-| `engine_hours` | out | h | truck, tractor | Hour meter: engine running time, accumulated while the key is at Ignition. | [Fuel, coolant, battery and air](auxiliary.md) |
+| `engine_hours` | out | h | truck, tractor | Hour meter: engine running time, accumulated while the key is at Ignition. | [Electrical supply and instruments](auxiliary.md) |
 | `draft_force` | out | % | tractor | Draft: the rearward pull of an implement working IN the soil, as a percentage of the tractor's rated draft. | [Implements and the PTO](implements.md) |
 | `guidance_curvature` | in | 1/km | tractor | Guidance curvature command: the reciprocal of the turn radius the guidance system wants the tractor to drive, negative = curving left. | [Steering and Ackermann](steering.md) |
 | `scv_flow` | in | % | tractor | Selective control valve flow command: how far the tractor's hydraulic remote is opened, 0 = closed. | [Implements and the PTO](implements.md) |
@@ -72,8 +72,8 @@ sloppyCAN to the simulator. Out: sent by the simulator.</p>
 | `tws` | out | m/s | car, truck, tractor | True wind speed, read straight out of the level's WindField - measured, not modeled. | [Wind and conditions](conditions.md) |
 | `fuel_rate` | out | L/h | car, truck, tractor | Fuel consumption rate, a LABELLED HONEST MODEL read out of the sim: the delivered fuel Drivetrain.applied_throttle adds fuel x to the crank over its motoring torque, and that torque's power over a sourced indicated efficiency per fuel is the burn, so a fuel cut burns nothing, idle burns the friction power, and part load costs more per kWh. | [Air and rolling resistance](resistance.md) |
 | `retarder` | in | % | truck | Auxiliary driveline retarder request, 0 = released. | [Brakes](brakes.md) |
-| `red_stop` | in | flag | truck | Red Stop Lamp from the J1939-73 DM1 lamp status byte: an active fault severe enough to stop the vehicle. | [Fuel, coolant, battery and air](auxiliary.md) |
-| `amber_warn` | in | flag | truck | Amber Warning Lamp from the J1939-73 DM1 lamp status byte: a fault that needs attention but does not stop the vehicle. | [Fuel, coolant, battery and air](auxiliary.md) |
+| `red_stop` | in | flag | truck | Red Stop Lamp from the J1939-73 DM1 lamp status byte: an active fault severe enough to stop the vehicle. | [Electrical supply and instruments](auxiliary.md) |
+| `amber_warn` | in | flag | truck | Amber Warning Lamp from the J1939-73 DM1 lamp status byte: a fault that needs attention but does not stop the vehicle. | [Electrical supply and instruments](auxiliary.md) |
 | `protect_lamp` | in | flag | truck | Protect Lamp from the J1939-73 DM1 lamp status byte: the NON-electronic fault — a fluid level, pressure or temperature out of range. | [The trucks](truck.md) |
 | `air_primary` | out | bar | truck | Service brake air pressure, circuit 1. | [Brakes](brakes.md) |
 | `air_secondary` | out | bar | truck | Service brake air pressure, circuit 2. | [Brakes](brakes.md) |

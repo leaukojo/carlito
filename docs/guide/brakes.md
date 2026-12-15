@@ -462,7 +462,7 @@ Compressed air is particularly useful on heavy vehicles because:
 
 Air brakes also require more equipment, including a compressor, reservoirs and
 an air dryer. Each brake application consumes stored air; repeated applications
-can deplete the supply faster than the compressor replenishes it.
+can deplete the supply faster than the compressor replenishes it. See [Compressed-air supply](truck-air.md) for how the reservoirs are filled, protected and monitored.
 
 <span class="sources">[Ontario air brake handbook](https://www.ontario.ca/document/official-air-brake-handbook) ·
 [Utah commercial driver manual on air brakes](https://dld.utah.gov/cdl-manual-section-5-air-brakes/)</span>
