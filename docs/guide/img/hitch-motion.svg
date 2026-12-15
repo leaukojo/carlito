@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 197" width="420" height="197" class="towhm-figure" style="max-width: 34rem">
-<title>A trailer can swing, tip and lean about three different axes</title>
+<title>Yaw, pitch and roll of a trailer</title>
 <style>
 .towhm-figure {
   --towhm-fill: var(--fig-fill, #f3f1ec);
@@ -23,9 +23,9 @@
 <g fill="var(--towhm-grid)" stroke="var(--towhm-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" text-anchor="middle">
   <!-- Dashed outlines show the starting position. Motion is exaggerated. -->
   <path d="M140 14V182M280 14V182" stroke="var(--towhm-grid)" stroke-width="2"/>
-  <text x="70" y="24">Swing</text>
-  <text x="210" y="24">Tip</text>
-  <text x="350" y="24">Lean</text>
+  <text x="70" y="24">Yaw</text>
+  <text x="210" y="24">Pitch</text>
+  <text x="350" y="24">Roll</text>
   <g>
     <text x="70" y="180">From above</text>
     <text x="210" y="180">From the side</text>
