@@ -78,8 +78,16 @@ Remember that [brakes turn movement into heat](brakes.md#brakes-turn-movement-in
 When a wheel locks, its brake disc stops rotating and the heat is generated instead
 by the tyre sliding against the road.
 
-A skilled driver without ABS can also brake hard without locking the wheels. ABS
-makes this possible automatically at each wheel.
+Before ABS, drivers were taught **cadence braking**: repeatedly pressing and releasing
+the brake pedal to regain grip and steering control. A more effective but difficult
+technique is **threshold braking**: adjusting pedal pressure to brake as hard as possible
+without locking the wheels. ABS can do this more effectively because it controls each
+wheel independently, whereas the driver has only one brake pedal for all four wheels.
+
+With modern four-wheel ABS, the driver should instead press the brake pedal firmly and
+keep it pressed during an emergency stop.
+
+<span class="sources">[Pennsylvania driver's manual: emergencies](https://www.pa.gov/agencies/dmv/driver-services/pennsylvania-drivers-manual/online-drivers-manual/special-circumstances-and-emergencies)</span>
 
 <details><summary>Braking on gravel and deep snow</summary>
 
@@ -151,28 +159,16 @@ balance stopping distance against directional stability.
 
 </details>
 
-<details><summary>Before ABS: pumping the brakes</summary>
-
-Before ABS, drivers were taught a technique called cadence braking: repeatedly pressing
-and releasing the brake pedal to prevent sustained wheel lock-up and regain steering control.
-
-This can be considered the manual predecessor to ABS. However, releasing the pedal reduces
-braking pressure at all four wheels, including those that still have grip. ABS can regulate
-each wheel independently and much faster than a human driver.
-
-With modern four-wheel ABS, the driver should instead press the brake pedal firmly and
-keep it pressed during an emergency stop.
-
-<span class="sources">[Pennsylvania driver's manual: emergencies](https://www.pa.gov/agencies/dmv/driver-services/pennsylvania-drivers-manual/online-drivers-manual/special-circumstances-and-emergencies)</span>
-
-</details>
-
 
 ## Traction control
 
-Traction control limits excessive slip during acceleration. The same wheel-speed sensors
-used for ABS can detect a driven wheel turning much faster than expected for the vehicle's
-speed. On a patch of ice, a driven wheel may spin even with the accelerator held steady.
+While ABS prevents the wheels from locking during braking, traction control (TC)
+prevents the driven wheels from spinning excessively during acceleration. Both systems
+rely on the same principle: keeping the tyres near the peak of the grip curve.
+
+TC uses the same wheel-speed sensors as ABS to detect excessive wheelspin. This can
+happen even when the driver keeps the accelerator steady, for example when a driven
+wheel crosses a patch of ice.
 
 If the driver requests more torque than the tyres can transmit, the system can ask the
 engine or electric motor to reduce its torque. This brings the tyres back towards a more
