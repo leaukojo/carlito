@@ -1,5 +1,3 @@
-[AI-GENERATED CONTENT AWAITING HUMAN REVIEW]
-
 # Holding still
 
 <p class="lead">This page explains how vehicles are held stationary during temporary stops
