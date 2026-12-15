@@ -261,16 +261,16 @@ rotate towards the braked side.
 - During understeer, the vehicle rotates too little. In a left bend, ESC may brake
   the left rear wheel to help rotate it into the bend.
 
-Why choose the front wheel in one case and the rear wheel in the other? Remember
-that tyres [share their grip between braking and turning](slip.md#sharing-grip-between-braking-and-turning).
-If the rear tyres are already struggling for sideways grip during oversteer, braking
-a front wheel avoids asking even more of the rear tyres. During understeer, braking
-a rear wheel avoids consuming the front tyres' remaining grip for cornering.
+Why choose the front wheel in one case and the rear wheel in the other? Excessive
+understeer and oversteer requiring ESC intervention are often caused by the front
+or rear tyres approaching their sideways grip limits. Since tyres
+[share their grip between braking and turning](slip.md#sharing-grip-between-braking-and-turning),
+ESC generally prefers to brake a wheel on the other axle. The resulting reduction
+in sideways force at that wheel can also help correct the vehicle's rotation.
 
-These are typical strategies, not fixed rules. The other wheel on the same side
-can also contribute to the desired turning moment, depending on its steering angle
-and available grip. The computer can brake several wheels at once and adjust their
-pressures independently.
+However, this is not a fixed rule. ESC may still brake the other wheel on the same
+side, or several wheels simultaneously, depending on the available grip and the
+corrective turning moment required.
 
 ESC can also ask the engine or motor to reduce driving torque. When the driver is
 accelerating, this leaves more of the driven tyres' grip available for cornering.
@@ -294,7 +294,7 @@ grip and weight transfer also influence the turning moment.
 
 </div>
 
-<span class="sources">[Bosch on electronic stability control](https://www.bosch-mobility.com/en/solutions/braking-systems/electronic-stability-program/) · [Toyota on vehicle stability control](https://jdmfsm.info/Auto/Japan/Toyota/Corolla/E170%20Corolla%20Auris%20%282012-2019%29/2012-2018%20Corolla%20Auris%20NRE180%20ZRE181%20NDE180%20Service%20Manual%20General%20%28N00015%29/N00015/manual/ncf/contents/NM100000000407C.html) · [Brake force allocation example](https://patents.google.com/patent/US6122584A/en)</span>
+<span class="sources">[Bosch on electronic stability control](https://www.bosch-mobility.com/en/solutions/braking-systems/electronic-stability-program/) · [Toyota on vehicle stability control](https://jdmfsm.info/Auto/Japan/Toyota/Corolla/E170%20Corolla%20Auris%20%282012-2019%29/2012-2018%20Corolla%20Auris%20NRE180%20ZRE181%20NDE180%20Service%20Manual%20General%20%28N00015%29/N00015/manual/ncf/contents/NM100000000407C.html) · [Brake force allocation example](https://patents.google.com/patent/US6122584A/en) · [Chalmers University: Vehicle Dynamics Compendium, section 4.6.2.1](https://research.chalmers.se/publication/520229/file/520229_Fulltext.pdf#page=323) · [Polytechnic University of Turin: ESC wheel selection and lateral force, pp. 3–4](https://iris.polito.it/retrieve/e384c42e-157a-d4b2-e053-9f05fe0a1d67/2011%20VSD%20esc%20skf_PORTO.pdf#page=4)</span>
 
 <details><summary>Beyond braking: torque vectoring and active steering</summary>
 
