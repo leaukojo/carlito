@@ -11,9 +11,6 @@ through a turn and how their brakes work together.</p>
 <span class="badge yes" title="A farm tipper trailer on a drawbar">Tractor</span>
 </div>
 
-A trailer changes the way a vehicle turns and brakes. Much depends on how
-the two vehicles are connected and how their brakes work together.
-
 ## Trailer couplings
 
 <span id="two-bodies-and-a-joint"></span>
@@ -31,13 +28,19 @@ in slope and, depending on its design, lean independently.
 <figcaption>A fifth wheel on a tractor unit. Photo by Acroterion, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Fifth_wheel_IHC_truck_MD1.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
 
-The [fifth wheel](glossary.md#fifth-wheel) of a tractor unit supports the front of a
-semi-trailer. A steel [kingpin](glossary.md#kingpin) beneath the trailer locks into
-the plate, allowing the trailer to turn around the pin. The plate itself pivots
-to accommodate changes in slope. A conventional road-going fifth wheel allows
-little independent sideways lean, whereas some off-road designs allow more.
+The [kingpin](glossary.md#kingpin) is a vertical steel pin fixed under the front
+of the semi-trailer. As the tractor unit reverses underneath, the slot in the
+[fifth wheel](glossary.md#fifth-wheel) guides the kingpin into locking jaws. The
+jaws stop the trailer from pulling away, while the broad greased plate carries
+the trailer's weight.
 
-![The open slot guides the kingpin into the fifth wheel. A cutaway shows the lock holding the pin while the trailer rests on the plate.](img/fifth-wheel.svg "The plate takes the weight and the lock holds the kingpin.")
+This arrangement allows the trailer to turn around the kingpin (yaw) and to pitch
+relative to the tractor as the road rises or falls. The pitching motion occurs
+at the fifth wheel's transverse pivot bearings. On an ordinary road-going fifth
+wheel, little independent roll is possible, so the truck and trailer tend to
+lean together.
+
+![An exploded view shows the kingpin, the fifth wheel and its transverse pivot bearings, with arrows indicating yaw and pitch. A section shows the jaws gripping the neck of the kingpin beneath the load-bearing plate.](img/fifth-wheel.svg "Yaw around the kingpin; pitch around the transverse bearings.")
 
 Because the coupling is near the truck's driven axles, part of the trailer's weight
 rests on those wheels and increases their [available grip](slip.md#a-tyre-pressed-harder-grips-more-but-not-in-proportion).
@@ -53,9 +56,8 @@ or locking during braking.
 <details><summary>Coupling and uncoupling a semi-trailer</summary>
 
 When detached, a semi-trailer rests on its wheels and two retractable front supports
-called **landing legs**. As the tractor unit backs beneath the trailer, the slot in
-the fifth wheel guides the kingpin into the locking jaws. Once the trailer is secured
-and its air hoses and electrical cables are connected, the legs can be raised.
+called **landing legs**. Once the trailer is secured on the fifth wheel and its air
+hoses and electrical cables are connected, the legs can be raised.
 To detach the trailer, the legs take over the weight from the fifth wheel again.
 
 ![First the trailer stands on its legs. Next the fifth wheel locks around the pin with the legs still down. Finally the lines are connected and the legs raised.](img/semi-coupling.svg "Read down to couple and up to uncouple.")
