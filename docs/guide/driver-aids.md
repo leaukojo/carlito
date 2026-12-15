@@ -373,7 +373,7 @@ The trailer's own wheel-speed and lateral acceleration sensors, and in some syst
 information, help it assess its rollover risk more directly. It can apply its own brakes
 to slow the combination even without a braking request from the driver.
 
-![Separate rear views of the same tractor and loaded trailer in a bend. The tractor remains stable while the trailer leans outwards and nearly unloads its inner wheels. The trailer detects the risk and applies its own brakes.](img/trailer-roll-stability.svg "The trailer may approach rollover even when the tractor remains stable and the driver has not noticed the danger.")
+![An articulated truck entering a bend, viewed from the front and side. The tractor stays upright while the heavily loaded trailer leans outward and automatically applies its own brakes.](img/trailer-roll-stability.svg "The driver may not yet sense that the trailer is approaching rollover.")
 
 European braking regulations require rollover control on many large air-suspended trailers.
 
