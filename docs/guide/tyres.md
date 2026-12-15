@@ -72,9 +72,26 @@ far better in the rain than a polished one. Dust, sand or spilled oil do the sam
   bearings.
 - **Spills are covered at once.** When a car leaks oil, marshals spread an absorbent powder over
   it, and a yellow flag with red stripes warns the drivers that the surface is slippery.
-- **Warm rubber sticks better.** Racing tyres grip best when hot, so in many series they are kept
-  under heated blankets before the start, and drivers weave from side to side behind the safety
-  car to keep them warm.
+
+</details>
+
+<details><summary>Tyre temperature management</summary>
+
+Tyres have a range of temperatures at which their rubber provides good grip.
+Below this range, the rubber may be too stiff to grip effectively. Above it,
+grip can decrease and wear can accelerate.
+
+This is particularly important in motorsport. Teams monitor tyre temperatures,
+choose rubber compounds suited to the track conditions and, where permitted, use
+heated blankets to warm the tyres before a race. Drivers also manage how hard they
+accelerate, brake and corner to keep the tyres within their useful temperature range.
+For example, drivers may weave from side to side behind the safety car to help keep
+their tyres warm.
+
+The overall temperature of the tread changes gradually over a lap.
+
+<span class="sources">[Pirelli on tyre operating temperatures](https://www.pirelli.com/global/en-ww/race/racingspot/seeing-through-the-window-50931/) ·
+[Tyre temperature measurements in motorsport](https://www.pirelli.com/tires/en-us/motorsport/car/gt/slick)</span>
 
 </details>
 
