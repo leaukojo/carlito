@@ -156,11 +156,18 @@ prevents the vehicle's weight from loading the parking pawl unnecessarily.
 
 <details><summary>First or reverse when parking on a slope?</summary>
 
-Many manufacturers recommend selecting first gear when facing uphill and reverse
-when facing downhill, while others recommend either gear. Both provide resistance
-to movement in either direction. The choice can also matter because turning the
-engine backwards can damage the timing mechanism in certain engines. The
-recommended gear therefore depends on the vehicle.
+Both first and reverse gears resist movement in either direction. Many manufacturers
+recommend selecting first gear when facing uphill and reverse when facing downhill.
+However, in both cases, if the vehicle rolls downhill, the wheels will force the
+engine to rotate backwards.
+
+This can be a problem in certain engines, where the timing belt or chain tensioning
+mechanism is designed for normal engine rotation. Rotating the engine backwards
+can cause the belt or chain to jump a tooth and potentially damage the engine.
+
+Manufacturers' recommendations differ, so the appropriate gear depends on the vehicle.
+Regardless of the gear selected, the parking brake remains the primary means of
+holding the vehicle.
 
 <span class="sources">[The Highway Code on parking on hills](https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252) ·
 [Ford's parking instructions](https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G1521671&Uid=G1601061&buildtype=web&countryCode=USA&div=f&languageCode=en&userMarket=GBR&vFilteringEnabled=False&variantid=2933) ·
