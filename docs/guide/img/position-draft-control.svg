@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="256" viewBox="0 0 720 256" style="max-width:44rem" class="draft-control">
+<title>Position control compared with draft control in harder soil</title>
+<desc>Both tractors face left and encounter the same hard soil patch. Position control keeps the plough at its original depth. Draft control raises the plough so it remains in the soil but cuts more shallowly. A dashed line marks the former depth and shorter orange arrow represents reduced pulling resistance, not hydraulic lifting force.</desc>
+<style>
+.draft-control {
+ --bg:var(--fig-fill,#f3f1ec);
+ --metal:var(--fig-grid,#e3e0d8);
+ --ink:var(--fig-ink,#1c1c1f);
+ --draft:var(--fig-orange,#c45a12);
+ --soil:#8c694a;
+}
+@media(prefers-color-scheme:dark){
+ .draft-control{--bg:var(--fig-fill,#22242a);--metal:var(--fig-grid,#30323a);--ink:var(--fig-ink,#e9e7e2);--draft:var(--fig-orange,#f0a060);--soil:#c5a382;}
+}
+.heading,.caption{font-family:system-ui,sans-serif;text-anchor:middle;fill:var(--ink);font-weight:600}
+.heading{font-size:18px}.caption{font-size:16px}
+</style>
+<defs>
+ <pattern id="hard-soil" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V8" stroke="var(--soil)" stroke-width="1.2" opacity=".5"/></pattern>
+ <marker id="draft-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--draft)"/></marker>
+</defs>
+<rect width="720" height="256" rx="16" fill="var(--bg)"/>
+<path d="M360 16V241" stroke="var(--metal)" stroke-width="2"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(0 0)">
+ <text x="180" y="30" class="heading">Position control</text>
+ <rect x="16" y="142" width="328" height="73" rx="2" fill="var(--soil)" opacity=".19"/>
+ <path d="M210 142H344V215H210Z" fill="var(--soil)" opacity=".20"/>
+ <path d="M210 142H344V215H210Z" fill="url(#hard-soil)"/>
+ <path d="M16 142H344" stroke="var(--ink)" opacity=".6" stroke-width="1.7"/>
+ <g fill="var(--metal)" stroke="var(--ink)" stroke-width="2">
+  <path d="M30 111V89H102L110 52H150L173 88H176V122H30Z"/>
+  <path d="M115 59H145L160 85H109Z" fill="var(--bg)"/>
+  <path d="M37 99H91M102 89V111" fill="none"/>
+  <circle cx="56" cy="124" r="18"/><circle cx="142" cy="108" r="34"/>
+  <circle cx="56" cy="124" r="7" fill="var(--bg)"/><circle cx="142" cy="108" r="13" fill="var(--bg)"/>
+ </g>
+ 
+ <!-- A schematic parallelogram linkage: fixed tractor pivots and equal-length rigid links. -->
+ <g stroke="var(--ink)" fill="none" stroke-width="3">
+  <path d="M174 86L231.49 99.27M174 119L231.49 132.27"/>
+  <circle cx="174" cy="86" r="3" fill="var(--bg)"/><circle cx="174" cy="119" r="3" fill="var(--bg)"/>
+ </g>
+ <g transform="translate(231.49 132.27)" stroke="var(--ink)" stroke-width="2.2">
+  <path d="M0 -33V0H43V-6H8L0 -33" fill="var(--metal)"/>
+  <path d="M33 -4L31 25L23 46" stroke-width="5" fill="none"/>
+  <path d="M12 60L26 38Q45 29 54 44Q43 58 25 60Z" fill="var(--metal)"/>
+  <circle cx="0" cy="-33" r="3" fill="var(--bg)"/><circle cx="0" cy="0" r="3" fill="var(--bg)"/>
+ </g>
+ <path d="M282.49 179.27H341" stroke="var(--draft)" stroke-width="3" fill="none" marker-end="url(#draft-arrow)"/>
+ <text x="180" y="240" class="caption">Same depth · higher draft</text>
+ </g>
+<g transform="translate(360 0)">
+ <text x="180" y="30" class="heading">Draft control</text>
+ <rect x="16" y="142" width="328" height="73" rx="2" fill="var(--soil)" opacity=".19"/>
+ <path d="M210 142H344V215H210Z" fill="var(--soil)" opacity=".20"/>
+ <path d="M210 142H344V215H210Z" fill="url(#hard-soil)"/>
+ <path d="M16 142H344" stroke="var(--ink)" opacity=".6" stroke-width="1.7"/>
+ <g fill="var(--metal)" stroke="var(--ink)" stroke-width="2">
+  <path d="M30 111V89H102L110 52H150L173 88H176V122H30Z"/>
+  <path d="M115 59H145L160 85H109Z" fill="var(--bg)"/>
+  <path d="M37 99H91M102 89V111" fill="none"/>
+  <circle cx="56" cy="124" r="18"/><circle cx="142" cy="108" r="34"/>
+  <circle cx="56" cy="124" r="7" fill="var(--bg)"/><circle cx="142" cy="108" r="13" fill="var(--bg)"/>
+ </g>
+ <path d="M215 192.27H338" fill="none" stroke="var(--ink)" opacity=".62" stroke-width="1.6" stroke-dasharray="5 4"/>
+ <!-- A schematic parallelogram linkage: fixed tractor pivots and equal-length rigid links. -->
+ <g stroke="var(--ink)" fill="none" stroke-width="3">
+  <path d="M174 86L232.10 75.75M174 119L232.10 108.75"/>
+  <circle cx="174" cy="86" r="3" fill="var(--bg)"/><circle cx="174" cy="119" r="3" fill="var(--bg)"/>
+ </g>
+ <g transform="translate(232.10 108.75)" stroke="var(--ink)" stroke-width="2.2">
+  <path d="M0 -33V0H43V-6H8L0 -33" fill="var(--metal)"/>
+  <path d="M33 -4L31 25L23 46" stroke-width="5" fill="none"/>
+  <path d="M12 60L26 38Q45 29 54 44Q43 58 25 60Z" fill="var(--metal)"/>
+  <circle cx="0" cy="-33" r="3" fill="var(--bg)"/><circle cx="0" cy="0" r="3" fill="var(--bg)"/>
+ </g>
+ <path d="M283.10 155.75H311" stroke="var(--draft)" stroke-width="3" fill="none" marker-end="url(#draft-arrow)"/>
+ <text x="180" y="240" class="caption">Shallower cut · less draft</text>
+ </g>
+</g>
+</svg>

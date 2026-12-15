@@ -291,6 +291,8 @@ lift cylinder, raising the implement slightly. The shallower cut reduces
 the draft. When the resistance falls again, the hitch lets the implement
 descend towards its working position.
 
+![Two tractors working the same patch of harder soil. With position control, the plough stays at its original depth and draft rises. With draft control, the plough cuts more shallowly and the draft arrow is shorter. The dashed line marks the original cutting depth.](img/position-draft-control.svg "In the same harder soil, position control holds the hitch position while draft control reduces cutting depth. Orange arrows represent soil resistance.")
+
 This makes the tractor's workload more consistent without the operator having
 to adjust the hitch every time the soil changes. The trade-off is that working
 depth may vary. Many tractors allow the operator to combine draft and position
