@@ -100,6 +100,9 @@ overcome friction, move air and pump oil. Much of that fuel’s energy leaves as
 the exhaust or through the cooling system. An ideal shaft with no load or friction
 would need no power to keep spinning.
 
+Some commercial trucks use a higher working engine speed while stationary to supply
+power to their equipment through a [PTO](implements.md#ptos-on-trucks).
+
 <details id="how-did-older-cars-idle"><summary>How did older cars idle?</summary>
 
 **Petrol**

@@ -456,20 +456,33 @@ shafts.
 
 ### PTOs on trucks
 
-The idea of sharing one engine between vehicle propulsion and working
-machinery also applies to commercial vehicles. Trucks with cranes,
-tipping bodies or refuse compactors often use a PTO to drive a
-hydraulic pump. A refuse truck, for example, can lift a bin and
-compact its contents while standing still. The engine may be held
-above idle to supply enough hydraulic flow.
+A truck designed purely to transport goods generally has no need for a PTO.
+Trucks designed to perform work, however, often use one to power their
+equipment: the compactor of a refuse truck, the crane of a flatbed truck
+or the tipping body of a dump truck.
 
-Unlike a farm tractor, a road-going tractor unit hauling an ordinary
-box semi-trailer generally has no need for a PTO. One hauling a
-[tipper semi-trailer](truck.md#moving-loads) may have a **wet kit**:
-a PTO, hydraulic pump, oil reservoir and connections to the trailer.
-The pump sends oil through hoses to the trailer's cylinder, which
-raises the tipping body. The trailer receives hydraulic power through the hoses, not through a
-rotating shaft crossing the fifth wheel.
+On trucks, the PTO is commonly fitted to the gearbox and drives a
+permanently installed hydraulic pump. The principle is similar to that of
+a [hydrostatic transmission](gearbox-kinds.md#hydrostatic-transmission-hst),
+except that the hydraulic power operates working equipment rather than
+driving the wheels. This allows manufacturers to equip the same basic
+truck chassis with very different working machinery.
+
+During PTO operation, the engine may automatically maintain a selected
+working speed to supply enough hydraulic flow. Some trucks allow the
+operator to adjust this speed from the cab or an external control panel.
+
+Safety interlocks may require the parking brake to be applied and the
+gearbox to be in neutral before stationary equipment can operate. Other
+equipment, such as a salt spreader, is designed to operate while the truck
+is moving.
+
+A tractor unit pulling a [tipper semi-trailer](truck.md#moving-loads) may
+also need to supply hydraulic power to its trailer. The equipment installed
+on the truck for this purpose — a PTO, pump, oil reservoir and hydraulic
+connections — is commonly called a **wet kit**. Hydraulic hoses run between
+the truck and trailer alongside their
+[other connections](towing.md#connections-between-truck-and-trailer).
 
 <span class="sources">[Parker Chelsea — truck PTO applications](https://www.parker.com/Literature/Chelsea%20Products%20Division/Sales%20Literature%20PDFs%20-%20Chelsea%20SA/HY25-0193-B1_US_272F%20Series.pdf) · [Muncie Power — wet kits for tipping trailers](https://munciepower.com/company/blog_detail/wet_line_kits_for_dump_trailers_two_line_vs_three_line)</span>
 

@@ -65,6 +65,8 @@ that much of its weight is high above the ground. It takes less of a sideways pu
 
 See [Driving basics](driving-basics.md#the-controls) for the controls shared with cars.
 The truck cockpit also shows the retarder, parking brake valve and equipment switches.
+On trucks fitted with a [PTO](implements.md#ptos-on-trucks), the PTO switch engages
+engine power for working equipment such as a tipping body or refuse compactor.
 
 <!-- widgets/cockpit.js: its data block cites the signals behind every control -->
 <div class="widget an-widget" data-widget="cockpit" data-family="truck"></div>

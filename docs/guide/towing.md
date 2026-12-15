@@ -199,13 +199,15 @@ manufacturers brake together.
 <span id="the-trailer-link"></span>
 
 Besides the mechanical coupling, a truck and semi-trailer are connected by air
-hoses and electrical cables. Some connections supply energy to the trailer,
+hoses and electrical cables. Some trailers also require hydraulic hoses.
+Some connections supply energy to the trailer,
 while others allow the two vehicles to exchange information.
 
 | Direction | Connection | Purpose |
 | --- | --- | --- |
 | Truck → Trailer | Compressed air (supply line) | Keeps the trailer's air tank filled. |
 | Truck → Trailer | Air pressure (service line) | Tells the trailer how hard to brake. |
+| Truck → Trailer | Hydraulic power (where fitted) | Operates equipment such as a tipping body, using a [wet kit](implements.md#ptos-on-trucks). Oil returns to the truck's reservoir. |
 | Truck → Trailer | Electrical power | Powers electronic equipment, including [ABS](driver-aids.md#abs). |
 | Truck → Trailer | Electrical power switched on and off | Operates brake lights, indicators, tail lights and other lights. |
 | Truck → Trailer | Digital messages | Tells the trailer's electronic braking system how hard to brake. |
