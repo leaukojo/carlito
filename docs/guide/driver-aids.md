@@ -20,28 +20,19 @@ the engine or motor torque, much faster than a driver could.
 | Traction control (TC) | Excessive wheelspin under power | Reduces drive torque, brakes a spinning wheel, or both |
 | Electronic stability control (ESC) | Unwanted vehicle rotation | Applies individual brakes and, when necessary, reduces drive torque |
 
-## When do the aids step in?
+All three systems rely on the same physical principle: a tyre can only transmit a limited
+force to the road. Beyond a certain amount of [slip](slip.md#the-grip-curve), increasing
+brake or drive torque can actually reduce the force transmitted by the tyre.
 
-Tyres develop braking and driving forces through a small amount of
-[slip](slip.md#the-grip-curve). Excessive slip reduces grip on many surfaces and can make
-the vehicle difficult to steer. On a dry road, a driver may travel for hours without any
-of these systems intervening.
-
-On a patch of ice, a driven wheel may spin even with the accelerator held steady.
-During braking, a wheel may approach lock-up instead.
-
-While cornering, a car's rear tyres may cross a patch of ice while its front tyres remain
-on dry asphalt. The sudden loss of rear grip can cause the tail to slide outwards, even
-when the driver is neither braking nor accelerating.
-
-None of these systems can create grip. They regulate the forces at the tyres so the
-available grip can be [shared between braking and turning](slip.md#sharing-grip-between-braking-and-turning).
+These systems cannot increase the grip available between the tyres and the road. Instead,
+they regulate braking and driving forces to make better use of it.
 
 ## ABS
 
 A locked wheel stops rotating while the vehicle is still moving. If the front wheels lock,
 turning the steering wheel has little effect on the direction in which the car slides.
 Allowing the wheels to roll again restores much of their ability to develop a sideways force.
+Even under steady brake pedal pressure, a wheel may approach lock-up as it crosses a patch of ice.
 
 ![Both drivers steer left while braking hard. With locked front wheels, the car continues largely straight towards an obstacle. With ABS, the wheels continue rolling and the car can steer around it in this example.](img/abs-steering.svg "When the front wheels lock, the car continues sliding largely in its original direction, even if the driver turns the steering wheel. ABS prevents sustained wheel lock, allowing the tyres to continue producing the sideways forces needed to steer.")
 
@@ -143,7 +134,7 @@ balance stopping distance against directional stability.
 
 Traction control limits excessive slip during acceleration. The same wheel-speed sensors
 used for ABS can detect a driven wheel turning much faster than expected for the vehicle's
-speed.
+speed. On a patch of ice, a driven wheel may spin even with the accelerator held steady.
 
 If the driver requests more torque than the tyres can transmit, the system can ask the
 engine or electric motor to reduce its torque. This brings the tyres back towards a more
@@ -187,6 +178,10 @@ to reduce the braking effect at the driven wheels (see [the engine](engine.md#fr
 
 ABS and traction control monitor the slip of individual wheels. Electronic stability
 control (ESC) also monitors the movement of the vehicle as a whole.
+
+While cornering, a car's rear tyres may cross a patch of ice while its front tyres remain
+on dry asphalt. The sudden loss of rear grip can cause the tail to slide outwards, even
+when the driver is neither braking nor accelerating.
 
 The computer uses the steering angle and estimated road speed to predict how quickly the
 vehicle should rotate in a bend. A yaw-rate sensor measures its actual rotation, while a
