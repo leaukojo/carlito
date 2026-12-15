@@ -17,6 +17,12 @@
       '<path d="M107 74H312 M266 74V190" stroke="var(--fig-muted)" stroke-width="2.5" opacity=".55" fill="none"/>' +
       '<path class="active-pipe" stroke-width="3.5" fill="none" stroke-linejoin="round"/>' +
       '<path class="flow-arrow" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<path d="M204 210H122V74" stroke="var(--fig-green)" stroke-width="2.5" stroke-dasharray="5 4" fill="none" stroke-linejoin="round"/>' +
+      '<path d="M182 204l-7 6 7 6 M116 121l6 -7 6 7" stroke="var(--fig-green)" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="122" cy="164" r="16" stroke="var(--fig-green)" stroke-width="2" fill="var(--fig-fill)"/>' +
+      '<path d="M115 169l7 -12 7 12Z" fill="var(--fig-green)"/>' +
+      '<text x="100" y="160" text-anchor="end">Return<tspan x="100" dy="17">pump</tspan></text>' +
+      '<circle cx="122" cy="74" r="3.5" fill="var(--fig-ink)"/>' +
       '<circle cx="266" cy="74" r="3.5" fill="var(--fig-ink)"/>' +
       '<rect x="143" y="62" width="28" height="24" rx="3" fill="var(--fig-fill)" stroke="var(--fig-ink)"/>' +
       '<path class="inlet-symbol" stroke-width="3" stroke-linecap="round" fill="none"/>' +
@@ -33,7 +39,7 @@
     var states = {
       increase: {
         inlet: true, outlet: false,
-        pipe: 'M107 74H312', arrows: 'M122 68l7 6 -7 6 M289 68l7 6 -7 6',
+        pipe: 'M107 74H312', arrows: 'M192 68l7 6 -7 6 M289 68l7 6 -7 6',
         colour: 'var(--fig-red)',
         description: 'The inlet valve opens. Pressurised fluid from the master cylinder reaches the wheel brake, increasing braking force.'
       },
@@ -69,7 +75,7 @@
       q('.inlet-status').setAttribute('fill', state.inlet ? state.colour : 'var(--fig-ink)');
       q('.outlet-status').setAttribute('fill', state.outlet ? state.colour : 'var(--fig-ink)');
       readout.textContent = state.description;
-      svg.setAttribute('aria-label', state.description);
+      svg.setAttribute('aria-label', state.description + ' The return pump can move stored fluid from the accumulator back upstream of the inlet valve in any valve state.');
     }
     Array.prototype.forEach.call(buttons, function (button) {
       button.addEventListener('click', function () { update(button.getAttribute('data-mode')); });

@@ -77,12 +77,15 @@ each of the three states to see what happens to the fluid.
 
 <div class="widget" data-widget="abs-modulator"></div>
 
-An electric return pump moves the collected fluid back towards the master cylinder side
-of the circuit. The rapid operation of the valves and pump can cause the brake pedal
-to vibrate during ABS operation.
+The accumulator temporarily stores the released brake fluid. An electric **return pump**
+moves this fluid back to the line between the master cylinder and the inlet valve,
+freeing space in the accumulator so that pressure can be reduced again during subsequent
+ABS cycles. The rapid operation of the valves and pump can cause the brake pedal to
+vibrate during ABS operation.
 
-The illustration shows one wheel's simplified brake circuit. The return pump is omitted
-for clarity.
+The illustration shows one wheel's simplified brake circuit. The green dashed arrows
+show the return path when the pump runs. The pump can operate during any of the three
+valve states.
 
 <span class="sources">[Honda Fit service manual: ABS modulator operation](https://www.jdmfsm.info/Auto/Japan/Honda/Fit/GD%20Fit%20Jazz%20%282002-2005%29/2002%20Jazz%20Fit%20GD%20Service%20Manual/site/d/saa2e06d10600000000caat10.html)</span>
 
