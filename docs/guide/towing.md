@@ -40,7 +40,7 @@ at the fifth wheel's transverse pivot bearings. On an ordinary road-going fifth
 wheel, little independent roll is possible, so the truck and trailer tend to
 lean together.
 
-![An exploded view shows the kingpin, the fifth wheel and its transverse pivot bearings, with arrows indicating yaw and pitch. A section shows the jaws gripping the neck of the kingpin beneath the load-bearing plate.](img/fifth-wheel.svg "Yaw around the kingpin; pitch around the transverse bearings.")
+![Animated top and side views show the trailer turning around the kingpin and pitching with the fifth wheel around its transverse bearing. A static section shows the locking jaws around the kingpin.](img/fifth-wheel.svg "Yaw around the kingpin; pitch around the transverse bearings.")
 
 Because the coupling is near the truck's driven axles, part of the trailer's weight
 rests on those wheels and increases their [available grip](slip.md#a-tyre-pressed-harder-grips-more-but-not-in-proportion).
