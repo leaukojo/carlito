@@ -36,9 +36,8 @@ Even under steady brake pedal pressure, a wheel may approach lock-up as it cross
 
 ![Both drivers steer left while braking hard. With locked front wheels, the car continues largely straight towards an obstacle. With ABS, the wheels continue rolling and the car can steer around it in this example.](img/abs-steering.svg "When the front wheels lock, the car continues sliding largely in its original direction, even if the driver turns the steering wheel. ABS prevents sustained wheel lock, allowing the tyres to continue producing the sideways forces needed to steer.")
 
-A wheel-speed sensor is mounted near each wheel hub. As a toothed or magnetised ring
-rotates past the sensor, it produces a repeating signal. The faster the signal repeats,
-the faster the wheel is turning.
+A [wheel-speed sensor](electronics-basics.md#speed-and-position-measurement) mounted near each
+wheel hub measures how quickly the wheel is rotating and sends this information to the ABS computer.
 
 The ABS computer compares the wheel speeds and how quickly they change to estimate the
 speed of the vehicle. If a wheel slows much faster than the vehicle can reasonably be

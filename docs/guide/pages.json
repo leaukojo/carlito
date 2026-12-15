@@ -7,6 +7,7 @@
     { "file": "reading-guide.md", "title": "How to read this guide", "group": "Start" },
     { "file": "driving-basics.md", "title": "Driving basics", "group": "Basics" },
     { "file": "mechanical-basics.md", "title": "Mechanical engineering basics", "group": "Basics" },
+    { "file": "electronics-basics.md", "title": "Electrical and electronic engineering basics", "group": "Basics" },
     { "file": "tyres.md", "title": "Tyres and grip", "group": "Tyres and handling" },
     { "file": "slip.md", "title": "Slip and the grip curve", "group": "Tyres and handling" },
     { "file": "surfaces.md", "title": "Ground and tyre types", "group": "Tyres and handling" },
