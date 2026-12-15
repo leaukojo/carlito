@@ -23,11 +23,31 @@ A car parked on an icy hill can slide downhill even with all four wheels locked.
 As with [braking](brakes.md#the-tyre-grip-limit), the tyres must have enough grip
 to transmit the required force to the road.
 
+As the slope becomes steeper, two things happen:
+
+- Gravity pulls the vehicle downhill more strongly.
+- The vehicle presses less firmly against the road, reducing the grip available to its tyres.
+
+The vehicle therefore needs more grip to stay still, precisely when it has less grip available.
+
 A 20% slope rises 20 metres for every 100 metres measured horizontally.
 On such a slope, the force pulling the vehicle downhill is 20% of the force
 pressing it against the road. To hold the vehicle with all four wheels locked,
 the tyres therefore need a [coefficient of friction](tyres.md#the-coefficient-of-friction)
 of at least 0.20, assuming the same coefficient at every wheel.
+
+Interestingly, this does not depend on the mass of the vehicle. Doubling its
+mass doubles the force pulling it downhill, but also doubles the force pressing
+its tyres against the road. The two effects cancel each other out.
+
+In practice, however, the coefficient of friction can decrease as the load
+increases, as we saw when discussing
+[tyre load sensitivity](slip.md#a-tyre-pressed-harder-grips-more-but-not-in-proportion).
+
+The brakes must still be strong enough to hold the wheels. Doubling the vehicle's
+mass doubles the braking torque needed to hold it on the same slope, assuming
+the same wheel size. If the brakes cannot hold, the vehicle rolls downhill.
+If the tyres cannot grip, it slides.
 
 If the parking brake holds only the rear wheels and they carry half the load,
 the required coefficient doubles to 0.40.
@@ -42,17 +62,6 @@ the load. The widget uses Carlito's
 It does not model weight distribution, tipping or stopping distance.
 
 </div>
-
-<details><summary>Does a heavier vehicle slide sooner?</summary>
-
-If the coefficient of friction remains constant, doubling the vehicle's mass
-doubles both the downhill force and the available grip. The steepest slope it
-can hold remains the same.
-
-However, [tyre load sensitivity](slip.md#a-tyre-pressed-harder-grips-more-but-not-in-proportion)
-can reduce the coefficient as the load increases. The widget illustrates this effect.
-
-</details>
 
 <span id="rolling-back-on-a-hill-start"></span>
 
