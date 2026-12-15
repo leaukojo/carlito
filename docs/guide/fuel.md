@@ -2,7 +2,7 @@
 
 # Fuel
 
-<p class="lead">This page explains fuel delivery, fuel consumption and fuel level measurement.</p>
+<p class="lead">This page explains fuel types, fuel delivery, consumption and fuel level measurement.</p>
 
 <div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Combustion-engine cars and vans">Car</span>
@@ -46,6 +46,75 @@ Diesel fuel also lubricates parts of the high-pressure injection system. Water c
 
 </details>
 
+<details><summary>Is it bad to drive with an almost empty tank?</summary>
+
+A common belief is that driving with an almost empty tank causes the engine to receive dirt that has settled at the bottom. However, the fuel pump normally draws fuel from near the bottom of the tank regardless of the fuel level.
+
+There are other reasons to avoid running the tank dry:
+
+- Electric fuel pumps rely on fuel flowing through them for cooling and lubrication. Drawing in air can cause overheating and wear.
+- With very little fuel remaining, cornering or driving on a slope can temporarily uncover the fuel pickup. Many modern tanks contain baffles and a small reservoir around the pump to prevent this.
+- Running out of diesel can introduce air into the fuel system. After refuelling, it may be necessary to remove this air and refill the fuel lines before the engine can restart, a procedure called **[priming](mechanical-basics.md#pumps-and-compressors)**.
+
+In many fuel pump assemblies, a small **jet pump** replenishes the reservoir. A stream of pressurised fuel, supplied by the main pump or returning from the engine, passes through a nozzle and draws additional fuel from near the bottom of the tank into the reservoir. This allows the reservoir to fill even when the surrounding fuel level is below its rim.
+
+![Cutaway of a baffled tank with fuel sloshing to one side. A jet pump uses returning fuel to draw fuel from the bottom of the tank into the reservoir surrounding the main electric pump.](img/fuel-tank-baffles.svg)
+
+<span class="sources">[Aeromotive: fuel modules and jet pumps](https://aeromotiveinc.com/pages/fuel-modules-oem-tech-for-reliable-delivery)</span>
+
+</details>
+
+## Types of fuel
+
+Petrol and diesel are mixtures of hydrocarbons, traditionally obtained by refining crude oil. The two fuels suit different ways of starting combustion.
+
+| | Petrol | Diesel |
+|---|---|---|
+| Ignition | A spark ignites the mixture of air and fuel. | Fuel is injected into air made hot by compression and ignites without a spark. |
+| Volatility | Evaporates relatively easily. | Evaporates less readily. |
+| Chemical energy per litre | About 31–32 MJ | About 36 MJ |
+| Typical vehicles | Passenger cars, small vans | Heavy trucks, tractors, some cars and vans |
+
+Diesel contains more energy per litre, but fuel consumption also depends on how efficiently the engine converts that energy into work.
+
+### Petrol grades and octane
+
+The numbers 95 and 98 on many European petrol pumps are **Research Octane Numbers (RON)**. In North America, pumps generally show a different rating, the Anti-Knock Index (AKI), which averages two octane tests. The numbers on the two scales cannot be compared directly.
+
+In a petrol engine, the spark starts a flame which spreads through the compressed air–fuel mixture. As the flame advances, it raises the pressure and temperature of the mixture that has not yet burned. If this remaining mixture ignites by itself too early, it creates sharp pressure waves inside the cylinder. This is called **knock**. Severe or prolonged knock can damage the engine.
+
+A higher octane rating means the fuel resists this unwanted self-ignition better. It allows an engine designed for it to use higher compression, more turbocharger boost or earlier ignition timing. It does not mean the fuel contains more energy.
+
+<span class="sources">[US Energy Information Administration: octane in depth](https://www.eia.gov/energyexplained/gasoline/octane-in-depth.php)</span>
+
+<details><summary>Is premium petrol worth buying?</summary>
+
+An engine designed for 95 RON petrol will not necessarily produce more power or use less fuel on 98 RON. It can only benefit if its design and control system can make use of the extra resistance to knock.
+
+Many modern engines have knock sensors that detect the characteristic vibrations. If knock occurs, the computer can delay the spark to reduce the risk, at the cost of some performance or efficiency.
+
+When the manufacturer requires a higher octane grade, use that grade or higher. When it merely recommends premium petrol but permits regular petrol, the possible benefit depends on the engine and driving conditions.
+
+<span class="sources">[AAA: premium fuel research](https://gasprices.aaa.com/premium-fuel-research/)</span>
+
+</details>
+
+### Diesel grades and cetane
+
+In a diesel engine, self-ignition is intentional. The **cetane number** describes how readily diesel fuel ignites under standard test conditions. A higher cetane number generally means a shorter delay between injection and ignition, which can help the engine start and run smoothly. It is not a measure of energy content.
+
+Diesel grades also differ in how well they flow at low temperatures.
+
+<details><summary>Why is there a winter grade of diesel?</summary>
+
+Some of the hydrocarbons in diesel form wax crystals as the fuel cools. The crystals can block the fuel filter before the whole tank appears solid, starving the engine of fuel.
+
+Winter diesel is blended for colder conditions, sometimes with additives that alter the size and shape of the wax crystals so that fuel can still pass through the filter. The grade needed depends on the climate. Fuel bought in a warm region may not be suitable when driving into a much colder one.
+
+<span class="sources">[Ampol: winter diesel](https://www.ampol.com.au/your-vehicle/petrols-and-diesels/winter-diesels)</span>
+
+</details>
+
 <details><summary>What happens if you use the wrong fuel?</summary>
 
 **Petrol in a diesel engine.** Diesel fuel also lubricates moving parts inside the high-pressure injection pump and injectors. Petrol has poorer lubricating properties, so mixing it with diesel can cause excessive wear or even pump failure.
@@ -58,23 +127,27 @@ In either case, the driver should not start the engine and should arrange to hav
 
 </details>
 
-<details><summary>Is it bad to drive with an almost empty tank?</summary>
+### Alternative fuels
 
-A common belief is that driving with an almost empty tank causes the engine to receive dirt that has settled at the bottom. However, the fuel pump normally draws fuel from near the bottom of the tank regardless of the fuel level.
+Not all engine fuels come directly from crude oil. Some can be blended with conventional fuel, while others require a different fuel system or a specially designed engine.
 
-There are other reasons to avoid running the tank dry:
+| Fuel | What makes it different |
+|---|---|
+| Ethanol blends | Ethanol is an alcohol that can be produced by fermenting plant material. E5 and E10 contain up to 5% and 10% ethanol by volume. E85 is a much higher-ethanol blend intended for compatible flex-fuel vehicles; its actual composition can vary with the season. Ethanol has a high octane rating but contains less energy per litre than petrol. |
+| Biodiesel (FAME) | Made by chemically processing oils and fats, including used cooking oil. B7 contains up to 7% biodiesel; B20 contains about 20%. Higher blends require suitable engines and fuel systems. |
+| Renewable diesel (HVO) | Also made from oils and fats, but hydrogen is used to turn them into hydrocarbons similar to those in conventional diesel. Unlike FAME, it can often replace diesel without modifications if the vehicle manufacturer approves the fuel. |
+| LPG (liquefied petroleum gas) | Mainly propane and butane, stored as a liquid under pressure. It can power a spark-ignition engine with suitable fuel storage and delivery equipment. Some cars can switch between LPG and petrol. |
+| CNG (compressed natural gas) | Mainly methane, stored as a gas at high pressure. It requires strong tanks and appropriate fuel metering equipment. It is used in some cars, buses and trucks. |
 
-- Electric fuel pumps rely on fuel flowing through them for cooling and lubrication. Drawing in air can cause overheating and wear.
-- With very little fuel remaining, cornering or driving on a slope can temporarily uncover the fuel pickup. Many modern tanks contain baffles and a small reservoir around the pump to prevent this.
-- Running out of diesel can introduce air into the fuel system, which may need to be primed before the engine can restart.
+The octane rating and ethanol content of petrol are separate properties. For example, a pump may be labelled both 95 RON and E10. Always check which fuels and blends the vehicle is designed to accept.
 
-In many fuel pump assemblies, a small **jet pump** replenishes the reservoir. A stream of pressurised fuel, supplied by the main pump or returning from the engine, passes through a nozzle and draws additional fuel from near the bottom of the tank into the reservoir. This allows the reservoir to fill even when the surrounding fuel level is below its rim.
+<span class="sources">[US Department of Energy: fuel properties](https://afdc.energy.gov/fuels/properties) · [Fuel blends](https://afdc.energy.gov/fuels/blends) · [Biodiesel](https://afdc.energy.gov/fuels/biodiesel-basics) · [Renewable diesel](https://afdc.energy.gov/fuels/renewable-diesel)</span>
 
-![Cutaway of a baffled tank with fuel sloshing to one side. A jet pump uses returning fuel to draw fuel from the bottom of the tank into the reservoir surrounding the main electric pump.](img/fuel-tank-baffles.svg)
+**Synthetic fuels** are manufactured from other substances rather than simply separated from crude oil. One approach combines hydrogen with captured carbon dioxide to make hydrocarbons; the resulting e-fuel can be formulated to meet an existing petrol or diesel specification. Producing it requires energy, and burning it still releases carbon dioxide. Its overall environmental impact depends on how it is made.
 
-<span class="sources">[Aeromotive: fuel modules and jet pumps](https://aeromotiveinc.com/pages/fuel-modules-oem-tech-for-reliable-delivery)</span>
+**Hydrogen** can also be burned in an engine designed for it, or supplied to a fuel cell that generates electricity for an [electric motor](electric-and-hybrid.md#electric-vehicles). The latter is an electric vehicle carrying its energy in hydrogen rather than relying solely on a large battery. Both approaches require specialised hydrogen storage.
 
-</details>
+<span class="sources">[US Department of Energy: alternative fuels](https://afdc.energy.gov/fuels) · [International Energy Agency: low-emissions fuels](https://www.iea.org/reports/global-hydrogen-review-2026/executive-summary)</span>
 
 ## How much is burned
 

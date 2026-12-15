@@ -197,7 +197,7 @@ the oil pushes it forwards.
 
 [TODO: Illustrate centrifugal, gear, gerotor, piston, diaphragm and regenerative turbine pumps, with automotive applications.]
 
-[TODO: Explain priming, cavitation, running dry, blocked outlets and pressure relief.]
+[TODO: Explain priming, including removing trapped air from diesel fuel systems using manual or electric priming pumps, cavitation, running dry, blocked outlets and pressure relief.]
 
 [TODO: Explain the difference between pumps and compressors.]
 
