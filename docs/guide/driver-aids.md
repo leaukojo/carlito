@@ -28,9 +28,11 @@ the vehicle difficult to steer. On a dry road, a driver may travel for hours wit
 of these systems intervening.
 
 On a patch of ice, a driven wheel may spin even with the accelerator held steady.
-During braking, a wheel may approach lock-up instead. In a bend, the rear tyres might
-reach the ice while the front tyres are already back on dry road, causing the tail to
-swing out even when neither pedal is pressed.
+During braking, a wheel may approach lock-up instead.
+
+While cornering, a car's rear tyres may cross a patch of ice while its front tyres remain
+on dry asphalt. The sudden loss of rear grip can cause the tail to slide outwards, even
+when the driver is neither braking nor accelerating.
 
 None of these systems can create grip. They regulate the forces at the tyres so the
 available grip can be [shared between braking and turning](slip.md#sharing-grip-between-braking-and-turning).
@@ -41,7 +43,7 @@ A locked wheel stops rotating while the vehicle is still moving. If the front wh
 turning the steering wheel has little effect on the direction in which the car slides.
 Allowing the wheels to roll again restores much of their ability to develop a sideways force.
 
-![Four wheel-speed sensors send electrical signals to the ABS unit, which regulates the front right brake in this example.](img/abs-sensors.svg "Wheel-speed sensing and individual brake-pressure control.")
+![Both drivers steer left while braking hard. With locked front wheels, the car continues largely straight towards an obstacle. With ABS, the wheels continue rolling and the car can steer around it in this example.](img/abs-steering.svg "When the front wheels lock, the car continues sliding largely in its original direction, even if the driver turns the steering wheel. ABS prevents sustained wheel lock, allowing the tyres to continue producing the sideways forces needed to steer.")
 
 A wheel-speed sensor is mounted near each wheel hub. As a toothed or magnetised ring
 rotates past the sensor, it produces a repeating signal. The faster the signal repeats,

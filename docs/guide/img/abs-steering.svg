@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="362" viewBox="0 0 480 362" role="img" aria-labelledby="heading description">
+<title id="heading">Emergency braking and steering with and without ABS</title>
+<desc id="description">Two identical cars approach an obstacle and steer left. The first has locked front wheels, highlighted in red, and slides straight. The second retains steering control with ABS and follows a curved path around the obstacle. Rear wheels are rolling in both examples.</desc>
+<style>
+.f{font:14px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fig-ink,#1c1c1f)}
+.muted{fill:var(--fig-muted,#62626a)}
+.road{fill:var(--fig-muted,#777);opacity:.12}
+.body{fill:var(--fig-fill,#f3f1ec);stroke:var(--fig-ink,#1c1c1f);stroke-width:1.5}
+.glass{fill:var(--fig-muted,#62626a);opacity:.5}
+.tyre{fill:var(--fig-ink,#1c1c1f)}
+.locked{fill:var(--fig-red,#b3261e)}
+.skid{stroke:var(--fig-red,#b3261e);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.route{stroke:var(--fig-blue,#1d5ca8);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.obstacle{fill:var(--fig-orange,#c45a12);fill-opacity:.24;stroke:var(--fig-orange,#c45a12);stroke-width:1.5}
+@media(prefers-color-scheme:dark){.f{fill:var(--fig-ink,#e9e7e2)}.muted{fill:var(--fig-muted,#a6a6b0)}.body{fill:var(--fig-fill,#22242a);stroke:var(--fig-ink,#e9e7e2)}.glass{fill:var(--fig-muted,#a6a6b0)}.tyre{fill:var(--fig-ink,#e9e7e2)}.locked{fill:var(--fig-red,#f08a80)}.skid{stroke:var(--fig-red,#f08a80)}.route{stroke:var(--fig-blue,#8ab6ff)}.obstacle{fill:var(--fig-orange,#f0a060);stroke:var(--fig-orange,#f0a060)}}
+</style>
+<g class="f">
+<g transform="translate(0 0)">
+<text x="120" y="20" text-anchor="middle" font-size="16" font-weight="600">Front wheels locked</text>
+<rect class="road" x="12" y="34" width="216" height="272" rx="6"/>
+<text x="120" y="51" text-anchor="middle" font-size="12" class="muted">Obstacle</text>
+<rect class="obstacle" x="94" y="59" width="52" height="35" rx="3"/>
+<path class="obstacle" d="M94 59l26 12 26 -12M120 71v23" fill="none"/>
+<path class="skid" stroke-dasharray="6 5" d="M120 255V105"/>
+<path class="skid" d="M114 115l6 -10 6 10"/>
+<path class="skid" opacity=".4" stroke-width="5" d="M94 223V126M146 223V126"/>
+<g transform="translate(120 255)" opacity="1">
+<rect class="body" x="-23" y="-42" width="46" height="84" rx="11"/>
+<path class="glass" d="M-16 -18H16L12 -32H-12Z M-16 23H16L12 33H-12Z"/>
+<rect class="locked" x="-31" y="-31" width="10" height="23" rx="3" transform="rotate(-28 -26 -19.5)"/>
+<rect class="locked" x="21" y="-31" width="10" height="23" rx="3" transform="rotate(-28 26 -19.5)"/>
+<rect class="tyre" x="-31" y="16" width="10" height="23" rx="3"/>
+<rect class="tyre" x="21" y="16" width="10" height="23" rx="3"/>
+</g>
+<text x="120" y="327" text-anchor="middle" font-weight="600">Car slides largely straight</text>
+</g><g transform="translate(240 0)">
+<text x="120" y="20" text-anchor="middle" font-size="16" font-weight="600">With ABS</text>
+<rect class="road" x="12" y="34" width="216" height="272" rx="6"/>
+<text x="120" y="51" text-anchor="middle" font-size="12" class="muted">Obstacle</text>
+<rect class="obstacle" x="94" y="59" width="52" height="35" rx="3"/>
+<path class="obstacle" d="M94 59l26 12 26 -12M120 71v23" fill="none"/>
+<path class="route" stroke-dasharray="6 5" d="M120 255C120 198 49 187 49 122V45"/>
+<path class="route" d="M43 55l6 -10 6 10"/>
+<g transform="translate(49 91)" opacity="0.32">
+<rect class="body" x="-23" y="-42" width="46" height="84" rx="11"/>
+<path class="glass" d="M-16 -18H16L12 -32H-12Z M-16 23H16L12 33H-12Z"/>
+<rect class="tyre" x="-31" y="-31" width="10" height="23" rx="3" transform="rotate(0 -26 -19.5)"/>
+<rect class="tyre" x="21" y="-31" width="10" height="23" rx="3" transform="rotate(0 26 -19.5)"/>
+<rect class="tyre" x="-31" y="16" width="10" height="23" rx="3"/>
+<rect class="tyre" x="21" y="16" width="10" height="23" rx="3"/>
+</g>
+<g transform="translate(120 255)" opacity="1">
+<rect class="body" x="-23" y="-42" width="46" height="84" rx="11"/>
+<path class="glass" d="M-16 -18H16L12 -32H-12Z M-16 23H16L12 33H-12Z"/>
+<rect class="tyre" x="-31" y="-31" width="10" height="23" rx="3" transform="rotate(-28 -26 -19.5)"/>
+<rect class="tyre" x="21" y="-31" width="10" height="23" rx="3" transform="rotate(-28 26 -19.5)"/>
+<rect class="tyre" x="-31" y="16" width="10" height="23" rx="3"/>
+<rect class="tyre" x="21" y="16" width="10" height="23" rx="3"/>
+</g>
+<text x="120" y="327" text-anchor="middle" font-weight="600">Steering remains possible</text>
+</g>
+<rect class="locked" x="16" y="344" width="12" height="12" rx="2"/><text x="34" y="355" font-size="12">Locked tyre</text>
+<rect class="tyre" x="144" y="344" width="12" height="12" rx="2"/><text x="162" y="355" font-size="12">Rolling tyre</text>
+<text x="470" y="355" text-anchor="end" font-size="12" class="muted">Both drivers steer left</text>
+</g></svg>
