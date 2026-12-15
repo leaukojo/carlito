@@ -14,6 +14,10 @@ A driver can press the brake or accelerator pedal and turn the steering wheel, b
 adjust each wheel brake independently. Electronic control systems can do this, or adjust
 the engine or motor torque, much faster than a driver could.
 
+- **ABS** prevents the driver from braking harder than the available tyre grip allows.
+- **TC** prevents the driver from accelerating harder than the available tyre grip allows.
+- **ESC** helps prevent the vehicle from rotating more or less than intended by the driver, for example when the front or rear tyres lose sideways grip during a turn.
+
 | System | What it detects | How it intervenes |
 | --- | --- | --- |
 | Anti-lock braking (ABS) | A wheel approaching lock-up during braking | Regulates brake pressure |
