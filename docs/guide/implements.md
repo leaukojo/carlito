@@ -118,6 +118,8 @@ carries two lifting arms which turn with it. Short lift rods connect these
 arms to the lower hitch links. As the lifting arms rise, they pull the rods
 upwards, pivoting the lower links and lifting the implement.
 
+![Side views of the same three-point linkage in its lowered and raised positions. Extending the hydraulic cylinder rotates the rockshaft and raises the lift arm, lift rod and lower link. The top link guides the implement as it rises.](img/hitch-lift-chain.svg)
+
 The operator uses a lever or an electronic hitch control to select a
 linkage position. Once the arms reach that position, the control system
 stops the oil flow. Trapping oil in the cylinder prevents the implement's
