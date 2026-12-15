@@ -2,8 +2,8 @@
 
 # Towing
 
-<p class="lead">A trailer changes the way a vehicle turns and brakes. Much depends on how
-the two vehicles are connected and how their brakes work together.</p>
+<p class="lead">This page explains how trailers are coupled, how they follow a vehicle
+through a turn and how their brakes work together.</p>
 
 <div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge no" title="The cars tow nothing">Car</span>
@@ -11,7 +11,12 @@ the two vehicles are connected and how their brakes work together.</p>
 <span class="badge yes" title="A farm tipper trailer on a drawbar">Tractor</span>
 </div>
 
-## Two bodies and a joint
+A trailer changes the way a vehicle turns and brakes. Much depends on how
+the two vehicles are connected and how their brakes work together.
+
+## Trailer couplings
+
+<span id="two-bodies-and-a-joint"></span>
 
 A towing vehicle and its trailer are joined mechanically, but each has its own wheels
 and suspension. The joint allows them to turn relative to one another, follow changes
@@ -36,6 +41,10 @@ little independent sideways lean, whereas some off-road designs allow more.
 
 Because the coupling is near the truck's driven axles, part of the trailer's weight
 rests on those wheels and increases their [available grip](slip.md#a-tyre-pressed-harder-grips-more-but-not-in-proportion).
+Without a trailer, the tractor unit (known as a [bobtail](glossary.md#bobtail)) has less
+grip at the rear, making its driven wheels more prone to spinning during acceleration
+or locking during braking.
+<!-- Oregon Commercial Driver Manual, section 6: https://www.oregon.gov/odot/dmv/pages/online_cdl_manual_2/section_6.aspx -->
 
 <span class="sources">[JOST fifth wheel bearing designs](https://truck-and-trailer.jost-world-catalogues.com/general-information-fifth-wheel-couplings/bearing.html)</span>
 
@@ -65,7 +74,9 @@ trailer lean more independently of the tractor, which is useful on uneven ground
 
 ![A pin through the upper arm of the tractor’s fork, the trailer’s drawbar eye and the lower arm holds them together.](img/drawbar.svg "The drawbar pivots around the pin.")
 
-## The trailer cuts inside a turn
+## Cornering and off-tracking
+
+<span id="the-trailer-cuts-inside-a-turn"></span>
 
 As a vehicle turns slowly, its rear wheels follow a smaller circle than its front
 wheels (see [Steering and Ackermann](steering.md#one-angle-the-bicycle-model)).
