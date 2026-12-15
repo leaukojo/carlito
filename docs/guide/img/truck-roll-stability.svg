@@ -1,60 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="620" height="365" viewBox="0 0 620 365" role="img" aria-labelledby="title desc">
-<title id="title">Roll stability in a left-hand bend</title><desc id="desc">Rear views of a truck cornering left at moderate speed and approaching rollover at greater speed. The truck leans outward to the right. The blue arrows indicate inward lateral acceleration; orange arrows show the relative vertical wheel loads and outward load transfer. The inner wheels are nearly unloaded in the right panel.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="302" viewBox="0 0 620 302" role="img" aria-labelledby="title desc">
+<title id="title">Roll stability control slows a truck before rollover</title>
+<desc id="desc">Rear views of a truck in a left-hand bend. On the left the outer wheels carry most of the load and the inner wheels are nearly unloaded. On the right roll stability control applies the brakes and reduces drive torque; as speed falls, the truck leans less and the wheel loads become more balanced.</desc>
 <style>
-svg{font:14px system-ui,-apple-system,"Segoe UI",sans-serif;--ink:var(--fig-ink,#1c1c1f);--muted:var(--fig-muted,#62626a);--fill:var(--fig-fill,#f3f1ec);--blue:var(--fig-blue,#1d5ca8);--orange:#a45b13;--red:var(--fig-red,#b3261e);fill:var(--ink)}
-.heading{font-size:15px;font-weight:600}.small{font-size:12px}.body{fill:var(--fill);stroke:var(--ink);stroke-width:2}.door{fill:none;stroke:var(--muted);stroke-width:1.3}.line,.ground{fill:none;stroke:var(--muted);stroke-width:1.5}.tyre,.chassis{fill:var(--ink)}.axle{stroke:var(--ink);stroke-width:7;stroke-linecap:round}.susp{fill:none;stroke:var(--muted);stroke-width:5;stroke-linecap:round}.lamp{fill:var(--red)}.cg{fill:var(--ink);stroke:var(--fill);stroke-width:1.4}.blue{stroke:var(--blue);stroke-width:3;fill:none}.load{stroke:var(--orange);stroke-width:3;fill:none}.transfer{stroke-width:2.5}.weak{stroke:var(--muted);stroke-width:2;fill:none;stroke-dasharray:2 2}.blueText{fill:var(--blue)}.orangeText{fill:var(--orange)}.riskText{fill:var(--red)}.muted{fill:var(--muted)}
-@media(prefers-color-scheme:dark){svg{--ink:var(--fig-ink,#e9e7e2);--muted:var(--fig-muted,#a6a6b0);--fill:var(--fig-fill,#22242a);--blue:var(--fig-blue,#8ab6ff);--orange:#f1b56e;--red:var(--fig-red,#f08a80)}}
+svg{font:14px system-ui,-apple-system,"Segoe UI",sans-serif;--ink:var(--fig-ink,#1c1c1f);--muted:var(--fig-muted,#62626a);--fill:var(--fig-fill,#f3f1ec);--orange:#a45b13;--red:var(--fig-red,#b3261e);fill:var(--ink)}
+.heading{font-size:15px;font-weight:600}.body{fill:var(--fill);stroke:var(--ink);stroke-width:2}.door{fill:none;stroke:var(--muted);stroke-width:1.3}.line,.ground{fill:none;stroke:var(--muted);stroke-width:1.5}.tyre,.chassis{fill:var(--ink)}.axle{stroke:var(--ink);stroke-width:7;stroke-linecap:round}.susp{fill:none;stroke:var(--muted);stroke-width:5;stroke-linecap:round}.lamp{fill:#783732}.lit{fill:#ee4238;stroke:#fff;stroke-width:.8}.rays{fill:none;stroke:var(--red);stroke-width:1.7;stroke-linecap:round}.load{fill:none;stroke:var(--orange);stroke-width:3}.risk,.intervention{fill:var(--red)}.intervention{font-size:12px;font-weight:600}.muted{fill:var(--muted);font-size:12px}
+@media(prefers-color-scheme:dark){svg{--ink:var(--fig-ink,#e9e7e2);--muted:var(--fig-muted,#a6a6b0);--fill:var(--fig-fill,#22242a);--orange:#f1b56e;--red:var(--fig-red,#f08a80)}}
 </style>
-<defs><marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="var(--blue)"/></marker><marker id="orange" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="var(--orange)"/></marker><marker id="muted" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="var(--muted)"/></marker></defs>
-<path d="M310 37V314" stroke="var(--muted)" stroke-opacity=".3"/>
+<defs><marker id="load" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--orange)"/></marker></defs>
 <g transform="translate(5 0)">
- <text class="heading" x="150" y="22" text-anchor="middle">Moderate cornering</text>
- <path class="ground" d="M24 245H276"/>
- <g class="tyre"><rect x="77" y="211" width="14" height="34" rx="4"/><rect x="94" y="211" width="14" height="34" rx="4"/><rect x="190" y="211" width="14" height="34" rx="4"/><rect x="207" y="211" width="14" height="34" rx="4"/></g>
- <path class="axle" d="M84 224H216"/>
- <path class="susp" d="M90 212 L90.29 180.87 M210 212 L210.13 187.15"/>
- <g transform="rotate(3 150 188)">
- <rect class="body" x="69" y="56" width="162" height="135" rx="5"/>
- <rect class="door" x="77" y="64" width="146" height="118" rx="2"/>
- <path class="line" d="M150 64V182 M139 132h6 M155 132h6"/>
- <rect class="chassis" x="72" y="192" width="156" height="13" rx="2"/>
- <rect class="lamp" x="78" y="194" width="15" height="7" rx="2"/>
- <rect class="lamp" x="207" y="194" width="15" height="7" rx="2"/>
- </g>
- <circle class="cg" cx="154.34" cy="105.11" r="5"/>
- <text class="small" x="164.34" y="95.11" text-anchor="middle">CG</text>
- <path class="blue" d="M147.34 105.11H42" marker-end="url(#blue)"/>
- <text class="blueText small" x="15" y="93.11">a</text>
- <path class="load" d="M58 242V207" marker-end="url(#orange)"/>
- <path class="load" d="M242 242V191" marker-end="url(#orange)"/>
- <path class="load transfer" d="M98 269H205" marker-end="url(#orange)"/>
- <text class="orangeText small" x="150" y="288" text-anchor="middle">Outward load transfer</text>
- <text class="muted" x="150" y="310" text-anchor="middle" font-weight="600">All wheels remain loaded</text>
- </g>
+<text class="heading" x="150" y="22" text-anchor="middle">Rollover risk</text>
+<path class="ground" d="M24 245H276"/>
+<g class="tyre"><rect x="77" y="211" width="14" height="34" rx="4"/><rect x="94" y="211" width="14" height="34" rx="4"/><rect x="190" y="211" width="14" height="34" rx="4"/><rect x="207" y="211" width="14" height="34" rx="4"/></g>
+<path class="axle" d="M84 224H216"/>
+<path class="susp" d="M90 212L92.14 171.61 M210 212L209.52 196.56"/>
+<g transform="rotate(12 150 188)">
+<rect class="body" x="69" y="56" width="162" height="135" rx="5"/>
+<rect class="door" x="77" y="64" width="146" height="118" rx="2"/>
+<path class="line" d="M150 64V182 M139 132h6 M155 132h6"/>
+<rect class="chassis" x="72" y="192" width="156" height="13" rx="2"/>
+<rect class="lamp" x="78" y="194" width="15" height="7" rx="2"/>
+<rect class="lamp" x="207" y="194" width="15" height="7" rx="2"/>
+
+</g>
+<path class="load" d="M58 242V231 M242 242V166" marker-end="url(#load)"/>
+<text class="risk" x="150" y="265" text-anchor="middle" font-weight="600">Inner wheels nearly unloaded</text>
+<text class="muted" x="150" y="284" text-anchor="middle">Truck cornering too fast</text>
+</g>
+<path d="M288 141H326M316 132L326 141L316 150" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <g transform="translate(315 0)">
- <text class="heading" x="150" y="22" text-anchor="middle">Approaching rollover</text>
- <path class="ground" d="M24 245H276"/>
- <g class="tyre"><rect x="77" y="211" width="14" height="34" rx="4"/><rect x="94" y="211" width="14" height="34" rx="4"/><rect x="190" y="211" width="14" height="34" rx="4"/><rect x="207" y="211" width="14" height="34" rx="4"/></g>
- <path class="axle" d="M84 224H216"/>
- <path class="susp" d="M90 212 L92.14 171.61 M210 212 L209.52 196.56"/>
- <g transform="rotate(12 150 188)">
- <rect class="body" x="69" y="56" width="162" height="135" rx="5"/>
- <rect class="door" x="77" y="64" width="146" height="118" rx="2"/>
- <path class="line" d="M150 64V182 M139 132h6 M155 132h6"/>
- <rect class="chassis" x="72" y="192" width="156" height="13" rx="2"/>
- <rect class="lamp" x="78" y="194" width="15" height="7" rx="2"/>
- <rect class="lamp" x="207" y="194" width="15" height="7" rx="2"/>
- </g>
- <circle class="cg" cx="167.26" cy="106.81" r="5"/>
- <text class="small" x="177.26" y="96.81" text-anchor="middle">CG</text>
- <path class="blue" d="M160.26 106.81H15" marker-end="url(#blue)"/>
- <text class="blueText small" x="15" y="94.81">a</text>
- <path class="weak" d="M58 242V226" marker-end="url(#muted)"/>
- <path class="load" d="M242 242V170" marker-end="url(#orange)"/>
- <path class="load transfer" d="M56 269H248" marker-end="url(#orange)"/>
- <text class="orangeText small" x="150" y="288" text-anchor="middle">Greater outward load transfer</text>
- <text class="riskText" x="150" y="310" text-anchor="middle" font-weight="600">Inner wheels nearly unloaded</text>
- </g>
-<g class="small"><circle class="cg" cx="28" cy="338" r="4"/><text x="39" y="342">CG: centre of gravity</text><path class="blue" d="M205 338H228" marker-end="url(#blue)"/><text x="236" y="342">a: lateral acceleration</text><path class="load" d="M417 346V330" marker-end="url(#orange)"/><text x="429" y="342">Relative wheel load</text></g>
-<text class="small muted" x="310" y="359" text-anchor="middle">Rear view • left-hand bend • body lean exaggerated</text>
+<text class="heading" x="150" y="22" text-anchor="middle">Roll stability control intervenes</text>
+<path class="ground" d="M24 245H276"/>
+<g class="tyre"><rect x="77" y="211" width="14" height="34" rx="4"/><rect x="94" y="211" width="14" height="34" rx="4"/><rect x="190" y="211" width="14" height="34" rx="4"/><rect x="207" y="211" width="14" height="34" rx="4"/></g>
+<path class="axle" d="M84 224H216"/>
+<path class="susp" d="M90 212L90.29 180.87 M210 212L210.13 187.15"/>
+<g transform="rotate(3 150 188)">
+<rect class="body" x="69" y="56" width="162" height="135" rx="5"/>
+<rect class="door" x="77" y="64" width="146" height="118" rx="2"/>
+<path class="line" d="M150 64V182 M139 132h6 M155 132h6"/>
+<rect class="chassis" x="72" y="192" width="156" height="13" rx="2"/>
+<rect class="lit" x="78" y="194" width="15" height="7" rx="2"/>
+<rect class="lit" x="207" y="194" width="15" height="7" rx="2"/>
+<path class="rays" d="M74 191l-5 -4 M74 198h-7 M97 191l5 -4 M203 191l-5 -4 M226 191l5 -4 M226 198h7"/>
+</g>
+<path class="load" d="M58 242V207 M242 242V190" marker-end="url(#load)"/>
+<text class="muted" x="150" y="265" text-anchor="middle" font-weight="600">Less load transfer as speed falls</text>
+<text class="intervention" x="150" y="284" text-anchor="middle">Brakes applied · Drive torque reduced</text>
+</g>
 </svg>

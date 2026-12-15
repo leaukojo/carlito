@@ -331,7 +331,7 @@ Directional stability control helps a truck follow the driver's intended path. R
 stability control has a different objective: reducing the risk of rollover. A truck can
 follow the intended path and still be travelling too fast for the bend.
 
-![Rear views of a truck in a left bend. At moderate speed the outer wheels carry more load; at higher speed the inner wheels are almost unloaded.](img/truck-roll-stability.svg "Roll stability control aims to reduce speed before the inner wheels lift. The arrows show the inward lateral acceleration and outward load transfer.")
+![A truck approaching rollover in a left bend, followed by the roll stability system applying the brakes and reducing drive torque. As the truck slows, outward load transfer decreases.](img/truck-roll-stability.svg "Roll stability control reduces speed before the inner wheels lift.")
 
 The controller monitors sideways acceleration and other measurements to estimate rollover
 risk. It can reduce drive torque and apply the truck's brakes, and where appropriate the
