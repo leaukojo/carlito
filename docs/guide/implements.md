@@ -243,29 +243,31 @@ Three main factors affect draft:
 
 #### Grip and engine power
 
-At the same pulling force, doubling the ground speed doubles the power
-needed at the hitch: the tractor pulls the plough twice as far each second.
-If the draft also rises with speed, as it generally does, more than twice
-the power is needed.
+The power needed to pull an implement is the pulling force multiplied by
+ground speed. Since draft generally increases with speed, ploughing faster
+can demand considerably more engine power.
 
-A tractor may have enough engine power but not enough tyre grip. Increasing engine torque beyond the tyres' ability to transmit it makes
-the wheels spin faster without providing more useful pull. Selecting a lower
-gear can help if the engine cannot sustain the current speed. The reduced
-ground speed may also reduce the draft, but the gear itself does not create
-additional tyre grip. On soft soil,
-the tyres can also sink and displace soil as they roll and slip.
+Selecting a [lower gear](gearbox.md#choosing-a-gear) can have two advantages:
+increasing the available wheel torque and reducing draft by allowing the
+tractor to work more slowly.
 
-The operator can engage [four-wheel drive or the differential lock](differentials.md#the-tractors-diff-lock-and-front-wheel-drive)
-to make better use of the grip available at the different wheels, reduce
-working depth, or use a more suitable implement. Some wheel slip is normal
-when pulling on soil; excessive slip wastes energy and disturbs the ground.
+If [tyre grip](tyres.md) remains the limiting factor, the operator can engage
+[four-wheel drive or the differential lock](differentials.md#the-tractors-diff-lock-and-front-wheel-drive)
+to make better use of the available grip, reduce the working depth or use a
+more suitable implement. Some [wheel slip](slip.md) is normal when pulling
+on soil; excessive slip wastes energy and disturbs the ground.
 
-The draft force also affects the axle loads. The plough pulls backwards at
-the hitch while the soil pushes forwards at the tyres' contact patches. The
-two forces act at different heights and can produce a moment tending to
-raise the front of the tractor. This effect is separate from the weight of the
-implement, and depends on the height and direction of the pulling force.
-A low drawbar reduces the leverage of a horizontal pull.
+Draft can also change how the tractor's weight is distributed between its
+front and rear wheels. When an implement pulls backwards at the drawbar
+while the soil pushes forwards at the tyres' contact patches, the difference
+in height between these forces creates a torque that tends to lift the front
+of the tractor.
+
+![A tractor facing left. The drawbar force points backwards, to the right, while the force from the ground at the rear tyre points forwards, to the left. A clockwise arrow shows the nose-up torque.](img/draft-weight-transfer.svg)
+
+This effect is separate from the weight of the implement itself. A lower
+drawbar reduces this leverage. With a three-point hitch, the geometry of the
+linkage and the direction of the forces transmitted through it also matter.
 
 <span class="sources">[Penn State Extension — drawbar leverage and rear overturn](https://extension.psu.edu/tractor-stability-and-instability)</span>
 

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="224" viewBox="0 0 480 224" style="max-width:34rem" class="draft-transfer">
+<title>Draft-induced nose-up torque</title>
+<desc>A tractor faces left with both tyres on level ground. A horizontal force at the drawbar points right, and an opposing force at the rear tyre contact patch points left. Their vertical separation produces a clockwise, nose-up turning effect. Other forces are omitted.</desc>
+<style>
+.draft-transfer {
+ --d-bg:var(--fig-fill,#f3f1ec);
+ --d-ink:var(--fig-ink,#1c1c1f);
+ --d-metal:var(--fig-grid,#e3e0d8);
+ --d-force:var(--fig-blue,#1d5ca8);
+ --d-torque:var(--fig-orange,#c45a12);
+}
+@media (prefers-color-scheme:dark) {
+ .draft-transfer {
+  --d-bg:var(--fig-fill,#22242a);
+  --d-ink:var(--fig-ink,#e9e7e2);
+  --d-metal:var(--fig-grid,#30323a);
+  --d-force:var(--fig-blue,#8ab6ff);
+  --d-torque:var(--fig-orange,#f0a060);
+ }
+}
+</style>
+<defs>
+ <marker id="draft-force" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--d-force)"/></marker>
+ <marker id="draft-turn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--d-torque)"/></marker>
+</defs>
+<rect width="480" height="224" rx="16" fill="var(--d-bg)"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <!-- Both tyres touch the same ground line; tractor front is at left. -->
+ <path d="M36 176H444" stroke="var(--d-ink)" opacity=".45" stroke-width="1.5"/>
+ <g stroke="var(--d-ink)" stroke-width="2.2" fill="var(--d-metal)">
+  <path d="M73 127V105H163L172 69H231L253 104H272V148H85Z"/>
+  <path d="M179 77H222L238 101H173Z" fill="var(--d-bg)"/>
+  <path d="M159 105V134M87 114H140" fill="none"/>
+  <path d="M266 132H310" fill="none" stroke-width="5"/>
+  <circle cx="105" cy="154" r="22"/>
+  <circle cx="245" cy="135" r="41"/>
+  <circle cx="105" cy="154" r="9" fill="var(--d-bg)"/>
+  <circle cx="245" cy="135" r="17" fill="var(--d-bg)"/>
+  <circle cx="310" cy="132" r="4" fill="var(--d-bg)"/>
+ </g>
+ <!-- Opposing horizontal forces at their actual points of application. -->
+ <g stroke="var(--d-force)" stroke-width="3.6" fill="none" marker-end="url(#draft-force)">
+  <path d="M310 132H416"/>
+  <path d="M245 176H139"/>
+ </g>
+ <!-- Clockwise in this side view: nose rises. -->
+ <path d="M149 66A48 48 0 0 1 236 51" fill="none" stroke="var(--d-torque)" stroke-width="3.4" marker-end="url(#draft-turn)"/>
+ <g font-family="system-ui,sans-serif" font-size="16" font-weight="600" text-anchor="middle">
+  <text x="190" y="25" fill="var(--d-torque)">Nose-up torque</text>
+  <text x="363" y="118" fill="var(--d-force)">Draft</text>
+  <text x="192" y="202" fill="var(--d-force)">Traction</text>
+ </g>
+</g>
+</svg>
