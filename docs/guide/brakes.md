@@ -1,5 +1,3 @@
-[AI-GENERATED CONTENT AWAITING HUMAN REVIEW]
-
 # Brakes
 
 <p class="lead">This page explains how the different braking mechanisms work, what limits stopping distance, how heat affects braking performance, and why heavy trucks use additional braking systems.</p>
@@ -29,6 +27,10 @@ Most passenger cars use a **hydraulic system** to transmit force from the brake 
 brakes at each wheel. Pressing the pedal operates a piston in the master cylinder, which
 pressurises the brake fluid. The pressure travels through pipes to pistons at the wheel
 brakes. Those pistons squeeze the pads against the discs (or operate the drum brakes).
+
+Modern cars divide their hydraulic braking system into two separate circuits. If a leak
+causes one circuit to lose pressure, the other can still operate some of the wheel brakes,
+although braking performance is reduced.
 
 Brake fluid is very difficult to compress, which makes it useful for transmitting force.
 A **brake booster** amplifies the force applied by the driver, reducing the effort needed
@@ -415,6 +417,10 @@ improved brake fluids. However, two problems remain:
 - **Brake fluid boiling:** compressible vapour bubbles form in the hydraulic circuit,
   making the pedal feel soft and potentially causing a severe loss of braking force.
 
+Most brake fluids gradually absorb moisture, which lowers their boiling point and makes
+vapour bubbles more likely to form during heavy braking. This is one reason brake fluid
+needs to be replaced periodically, even if the brakes appear to be working normally.
+
 Friction fade remains the more common form of brake fade, while fluid boiling can
 have particularly serious consequences.
 
@@ -633,6 +639,28 @@ vehicle's road speed.
 
 <span class="sources">[Pacbrake on exhaust brake operation](https://pacbrakeoem.com/products/brakes/fixed-orifice-exhaust-brakes/operation/) ·
 [Cummins on compression-release engine brakes](https://www.cummins.com/en-eu/components/engine-braking-valvetrain/compression-release-engine-brake)</span>
+
+<details><summary>Adjusting auxiliary braking force</summary>
+
+Many trucks have a lever near the steering wheel with several positions, allowing the
+driver to select different levels of auxiliary braking. The way braking force is adjusted
+depends on the mechanism:
+
+- **Hydrodynamic retarder:** increasing the amount of oil in the working chamber
+  increases the resistance between the rotor and stator.
+- **Electromagnetic retarder:** increasing the electrical current or energising more
+  coils produces a stronger magnetic field and greater braking torque.
+- **Exhaust brake:** simple designs operate in an on/off manner, while more advanced
+  systems can vary the restriction of the exhaust flow.
+- **Compression-release brake:** braking intensity can be adjusted by selecting how
+  many cylinders participate. For example, a six-cylinder engine may activate
+  compression-release braking on two, four or all six cylinders.
+
+A single lever can also control a combination of engine braking and a retarder. Some
+trucks automatically activate these systems when the driver presses the brake pedal,
+reducing wear on the wheel brakes.
+
+</details>
 
 ## Regenerative braking
 
