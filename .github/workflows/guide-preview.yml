@@ -1,0 +1,50 @@
+# Temporary documentation-only preview. Remove before the final squash PR.
+name: Guide preview
+on:
+  push:
+    branches: [docs/guide-rework]
+    paths:
+      - 'docs/guide/**'
+      - '.github/workflows/guide-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/docs/guide-rework'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish guide preview only
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SITE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f docs/guide/index.html
+          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          tip="$(git ls-remote "$remote" refs/heads/docs/guide-rework | cut -f1)"
+          if [ "$tip" != "$SITE_SHA" ]; then
+            echo "A newer integration commit will publish instead."
+            exit 0
+          fi
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          git clone --quiet --depth 1 --branch gh-pages "$remote" "$work/site"
+          old="$(git -C "$work/site" rev-parse HEAD)"
+          rm -rf "$work/site/guide-preview"
+          cp -r docs/guide "$work/site/guide-preview"
+          # Match the repository's existing single-orphan-commit publishing policy.
+          # Preserve all other directories, and share the existing gh-pages lock.
+          cd "$work/site"
+          git checkout --quiet --orphan deploy
+          git add -A
+          git -c user.name=carlito-ci -c user.email=carlito-ci@users.noreply.github.com commit --quiet -m "publish guide preview @ $SITE_SHA"
+          git push --quiet --force-with-lease="refs/heads/gh-pages:$old" origin deploy:gh-pages
+          echo "Preview: https://leaukojo.github.io/carlito/guide-preview/" >> "$GITHUB_STEP_SUMMARY"
