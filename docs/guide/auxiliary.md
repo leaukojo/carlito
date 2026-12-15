@@ -2,7 +2,7 @@
 
 # Electrical supply and instruments
 
-<p class="lead">Where the vehicle's electricity comes from and what its electrical and warning indications tell the driver.</p>
+<p class="lead">This page explains the battery, alternator, electrical consumers and warning lamps.</p>
 
 <div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Combustion-engine cars and vans">Car</span>

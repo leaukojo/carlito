@@ -2,7 +2,7 @@
 
 # Engine cooling
 
-<p class="lead">How an engine gets rid of unwanted heat, keeps itself warm enough to work properly and heats the cabin.</p>
+<p class="lead">This page explains engine temperature regulation and cabin heating and cooling.</p>
 
 <div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Combustion-engine cars and vans">Car</span>

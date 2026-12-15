@@ -2,7 +2,7 @@
 
 # Compressed-air supply
 
-<p class="lead">How a heavy truck makes, stores and distributes the compressed air that its brakes need.</p>
+<p class="lead">This page explains how trucks produce, store and distribute compressed air.</p>
 
 <div class="badges" role="group" aria-label="Vehicle families in Carlito">
 <span class="badge no">Car</span>

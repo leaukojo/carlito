@@ -2,7 +2,7 @@
 
 # Fuel
 
-<p class="lead">How fuel reaches the engine, why consumption changes as you drive, and what the dashboard readings mean.</p>
+<p class="lead">This page explains fuel delivery, fuel consumption and fuel level measurement.</p>
 
 <div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Combustion-engine cars and vans">Car</span>
@@ -14,9 +14,11 @@
 
 Fuel is stored in a tank, usually well away from the engine. A pump sends it through a filter to the engine's fuel system. The [injectors](engine.md#changing-speed) meter the small quantities needed for combustion.
 
-[ILLUSTRATION PLACEHOLDER] Fuel tank, pump, fuel filter, fuel line and float sender; show the float at two levels and the corresponding gauge readings.
-
 In a common fuel level sender, a float rises and falls on the surface of the fuel. Its arm moves a contact along a resistor. The changing resistance tells the electronics how high the fuel is in the tank. The gauge responds slowly so that fuel sloshing in a corner or on a hill does not make the needle swing. A low-fuel warning appears before the tank runs dry.
+
+![A tank-mounted electric pump sends fuel through a filter and fuel line to the injectors. Below, two views of the same float sender show its arm and electrical contact moving as the fuel level falls, with the corresponding dashboard gauge readings.](img/fuel-tank-gauge.svg)
+
+<span class="sources">[Spectra Premium: fuel pump and sender assemblies](https://etraining.spectrapremium.com/en/trainings/fuel-delivery-system/fuel-pump-assemblies) · [Fuel gauge sender operation in a Plymouth service manual](https://charm.li/Plymouth/1992/Sundance%20L4-153%202.5L%20SOHC%20VIN%20W/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Tank/Fuel%20Gauge%20Sender/Description%20and%20Operation/)</span>
 
 <figure>
 <img src="img/dashboard-fuel-temperature-gauges.jpg" alt="Honda instrument panel with fuel level gauge marked E and F and coolant temperature gauge marked C and H, next to the speedometer">
