@@ -216,17 +216,15 @@ measurements help the controller detect whether the vehicle is responding as int
 
 <details><summary>How the vehicle measures its own rotation</summary>
 
+ESC combines measurements from several sensors to compare the driver's intentions with
+the vehicle's actual movement.
+
 | Sensor | Measurement |
 | --- | --- |
-| Steering-angle sensor | How far and in which direction the driver has turned the steering wheel |
-| Wheel-speed sensors | How fast the individual wheels are rotating |
-| Yaw-rate sensor | How quickly the vehicle rotates about its vertical axis |
-| Lateral acceleration sensor | How strongly the vehicle accelerates sideways |
-
-Yaw is the rotation you would see when looking down on the roof of a car as it turns.
-A modern yaw-rate sensor typically contains a tiny vibrating structure whose motion
-changes when it rotates. An accelerometer measures the effect of acceleration on a
-small internal mass.
+| [Steering-angle sensor](electronics-basics.md#steering-angle-sensors) | How far and in which direction the driver has turned the steering wheel |
+| [Wheel-speed sensors](electronics-basics.md#speed-and-position-measurement) | How fast the individual wheels are rotating |
+| [Yaw-rate sensor](electronics-basics.md#yaw-rate-sensors) | How quickly the vehicle rotates about its vertical axis |
+| [Lateral acceleration sensor](electronics-basics.md#accelerometers) | How strongly the vehicle accelerates sideways |
 
 </details>
 

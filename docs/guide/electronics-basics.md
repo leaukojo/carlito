@@ -4,7 +4,7 @@
 
 <p class="lead">This page introduces the electrical signals, sensors, computers and actuators used in vehicles.</p>
 
-*This chapter is in progress. Its first section covers rotational sensing.*
+*This chapter is in progress. It currently covers rotational sensing and vehicle motion sensors.*
 
 <!-- Planned sections for editorial review: voltage, current, resistance, power and ground;
 resistors, diodes, transistors, fuses and relays; sensor types; analogue and digital
@@ -67,3 +67,46 @@ Not all engine position sensors use missing teeth. Other encoder patterns can pr
 a reference too.
 
 <span class="sources">[Bosch on crankshaft speed and position sensors](https://www.bosch-mobility.com/en/solutions/sensors/crankshaft-speed-sensor/) · [HELLA on crankshaft sensors](https://www.hella.com/techworld/en/technical/sensors-and-actuators/crankshaft-sensor/)</span>
+
+### Steering-angle sensors
+
+A steering-angle sensor measures the position of the steering wheel, rather than
+just how fast it is turning. Since the wheel can turn more than one full revolution,
+the sensor must also distinguish the different turns. For example, a position of
+90° to the right is not the same as 450° to the right.
+
+Some sensors use magnetic encoders and electronics to determine the absolute angle
+over the full steering range. This tells the [stability control](driver-aids.md#stability-control)
+computer how far and in which direction the driver has turned the steering wheel.
+
+<span class="sources">[Bosch on steering-angle sensors](https://www.bosch-mobility.com/en/solutions/sensors/steering-angle-sensor/)</span>
+
+## Measuring vehicle motion
+
+Unlike the sensors above, these sensors measure the motion of the vehicle body
+itself rather than the rotation of a wheel or shaft.
+
+### Yaw-rate sensors
+
+**Yaw** is the rotation you would see when looking down on the roof of a car as it
+turns. A yaw-rate sensor measures how quickly the vehicle rotates about its vertical
+axis, typically in degrees per second.
+
+A modern sensor typically contains a tiny structure that vibrates back and forth.
+When the sensor rotates, the moving structure experiences a sideways force (the
+Coriolis effect). Electronics measure the resulting sideways vibration to determine
+the rate and direction of rotation.
+
+### Accelerometers
+
+Imagine a small mass attached to springs inside a box. When the box accelerates,
+the mass tends to stay where it was, so it moves relative to the box and stretches
+or compresses the springs. The displacement indicates the acceleration along that axis.
+
+A modern **accelerometer** uses a microscopic suspended mass and electronics to
+measure this effect. A lateral acceleration sensor measures acceleration along the
+sideways axis of the vehicle. Together with yaw rate and other measurements, this
+helps [ESC](driver-aids.md#stability-control) determine how the vehicle is responding
+to the driver's steering inputs.
+
+<span class="sources">[Bosch on inertial measurement units](https://www.bosch-mobility.com/en/solutions/sensors/inertial-measurement-unit/) · [Clemson University on angular-rate sensors](https://cecas.clemson.edu/cvel/auto/sensors/angular-rate.html) · [In-vehicle sensor principles](https://onlinelibrary.wiley.com/doi/10.1002/9781118354179.auto175)</span>
