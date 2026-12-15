@@ -174,11 +174,6 @@ explained under [The hydraulic remote](#the-hydraulic-remote).
 
 ### Weight on the tractor's axles
 
-<figure>
-<img src="img/tractor-plough-hitch.jpg" alt="A tractor carrying a multi-furrow plough clear of the field">
-<figcaption>A raised reversible plough extends far behind the rear axle. Front ballast is visible ahead of the front wheels. Photo: JohannesErwinEugen.R, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Agrostar_6.61_mit_pflug.jpg">Wikimedia Commons</a>.</figcaption>
-</figure>
-
 A heavy implement changes the loads on the tractor's axles, not just its total
 weight. Applying the principle of [levers and balance](mechanical-basics.md#levers-and-balance),
 the rear axle acts like the pivot of a seesaw: the weight of an implement
@@ -205,40 +200,44 @@ a hill or pulling hard, the front can become lighter still. If the front
 wheels lift clear of the ground, they can no longer generate a sideways
 force to steer the tractor.
 
-Front ballast (weights fitted at the front of the tractor) counteracts the
-rear implement's leverage. Fitting weights ahead of the front axle can add
+When a heavy rear-mounted implement leaves too little weight on the front
+axle, front ballast (weights fitted at the front of the tractor) can restore
+the load needed for steering and traction. Fitting weights ahead of the front axle can add
 more load to the front tyres than the weights themselves weigh, just as a
-rear implement does at the rear. Excessive ballast, however, can overload
+rear implement does at the rear. The photograph below shows a tractor
+carrying both a raised plough and front ballast. Excessive ballast, however, can overload
 the tyres and axles and increase soil compaction.
 When an implement is lowered onto its own wheels or rollers, the ground can
 support part of its weight instead of the tractor.
 
 <span class="sources">[Penn State Extension — tractor stability and instability](https://extension.psu.edu/tractor-stability-and-instability)</span>
 
+<figure>
+<img src="img/tractor-plough-hitch.jpg" alt="A tractor carrying a multi-furrow plough clear of the field">
+<figcaption>A raised reversible plough extends far behind the rear axle. Front ballast is visible ahead of the front wheels. Photo: JohannesErwinEugen.R, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Agrostar_6.61_mit_pflug.jpg">Wikimedia Commons</a>.</figcaption>
+</figure>
+
 ### Draft: pulling through the soil
 
-A plough turns over the top layer of soil, burying vegetation and crop
-residues. On a mouldboard plough, a blade called a **share** cuts underneath
-a strip of soil and a curved surface called the **mouldboard** lifts and
-turns the strip over. The soil
-resists these movements, pulling backwards on the plough. This resistance to
-forward motion is called [draft](glossary.md#draft).
+The reversible plough pictured above is a type of mouldboard plough.
+A blade called a **share** cuts underneath a strip of soil, while a curved
+surface called the **mouldboard** lifts and turns it over, burying vegetation
+and crop residues. The soil resists these movements, pulling backwards on
+the plough. This resistance to forward motion is called
+[draft](glossary.md#draft).
 
 The tractor's engine transmits torque through the transmission to the driven
 wheels. The tyres push backwards on the soil; the soil pushes the tractor
 forwards. The hitch transmits that forward pull to the plough.
 
-Several factors determine how hard a plough is to pull:
+Three main factors affect draft:
 
-- **Width and depth:** a wider or deeper cut generally requires more force,
-  because the plough must cut and displace more soil.
-- **Soil conditions:** compacted soil, roots, soil texture and moisture affect
-  the force needed to break the soil apart. Even within one field, the draft
-  can change considerably.
-- **Speed:** a faster plough also has to accelerate the displaced soil more
-  rapidly. For a mouldboard plough, a common empirical model includes a
-  speed-independent term and a term proportional to the square of speed.
-  This is an estimate for field operating speeds, not a universal law.
+- **Width and depth:** draft increases approximately in proportion to the
+  cross-sectional area of soil being cut (width × depth).
+- **Soil conditions:** compaction, roots, soil texture and moisture affect
+  cutting resistance.
+- **Speed:** a common engineering model for mouldboard ploughs includes a
+  component of draft that increases with the square of ground speed.
 
 <span class="sources">[ASAE D497.5 — agricultural machinery management data](https://www.tractoresymaquinas.com/wp-content/uploads/2021/07/ASABE_D497.5.pdf#page=3)</span>
 
