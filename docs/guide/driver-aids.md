@@ -170,39 +170,31 @@ TC uses the same wheel-speed sensors as ABS to detect excessive wheelspin. This 
 happen even when the driver keeps the accelerator steady, for example when a driven
 wheel crosses a patch of ice.
 
-If the driver requests more torque than the tyres can transmit, the system can ask the
-engine or electric motor to reduce its torque. This brings the tyres back towards a more
-useful amount of slip. If just one driven wheel is spinning, applying its brake can also
-help the other wheel transmit more driving force through an open differential.
+Unlike ABS, which acts on the brakes, TC can also ask the engine's electronic control
+unit (ECU) to reduce engine torque. In an electric vehicle, TC can similarly request
+a reduction in motor torque. This avoids wasting energy and wearing the brakes.
+
+However, reducing engine torque also affects the wheels that still have grip. If only
+one driven wheel is spinning, TC can instead apply its brake.
+
+Why does braking a wheel help the car accelerate? Remember that an
+[open differential](differentials.md#torque-at-the-wheels) delivers approximately equal
+torque to both wheels. Braking the spinning wheel provides extra resistance, allowing
+the differential to deliver more torque to both wheels. As counterintuitive as it may
+seem, braking one wheel can therefore improve the vehicle's overall acceleration.
 
 Traction control may also be called **ASR** (*anti-slip regulation*).
 
-<details><summary>How braking one wheel helps the other</summary>
+<details><summary>When increasing engine torque improves braking</summary>
 
-An ordinary [open differential](differentials.md) delivers approximately equal torque to
-both wheels on an axle. If one tyre is on ice, the torque it can transmit to the road may
-be very small. The wheel on dry asphalt consequently receives very little torque too,
-even though it could transmit much more.
+Another counterintuitive effect is that increasing engine torque can sometimes improve
+braking. When a driver abruptly releases the accelerator or selects a lower gear on a
+slippery surface, [engine braking](engine.md#friction-and-engine-braking) can cause the
+driven wheels to slide.
 
-Suppose the tyre on ice can transmit only 100 N·m before spinning excessively, while the
-other could transmit 1,000 N·m. With no intervention, each wheel receives approximately
-100 N·m. If traction control applies 400 N·m of braking torque to the spinning wheel, the
-differential can deliver 500 N·m to each wheel, provided the engine supplies enough torque.
-At the spinning wheel, 400 N·m is opposed by the brake and 100 N·m is transmitted to the
-road. The other wheel can use the full 500 N·m.
-
-The effect resembles a limited-slip differential: more driving torque reaches the wheel
-with grip. A brake-based system, however, dissipates energy as heat in the slipping
-wheel's brake.
-
-</details>
-
-<details><summary>Preventing wheel slip during engine braking</summary>
-
-When a driver abruptly releases the accelerator or selects a lower gear on a slippery
-surface, engine braking can slow the driven wheels so much that they begin to slide.
-Some vehicles have engine drag torque control, which can briefly increase engine torque
-to reduce the braking effect at the driven wheels (see [the engine](engine.md#friction-and-engine-braking)).
+Some vehicles have **engine drag torque control**, which briefly increases engine torque
+to reduce engine braking. This allows the tyres to recover grip, improving vehicle
+stability and potentially increasing deceleration.
 
 </details>
 
