@@ -146,12 +146,6 @@ In a manual car, leaving the transmission in gear provides additional resistance
 rolling because the wheels must overcome the stopped engine's compression. First
 and reverse gears are particularly effective because of their high reduction ratios.
 
-Many manufacturers recommend selecting first gear when facing uphill and reverse
-when facing downhill, although either gear provides resistance to movement in
-both directions.
-
-<span class="sources">[The Highway Code on parking on hills](https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252)</span>
-
 <span id="the-park-pawl"></span>
 
 In most automatic cars, selecting P engages a [parking pawl](gearbox-kinds.md#the-parking-pawl),
@@ -159,6 +153,21 @@ which locks the transmission's output shaft. On a front-wheel-drive car, combini
 Park with the rear parking brake allows all four tyres to contribute to holding
 the vehicle. Applying the parking brake before releasing the brake pedal also
 prevents the vehicle's weight from loading the parking pawl unnecessarily.
+
+<details><summary>First or reverse when parking on a slope?</summary>
+
+Many manufacturers recommend selecting first gear when facing uphill and reverse
+when facing downhill, while others recommend either gear. Both provide resistance
+to movement in either direction. The choice can also matter because turning the
+engine backwards can damage the timing mechanism in certain engines. The
+recommended gear therefore depends on the vehicle.
+
+<span class="sources">[The Highway Code on parking on hills](https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252) ·
+[Ford's parking instructions](https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G1521671&Uid=G1601061&buildtype=web&countryCode=USA&div=f&languageCode=en&userMarket=GBR&vFilteringEnabled=False&variantid=2933) ·
+[Mazda's manual transmission instructions](https://www.mazdausa.com/static/manuals/2025/mazda3/contents/65740200.html) ·
+[Porsche service manual on reverse engine rotation](https://charm.li/Porsche/2005/Cayenne%20%289PA%29%20V6-3.2L/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Timing%20Chains/Removing%20Timing%20Chains/)</span>
+
+</details>
 
 <details><summary>How can a car roll downhill in Park?</summary>
 
