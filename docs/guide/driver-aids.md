@@ -387,20 +387,20 @@ on icy roads.
 - **ABS** cannot normally be switched off by the driver in a road car.
 - **Traction control** can often be switched off or restricted. If the vehicle is stuck
   in deep snow, sand or mud, allowing some wheelspin may help it move through loose
-  material. Traction control may otherwise cut drive torque when it is needed.
+  material. [Reducing engine torque](#traction-control) can deprive all driven wheels
+  of torque, unlike [brake-based traction control](differentials.md#limited-slip-and-torsen-type-differentials),
+  which can help when only one wheel spins.
 - **ESC** can be restricted or disabled on some vehicles. Special driving modes may
   allow more sideways slip before intervening, for example during closed-course
   motorsport. Some off-road modes also allow more wheelspin while retaining stability
   control.
 
-The button for changing traction or stability control settings typically shows a car
-with two wavy skid marks and the word **OFF**. Its effect depends on the vehicle.
+![A traction and stability control OFF button.](img/esc-off.svg "Traction and stability control OFF button.")
+
+The effect of this button depends on the vehicle.
 For example, on some Hyundais, a short press disables the drive-torque reduction
 function of traction control, while a longer press also disables ESC's corrective
 braking. Neither setting disables ABS.
-
-Use these settings only as described in the owner's manual. If traction control has
-been reduced to free a stuck vehicle, restore the normal setting once it is free.
 
 <span class="sources">[Hyundai owner's manual: ESC settings](https://ownersmanual.hyundai.com/full_webhelp/LX3/2026/en_US/idde8129c14df.html) · [Ford GT owner's manual: stability control settings](https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G1839774&amp;Uid=G1839764&amp;buildtype=web&amp;countryCode=USA&amp;div=f&amp;languageCode=en&amp;moidRef=G539569&amp;userMarket=USA&amp;vFilteringEnabled=False&amp;variantid=8696)</span>
 
