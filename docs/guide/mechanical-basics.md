@@ -139,6 +139,28 @@ with about 30 N·m. The output turns three times slower and twists three times h
 the same power in an ideal gear pair. A real pair loses a little power to friction.
 See [Gearbox and shifting](gearbox.md#what-a-gear-does) for how a vehicle uses this trade.
 
+## Universal joints
+
+A rigid shaft can transmit rotation between two machines, but their shafts
+may not always point in the same direction. A **universal joint** connects
+them while allowing the angle between them to change.
+
+Each shaft ends in a fork-shaped fitting called a **yoke**. A rigid
+cross-shaped component between the yokes has four cylindrical pins. Each
+yoke holds two opposite pins in bearings. The cross itself does not bend:
+each yoke can pivot around its pair of pins, like a hinge. The two hinge
+axes are perpendicular to each other, so the combined movement allows
+the shafts to articulate in different directions.
+
+When one shaft turns, its yoke drives the cross, which in turn drives the
+other yoke. The bearings allow the necessary pivoting motion while the
+joint continues to transmit torque.
+
+[ILLUSTRATION PENDING]
+
+Universal joints are used in vehicle driveshafts and in the
+[driveshaft connecting a tractor's PTO to an implement](implements.md#the-pto).
+
 ## Freewheeling and one-way clutches
 
 On a bicycle, pedalling forward drives the rear wheel. Stop pedalling and the wheel can keep

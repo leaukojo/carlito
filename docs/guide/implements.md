@@ -350,7 +350,7 @@ As the tractor raises an implement or turns with a trailed machine, the angle
 and distance between the tractor's PTO and the implement's input shaft can
 change. The driveshaft accommodates both movements.
 
-A **universal joint** at each end allows rotation to be transmitted between
+A [**universal joint**](mechanical-basics.md#universal-joints) at each end allows rotation to be transmitted between
 shafts pointing in different directions. Between these joints, two metal
 tubes with matching non-circular profiles slide inside one another. This
 **telescoping shaft** can change length while continuing to transmit torque.
@@ -394,27 +394,12 @@ lower speed.
 
 </details>
 
-#### Ground speed and working speed
+<span id="ground-speed-and-working-speed"></span>
 
-When a mower enters thick grass, its blades need more torque to cut the
-extra material. The operator can select a lower driving gear so that less
-grass reaches the mower each second. The engine and PTO can continue to turn
-at their intended speeds, because the ratio driving the wheels is separate
-from the ratio driving the PTO.
-
-This need to choose a suitable ground speed while maintaining the working
-speed of the implement is one reason tractors have many closely spaced
-gears. A [tractor CVT](gearbox-kinds.md#the-tractors-power-split-cvt) lets the
-operator vary ground speed continuously while holding engine speed nearly
-constant.
-
-A tractor working with a powered implement therefore has two simultaneous
-demands on its engine: power to move across the field and power to drive the
-implement. A power harrow, for example, breaks up soil to prepare a seedbed.
-Unlike an unpowered plough, it both resists being pulled through the soil
-and requires PTO power to drive its rotating tines.
-
-<span class="sources">[Land Pride — rotary mower operator's manual](https://cdn-assets.landpride.com/ari/attach/lp/public/manuals/310-302m.pdf#page=14) · [Case IH — tractor transmission technology](https://www.caseih.com/en/cis/our-innovations/transmission-technology)</span>
+The wheels and the PTO share the engine's available power. An implement can
+therefore place a heavy load on the engine even when it requires relatively
+little pulling force, because much of the engine's power may be used to drive
+its working parts.
 
 ### The hydraulic remote
 
@@ -424,60 +409,58 @@ sprayer needs to fold and unfold the long arms (booms) that carry its nozzles.
 Both can use oil supplied by the tractor.
 
 The tractor's engine drives a pump which moves oil from a reservoir.
-A **hydraulic remote** is an external connection to that system. A
-control valve inside the tractor directs the flow to one or more hoses
-connected to the implement.
+A **hydraulic remote** is an external connection to that system. A control
+valve inside the tractor directs the oil through hoses connected to the
+implement.
 
-A hydraulic cylinder contains a piston attached to a rod. Oil entering
-the chamber behind the piston pushes it along the cylinder and extends
-the rod, while oil on the other side of the piston leaves through a
-return hose. The moving rod can lift a load or operate a mechanism. A
-cylinder which can be powered in both directions is a **double-acting
-cylinder**.
+Some mechanisms need hydraulic power in only one direction, while others
+need it in both.
 
-![A valve sends oil from the pump into one chamber of a cylinder, extending its rod as oil returns to the tank from the other chamber.](img/hydraulic-remote.svg)
+- A tipping trailer can rely on gravity to lower its body. A
+  **single-acting cylinder** needs only one hydraulic hose: oil enters to
+  raise the body and returns through the same hose when the body is lowered.
+- A folding sprayer may need powered movement in both directions. A
+  **double-acting cylinder** has two oil connections, one on each side of
+  its piston. By supplying oil to either side and allowing it to return
+  from the other, the tractor can extend or retract the rod.
+
+![Three hydraulic cylinder diagrams. The single-acting cylinder extends using one hose, with gravity providing the return stroke. The double-acting cylinder extends with pressurised oil entering the chamber opposite the rod and retracts when the valve reverses the connections. Red indicates pressurised oil; blue indicates returning oil.](img/hydraulic-remote.svg)
 
 The operator moves a lever or an electronic control to operate the
-**selective control valve (SCV)**. Moving it in the opposite direction
-reverses the connections to the pump and reservoir, retracting the rod.
-In neutral, a typical cylinder control valve closes both connections
-to the cylinder, trapping the oil and holding the piston in place. Some valves also have a float position, which allows oil to
-move to and from both chambers so that an external force can move
-the cylinder.
+**selective control valve (SCV)**, which determines where the oil flows.
 
-A tipping trailer may instead use a **single-acting cylinder**. Oil
-extends the cylinder to raise the body; the body comes down under its
-own weight when the valve lets oil return to the tank. It does not
-need a second powered stroke.
+In neutral, the valve typically closes both connections to the cylinder,
+trapping the oil and holding the piston in place. Some valves also have
+a **float position**, which allows oil to flow freely between the cylinder
+and reservoir. This allows an implement to move in response to uneven
+ground without the operator continually adjusting its position.
 
 #### Pressure and flow
 
-Pressure and flow are different. The pump supplies oil, but the pressure
-needed to move the piston depends on the load resisting it. A heavily
-loaded trailer requires more pressure to begin lifting than an empty one.
-The flow rate (the volume of oil delivered each second) determines how
-quickly the piston moves.
+Pressure determines how much force a cylinder can exert, while flow
+determines how quickly it moves. A heavily loaded trailer requires more
+pressure to begin lifting than an empty one. Increasing the flow rate
+(the volume of oil delivered each second) makes it rise faster.
 
-At the same pressure, a larger piston can push harder because the oil
-acts over a larger area. But at the same flow rate it moves more slowly:
-the larger cylinder needs more oil for every centimetre of travel.
+At the same pressure, a larger piston can push harder because the oil acts
+over a larger area. But at the same flow rate, it moves more slowly because
+it needs more oil for every centimetre of travel.
 
-The same relationship explains why a typical double-acting cylinder
-pushes harder than it pulls. On the rod side, the rod itself occupies
-part of the piston's area. Oil acting on this smaller area produces less
-force at the same pressure, but the piston retracts faster at the same
-flow rate.
+This also explains why a typical double-acting cylinder can push harder
+than it can pull. On the rod side, the rod itself occupies part of the
+piston's area. Oil acting on this smaller area produces less force at the
+same pressure, but retracts the cylinder faster at the same flow rate.
 
 Two tractors with similar maximum hydraulic pressure may therefore move
 the same implement at different speeds because their pumps supply different
 flow rates. If a load demands more pressure than the system can supply,
-the cylinder cannot move it; a relief valve or pressure-regulating pump
-limits the pressure.
+the cylinder cannot move it.
 
-A hydraulic motor can convert the same oil flow into continuous rotation,
-for example to turn a fan on a seed drill. Unlike a PTO shaft, the hoses
-can be routed around moving joints without needing a rotating mechanical
-connection.
+Hydraulics can also power rotating machinery. A **hydraulic motor**
+converts the oil flow into continuous rotation, for example to turn a fan
+on a seed drill. Unlike a PTO shaft, flexible hydraulic hoses can be routed
+around moving joints without requiring universal joints or telescoping
+shafts.
 
 <span class="sources">[John Deere — selective control valve flow adjustment, float and implement connections](https://techinfo-omview.apps-prod-vpn.us.e06.c01.johndeerecloud.com/omview/omar162529/113)</span>
 
