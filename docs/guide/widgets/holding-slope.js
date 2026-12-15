@@ -1,5 +1,6 @@
 // Same passenger tyres and grounds as img/surface-grip.svg. Constant friction coefficient;
-// all four wheels are held. This widget is a static grip-limit calculation.
+// Brake capacity is expressed as an equivalent force at the tyres, shared in the same
+// proportion as the available grip. This is a static calculation, not a motion simulation.
 (function () {
   'use strict';
   var grounds = { 'Dry asphalt': 1, 'Wet asphalt': 0.75, Mud: 0.45, Snow: 0.34, Ice: 0.12 };
@@ -19,6 +20,21 @@
     return 'M0 -2 H' + (length - 10) + ' v-4 L' + length + ' 0 l-10 6 v-4 H0 Z';
   }
 
+  function holdingState(pull, grip, brake) {
+    var tolerance = 1e-7;
+    var resistance = Math.min(grip, brake);
+    if (pull <= tolerance) return 'still';
+    if (pull > resistance + tolerance) {
+      if (Math.abs(grip - brake) <= tolerance) return 'both';
+      return brake < grip ? 'rolling' : 'sliding';
+    }
+    if (Math.abs(pull - resistance) <= tolerance) {
+      if (Math.abs(grip - brake) <= tolerance) return 'both-limit';
+      return brake < grip ? 'brake-limit' : 'grip-limit';
+    }
+    return 'still';
+  }
+
   function make(root) {
     var id = 'slope' + Math.random().toString(36).slice(2, 8);
     root.innerHTML = `
@@ -28,7 +44,7 @@
         .widget[data-widget="holding-slope"] .slope-options button:hover, .widget[data-widget="holding-slope"] .slope-options button:focus-visible { border-color: var(--accent); }
         .widget[data-widget="holding-slope"] .slope-options button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 650; }
       </style>
-      <svg viewBox="0 0 420 320" role="img" fill="var(--fig-ink)" font-size="15">
+      <svg viewBox="0 0 420 361" role="img" fill="var(--fig-ink)" font-size="15">
         <text x="210" y="24" class="verdict" font-size="21" font-weight="700" text-anchor="middle"/>
         <g transform="translate(128 123)">
           <path class="weight" stroke="var(--fig-muted)" stroke-dasharray="5 4" stroke-width="2"/>
@@ -43,9 +59,13 @@
             <path class="projection" stroke="var(--fig-grid)" fill="none" stroke-dasharray="4 3"/>
             <path class="press" transform="rotate(90)" fill="var(--fig-blue)"/>
             <path class="pull" transform="rotate(180)" fill="var(--fig-orange)"/>
-            <g class="slide" fill="none" stroke="var(--fig-red)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <g class="motion" fill="none" stroke="var(--fig-red)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M-60 17 H-103 M-93 9 L-105 17 -93 25"/>
-              <path d="M-20 8 H-50 M12 8 H-9" stroke-width="2"/>
+              <path class="skid" d="M-20 8 H-50 M12 8 H-9" stroke-width="2"/>
+            </g>
+            <g class="rolling" fill="none" stroke="var(--fig-red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M-28 -18 A13 13 0 0 0 -50 -18 M-50 -18 l1 -6 M-50 -18 l6 -1"/>
+              <path d="M50 -18 A13 13 0 0 0 28 -18 M28 -18 l1 -6 M28 -18 l6 -1"/>
             </g>
           </g>
         </g>
@@ -67,6 +87,10 @@
         <text x="404" y="292" class="available" font-weight="650" text-anchor="end"/>
         <rect x="16" y="299" width="388" height="9" rx="4" fill="var(--fig-grid)"/>
         <rect x="16" y="299" class="grip-bar" height="9" rx="4" fill="var(--fig-green)"/>
+        <text x="16" y="333">Maximum braking force</text>
+        <text x="404" y="333" class="brake-capacity" font-weight="650" text-anchor="end"/>
+        <rect x="16" y="340" width="388" height="9" rx="4" fill="var(--fig-grid)"/>
+        <rect x="16" y="340" class="brake-bar" height="9" rx="4" fill="var(--fig-blue)"/>
       </svg>
       <div class="w-controls">
         <label for="${id}-grade">Grade</label>
@@ -75,11 +99,15 @@
         <label for="${id}-mass">Mass</label>
         <input id="${id}-mass" type="range" min="800" max="2300" step="50" value="1150">
         <output for="${id}-mass"></output>
+        <label for="${id}-brake">Brake strength</label>
+        <input id="${id}-brake" type="range" min="0" max="25000" step="100" value="2500">
+        <output for="${id}-brake"></output>
         <label>Tyre</label><div class="slope-options tyre-options" role="group" aria-label="Tyre"></div>
         <label>Ground</label><div class="slope-options ground-options" role="group" aria-label="Ground"></div>
       </div>`;
     function find(selector) { return root.querySelector(selector); }
     var grade = find('#' + id + '-grade'), mass = find('#' + id + '-mass');
+    var brake = find('#' + id + '-brake');
     var tyre = 'All-season', ground = 'Ice';
     function options(selector, names, selected, choose) {
       var group = find(selector);
@@ -108,21 +136,31 @@
       var fitted = tyres[tyre];
       var mu = 1.05 * grounds[ground] * fitted.dry * (fitted[ground] || 1);
       var capacity = normal * mu;
-      var limit = Math.abs(mu - ratio) < 1e-10;
-      var sliding = ratio > mu && !limit;
-      var verdict = limit ? 'At the grip limit' : sliding ? 'Car slides downhill' : 'Car stays still';
-      var statusColor = limit ? 'var(--fig-orange)' : sliding ? 'var(--fig-red)' : 'var(--fig-green)';
-      var maxForce = Math.max(pull, capacity, 1);
+      var brakeCapacity = Number(brake.value);
+      var state = holdingState(pull, capacity, brakeCapacity);
+      var rolling = state === 'rolling', sliding = state === 'sliding';
+      var moving = rolling || sliding || state === 'both';
+      var limit = state.endsWith('-limit');
+      var verdict = {
+        still: 'Car stays still', rolling: 'Car rolls downhill', sliding: 'Car slides downhill',
+        both: 'Both limits exceeded', 'brake-limit': 'At the brake limit',
+        'grip-limit': 'At the grip limit', 'both-limit': 'At both limits'
+      }[state];
+      var statusColor = moving ? 'var(--fig-red)' : limit ? 'var(--fig-orange)' : 'var(--fig-green)';
+      var maxForce = Math.max(pull, capacity, brakeCapacity, 1);
 
       find('output[for="' + grade.id + '"]').textContent = grade.value + ' %';
       find('output[for="' + mass.id + '"]').textContent = mass.value + ' kg';
+      find('output[for="' + brake.id + '"]').textContent = (brakeCapacity / 1000).toFixed(1) + ' kN';
       find('.hill').setAttribute('transform', 'rotate(' + -angle + ')');
       find('.weight').setAttribute('d', 'M0 0 V' + SCALE * weight);
       find('.projection').setAttribute('d', 'M' + (-SCALE * pull) + ' 0 V' + SCALE * normal + ' H0');
       find('.press').setAttribute('d', arrow(normal));
       find('.pull').setAttribute('d', arrow(pull));
-      find('.slide').setAttribute('visibility', sliding ? 'visible' : 'hidden');
-      find('.car').setAttribute('stroke', sliding ? 'var(--fig-red)' : 'var(--fig-ink)');
+      find('.motion').setAttribute('visibility', moving ? 'visible' : 'hidden');
+      find('.skid').setAttribute('visibility', sliding || state === 'both' ? 'visible' : 'hidden');
+      find('.rolling').setAttribute('visibility', rolling ? 'visible' : 'hidden');
+      find('.car').setAttribute('stroke', moving ? 'var(--fig-red)' : 'var(--fig-ink)');
       find('.verdict').textContent = verdict;
       find('.verdict').setAttribute('fill', statusColor);
       find('.angle').textContent = angle.toFixed(1) + '°';
@@ -132,13 +170,17 @@
       find('.available').textContent = force(capacity);
       find('.grip-label').textContent = 'Available grip (μ = ' + mu.toFixed(3) + ')';
       find('.pull-bar').setAttribute('width', 388 * pull / maxForce);
-      find('.pull-bar').setAttribute('fill', sliding ? 'var(--fig-red)' : 'var(--fig-orange)');
+      find('.pull-bar').setAttribute('fill', moving ? 'var(--fig-red)' : 'var(--fig-orange)');
       find('.grip-bar').setAttribute('width', 388 * capacity / maxForce);
+      find('.brake-capacity').textContent = force(brakeCapacity);
+      find('.brake-bar').setAttribute('width', 388 * brakeCapacity / maxForce);
       find('svg').setAttribute('aria-label', verdict + '. Downhill pull: ' + force(pull) +
-        '. Available grip: ' + force(capacity) + '. Force into the road: ' + force(normal) + '.');
+        '. Available grip: ' + force(capacity) + '. Maximum braking force: ' + force(brakeCapacity) +
+        '. Force into the road: ' + force(normal) + '.');
     }
     grade.addEventListener('input', update);
     mass.addEventListener('input', update);
+    brake.addEventListener('input', update);
     update();
   }
 
