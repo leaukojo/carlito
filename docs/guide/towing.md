@@ -70,9 +70,13 @@ To detach the trailer, the legs take over the weight from the fifth wheel again.
 
 A farm trailer commonly uses a [drawbar](glossary.md#drawbar) rather than a fifth wheel.
 In the example below, a pin joins the eye at the end of the drawbar to a fork on the
-tractor. The trailer carries most of its weight on its own wheels, although the hitch
-can still carry a substantial vertical load. A suitable drawbar coupling lets the
-trailer lean more independently of the tractor, which is useful on uneven ground.
+tractor. A suitable drawbar coupling lets the trailer lean more independently of the
+tractor, which is useful on uneven ground.
+
+Unlike a road-going semi-trailer, a farm trailer can be designed to carry almost all
+its weight on its own wheels. Other designs deliberately transfer part of their
+weight through the drawbar to increase the tractor's rear-wheel grip, which is
+particularly useful when pulling a heavy load across muddy fields.
 
 ![A pin through the upper arm of the tractor’s fork, the trailer’s drawbar eye and the lower arm holds them together.](img/drawbar.svg "The drawbar pivots around the pin.")
 
