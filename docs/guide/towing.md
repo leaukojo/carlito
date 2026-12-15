@@ -43,13 +43,6 @@ lean together.
 
 <div class="widget" data-widget="fifth-wheel"></div>
 
-<div class="widget-limits" hidden>
-
-The locking animation shows a simplified single-jaw fifth wheel. The release handle,
-springs and interlocks are omitted. Other designs use two moving jaws.
-
-</div>
-
 <span class="sources">[JOST — fifth wheel components](https://jostinternational.com/blog/5-parts-fifth-wheel)</span>
 
 Because the coupling is near the truck's driven axles, part of the trailer's weight
