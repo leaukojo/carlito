@@ -496,45 +496,29 @@ loss of air pressure until sufficient pressure has built up again.
 
 <span class="sources">[Utah commercial driver manual on spring brakes](https://dld.utah.gov/cdl-manual-section-5-air-brakes/)</span>
 
-For the gauges and tanks in Carlito, see [auxiliary systems](auxiliary.md). For the
-brakes on the trailer, see [towing](towing.md#trailer-brakes).
-
 ## Long descents in heavy trucks
 
-A fully loaded truck descending a mountain at a constant 50 km/h is not gaining kinetic
-energy, yet gravity is continuously doing work on it. To maintain a constant speed, the
-vehicle must dissipate the energy released as it loses height.
+On many mountain roads, the slope is steep enough for a vehicle to accelerate downhill
+even when the driver is not pressing the accelerator. These roads often have sharp bends
+and low speed limits, so the driver needs to slow the vehicle or prevent it from gaining
+speed throughout the descent.
+
+The heavier the vehicle, the more energy must be dissipated to maintain a constant
+speed. A fully loaded truck may need considerable braking force even without slowing
+down. Over a long descent, its brakes may have to absorb far more energy than during
+a single emergency stop.
 
 A 40-tonne truck descending 500 metres loses about 200 MJ of gravitational potential
 energy. That is equivalent to the energy of **16 stops from 90 km/h**. Without other
 ways to slow the truck, much of that energy would have to become heat in the wheel
 brakes, even though the truck never comes to a stop.
 
-<details><summary>Calculating the energy of a descent</summary>
+Heavy trucks often supplement ordinary engine braking with additional systems:
 
-The energy released by losing height is mass × g × height lost, where g is about 10 N/kg.
-
-<div class="formula"><math display="block">
-  <mrow><mn>40,000</mn><mtext> kg</mtext></mrow><mo>×</mo><mrow><mn>10</mn><mtext> N/kg</mtext></mrow>
-  <mo>×</mo><mrow><mn>500</mn><mtext> m</mtext></mrow><mo>=</mo><mrow><mn>200</mn><mtext> MJ</mtext></mrow>
-</math></div>
-
-One stop from 90 km/h (25 m/s) removes this much kinetic energy:
-
-<div class="formula"><math display="block">
-  <mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mrow><mn>40,000</mn><mtext> kg</mtext></mrow><mo>×</mo>
-  <msup><mrow><mo>(</mo><mrow><mn>25</mn><mtext> m/s</mtext></mrow><mo>)</mo></mrow><mn>2</mn></msup>
-  <mo>=</mo><mrow><mn>12.5</mn><mtext> MJ</mtext></mrow>
-</math></div>
-
-200 ÷ 12.5 = 16. Air drag, rolling resistance and auxiliary brakes can absorb some of
-the descent's energy.
-
-</details>
-
-Heavy trucks often supplement ordinary engine braking with additional systems,
-such as an **exhaust brake**, which makes the engine work harder to push exhaust
-gases out, or a retarder.
+- **Exhaust brake:** a valve restricts the flow of exhaust gases, making the engine
+  work harder to push them out. This increases the engine's resistance to rotation.
+- **Retarder:** a device that resists the rotation of the driveline directly, without
+  applying the wheel brakes. It can provide sustained braking on long descents.
 
 <span class="sources">[Bendix on air disc heat management](https://www.bendix.com/media/en/2025/releases/bendix-tech-tips-getting-the-most-from-your-air-disc-brakes.pdf) ·
 [California Commercial Driver Handbook, §5.4.6](https://www.dmv.ca.gov/portal/file/california-commercial-driver-handbook-pdf/#page=112)</span>
