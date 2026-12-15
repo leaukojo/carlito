@@ -146,32 +146,6 @@ A 1,000 kg car travelling at 100 km/h has about 386,000 joules (386 kJ) of
 absorbed by 10 kg of steel, with no heat escaping during the stop, its average
 temperature would rise by about 77 °C.
 
-<details><summary>Braking time, power and temperature</summary>
-
-Heating 1 kg of steel by 1 °C requires approximately 500 J. Dividing the energy
-absorbed by the mass of steel and its specific heat capacity gives the temperature rise:
-
-<div class="formula"><math display="block">
-  <mfrac><mrow><mn>386,000</mn><mtext> J</mtext></mrow>
-  <mrow><mn>10</mn><mtext> kg</mtext><mo>×</mo><mn>500</mn><mtext> J/(kg · °C)</mtext></mrow></mfrac>
-  <mo>≈</mo><mn>77</mn><mtext> °C</mtext>
-</math></div>
-
-Stopping time does not change the kinetic energy lost between the same two speeds,
-but it does change the rate at which energy is removed (power). Removing 386 kJ in
-5 seconds requires an average of about 77 kW; removing it in 10 seconds requires
-about 39 kW.
-
-In the simplified example the temperature rise is the same in both cases, because
-no heat escapes. In reality, a longer stop gives the brakes more time to cool and
-allows other sources of resistance to remove some energy. The friction surfaces
-can also become hotter than the average temperature of the brake. The calculation
-is an illustration, not a prediction of the temperature of a real car's brakes.
-
-<span class="sources">[Jönköping University, Applied Mechanics: Brakes and clutches](https://mechanics.ju.se/MachineElements/brakes-clutches.html)</span>
-
-</details>
-
 Doubling the speed does not just double the energy. It **quadruples** it. If the braking
 force stays the same, the vehicle needs four times as much distance to lose that energy.
 
@@ -228,42 +202,12 @@ determines how the braking work is divided.
 | Rolling with braking slip | The wheel rotates more slowly than it would if rolling freely at the same vehicle speed. The brake surfaces still rub, so the brakes continue to heat up. Some energy is also dissipated through deformation and sliding of the tyre against the road. |
 | Fully locked (100% braking slip) | The disc or drum is stationary relative to its pads or shoes. The brake can exert torque but its surfaces no longer move against each other, so it generates no further friction heat. The sliding tyre and road dissipate that wheel's share of braking energy. |
 
-Real tyres flex and heat up even when rolling freely, and air resistance also absorbs
-energy. If only one wheel locks, the other wheels can continue to rotate and heat their
-brakes. The table assumes friction braking, without regeneration or auxiliary brakes.
-
-Wheelspin during acceleration is the opposite of braking slip: the wheel rotates
-faster than it would when rolling freely. In both cases there is relative motion
-between the tyre and road.
+This is a simplified comparison, omitting other effects such as air drag.
 
 <span class="sources">[OpenStax on rolling motion](https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion) ·
-[National Academies on tyre rolling resistance](https://www.nationalacademies.org/read/11620/chapter/5)</span>
-
-<span class="sources">[Study of tyre energy losses under braking](https://link.springer.com/article/10.1007/s11012-025-01983-7)</span>
-
-Other braking systems can send energy somewhere else. Engine braking and retarders
-transfer much of it into the engine or cooling system. An electric or hybrid vehicle
-can use its motor as a generator and return some of the energy to the battery. This is
-**regenerative braking**. A battery that is full or cold may accept less energy, leaving
-more work for the friction brakes.
-
-<span class="sources">[Tesla Model 3 owner's manual on regenerative braking](https://www.tesla.com/ownersmanual/model3/en_us/GUID-3DFFB071-C0F6-474D-8A45-17BE1A006365.html)</span>
-
-The widget below allows the braking slip to be varied from pure rolling (0%) to a
-locked wheel (100%). The ideal wheel case isolates this effect from air drag and
-rolling resistance.
+[Study of tyre energy losses under braking](https://link.springer.com/article/10.1007/s11012-025-01983-7)</span>
 
 <div class="widget" data-widget="brake-energy-split"></div>
-
-<div class="widget-limits" hidden>
-
-Each case shows where 100 kJ goes, with example shares for air drag, rolling resistance and any
-auxiliary brake. All braking wheels use the same slip, and wheel inertia is ignored. Of the energy
-left after air drag, the slip fraction goes to tyre and road scrub. Rolling losses fall with wheel
-speed in this model. Regeneration combines stored energy and electrical losses. These are
-illustrative energy balances. They do not predict stopping distance or brake temperature.
-
-</div>
 
 </details>
 
@@ -346,12 +290,8 @@ lever farther than the pads or shoes move. However, the parking brake is primari
 sized to hold a stationary vehicle on a slope. It usually acts on fewer wheels and
 has no power assistance comparable to the foot brake.
 
-A partially applied parking brake may produce less opposing force than the engine
-can deliver at the driven wheels. A vehicle can therefore move with the parking brake
-applied, but if the braked wheels are turning, their brakes generate heat continuously.
-A firmly applied parking brake may prevent movement altogether or cause a braked
-wheel to skid. The ability to move against a parking brake does not mean its cable
-is weak.
+If the parking brake is not fully released, the vehicle may still move, but the
+brakes can overheat as the wheels turn.
 
 <span class="sources">[Ford on the handbrake cable and mechanical leverage](https://www.ford.com.au/support/how-tos/more-vehicle-topics/brakes/how-does-a-handbrake-cable-work)</span>
 
