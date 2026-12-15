@@ -36,6 +36,36 @@ at the pedal. In general, pressing harder creates more brake pressure.
 
 <span class="sources">[Bosch's guide to brake boost and pedal feel](https://www.bosch-mobility.com/en/solutions/braking-systems/ibooster/)</span>
 
+<details><summary>Brake boosters</summary>
+
+A brake booster adds an external source of energy to the force applied by the driver.
+There are several ways to provide this assistance.
+
+- **Vacuum booster:** a common design on combustion-engine cars. A flexible diaphragm
+  separates two chambers. When the brake pedal is pressed, a valve admits atmospheric
+  air to one chamber while the other remains at a lower pressure. The pressure difference
+  pushes the diaphragm towards the master cylinder and adds force to the pedal linkage.
+  The vacuum comes from the engine's intake system or a separate vacuum pump.
+- **Hydraulic booster:** uses pressurised hydraulic fluid from a pump to add force to
+  the master cylinder. This is used on some larger vehicles with hydraulic brakes.
+- **Electric booster:** a sensor measures the driver's pedal input, and an electric motor
+  adds force through a mechanical drive. This does not require an engine vacuum source,
+  making it particularly suitable for hybrids and electric cars.
+
+Older cars without a booster relied entirely on the driver's effort, amplified by the
+pedal lever and the relative sizes of the hydraulic pistons. A well-designed unassisted
+system can still provide powerful braking, but usually requires more pedal force or
+longer pedal travel than a comparable assisted system. Some competition cars deliberately
+use unassisted brakes. If assistance is lost in a conventional boosted system, braking
+usually remains possible, but the pedal can require substantially more force than normal.
+
+<span class="sources">[Bosch on vacuum brake boosters](https://www.bosch-mobility.com/en/solutions/braking-systems/vacuum-brake-booster/) ·
+[Bosch on electric boosters](https://www.bosch-mobility.com/en/solutions/braking-systems/ibooster/) ·
+[Wilwood on assisted and unassisted brakes](https://shop.wilwood.com/blogs/news/power-boosted-or-manual-brakes) ·
+[Master Power Brakes on hydraulic and vacuum assistance](https://mpbrakes.com/support/faqs/)</span>
+
+</details>
+
 ### Brake hardware
 
 Brakes differ in the shape and arrangement of their friction surfaces, the materials used,
@@ -61,6 +91,36 @@ and the way they dissipate heat.
 <span class="sources">[John Deere axle manual](https://studylib.net/doc/27689055/john-deer--jdaxles-700-series) ·
   [Coalinga College tractor brake guide](https://workforce.libretexts.org/Courses/Coalinga_College/Tractor_Operations_(AG14)/03:_Tractor_Drive_Control_and_Auxiliary_Systems/3.12:_Brake_Systems-_Controlling_Momentum)</span>
 
+<details><summary>Applications, advantages and disadvantages</summary>
+
+The best brake design depends on the vehicle's speed, weight, operating environment,
+frequency of braking and maintenance requirements. All four types can produce substantial
+braking force when appropriately sized.
+
+| Brake type | Typical applications | Advantages | Disadvantages |
+| --- | --- | --- | --- |
+| Dry disc | Front wheels of most passenger cars, all four wheels of many cars, and many modern trucks | Good heat dissipation, consistent response during repeated braking, accessible pads for servicing | Exposed to water, dirt and corrosion; usually requires greater application force than a self-energising drum of comparable size |
+| Drum | Rear wheels of some smaller cars and pickups, many heavy trucks, and parking brakes | Often less expensive; the rotating drum can help pull a shoe against its surface, reducing the required application force; relatively easy to incorporate a mechanical parking brake | Enclosed construction retains heat, can trap water, and makes inspection less convenient; heat can expand the drum away from its shoes |
+| Racing disc and pads | Competition cars | Materials selected to retain friction during repeated high-speed stops; some designs also reduce rotating and unsprung mass | Higher cost; some racing compounds perform poorly when cold, produce more noise or dust, or wear ordinary discs quickly |
+| Wet multi-disc | Agricultural tractors, construction and other off-road machinery | Enclosed housing protects the friction surfaces from mud, dust and water; oil distributes heat and multiple friction surfaces provide high torque in a compact space; often long service life | Requires suitable oil and a way to remove heat from it; oil between released discs can cause drag; internal repairs can require dismantling part of the axle |
+
+The front brakes of a car usually handle more energy than the rear brakes because of
+weight transfer during braking. Discs are therefore particularly useful at the front,
+while economical rear drums can still be adequate on a lighter vehicle. Heavy trucks
+can use large air-operated drums or discs: their choice depends in part on cost, expected
+braking duty and maintenance requirements.
+
+A wet brake uses oil for cooling and lubrication, not as a substitute for friction.
+Its friction material is designed to work in oil. A brake designed to run dry would
+not necessarily work well if submerged in oil.
+
+<span class="sources">[Rush Truck Centers on drum and disc brakes](https://www.rushtruckcenters.com/blog/2023/6/drum-brakes-vs-disc-brakes-whats-the-difference) ·
+[Knott on wet multi-disc brakes](https://www.knott.de/en/pages/nasse-vollscheibenbremsen) ·
+[SAE on wet disc brakes for off-highway vehicles](https://saemobilus.sae.org/papers/wet-disc-brakes-off-highway-vehicles-811288) ·
+[Wet multi-disc brake design](https://patents.google.com/patent/US8616350B2/en)</span>
+
+</details>
+
 <details><summary>Photos of disc and drum brakes</summary>
 
 <div class="figure-row">
@@ -81,9 +141,36 @@ and the way they dissipate heat.
 A moving car has energy. To stop it, that energy has to go somewhere. With ordinary friction
 brakes, most of it becomes heat.
 
-A 1,000 kg car travelling at 100 km/h has about 400,000 joules (400 kJ) of
-[kinetic energy](mechanical-basics.md#energy-of-motion). If all that energy went into
-10 kg of steel, the steel would become about 80 °C hotter.
+A 1,000 kg car travelling at 100 km/h has about 386,000 joules (386 kJ) of
+[kinetic energy](mechanical-basics.md#energy-of-motion). If all that energy were
+absorbed by 10 kg of steel, with no heat escaping during the stop, its average
+temperature would rise by about 77 °C.
+
+<details><summary>Braking time, power and temperature</summary>
+
+Heating 1 kg of steel by 1 °C requires approximately 500 J. Dividing the energy
+absorbed by the mass of steel and its specific heat capacity gives the temperature rise:
+
+<div class="formula"><math display="block">
+  <mfrac><mrow><mn>386,000</mn><mtext> J</mtext></mrow>
+  <mrow><mn>10</mn><mtext> kg</mtext><mo>×</mo><mn>500</mn><mtext> J/(kg · °C)</mtext></mrow></mfrac>
+  <mo>≈</mo><mn>77</mn><mtext> °C</mtext>
+</math></div>
+
+Stopping time does not change the kinetic energy lost between the same two speeds,
+but it does change the rate at which energy is removed (power). Removing 386 kJ in
+5 seconds requires an average of about 77 kW; removing it in 10 seconds requires
+about 39 kW.
+
+In the simplified example the temperature rise is the same in both cases, because
+no heat escapes. In reality, a longer stop gives the brakes more time to cool and
+allows other sources of resistance to remove some energy. The friction surfaces
+can also become hotter than the average temperature of the brake. The calculation
+is an illustration, not a prediction of the temperature of a real car's brakes.
+
+<span class="sources">[Jönköping University, Applied Mechanics: Brakes and clutches](https://mechanics.ju.se/MachineElements/brakes-clutches.html)</span>
+
+</details>
 
 Doubling the speed does not just double the energy. It **quadruples** it. If the braking
 force stays the same, the vehicle needs four times as much distance to lose that energy.
@@ -126,6 +213,57 @@ or about 10 m/s². With μ close to 0.1, as on some icy surfaces, it can slow at
 one tenth of that rate. Actual grip varies with the tyres and the road.
 
 See [the forces in an emergency stop](forces.md#example-emergency-stop).
+
+</details>
+
+<details><summary>Energy dissipation and wheel slip</summary>
+
+When the friction brakes slow a vehicle, the energy removed from its motion is shared
+between the brakes, tyres, road and other sources of resistance. The wheel's rotation
+determines how the braking work is divided.
+
+| Wheel behaviour | Where the braking energy goes |
+| --- | --- |
+| Pure rolling (0% slip) | In ideal rolling, the tyre's contact point is stationary relative to the road. The tyre transmits force but dissipates no energy at that contact point. All the work done by a friction brake goes into heat in the disc or drum and its linings. |
+| Rolling with braking slip | The wheel rotates more slowly than it would if rolling freely at the same vehicle speed. The brake surfaces still rub, so the brakes continue to heat up. Some energy is also dissipated through deformation and sliding of the tyre against the road. |
+| Fully locked (100% braking slip) | The disc or drum is stationary relative to its pads or shoes. The brake can exert torque but its surfaces no longer move against each other, so it generates no further friction heat. The sliding tyre and road dissipate that wheel's share of braking energy. |
+
+Real tyres flex and heat up even when rolling freely, and air resistance also absorbs
+energy. If only one wheel locks, the other wheels can continue to rotate and heat their
+brakes. The table assumes friction braking, without regeneration or auxiliary brakes.
+
+Wheelspin during acceleration is the opposite of braking slip: the wheel rotates
+faster than it would when rolling freely. In both cases there is relative motion
+between the tyre and road.
+
+<span class="sources">[OpenStax on rolling motion](https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion) ·
+[National Academies on tyre rolling resistance](https://www.nationalacademies.org/read/11620/chapter/5)</span>
+
+<span class="sources">[Study of tyre energy losses under braking](https://link.springer.com/article/10.1007/s11012-025-01983-7)</span>
+
+Other braking systems can send energy somewhere else. Engine braking and retarders
+transfer much of it into the engine or cooling system. An electric or hybrid vehicle
+can use its motor as a generator and return some of the energy to the battery. This is
+**regenerative braking**. A battery that is full or cold may accept less energy, leaving
+more work for the friction brakes.
+
+<span class="sources">[Tesla Model 3 owner's manual on regenerative braking](https://www.tesla.com/ownersmanual/model3/en_us/GUID-3DFFB071-C0F6-474D-8A45-17BE1A006365.html)</span>
+
+The widget below allows the braking slip to be varied from pure rolling (0%) to a
+locked wheel (100%). The ideal wheel case isolates this effect from air drag and
+rolling resistance.
+
+<div class="widget" data-widget="brake-energy-split"></div>
+
+<div class="widget-limits" hidden>
+
+Each case shows where 100 kJ goes, with example shares for air drag, rolling resistance and any
+auxiliary brake. All braking wheels use the same slip, and wheel inertia is ignored. Of the energy
+left after air drag, the slip fraction goes to tyre and road scrub. Rolling losses fall with wheel
+speed in this model. Regeneration combines stored energy and electrical losses. These are
+illustrative energy balances. They do not predict stopping distance or brake temperature.
+
+</div>
 
 </details>
 
@@ -176,14 +314,19 @@ wheels begin slowing too quickly.
 The foot brake is designed to slow a moving vehicle. The **parking brake**, often called
 the handbrake, is designed to keep a stopped vehicle from rolling away, even on a slope.
 
-In a conventional car, pulling the handbrake lever pulls a steel cable connected to the
-rear brakes. A ratchet holds the lever in place when the driver releases it. Unlike the
-foot brake, the cable does not need hydraulic pressure. Some modern cars instead have an
-electric parking brake that uses an electric motor to apply the brakes.
+The foot brake normally acts on all four wheels of a passenger car, whereas the parking
+brake typically acts on only two, the rear wheels. Exceptions exist: some vehicles
+have a parking brake on the front wheels or in the driveline, and heavy vehicles
+may have parking brakes on more than one axle.
+
+In a conventional car, pulling the handbrake lever tensions a steel cable connected to
+the rear brakes. A ratchet holds the lever in place when the driver releases it. Unlike
+the foot brake, the cable does not need hydraulic pressure. Some modern cars instead
+have an electric parking brake that uses an electric motor to apply the brakes.
 
 <span class="sources">[HELLA's guide to handbrake cables](https://www.hella.com/techworld/uk/technical/brakes/brake-line-and-hand-brake-cables/)</span>
 
-## One brake, two ways to apply it
+### Parking brake actuation
 
 Many cars do not have a completely separate set of brakes for parking. The foot brake
 and handbrake can act on the very same rear brake pads, using two different mechanisms:
@@ -196,6 +339,21 @@ and handbrake can act on the very same rear brake pads, using two different mech
 This means that a problem with the hydraulic circuit does not necessarily stop the
 cable-operated parking brake from working. But if the pads themselves are overheated,
 worn or damaged, both mechanisms can be affected.
+
+The steel cable is capable of transmitting considerable tension. The handbrake lever
+and the mechanism at the wheel multiply the driver's force, at the cost of moving the
+lever farther than the pads or shoes move. However, the parking brake is primarily
+sized to hold a stationary vehicle on a slope. It usually acts on fewer wheels and
+has no power assistance comparable to the foot brake.
+
+A partially applied parking brake may produce less opposing force than the engine
+can deliver at the driven wheels. A vehicle can therefore move with the parking brake
+applied, but if the braked wheels are turning, their brakes generate heat continuously.
+A firmly applied parking brake may prevent movement altogether or cause a braked
+wheel to skid. The ability to move against a parking brake does not mean its cable
+is weak.
+
+<span class="sources">[Ford on the handbrake cable and mechanical leverage](https://www.ford.com.au/support/how-tos/more-vehicle-topics/brakes/how-does-a-handbrake-cable-work)</span>
 
 <span class="sources">[ATE's combined-caliper diagram](https://www.ate-brakes.com/media/1759/ate_svb15.pdf#page=12)</span>
 
@@ -218,9 +376,11 @@ parking.
 <details><summary>Handbrake turns and drifting</summary>
 
 A conventional handbrake acts on the rear wheels. If used while moving, it can make those
-wheels lock and lose their sideways grip. The back of the car can then swing out, as in
-the rear-wheel-lock drawing above. In motorsport, some drivers deliberately use this
-effect to start a controlled slide called a drift. This is not a normal way to stop a car.
+wheels lock and lose their sideways grip. In a turn, the front tyres may still
+follow the direction of the steering while the rear of the car slides out. In motorsport,
+some drivers deliberately use this effect to initiate a controlled slide called a drift.
+The photograph below shows a car drifting on a wet track. This is not a normal way to
+stop a car.
 
 <span class="sources">[Formula DRIFT's guide to competition hardware](https://news.formulad.com/2019/fd-news/10-car-mods-used-for-professional-drifting/) ·
 [Engineering survey of drift entry and sustained slides](https://www.mdpi.com/2673-9909/5/2/33)</span>
@@ -291,46 +451,6 @@ between stops and treats each brake as one lump of metal at one temperature. For
 that temperature is the temperature of the oil its brakes sit in. Masses above each vehicle's
 own are for exploring.
 <!-- widgets/brake-energy.js: brake_bias_front, brake_heat_capacity(_rear), brake_fade_curve(_rear) of each spec; BrakeThermal curves -->
-
-</div>
-
-### Where the energy goes
-
-Most of the energy in a normal hard stop becomes heat in the brakes. Tyres also warm as
-their rubber flexes, and air resistance absorbs some of the vehicle's energy.
-
-When a wheel locks completely, its brake disc stops moving relative to the pads. Those
-surfaces stop rubbing. The tyre is now sliding along the road, and much of that wheel's
-share of the energy becomes heat in the tyre and the road instead.
-
-Even a wheel that has not locked can rotate more slowly than it would if rolling freely
-at the same vehicle speed. This is called [braking slip](slip.md#slip-ratio-along-the-wheel).
-
-<span class="sources">[OpenStax on rolling motion](https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion) ·
-[National Academies on tyre rolling resistance](https://www.nationalacademies.org/read/11620/chapter/5)</span>
-
-<span class="sources">[Study of tyre energy losses under braking](https://link.springer.com/article/10.1007/s11012-025-01983-7)</span>
-
-Other braking systems can send energy somewhere else. Engine braking and retarders
-transfer much of it into the engine or cooling system. An electric or hybrid vehicle
-can use its motor as a generator and return some of the energy to the battery. This is
-**regenerative braking**. A battery that is full or cold may accept less energy, leaving
-more work for the friction brakes.
-
-<span class="sources">[Tesla Model 3 owner's manual on regenerative braking](https://www.tesla.com/ownersmanual/model3/en_us/GUID-3DFFB071-C0F6-474D-8A45-17BE1A006365.html)</span>
-
-The following widget illustrates how wheel slip and the choice of braking system affect
-the distribution of energy during a stop.
-
-<div class="widget" data-widget="brake-energy-split"></div>
-
-<div class="widget-limits" hidden>
-
-Each case shows where 100 kJ goes, with example shares for air drag, rolling resistance and any
-auxiliary brake. All braking wheels use the same slip, and wheel inertia is ignored. Of the energy
-left after air drag, the slip fraction goes to tyre and road scrub. Rolling losses fall with wheel
-speed in this model. Regeneration combines stored energy and electrical losses. These are
-illustrative energy balances. They do not predict stopping distance or brake temperature.
 
 </div>
 
