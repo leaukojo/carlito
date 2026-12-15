@@ -94,7 +94,28 @@
 
     var readout = document.createElement('div');
     readout.className = 'w-readout';
-    readout.setAttribute('aria-live', 'polite');
+    // Reserve the height of both message layouts, at the current viewport width.
+    // Hidden sizing copies share a grid cell with the live message, so changing
+    // the rig or slider positions cannot move the content below the widget.
+    readout.style.display = 'grid';
+    function readoutLayer() {
+      var layer = document.createElement('div');
+      layer.style.gridArea = '1 / 1';
+      layer.style.minWidth = '0';
+      readout.appendChild(layer);
+      return layer;
+    }
+    var message = readoutLayer();
+    message.setAttribute('aria-live', 'polite');
+    [
+      "<strong>The trailer's axles run 00.0 m inside the front wheels.</strong><br>The front wheels follow a circle of 00.0 m, the tractor's rear axle one of 00.0 m and the trailer's axles one of 00.0 m.<br>The angle between the tractor and the trailer: about 00°.",
+      "<strong>Too tight for this trailer.</strong><br>There is no steady turn here: the trailer keeps swinging round, and the trailer's front corner would hit the tractor's rear tyre at about 00°."
+    ].forEach(function (html) {
+      var sizing = readoutLayer();
+      sizing.style.visibility = 'hidden';
+      sizing.setAttribute('aria-hidden', 'true');
+      sizing.innerHTML = html;
+    });
     root.appendChild(readout);
 
     // World metres, y down the page like the screen: the rear axle at (0, 0) heading +x, the turn's
@@ -164,12 +185,12 @@
       hitch.setAttribute('cx', sx(k[0])); hitch.setAttribute('cy', sy(k[1]));
 
       if (folds) {
-        readout.innerHTML = '<strong>Too tight for this trailer.</strong><br>' +
+        message.innerHTML = '<strong>Too tight for this trailer.</strong><br>' +
           'There is no steady turn here: the trailer keeps swinging round, and ' + rig.stopWhat +
           ' at about ' + rig.stop + '°.';
         return;
       }
-      readout.innerHTML =
+      message.innerHTML =
         '<strong>The trailer\'s axles run ' + (rf - rt).toFixed(1) + ' m inside the front wheels.</strong><br>' +
         'The front wheels follow a circle of ' + rf.toFixed(1) + ' m, ' + rig.cabName + '\'s rear axle one of ' +
         rr.toFixed(1) + ' m and the trailer\'s axles one of ' + rt.toFixed(1) + ' m.<br>' +
