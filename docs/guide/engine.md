@@ -74,13 +74,15 @@ during that cycle. Repeated misfires can cause irregular engine speed, vibration
 loss of power and increased emissions. Possible causes include a faulty spark plug,
 incorrect fuel delivery or insufficient compression.
 
-### Knock
+<details id="knock"><summary>Engine knock</summary>
 
 In a petrol engine, the spark ignites the air–fuel mixture near the spark plug. As the flame spreads through the combustion chamber, the mixture burns progressively, producing a smooth rise in pressure that pushes the piston down.
 
 Under certain conditions, the pressure and temperature become high enough to cause the remaining mixture to ignite spontaneously before the flame reaches it. This sudden release of energy disrupts the normal pressure rise and generates intense pressure waves inside the cylinder. The resulting metallic sound is known as **[knock](glossary.md#knock)**. Severe or prolonged knocking can damage the engine.
 
 See [Petrol grades and octane](fuel.md#petrol-grades-and-octane) for how fuel affects the risk of knock.
+
+</details>
 
 <span id="starting-changing-speed-and-stopping"></span>
 

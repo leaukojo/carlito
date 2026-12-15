@@ -20,11 +20,6 @@ In a common fuel level sender, a float rises and falls on the surface of the fue
 
 <span class="sources">[Spectra Premium: fuel pump and sender assemblies](https://etraining.spectrapremium.com/en/trainings/fuel-delivery-system/fuel-pump-assemblies) · [Fuel gauge sender operation in a Plymouth service manual](https://charm.li/Plymouth/1992/Sundance%20L4-153%202.5L%20SOHC%20VIN%20W/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Tank/Fuel%20Gauge%20Sender/Description%20and%20Operation/)</span>
 
-<figure>
-<img src="img/dashboard-fuel-temperature-gauges.jpg" alt="Honda instrument panel with fuel level gauge marked E and F and coolant temperature gauge marked C and H, next to the speedometer">
-<figcaption>Fuel and coolant temperature gauges. Photo: OKJaguar, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Honda_Pilot_dashboard.jpg">Wikimedia Commons</a>.</figcaption>
-</figure>
-
 <details><summary>Why does fuel need filtering?</summary>
 
 Dirt can enter the tank during refuelling, and the fuel itself may already contain contaminants. Older metal tanks can also develop rust, while fuel stored for a long time can form deposits.
