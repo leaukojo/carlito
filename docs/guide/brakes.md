@@ -482,9 +482,19 @@ They can become fully applied before the air pressure reaches zero. Full spring-
 force is not necessarily as strong as maximum foot-brake force, and spring brakes
 may be fitted to only some axles.
 
-That is an important safety feature, but it does not mean every possible air-system
-failure will stop a truck safely. Trucks have separate circuits and low-pressure warnings
-to help manage failures.
+This is a deliberate safety trade-off. An air leak, a failed compressor or too many
+brake applications in quick succession can reduce the pressure enough for the
+spring brakes to apply, even when the driver is not pressing the brake pedal.
+Unwanted braking can be dangerous, particularly on a slippery road, but losing
+the ability to brake altogether would be worse.
+
+Trucks have separate air circuits and a low-pressure warning that alerts the
+driver before automatic spring brake application. The driver should stop safely
+while there is still enough air to control the foot brakes, rather than wait for
+the springs to stop the truck.
+
+The same mechanism prevents the parking brakes from being released after a
+loss of air pressure until sufficient pressure has built up again.
 
 <span class="sources">[Utah commercial driver manual on spring brakes](https://dld.utah.gov/cdl-manual-section-5-air-brakes/)</span>
 
