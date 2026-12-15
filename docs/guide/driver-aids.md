@@ -293,8 +293,9 @@ both create a turning moment towards the left. Conventional ESC uses the brakes
 because it can control them individually, whereas an ordinary engine and open
 differential cannot independently increase the driving torque at one wheel.
 
-**Active torque vectoring** uses additional drivetrain hardware, such as an actively
-controlled differential or independently controlled electric motors, to vary the
+**Active torque vectoring** uses additional drivetrain hardware, such as an
+[active torque-vectoring differential](differentials.md#active-torque-vectoring-differentials)
+or independently controlled electric motors, to vary the
 driving torque between wheels. For example, supplying more driving torque to the
 outer rear wheel during a left bend can help counter understeer. Unlike selective
 friction braking, redistributing driving torque can create a turning moment without

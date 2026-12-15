@@ -184,6 +184,30 @@ If one wheel lifts off the ground, an LSD that relies on torque bias alone has n
 [Torsen's bias ratio definition](https://torsen.com/faqs/what-is-tbr/) ·
 [Torsen on brake load](https://torsen.com/ask-torsen-torque-bias-ratio-functional-questions/)</span>
 
+### Active torque-vectoring differentials
+
+A conventional limited-slip differential responds mechanically to the forces and
+speed differences inside it. An **active torque-vectoring differential** lets a
+computer deliberately control how much driving torque reaches each wheel.
+
+For example, Audi's sport differential adds a set of gears and a computer-controlled
+multi-plate clutch on each side of an ordinary differential. The extra gears provide
+a drive path that tends to turn the selected half-shaft faster. By progressively
+engaging its clutch, the computer can increase the torque at that wheel while
+reducing the torque at the opposite wheel.
+
+In a left bend, sending more driving torque to the right wheel can help turn the
+vehicle to the left. Sending more to the left wheel can oppose excessive rotation.
+Unlike brake-based traction control, this can create a turning moment without using
+the wheel brakes. See [Stability control](driver-aids.md#corrective-braking).
+
+An electronically controlled LSD does not necessarily have this ability: some designs
+only vary how strongly the two half-shafts are coupled. Active torque vectoring can
+also be achieved with independently controlled electric motors instead of a
+mechanical differential.
+
+<span class="sources">[Audi technology lexicon: sport differential](https://www.audi.com/en/audi-technology-lexicon-7180/suspension-16936) · [Audi quattro technology](https://www.audi.com/en/quattro-247)</span>
+
 ### Locking differentials
 
 A locking differential solves the lifted-wheel problem by forcing the two half-shafts to turn together. With the **[diff lock](glossary.md#diff-lock)** engaged, the wheel on the ground can take the full axle torque even when the airborne wheel offers no resistance.
