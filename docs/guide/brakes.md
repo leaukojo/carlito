@@ -556,15 +556,29 @@ through the driven wheels, not directly on the trailer's wheels.
 
 Instead of circulating oil, an electromagnetic retarder uses electrically powered coils
 to create a magnetic field around metal discs that rotate with the driveline. As the discs
-move through the field, electrical currents called eddy currents are induced within them.
+move through the field, electrical currents called **eddy currents** are induced within them.
 These currents create a magnetic effect that opposes the rotation of the discs, slowing
 the vehicle without physical contact between the rotating and stationary parts.
 
-The braking energy becomes heat in the metal discs, which are cooled by air. Unlike an
-oil retarder, this design does not need to transfer that heat to the engine's cooling
-system, but it requires an electrical supply to create the magnetic field and space
-to dissipate the heat. Electromagnetic retarders are used on buses and trucks, including
-vehicles that make frequent stops.
+Unlike a generator used for regenerative braking, the currents circulate within the metal
+discs themselves. Their energy cannot be collected through an external circuit and is
+instead converted into heat. The discs are cooled by air, so the retarder does not need
+to transfer that heat to the engine's cooling system. It does, however, require an
+electrical supply to create the magnetic field and space to dissipate the heat.
+Electromagnetic retarders are used on buses and trucks, including vehicles that make
+frequent stops.
+
+Recovering this energy would require a generator, power electronics and somewhere to
+store or use the electricity. A conventional diesel truck's batteries are not designed
+to absorb such large amounts of power. A retarder can continue braking as long as it
+can dissipate the heat, whereas regenerative braking is limited by how much electrical
+energy the vehicle can accept.
+
+This is different from **rheostatic braking**, in which a generator converts the
+vehicle's motion into electricity, but instead of recovering that energy, the
+electricity is sent through large resistors and converted into heat. This method is
+used in diesel-electric locomotives and some large mining trucks, allowing sustained
+electrical braking without requiring batteries to store the energy.
 
 <span class="sources">[Telma on the operating principle](https://www.telma.com/produits/fonctionnement) ·
 [Telma on goods transport applications](https://www.telma.com/applications/transport-de-marchandises)</span>
