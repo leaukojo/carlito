@@ -61,6 +61,30 @@ twice the torque.
 On a fixed axis, a net torque changes how fast something rotates. A wheel can turn at a steady
 rate when the torque driving it balances the torque resisting it.
 
+### Levers and balance
+
+A **lever** is a rigid object that can turn around a pivot. A seesaw is a
+lever with a pivot between its two ends. The weight of each rider produces
+a torque in the opposite direction to that of the other rider.
+
+Two riders of different masses can balance if the lighter rider sits
+farther from the pivot. For example, a 20 kg rider sitting 2 m from the
+pivot balances a 40 kg rider sitting 1 m away. The lighter rider exerts
+half the force but has twice the leverage, so the two torques are equal.
+
+![A level seesaw with a 20 kg rider two metres to the left of the pivot and a 40 kg rider one metre to the right. The opposite torques balance.](img/seesaw-balance.svg)
+
+For a horizontal seesaw with vertical forces, the rule for balance is
+**force × distance on one side = force × distance on the other side**.
+Since weight is proportional to mass, the masses can be used in place
+of the weights when comparing the two sides under the same gravity.
+
+The same principle applies to a beam supported at two points. Moving a
+load along the beam changes how much weight each support carries, even
+though the total weight stays the same. This is why the position of a
+load matters as much as its mass when considering the
+[loads on a tractor's axles](implements.md#weight-on-the-tractors-axles).
+
 ## Rotational speed
 
 A **shaft** is a rod that carries rotation and torque. Its rotational speed is often given

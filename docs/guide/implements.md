@@ -155,12 +155,18 @@ deck can follow the ground with less dependence on the tractor's own angle.
 
 <div class="widget" data-widget="mower-joints"></div>
 
-The two rotations are independent movements (two rotational **degrees of
-freedom**). Other mower designs use suspension links, springs or hydraulic
-systems to achieve similar ground-following behaviour. On a linkage which allows the lower arms to rise freely under an external
-force, the ground can also lift the whole implement over a bump. This
-is a form of float: the implement can move without the operator commanding
-the hitch to raise.
+Neither rotation in this example requires a motor or a hydraulic cylinder.
+As the mower's wheels or skids follow the ground, the deck tilts freely
+around its two joints. These two independent rotations are called
+rotational **degrees of freedom**.
+
+Other mower designs use springs or hydraulic suspension systems to help
+the deck follow uneven ground.
+
+The three-point hitch itself can also allow the whole implement to rise
+over a bump without the operator commanding it to lift. This is a form of
+**float**. A similar principle is used in hydraulic control valves, as
+explained under [The hydraulic remote](#the-hydraulic-remote).
 
 <span class="sources">[Fendt — Slicer front mower suspension](https://www.fendt.com/au/geneva-assets/widget/28392/347551-fendtslicer-2301-en-web-v4.pdf#page=9)</span>
 
@@ -174,15 +180,16 @@ the hitch to raise.
 </figure>
 
 A heavy implement changes the loads on the tractor's axles, not just its total
-weight. Imagine a seesaw resting on the rear axle: adding weight behind that axle
-tends to lift the front of the tractor. As long as the front tyres remain on the
-ground, the upward force from the ground on those tyres decreases.
+weight. Applying the principle of [levers and balance](mechanical-basics.md#levers-and-balance),
+the rear axle acts like the pivot of a seesaw: the weight of an implement
+behind it tends to lift the front of the tractor, reducing the load on the
+front tyres.
 
 The rear tyres must now support the implement's weight **and** the load removed
-from the front tyres. A 1,000 kg implement centred 1.5 m behind the rear axle of
-a tractor with a 2.5 m wheelbase, for example, adds the equivalent of 1,600 kg to
-the rear axle while removing 600 kg from the front axle. The total increases by
-only 1,000 kg.
+from the front tyres. For example, a 1,000 kg implement centred 1.5 m behind
+the rear axle of a tractor with a 2.5 m wheelbase removes the equivalent of
+1,000 × 1.5 ÷ 2.5 = 600 kg from the front axle. The rear axle gains the
+equivalent of 1,600 kg. The total increases by only 1,000 kg.
 
 <div class="widget" data-widget="implement-load"></div>
 
