@@ -386,26 +386,9 @@ available grip. At the same initial speed, stopping takes about one third more d
 
 </details>
 
-### Repeated stops
-
-The widget below compares heat accumulation and brake fade across several vehicles as
-speed and the number of stops increase. Different brake types lose effectiveness at
-different temperatures. The widget ignores cooling between stops, so it illustrates heat
-accumulation rather than predicting real brake temperatures.
-
 <div class="widget" data-widget="brake-energy"></div>
 
-<div class="widget-limits" hidden>
-
-The vehicles are the simulator's `sedan`, `race`, `garbage-truck` and `tractor-kenney`, with
-their own brake split, the heat each brake holds and its kind of brake. All the energy of motion
-goes into the brakes in proportion to the front and rear brake forces. The model ignores cooling
-between stops and treats each brake as one lump of metal at one temperature. For the tractor,
-that temperature is the temperature of the oil its brakes sit in. Masses above each vehicle's
-own are for exploring.
-<!-- widgets/brake-energy.js: brake_bias_front, brake_heat_capacity(_rear), brake_fade_curve(_rear) of each spec; BrakeThermal curves -->
-
-</div>
+*Simplified model without cooling between stops.*
 
 ### The handbrake on a hot brake
 
