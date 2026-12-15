@@ -1,42 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="620" height="300" viewBox="0 0 620 300" role="img" aria-labelledby="title desc">
-<title id="title">Independent trailer roll stability control</title>
-<desc id="desc">Side view of a tractor and loaded semi-trailer. The tractor driver has not requested braking. The trailer's own electronic brake controller detects rollover risk and commands the trailer axle brakes, shown in red, slowing the whole combination.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="326" viewBox="0 0 620 326" role="img" aria-labelledby="title desc">
+<title id="title">The tractor can remain stable while its trailer approaches rollover</title>
+<desc id="desc">Separate rear views of the tractor and its loaded semi-trailer in the same left-hand bend. The tractor is almost upright and both sides of its axle carry substantial load. The taller trailer contains stacked cargo, leans outward and has almost no load on its inner wheels. Its own roll stability controller initiates braking even though the driver may not notice the risk from the cab.</desc>
 <style>
-svg{font:14px system-ui,-apple-system,"Segoe UI",sans-serif;--ink:var(--fig-ink,#1c1c1f);--muted:var(--fig-muted,#62626a);--fill:var(--fig-fill,#f3f1ec);--blue:var(--fig-blue,#1d5ca8);--red:var(--fig-red,#b3261e);fill:var(--ink)}
-.body{fill:var(--fill);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}.chassis,.tyre{fill:var(--ink)}.hub{fill:var(--fill);stroke:var(--muted);stroke-width:1.6}.brake{fill:var(--fill);stroke:var(--red);stroke-width:4}.line{stroke:var(--muted);stroke-width:1.5;fill:none}.glass{fill:var(--blue);fill-opacity:.22;stroke:var(--blue);stroke-width:1.2}.signal{stroke:var(--red);stroke-width:2;fill:none;stroke-dasharray:4 3}.head{fill:var(--red)}.controller{fill:var(--fill);stroke:var(--blue);stroke-width:2}.small{font-size:12px}.active{fill:var(--red);font-weight:600}.heading{font-weight:600}.muted{fill:var(--muted)}
-@media(prefers-color-scheme:dark){svg{--ink:var(--fig-ink,#e9e7e2);--muted:var(--fig-muted,#a6a6b0);--fill:var(--fig-fill,#22242a);--blue:var(--fig-blue,#8ab6ff);--red:var(--fig-red,#f08a80)}}
+svg{font:14px system-ui,-apple-system,"Segoe UI",sans-serif;--ink:var(--fig-ink,#1c1c1f);--muted:var(--fig-muted,#62626a);--fill:var(--fig-fill,#f3f1ec);--blue:var(--fig-blue,#1d5ca8);--red:var(--fig-red,#b3261e);--orange:#a45b13;--cargo:#d1bba0;fill:var(--ink)}
+.body{fill:var(--fill);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}.line{fill:none;stroke:var(--muted);stroke-width:1.5}.tyre,.chassis{fill:var(--ink)}.axle{stroke:var(--ink);stroke-width:7;stroke-linecap:round}.spring{fill:var(--fill);stroke:var(--muted);stroke-width:1.5}.susp{fill:none;stroke:var(--muted);stroke-width:5;stroke-linecap:round}.glass{fill:var(--blue);fill-opacity:.17;stroke:var(--blue);stroke-width:1.2}.cargo{fill:var(--cargo);stroke:var(--ink);stroke-opacity:.65;stroke-width:1.1}.tape{fill:none;stroke:var(--ink);stroke-opacity:.25;stroke-width:1.3}.load{stroke:var(--orange);stroke-width:3;fill:none}.head{fill:var(--orange)}.small{font-size:12px}.heading{font-size:15px;font-weight:600}.muted{fill:var(--muted)}.active{fill:var(--red);font-weight:600}.lamp{fill:var(--red)}.lit{fill:#ef443b;stroke:var(--ink);stroke-width:.8}.rays{fill:none;stroke:var(--red);stroke-width:1.6;stroke-linecap:round}
+@media(prefers-color-scheme:dark){svg{--ink:var(--fig-ink,#e9e7e2);--muted:var(--fig-muted,#a6a6b0);--fill:var(--fig-fill,#22242a);--blue:var(--fig-blue,#8ab6ff);--red:var(--fig-red,#f08a80);--orange:#f1b56e;--cargo:#67523e}}
 </style>
-<text class="heading" x="126" y="23" text-anchor="middle">No braking request</text>
-<text class="heading" x="411" y="23" text-anchor="middle">Trailer detects rollover risk</text>
-<path class="line" d="M19 216H600"/>
-<!-- Tractor chassis, fifth wheel and cab -->
-<rect class="chassis" x="39" y="178" width="193" height="12" rx="2"/>
-<path class="chassis" d="M185 178v-8h30v8Z"/>
-<path class="body" d="M42 177V102Q42 94 50 94H74L88 62H146Q153 62 153 70V177Z"/>
-<path class="glass" d="M51 104H81L92 76H51Z"/>
-<path class="glass" d="M96 76H139V113H86Z"/>
-<path class="line" d="M83 116V168M83 116H142V168H83M125 126h10"/>
-<path class="body" d="M32 164H55V181H32Z"/>
-<rect class="body" x="116" y="181" width="47" height="14" rx="4"/>
-<!-- Trailer front rests on fifth wheel, rear on suspension -->
-<rect class="body" x="177" y="43" width="394" height="117" rx="4"/>
-<path class="line" d="M187 53H561V151H187Z"/>
-<rect class="chassis" x="183" y="160" width="382" height="10" rx="1"/>
-<path class="chassis" d="M193 170h14v8h-14Z"/>
-<path class="line" d="M271 170v22h-8v-22M256 192h21"/>
-<path class="chassis" d="M421 170h124v8H421Z"/>
-<path class="line" stroke-width="4" d="M435 178V196"/><path class="line" stroke-width="4" d="M480 178V196"/><path class="line" stroke-width="4" d="M525 178V196"/>
-<!-- wheels -->
-<circle class="tyre" cx="72" cy="195" r="21"/><circle class="hub" cx="72" cy="195" r="11"/><circle cx="72" cy="195" r="3" fill="var(--muted)"/><circle class="tyre" cx="196" cy="195" r="21"/><circle class="hub" cx="196" cy="195" r="11"/><circle cx="196" cy="195" r="3" fill="var(--muted)"/>
-<circle class="tyre" cx="435" cy="195" r="21"/><circle class="brake" cx="435" cy="195" r="11"/><circle cx="435" cy="195" r="3" fill="var(--red)"/><circle class="tyre" cx="480" cy="195" r="21"/><circle class="brake" cx="480" cy="195" r="11"/><circle cx="480" cy="195" r="3" fill="var(--red)"/><circle class="tyre" cx="525" cy="195" r="21"/><circle class="brake" cx="525" cy="195" r="11"/><circle cx="525" cy="195" r="3" fill="var(--red)"/>
-<!-- Controller and commands to trailer axles only -->
-<rect class="controller" x="309" y="177" width="52" height="27" rx="4"/>
-<path d="M318 190h8l4-6 5 12 5-6h12" stroke="var(--blue)" stroke-width="1.8" fill="none"/>
-<path class="line" d="M335 177V137H411V29"/>
-<path class="signal" d="M361 190H385V231H525"/>
-<path class="signal" d="M435 231V222"/><path class="head" d="M435 216l-4 7h8Z"/><path class="signal" d="M480 231V222"/><path class="head" d="M480 216l-4 7h8Z"/><path class="signal" d="M525 231V222"/><path class="head" d="M525 216l-4 7h8Z"/>
-<text class="small" x="335" y="222" text-anchor="middle">Trailer ECU</text>
-<text class="active" x="480" y="252" text-anchor="middle">Trailer brakes applied</text>
-<path d="M232 268H388M244 260L232 268L244 276" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-<text class="muted small" x="310" y="291" text-anchor="middle">The whole combination slows down</text>
+<text x="310" y="18" class="muted small" text-anchor="middle">Same vehicle combination, same bend, same speed</text>
+<path class="line" d="M310 32V280" opacity=".35"/>
+<g transform="translate(5 0)">
+<text class="heading" x="150" y="43" text-anchor="middle">Tractor remains stable</text>
+<path class="line" d="M25 250H275"/>
+<!-- Rear axle and twin tyres -->
+<g class="tyre"><rect x="72" y="219" width="15" height="31" rx="4"/><rect x="90" y="219" width="15" height="31" rx="4"/><rect x="195" y="219" width="15" height="31" rx="4"/><rect x="213" y="219" width="15" height="31" rx="4"/></g>
+<path class="axle" d="M80 234H220"/>
+<path class="susp" d="M96 234L96 210 M204 234L204 210"/>
+<rect class="spring" x="88" y="219" width="16" height="9" rx="2"/><rect class="spring" x="196" y="219" width="16" height="9" rx="2"/>
+<!-- Cab and low-mounted chassis -->
+<path class="body" d="M78 199V120Q78 105 92 105H208Q222 105 222 120V199Z"/>
+<rect class="glass" x="103" y="118" width="94" height="32" rx="5"/>
+<path class="line" d="M92 164H208M94 175H206"/>
+<rect class="body" x="90" y="181" width="120" height="18" rx="3"/>
+<rect class="chassis" x="80" y="199" width="140" height="13" rx="2"/>
+<rect class="lamp" x="85" y="202" width="13" height="6" rx="1"/><rect class="lamp" x="202" y="202" width="13" height="6" rx="1"/>
+<!-- Substantial load on both sides -->
+<path class="load" d="M54 247V210 M246 247V195"/>
+<path class="head" d="M54 203l-5 9h10Z M246 188l-5 9h10Z"/>
+<text class="muted" x="150" y="273" text-anchor="middle">Both sides remain well loaded</text>
+<text class="small muted" x="150" y="293" text-anchor="middle">Driver may not sense the trailer's risk</text>
+</g>
+<g transform="translate(315 0)">
+<text class="heading" x="150" y="43" text-anchor="middle">Loaded trailer approaches rollover</text>
+<path class="line" d="M25 250H275"/>
+<!-- Rear axle stays on the ground; body rolls on its suspension -->
+<g class="tyre"><rect x="72" y="219" width="15" height="31" rx="4"/><rect x="90" y="219" width="15" height="31" rx="4"/><rect x="195" y="219" width="15" height="31" rx="4"/><rect x="213" y="219" width="15" height="31" rx="4"/></g>
+<path class="axle" d="M80 234H220"/>
+<path class="susp" d="M96 234L96.14 204.39 M204 234L203.08 219.42"/>
+<rect class="spring" x="88" y="215" width="16" height="10" rx="2"/><rect class="spring" x="196" y="224" width="16" height="6" rx="2"/>
+<g transform="rotate(8 150 212)">
+<rect class="body" x="71" y="59" width="158" height="145" rx="4"/>
+<!-- Rear cutaway: stacked load inside the tall trailer -->
+<path class="line" d="M78 66H222V196H78Z"/>
+<rect class="cargo" x="82" y="73" width="66" height="37" rx="1"/><path class="tape" d="M112 73v37 M118 73v37"/><rect class="cargo" x="152" y="73" width="66" height="37" rx="1"/><path class="tape" d="M182 73v37 M188 73v37"/><rect class="cargo" x="82" y="113" width="66" height="37" rx="1"/><path class="tape" d="M112 113v37 M118 113v37"/><rect class="cargo" x="152" y="113" width="66" height="37" rx="1"/><path class="tape" d="M182 113v37 M188 113v37"/><rect class="cargo" x="82" y="153" width="66" height="37" rx="1"/><path class="tape" d="M112 153v37 M118 153v37"/><rect class="cargo" x="152" y="153" width="66" height="37" rx="1"/><path class="tape" d="M182 153v37 M188 153v37"/>
+<rect class="chassis" x="79" y="204" width="142" height="12" rx="2"/>
+<rect class="lit" x="84" y="207" width="13" height="6" rx="1"/><rect class="lit" x="203" y="207" width="13" height="6" rx="1"/>
+<path class="rays" d="M80 206l-5 -4 M80 211h-7 M220 206l5 -4 M220 211h7"/>
+</g>
+<!-- Explicit arrowheads remain visible even on the almost unloaded wheel -->
+<path class="load" d="M54 247V240 M246 247V168"/>
+<path class="head" d="M54 233l-5 9h10Z M246 161l-5 9h10Z"/>
+<text class="active" x="150" y="273" text-anchor="middle">Inner wheels nearly unloaded</text>
+<text class="active small" x="150" y="293" text-anchor="middle">Trailer detects the risk and brakes</text>
+</g>
+<text class="muted small" x="310" y="319" text-anchor="middle">Separate rear views of the tractor and trailer • schematic</text>
 </svg>
