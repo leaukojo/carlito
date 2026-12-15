@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="484" viewBox="0 0 600 484" style="max-width:38rem" class="pto-shaft">
 <title>Universal joints and telescoping PTO driveshaft</title>
-<desc>The same unguarded schematic shaft appears in two positions. The two universal joints change angle and the inner square-profile tube slides farther into the outer tube. The tube lengths remain unchanged. The cross-section depicts an illustrative square profile; actual PTO shaft profiles vary. The exploded universal joint detail shows each yoke receiving a different pair of opposite trunnions of the cross. The two pivot axes are perpendicular.</desc>
+<desc>The same unguarded schematic shaft appears in two positions. The two universal joints change angle and the inner square-profile tube slides farther into the outer tube. The tube lengths remain unchanged. The cross-section depicts an illustrative square profile; actual PTO shaft profiles vary. The exploded universal joint detail shows each yoke receiving a different pair of opposite trunnions of the cross. The two pivot axes are perpendicular. An enlarged front view on the right shows the four trunnions of the cross.</desc>
 <style>
 .pto-shaft {
  --bg:var(--fig-fill,#f3f1ec);--ink:var(--fig-ink,#1c1c1f);
@@ -88,6 +88,7 @@
 </g>
 <g stroke-linecap="round" stroke-linejoin="round">
  <path d="M27 302H573" stroke="var(--metal)" stroke-width="1.5"/>
+ <g transform="translate(-65 0)">
  <text x="300" y="327">Universal joint (exploded)</text>
  <!-- All components use the same oblique projection. Shaft axis is horizontal;
       cross trunnions are on two perpendicular transverse axes. -->
@@ -117,5 +118,15 @@
  <text x="168" y="466">Yoke</text>
  <text x="300" y="466">Cross</text>
  <text x="436" y="466">Yoke</text>
+ </g>
+ <!-- Front elevation of the cross, enlarged to make all four trunnions visible. -->
+ <g transform="translate(510 392)">
+  <path d="M-17 -17L-12 -25L-11 -25L-11 -49L-9 -51L9 -51L11 -49L11 -25L12 -25L17 -17L17 -17L25 -12L25 -11L49 -11L51 -9L51 9L49 11L25 11L25 12L17 17L17 17L12 25L11 25L11 49L9 51L-9 51L-11 49L-11 25L-12 25L-17 17L-17 17L-25 12L-25 11L-49 11L-51 9L-51 -9L-49 -11L-25 -11L-25 -12L-17 -17Z" fill="var(--metal)" stroke="var(--ink)" stroke-width="1.7"/>
+  <g transform="rotate(0)"><path d="M-11 -25H11" stroke="var(--ink)" stroke-width="1.5"/><path d="M-6 -29V-47" stroke="var(--ink)" stroke-width="1.4" opacity=".25"/></g>
+  <g transform="rotate(90)"><path d="M-11 -25H11" stroke="var(--ink)" stroke-width="1.5"/><path d="M-6 -29V-47" stroke="var(--ink)" stroke-width="1.4" opacity=".25"/></g>
+  <g transform="rotate(180)"><path d="M-11 -25H11" stroke="var(--ink)" stroke-width="1.5"/><path d="M-6 -29V-47" stroke="var(--ink)" stroke-width="1.4" opacity=".25"/></g>
+  <g transform="rotate(270)"><path d="M-11 -25H11" stroke="var(--ink)" stroke-width="1.5"/><path d="M-6 -29V-47" stroke="var(--ink)" stroke-width="1.4" opacity=".25"/></g>
+ </g>
+ <text x="510" y="466">Cross (close-up)</text>
 </g>
 </svg>
