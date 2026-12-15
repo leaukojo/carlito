@@ -636,6 +636,11 @@ four wheels pull.
 It is requested with `fwd_drive`. See
 [Differentials and four-wheel drive](differentials.md#the-tractors-diff-lock-and-front-wheel-drive).
 
+### Misfire
+Failure of combustion to occur correctly in a cylinder during an engine cycle.
+
+See [Engine](engine.md#the-basic-element-of-the-engine).
+
 ### Motoring
 An engine being turned by the wheels instead of turning them, with no fuel. Its friction then
 slows the vehicle, which is [engine braking](#engine-braking).

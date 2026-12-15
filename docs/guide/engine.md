@@ -68,6 +68,12 @@ common in cars, trucks and tractors.
 
 </details>
 
+When combustion fails to occur correctly in a cylinder, it is called a
+**[misfire](glossary.md#misfire)**. The cylinder produces little or no useful torque
+during that cycle. Repeated misfires can cause irregular engine speed, vibration,
+loss of power and increased emissions. Possible causes include a faulty spark plug,
+incorrect fuel delivery or insufficient compression.
+
 <span id="starting-changing-speed-and-stopping"></span>
 
 ## Starting

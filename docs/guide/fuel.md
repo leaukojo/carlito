@@ -39,7 +39,7 @@ Diesel fuel also lubricates parts of the high-pressure injection system. Water c
 
 **Petrol in a diesel engine.** Diesel fuel also lubricates moving parts inside the high-pressure injection pump and injectors. Petrol has poorer lubricating properties, so mixing it with diesel can cause excessive wear or even pump failure.
 
-**Diesel in a petrol engine.** Diesel does not evaporate as readily as petrol, making it difficult to form the air–fuel mixture needed for spark ignition. The engine may misfire, produce smoke or fail to start. Unburned fuel can also damage the catalytic converter.
+**Diesel in a petrol engine.** Diesel does not evaporate as readily as petrol, making it difficult to form the air–fuel mixture needed for spark ignition. The engine may [misfire](glossary.md#misfire), produce smoke or fail to start. Unburned fuel can also damage the catalytic converter.
 
 Diesel filling nozzles are generally wider than petrol nozzles, making it difficult to put diesel into many petrol cars. The reverse mistake is easier.
 
@@ -47,7 +47,21 @@ In either case, the driver should not start the engine and should arrange to hav
 
 </details>
 
-In a common fuel level sender, a float rises and falls on the surface of the fuel. Its arm moves a contact along a resistor. The changing resistance tells the electronics how high the fuel is in the tank. The gauge responds slowly so that fuel sloshing in a corner or on a hill does not make the needle swing. A low-fuel warning appears before the tank runs dry.
+<details><summary>Is it bad to drive with an almost empty tank?</summary>
+
+A common belief is that driving with an almost empty tank causes the engine to receive dirt that has settled at the bottom. However, the fuel pump normally draws fuel from near the bottom of the tank regardless of the fuel level.
+
+There are other reasons to avoid running the tank dry:
+
+- Electric fuel pumps rely on fuel flowing through them for cooling and lubrication. Drawing in air can cause overheating and wear.
+- With very little fuel remaining, cornering or driving on a slope can temporarily uncover the fuel pickup. Many modern tanks contain baffles and a small reservoir around the pump to prevent this.
+- Running out of diesel can introduce air into the fuel system, which may need to be primed before the engine can restart.
+
+![Fuel sloshes towards one end of a tank. Baffles restrict the movement of fuel, while a small reservoir retains fuel around the pump pickup.](img/fuel-tank-baffles.svg "Baffles slow fuel movement; the small reservoir keeps the pump pickup covered temporarily.")
+
+</details>
+
+In a common fuel level sender, a float rises and falls on the surface of the fuel. Its arm moves a contact along a resistor. The changing resistance tells the electronics how high the fuel is in the tank. The gauge responds slowly so that fuel sloshing in a corner or on a hill does not make the needle swing.
 
 ![A tank-mounted electric pump sends fuel through a filter and fuel line to the injectors. Below, two views of the same float sender show its arm and electrical contact moving as the fuel level falls, with the corresponding dashboard gauge readings.](img/fuel-tank-gauge.svg)
 
