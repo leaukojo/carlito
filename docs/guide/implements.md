@@ -2,345 +2,536 @@
 
 # Implements and the PTO
 
-<p class="lead">This page explains the five ways a tractor carries, pulls and powers its tools,
-and the forces each one brings.</p>
+<p class="lead">This page explains how tractors attach, carry and power agricultural machinery,
+how the machinery affects the tractor's grip, and how the operator controls it from the cab.</p>
 
-<div class="badges" role="group" aria-label="Vehicle families">
+<div class="badges" role="group" aria-label="Vehicle families in Carlito">
 <span class="badge no" title="No implements">Car</span>
-<span class="badge some" title="The garbage truck's PTO drives its refuse body; the tipper semi-trailer's PTO raises it">Truck</span>
-<span class="badge yes" title="Four implements and a trailer, on the hitch, the PTO, the hydraulics and the implement bus">Tractor</span>
+<span class="badge some" title="PTO-powered refuse body and tipping semi-trailer">Truck</span>
+<span class="badge yes" title="Four mounted implements and a drawbar trailer">Tractor</span>
 </div>
 
-A plough hangs from the tractor when it crosses a road. A trailer rolls behind on its own wheels.
-Look between the rear tyres and you can see where each one attaches.
+A tractor can plough a field in the morning, mow grass in the afternoon and haul a
+trailer in the evening. The engine, wheels and cab remain the same: the farmer
+changes the machinery attached to the tractor. These interchangeable agricultural
+tools are called [implements](glossary.md#implement).
 
 ## Five connections
 
-Farm tools are called [implements](glossary.md#implement). A tractor can have both a drawbar
-and a three-point hitch, but a tool normally uses **one or the other**.
+A plough needs to be pulled through the soil, a mower needs its blades to turn,
+and a tipping trailer needs something to raise its body. A tractor provides
+several different connections so that each machine can receive the forces, power
+and commands it needs.
 
-1. **Three-point hitch.** Two lower arms and a top link pull a mounted tool and let the tractor
-   lift it clear of the ground.
-2. **Drawbar.** A trailer pivots at **one attachment point** low on the tractor.
-   The trailer's own wheels carry most of its weight.
+![Rear of a tractor showing the three-point hitch, drawbar, PTO shaft, hydraulic couplers and ISOBUS socket.](img/five-connections.svg)
 
-<span class="sources">[Farmtrac 6045 operator's manual, mounted and trailed equipment](https://tractormanualz.com/wp-content/uploads/2020/08/Farmtrac-6045-Operators-Manual.pdf#page=45)</span>
+| Connection | What passes through it | Example |
+| --- | --- | --- |
+| Three-point hitch | Pulling, lifting and other mechanical forces between tractor and implement | Carrying and pulling a plough |
+| Drawbar | Mechanical forces between tractor and trailed machine | Pulling a trailer on its own wheels |
+| Power take-off (PTO) | Rotational mechanical power from the tractor | Turning a mower's blades |
+| Hydraulic remote | Power from the tractor through pressurised, flowing oil; oil returns to the tractor | Raising a tipping body |
+| Implement bus (ISOBUS) | Digital messages in both directions and electrical power from the tractor | Setting and monitoring a fertiliser application rate |
 
-The other three connections supply power or carry messages. Either kind of tool can use them.
-
-3. **Power take-off (PTO).** A rotating shaft drives moving parts such as a mower's blades.
-4. **Hydraulic remote.** Oil flows through hoses to move a piston, for example to tip a trailer.
-5. **Implement bus (ISOBUS).** A cable carries commands to the tool and readings back to the cab.
-
-![Rear of a tractor with two lower arms and a top link around the PTO, a drawbar below and separate connections for oil and data.](img/five-connections.svg "A mounted mower uses the three-point hitch and the PTO. A tipping trailer can use the drawbar and a hydraulic hose.")
-
-<figure>
-<img src="img/anatomy/tractor-drawbar.jpg" alt="A green drawbar projects below and between the two lower arms on a John Deere tractor">
-<figcaption>Find the pin hole in the low, flat drawbar. The two arms above it belong to the hitch. Photo: Peter Mooney, CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File:John_Deere_3050,_three-point_linkage,_PTO_and_swinging_drawbar.jpg">Wikimedia Commons</a>.</figcaption>
-</figure>
-<figure>
-<img src="img/anatomy/tractor-hitch.jpg" alt="Two lower arms reach back from an orange tractor, with the adjustable top link stowed upright">
-<figcaption>The top link folds up between jobs. Photo: This user loves Krittaya., public domain, <a href="https://commons.wikimedia.org/wiki/File:Three-point_linkage_of_a_Kubota_tractor.jpg">Wikimedia Commons</a>.</figcaption>
-</figure>
-<figure>
-<img src="img/anatomy/tractor-pto.jpg" alt="Close view of the ridges along the short PTO output shaft">
-<figcaption>The ridges on the PTO stub fit matching grooves inside the shaft coupling. Photo: bdk, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Zapfwelle_eines_Traktors_-_power_take-off_of_a_tractor.jpg">Wikimedia Commons</a>.</figcaption>
-</figure>
+The first two connections attach the machine to the tractor. Mounted implements
+normally use the three-point hitch; trailed implements normally use the drawbar.
+The remaining connections operate the machine. A trailed baler, for example, can
+use the drawbar to follow the tractor, the PTO to drive its internal machinery,
+hydraulics to open its rear door and ISOBUS to report when a bale is ready.
 
 ## The drawbar
 
-We have already compared the drawbar with the fifth wheel in
-[Trailer couplings](towing.md#drawbar). Here we look more closely at how the drawbar
-connects an implement to the tractor.
+<figure>
+<img src="img/anatomy/tractor-drawbar.jpg" alt="A green drawbar projects below and between the two lower arms on a John Deere tractor">
+<figcaption>The drawbar projects from the centre below the PTO and the two lower hitch arms. Photo: Peter Mooney, CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File:John_Deere_3050,_three-point_linkage,_PTO_and_swinging_drawbar.jpg">Wikimedia Commons</a>.</figcaption>
+</figure>
 
-The tractor's drawbar is the low bar with a hole in it. The bar reaching forward from the
-trailer is also called a drawbar. Its end forms a ring, or **eye**. One upright
-pin passes through the eye to join the two.
+A conventional agricultural drawbar is a strong steel bar, mounted low on the
+tractor. The trailed machine has a forward-projecting bar (also called a drawbar)
+which may end in a ring called a **towing eye**. In a pin coupling, a vertical pin
+passes through the eye and joins the two machines. The example below uses a fork
+which supports the pin above and below the eye.
 
-![Isometric view of a blue towing eye between the two arms of a tractor fork. An orange pin passes vertically through all three holes.](img/drawbar-eye.svg "The fork arms are spaced apart here to reveal the eye. The two arms hold one pin, so the trailer has one attachment point.")
+![A vertical pin passing through a towing eye between the upper and lower parts of a tractor coupling.](img/drawbar-eye.svg)
 
-That single joint can allow [three kinds of movement](towing.md#two-bodies-and-a-joint).
+The tractor pulls on the pin and the pin pulls on the eye. Most of the trailed
+machine's weight is supported by its own wheels, although some machines impose a
+substantial vertical load on the tractor too. Because there is only one attachment
+point, the machine can turn relative to the tractor instead of being dragged
+sideways whenever the tractor steers.
 
-- **Yaw.** In a turn, the eye swings left or right around the upright pin.
-- **Pitch.** As the tractor crests a hill, the trailer can still point uphill. It tilts
-  about a side-to-side axis through the joint.
-- **Roll.** When one trailer wheel drops into a rut, the trailer can lean about the
-  length of the drawbar while the tractor stays level.
+As explained in [Trailer couplings](towing.md#two-bodies-and-a-joint), the joint may
+also permit pitch (for example when crossing a ridge) and roll (when the machine's
+wheels run at different heights). The permitted movements depend on the coupling:
+the pin provides a yaw axis, while clearance around the eye or additional swivel
+joints can permit other rotations.
 
-The pin provides the turning axis. How far the trailer can pitch and roll depends on the
-room for the eye to tilt in the hitch and whether the coupling has a swivel.
-<span class="sources">[UN Regulation 147, agricultural couplings and hitch rings](https://unece.org/fileadmin/DAM/trans/main/wp29/wp29regs/2020/R147e.pdf#page=34)</span>
-
-Each view below tests one movement at the same requested angle. The orange dot marks the
-single joint. In this example the trailer can swing much farther than it can tilt or lean.
-The limits vary with the hitch.
+The widget tests each rotation separately. Its angle limits are those of Carlito's
+farm trailer, not universal limits for agricultural couplings.
 
 <div class="widget" data-widget="drawbar"></div>
 <!-- Carlito farm tipper limits: src/vehicles/tractor/drawbar.gd SWING_MAX_DEG, PITCH_LIMIT_DEG, ROLL_LIMIT_DEG -->
 
+<span class="sources">[UN Regulation 147, agricultural couplings and hitch rings](https://unece.org/fileadmin/DAM/trans/main/wp29/wp29regs/2020/R147e.pdf#page=34)</span>
+
 ## The three-point hitch
 
-A plough designed for a [three-point hitch](glossary.md#hitch) uses **all three points**.
-The tractor raises the two lower arms to lift it. The top link controls how far it tips.
+<figure>
+<img src="img/anatomy/tractor-hitch.jpg" alt="Two lower arms reach back from an orange tractor, with the adjustable top link stowed upright">
+<figcaption>The two lower links are connected by lift rods to the upper lifting arms. The adjustable top link is stowed above them. Photo: This user loves Krittaya., public domain, <a href="https://commons.wikimedia.org/wiki/File:Three-point_linkage_of_a_Kubota_tractor.jpg">Wikimedia Commons</a>.</figcaption>
+</figure>
 
-Try the same angle with one, two and three points below to see why the third matters.
-The first two settings are thought experiments. With one pivot the plough can swing sideways.
-Two lower links keep it facing ahead, but it can still tip about the line between them.
-The top link completes the triangle.
+A mounted plough must follow the tractor more closely than a trailer. It needs
+to remain aligned with the tractor as it cuts the soil, and the tractor must
+be able to lift it at the end of the field.
+
+A [three-point hitch](glossary.md#hitch), also called a three-point linkage, has
+two lower arms extending backwards from the tractor and a shorter, adjustable
+link above them. All three attach to the implement's mounting frame. The joints
+at the ends of the links allow them to change angle as the implement is lifted.
+
+Why use three points? A single attachment lets a tool swing about the joint.
+Two spaced lower attachment points restrain its rotation from side to side
+when held in place, but still allow it to tip around the line joining them.
+The third point, above that line, restrains this tipping motion. The top link
+can transmit tension or compression, depending on the forces acting on the tool.
 
 <div class="widget" data-widget="hitch-points"></div>
 
-### What if the tool needs to tilt?
+The widget holds the attachment points in place to isolate the effect of their
+number. A real linkage is movable, and its lower arms can have some sideways
+movement. Adjustable stabilisers limit that movement; purpose-built two-point
+hitches also exist, for example on some planters.
 
-Think of a door. You can bolt its frame firmly to a wall and still swing the door on its
-hinges. A mower can work the same way. **All three links hold the mounting frame. The
-cutting deck hinges on that frame.** If the deck were welded directly to the frame,
-the two would have to move together.
+### Raising and lowering the implement
 
-In this simplified mower, watch the three orange attachment points as you move the sliders.
-The tractor holds the hitch still throughout.
+An engine-driven hydraulic pump supplies oil to a lift cylinder inside or
+alongside the tractor's rear housing. The cylinder turns a transverse shaft,
+called the **rockshaft**, which carries two lifting arms. Short lift rods connect
+these arms to the lower hitch links. As the cylinder moves, the lower links
+swing upwards and lift the implement.
+
+The operator uses a lever or an electronic hitch control to select a height.
+The hitch can stop partway through its travel, rather than only at the top or
+bottom. On many tractors, lowering relies on the implement's weight: the
+hydraulic system allows oil to leave the lift cylinder instead of actively
+pushing the tool into the ground.
+
+The length of the top link determines the implement's fore-and-aft angle at a
+given hitch height. Changing the length of an adjustable lift rod can level
+the implement from side to side. These settings matter, for example, when
+adjusting a plough so that its bodies work at the intended depth.
+
+The mounting points move along arcs rather than vertically in straight lines.
+Consequently, lifting the hitch can change the angle of the implement even
+when the top link has not been adjusted.
+
+<span class="sources">[John Deere — rockshaft and three-point hitch controls](https://techinfo-omview.apps-prod-vpn.us.e06.c01.johndeerecloud.com/legacy/cceomview/omlvu25575_h2/Output/OMLVU25575_H27.html) · [John Deere — planter hitch options](https://www.deere.com/assets/pdfs/region-4/industries/government-and-military-sales/contracts/price-pages/agricultural/Planting_Seeding_Less%20PUKs_01Feb2024.pdf#page=479)</span>
+
+<span id="what-if-the-tool-needs-to-tilt"></span>
+
+### Following uneven ground
+
+A cutting deck which was rigidly attached to the tractor could scalp the grass
+on a ridge or leave it too long in a hollow. Some mowers therefore have movable
+joints between their mounting frame and the cutting deck. The three hitch
+connections still hold the frame, but the deck can move relative to it.
+
+In this example, a transverse pin lets the green arm pitch up and down. A
+second pin, running along the arm, lets the deck roll from side to side. The
+deck can follow the ground without requiring the tractor itself to tilt by the
+same amount.
 
 <div class="widget" data-widget="mower-joints"></div>
 
-- **Pitch.** A pin across the frame lets the green arm swing up and down over a ridge.
-  The arm carries the whole deck with it.
-- **Roll.** A second pin runs along the arm. The blue deck can rock around it, raising
-  one edge and lowering the other while the arm stays still.
+The two rotations are independent movements (two rotational **degrees of
+freedom**). Other mower designs use suspension links, springs or hydraulic
+systems to achieve similar ground-following behaviour. A hitch can also
+allow upward movement when an implement rides over a raised patch of ground.
 
-Each independent rotation is one **rotational degree of freedom**. Here the deck has two.
-Some front mowers use these movements to keep the cut even over uneven ground.
-<span class="sources">[Fendt Slicer front mower suspension](https://www.fendt.com/au/geneva-assets/widget/28392/347551-fendtslicer-2301-en-web-v4.pdf#page=9)</span>
+<span class="sources">[Fendt — Slicer front mower suspension](https://www.fendt.com/au/geneva-assets/widget/28392/347551-fendtslicer-2301-en-web-v4.pdf#page=9)</span>
 
-The joint can also be part of the hitch itself. A close-fitting upright pin acts as a
-hinge for **yaw**. A swivel in the drawbar can add **roll**. Some planters even come with
-a purpose-built **two-point hitch** for the tractor's lower arms. That option is part of
-the planter's design. A three-point implement still needs its top link.
-<span class="sources">[UN Regulation 147, drawbar couplings](https://unece.org/fileadmin/DAM/trans/main/wp29/wp29regs/2020/R147e.pdf#page=34) · [John Deere 1775NT planter hitch options](https://www.deere.com/assets/pdfs/region-4/industries/government-and-military-sales/contracts/price-pages/agricultural/Planting_Seeding_Less%20PUKs_01Feb2024.pdf#page=479)</span>
+<span id="the-tools-weight"></span>
 
-### The tool's weight
+### Weight on the tractor's axles
 
 <figure>
 <img src="img/tractor-plough-hitch.jpg" alt="A tractor carrying a multi-furrow plough clear of the field">
-<figcaption>Much of the plough hangs well behind the rear tyres. Photo: JohannesErwinEugen.R, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Agrostar_6.61_mit_pflug.jpg">Wikimedia Commons</a>.</figcaption>
+<figcaption>A raised reversible plough extends far behind the rear axle. Front ballast is visible ahead of the front wheels. Photo: JohannesErwinEugen.R, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Agrostar_6.61_mit_pflug.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
 
-The rear axle acts as a pivot. The farther back the tool's centre of mass sits, the more
-weight comes off the front tyres. The rear tyres take that extra load as well as the weight
-of the tool itself. The drawing shows how the axle loads change on level ground with the
-tool raised and all four wheels on the ground.
+A heavy implement changes the loads on the tractor's axles, not just its total
+weight. Imagine a seesaw resting on the rear axle: adding weight behind that axle
+tends to lift the front of the tractor. As long as the front tyres remain on the
+ground, the upward force from the ground on those tyres decreases.
+
+The rear tyres must now support the implement's weight **and** the load removed
+from the front tyres. A 1,000 kg implement centred 1.5 m behind the rear axle of
+a tractor with a 2.5 m wheelbase, for example, adds the equivalent of 1,600 kg to
+the rear axle while removing 600 kg from the front axle. The total increases by
+only 1,000 kg.
 
 <div class="widget" data-widget="implement-load"></div>
 
-Extra load on the rear tyres can [keep them from spinning](forces.md#example-tractor-wheels-spin)
-on a climb. But the lighter the front tyres get, the less grip they have for steering.
-If [the front lifts](forces.md#example-tractor-front-lifts), the driver loses steering altogether.
-Farmers often fit front weights to counterbalance a heavy tool. Once the tool is lowered,
-the ground can support part of its weight.
+Try moving the implement farther behind the axle without changing its mass.
+Its leverage increases, so the front axle becomes lighter still. The widget
+shows changes in axle loads, not the total load on either axle, and assumes
+level ground with all wheels in contact.
+
+Extra rear axle load can help a rear-wheel-drive tractor transmit more pulling
+force, but reducing the front axle load leaves less grip for steering and, on
+a four-wheel-drive tractor, less grip for driving at the front. On a slope or
+under heavy draft, the front can become lighter still. If the front wheels
+lift clear of the ground, steering them no longer changes the tractor's direction.
+
+Front ballast (weights fitted ahead of the front axle) counters the moment
+created by a rear implement. The operator must also consider how much weight
+the tyres and axles can carry: adding ballast indefinitely is not a solution.
+When an implement is lowered onto its own wheels or rollers, the ground can
+support part of its weight instead of the tractor.
+
+<span class="sources">[Penn State Extension — tractor stability and instability](https://extension.psu.edu/tractor-stability-and-instability)</span>
 
 ## Draft: pulling through the soil
 
-A plough cutting through the ground holds the tractor back hard, because the soil resists being
-cut and turned over. That pull is called the [draft](glossary.md#draft). It depends on:
+A mouldboard plough cuts a strip of soil with a blade called a share, then lifts
+and turns the strip over with a curved surface called the mouldboard. The soil
+resists these movements, pulling backwards on the plough. This resistance to
+forward motion is called [draft](glossary.md#draft).
 
-- **The tool and its width.** A wider plough turns over a wider strip of soil.
-- **The depth.** A cut twice as deep moves twice as much soil, so it takes about twice the pull.
-- **The soil.** Farmers call clay heavy: its fine particles stick together, so it is harder to cut
-  than sand.
-- **The speed.** A faster plough meets more soil each second and throws it aside faster.
-  For a mouldboard plough, the extra pull rises with the **square of speed**. Doubling speed
-  quadruples that extra pull. The force needed just to cut and turn the soil is still there,
-  so the total rises less than fourfold.
+The tractor's engine transmits torque through the transmission to the driven
+wheels. The tyres push backwards on the soil; the soil pushes the tractor
+forwards. The hitch transmits that forward pull to the plough.
 
-The agricultural machinery standard estimates the draft *D* in newtons. For a plough, enter
-speed *S* in km/h, cut width *W* in metres and depth *d* in centimetres. The soil factor *F*
-depends on the soil texture, and *A*, *B* and *C* depend on the tool.
-<span class="sources">[ASAE D497.5, §4.1 and Table 1](https://www.tractoresymaquinas.com/wp-content/uploads/2021/07/ASABE_D497.5.pdf#page=3)</span>
+Several factors determine how hard a plough is to pull:
 
-<div class="formula"><math display="block">
-  <mi>D</mi><mo>=</mo><mi>F</mi><mo>×</mo><mo>(</mo><mi>A</mi><mo>+</mo><mrow><mi>B</mi><mi>S</mi></mrow>
-  <mo>+</mo><mrow><mi>C</mi><msup><mi>S</mi><mn>2</mn></msup></mrow><mo>)</mo><mo>×</mo><mi>W</mi><mo>×</mo>
-  <mi>d</mi>
-</math></div>
+- **Width and depth:** a wider or deeper cut generally requires more force,
+  because the plough must cut and displace more soil.
+- **Soil conditions:** compacted soil, roots, soil texture and moisture affect
+  the force needed to break the soil apart. Even within one field, the draft
+  can change considerably.
+- **Speed:** a faster plough also has to accelerate the displaced soil more
+  rapidly. For a mouldboard plough, a common empirical model includes a
+  speed-independent term and a term proportional to the square of speed.
+  This is an estimate for field operating speeds, not a universal law.
 
-The mouldboard plough in the example below has no linear term (*B* = 0). For tools with
-*C* = 0, the extra pull rises linearly with speed instead.
+<span class="sources">[Lee et al. — effect of tillage depth and field conditions on tractor load](https://pmc.ncbi.nlm.nih.gov/articles/PMC9003410/) · [ASAE D497.5 — agricultural machinery management data](https://www.tractoresymaquinas.com/wp-content/uploads/2021/07/ASABE_D497.5.pdf#page=3)</span>
 
-Example — a 1.42 m mouldboard plough in medium-textured soil (*F* = 0.70, *A* = 652, *B* = 0,
-*C* = 5.1) at 7 km/h and 25 cm deep.
+### Grip and engine power
 
-<div class="formula"><math display="block">
-  <mn>0.70</mn><mo>·</mo><mo>(</mo><mn>652</mn><mo>+</mo><mn>5.1</mn><mo>·</mo>
-  <msup><mn>7</mn><mn>2</mn></msup><mo>)</mo><mo>·</mo><mn>1.42</mn><mo>·</mo><mn>25</mn><mo>≈</mo>
-  <mrow><mn>22.4</mn><mtext> kN</mtext></mrow>
-</math></div>
-<!-- plough.gd RATED_DRAFT_N 22410, SHARE_DEPTH_M 0.25, DRAFT_SHAPE (652, 0, 5.1) -->
+Ploughing faster requires the engine to do more work each second even if the
+pulling force stays the same. If the draft itself increases with speed, the
+required power rises faster still.
 
-<details><summary>Compare shallower and faster passes</summary>
+A tractor may have enough engine power but not enough tyre grip. The wheels
+then spin faster without producing the extra pulling force needed to keep the
+plough moving. Selecting a lower gear can help if the engine cannot sustain
+the current speed, but it cannot create more tyre grip by itself. On soft soil,
+the tyres can also sink and displace soil as they roll and slip.
 
-At 7 km/h and 12.5 cm deep.
+The operator can engage [four-wheel drive or the differential lock](differentials.md)
+to make better use of the grip available at the different wheels, reduce
+working depth, or use a more suitable implement. Some wheel slip is normal
+when pulling on soil; excessive slip wastes energy and disturbs the ground.
 
-<div class="formula"><math display="block">
-  <mrow><mn>22.4</mn><mtext> kN</mtext></mrow><mo>×</mo>
-  <mfrac><mrow><mn>12.5</mn><mtext> cm</mtext></mrow><mrow><mn>25</mn><mtext> cm</mtext></mrow></mfrac>
-  <mo>≈</mo><mrow><mn>11.2</mn><mtext> kN</mtext></mrow>
-</math></div>
+The draft force also affects the axle loads. The plough pulls backwards at
+the hitch while the soil pushes forwards at the tyres' contact patches. The
+two forces act at different heights and can produce a moment tending to
+raise the front of the tractor. This effect is separate from the weight of the
+implement, and depends on the height and direction of the pulling force.
+A low drawbar reduces the leverage of a horizontal pull.
 
-At 10 km/h and 25 cm deep.
+### Position control and draft control
 
-<div class="formula"><math display="block">
-  <mrow><mn>22.4</mn><mtext> kN</mtext></mrow><mo>×</mo>
-  <mfrac><mrow><mn>652</mn><mo>+</mo><mn>5.1</mn><mo>·</mo><msup><mn>10</mn><mn>2</mn></msup></mrow><mrow><mn>652</mn><mo>+</mo><mn>5.1</mn><mo>·</mo><msup><mn>7</mn><mn>2</mn></msup></mrow></mfrac>
-  <mo>≈</mo><mrow><mn>28.9</mn><mtext> kN</mtext></mrow>
-</math></div>
+The hitch's position control maintains a selected linkage position relative to
+the tractor. This works well for carrying an implement or when a consistent
+linkage height is needed. It does not necessarily maintain a constant depth
+below the soil surface, especially on uneven ground.
 
-</details>
+During ploughing, the tool might encounter a patch of harder soil. At the same
+depth, the required pull rises, the engine slows or the tyres begin to spin.
+Many tractors have a second control mode called **draft control**.
 
-Draft is a force that the tyres must answer, since the tractor can only pull as hard as its tyres
-can push on the field. For example, a tractor pressing on the ground with 50,000 newtons (all four
-wheels driven), on a
-field where the tyres have a μ of 0.5, can pull at most about 25,000 newtons before its wheels spin.
-A plough that needs more than that cannot be pulled, however strong the engine (see
-[the coefficient of friction](tyres.md#the-coefficient-of-friction)).
+A mechanical sensing mechanism or electronic force sensors in the linkage
+detect the increase in pulling force. The control system operates the hydraulic
+lift, raising the implement slightly. The shallower cut reduces the draft.
+When the resistance drops again, the hitch can lower the implement towards
+its working position.
 
-Draft makes the engine work harder, so its speed drops a little on its governor, and it makes the
-rear tyres slip more. With an open differential, one rear wheel can spin away while the other
-barely turns, since the differential gives both wheels the same torque and a wheel on loose soil
-can take little. The farmer can then lock the differential or engage front-wheel drive, so that
-more wheels share the push.
+This makes the tractor's workload more consistent without the operator having
+to adjust the hitch every time the soil changes. The trade-off is that working
+depth may vary. Many tractors allow the operator to combine draft and position
+control or limit the depth, rather than choosing between constant pull and
+constant position alone.
+
+<span class="sources">[John Deere — load/depth mix and draft control](https://techinfo-omview.apps-prod-vpn.us.e06.c01.johndeerecloud.com/omview/omar112280/128) · [Farmtrac — hydraulic lift and draft sensing](https://www.manualslib.com/manual/1228849/Farmtrac-6060dt.html?page=29)</span>
 
 ## The PTO
 
+A plough can work simply by being pulled through the soil. A mower, on the
+other hand, needs to spin its blades even when the tractor is standing still.
+Rather than giving every implement its own engine, tractors can transmit
+rotational power directly from their engine to the implement.
+
 <figure>
-<img src="img/pto-shaft-guard-topper.jpg" alt="A blue field mower standing on grass, with a yellow shaft in a protective guard running from its gearbox to the end that connects to a tractor">
-<figcaption>A PTO shaft on a field mower, inside its yellow guard. Photo: Elliott Brown, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Port_Agric_Cutlet_Topper_at_Baddesley_Clinton.jpg">Wikimedia Commons</a>.</figcaption>
+<img src="img/anatomy/tractor-pto.jpg" alt="Close view of the ridges along the short PTO output shaft">
+<figcaption>The ridges on the tractor's output shaft engage matching grooves in the implement's coupling. Photo: bdk, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Zapfwelle_eines_Traktors_-_power_take-off_of_a_tractor.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
 
-The [PTO](glossary.md#pto) (power take-off) is a splined shaft at the back of the tractor, geared
-to the engine. It drives a tool's own machinery (the tines of a power harrow, the blades of a
-mower, the disc of a spreader, etc.).
+The [power take-off (PTO)](glossary.md#pto) is a short rotating output shaft,
+usually at the back of the tractor. Its ridges, called **splines**, transmit
+torque to a detachable driveshaft. Gears and bearings inside the implement
+then transmit the rotation to its working parts: a mower's blades, a
+fertiliser spreader's discs or a powered cultivator's tines.
 
-Suppose a mower needs **540 rpm** at the shaft. The driver selects the 540 rpm PTO gear
-(another common choice is 1,000 rpm). This fixes the ratio between engine and shaft. If the
-engine slows by 10%, the shaft slows by 10% too, from 540 to 486 rpm.
+<figure>
+<img src="img/pto-shaft-guard-topper.jpg" alt="A blue field mower standing on grass, with a yellow shaft in a protective guard running from its gearbox to the end that connects to a tractor">
+<figcaption>The mower's guarded driveshaft connects the tractor's PTO to the gearbox on the cutting deck. Photo: Elliott Brown, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Port_Agric_Cutlet_Topper_at_Baddesley_Clinton.jpg">Wikimedia Commons</a>.</figcaption>
+</figure>
 
-**How do you keep the blades up to speed?** The driver sets the hand throttle to the engine
-speed that gives 540 rpm at the shaft. In thicker grass the [all-speed governor](glossary.md#all-speed-governor)
-adds fuel to keep the engine near that speed. If the load is too great, both speeds fall.
-Shifting down lets the mower tackle less grass each second and gives the engine a chance to recover.
+The driveshaft typically has universal joints so that it can transmit rotation
+at an angle, and telescoping sections so that its length can change as the
+hitch moves or the trailed machine turns. The protective guard is designed to
+remain stationary around the rotating shaft; exposed rotating parts could wind
+clothing around the shaft.
 
-**How do you mow more slowly?** A separate set of gears drives the wheels. A lower gear lets
-the tractor cover less ground each second while the blades keep turning just as fast. Easing
-off the throttle would slow the blades too. At a fixed engine speed a stepped gearbox gives
-one wheel speed per gear, so you cannot pick a speed halfway between two gears. That's one
-reason tractors have so many gears. A continuously variable transmission can also give you
-the speeds in between.
-<span class="sources">[Land Pride mower manual](https://cdn-assets.landpride.com/ari/attach/lp/public/manuals/310-302m.pdf#page=14) · [Case IH tractor transmissions](https://www.caseih.com/en/cis/our-innovations/transmission-technology)</span>
+### Shaft speed and engine speed
 
-The **PTO switch** engages or disengages the shaft. The speed selector sets the gear ratio
-and the hand throttle sets the engine speed the governor tries to maintain.
+Common rear PTO speeds are **540 rpm** and **1,000 rpm**. These refer to
+the output shaft, not the engine or the blades. The implement's own gearing
+determines the speed of its working parts.
 
-Use the shaft torque *T* in N·m and the shaft speed *n* in rpm to get the power *P* at
-the PTO in watts.
+The operator selects the PTO ratio required by the implement and then sets
+the engine speed that produces the specified shaft speed. At a fixed ratio,
+a 10% reduction in engine speed also reduces shaft speed by 10%. The engine's
+[governor](engine.md) adds fuel as the load increases, to keep the engine close
+to the selected speed. If the engine cannot meet the load, both speeds fall.
 
-<div class="formula"><math display="block">
-  <mi>P</mi><mo>=</mo><mi>T</mi><mo>×</mo><mi>n</mi><mo>×</mo>
-  <mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mn>60</mn></mfrac>
-</math></div>
+At the same transmitted power, a faster shaft needs less torque: it makes more
+revolutions each second. This is one reason a 1,000 rpm PTO is useful for
+higher-power implements. The shaft, coupling and implement must all be designed
+for the selected speed.
 
-Example — a tool taking 500 N·m at 540 rpm.
+<details><summary>Economy PTO and older drive systems</summary>
 
-<div class="formula"><math display="block">
-  <mrow><mn>500</mn><mtext> N·m</mtext></mrow><mo>×</mo>
-  <mfrac><mrow><mn>540</mn><mo>×</mo><mn>2</mn><mi>π</mi></mrow><mn>60</mn></mfrac><mtext> rad/s</mtext>
-  <mo>≈</mo><mrow><mn>28</mn><mtext> kW</mtext></mrow>
-</math></div>
+Some tractors also offer a 540E (economy) setting. A different gear ratio
+allows the shaft to turn at 540 rpm while the engine runs more slowly.
+This can reduce fuel use and noise when the implement needs relatively little
+power, but the engine may not be able to deliver its full rated power at that
+lower speed.
 
-<details><summary>Why a PTO shaft is guarded</summary>
+On a modern tractor with an independent PTO, a separate clutch allows the
+operator to engage or disengage the shaft without stopping the wheels.
+Older transmission-driven PTOs may stop when the main clutch is disengaged.
+Other older tractors have a two-stage clutch which allows the wheel drive to
+be disengaged before the PTO drive.
 
-A turning shaft grips whatever touches it: a loose sleeve or a bootlace can wind round it and pull
-the person in, and the engine does not stop. This is why a PTO shaft is covered with a guard (often
-yellow, so that it is seen) that stays still while the shaft turns inside it, and why a tractor
-should only be left with the PTO switched off.
+<span class="sources">[John Deere — 540E PTO ratio](https://shop.deere.com/us/product/BLV10385%3A-2-Speed-Power-Take-Off-%28PTO%29-Kit--%28OOS-Only%29/p/BLV10385) · [TractorData — PTO drive arrangements](https://www.tractordata.com/articles/technical/pto.html)</span>
 
 </details>
 
+### Ground speed and working speed
+
+When a mower enters thick grass, its blades need more torque to cut the
+extra material. The operator can select a lower driving gear so that less
+grass reaches the mower each second. The engine and PTO can continue to turn
+at their intended speeds, because the ratio driving the wheels is separate
+from the ratio driving the PTO.
+
+This need to choose a suitable ground speed while maintaining the working
+speed of the implement is one reason tractors have many closely spaced
+gears. A [tractor CVT](gearbox-kinds.md#the-tractors-power-split-cvt) lets the
+operator vary ground speed continuously while holding engine speed nearly
+constant.
+
+The PTO switch, PTO speed selector, hand throttle and transmission controls
+therefore have distinct jobs. Changing the PTO setting is not equivalent to
+changing the driving gear or the throttle.
+
+<span class="sources">[Land Pride — rotary mower operator's manual](https://cdn-assets.landpride.com/ari/attach/lp/public/manuals/310-302m.pdf#page=14) · [Case IH — tractor transmission technology](https://www.caseih.com/en/cis/our-innovations/transmission-technology)</span>
+
 ## The hydraulic remote
 
-The [hydraulic remote](glossary.md#hydraulic-remote) lets the driver move part of a tool from
-the cab. On a spreader, for example, a hydraulic cylinder (also called a ram) opens and closes
-the gate at the bottom of the hopper.
+Not every part of an implement needs to rotate. A trailer needs to raise
+its tipping body; a large sprayer needs to fold and unfold its boom.
+Both can use the tractor's hydraulic system.
 
-Moving a lever operates the tractor's **selective control valve** (SCV). On a double-acting
-cylinder, the valve sends oil from the pump through one hose to push a piston along the
-cylinder. The piston rod slides out and opens the gate. Oil on the other side of the piston
-returns through a second hose. Reverse the flow and the rod pulls the gate shut.
-<!-- https://literature.enerpac.com/pdf/L14004711H_EN_SFP_series.pdf#page=6 §4.4 -->
+The tractor's engine drives a pump which moves oil from a reservoir.
+A **hydraulic remote** is an external connection to that system. A
+control valve inside the tractor directs the flow to one or more hoses
+connected to the implement.
 
-![A valve routes oil through one hose to the left of a piston. The rod extends to the right as oil returns through the other hose.](img/hydraulic-remote.svg "The red hose supplies oil and the blue hose carries it back. Move the lever the other way and the hoses swap jobs.")
+A cylinder (also called a hydraulic ram) contains a piston attached to a
+rod. Oil entering one chamber pushes the piston and extends the rod,
+while oil in the other chamber leaves through a return hose. The moving
+rod can lift a load or operate a mechanism. A cylinder with a hose on
+each side of its piston can be powered in both directions: this is a
+**double-acting cylinder**.
 
-At the same pressure, a wider piston gives the oil more area to press on, so the rod pushes harder.
+![A valve sends oil from the pump into one chamber of a cylinder, extending its rod as oil returns to the tank from the other chamber.](img/hydraulic-remote.svg)
 
-<div class="formula"><math display="block">
-  <mtext>Push</mtext><mo>=</mo><mtext>pressure</mtext><mo>×</mo><mtext>piston area</mtext>
-</math></div>
+The operator moves a lever or an electronic control to operate the
+**selective control valve (SCV)**. Moving it in the opposite direction
+reverses the connections to the pump and reservoir, retracting the rod.
+In neutral, a typical cylinder control blocks both work ports to hold
+the load. Some valves also have a float position, which allows oil to
+move to and from both chambers so that an external force can move
+the cylinder.
 
-Example — oil at 200 bar (20 N/mm²) pushes on a 5 cm piston (about 2,000 mm²).
+A tipping trailer may instead use a **single-acting cylinder**. Oil
+pushes the piston out to raise the body; the body comes down under its
+own weight when the valve lets oil return to the tank. It does not
+need a second powered stroke.
 
-<div class="formula"><math display="block">
-  <mrow><mn>20</mn><mtext> N/mm²</mtext></mrow><mo>×</mo><mrow><mn>2,000</mn><mtext> mm²</mtext></mrow>
-  <mo>≈</mo><mrow><mn>40</mn><mtext> kN</mtext></mrow>
-</math></div>
+### Pressure and flow
 
-The engine drives the pump, so the pump stops supplying oil when the engine stops.
+Pressure and flow are different. The oil pressure acting on the piston
+creates force; the rate at which oil enters the cylinder determines
+how quickly the piston moves. A heavier load requires more pressure
+to move, whereas moving a given load faster requires more flow.
+
+At the same pressure, a larger piston can push harder because the oil
+acts over a larger area. But at the same flow rate it moves more slowly:
+the larger cylinder needs more oil for every centimetre of travel.
+
+This explains why two tractors with the same maximum hydraulic pressure
+can lift a load of the same weight with the same cylinder, yet take very
+different times to do so. The pump's flow capacity and the valve's
+flow setting matter as well as pressure. If a load demands more pressure
+than the system can supply, the cylinder stops moving; a relief valve or
+pressure-regulating pump limits the pressure.
+
+A hydraulic motor can convert the same oil flow into continuous rotation,
+for example to turn a fan on a seed drill. Unlike a PTO shaft, the hoses
+can be routed around moving joints without needing a rotating mechanical
+connection.
+
+<span class="sources">[John Deere — selective control valve flow adjustment, float and implement connections](https://techinfo-omview.apps-prod-vpn.us.e06.c01.johndeerecloud.com/omview/omar162529/113)</span>
 
 ## The implement bus
 
-[ISOBUS](glossary.md#isobus) is a CAN network for farm machinery. Plug in a tool and its
-controller claims a network address and identifies its device class, such as 5 for fertiliser.
-It can then send a description of its buttons, gauges and menus to a compatible screen in the
-cab, the **Universal Terminal**. The screen draws the controls and tells the tool which button
-the driver presses. Swap tools and the same screen can show a different set of controls, even
-for another maker's machine.
-<span class="sources">[AEF ISOBUS functions](https://www.aef-online.org/aef-tour/) · [AgIsoStack++ terminal client](https://isobus-plus-plus.readthedocs.io/en/latest/api/virtual%20terminal/client.html)</span>
+Mechanical and hydraulic connections supply the energy that does the
+work. Modern implements can also contain sensors, electric actuators
+and electronic control units. These need electrical power and a way
+to exchange commands and measurements with the tractor.
+
+[ISOBUS](glossary.md#isobus) is a standardised communication system for
+agricultural machinery (ISO 11783), based on CAN. The rear ISOBUS socket
+contains wires for both electrical power and digital communication.
+The electrical supply can power controllers, sensors and suitable
+actuators. Heavy mechanical work generally still uses the PTO or
+hydraulic system.
+
+When a compatible implement is connected, its controller claims an
+address on the network and can identify what kind of equipment it
+belongs to. It can send a description of its interface (buttons,
+menus and indicators) to a display in the cab, called a **Universal
+Terminal (UT)**. The terminal draws the interface and sends the
+operator's input back to the implement controller. The implement
+controller, not the display itself, decides how to operate the
+machine.
 
 <figure>
 <img src="img/anatomy/tractor-isobus.jpg" alt="A CCI 200 terminal on its main menu, with six keys down each side of the display and a rotary knob at the top right">
-<figcaption>A CCI 200 terminal in the cab. This is its home screen. The keys beside the screen can take on different jobs for each tool. Photo: Competence Center ISOBUS e.V., CC BY-SA 3.0 DE, <a href="https://commons.wikimedia.org/wiki/File:CCI200_Terminal.jpg">Wikimedia Commons</a>.</figcaption>
+<figcaption>A CCI 200 Universal Terminal. The keys beside the screen can take on different functions for each implement. Photo: Competence Center ISOBUS e.V., CC BY-SA 3.0 DE, <a href="https://commons.wikimedia.org/wiki/File:CCI200_Terminal.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
 
-- On a **fertiliser spreader** with weighing scales, the driver can set how many kilograms to
-  apply per hectare and see how much fertiliser remains in the hopper.
-- On a **sprayer**, the driver can switch off sections of the boom to avoid spraying the same
-  strip twice. With compatible automatic section control, the tractor and sprayer can use a
-  GPS and a map of the area already sprayed to do this as the boom passes over a treated strip.
+Instead of installing a different control box for every new implement,
+the operator can use the same terminal for a mower, spreader or
+sprayer, including machines from different manufacturers, provided
+they support the required ISOBUS functions.
 
-<span class="sources">[Amazone spreader weighing system](https://amazone.net/en/products-digital-solutions/agricultural-technology/fertilising-technology/trailed-spreader/pro-weighing-system-with-torque-measuring-system-1443608) · [AEF section control](https://www.aef-online.org/aef-tour/)</span>
+### Controlling the work
+
+A fertiliser spreader provides a useful example of the distinction
+between power and information. Its discs can be driven by the PTO
+while an electrically or hydraulically operated metering gate
+controls how much fertiliser falls onto them. The operator enters a
+target application rate in kilograms per hectare on the terminal.
+
+If the tractor drives faster, the spreader covers more ground each
+second. To apply the same amount per hectare, a suitable rate
+controller must increase the amount of fertiliser released each
+second. It uses a ground speed measurement and the target rate to
+calculate the required flow. Some spreaders use weighing sensors
+to estimate the amount actually dispensed and adjust the metering.
+
+A sprayer with compatible automatic section control uses the tractor's
+position and a map of the area already treated to switch individual
+boom sections on and off. This reduces overlapping passes and
+prevents unnecessary application of chemicals.
+
+<details><summary>When the implement controls the tractor</summary>
+
+ISOBUS includes functions beyond the Universal Terminal. A **Task
+Controller** can record work or control application rates and sections
+on compatible equipment. **Tractor Implement Management (TIM)** allows
+a compatible implement to request selected tractor functions, with the
+necessary authorisation and support on both machines. For example,
+a baler can coordinate a request to stop the tractor while a bale is
+wrapped or discharged.
+
+An ISOBUS plug alone does not guarantee all these functions. The
+tractor, terminal and implement must support the particular
+function being used.
+
+</details>
+
+<span class="sources">[AEF — ISOBUS functionalities](https://www.aef-online.org/aef-tour/) · [Erich Jaeger — ISO 11783-2 connectors](https://www.erich-jaeger.com/en-US/products/standards/iso-11783-2/isobus-connectors-for-agricultural-machinery) · [Amazone — spreader weighing and metering](https://amazone.net/en/products-digital-solutions/agricultural-technology/fertilising-technology/trailed-spreader/pro-weighing-system-with-torque-measuring-system-1443608)</span>
 
 ## On the trucks
 
-PTOs are common on trucks that lift, tip or compact loads, such as tippers, garbage trucks and
-trucks with cranes. On a garbage truck the PTO can drive a hydraulic pump to lift and empty
-bins while the truck stands still. The engine may run above idle to keep the pump turning
-fast enough.
+The idea of sharing one engine between vehicle propulsion and working
+machinery also applies to commercial vehicles. Trucks with cranes,
+tipping bodies or refuse compactors often use a PTO to drive a
+hydraulic pump. A refuse truck, for example, can lift a bin and
+compact its contents while standing still. The engine may be held
+above idle to supply enough hydraulic flow.
 
-**Does a semi usually have one?** A road tractor hauling an ordinary box trailer generally
-has no need for a PTO. A tractor hauling a [tipper semi-trailer](truck.md#moving-loads)
-often has a *wet kit*. The tractor carries a PTO, a pump and an oil tank. Hoses run to the
-trailer, where the oil pushes a cylinder out to raise the body.
-<span class="sources">[Parker Chelsea truck PTO applications](https://www.parker.com/Literature/Chelsea%20Products%20Division/Sales%20Literature%20PDFs%20-%20Chelsea%20SA/HY25-0193-B1_US_272F%20Series.pdf) · [Muncie Power wet kits for tipping trailers](https://munciepower.com/company/blog_detail/wet_line_kits_for_dump_trailers_two_line_vs_three_line)</span>
+Unlike a farm tractor, a road-going tractor unit hauling an ordinary
+box semi-trailer generally has no need for a PTO. One hauling a
+[tipper semi-trailer](truck.md#moving-loads) may have a **wet kit**:
+a PTO, hydraulic pump, oil reservoir and connections to the trailer.
+The pump sends oil through hoses to the trailer's cylinder, which
+raises the tipping body. There need not be a rotating shaft across
+the fifth wheel.
+
+<span class="sources">[Parker Chelsea — truck PTO applications](https://www.parker.com/Literature/Chelsea%20Products%20Division/Sales%20Literature%20PDFs%20-%20Chelsea%20SA/HY25-0193-B1_US_272F%20Series.pdf) · [Muncie Power — wet kits for tipping trailers](https://munciepower.com/company/blog_detail/wet_line_kits_for_dump_trailers_two_line_vs_three_line)</span>
 
 ## What Carlito simulates
 
-The plough's extra draft rises with the square of speed up to 10 km/h. The power harrow's
-rises linearly up to 9 km/h. Above those speeds the speed contribution stays constant.
-<!-- src/vehicles/tractor/implements/{plough,harrow}.gd DRAFT_SHAPE and tractor_telemetry.gd -->
+Carlito's two [farm tractors](tractor.md) can carry four mounted implements
+or pull a tipping trailer. The tools have different effects on the tractor:
 
-The tractor's hand throttle preset requests about 2,043 engine rpm for either PTO gear.
-The implement bus reports the connection and device class. The simulation omits the
-Universal Terminal and automatic section control.
-<!-- TractorTelemetry.PTO_RATED_RPM, implement_connected and implement_type -->
+| Machine | Mechanical connection | Other connections in Carlito | Effect of operating it |
+| --- | --- | --- | --- |
+| Plough | Three-point hitch | ISOBUS | Draft when lowered into soil |
+| Power harrow | Three-point hitch | PTO, ISOBUS | Draft and additional engine load from the driven tines |
+| Rotary mower | Three-point hitch | PTO, ISOBUS | Engine load from driving the blades |
+| Fertiliser spreader | Three-point hitch | PTO, hydraulic remote, ISOBUS | Engine load from the spinning disc; hydraulic gate movement |
+| Farm tipper | Drawbar | Hydraulic remote | Trailer load and tipping body movement |
 
-The parameters the simulator uses for this, and where each is set, are listed in
+The mounted implements add their carried mass to the tractor. The plough
+and harrow produce draft at the hitch, rather than simply reducing engine
+power by a fixed amount. The force affects acceleration, tyre slip and
+engine load through the vehicle physics. The power required by PTO-driven
+implements is modelled separately as a load on the engine.
+
+The plough's draft model uses a quadratic speed term up to 10 km/h; the
+harrow uses an estimated linear speed relationship up to 9 km/h. The speed
+contributions are held constant beyond those ranges. The plough's maximum
+working depth is 25 cm and the harrow's is 10 cm. Raising the hitch reduces
+the modelled working depth and, consequently, the draft.
+
+The hand throttle's PTO preset requests about 2,043 engine rpm for either
+PTO gear. The shaft speed follows engine speed and the selected ratio.
+The hydraulic remote operates the spreader gate or farm trailer's tipping
+body; its flow is disabled when the engine is not running.
+
+The implement bus reports the connected implement's device class. Carlito
+does not simulate a Universal Terminal, automatic section control or TIM.
+
+The model's parameters and their definitions are listed in
 [How the simulation works](simulation.md#implements-and-the-pto):
 
 - **Simulation-wide**:
@@ -358,20 +549,24 @@ The parameters the simulator uses for this, and where each is set, are listed in
 
 <details><summary>Simplification list</summary>
 
-- **No draft control**: a real hitch can raise and lower itself to keep the draft steady. The
-  simulated one stays where it is put.
-- **Draft only in fields.** It acts only while the plough or the harrow is lowered into ploughable
-  field, and follows a standard agricultural engineering formula.
+- **No draft control:** the simulated hitch follows the requested position, rather than
+  adjusting it automatically in response to draft.
+- **Draft only in fields:** it acts when a plough or harrow is lowered into ploughable soil
+  and the tractor moves. The force fades to zero at very low speeds.
   <!-- TractorVehicle._apply_draft: rating × working depth × soil × ASABE D497's speed factor; "In soil" is Surface.FIELD -->
-- **Fixed connections.** The plough and the harrow work 25 and 10 cm deep. Every carried tool is on
-  the implement bus, and the farm tipper is not.
+- **Fixed connections:** every carried implement is on the implement bus, and the farm
+  tipper is not. The physical connection is not negotiated over the bus.
   <!-- ImplementBase.tool_depth: plough 0.25 m, harrow 0.10 m; docs/tractor.md: drawbar trailer "0 none (no bus claim)" -->
 - **No emptying spreader**: the hopper stays full, however long it spreads.
 - **No crop, no yield**: the plough leaves no furrow and the mower cuts nothing.
-- **No front weights.** With the plough or the harrow raised, the front axle carries only about a
-  fifth of the weight, at the edge of what tractor makers recommend.
+- **No adjustable front ballast:** the player cannot add front weights as an attachment. With
+  the plough or harrow raised, the measured front axle share is about a fifth of the total.
   <!-- docs/tractor.md Weight table: front share raised, plough 20.4 %, harrow 19.2 % -->
 - **No cables or pins**: a carried tool is attached the moment it is chosen.
+- **Simplified ground following:** the drawn implement can rise over uneven ground, but this
+  visual movement does not change the calculated weight support or working depth.
+- **Simplified PTO and hydraulics:** PTO load is represented as crankshaft torque; the remote
+  controls a modelled movement rather than a complete hydraulic circuit.
 <!-- docs/tractor.md: "Not modelled: draft control (the Ferguson hitch), a spreader that empties, ... front ballast as an attachment"; CLAUDE.md non-goals: crop growth, yield -->
 
 </details>
@@ -382,21 +577,21 @@ The parameters the simulator uses for this, and where each is set, are listed in
 | --- | --- | --- | --- |
 | `hitch_pos` | in | % | Where to put the hitch, 0 lowered, 100 raised (Tractor). |
 | `hitch_pos_actual` | out | % | Where the hitch is, as it moves towards the request (Tractor). |
-| `draft_force` | out | % | The draft, as a share of the plough's rated draft. A real force, reported (Tractor). |
+| `draft_force` | out | % | Applied draft as a percentage of the plough's rated draft, capped at 100% (Tractor). |
 | `pto` | in | flag | Engage the PTO (Tractor and truck). |
 | `pto_state` | out | flag | The PTO is engaged and the engine is running (Tractor and truck). |
-| `pto_mode` | in | enum | 540 or 1000 (Tractor). |
+| `pto_mode` | in | enum | 0 = 540 rpm, 1 = 1,000 rpm (Tractor). |
 | `pto_rpm` | out | rev/min | The shaft's speed, following the engine's (Tractor). |
 | `scv_flow` | in | % | How far the hydraulic remote is open (Tractor). |
-| `implement_connected` | out | flag | A tool has claimed an address on the implement bus (Tractor). |
-| `implement_type` | out | enum | The tool's device class (Tractor). |
-| `engine_load` | out | % | Rises with draft and PTO load (Truck and tractor). |
-| `axle_load` | out | kg | The rear axle's load, which a raised tool increases (Truck and tractor). |
+| `implement_connected` | out | flag | An attached implement declares an ISOBUS connection; no address-claim exchange is simulated (Tractor). |
+| `implement_type` | out | enum | The declared implement device class; 0 if none is on the bus (Tractor). |
+| `engine_load` | out | % | Delivered engine torque as a percentage of peak reference torque (Truck and tractor). |
+| `axle_load` | out | kg | Rear axle load inferred from the suspension (Truck and tractor). |
 <!-- contract/carlito_contract.json: hitch_pos, hitch_pos_actual, draft_force, pto, pto_state, pto_mode, pto_rpm, scv_flow, implement_connected, implement_type, engine_load, axle_load -->
 
 ## Scenarios
 
-- [Carrying a raised implement](forces.md#example-tractor-implement): weight moves to the rear wheels.
+- [Carrying a raised implement](forces.md#example-tractor-implement): rear axle load increases and front axle load decreases.
 - [Steep climb, no implement](forces.md#example-tractor-wheels-spin): the rear wheels spin.
 - [Steep climb with an implement](forces.md#example-tractor-front-lifts): the front lifts.
 
@@ -405,5 +600,4 @@ The parameters the simulator uses for this, and where each is set, are listed in
 - [Glossary](glossary.md): every term on this page.
 - [The engine](engine.md): the governor that holds the PTO's speed.
 - [Towing](towing.md): the drawbar and the trailer it pulls.
-- [Differentials and four-wheel drive](differentials.md): the diff lock and front drive the
-  plough needs.
+- [Differentials and four-wheel drive](differentials.md): how differential locks and front-wheel drive can help transmit pulling force.
