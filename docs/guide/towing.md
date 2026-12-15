@@ -129,19 +129,22 @@ A well-balanced braking system makes better use of the grip available at all axl
 
 ### How the pedal reaches the trailer
 
-The [air brakes](brakes.md#air-and-spring-brakes) of a truck are particularly well
-suited to detachable trailers. A conventional air-braked semi-trailer is connected
-to the truck by two hoses:
+Like the truck, a semi-trailer with [air brakes](brakes.md#air-and-spring-brakes)
+uses compressed air to operate its brakes. Two air hoses connect the truck to
+the trailer:
 
-- The **supply line** charges the trailer's air reservoir.
-- The **service line** carries the braking request as air pressure.
+- The **supply line** keeps an air tank on the trailer filled with compressed air.
+- The **service line** tells the trailer how hard to brake. The harder the driver
+  presses the brake pedal, the higher the pressure in this hose.
+
+A valve on the trailer, called a **relay valve**, uses the pressure in the
+service line to control the air pressure delivered from the trailer's own tank
+to its brakes.
 
 ![A truck and semi-trailer seen from the side. Brakes sit inside the wheels on both vehicles. Two hoses lead to the trailer’s air tank and relay valve, which feeds the wheel brakes.](img/trailer-brakes.svg "Each vehicle has brakes at its own wheels.")
 
-A relay valve on the trailer responds to the service line by admitting air from
-the nearby reservoir into the wheel brake chambers. The air that operates the
-trailer brakes therefore does not have to travel all the way from the truck each
-time the driver presses the pedal.
+Keeping a tank close to the brakes allows them to respond more quickly than
+if all the air needed to operate them had to travel from the truck.
 
 The supply line has another function: if the trailer separates from the truck and
 loses its air supply, its emergency braking system applies the trailer brakes.
@@ -170,10 +173,16 @@ manufacturers brake together.
 
 ### Jackknife
 
-If the rear wheels of the tractor unit lose their sideways grip during braking,
-the rear of the truck can slide out. The trailer's momentum then pushes through
-the fifth wheel at an angle, turning the truck farther across the trailer's path.
-The combination folds into a V: a [jackknife](glossary.md#jackknife).
+If the truck's rear wheels lose their sideways grip during braking, even a slight
+steering movement or uneven grip across the road can cause the rear of the truck
+to slide sideways.
+
+If the trailer is still pushing the truck, it now pushes at an angle, making
+the truck rotate further. As the angle between the two vehicles grows, more of
+the trailer's push acts sideways on the truck.
+
+This can amplify the initial movement until the truck and trailer fold into a V,
+a situation known as a [jackknife](glossary.md#jackknife).
 
 ![Seen from above, the truck’s rear wheels slide sideways. As the trailer pushes forward the truck turns across its path, forming a V.](img/jackknife.svg "How a skid at the truck’s rear wheels can fold the rig.")
 
@@ -187,24 +196,46 @@ trailer wheels lose sideways grip instead, the rear of the trailer can swing out
 The trailer may also have its own [roll stability controller](driver-aids.md#roll-stability-on-trucks),
 which addresses a different problem: tipping over rather than sliding sideways.
 
-## The trailer link
+## Connections between truck and trailer
 
-The electrical connection between the truck and trailer supplies power and can
-also carry information. Two common approaches illustrate the difference between
-a pneumatic brake request and an electronic one.
+<span id="the-trailer-link"></span>
 
-**North America.** Conventional air-braked combinations use the service hose to
-request braking. A trailer can also send a message to illuminate its ABS fault
-warning lamp in the cab, using the same wire that supplies electrical power.
-This is called **power line communication** (PLC4TRUCKS).
+Besides the mechanical coupling, a truck and semi-trailer are connected by air
+hoses and electrical cables. Some connections supply energy to the trailer,
+while others allow the two vehicles to exchange information.
 
-**Europe.** With compatible electronic braking systems (EBS), the truck can send
-a brake request digitally over a pair of wires in the ISO 7638 connector. The
-trailer responds electronically and can return information such as axle load
-and ABS activity. Compressed air still provides the force at the wheel brakes;
-the pneumatic control line can serve as a fallback.
+| Direction | Connection | Purpose |
+| --- | --- | --- |
+| Truck → Trailer | Compressed air (supply line) | Keeps the trailer's air tank filled. |
+| Truck → Trailer | Air pressure (service line) | Tells the trailer how hard to brake. |
+| Truck → Trailer | Electrical power | Powers electronic equipment, including [ABS](driver-aids.md#abs). |
+| Truck → Trailer | Electrical power switched on and off | Operates brake lights, indicators, tail lights and other lights. |
+| Truck → Trailer | Digital messages | Tells the trailer's electronic braking system how hard to brake. |
+| Truck → Trailer | Electrical signals or digital messages | Controls additional equipment, such as an axle that can be raised when it is not needed (a lift axle). |
+| Trailer → Truck | Electrical signals or digital messages | Reports faults, such as an ABS malfunction or insufficient air pressure. |
+| Trailer → Truck | Digital messages | Reports information such as axle loads and whether ABS or stability control is active. |
 
-<span class="sources">[SAE J2497](https://saemobilus.sae.org/standards/j2497_202603-power-line-carrier-communication-commercial-vehicles) · [ISO 11992 in UN Regulation 13](https://eur-lex.europa.eu/eli/reg/2026/746/oj/eng)</span>
+The exact functions depend on the equipment fitted. The electrical connections
+also differ between regions and generations of vehicles.
+
+**North America.** A conventional truck uses a seven-pin electrical connector
+(SAE J560) to operate the trailer's lights and supply electrical power. The
+trailer can send messages back to the truck along a wire that also supplies
+power, for example to illuminate an ABS fault warning on the dashboard. This
+technique is called **power line communication** (PLC4TRUCKS, SAE J2497).
+
+**Europe.** Trucks commonly have separate electrical connectors for lighting
+and other equipment (ISO 12098) and for braking equipment (ISO 7638). With
+compatible electronic braking systems (EBS), the truck and trailer exchange
+digital messages using a communication standard called ISO 11992, which defines
+how those messages are transmitted and interpreted.
+
+Compressed air still operates the wheel brakes. What changes is how the command
+reaches them: sending a digital message allows the trailer to respond more
+quickly. In a system with both types of control, the service hose can serve as
+a backup if the electronic connection fails.
+
+<span class="sources">[SAE J560 connector](https://www.erich-jaeger.com/en-US/products/standards/sae-j560/sae-j560-scope-and-application) · [SAE J2497](https://saemobilus.sae.org/standards/j2497_202603-power-line-carrier-communication-commercial-vehicles) · [ISO 12098 connector](https://www.erich-jaeger.com/en/products/standards/iso-12098/iso-12098-scope-and-application) · [ISO 7638 connector](https://www.erich-jaeger.com/en-US/products/standards/iso-7638-1/iso-7638-1-and-2-scope-and-application) · [ISO 11992 in UN Regulation 13, Annex 16](https://eur-lex.europa.eu/eli/reg/2026/746/oj/eng)</span>
 
 ## What Carlito simulates
 
