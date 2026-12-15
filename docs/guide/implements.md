@@ -49,9 +49,13 @@ The other three connections supply power or carry messages. Either kind of tool 
 
 ## The drawbar
 
+We have already compared the drawbar with the fifth wheel in
+[Trailer couplings](towing.md#drawbar). Here we look more closely at how the drawbar
+connects an implement to the tractor.
+
 The tractor's drawbar is the low bar with a hole in it. The bar reaching forward from the
 trailer is also called a drawbar. Its end forms a ring, or **eye**. One upright
-[pin passes through the eye](towing.md#drawbar) to join the two.
+pin passes through the eye to join the two.
 
 ![Isometric view of a blue towing eye between the two arms of a tractor fork. An orange pin passes vertically through all three holes.](img/drawbar-eye.svg "The fork arms are spaced apart here to reveal the eye. The two arms hold one pin, so the trailer has one attachment point.")
 
