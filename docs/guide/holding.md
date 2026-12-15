@@ -135,25 +135,30 @@ avoids these transmission losses.
 
 ## Parking
 
-### The handbrake and spring brakes
+<span id="the-handbrake-and-spring-brakes"></span>
 
-The [parking brake](brakes.md#the-handbrake) holds a parked car, usually by
-applying the rear brakes. Heavy trucks generally use
-[spring brakes](brakes.md#air-and-spring-brakes), which remain applied even
-without compressed air.
+Unlike the systems used during temporary stops, the [parking brake](brakes.md#the-handbrake)
+is designed to hold the vehicle even when the engine is switched off. Heavy trucks
+generally use [spring brakes](brakes.md#air-and-spring-brakes), which remain applied
+even without compressed air.
 
-In a manual car, leaving the transmission in a low gear provides additional
-resistance to rolling because the wheels must turn the stopped engine.
-In most automatic cars, selecting P engages a
-[parking pawl](gearbox-kinds.md#the-parking-pawl).
+In a manual car, leaving the transmission in gear provides additional resistance to
+rolling because the wheels must overcome the stopped engine's compression. First
+and reverse gears are particularly effective because of their high reduction ratios.
+
+Many manufacturers recommend selecting first gear when facing uphill and reverse
+when facing downhill, although either gear provides resistance to movement in
+both directions.
 
 <span class="sources">[The Highway Code on parking on hills](https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252)</span>
 
-### The park pawl
+<span id="the-park-pawl"></span>
 
-The parking pawl locks the transmission's output shaft, not each wheel
-individually. In a front-wheel-drive car, using both Park and the rear parking
-brake allows all four tyres to contribute to holding the vehicle.
+In most automatic cars, selecting P engages a [parking pawl](gearbox-kinds.md#the-parking-pawl),
+which locks the transmission's output shaft. On a front-wheel-drive car, combining
+Park with the rear parking brake allows all four tyres to contribute to holding
+the vehicle. Applying the parking brake before releasing the brake pedal also
+prevents the vehicle's weight from loading the parking pawl unnecessarily.
 
 <details><summary>How can a car roll downhill in Park?</summary>
 
