@@ -616,6 +616,8 @@ air expands and pushes the piston back down. With the brake activated, the exhau
 valve opens near the end of compression, letting the compressed air escape before
 it can return its energy to the piston.
 
+![Two sections of a diesel cylinder near the end of compression, with fuel injection cut. With the compression-release brake off, the exhaust valve stays closed and the trapped air pushes the piston down on the next stroke. With the brake on, the valve opens early and compressed air escapes through the exhaust passage.](img/compression-release-brake.svg "Releasing compressed air near the end of compression prevents it from returning most of its energy to the piston.")
+
 The engine effectively becomes an air compressor driven by the vehicle's wheels.
 Compression-release brakes can provide considerable braking power and are widely
 used on heavy-duty diesel trucks. They require changes to the operation of the
