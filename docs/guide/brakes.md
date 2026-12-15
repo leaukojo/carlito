@@ -387,7 +387,17 @@ tyre grip limit of two thirds of the cold brake torque. The brakes do not cool b
 
 <div class="widget" data-widget="brake-energy"></div>
 
-<details><summary>Brake overheating on long descents</summary>
+<details><summary>Example with an 8 kN tyre grip limit</summary>
+
+Suppose the cold brakes can produce a braking force of 12 kN at the tyres, but the road
+can support only 8 kN before the tyres slide. If heat reduces brake capacity to 10 kN,
+the car can still brake at 8 kN. If it falls to 6 kN, the car can no longer use all the
+available grip. At the same initial speed, stopping takes about one third more distance
+(8 ÷ 6), assuming constant force and ignoring air drag.
+
+</details>
+
+### Brake overheating on long descents
 
 Once the brakes enter the **Brake-limited** region of the widget above, they can no longer
 make full use of the available tyre grip, and the shortest possible braking distance increases.
@@ -420,18 +430,6 @@ discussed later on this page.
 [Brembo on brake fluid and vapour lock](https://www.brembo.com/en/solutions/for-your-car/brake-fluid-car) ·
 [Brembo on disc ventilation](https://www.brembo.com/en/news-archive/ford-car-braking-solutions) ·
 [Hyundai Tucson owner's manual on descents](https://ownersmanual.hyundai.com/full_webhelp/NX4/2025/en_GN/idb86669fc73d.html)</span>
-
-</details>
-
-<details><summary>Example with an 8 kN tyre grip limit</summary>
-
-Suppose the cold brakes can produce a braking force of 12 kN at the tyres, but the road
-can support only 8 kN before the tyres slide. If heat reduces brake capacity to 10 kN,
-the car can still brake at 8 kN. If it falls to 6 kN, the car can no longer use all the
-available grip. At the same initial speed, stopping takes about one third more distance
-(8 ÷ 6), assuming constant force and ignoring air drag.
-
-</details>
 
 ## Air and spring brakes
 
@@ -501,7 +499,7 @@ loss of air pressure until sufficient pressure has built up again.
 For the gauges and tanks in Carlito, see [auxiliary systems](auxiliary.md). For the
 brakes on the trailer, see [towing](towing.md#trailer-brakes).
 
-## Long descents
+## Long descents in heavy trucks
 
 A fully loaded truck descending a mountain at a constant 50 km/h is not gaining kinetic
 energy, yet gravity is continuously doing work on it. To maintain a constant speed, the
