@@ -203,15 +203,30 @@ stability and potentially increasing deceleration.
 ## Stability control
 
 ABS and TC work by keeping tyre slip under control during braking and acceleration.
-However, this is not enough to prevent understeer or oversteer. Differences in weight
-distribution, tyre stiffness and suspension design can cause the front and rear tyres
-to develop different slip angles, even within their grip limits (see
-[Understeer and oversteer](understeer.md)). Electronic stability control (ESC) monitors
-the movement of the vehicle as a whole and intervenes when its behaviour becomes unstable.
+However, this is not enough to prevent understeer or oversteer.
 
-While cornering, a car's rear tyres may cross a patch of ice while its front tyres remain
-on dry asphalt. The sudden loss of rear grip can cause the tail to slide outwards, even
-when the driver is neither braking nor accelerating.
+<details><summary>Why ABS and TC are not enough</summary>
+
+Differences in weight distribution, tyre stiffness and suspension design can cause the
+front and rear tyres to develop different slip angles, even within their grip limits
+(see [Understeer and oversteer](understeer.md)).
+
+Furthermore, ABS and TC primarily control longitudinal slip. Even when both systems
+are working correctly, the tyres can still lose sideways grip because neither system
+directly controls lateral slip.
+
+Imagine a car coasting through a bend when its rear tyres encounter a patch of ice:
+
+- ABS does not intervene because there is no excessive braking slip.
+- TC does not intervene because there is no excessive acceleration slip.
+- ESC intervenes because the rear tyres have lost sideways grip and the vehicle is
+  rotating more than expected.
+
+</details>
+
+Electronic stability control (ESC) monitors the movement of the vehicle as a whole
+and intervenes when its actual behaviour deviates significantly from its expected
+response to the driver's steering inputs.
 
 The computer uses the steering angle and estimated road speed to predict how quickly the
 vehicle should rotate in a bend. A yaw-rate sensor measures its actual rotation, while a
