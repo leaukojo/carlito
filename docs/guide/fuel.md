@@ -61,54 +61,9 @@ In many fuel pump assemblies, a small **jet pump** replenishes the reservoir. A 
 
 ## Types of fuel
 
-Petrol and diesel are mixtures of hydrocarbons, traditionally obtained by refining crude oil. The two fuels suit different ways of starting combustion.
+Petrol and diesel are traditionally made by refining crude oil, but they have different properties. Petrol evaporates readily and forms a mixture with air that can be ignited by a spark. Diesel is less volatile and is suited to an engine in which fuel is injected into hot, compressed air and ignites by itself.
 
-| | Petrol | Diesel |
-|---|---|---|
-| Ignition | A spark ignites the mixture of air and fuel. | Fuel is injected into air made hot by compression and ignites without a spark. |
-| Volatility | Evaporates relatively easily. | Evaporates less readily. |
-| Chemical energy per litre | About 31–32 MJ | About 36 MJ |
-| Typical vehicles | Passenger cars, small vans | Heavy trucks, tractors, some cars and vans |
-
-Diesel contains more energy per litre, but fuel consumption also depends on how efficiently the engine converts that energy into work.
-
-### Petrol grades and octane
-
-The numbers 95 and 98 on many European petrol pumps are **Research Octane Numbers (RON)**. In North America, pumps generally show a different rating, the Anti-Knock Index (AKI), which averages two octane tests. The numbers on the two scales cannot be compared directly.
-
-The octane rating measures the fuel's resistance to [knock](engine.md#knock), an abnormal form of combustion that creates intense pressure waves inside the cylinder.
-
-A higher octane rating allows an engine designed for it to use higher compression, more turbocharger boost or earlier ignition timing. It does not mean the fuel contains more energy.
-
-<span class="sources">[US Energy Information Administration: octane in depth](https://www.eia.gov/energyexplained/gasoline/octane-in-depth.php)</span>
-
-<details><summary>Is premium petrol worth buying?</summary>
-
-An engine designed for 95 RON petrol will not necessarily produce more power or use less fuel on 98 RON. It can only benefit if its design and control system can make use of the extra resistance to knock.
-
-Many modern engines have knock sensors that detect the characteristic vibrations. If knock occurs, the computer can delay the spark to reduce the risk, at the cost of some performance or efficiency.
-
-When the manufacturer requires a higher octane grade, use that grade or higher. When it merely recommends premium petrol but permits regular petrol, the possible benefit depends on the engine and driving conditions.
-
-<span class="sources">[AAA: premium fuel research](https://gasprices.aaa.com/premium-fuel-research/)</span>
-
-</details>
-
-### Diesel grades and cetane
-
-In a diesel engine, self-ignition is intentional. The **cetane number** describes how readily diesel fuel ignites under standard test conditions. A higher cetane number generally means a shorter delay between injection and ignition, which can help the engine start and run smoothly. It is not a measure of energy content.
-
-Diesel grades also differ in how well they flow at low temperatures.
-
-<details><summary>Why is there a winter grade of diesel?</summary>
-
-Some of the hydrocarbons in diesel form wax crystals as the fuel cools. The crystals can block the fuel filter before the whole tank appears solid, starving the engine of fuel.
-
-Winter diesel is blended for colder conditions, sometimes with additives that alter the size and shape of the wax crystals so that fuel can still pass through the filter. The grade needed depends on the climate. Fuel bought in a warm region may not be suitable when driving into a much colder one.
-
-<span class="sources">[Ampol: winter diesel](https://www.ampol.com.au/your-vehicle/petrols-and-diesels/winter-diesels)</span>
-
-</details>
+A litre of diesel also contains more chemical energy than a litre of petrol (roughly 36 MJ compared with 31–32 MJ). How far a vehicle travels on a litre depends not only on the fuel, but also on how efficiently the engine turns that energy into work.
 
 <details><summary>What happens if you use the wrong fuel?</summary>
 
@@ -122,27 +77,106 @@ In either case, the driver should not start the engine and should arrange to hav
 
 </details>
 
+### Petrol grades and octane
+
+There are also variations within each fuel type, because engines differ in their design and operating conditions.
+
+Petrol grades differ in their **octane rating**, which measures resistance to [knock](engine.md#knock): the spontaneous ignition of unburned mixture ahead of the flame. Higher compression and higher turbocharger boost increase the risk of knock. A higher-octane fuel allows engineers to use such conditions to improve efficiency or extract more power from an engine of a given size.
+
+A higher octane rating does not mean the fuel contains more energy. An engine can benefit from it only if its design or control system can make use of the greater resistance to knock.
+
+<details><summary>What do 95 and 98 mean?</summary>
+
+The numbers 95 and 98 on many European petrol pumps are **Research Octane Numbers (RON)**, measured using a standardised test engine.
+
+The scale uses two reference fuels: iso-octane, which resists knock well and is assigned a rating of 100, and n-heptane, which knocks readily and is assigned a rating of 0.
+
+Petrol rated 95 RON has the same resistance to knock in this test as a mixture of 95% iso-octane and 5% n-heptane by volume. Petrol rated 98 RON is compared with a 98% iso-octane reference mixture. These are comparisons of behaviour, not descriptions of the actual fuel's composition. Fuels can even have ratings above 100.
+
+North American pumps usually display the **Anti-Knock Index (AKI)**, the average of the Research and Motor Octane Numbers. The two tests use different operating conditions, so a North American pump's number cannot be compared directly with RON.
+
+<span class="sources">[US Energy Information Administration: octane in depth](https://www.eia.gov/energyexplained/gasoline/octane-in-depth.php)</span>
+
+</details>
+
+<details><summary>Is premium petrol worth buying?</summary>
+
+For an engine designed to run on 95 RON, switching to 98 does not change its compression ratio. If it can already operate at its most efficient ignition timing on 95, there may be no benefit.
+
+High-performance petrol engines are more likely to require or recommend higher-octane fuel. For example, the 2024 Volkswagen Golf R specification for New Zealand lists 98 RON as the minimum, not merely a recommendation.
+
+| Manufacturer's fuel specification | Using 95 RON |
+|---|---|
+| 95 minimum | Normal operation; 98 may offer no benefit. |
+| 98 recommended, 95 permitted | May reduce maximum power or efficiency, but is within the engine's intended operating conditions. |
+| 98 minimum | Not approved; the engine's knock protection may be insufficient to prevent damage. |
+
+The minimum and recommended grades depend on the particular engine and market. They are given in the vehicle handbook or near the fuel filler.
+
+<span class="sources">[AAA: premium fuel study](https://www.ace.aaa.com/content/ace-www/en/automotive/advocacy/premium-fuel-study.html) · [Volkswagen NZ: Golf R MY2024 specification](https://www.volkswagen.co.nz/idhub/content/dam/onehub_pkw/importers/nz/pv/spec-sheets/march-2024/Golf%20R%20MY24%20Spec%20Sheet%20-%2010%20Apr.pdf#page=1)</span>
+
+</details>
+
+<details><summary>How does the engine adapt to different petrol grades?</summary>
+
+Most cars do not measure octane directly. A **knock sensor** attached to the engine detects vibrations characteristic of knock. If knock occurs, the engine control unit (ECU) can delay the spark so that less of the mixture burns while the piston is still compressing it. This reduces the risk of knock, but can also reduce power and efficiency. The ECU can gradually advance the spark again when conditions permit. Some turbocharged engines also adjust boost pressure.
+
+The ECU does not have to rediscover the knock limit every time the driver accelerates. With **adaptive knock control**, it can remember timing corrections for different engine speeds and loads and use them before knock occurs again.
+
+Sensors can detect very mild knock, even when the driver hears nothing. Engines designed to operate near the knock limit can tolerate occasional mild events, but strong or sustained knock can cause damage. If 95 RON is permitted by the manufacturer, the control system is intended to accommodate it. Knock control does not make fuel below the required minimum safe.
+
+<span class="sources">[Bosch: knock sensor](https://www.bosch-mobility.com/en/solutions/sensors/knock-sensor/) · [Automotive Control Systems: control of spark timing](https://www.cambridge.org/core/books/abs/automotive-control-systems/control-of-spark-timing/FADD5B3A950850B1B0ED2FA3F0B9ACE5) · [Bosch ME-Motronic: adaptive knock control](https://manualzz.com/doc/31845973/bosch-me-motronic-engine-management-technical-instruction)</span>
+
+</details>
+
+### Diesel grades and cetane
+
+In a diesel engine, spontaneous ignition is intentional. Rather than resisting self-ignition, the fuel needs to ignite reliably soon after it is injected into the hot air.
+
+The **cetane number** measures diesel's ignition quality in a standardised test. A higher number generally means a shorter delay between injection and ignition, which can help the engine start and run smoothly. Like octane, cetane is not a measure of the fuel's energy content.
+
+Diesel grades also differ in how well they flow in cold weather.
+
+<details><summary>Why is there a winter grade of diesel?</summary>
+
+As diesel cools, some of its hydrocarbons form wax crystals. These can accumulate on the fuel filter and block the fuel supply even though most of the fuel in the tank is still liquid.
+
+Winter diesel is blended for colder temperatures. Additives can also change the way the wax crystals grow, helping the fuel pass through the filter. A tank filled in a warm region may therefore cause problems when a truck travels into a much colder one.
+
+<span class="sources">[Infineum: diesel winter operability](https://www.infineuminsight.com/en-gb/articles/winter-operability/)</span>
+
+</details>
+
 ### Alternative fuels
 
-Not all engine fuels come directly from crude oil. Some can be blended with conventional fuel, while others require a different fuel system or a specially designed engine.
+Petrol and diesel are not the only fuels that can power a combustion engine. Some alternatives can be mixed with conventional fuel; others require different fuel storage, injection equipment or engine designs.
 
-| Fuel | What makes it different |
+**Biofuels** are made from biological material rather than fossil crude oil. Ethanol can be mixed with petrol, and biodiesel can be mixed with conventional diesel. The permitted blend depends on the vehicle.
+
+<details><summary>What do E5, E10, E85, B7 and HVO mean?</summary>
+
+| Label | Meaning |
 |---|---|
-| Ethanol blends | Ethanol is an alcohol that can be produced by fermenting plant material. E5 and E10 contain up to 5% and 10% ethanol by volume. E85 is a much higher-ethanol blend intended for compatible flex-fuel vehicles; its actual composition can vary with the season. Ethanol has a high octane rating but contains less energy per litre than petrol. |
-| Biodiesel (FAME) | Made by chemically processing oils and fats, including used cooking oil. B7 contains up to 7% biodiesel; B20 contains about 20%. Higher blends require suitable engines and fuel systems. |
-| Renewable diesel (HVO) | Also made from oils and fats, but hydrogen is used to turn them into hydrocarbons similar to those in conventional diesel. Unlike FAME, it can often replace diesel without modifications if the vehicle manufacturer approves the fuel. |
-| LPG (liquefied petroleum gas) | Mainly propane and butane, stored as a liquid under pressure. It can power a spark-ignition engine with suitable fuel storage and delivery equipment. Some cars can switch between LPG and petrol. |
-| CNG (compressed natural gas) | Mainly methane, stored as a gas at high pressure. It requires strong tanks and appropriate fuel metering equipment. It is used in some cars, buses and trucks. |
+| E5 / E10 | Petrol containing up to 5% / 10% ethanol by volume. |
+| E85 | A high-ethanol petrol blend for compatible flex-fuel vehicles. Its ethanol content can vary with the season. |
+| B7 / B20 | Diesel blended with up to 7% / nominally 20% biodiesel (FAME), made by chemically processing oils or fats. |
+| HVO | Hydrotreated vegetable oil, a renewable diesel made by converting oils or fats into hydrocarbons. It is chemically closer to conventional diesel than FAME and can be used in many diesel engines when approved by the manufacturer. |
 
-The octane rating and ethanol content of petrol are separate properties. For example, a pump may be labelled both 95 RON and E10. Always check which fuels and blends the vehicle is designed to accept.
+Ethanol has a high octane rating but contains less energy per litre than petrol. A vehicle running on a high-ethanol blend may therefore need more litres to travel the same distance. The ethanol content and octane rating are separate properties: a petrol pump can be labelled both E10 and 95 RON.
 
-<span class="sources">[US Department of Energy: fuel properties](https://afdc.energy.gov/fuels/properties) · [Fuel blends](https://afdc.energy.gov/fuels/blends) · [Biodiesel](https://afdc.energy.gov/fuels/biodiesel-basics) · [Renewable diesel](https://afdc.energy.gov/fuels/renewable-diesel)</span>
+<span class="sources">[US Department of Energy: fuel blends](https://afdc.energy.gov/fuels/blends) · [Fuel properties](https://afdc.energy.gov/fuels/properties) · [Renewable diesel](https://afdc.energy.gov/fuels/renewable-diesel)</span>
 
-**Synthetic fuels** are manufactured from other substances rather than simply separated from crude oil. One approach combines hydrogen with captured carbon dioxide to make hydrocarbons; the resulting e-fuel can be formulated to meet an existing petrol or diesel specification. Producing it requires energy, and burning it still releases carbon dioxide. Its overall environmental impact depends on how it is made.
+</details>
 
-**Hydrogen** can also be burned in an engine designed for it, or supplied to a fuel cell that generates electricity for an [electric motor](electric-and-hybrid.md#electric-vehicles). The latter is an electric vehicle carrying its energy in hydrogen rather than relying solely on a large battery. Both approaches require specialised hydrogen storage.
+Other fuels change how energy is stored on the vehicle:
 
-<span class="sources">[US Department of Energy: alternative fuels](https://afdc.energy.gov/fuels) · [International Energy Agency: low-emissions fuels](https://www.iea.org/reports/global-hydrogen-review-2026/executive-summary)</span>
+- **LPG (liquefied petroleum gas):** mainly propane and butane, stored as a liquid under pressure. Some cars can switch between petrol and LPG.
+- **CNG (compressed natural gas):** mainly methane, stored as a gas under high pressure and used in some cars, buses and trucks.
+- **Hydrogen:** can be burned in a specially designed combustion engine, or used in a fuel cell to generate electricity for an [electric motor](electric-and-hybrid.md#electric-vehicles). Both approaches need specialised hydrogen storage.
+
+It is also possible to manufacture **synthetic fuels** with properties similar to conventional petrol or diesel. For example, some e-fuels are made by combining hydrogen and captured carbon dioxide using energy. They can be designed to suit existing engines; burning them still releases carbon dioxide, and their overall environmental impact depends on how they are produced.
+
+<span class="sources">[US Department of Energy: alternative fuels](https://afdc.energy.gov/fuels) · [Fuel properties](https://afdc.energy.gov/fuels/properties)</span>
 
 ## How much is burned
 
