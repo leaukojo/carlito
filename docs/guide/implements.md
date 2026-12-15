@@ -1,5 +1,3 @@
-[AI-GENERATED CONTENT AWAITING HUMAN REVIEW]
-
 # Implements and the PTO
 
 <p class="lead">This page explains how tractors attach, carry and power agricultural machinery,
@@ -575,6 +573,8 @@ engine load through the vehicle physics. The power required by PTO-driven
 implements is modelled separately as a load on the engine when the PTO
 is engaged.
 
+<details><summary>Model and parameters</summary>
+
 The plough's draft model uses a quadratic speed term up to 10 km/h; the
 harrow uses an estimated linear speed relationship up to 9 km/h. The speed
 contributions are held constant beyond those ranges. The plough's maximum
@@ -585,10 +585,9 @@ The hand throttle's PTO preset requests about 2,043 engine rpm for either
 PTO gear. The shaft speed follows engine speed and the selected ratio.
 The hydraulic remote operates the spreader gate or farm trailer's tipping
 body. The simulation disables the commanded flow when the engine is not
-running; it does not model oil pressure or individual valves.
+running.
 
-The implement bus reports the connected implement's device class. Carlito
-does not simulate a Universal Terminal, automatic section control or TIM.
+The implement bus reports the connected implement's device class.
 
 The model's parameters and their definitions are listed in
 [How the simulation works](simulation.md#implements-and-the-pto):
@@ -606,7 +605,9 @@ The model's parameters and their definitions are listed in
 - **Per level**:
   - [Soil](simulation.md#soil)
 
-<details><summary>Simplification list</summary>
+</details>
+
+<details><summary>Simulation limitations</summary>
 
 - **No draft control:** the simulated hitch follows the requested position, rather than
   adjusting it automatically in response to draft.
@@ -625,7 +626,9 @@ The model's parameters and their definitions are listed in
 - **Simplified ground following:** the drawn implement can rise over uneven ground, but this
   visual movement does not change the calculated weight support or working depth.
 - **Simplified PTO and hydraulics:** PTO load is represented as crankshaft torque; the remote
-  controls a modelled movement rather than a complete hydraulic circuit.
+  controls a modelled movement rather than a complete hydraulic circuit. Oil pressure and
+  individual valves are not modelled.
+- **Limited ISOBUS functionality:** no Universal Terminal, automatic section control or TIM.
 <!-- docs/tractor.md: "Not modelled: draft control (the Ferguson hitch), a spreader that empties, ... front ballast as an attachment"; CLAUDE.md non-goals: crop growth, yield -->
 
 </details>
