@@ -249,20 +249,33 @@ the vehicle's actual movement.
 
 ### Corrective braking
 
-Braking a wheel on one side of a vehicle creates a force that acts away from its centre.
-Like a rower who drags one oar in the water, the vehicle tends to rotate towards the
-braked side. ESC uses this effect to create a corrective turning moment.
+ESC can help the vehicle turn more or less by creating a **corrective turning moment**
+(also called a yaw moment). Braking a wheel on one side creates a force away from the
+vehicle's centre. Like a rower who drags one oar in the water, the vehicle tends to
+rotate towards the braked side.
 
 ![Two cars in a left bend. The outer front brake creates a clockwise corrective moment against oversteer; the inner rear brake creates an anticlockwise corrective moment against understeer.](img/esc.svg "Typical corrective braking during oversteer and understeer.")
 
-- During [oversteer](understeer.md), the tail swings out and the vehicle rotates too much.
-  ESC may brake the outer front wheel to oppose that rotation.
-- During understeer, the vehicle runs wide and rotates too little. ESC may brake the inner
-  rear wheel to help rotate it into the bend.
+- During [oversteer](understeer.md), the vehicle rotates too much. In a left bend,
+  ESC may brake the right front wheel to oppose that rotation.
+- During understeer, the vehicle rotates too little. In a left bend, ESC may brake
+  the left rear wheel to help rotate it into the bend.
 
-These are typical strategies, not fixed rules: the controller chooses the wheels and
-brake pressures according to the situation and available grip. It can also reduce drive
-torque to leave more of the tyres' available grip for cornering.
+Why choose the front wheel in one case and the rear wheel in the other? Remember
+that tyres [share their grip between braking and turning](slip.md#sharing-grip-between-braking-and-turning).
+If the rear tyres are already struggling for sideways grip during oversteer, braking
+a front wheel avoids asking even more of the rear tyres. During understeer, braking
+a rear wheel avoids consuming the front tyres' remaining grip for cornering.
+
+These are typical strategies, not fixed rules. The other wheel on the same side
+can also contribute to the desired turning moment, depending on its steering angle
+and available grip. The computer can brake several wheels at once and adjust their
+pressures independently.
+
+ESC can also ask the engine or motor to reduce driving torque. When the driver is
+accelerating, this leaves more of the driven tyres' grip available for cornering.
+Braking can additionally reduce vehicle speed, reducing the sideways force needed
+to follow the bend.
 
 Unlike basic ABS, ESC can build brake pressure even when the driver is not pressing the
 brake pedal. In a hydraulic system, a pump or other pressure source supplies the pressure
@@ -281,7 +294,33 @@ grip and weight transfer also influence the turning moment.
 
 </div>
 
-<span class="sources">[Bosch on electronic stability control](https://www.bosch-mobility.com/en/solutions/braking-systems/electronic-stability-program/)</span>
+<span class="sources">[Bosch on electronic stability control](https://www.bosch-mobility.com/en/solutions/braking-systems/electronic-stability-program/) · [Toyota on vehicle stability control](https://jdmfsm.info/Auto/Japan/Toyota/Corolla/E170%20Corolla%20Auris%20%282012-2019%29/2012-2018%20Corolla%20Auris%20NRE180%20ZRE181%20NDE180%20Service%20Manual%20General%20%28N00015%29/N00015/manual/ncf/contents/NM100000000407C.html) · [Brake force allocation example](https://patents.google.com/patent/US6122584A/en)</span>
+
+<details><summary>Beyond braking: torque vectoring and active steering</summary>
+
+Braking the left wheels and applying more driving torque to the right wheels can
+both create a turning moment towards the left. Conventional ESC uses the brakes
+because it can control them individually, whereas an ordinary engine and open
+differential cannot independently increase the driving torque at one wheel.
+
+**Active torque vectoring** uses additional drivetrain hardware, such as an actively
+controlled differential or independently controlled electric motors, to vary the
+driving torque between wheels. For example, supplying more driving torque to the
+outer rear wheel during a left bend can help counter understeer. Unlike selective
+friction braking, redistributing driving torque can create a turning moment without
+necessarily slowing the vehicle down.
+
+**Active steering** can also help stabilise a vehicle by adjusting the actual front
+or rear wheel angles. For example, an active front steering system can add a small
+countersteering correction during oversteer.
+
+These systems can work alongside ESC, but require hardware beyond conventional
+brake-based stability control. All of them still depend on the grip available at
+the tyres.
+
+<span class="sources">[Review of torque vectoring control](https://www.mdpi.com/2075-1702/12/3/160) · [BMW on active torque distribution](https://newsroom.bmwgroup.com/americas/the-first-ever-bmw-x6-sports-activity-coupe--introducing-the-all-new-bmw-x6-xdrive35i-and-x6-xdrive50i/) · [BMW on active steering](https://www.press.bmwgroup.com/usa/article/detail/T0015266EN_US/a-revolution-in-driving-pleasure-bmw-reinvents-steering?language=en_US)</span>
+
+</details>
 
 ### How do the three work together?
 
