@@ -8,7 +8,7 @@ and when parked.</p>
 <div class="badges" role="group" aria-label="Vehicle families">
 <span class="badge yes" title="Hill-start assist, auto hold, parking brake and parking pawl">Car</span>
 <span class="badge yes" title="Hill-start assist and spring parking brakes">Truck</span>
-<span class="badge yes" title="Hill hold on some powershifts; active standstill on some CVTs">Tractor</span>
+<span class="badge yes" title="Active standstill on some CVTs; parking brakes">Tractor</span>
 </div>
 
 At a red light, the driver can hold the car still by pressing the brake pedal.
@@ -90,33 +90,46 @@ the electric parking brake after a prolonged stop or when the engine is switched
 
 <span class="sources">[Mazda on AUTOHOLD](https://www.mazdausa.com/static/manuals/2023/cx-5/contents/05050700.html?hw=hold&kw=hold)</span>
 
-### The tractor's hill hold
-
-Some [powershift](gearbox-kinds.md#the-powershift) tractors, such as the Valtra N
-and T Series, can hold themselves on a slope without the operator pressing
-the brake or clutch pedal.
-
-<span class="sources">[Valtra on HillHold](https://www.valtra.com/blog/technology/what-exactly-is-the-powershift-revolution.html)</span>
-
 ### Active standstill on a CVT tractor
 
-A tractor with a [power-split CVT](gearbox-kinds.md#the-tractors-power-split-cvt)
-can use the transmission itself to remain stationary. The mechanical and
-hydraulic paths turn at speeds that cancel each other at the output, while
-the engine continues to run. This is called **active standstill**.
+Some tractors equipped with a [power-split CVT](gearbox-kinds.md#the-tractors-power-split-cvt)
+can hold themselves stationary without applying the brakes. By adjusting the speed of the
+hydraulic motor, the transmission makes the two inputs to the planetary gearset rotate in
+opposite directions at speeds that cancel each other out. The output shaft remains
+stationary while the engine continues to run.
+
+This is called **active standstill**. Since the transmission can continuously adjust the
+tractor's speed down to zero, the operator can stop, remain stationary and move away
+without having to coordinate the brakes with the transmission.
+
+This is particularly useful in agriculture, where tractors frequently work on slopes,
+pull heavy trailers or implements, and perform tasks such as front-loader work that
+require repeated stops and changes of direction. Active standstill allows the operator
+to concentrate on manoeuvring and operating the implement while the transmission
+prevents unwanted rollback.
 
 <span class="sources">[Fendt on active stop control](https://www.fendt.com/uk/agricultural-machinery/tractors/fendt-200-vario)</span>
 
-<details><summary>Does active standstill consume fuel?</summary>
+<details><summary>Where does the engine's power go during active standstill?</summary>
 
-A stationary wheel transmits torque but no mechanical
-[power](mechanical-basics.md#power-from-a-turning-shaft).
-Inside the CVT, however, components are still turning and oil leaks through
-small internal clearances in the hydraulic circuit. The engine supplies the
-energy needed to overcome these losses. Holding a heavier load can increase
-hydraulic pressure and therefore the energy lost as heat.
+In the planetary gearset arrangement described in the gearbox chapter, the mechanical
+branch drives the gearset while the hydraulic branch resists its rotation. This is somewhat
+similar to driving through one gearbox while applying engine braking through another.
 
-<span class="sources">[Power losses in a tractor's hydrostatic transmission](https://www.mdpi.com/2077-0472/15/22/2325)</span>
+However, rather than dissipating the absorbed energy as heat, the hydraulic motor acts
+as a pump and returns energy to the input shaft through the hydraulic circuit.
+This is called **power recirculation**.
+
+As the tractor moves faster within this gear range, less power circulates internally.
+Eventually, the hydraulic shaft can reverse its direction, allowing both branches to
+deliver power to the wheels.
+
+This recirculation is not perfectly efficient: friction and hydraulic losses generate
+heat and increase fuel consumption. For longer stops, applying the parking brake
+avoids these transmission losses.
+
+<span class="sources">[Power flow and recirculation in a hydromechanical tractor transmission](https://www.mdpi.com/2071-1050/15/14/10809) ·
+[Power losses in a tractor's hydrostatic transmission](https://www.mdpi.com/2077-0472/15/22/2325)</span>
 
 </details>
 
