@@ -56,7 +56,6 @@
     <path d="M280 108H322 M313 101L322 108L313 115" fill="none" stroke="var(--pi-slip)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="367" y="170">Dry road</text>
-  <text x="210" y="199" font-size="13">Dashed outline: previous position</text>
 </g>
 <g transform="translate(0 202)" font-family="system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="var(--pi-ink)">
   <text x="210" y="23">Front wheels (side views)</text>
