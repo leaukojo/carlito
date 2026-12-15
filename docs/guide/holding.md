@@ -15,6 +15,8 @@ At a red light, the driver can hold the car still by pressing the brake pedal.
 Some cars can do this automatically. When parking, the vehicle must remain
 stationary even after the engine has been switched off.
 
+<span id="how-hard-the-slope-pulls"></span><span id="the-tyre-holds-first"></span>
+
 ## Holding a vehicle on a slope
 
 A car parked on an icy hill can slide downhill even with all four wheels locked.
@@ -52,6 +54,8 @@ can reduce the coefficient as the load increases. The widget illustrates this ef
 
 </details>
 
+<span id="rolling-back-on-a-hill-start"></span>
+
 ## Temporary stops
 
 ### Hill-start assist
@@ -70,8 +74,8 @@ same hydraulic valves as [ABS](driver-aids.md#how-abs-works).
 ### Auto hold
 
 Unlike hill-start assist, **auto hold** is designed to hold the vehicle throughout
-a temporary stop, even on level ground. In an automatic car, this allows the
-driver to wait at a red light in D without keeping a foot on the brake.
+a temporary stop, even on level ground. It also prevents an automatic car
+from [creeping](coupling.md#creep) while in D.
 
 The function is usually enabled with a button. It releases the brakes when
 the driver moves off. Some systems transfer the hold to the electric parking
@@ -137,8 +141,8 @@ As explained in the [open differential](differentials.md#the-open-differential)
 section, the two driven wheels can turn in opposite directions even when the
 differential's carrier is locked.
 
-If one front tyre is on ice, the other can roll downhill while the icy tyre
-slides and turns backwards. The parking pawl remains engaged.
+If one front tyre is on ice and the slope is steep enough, the other can
+roll downhill while the icy tyre slides and turns backwards. The parking pawl remains engaged.
 
 ![Two driven wheels viewed from the same side. The tyre on dry road rolls downhill while the tyre on ice slides and rotates in the opposite direction.](img/park-on-ice.svg "The pawl stays engaged even as the car moves downhill.")
 
