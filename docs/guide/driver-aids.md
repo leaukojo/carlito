@@ -87,44 +87,37 @@ freeing space in the accumulator so that pressure can be reduced again during su
 ABS cycles. The rapid operation of the valves and pump can cause the brake pedal to
 vibrate during ABS operation.
 
-The illustration shows one wheel's simplified brake circuit. The green dashed arrows
-show the return path when the pump runs. The pump can operate during any of the three
-valve states.
-
 <span class="sources">[Honda Fit service manual: ABS modulator operation](https://www.jdmfsm.info/Auto/Japan/Honda/Fit/GD%20Fit%20Jazz%20%282002-2005%29/2002%20Jazz%20Fit%20GD%20Service%20Manual/site/d/saa2e06d10600000000caat10.html)</span>
 
 </details>
 
-### Why did drivers learn to pump the brakes?
+<details><summary>Before ABS: pumping the brakes</summary>
 
-Before ABS, drivers were often taught to press and release the brake pedal repeatedly in a
-skid. Each release gave locked wheels a chance to roll again, so the driver could steer.
-The drawback was that lifting off eased all four brakes, even on wheels that still had grip.
+Before ABS, drivers were taught a technique called cadence braking: repeatedly pressing
+and releasing the brake pedal to prevent sustained wheel lock-up and regain steering control.
 
-**In an emergency stop with four-wheel ABS, press hard and hold the brake pedal down.** Steer
-where you want to go. ABS adjusts the pressure at individual brakes; pumping the pedal
-interrupts this regulation. The pedal may vibrate as the system operates.
+This can be considered the manual predecessor to ABS. However, releasing the pedal reduces
+braking pressure at all four wheels, including those that still have grip. ABS can regulate
+each wheel independently and much faster than a human driver.
+
+With modern four-wheel ABS, the driver should instead press the brake pedal firmly and
+keep it pressed during an emergency stop.
 
 <span class="sources">[Pennsylvania driver's manual: emergencies](https://www.pa.gov/agencies/dmv/driver-services/pennsylvania-drivers-manual/online-drivers-manual/special-circumstances-and-emergencies)</span>
+
+</details>
 
 ### How far does the car travel?
 
 On most paved surfaces, regulating wheel slip during hard braking also shortens the stopping
-distance compared with sliding on locked wheels. The following example compares two identical
-cars braking from the same speed. One has ideal ABS; the other has all four wheels locked.
-Change the road surface or initial speed to compare the results.
+distance compared with sliding on locked wheels. Here, two identical cars brake from the
+same speed: one uses ideal ABS, while the other slides with all four wheels locked.
 
 <div class="widget" data-widget="abs-stop"></div>
 
-<div class="widget-limits" hidden>
-
-This example uses the 1,150 kg sedan on level ground. Ideal ABS holds the tyres at peak grip.
-Locked tyres slide at 80% of that peak on [Carlito's grip curve](slip.md#the-grip-curve).
-Wet grip is modelled as 75% of dry grip. These ratios are model assumptions, not universal
-measurements. Reaction time, air drag, rolling resistance and limits on brake force are
-omitted. A skilled driver without ABS may avoid locking the wheels.
-
-</div>
+In this example, the sliding tyres produce 80% of the peak braking force on
+[Carlito's grip curve](slip.md#the-grip-curve), and wet asphalt provides 75% of the grip
+of dry asphalt. Distances are measured from the start of braking, excluding reaction time.
 
 <details><summary>Braking on gravel and deep snow</summary>
 
