@@ -517,8 +517,13 @@ Heavy trucks often supplement ordinary engine braking with additional systems:
 
 - **Exhaust brake:** a valve restricts the flow of exhaust gases, making the engine
   work harder to push them out. This increases the engine's resistance to rotation.
+- **Compression-release brake:** the engine compresses air in its cylinders, then
+  releases it before it can push the pistons back down.
 - **Retarder:** a device that resists the rotation of the driveline directly, without
   applying the wheel brakes. It can provide sustained braking on long descents.
+
+Although particularly valuable on long descents, these systems are also used during
+ordinary deceleration to reduce wear on the wheel brakes and extend their service life.
 
 <span class="sources">[Bendix on air disc heat management](https://www.bendix.com/media/en/2025/releases/bendix-tech-tips-getting-the-most-from-your-air-disc-brakes.pdf) ·
 [California Commercial Driver Handbook, §5.4.6](https://www.dmv.ca.gov/portal/file/california-commercial-driver-handbook-pdf/#page=112)</span>
@@ -547,7 +552,55 @@ through the driven wheels, not directly on the trailer's wheels.
 
 <span class="sources">[Driventic's retarder cutaway and operation](https://www.driventic.com/products/truck/retarder)</span>
 
-<span class="sources">[Driventic on retarder torque](https://www.driventic.com/products/truck/retarder)</span>
+<details><summary>Electromagnetic retarders</summary>
+
+Instead of circulating oil, an electromagnetic retarder uses electrically powered coils
+to create a magnetic field around metal discs that rotate with the driveline. As the discs
+move through the field, electrical currents called eddy currents are induced within them.
+These currents create a magnetic effect that opposes the rotation of the discs, slowing
+the vehicle without physical contact between the rotating and stationary parts.
+
+The braking energy becomes heat in the metal discs, which are cooled by air. Unlike an
+oil retarder, this design does not need to transfer that heat to the engine's cooling
+system, but it requires an electrical supply to create the magnetic field and space
+to dissipate the heat. Electromagnetic retarders are used on buses and trucks, including
+vehicles that make frequent stops.
+
+<span class="sources">[Telma on the operating principle](https://www.telma.com/produits/fonctionnement) ·
+[Telma on goods transport applications](https://www.telma.com/applications/transport-de-marchandises)</span>
+
+</details>
+
+## Exhaust and compression-release brakes
+
+Unlike a driveline retarder, these two devices increase the braking effect of the
+diesel engine itself. The wheels turn the engine through the transmission while
+fuel injection is cut.
+
+An **exhaust brake** uses a valve in the exhaust system to restrict the passage
+of exhaust gases. The pistons must work harder to push air out of the cylinders,
+so the engine absorbs more energy from the moving vehicle. Exhaust brakes are
+relatively simple and are used on many light- and medium-duty trucks as well as
+heavier vehicles.
+
+A **compression-release brake**, often called a Jake brake after the Jacobs brand,
+changes the operation of the engine's exhaust valves. Normally, when a piston
+compresses air in a cylinder, much of that energy is returned as the compressed
+air expands and pushes the piston back down. With the brake activated, the exhaust
+valve opens near the end of compression, letting the compressed air escape before
+it can return its energy to the piston.
+
+The engine effectively becomes an air compressor driven by the vehicle's wheels.
+Compression-release brakes can provide considerable braking power and are widely
+used on heavy-duty diesel trucks. They require changes to the operation of the
+valves, whereas a conventional exhaust brake works by restricting exhaust flow.
+
+Both types generally provide stronger braking at higher engine speeds. Selecting
+a lower gear can therefore increase their braking effect without increasing the
+vehicle's road speed.
+
+<span class="sources">[Pacbrake on exhaust brake operation](https://pacbrakeoem.com/products/brakes/fixed-orifice-exhaust-brakes/operation/) ·
+[Cummins on compression-release engine brakes](https://www.cummins.com/en-eu/components/engine-braking-valvetrain/compression-release-engine-brake)</span>
 
 ## Regenerative braking
 
