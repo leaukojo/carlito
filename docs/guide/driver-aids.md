@@ -42,10 +42,20 @@ As explained in [Tyres and grip](tyres.md#the-coefficient-of-friction), the tyre
 hard a car can brake. Most cars have brakes powerful enough to lock the wheels even on
 dry asphalt. On ice, even gentle braking can lock a wheel.
 
-ABS (anti-lock braking system) briefly reduces brake pressure when a wheel is about to
-lock, even if the driver keeps pressing the pedal. This helps the driver stay in control
-of the car and make better use of the available grip. During normal braking, ABS does
-not intervene.
+Pressing the brake pedal harder makes the brakes squeeze the discs harder, but does not
+necessarily make the car slow down faster. Maximum braking performance is usually
+achieved at the tyres' grip limit, not at the brakes' maximum capacity.
+
+Look again at the [grip curve](slip.md#the-grip-curve): beyond the peak, the tyre starts
+sliding and loses grip. It may seem counterintuitive, but easing off the brake allows
+the wheel to turn again, bringing the tyre back towards its peak grip and restoring
+its ability to steer.
+
+![The grip curve from the slip chapter, with ABS keeping braking slip near the peak and a fully locked wheel without ABS at 80% of peak braking force.](img/abs-grip-curve.svg "Hard braking beyond the tyre's grip limit.")
+
+ABS (anti-lock braking system) does this automatically by briefly reducing brake
+pressure when a wheel is about to lock, even if the driver keeps pressing the pedal.
+During normal braking, ABS does not intervene.
 
 ### Steering and stability
 
@@ -60,10 +70,9 @@ The tyres must still [share their grip between braking and turning](slip.md#shar
 
 ### Braking distance
 
-As shown by the [grip curve](slip.md#the-grip-curve), a locked tyre usually brakes
-less effectively than one near its peak grip. In our example, it produces only 80%
-of the maximum braking force. From 90 km/h, this means about 38 metres with all four
-wheels locked instead of 30 metres with ideal ABS on dry asphalt.
+In the example above, a locked tyre produces only 80% of the maximum braking force.
+From 90 km/h on dry asphalt, this means about 38 metres with all four wheels locked
+instead of 30 metres with ideal ABS.
 
 Remember that [brakes turn movement into heat](brakes.md#brakes-turn-movement-into-heat).
 When a wheel locks, its brake disc stops rotating and the heat is generated instead

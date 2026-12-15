@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 290" width="420" height="290" role="img" aria-labelledby="heading description">
+<title id="heading">ABS and the grip curve</title>
+<desc id="description">For hard braking beyond available grip, ABS regulates wheel slip near the peak of the example grip curve, while a wheel that locks without ABS reaches 100 percent slip and produces only 80 percent of peak braking force. Braking without ABS does not necessarily lock a wheel.</desc>
+<!-- Same piecewise-linear example as grip-curve.svg: (0,0), (0.12,1), (0.4,0.9), (1,0.8).
+     Plot: x = 56 + 344*slip, y = 230 - 170*grip. -->
+<style>
+.gc-t{font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-ink,#1c1c1f)}
+.gc-s{font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-muted,#6b6b75)}
+.gc-axis{stroke:var(--fig-ink,#1c1c1f);stroke-width:1.5;fill:none}
+.gc-grid{stroke:var(--fig-grid,#e3e0d8);stroke-width:1;fill:none}
+.gc-curve{stroke:var(--fig-blue,#1d5ca8);stroke-width:2.8;fill:none;stroke-linejoin:round}
+.gc-band{fill:var(--fig-green,#2e7d32);opacity:.1}
+.gc-abs{stroke:var(--fig-green,#2e7d32);fill:none}
+.gc-lock{stroke:var(--fig-red,#b3261e);fill:none}
+.gc-abs-t{font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-green,#2e7d32)}
+.gc-lock-t{font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-red,#b3261e)}
+.gc-dot{fill:var(--fig-red,#b3261e)}
+@media(prefers-color-scheme:dark){
+.gc-t{fill:var(--fig-ink,#e9e7e2)}.gc-s{fill:var(--fig-muted,#a6a6b0)}
+.gc-axis{stroke:var(--fig-ink,#e9e7e2)}.gc-grid{stroke:var(--fig-grid,#30323a)}
+.gc-curve{stroke:var(--fig-blue,#8ab6ff)}
+.gc-band,.gc-abs-t{fill:var(--fig-green,#7cc884)}.gc-abs{stroke:var(--fig-green,#7cc884)}
+.gc-lock{stroke:var(--fig-red,#f08a80)}.gc-lock-t,.gc-dot{fill:var(--fig-red,#f08a80)}
+}
+</style>
+<text class="gc-t" x="56" y="18">Braking force at the tyre</text>
+<text class="gc-s" x="56" y="35">(% of maximum)</text>
+<rect class="gc-band" x="94" y="60" width="21" height="170"/>
+<path class="gc-grid" d="M56 60H400 M56 94H400 M56 145H400 M97.28 60V230 M193.6 60V230 M400 60V230"/>
+<path class="gc-axis" d="M56 52V230H405"/>
+<polyline class="gc-curve" points="56,230 97.28,60 193.6,77 400,94"/>
+<polyline class="gc-abs" points="94,73.51 97.28,60 115,63.13" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="gc-abs" d="M112 63L145 38H153" stroke-width="1.4"/>
+<text class="gc-abs-t" x="158" y="40">With ABS</text>
+<text class="gc-s" x="158" y="55">Near peak grip</text>
+<circle class="gc-dot" cx="400" cy="94" r="5.5"/>
+<path class="gc-lock" d="M400 101V130H390" stroke-width="1.4"/>
+<text class="gc-lock-t" x="385" y="129" text-anchor="end">Without ABS</text>
+<text class="gc-s" x="385" y="145" text-anchor="end">If the wheel locks</text>
+<text class="gc-s" x="49" y="64" text-anchor="end">100%</text>
+<text class="gc-s" x="49" y="98" text-anchor="end">80%</text>
+<text class="gc-s" x="49" y="149" text-anchor="end">50%</text>
+<text class="gc-s" x="49" y="234" text-anchor="end">0%</text>
+<text class="gc-s" x="56" y="248" text-anchor="middle">0%</text>
+<text class="gc-s" x="97.28" y="248" text-anchor="middle">12%</text>
+<text class="gc-s" x="193.6" y="248" text-anchor="middle">40%</text>
+<text class="gc-s" x="400" y="248" text-anchor="end">100%</text>
+<text class="gc-s" x="400" y="264" text-anchor="end">Locked</text>
+<text class="gc-t" x="228" y="278" text-anchor="middle">Braking slip</text>
+</svg>
