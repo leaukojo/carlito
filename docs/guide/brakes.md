@@ -543,6 +543,11 @@ oil outwards, the stator redirects it back, and the rotor has to accelerate it a
 This circulation resists rotation and turns mechanical energy into heat. The truck's
 cooling system carries that heat away.
 
+A hydrodynamic retarder works much like a [fluid coupling](coupling.md#fluid-coupling)
+whose output turbine is held stationary. Instead of transmitting mechanical power to
+another shaft, it converts that power into heat. Its blades and cooling system are
+specifically designed for sustained braking.
+
 ![In a cutaway of an oil retarder, the rotor on the driveline faces the stator fixed to the housing. Oil flows out through the rotor and back through the stator. The truck's cooling system removes heat from the oil.](img/oil-retarder.svg "Oil circulates between the rotating and fixed blades.")
 
 The retarder is useful for maintaining speed on a long descent without constantly
