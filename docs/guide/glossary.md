@@ -591,6 +591,9 @@ lower gear at once for more pull.
 The steel pin under the front of a semi-trailer that locks into the tractor unit's
 [fifth wheel](#fifth-wheel).
 
+### Knock
+Abnormal combustion in a petrol engine caused by spontaneous ignition of the remaining air–fuel mixture ahead of the advancing flame. It produces pressure waves that can damage the engine. See [Knock](engine.md#knock).
+
 ## L
 
 ### Lateral acceleration

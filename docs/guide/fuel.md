@@ -81,9 +81,9 @@ Diesel contains more energy per litre, but fuel consumption also depends on how 
 
 The numbers 95 and 98 on many European petrol pumps are **Research Octane Numbers (RON)**. In North America, pumps generally show a different rating, the Anti-Knock Index (AKI), which averages two octane tests. The numbers on the two scales cannot be compared directly.
 
-In a petrol engine, the spark starts a flame which spreads through the compressed air–fuel mixture. As the flame advances, it raises the pressure and temperature of the mixture that has not yet burned. If this remaining mixture ignites by itself too early, it creates sharp pressure waves inside the cylinder. This is called **knock**. Severe or prolonged knock can damage the engine.
+The octane rating measures the fuel's resistance to [knock](engine.md#knock), an abnormal form of combustion that creates intense pressure waves inside the cylinder.
 
-A higher octane rating means the fuel resists this unwanted self-ignition better. It allows an engine designed for it to use higher compression, more turbocharger boost or earlier ignition timing. It does not mean the fuel contains more energy.
+A higher octane rating allows an engine designed for it to use higher compression, more turbocharger boost or earlier ignition timing. It does not mean the fuel contains more energy.
 
 <span class="sources">[US Energy Information Administration: octane in depth](https://www.eia.gov/energyexplained/gasoline/octane-in-depth.php)</span>
 
