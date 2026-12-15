@@ -191,6 +191,11 @@ the wheel on ice slides and rotates in the opposite direction. The two wheels
 rotate at equal speeds in opposite directions, so the transmission's output
 shaft remains stationary and the parking pawl remains engaged.
 
+This is the same [limitation of the open differential](differentials.md#torque-at-the-wheels)
+that can prevent a vehicle from accelerating when one driven wheel is on ice.
+In one case, the lack of grip prevents the vehicle from moving; in the other,
+it prevents the vehicle from staying still.
+
 ![Top view of a car moving downhill with one front tyre on ice, followed by side views showing the two front wheels rotating in opposite directions.](img/park-on-ice.svg "The pawl stays engaged even as the car moves downhill.")
 
 </details>
