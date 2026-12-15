@@ -2,7 +2,7 @@
 
 # ABS, traction and stability control
 
-<p class="lead">Anti-lock braking, traction control and electronic stability control regulate the forces at the tyres to help the driver accelerate, brake and steer without losing control.</p>
+<p class="lead">This page explains how ABS, traction control and stability control work.</p>
 
 <div class="badges" role="group" aria-label="Vehicle families in Carlito">
 <span class="badge yes" title="In Carlito: ABS, traction and stability control on road cars and vans; one racing car has only traction control, the other none">Car</span>
@@ -66,17 +66,23 @@ fluid (see [Brakes](brakes.md)).
 
 <details><summary>Inside the ABS hydraulic modulator</summary>
 
-In a typical hydraulic ABS, each controlled brake circuit has an inlet valve and an outlet
-valve. During ordinary braking the inlet is open and the outlet closed, allowing the master
-cylinder to pressurise the brake.
+The ABS computer controls two electrically operated valves for each independently
+controlled wheel brake. An **inlet valve** allows pressurised brake fluid from the master
+cylinder to reach the brake. An **outlet valve** allows fluid to leave the brake circuit
+and enter a small temporary storage chamber called an accumulator.
 
-- **Hold pressure:** close the inlet valve while the outlet remains closed.
-- **Reduce pressure:** open the outlet valve so some fluid leaves the brake circuit and enters a low-pressure accumulator.
-- **Increase pressure:** close the outlet and reopen the inlet.
+By opening and closing these valves, the computer can increase, hold or reduce the
+pressure at the wheel brake even while the driver keeps the pedal pressed. Select
+each of the three states to see what happens to the fluid.
 
-A return pump moves fluid from the accumulator back towards the pressurised side of the
-system. The valves and pump can cause the pedal to pulse and make a rattling sound. These
-are normal signs of ABS operation in many conventional systems.
+<div class="widget" data-widget="abs-modulator"></div>
+
+An electric return pump moves the collected fluid back towards the master cylinder side
+of the circuit. The rapid operation of the valves and pump can cause the brake pedal
+to vibrate during ABS operation.
+
+The illustration shows one wheel's simplified brake circuit. The return pump is omitted
+for clarity.
 
 <span class="sources">[Honda Fit service manual: ABS modulator operation](https://www.jdmfsm.info/Auto/Japan/Honda/Fit/GD%20Fit%20Jazz%20%282002-2005%29/2002%20Jazz%20Fit%20GD%20Service%20Manual/site/d/saa2e06d10600000000caat10.html)</span>
 
