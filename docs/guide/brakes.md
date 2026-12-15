@@ -295,7 +295,8 @@ and handbrake can act on the very same rear brake pads, using two different mech
 
 This means that a problem with the hydraulic circuit does not necessarily stop the
 cable-operated parking brake from working. But if the pads themselves are overheated,
-worn or damaged, both mechanisms can be affected.
+worn or damaged, both mechanisms can be affected, potentially leaving the parking
+brake unable to hold the vehicle on a slope.
 
 The steel cable is capable of transmitting considerable tension. The handbrake lever
 and the mechanism at the wheel multiply the driver's force, at the cost of moving the
@@ -323,6 +324,15 @@ of that heat can reach the parking shoes through the metal the two brakes share.
 Another layout mounts a second, smaller caliper with its own pads on the rear disc just for
 parking.
 <span class="sources">[Wilwood's two-caliper layout](https://www.wilwood.com/PDF/Flyers/fl572.pdf#page=2)</span>
+
+</details>
+
+<details><summary>The Park position in an automatic transmission</summary>
+
+In most automatic transmissions, selecting Park engages a mechanical lock called a
+[park pawl](holding.md#the-park-pawl). It prevents the transmission's output from
+turning rather than applying the wheel brakes. The parking brake is a separate
+mechanism and should still be used when parking.
 
 </details>
 
@@ -372,16 +382,6 @@ A little fade does not always increase the shortest possible braking distance. A
 brake can often produce more force than the tyre can use. Only when the brake becomes too
 weak to reach the tyre's grip limit does the maximum possible deceleration fall.
 
-<details><summary>Example with an 8 kN tyre grip limit</summary>
-
-Suppose the cold brakes can produce a braking force of 12 kN at the tyres, but the road
-can support only 8 kN before the tyres slide. If heat reduces brake capacity to 10 kN,
-the car can still brake at 8 kN. If it falls to 6 kN, the car can no longer use all the
-available grip. At the same initial speed, stopping takes about one third more distance
-(8 ÷ 6), assuming constant force and ignoring air drag.
-
-</details>
-
 The widget compares the available brake torque after repeated stops with an illustrative
 tyre grip limit of two thirds of the cold brake torque. The brakes do not cool between stops.
 
@@ -423,16 +423,15 @@ discussed later on this page.
 
 </details>
 
-### The handbrake on a hot brake
+<details><summary>Example with an 8 kN tyre grip limit</summary>
 
-A cable handbrake bypasses the brake fluid, but if it shares hot rear pads or shoes, its
-holding ability can still be reduced. A parking brake is not a guarantee that an
-overheated vehicle can be held on a slope.
+Suppose the cold brakes can produce a braking force of 12 kN at the tyres, but the road
+can support only 8 kN before the tyres slide. If heat reduces brake capacity to 10 kN,
+the car can still brake at 8 kN. If it falls to 6 kN, the car can no longer use all the
+available grip. At the same initial speed, stopping takes about one third more distance
+(8 ÷ 6), assuming constant force and ignoring air drag.
 
-<span class="sources">[Oregon Commercial Driver Manual](https://www.oregon.gov/odot/DMV/Pages/Online_CDL_Manual_2/Section_5.aspx)</span>
-
-The transmission's Park position uses a different mechanism altogether. See
-[the park pawl](holding.md#the-park-pawl).
+</details>
 
 ## Air and spring brakes
 
@@ -446,10 +445,23 @@ a valve controls how much air pressure reaches the brake chambers. The air pushe
 a diaphragm or piston, which moves a rod that applies the wheel brake. Releasing the
 pedal lets air out of the chambers so the brakes release again.
 
-A truck can carry a reserve of compressed air in its tanks, and air lines can connect
-a tractor unit to its trailer so the driver can control the brakes on both. Each
-application uses some of that stored air; repeated applications can deplete the supply
-faster than the compressor replenishes it.
+Compressed air is particularly useful on heavy vehicles because:
+
+- A compressor replenishes the air stored in the tanks. A small leak can be
+  compensated for if the compressor supplies air faster than it escapes, whereas
+  leaked hydraulic fluid is lost from the system.
+- Air reservoirs provide a reserve of braking energy even if the engine stops.
+- Detachable air lines make it practical to connect the brakes of a tractor unit
+  and different trailers without opening a hydraulic fluid circuit.
+- Air pressure can release powerful mechanical spring brakes, which automatically
+  apply if the pressure falls too low.
+
+Air brakes also require more equipment, including a compressor, reservoirs and
+an air dryer. Each brake application consumes stored air; repeated applications
+can deplete the supply faster than the compressor replenishes it.
+
+<span class="sources">[Ontario air brake handbook](https://www.ontario.ca/document/official-air-brake-handbook) ·
+[Utah commercial driver manual on air brakes](https://dld.utah.gov/cdl-manual-section-5-air-brakes/)</span>
 
 ### Why the parking brake works the other way around
 
@@ -459,15 +471,22 @@ the brake on.
 
 - With enough air pressure in the spring chamber, the air compresses the spring and
   releases the parking brake.
-- When that air is released, the spring expands and applies the brake.
+- When that air is released, the spring expands and applies the brake. With no air
+  pressure opposing it, the spring brake is fully applied.
 
 ![A brake chamber cut open. A coil spring on the left pushes a piston and rod out to the right, towards the brake. Air let in through a port on top fills the chamber on the right and pushes the piston back against the spring.](img/air-brake-chamber.svg "A spring brake chamber, cut open.")
 
 This arrangement is called a **[spring brake](glossary.md#spring-brake)**. If the pressure
-holding the springs back falls too far, the spring brakes can apply automatically.
+holding the springs back falls too far, the spring brakes begin to apply automatically.
+They can become fully applied before the air pressure reaches zero. Full spring-brake
+force is not necessarily as strong as maximum foot-brake force, and spring brakes
+may be fitted to only some axles.
+
 That is an important safety feature, but it does not mean every possible air-system
 failure will stop a truck safely. Trucks have separate circuits and low-pressure warnings
 to help manage failures.
+
+<span class="sources">[Utah commercial driver manual on spring brakes](https://dld.utah.gov/cdl-manual-section-5-air-brakes/)</span>
 
 For the gauges and tanks in Carlito, see [auxiliary systems](auxiliary.md). For the
 brakes on the trailer, see [towing](towing.md#trailer-brakes).
