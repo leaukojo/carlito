@@ -373,59 +373,36 @@ The trailer's own wheel-speed and lateral acceleration sensors, and in some syst
 information, help it assess its rollover risk more directly. It can apply its own brakes
 to slow the combination even without a braking request from the driver.
 
-![An articulated truck entering a bend, viewed from the front and side. The tractor stays upright while the heavily loaded trailer leans outward and automatically applies its own brakes.](img/trailer-roll-stability.svg "The driver may not yet sense that the trailer is approaching rollover.")
-
 European braking regulations require rollover control on many large air-suspended trailers.
 
 <!-- docs/sources.md § Stability control, R13 5.2.2.23 [179]; R13 Annex 21 2.2.2(a) [179] -->
 
 </details>
 
-## The dashboard lamps
+## When to disable driver aids
 
-![A button showing a car with two wavy skid marks and OFF below it, beside an amber ABS warning lamp in a circle.](img/esc-off.svg "The stability-control OFF button and ABS warning lamp.")
+ABS, traction control and ESC should normally remain enabled, including when driving
+on icy roads.
 
-Most road cars have no ABS switch. The skidding-car **OFF** button usually changes the
-traction or stability control settings, not ABS. The functions vary by vehicle: on some
-Hyundais, a brief press limits traction control and a longer press disables both traction
-and stability control. ABS remains active.
+- **ABS** cannot normally be switched off by the driver in a road car.
+- **Traction control** can often be switched off or restricted. If the vehicle is stuck
+  in deep snow, sand or mud, allowing some wheelspin may help it move through loose
+  material. Traction control may otherwise cut drive torque when it is needed.
+- **ESC** can be restricted or disabled on some vehicles. Special driving modes may
+  allow more sideways slip before intervening, for example during closed-course
+  motorsport. Some off-road modes also allow more wheelspin while retaining stability
+  control.
 
-<details><summary>Why traction control can be temporarily disabled</summary>
+The button for changing traction or stability control settings typically shows a car
+with two wavy skid marks and the word **OFF**. Its effect depends on the vehicle.
+For example, on some Hyundais, a short press disables the drive-torque reduction
+function of traction control, while a longer press also disables ESC's corrective
+braking. Neither setting disables ABS.
 
-On normal roads, including icy roads, these systems should remain enabled. When a vehicle
-is stuck in deep snow or mud, however, some wheelspin may help it move through loose
-material. Traction control may reduce torque just when the driver needs it.
+Use these settings only as described in the owner's manual. If traction control has
+been reduced to free a stuck vehicle, restore the normal setting once it is free.
 
-If the owner's manual permits it, temporarily reducing traction control may help free
-the vehicle. Restore the normal setting once the vehicle is free. Some off-road vehicles
-offer dedicated modes that allow more wheelspin without disabling all the aids.
-
-<span class="sources">[Hyundai owner's manual: ESC settings](https://ownersmanual.hyundai.com/full_webhelp/MEa/2026/en_US/idde8129c14df.html)</span>
-
-</details>
-
-### What lights up?
-
-On real dashboards, several lamps light briefly at start-up as a system check. After that,
-these are common meanings. The same skidding-car symbol may be used for both traction and
-stability control.
-
-| Real vehicle | Meaning |
-| --- | --- |
-| Skidding car, flashing | Traction or stability control is intervening. |
-| Skidding car, steady | May indicate a fault or disabled function; consult the owner's manual. |
-| Skidding car with OFF | Traction or stability control has been limited or switched off. |
-| ABS, steady | Possible ABS fault; have the system checked. |
-| Trailer ABS, steady | Possible trailer ABS fault. |
-
-<span class="sources">[Hyundai owner's manual: dashboard indicators](https://ownersmanual.hyundai.com/full_pdf/NX4OB/2026/en_US#page=88)</span>
-
-**Carlito's dashboard** uses letters. ESC flashes during an intervention and stays lit when
-switched off. TC lights for the traction-control off switch. Neither switch disables ABS.
-On the cab-over semi, **ABS** lights while the trailer's ABS is working. On the conventional
-semi, **TRLR ABS** repeats the lamp signal sent by sloppyCAN.
-
-<!-- src/ui/dashboard.gd LAMP_COMPUTED, LAMP_INPUT_FIELDS and contract/carlito_contract.json trailer_abs, trailer_abs_lamp -->
+<span class="sources">[Hyundai owner's manual: ESC settings](https://ownersmanual.hyundai.com/full_webhelp/LX3/2026/en_US/idde8129c14df.html) · [Ford GT owner's manual: stability control settings](https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G1839774&amp;Uid=G1839764&amp;buildtype=web&amp;countryCode=USA&amp;div=f&amp;languageCode=en&amp;moidRef=G539569&amp;userMarket=USA&amp;vFilteringEnabled=False&amp;variantid=8696)</span>
 
 ## What Carlito simulates
 
@@ -457,7 +434,7 @@ The parameters the simulator uses for this, and where each is set, are listed in
   out in advance. It does nothing below 20 km/h or in reverse, and roll stability steps in at 70 %
   of the lift point measured for each truck and load.
   <!-- StabilityControl header, MIN_SPEED, ROLL_SHARE 0.7; GroundDriveSpec.esc_reference_k, esc_roll_lift_g -->
-- **No simulated failures.** See [the dashboard lamps](#the-dashboard-lamps) for what the lights show.
+- **No simulated failures.**
 - **No brake assist** that adds pedal for a panicking driver.
 - **No aid follows a fitted tyre's own peak**: all tyres share one curve, so the aids always aim
   at the same slip.
