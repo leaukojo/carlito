@@ -189,6 +189,20 @@ A [torque converter stator](coupling.md#let-the-stator-turn-one-way) uses the sa
 one ring fixed. The clutch holds the stator when oil pushes it backwards and lets it turn when
 the oil pushes it forwards.
 
+## Pumps and compressors
+
+[TODO: Explain how pumps move fluid and the relationship between pressure, flow and power.]
+
+[TODO: Explain centrifugal and positive-displacement pumps.]
+
+[TODO: Illustrate centrifugal, gear, gerotor, piston, diaphragm and regenerative turbine pumps, with automotive applications.]
+
+[TODO: Explain priming, cavitation, running dry, blocked outlets and pressure relief.]
+
+[TODO: Explain the difference between pumps and compressors.]
+
+[TODO: Explain how some positive-displacement pumps can also operate as hydraulic motors.]
+
 ## Hydraulics
 
 A hydraulic pump moves liquid through a system of pipes or hoses. Since oil

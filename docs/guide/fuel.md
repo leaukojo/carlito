@@ -12,7 +12,40 @@
 
 ## The tank and the gauge
 
-Fuel is stored in a tank, usually well away from the engine. A pump sends it through a filter to the engine's fuel system. The [injectors](engine.md#changing-speed) meter the small quantities needed for combustion.
+Fuel is stored in a tank, often beneath the rear seats of a passenger car, where it is protected from impacts and separated from the heat of the engine. A [pump](mechanical-basics.md#pumps-and-compressors) sends it through a filter to the engine's fuel system. The [injectors](engine.md#changing-speed) meter the small quantities needed for combustion.
+
+<details><summary>Why does fuel need filtering?</summary>
+
+Dirt can enter the tank during refuelling, and the fuel itself may already contain contaminants. Older metal tanks can also develop rust, while fuel stored for a long time can form deposits.
+
+Modern injectors have tiny openings and precisely fitted moving parts. Small particles can block these openings, alter the shape of the fuel spray or damage the moving parts. This is particularly important in modern diesel engines, where fuel injection pressures can exceed 2,000 bar.
+
+As contaminants accumulate in the filter, they gradually restrict the flow of fuel. An engine with a partially blocked filter may run normally at idle but struggle to produce power when accelerating or climbing a hill, because it cannot receive enough fuel.
+
+| Vehicle | Typical filter arrangement |
+|---|---|
+| Older petrol cars | Separate, replaceable filter |
+| Modern petrol cars | Often integrated into the fuel pump assembly, with no scheduled replacement |
+| Diesel cars | Usually a periodically replaced filter |
+| Diesel trucks and tractors | Replaceable filters, often with a water separator |
+
+Replacing the fuel filter is a routine maintenance operation on most diesel vehicles, whereas many modern petrol cars can go their entire service life without a fuel filter replacement.
+
+Diesel fuel also lubricates parts of the high-pressure injection system. Water can reduce this lubrication and cause corrosion. Many diesel vehicles therefore have a **water separator**, which collects water so that it can be drained before it reaches the injection system. Some have a dedicated dashboard warning lamp indicating that water has accumulated in the separator.
+
+</details>
+
+<details><summary>What happens if you use the wrong fuel?</summary>
+
+**Petrol in a diesel engine.** Diesel fuel also lubricates moving parts inside the high-pressure injection pump and injectors. Petrol has poorer lubricating properties, so mixing it with diesel can cause excessive wear or even pump failure.
+
+**Diesel in a petrol engine.** Diesel does not evaporate as readily as petrol, making it difficult to form the air–fuel mixture needed for spark ignition. The engine may misfire, produce smoke or fail to start. Unburned fuel can also damage the catalytic converter.
+
+Diesel filling nozzles are generally wider than petrol nozzles, making it difficult to put diesel into many petrol cars. The reverse mistake is easier.
+
+In either case, the driver should not start the engine and should arrange to have the tank drained.
+
+</details>
 
 In a common fuel level sender, a float rises and falls on the surface of the fuel. Its arm moves a contact along a resistor. The changing resistance tells the electronics how high the fuel is in the tank. The gauge responds slowly so that fuel sloshing in a corner or on a hill does not make the needle swing. A low-fuel warning appears before the tank runs dry.
 
