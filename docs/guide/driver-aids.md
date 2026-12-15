@@ -54,12 +54,17 @@ a slippery patch of road.
 ### Braking distance
 
 A tyre usually produces its greatest braking force when the wheel is still rotating,
-but slightly more slowly than it would if rolling freely. This is the peak of the
-[grip curve](slip.md#the-grip-curve). On most paved surfaces, a fully locked tyre
-produces less braking force. Keeping the tyres near their peak grip can therefore
-shorten the braking distance compared with sliding on locked wheels.
+but slightly more slowly than it would if rolling freely. On most paved surfaces,
+keeping the tyres near their peak grip can therefore shorten the braking distance
+compared with sliding on locked wheels.
 
-![Two identical cars brake in a straight line from 90 km/h on dry asphalt. The car with ideal ABS travels approximately 30 metres before stopping; the car sliding on four locked wheels travels approximately 38 metres. Both distances are measured from the same starting point.](img/abs-braking-distance.svg "Illustrative calculation using Carlito's grip curve: peak friction coefficient of 1.05 and sliding grip of 80% of the peak. Reaction distance is not included.")
+During normal braking, most of the vehicle's kinetic energy is converted into heat
+by the brakes. When the wheels lock, the brake discs stop rotating, and the remaining
+energy is instead dissipated through friction between the tyres and the road.
+According to our example [grip curve](slip.md#the-grip-curve), a fully locked wheel
+produces only 80% of the maximum braking force.
+
+![Two identical cars brake in a straight line from 90 km/h on dry asphalt. The car with ideal ABS travels approximately 30 metres before stopping; the car sliding on four locked wheels travels approximately 38 metres. Both distances are measured from the same starting point.](img/abs-braking-distance.svg "Illustrative calculation with a peak friction coefficient of 1.05. Reaction distance is not included.")
 
 A car without ABS can also brake effectively if the driver controls pedal pressure
 well enough to avoid locking the wheels. ABS does this automatically at individual
