@@ -1,47 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 218" width="400" height="218" role="img" aria-labelledby="fb-title fb-desc" style="max-width:28rem">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" width="460" height="250" role="img" aria-labelledby="fb-title fb-desc" style="max-width:30rem">
 <title id="fb-title">Baffles and fuel pump reservoir</title>
-<desc id="fb-desc">A cutaway fuel tank with fuel sloshing left. Two partial partitions restrict flow. A small collector reservoir retains fuel around the pump and its inlet strainer, above the surrounding tank's low fuel level.</desc>
-<!-- Simplified transient cutaway; reservoir refill mechanism and plumbing omitted. Baffles have gaps above and below. -->
+<desc id="fb-desc">A cutaway tank with fuel sloshing left. Baffles restrict flow. Returning fuel powers a jet pump which draws additional fuel from the tank bottom into the reservoir. The electric pump draws from that reservoir and supplies the engine.</desc>
+<!-- Simplified return-type fuel system, with a suction jet pump. In other designs a branch of the main pump discharge powers the jet. Initial filling arrangements, regulator and filter omitted. -->
 <style>
 .fb{--ink:var(--fig-ink,#1c1c1f);--bg:var(--fig-fill,#f3f1ec);--metal:var(--fig-grid,#e3e0d8);--muted:var(--fig-muted,#60636a);--fuel:var(--fig-orange,#a4490e)}
 @media(prefers-color-scheme:dark){.fb{--ink:var(--fig-ink,#e9e7e2);--bg:var(--fig-fill,#22242a);--metal:var(--fig-grid,#30323a);--muted:var(--fig-muted,#afb1ba);--fuel:var(--fig-orange,#f0a060)}}
-.fb text{font:13px system-ui,sans-serif;fill:var(--ink)}.fb .leader{fill:none;stroke:var(--muted);stroke-width:1.2}.fb .metal{fill:var(--metal);stroke:var(--ink);stroke-width:1.5}.fb .liquid{fill:var(--fuel);fill-opacity:.28}.fb .surface{fill:none;stroke:var(--fuel);stroke-width:1.4}
+.fb text{font:13px system-ui,sans-serif;fill:var(--ink)}.fb .leader{fill:none;stroke:var(--muted);stroke-width:1.2}.fb .metal{fill:var(--metal);stroke:var(--ink);stroke-width:1.5}.fb .liquid{fill:var(--fuel);fill-opacity:.28}.fb .surface{fill:none;stroke:var(--fuel);stroke-width:1.4}.fb .flow{fill:none;stroke:var(--fuel);stroke-width:2.5;marker-end:url(#fb-arrow)}
 </style>
 <g class="fb" stroke-linejoin="round" stroke-linecap="round">
-<rect width="400" height="218" rx="12" fill="var(--bg)"/>
-<defs><clipPath id="fb-tank"><rect x="18" y="53" width="364" height="118" rx="13"/></clipPath>
-<marker id="fb-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--fuel)"/></marker></defs>
-<rect x="18" y="53" width="364" height="118" rx="13" fill="var(--metal)"/>
+<rect width="460" height="250" rx="12" fill="var(--bg)"/>
+<defs><clipPath id="fb-tank"><rect x="18" y="61" width="424" height="142" rx="13"/></clipPath>
+<marker id="fb-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--fuel)"/></marker></defs>
+<rect x="18" y="61" width="424" height="142" rx="13" fill="var(--metal)"/>
 <g clip-path="url(#fb-tank)">
-<path d="M18 107 L382 159 V172 H18Z" class="liquid"/>
-<path d="M18 107 L382 159" class="surface"/>
+<path d="M18 114 L442 181 V204 H18Z" class="liquid"/>
+<path d="M18 114 L442 181" class="surface"/>
 </g>
-<rect x="18" y="53" width="364" height="118" rx="13" fill="none" stroke="var(--ink)" stroke-width="2"/>
-<!-- Open-ended baffles impede slosh without sealing separate compartments. -->
-<rect x="108" y="73" width="7" height="82" rx="2" class="metal"/>
-<rect x="206" y="73" width="7" height="82" rx="2" class="metal"/>
-<path d="M190 91 H135" fill="none" stroke="var(--fuel)" stroke-width="2" marker-end="url(#fb-arrow)"/>
-<text x="162" y="82" text-anchor="middle" style="fill:var(--fuel);font-size:12px">Slosh</text>
-<!-- Open-topped collector pot retains fuel above the surrounding surface. -->
-<path d="M277 105 V166 H352 V105" fill="var(--metal)" stroke="var(--ink)" stroke-width="2"/>
-<path d="M279 125H350V164H279Z" class="liquid"/>
-<path d="M279 125H350" class="surface"/>
-<rect x="302" y="117" width="24" height="30" rx="4" class="metal"/>
-<circle cx="314" cy="132" r="6" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
-<path d="M312 128 L318 132 312 136Z" fill="var(--fuel)"/>
-<rect x="300" y="148" width="28" height="9" rx="3" class="metal"/>
-<path d="M304 151h20m-20 3h20" fill="none" stroke="var(--muted)" stroke-dasharray="2 3"/>
-<path d="M314 117V53V32H368" fill="none" stroke="var(--fuel)" stroke-width="2.5" marker-end="url(#fb-arrow)"/>
-<text x="366" y="23" text-anchor="end">To engine</text>
-<text x="19" y="35">Fuel tank</text>
-<path d="M51 39v14" class="leader"/>
-<text x="160" y="27" text-anchor="middle">Baffles</text>
-<path d="M142 32 112 46v25M178 32l32 14v25" class="leader"/>
-<text x="33" y="193">Fuel in tank</text>
-<path d="M68 182v-26" class="leader"/>
-<text x="214" y="191" text-anchor="middle">Pump reservoir</text>
-<path d="M254 181l23-19" class="leader"/>
-<text x="383" y="192" text-anchor="end">Pump pickup</text>
-<path d="M351 181l-24-24" class="leader"/>
+<rect x="18" y="61" width="424" height="142" rx="13" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<rect x="96" y="80" width="7" height="105" rx="2" class="metal"/>
+<rect x="184" y="80" width="7" height="105" rx="2" class="metal"/>
+<path d="M168 105H120" class="flow"/>
+<text x="144" y="96" text-anchor="middle" style="fill:var(--fuel);font-size:12px">Slosh</text>
+<!-- Reservoir; an open-topped pot fed by the jet pump. -->
+<path d="M294 121V198H408V121" fill="var(--metal)" stroke="var(--ink)" stroke-width="2"/>
+<path d="M296 139H406V196H296Z" class="liquid"/>
+<path d="M296 139H406" class="surface"/>
+<!-- Main electric pump and inlet strainer. -->
+<rect x="354" y="137" width="25" height="36" rx="5" class="metal"/>
+<circle cx="366.5" cy="155" r="7" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M364 151 371 155 364 159Z" fill="var(--fuel)"/>
+<rect x="352" y="174" width="29" height="9" rx="3" class="metal"/>
+<path d="M356 177h21m-21 3h21" fill="none" stroke="var(--muted)" stroke-dasharray="2 3"/>
+<path d="M366.5 137V44H427" class="flow"/>
+<!-- Return-powered jet: small nozzle discharges into the mixing passage. -->
+<path d="M236 44V164H253" class="flow"/>
+<path d="M251 157H268L276 161H285L294 154H319V174H294L285 167H276L268 171H251Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.4"/>
+<path d="M251 161H266L273 164 266 167H251Z" fill="var(--fuel)"/>
+<path d="M274 164H317" class="flow"/>
+<!-- Intake from the tank floor to the low-pressure chamber of the jet pump. -->
+<path d="M277 170V177H264V193H249" fill="none" stroke="var(--ink)" stroke-width="7"/>
+<path d="M277 170V177H264V193H249" fill="none" stroke="var(--bg)" stroke-width="4.5"/>
+<path d="M249 193H264V177H277V168" class="flow"/>
+<path d="M320 164h19" class="flow"/>
+<!-- Labels and leaders. -->
+<text x="20" y="42">Fuel tank</text>
+<path d="M48 46V61" class="leader"/>
+<text x="144" y="28" text-anchor="middle">Baffles</text>
+<path d="M123 33 99 49V78M165 33l23 16v29" class="leader"/>
+<text x="236" y="33" text-anchor="middle">Return fuel</text>
+<text x="427" y="33" text-anchor="end">To engine</text>
+<text x="395" y="100" text-anchor="middle">Electric pump</text>
+<path d="M395 105l-12 14-6 17" class="leader"/>
+<text x="35" y="224">Fuel in tank</text>
+<path d="M70 213v-26" class="leader"/>
+<text x="175" y="224">Tank pickup</text>
+<path d="M220 213l29-20" class="leader"/>
+<text x="285" y="239" text-anchor="middle">Jet pump</text>
+<path d="M285 227v-54" class="leader"/>
+<text x="435" y="224" text-anchor="end">Pump reservoir</text>
+<path d="M373 213l14-15" class="leader"/>
 </g>
 </svg>

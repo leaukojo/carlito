@@ -48,7 +48,6 @@
 <text x="18" y="203" class="heading">Fuel level sender</text>
 <path d="M260 225V403" stroke="var(--ft-metal)" stroke-width="1.5"/>
 <g transform="translate(10 205)">
-  <text class="heading" x="123" y="16" text-anchor="middle">More fuel</text>
   <rect x="10" y="55" width="160" height="112" rx="10" class="metal"/>
   <path d="M12 80 H168 V157 Q168 165 160 165 H20 Q12 165 12 157 Z" class="liquid"/>
   <path d="M12 80H168" class="level"/>
@@ -76,7 +75,6 @@
   <text x="147" y="207" class="label">track</text>
 </g>
 <g transform="translate(270 205)">
-  <text class="heading" x="123" y="16" text-anchor="middle">Less fuel</text>
   <rect x="10" y="55" width="160" height="112" rx="10" class="metal"/>
   <path d="M12 140 H168 V157 Q168 165 160 165 H20 Q12 165 12 157 Z" class="liquid"/>
   <path d="M12 140H168" class="level"/>

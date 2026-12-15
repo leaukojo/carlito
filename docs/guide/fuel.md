@@ -14,6 +14,17 @@
 
 Fuel is stored in a tank, often beneath the rear seats of a passenger car, where it is protected from impacts and separated from the heat of the engine. A [pump](mechanical-basics.md#pumps-and-compressors) sends it through a filter to the engine's fuel system. The [injectors](engine.md#changing-speed) meter the small quantities needed for combustion.
 
+In a common fuel level sender, a float rises and falls on the surface of the fuel. Its arm moves a contact along a resistor. The changing resistance tells the electronics how high the fuel is in the tank. The gauge responds slowly so that fuel sloshing in a corner or on a hill does not make the needle swing.
+
+![A tank-mounted electric pump sends fuel through a filter and fuel line to the injectors. Below, two views of the same float sender show its arm and electrical contact moving as the fuel level falls, with the corresponding dashboard gauge readings.](img/fuel-tank-gauge.svg)
+
+<span class="sources">[Spectra Premium: fuel pump and sender assemblies](https://etraining.spectrapremium.com/en/trainings/fuel-delivery-system/fuel-pump-assemblies) · [Fuel gauge sender operation in a Plymouth service manual](https://charm.li/Plymouth/1992/Sundance%20L4-153%202.5L%20SOHC%20VIN%20W/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Tank/Fuel%20Gauge%20Sender/Description%20and%20Operation/)</span>
+
+<figure>
+<img src="img/dashboard-fuel-temperature-gauges.jpg" alt="Honda instrument panel with fuel level gauge marked E and F and coolant temperature gauge marked C and H, next to the speedometer">
+<figcaption>Fuel and coolant temperature gauges. Photo: OKJaguar, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Honda_Pilot_dashboard.jpg">Wikimedia Commons</a>.</figcaption>
+</figure>
+
 <details><summary>Why does fuel need filtering?</summary>
 
 Dirt can enter the tank during refuelling, and the fuel itself may already contain contaminants. Older metal tanks can also develop rust, while fuel stored for a long time can form deposits.
@@ -57,20 +68,13 @@ There are other reasons to avoid running the tank dry:
 - With very little fuel remaining, cornering or driving on a slope can temporarily uncover the fuel pickup. Many modern tanks contain baffles and a small reservoir around the pump to prevent this.
 - Running out of diesel can introduce air into the fuel system, which may need to be primed before the engine can restart.
 
-![Fuel sloshes towards one end of a tank. Baffles restrict the movement of fuel, while a small reservoir retains fuel around the pump pickup.](img/fuel-tank-baffles.svg "Baffles slow fuel movement; the small reservoir keeps the pump pickup covered temporarily.")
+In many fuel pump assemblies, a small **jet pump** replenishes the reservoir. A stream of pressurised fuel, supplied by the main pump or returning from the engine, passes through a nozzle and draws additional fuel from near the bottom of the tank into the reservoir. This allows the reservoir to fill even when the surrounding fuel level is below its rim.
+
+![Cutaway of a baffled tank with fuel sloshing to one side. A jet pump uses returning fuel to draw fuel from the bottom of the tank into the reservoir surrounding the main electric pump.](img/fuel-tank-baffles.svg)
+
+<span class="sources">[Aeromotive: fuel modules and jet pumps](https://aeromotiveinc.com/pages/fuel-modules-oem-tech-for-reliable-delivery)</span>
 
 </details>
-
-In a common fuel level sender, a float rises and falls on the surface of the fuel. Its arm moves a contact along a resistor. The changing resistance tells the electronics how high the fuel is in the tank. The gauge responds slowly so that fuel sloshing in a corner or on a hill does not make the needle swing.
-
-![A tank-mounted electric pump sends fuel through a filter and fuel line to the injectors. Below, two views of the same float sender show its arm and electrical contact moving as the fuel level falls, with the corresponding dashboard gauge readings.](img/fuel-tank-gauge.svg)
-
-<span class="sources">[Spectra Premium: fuel pump and sender assemblies](https://etraining.spectrapremium.com/en/trainings/fuel-delivery-system/fuel-pump-assemblies) · [Fuel gauge sender operation in a Plymouth service manual](https://charm.li/Plymouth/1992/Sundance%20L4-153%202.5L%20SOHC%20VIN%20W/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Tank/Fuel%20Gauge%20Sender/Description%20and%20Operation/)</span>
-
-<figure>
-<img src="img/dashboard-fuel-temperature-gauges.jpg" alt="Honda instrument panel with fuel level gauge marked E and F and coolant temperature gauge marked C and H, next to the speedometer">
-<figcaption>Fuel and coolant temperature gauges. Photo: OKJaguar, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Honda_Pilot_dashboard.jpg">Wikimedia Commons</a>.</figcaption>
-</figure>
 
 ## How much is burned
 
