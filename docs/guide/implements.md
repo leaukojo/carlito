@@ -95,27 +95,22 @@ two lower arms extending backwards from the tractor and a shorter, adjustable
 link above them. All three attach to the implement's mounting frame. The joints
 at the ends of the links allow them to change angle as the implement is lifted.
 
-A single attachment lets a tool swing about the joint. Two spaced lower
-attachment points, held in place, keep the tool facing in the same direction
-but still allow it to tip forwards or backwards around the line joining them.
-The third point, above that line, restrains this tipping motion. When the soil
-or the tool's own weight tries to tip the implement, the top link resists by
-pulling or pushing on its mounting frame.
+The three attachment points keep the implement aligned with the tractor.
+The widget below illustrates why fewer attachment points would not provide
+the same constraint.
 
 <div class="widget" data-widget="hitch-points"></div>
 
 The widget holds the attachment points in place to isolate the effect of their
-number. A real linkage is movable, and its lower arms can have some sideways
-movement. Adjustable stabilisers limit that movement; purpose-built two-point
-hitches also exist, for example on some planters.
+number. In practice, the three links can pivot at their ends, allowing the
+implement to move slightly off-centre and change its orientation. Adjustable
+stabilisers limit this freedom of movement.
 
 #### Raising and lowering the implement
 
-The operator does not lift the implement by hand. The engine drives a pump
-which forces oil into a cylinder. The pressure of the oil moves a piston
-inside the cylinder, producing the force needed to lift a heavy implement.
-This is the principle of hydraulics, explained in more detail under
-[The hydraulic remote](#the-hydraulic-remote).
+The three-point hitch is raised by a hydraulic cylinder supplied with
+pressurised oil from an engine-driven pump (see
+[The hydraulic remote](#the-hydraulic-remote)).
 
 In a conventional linkage, the cylinder moves a lever on a shaft running
 across the tractor's rear housing. This shaft, called the **rockshaft**,
