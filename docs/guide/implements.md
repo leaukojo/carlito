@@ -525,49 +525,35 @@ the operator can use the same terminal for a mower, spreader or
 sprayer, including machines from different manufacturers, provided
 they support the required ISOBUS functions.
 
-### Controlling the work
+<span id="controlling-the-work"></span>
 
-A fertiliser spreader provides a useful example of the distinction
-between power and information. Fertiliser falls from a hopper onto rotating discs, which throw it out
-across a wide strip of ground. The PTO can drive the discs while an
-electrically or hydraulically operated metering gate controls how much
-fertiliser falls onto them. The operator enters a
-target application rate in kilograms per hectare on the terminal.
+### Beyond the Universal Terminal
 
-If the tractor drives faster, the spreader covers more ground each
-second. To apply the same amount per hectare, a suitable rate
-controller must increase the amount of fertiliser released each
-second. It uses a ground speed measurement and the target rate to
-calculate the required flow for the working width of the spreader.
-For example, at twice the ground speed and the same working width,
-twice as much fertiliser must be released each second. Some spreaders
-weigh the hopper and use its decreasing weight to estimate the amount
-dispensed and correct the metering if necessary.
+ISOBUS can do more than replace individual control panels. It also allows
+the tractor and implement to share measurements and coordinate their work
+automatically.
 
-A sprayer with compatible automatic section control uses satellite positioning and a record of the area already treated.
-As individual parts of the boom cross onto a treated area, the system
-closes the valves supplying those sections. When the nozzles reach
-untreated ground again, the valves reopen. This reduces overlapping
-passes and unnecessary application of chemicals.
+For example, a fertiliser spreader can use the tractor's ground speed to
+adjust how much fertiliser it releases, maintaining a consistent application
+rate even when the driver speeds up or slows down.
 
-<details><summary>When the implement controls the tractor</summary>
+A compatible **Task Controller** can also use satellite positioning to
+record which areas of a field have already been treated. When part of a
+sprayer passes over an area that has already been sprayed, the system can
+automatically switch off the corresponding spraying sections.
 
-ISOBUS includes functions beyond the Universal Terminal. A **Task
-Controller** can record work or control application rates and sections
-on compatible equipment. **Tractor Implement Management (TIM)** allows
-a compatible implement to request selected tractor functions, with the
-necessary authorisation and support on both machines. For example, a round baler can request that the tractor stop when its
-bale chamber is full. The baler can then complete the wrapping and
-discharge sequence without the operator manually coordinating every step.
+Communication can even work the other way around. **Tractor Implement
+Management (TIM)** allows an authorised implement to control selected
+functions of a compatible tractor. A round baler, for example, can request
+that the tractor stop when the bale is ready for wrapping and discharge.
 
-<span class="sources">[AEF — Tractor Implement Management](https://www.aef-online.org/aef-tim/) · [KUHN — automatic baling cycle](https://www.kuhn.com/en/hay-forage/balers/round-balers/variable-chamber-round-balers/kuhn-baler-automation)</span>
-
-An ISOBUS plug alone does not guarantee all these functions. The
-devices involved must support the particular function being used.
-
-</details>
+Not all ISOBUS-compatible equipment supports these functions. The tractor,
+implement and any other devices involved must support the functions being
+used.
 
 <span class="sources">[AEF — ISOBUS functionalities](https://www.aef-online.org/aef-tour/) · [Erich Jaeger — ISO 11783-2 connector and pin assignments](https://www.erich-jaeger.com/fileadmin/content/03_Service/Downloads/03_Agricultural%20Vehicles/03_Posters/EJH_-_Poster_-_Information_on_ISOBUS_en.pdf) · [Amazone — spreader weighing and metering](https://amazone.net/en/products-digital-solutions/agricultural-technology/fertilising-technology/trailed-spreader/pro-weighing-system-with-torque-measuring-system-1443608)</span>
+
+<span class="sources">[AEF — Tractor Implement Management](https://www.aef-online.org/aef-tim/) · [KUHN — automatic baling cycle](https://www.kuhn.com/en/hay-forage/balers/round-balers/variable-chamber-round-balers/kuhn-baler-automation)</span>
 
 ## What Carlito simulates
 
