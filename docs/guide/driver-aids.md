@@ -202,8 +202,12 @@ stability and potentially increasing deceleration.
 
 ## Stability control
 
-ABS and traction control monitor the slip of individual wheels. Electronic stability
-control (ESC) also monitors the movement of the vehicle as a whole.
+ABS and TC work by keeping tyre slip under control during braking and acceleration.
+However, this is not enough to prevent understeer or oversteer. Differences in weight
+distribution, tyre stiffness and suspension design can cause the front and rear tyres
+to develop different slip angles, even within their grip limits (see
+[Understeer and oversteer](understeer.md)). Electronic stability control (ESC) monitors
+the movement of the vehicle as a whole and intervenes when its behaviour becomes unstable.
 
 While cornering, a car's rear tyres may cross a patch of ice while its front tyres remain
 on dry asphalt. The sudden loss of rear grip can cause the tail to slide outwards, even
