@@ -51,6 +51,8 @@ mass doubles the braking torque needed to hold it on the same slope, assuming
 the same wheel size. If the brakes cannot hold, the vehicle rolls downhill.
 If the tyres cannot grip, it slides.
 
+The widget below illustrates these effects, ignoring tyre load sensitivity for simplicity.
+
 <div class="widget" data-widget="holding-slope"></div>
 
 <span id="rolling-back-on-a-hill-start"></span>
@@ -65,10 +67,13 @@ car until the [clutch](coupling.md#the-friction-clutch) begins to transmit enoug
 torque to move uphill.
 
 **Hill-start assist** does this automatically by maintaining brake pressure
-for a few seconds after the driver releases the pedal. In many cars it uses the
-same hydraulic valves as [ABS](driver-aids.md#how-abs-works).
+for a few seconds after the driver releases the pedal. It is usually another
+function of the [ABS/ESC module](driver-aids.md), using the same computer,
+sensors and hydraulic valves. In most passenger cars it operates automatically,
+without a dedicated button.
 
-<span class="sources">[Mazda on hill launch assist](https://owners-manual.mazda.com/gen/en/mazda6/mazda6_8eb2eo14k/contents/05050107.html)</span>
+<span class="sources">[Mazda on hill launch assist](https://owners-manual.mazda.com/gen/en/cx-5/cx-5_8hy1eo20a/contents/05050300.html) ·
+[Bosch on additional ESP functions](https://www.bosch-mobility.com/en/solutions/braking-systems/esp-value-added-functions/)</span>
 
 ### Auto hold
 
@@ -76,9 +81,12 @@ Unlike hill-start assist, **auto hold** is designed to hold the vehicle througho
 a temporary stop, even on level ground. It also prevents an automatic car
 from [creeping](coupling.md#creep) while in D.
 
-The function is usually enabled with a button. It releases the brakes when
-the driver moves off. Some systems transfer the hold to the electric parking
-brake when the engine is switched off.
+The function is usually enabled with a button and releases the brakes when
+the driver moves off. Like hill-start assist, auto hold typically uses the
+ABS/ESC module to maintain brake pressure. Some systems transfer the hold to
+the electric parking brake after a prolonged stop or when the engine is switched off.
+
+![A black button labelled AUTO HOLD with a small indicator light above the lettering.](img/auto-hold.svg "Auto hold button.")
 
 <span class="sources">[Mazda on AUTOHOLD](https://www.mazdausa.com/static/manuals/2023/cx-5/contents/05050700.html?hw=hold&kw=hold)</span>
 

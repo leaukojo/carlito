@@ -108,7 +108,7 @@
     function find(selector) { return root.querySelector(selector); }
     var grade = find('#' + id + '-grade'), mass = find('#' + id + '-mass');
     var brake = find('#' + id + '-brake');
-    var tyre = 'All-season', ground = 'Ice';
+    var tyre = 'All-season', ground = 'Dry asphalt';
     function options(selector, names, selected, choose) {
       var group = find(selector);
       names.forEach(function (name) {
