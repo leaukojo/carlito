@@ -340,7 +340,7 @@ shafts pointing in different directions. Between these joints, two metal
 tubes with matching non-circular profiles slide inside one another. This
 **telescoping shaft** can change length while continuing to transmit torque.
 
-![A PTO driveshaft shown aligned and extended, then angled and shortened. Universal joints pivot at the ends while the inner tube slides farther into the outer tube. A cross-section shows two nested square profiles.](img/pto-driveshaft.svg "The same driveshaft in two positions, with the protective guard omitted to show the mechanism.")
+![A PTO driveshaft shown aligned and extended, then angled and shortened. Universal joints pivot at the ends while the inner tube slides farther into the outer tube. A cross-section shows two nested square profiles. An exploded detail shows the two perpendicular yokes and the four pivot pins of the universal-joint cross; the protective guard is not shown.](img/pto-driveshaft.svg)
 
 A protective guard surrounds the rotating components and is designed to
 remain stationary. Without it, the rotating shaft could catch clothing

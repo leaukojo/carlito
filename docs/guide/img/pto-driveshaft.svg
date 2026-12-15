@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" style="max-width:38rem" class="pto-shaft">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="484" viewBox="0 0 600 484" style="max-width:38rem" class="pto-shaft">
 <title>Universal joints and telescoping PTO driveshaft</title>
-<desc>The same unguarded schematic shaft appears in two positions. The two universal joints change angle and the inner square-profile tube slides farther into the outer tube. The tube lengths remain unchanged. The cross-section depicts an illustrative square profile; actual PTO shaft profiles vary.</desc>
+<desc>The same unguarded schematic shaft appears in two positions. The two universal joints change angle and the inner square-profile tube slides farther into the outer tube. The tube lengths remain unchanged. The cross-section depicts an illustrative square profile; actual PTO shaft profiles vary. The exploded universal joint detail shows each yoke receiving a different pair of opposite trunnions of the cross. The two pivot axes are perpendicular.</desc>
 <style>
 .pto-shaft {
  --bg:var(--fig-fill,#f3f1ec);--ink:var(--fig-ink,#1c1c1f);
@@ -16,7 +16,7 @@
 .pto-shaft text{font:600 15px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
 .pto-shaft .small{font-size:13px}
 </style>
-<rect width="600" height="300" rx="16" fill="var(--bg)"/>
+<rect width="600" height="484" rx="16" fill="var(--bg)"/>
 <g stroke-linecap="round" stroke-linejoin="round">
  <g>
  <g fill="var(--metal)" stroke="var(--ink)" stroke-width="1.6">
@@ -85,5 +85,46 @@
  </g>
  <text x="510" y="211">Cross-section</text>
  <text x="510" y="229" class="small">Matching profiles</text>
+</g>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M27 302H573" stroke="var(--metal)" stroke-width="1.5"/>
+ <text x="300" y="327">Universal joint (exploded)</text>
+ <!-- Assembly guides follow the shaft axis from each cross bearing to its corresponding yoke eye. -->
+ <g stroke="var(--ink)" opacity=".45" stroke-width="1.3" stroke-dasharray="4 4" fill="none">
+  <path d="M226 355H300M226 413H300M280 362H365M320 406H405"/>
+ </g>
+ <!-- Left yoke: eyes on the vertical pair of trunnions. -->
+ <g fill="var(--outer)" stroke="var(--ink)" stroke-width="1.7">
+  <path d="M96 373H151L166 364V404L151 395H96Z" fill="var(--metal)"/>
+  <path d="M151 373Q169 367 184 352L218 347Q240 347 240 355Q240 363 218 363L192 366L177 385L151 385Z"/>
+  <path d="M151 395Q169 401 184 416L218 421Q240 421 240 413Q240 405 218 405L192 402L177 383L151 383Z"/>
+  <ellipse cx="226" cy="355" rx="8.5" ry="4.6" fill="var(--bg)"/>
+  <ellipse cx="226" cy="413" rx="8.5" ry="4.6" fill="var(--bg)"/>
+ </g>
+ <!-- Cross: two orthogonal pairs of cylindrical bearing journals. -->
+ <g stroke="var(--ink)" stroke-width="1.6" fill="var(--metal)">
+  <path d="M274 368L294 389L306 379L286 356Z"/>
+  <ellipse cx="280" cy="362" rx="5.5" ry="7" transform="rotate(42 280 362)"/>
+  <path d="M292 355V413Q300 420 308 413V355Z"/>
+  <ellipse cx="300" cy="355" rx="8" ry="4.8"/>
+  <path d="M294 379L314 400L326 412L306 391Z"/>
+  <ellipse cx="320" cy="406" rx="5.5" ry="7" transform="rotate(-42 320 406)"/>
+  <ellipse cx="300" cy="413" rx="8" ry="4.8"/>
+  <circle cx="300" cy="384" r="10"/>
+ </g>
+ <!-- Right yoke: eye centres aligned with the other pair of journals. -->
+ <g fill="var(--inner)" stroke="var(--ink)" stroke-width="1.7">
+  <path d="M365 350Q350 350 350 362Q350 374 365 374L413 386L436 395L451 382L424 369Z"/>
+  <ellipse cx="365" cy="362" rx="8" ry="9" fill="var(--bg)"/>
+  <path d="M432 373H504V395H432Z" fill="var(--metal)"/>
+  <path d="M405 394Q390 394 390 406Q390 418 405 418L443 402L459 392L446 380L425 392Z"/>
+  <ellipse cx="405" cy="406" rx="8" ry="9" fill="var(--bg)"/>
+ </g>
+ <g stroke="var(--ink)" stroke-width="1.2" fill="none">
+  <path d="M174 447V414M300 447V425M435 447V420"/>
+ </g>
+ <text x="174" y="467">Yoke</text>
+ <text x="300" y="467">Cross</text>
+ <text x="435" y="467">Yoke</text>
 </g>
 </svg>
