@@ -435,26 +435,14 @@ a **float position**, which allows oil to flow freely between the cylinder
 and reservoir. This allows an implement to move in response to uneven
 ground without the operator continually adjusting its position.
 
-#### Pressure and flow
+<span id="pressure-and-flow"></span>
 
-Pressure determines how much force a cylinder can exert, while flow
-determines how quickly it moves. A heavily loaded trailer requires more
-pressure to begin lifting than an empty one. Increasing the flow rate
-(the volume of oil delivered each second) makes it rise faster.
-
-At the same pressure, a larger piston can push harder because the oil acts
-over a larger area. But at the same flow rate, it moves more slowly because
-it needs more oil for every centimetre of travel.
-
-This also explains why a typical double-acting cylinder can push harder
-than it can pull. On the rod side, the rod itself occupies part of the
-piston's area. Oil acting on this smaller area produces less force at the
-same pressure, but retracts the cylinder faster at the same flow rate.
-
-Two tractors with similar maximum hydraulic pressure may therefore move
-the same implement at different speeds because their pumps supply different
-flow rates. If a load demands more pressure than the system can supply,
-the cylinder cannot move it.
+An implement may specify a minimum hydraulic
+[pressure and flow rate](mechanical-basics.md#pressure-and-flow).
+Insufficient pressure can prevent a loaded cylinder from moving, while
+insufficient flow can make the mechanism operate too slowly. The tractor's
+hydraulic capabilities therefore matter when choosing an implement, just
+as its engine power and PTO speed do.
 
 Hydraulics can also power rotating machinery. A **hydraulic motor**
 converts the oil flow into continuous rotation, for example to turn a fan

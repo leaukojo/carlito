@@ -188,3 +188,39 @@ starter motor until the gear pulls out of mesh.
 A [torque converter stator](coupling.md#let-the-stator-turn-one-way) uses the same principle with
 one ring fixed. The clutch holds the stator when oil pushes it backwards and lets it turn when
 the oil pushes it forwards.
+
+## Hydraulics
+
+A hydraulic pump moves liquid through a system of pipes or hoses. Since oil
+is nearly incompressible, it can transmit force and motion to a mechanism
+some distance away. In a hydraulic cylinder, the oil acts on a piston
+attached to a rod. A valve directs the oil into or out of the cylinder,
+allowing the rod to move.
+
+### Pressure and flow
+
+Pressure determines how much force the oil exerts on a given area. A pump
+supplies oil, but the pressure needed to move a piston depends on the load
+resisting it. Lifting a heavily loaded trailer requires more pressure than
+lifting an empty one. The flow rate (the volume of oil delivered each
+second) determines how quickly a piston of a given size moves.
+
+At the same pressure, a larger piston can push harder because the oil acts
+over a larger area. But at the same flow rate, it moves more slowly because
+it needs more oil for every centimetre of travel.
+
+In a typical double-acting cylinder, oil can act on either side of the
+piston. The rod occupies part of the area on one side. At the same supply
+pressure and with negligible return pressure, the cylinder therefore
+exerts less force when retracting than when extending. At the same flow
+rate into the cylinder, it retracts faster, because the smaller chamber
+area requires less oil for the same distance of travel.
+
+A relief valve or pressure-regulating pump limits the system pressure.
+If the load demands more pressure than the system can supply, the
+cylinder cannot move it.
+
+[ILLUSTRATION PENDING]
+
+See [The hydraulic remote](implements.md#the-hydraulic-remote) for how a
+tractor uses hydraulic cylinders and motors to power its implements.
