@@ -11,8 +11,7 @@ how the machinery affects the tractor's grip, and how the operator controls it f
 <span class="badge yes" title="Four mounted implements and a drawbar trailer">Tractor</span>
 </div>
 
-A tractor can plough a field in the morning, mow grass in the afternoon and haul a
-trailer in the evening. The engine, wheels and cab remain the same: the farmer
+The same tractor can plough a field, mow grass or haul a trailer. The engine, wheels and cab remain the same: the farmer
 changes the machinery attached to the tractor. These interchangeable agricultural
 tools are called [implements](glossary.md#implement).
 
@@ -126,7 +125,7 @@ The mounting points move along arcs rather than vertically in straight lines.
 Consequently, lifting the hitch can change the angle of the implement even
 when the top link has not been adjusted.
 
-<span class="sources">[John Deere — rockshaft and three-point hitch controls](https://techinfo-omview.apps-prod-vpn.us.e06.c01.johndeerecloud.com/legacy/cceomview/omlvu25575_h2/Output/OMLVU25575_H27.html) · [John Deere — planter hitch options](https://www.deere.com/assets/pdfs/region-4/industries/government-and-military-sales/contracts/price-pages/agricultural/Planting_Seeding_Less%20PUKs_01Feb2024.pdf#page=479)</span>
+<span class="sources">[John Deere — rockshaft and three-point hitch controls](https://techinfo-omview.apps-prod-vpn.us.e06.c01.johndeerecloud.com/omview/omre41745/6) · [John Deere — planter hitch options](https://www.deere.com/assets/pdfs/region-4/industries/government-and-military-sales/contracts/price-pages/agricultural/Planting_Seeding_Less%20PUKs_01Feb2024.pdf#page=479)</span>
 
 <span id="what-if-the-tool-needs-to-tilt"></span>
 
@@ -139,8 +138,7 @@ connections still hold the frame, but the deck can move relative to it.
 
 In this example, a transverse pin lets the green arm pitch up and down. A
 second pin, running along the arm, lets the deck roll from side to side. The
-deck can follow the ground without requiring the tractor itself to tilt by the
-same amount.
+deck can follow the ground with less dependence on the tractor's own angle.
 
 <div class="widget" data-widget="mower-joints"></div>
 
@@ -215,7 +213,7 @@ Several factors determine how hard a plough is to pull:
   speed-independent term and a term proportional to the square of speed.
   This is an estimate for field operating speeds, not a universal law.
 
-<span class="sources">[Lee et al. — effect of tillage depth and field conditions on tractor load](https://pmc.ncbi.nlm.nih.gov/articles/PMC9003410/) · [ASAE D497.5 — agricultural machinery management data](https://www.tractoresymaquinas.com/wp-content/uploads/2021/07/ASABE_D497.5.pdf#page=3)</span>
+<span class="sources">[Michigan State University Extension — draft requirements by soil and implement](https://www.canr.msu.edu/resources/bulletin-e-3515-used-farm-equipment-markets-planning-the-purchase) · [ASAE D497.5 — agricultural machinery management data](https://www.tractoresymaquinas.com/wp-content/uploads/2021/07/ASABE_D497.5.pdf#page=3)</span>
 
 ### Grip and engine power
 
@@ -241,6 +239,8 @@ raise the front of the tractor. This effect is separate from the weight of the
 implement, and depends on the height and direction of the pulling force.
 A low drawbar reduces the leverage of a horizontal pull.
 
+<span class="sources">[LSU AgCenter — ballasting and weight transfer](https://www.lsuagcenter.com/topics/lawn_garden/ornamentals/equipment/compact_tractors/ballasting-compact-utility-tractors)</span>
+
 ### Position control and draft control
 
 The hitch's position control maintains a selected linkage position relative to
@@ -250,7 +250,7 @@ below the soil surface, especially on uneven ground.
 
 During ploughing, the tool might encounter a patch of harder soil. At the same
 depth, the required pull rises, the engine slows or the tyres begin to spin.
-Many tractors have a second control mode called **draft control**.
+Many tractors have a control function called **draft control**.
 
 A mechanical sensing mechanism or electronic force sensors in the linkage
 detect the increase in pulling force. The control system operates the hydraulic
@@ -264,7 +264,7 @@ depth may vary. Many tractors allow the operator to combine draft and position
 control or limit the depth, rather than choosing between constant pull and
 constant position alone.
 
-<span class="sources">[John Deere — load/depth mix and draft control](https://techinfo-omview.apps-prod-vpn.us.e06.c01.johndeerecloud.com/omview/omar112280/128) · [Farmtrac — hydraulic lift and draft sensing](https://www.manualslib.com/manual/1228849/Farmtrac-6060dt.html?page=29)</span>
+<span class="sources">[John Deere — load/depth mix and draft control](https://techinfo-omview.apps-prod-vpn.us.e06.c01.johndeerecloud.com/omview/omar112280/128)</span>
 
 ## The PTO
 
@@ -326,7 +326,7 @@ Older transmission-driven PTOs may stop when the main clutch is disengaged.
 Other older tractors have a two-stage clutch which allows the wheel drive to
 be disengaged before the PTO drive.
 
-<span class="sources">[John Deere — 540E PTO ratio](https://shop.deere.com/us/product/BLV10385%3A-2-Speed-Power-Take-Off-%28PTO%29-Kit--%28OOS-Only%29/p/BLV10385) · [TractorData — PTO drive arrangements](https://www.tractordata.com/articles/technical/pto.html)</span>
+<span class="sources">[John Deere 5067E — economy PTO (Ag-Power dealer)](https://ag-power.com/new-equipment/Agriculture/Tractors/Utility-Tractors/5E-Utility-Tractors/5067e-utility-tractor) · [TractorData — PTO drive arrangements](https://www.tractordata.com/articles/technical/pto.html)</span>
 
 </details>
 
@@ -477,7 +477,7 @@ function being used.
 
 </details>
 
-<span class="sources">[AEF — ISOBUS functionalities](https://www.aef-online.org/aef-tour/) · [Erich Jaeger — ISO 11783-2 connectors](https://www.erich-jaeger.com/en-US/products/standards/iso-11783-2/isobus-connectors-for-agricultural-machinery) · [Amazone — spreader weighing and metering](https://amazone.net/en/products-digital-solutions/agricultural-technology/fertilising-technology/trailed-spreader/pro-weighing-system-with-torque-measuring-system-1443608)</span>
+<span class="sources">[AEF — ISOBUS functionalities](https://www.aef-online.org/aef-tour/) · [Erich Jaeger — ISO 11783-2 connectors](https://www.erich-jaeger.com/en/products/standards/isobus-connectors-for-agricultural-machinery) · [Amazone — spreader weighing and metering](https://amazone.net/en/products-digital-solutions/agricultural-technology/fertilising-technology/trailed-spreader/pro-weighing-system-with-torque-measuring-system-1443608)</span>
 
 ## On the trucks
 
