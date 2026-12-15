@@ -327,9 +327,10 @@ can limit wheelspin while ESC continues monitoring the vehicle's direction.
 A high load raises a truck's centre of gravity. A truck with a high centre of gravity may
 begin to roll over before its tyres slide (see [Weight transfer and rollover](weight-transfer.md#wheel-lift-and-rollover)).
 
-Directional stability control helps a truck follow the driver's intended path. Roll
-stability control has a different objective: reducing the risk of rollover. A truck can
-follow the intended path and still be travelling too fast for the bend.
+On trucks, ESC can incorporate two functions: **directional stability control**, which
+we have just described, and **roll stability control**, which aims to prevent the vehicle
+from tipping over. A truck can follow the intended path and still be travelling too fast
+for the bend.
 
 ![A truck approaching rollover in a left bend, followed by the roll stability system applying the brakes and reducing drive torque. As the truck slows, outward load transfer decreases.](img/truck-roll-stability.svg "Roll stability control reduces speed before the inner wheels lift.")
 
@@ -339,8 +340,28 @@ trailer brakes. Reducing speed is particularly effective because sideways accele
 in a bend is proportional to the square of speed: at half the speed, the same bend
 requires only a quarter of the sideways acceleration.
 
+Unlike directional stability control, which primarily uses selective braking to
+correct vehicle rotation, roll stability control aims to reduce vehicle speed.
+It can therefore apply the brakes to all wheels simultaneously.
+
 The system aims to intervene before significant wheel lift develops. It cannot guarantee
 that a heavily loaded or abruptly steered vehicle will remain upright.
+
+<details><summary>Why roll stability control may brake wheels selectively</summary>
+
+As the inner wheels become unloaded, they can transmit very little braking force.
+Applying more braking pressure to the outer wheels can make better use of the
+available grip. However, unequal braking forces also create a turning moment.
+Braking the outer wheels more strongly can make the truck turn less sharply,
+reducing sideways acceleration but potentially causing it to run wide. An integrated
+ESC system can coordinate directional and roll stability interventions to balance
+these objectives.
+
+Some systems also briefly apply the inner wheel brakes to assess rollover risk.
+If these wheels slow down unusually quickly, the computer can infer that they
+are becoming unloaded and intervene before the vehicle tips over.
+
+</details>
 
 <details><summary>Independent trailer stability control</summary>
 
