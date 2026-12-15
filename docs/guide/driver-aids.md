@@ -274,25 +274,15 @@ corrective turning moment required.
 
 ESC can also ask the engine or motor to reduce driving torque. When the driver is
 accelerating, this leaves more of the driven tyres' grip available for cornering.
-Braking can additionally reduce vehicle speed, reducing the sideways force needed
-to follow the bend.
+Braking can also help by reducing vehicle speed. Although braking consumes some of
+the tyres' available grip and can potentially worsen understeer or oversteer, slowing
+down reduces the sideways force needed to follow the bend. ESC must therefore balance
+these two effects when selecting which wheels to brake and how hard.
 
-Unlike basic ABS, ESC can build brake pressure even when the driver is not pressing the
-brake pedal. In a hydraulic system, a pump or other pressure source supplies the pressure
-needed for the intervention.
-
-Select a wheel in the following diagram to see how an individual braking force creates
-a turning moment.
-
-<div class="widget" data-widget="esc-moment"></div>
-
-<div class="widget-limits" hidden>
-
-This is a top-view force diagram, not a simulation of a moving vehicle. It assumes straight
-wheels and a backwards braking force. Real wheel angles, sideways tyre forces, available
-grip and weight transfer also influence the turning moment.
-
-</div>
+While ABS only regulates brake pressure when the driver brakes, ESC can also generate
+brake pressure independently, even when the driver is not pressing the brake pedal.
+In a hydraulic system, a pump or other pressure source supplies the pressure needed
+for the intervention.
 
 <span class="sources">[Bosch on electronic stability control](https://www.bosch-mobility.com/en/solutions/braking-systems/electronic-stability-program/) · [Toyota on vehicle stability control](https://jdmfsm.info/Auto/Japan/Toyota/Corolla/E170%20Corolla%20Auris%20%282012-2019%29/2012-2018%20Corolla%20Auris%20NRE180%20ZRE181%20NDE180%20Service%20Manual%20General%20%28N00015%29/N00015/manual/ncf/contents/NM100000000407C.html) · [Brake force allocation example](https://patents.google.com/patent/US6122584A/en) · [Chalmers University: Vehicle Dynamics Compendium, section 4.6.2.1](https://research.chalmers.se/publication/520229/file/520229_Fulltext.pdf#page=323) · [Polytechnic University of Turin: ESC wheel selection and lateral force, pp. 3–4](https://iris.polito.it/retrieve/e384c42e-157a-d4b2-e053-9f05fe0a1d67/2011%20VSD%20esc%20skf_PORTO.pdf#page=4)</span>
 
