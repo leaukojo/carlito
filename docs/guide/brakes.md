@@ -209,10 +209,37 @@ hot enough to soften, smear and leave dark skid marks on the road. A locked whee
 can also wear away a single patch of tread, leaving a flat spot that causes vibration
 when the wheel rolls again.
 
+At the tiny points where rubber touches the rough road surface, temperatures can rise
+within milliseconds. This local, short-lived rise is called **flash temperature**.
+Excessive heating can reduce grip, even during a single emergency stop. With the same
+braking torque, reduced grip can cause more slip, concentrating still more of the
+braking energy at the tyre-road contact.
+
 <span class="sources">[OpenStax on rolling motion](https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion) ·
-[Study of tyre energy losses under braking](https://link.springer.com/article/10.1007/s11012-025-01983-7)</span>
+[Study of tyre energy losses under braking](https://link.springer.com/article/10.1007/s11012-025-01983-7) ·
+[Research on rubber friction and flash temperature](https://pubmed.ncbi.nlm.nih.gov/21690888/) ·
+[Study of tyre tread block heating](https://link.springer.com/article/10.1007/s11249-026-02150-z)</span>
 
 <div class="widget" data-widget="brake-energy-split"></div>
+
+</details>
+
+<details><summary>Tyre temperature management</summary>
+
+Tyres have a range of temperatures at which their rubber provides good grip.
+Below this range, the rubber may be too stiff to grip effectively. Above it,
+grip can decrease and wear can accelerate.
+
+This is particularly important in motorsport. Teams monitor tyre temperatures,
+choose rubber compounds suited to the track conditions and, where permitted, use
+heated blankets to warm the tyres before a race. Drivers also manage how hard they
+accelerate, brake and corner to keep the tyres within their useful temperature range.
+
+Unlike flash temperature, which changes almost instantly at the contact points,
+the overall temperature of the tread changes more gradually over a lap.
+
+<span class="sources">[Pirelli on tyre operating temperatures](https://www.pirelli.com/global/en-ww/race/racingspot/seeing-through-the-window-50931/) ·
+[Tyre temperature measurements in motorsport](https://www.pirelli.com/tires/en-us/motorsport/car/gt/slick)</span>
 
 </details>
 
