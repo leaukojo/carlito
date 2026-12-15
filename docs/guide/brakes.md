@@ -596,6 +596,11 @@ Unlike a driveline retarder, these two devices increase the braking effect of th
 diesel engine itself. The wheels turn the engine through the transmission while
 fuel injection is cut.
 
+These systems are particularly useful on diesel engines because they naturally
+provide less [engine braking](engine.md#engine-braking) than comparable petrol
+engines. They increase the resistance of the engine to rotation, allowing it to
+absorb considerably more energy from the moving vehicle.
+
 An **exhaust brake** uses a valve in the exhaust system to restrict the passage
 of exhaust gases. The pistons must work harder to push air out of the cylinders,
 so the engine absorbs more energy from the moving vehicle. Exhaust brakes are
