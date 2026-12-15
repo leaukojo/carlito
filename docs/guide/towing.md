@@ -31,8 +31,9 @@ in slope and, depending on its design, lean independently.
 The [kingpin](glossary.md#kingpin) is a vertical steel pin fixed under the front
 of the semi-trailer. As the tractor unit reverses underneath, the slot in the
 [fifth wheel](glossary.md#fifth-wheel) guides the kingpin into locking jaws. The
-jaws stop the trailer from pulling away, while the broad greased plate carries
-the trailer's weight.
+jaws grip the narrower neck of the kingpin. In the design shown below, a locking
+bar prevents the moving jaw from reopening. The broad greased plate carries the
+trailer's weight.
 
 This arrangement allows the trailer to turn around the kingpin (yaw) and to pitch
 relative to the tractor as the road rises or falls. The pitching motion occurs
@@ -40,7 +41,16 @@ at the fifth wheel's transverse pivot bearings. On an ordinary road-going fifth
 wheel, little independent roll is possible, so the truck and trailer tend to
 lean together.
 
-![Animated top and side views show the trailer turning around the kingpin and pitching with the fifth wheel around its transverse bearing. A static section shows the locking jaws around the kingpin.](img/fifth-wheel.svg "Yaw around the kingpin; pitch around the transverse bearings.")
+<div class="widget" data-widget="fifth-wheel"></div>
+
+<div class="widget-limits" hidden>
+
+The locking animation shows a simplified single-jaw fifth wheel. The release handle,
+springs and interlocks are omitted. Other designs use two moving jaws.
+
+</div>
+
+<span class="sources">[JOST — fifth wheel components](https://jostinternational.com/blog/5-parts-fifth-wheel)</span>
 
 Because the coupling is near the truck's driven axles, part of the trailer's weight
 rests on those wheels and increases their [available grip](slip.md#a-tyre-pressed-harder-grips-more-but-not-in-proportion).
