@@ -181,7 +181,7 @@ parking brake that uses an electric motor to apply the brakes.
 
 <span class="sources">[HELLA's guide to handbrake cables](https://www.hella.com/techworld/uk/technical/brakes/brake-line-and-hand-brake-cables/)</span>
 
-### One brake, two ways to apply it
+## One brake, two ways to apply it
 
 Many cars do not have a completely separate set of brakes for parking. The foot brake
 and handbrake can act on the very same rear brake pads, using two different mechanisms:
@@ -219,6 +219,9 @@ A conventional handbrake acts on the rear wheels. If used while moving, it can m
 wheels lock and lose their sideways grip. The back of the car can then swing out, as in
 the rear-wheel-lock drawing above. In motorsport, some drivers deliberately use this
 effect to start a controlled slide called a drift. This is not a normal way to stop a car.
+
+<span class="sources">[Formula DRIFT's guide to competition hardware](https://news.formulad.com/2019/fd-news/10-car-mods-used-for-professional-drifting/) ·
+[Engineering survey of drift entry and sustained slides](https://www.mdpi.com/2673-9909/5/2/33)</span>
 
 <figure>
 <img src="img/car-oversteer-wet.jpg" alt="A car drifting on a wet track with its tail swung out and its body angled away from its path">
@@ -436,9 +439,9 @@ the engine work harder to push exhaust gases out, or a retarder.
 
 ## The retarder
 
-Imagine stirring a bowl of thick liquid. The liquid resists the movement of your spoon.
-A common type of truck **[retarder](glossary.md#retarder)** uses a similar idea: it
-resists the rotation of the driveline by moving oil.
+Imagine moving a paddle through water. You have to exert force to keep the water moving.
+A common type of truck **[retarder](glossary.md#retarder)** uses a similar principle:
+it resists the rotation of the driveline by continually accelerating and redirecting oil.
 
 Inside the retarder are two bladed wheels facing each other. One, called the rotor,
 spins with the driveline. The other, called the stator, stays fixed. The rotor sends
