@@ -1,5 +1,3 @@
-[AI-GENERATED CONTENT AWAITING HUMAN REVIEW]
-
 # Towing
 
 <p class="lead">This page explains how trailers are coupled, how they follow a vehicle
@@ -127,6 +125,31 @@ A well-balanced braking system makes better use of the grip available at all axl
 
 </details>
 
+### Jackknife
+
+If the truck's rear wheels lose their sideways grip during braking, even a slight
+steering movement or uneven grip across the road can cause the rear of the truck
+to slide sideways.
+
+If the trailer is still pushing the truck, it now pushes at an angle, making
+the truck rotate further. As the angle between the two vehicles grows, more of
+the trailer's push acts sideways on the truck.
+
+This can amplify the initial movement until the truck and trailer fold into a V,
+a situation known as a [jackknife](glossary.md#jackknife).
+
+![Seen from above, the truck’s rear wheels slide sideways. As the trailer pushes forward the truck turns across its path, forming a V.](img/jackknife.svg "How a skid at the truck’s rear wheels can fold the rig.")
+
+A [retarder](brakes.md#the-retarder) acting alone brakes the driven wheels of
+the truck, not the trailer. The trailer can therefore still push the truck,
+which is especially problematic on slippery roads.
+
+[ABS](driver-aids.md#abs) helps preserve sideways grip by preventing sustained
+wheel lock, while the trailer's brakes reduce the push on the truck. If the
+trailer wheels lose sideways grip instead, the rear of the trailer can swing out.
+The trailer may also have its own [roll stability controller](driver-aids.md#roll-stability-on-trucks),
+which addresses a different problem: tipping over rather than sliding sideways.
+
 ### How the pedal reaches the trailer
 
 Like the truck, a semi-trailer with [air brakes](brakes.md#air-and-spring-brakes)
@@ -170,31 +193,6 @@ manufacturers brake together.
 <span class="sources">[UN Regulation 13, Annex 10](https://eur-lex.europa.eu/eli/reg/2026/746/oj/eng) · [WABCO Trailer EBS system description](https://www.wabco-customercentre.com/catalog/docs/8150100203.pdf#page=28)</span>
 
 </details>
-
-### Jackknife
-
-If the truck's rear wheels lose their sideways grip during braking, even a slight
-steering movement or uneven grip across the road can cause the rear of the truck
-to slide sideways.
-
-If the trailer is still pushing the truck, it now pushes at an angle, making
-the truck rotate further. As the angle between the two vehicles grows, more of
-the trailer's push acts sideways on the truck.
-
-This can amplify the initial movement until the truck and trailer fold into a V,
-a situation known as a [jackknife](glossary.md#jackknife).
-
-![Seen from above, the truck’s rear wheels slide sideways. As the trailer pushes forward the truck turns across its path, forming a V.](img/jackknife.svg "How a skid at the truck’s rear wheels can fold the rig.")
-
-A [retarder](brakes.md#the-retarder) acting alone brakes the driven wheels of
-the truck, not the trailer. The trailer can therefore still push the truck,
-which is especially problematic on slippery roads.
-
-[ABS](driver-aids.md#abs) helps preserve sideways grip by preventing sustained
-wheel lock, while the trailer's brakes reduce the push on the truck. If the
-trailer wheels lose sideways grip instead, the rear of the trailer can swing out.
-The trailer may also have its own [roll stability controller](driver-aids.md#roll-stability-on-trucks),
-which addresses a different problem: tipping over rather than sliding sideways.
 
 ## Connections between truck and trailer
 
