@@ -520,6 +520,15 @@ through the driven wheels, not directly on the trailer's wheels.
 
 <span class="sources">[Driventic on retarder torque](https://www.driventic.com/products/truck/retarder)</span>
 
+## Regenerative braking
+
+An electric or hybrid vehicle can use its motor as a generator during braking,
+converting some of the vehicle's kinetic energy into electricity stored in the battery.
+This reduces the work of the friction brakes. A full or cold battery may accept less
+energy, so the friction brakes remain necessary.
+
+<span class="sources">[Tesla Model 3 owner's manual on regenerative braking](https://www.tesla.com/ownersmanual/model3/en_us/GUID-3DFFB071-C0F6-474D-8A45-17BE1A006365.html)</span>
+
 ## What Carlito simulates
 
 Carlito models how much braking torque each vehicle can produce, how it is distributed
