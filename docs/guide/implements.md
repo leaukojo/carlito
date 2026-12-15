@@ -127,11 +127,11 @@ weight from pushing the piston back. On many tractors, lowering the hitch
 simply allows the oil to leave the cylinder, so the implement descends under
 its own weight rather than being forced into the ground.
 
-The length of the top link determines the implement's fore-and-aft angle at a
-given hitch height. Changing the length of an adjustable lift rod can level
-the implement from side to side. These settings matter, for example, when
-adjusting a multi-furrow plough so that its individual cutting blades work
-at similar depths.
+Adjusting the length of the top link tilts the implement forwards or
+backwards. Adjusting the length of a lift rod raises or lowers one side of
+the implement relative to the other. For example, a plough with several
+blades needs to be correctly angled and levelled so that each blade cuts
+into the soil at the same depth.
 
 The mounting points move along arcs rather than vertically in straight lines.
 Consequently, lifting the hitch can change the angle of the implement even

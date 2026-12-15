@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="340" viewBox="0 0 780 340">
 <title>Raising a three-point hitch</title>
-<desc>Two side views of the same linkage. Extending the cylinder rotates a crank fixed to the rockshaft. The lift arm pulls the lift rod and the lower link rises. The top link guides the implement as it lifts. Both lower links and lift arms are superimposed in this side view.</desc>
+<desc>Two side views of the same linkage. Extending the cylinder rotates a crank fixed to the rockshaft. The lift arm pulls the lift rod and the lower link rises. The fixed-length top link guides the implement and changes its angle as it lifts. Both lower links and lift arms are superimposed in this side view.</desc>
 <style>
 .hl { color:var(--fig-ink,#1f2b3c); fill:none; stroke-linecap:round; stroke-linejoin:round; font:600 15px system-ui,sans-serif }
 .hl text {fill:currentColor;stroke:none}
@@ -27,32 +27,33 @@
  <g class="hl-body"><path d="M22 228V82L46 64H118L127 88V228Z"/><path d="M28 228H119" fill="none"/><path d="M12 244H365" fill="none" stroke-width="1.5" opacity=".4"/></g>
  <path class="hl-rod" d="M40.00 185.00L106.95 139.39" stroke-width="5"/><path class="hl-cylinder" d="M40.00 185.00L87.93 152.34" stroke-width="16"/>
  <path class="hl-crank" d="M100.00 100.00L106.95 139.39" stroke-width="8"/><circle class="joint" cx="40.00" cy="185.00" r="4"/><circle class="joint" cx="106.95" cy="139.39" r="4"/>
- <path class="hl-link" d="M110.00 140.00L258.87 158.39" stroke-width="7"/><path class="hl-link" d="M104.00 212.00L253.72 221.18" stroke-width="9"/><path class="hl-lift" d="M100.00 100.00L161.08 122.23" stroke-width="9"/><path class="hl-lift" d="M161.08 122.23L191.84 217.38" stroke-width="6"/>
- <g class="hl-implement"><path d="M258.87 158.39L253.72 221.18L318.50 226.49L319.97 208.55L279.11 205.20Z"/><path d="M283.62 223.63L286.80 245.97L307.73 247.68M313.52 226.08L316.70 248.42L333.65 249.81" fill="none" stroke-width="4"/></g>
- <circle class="joint" cx="110.00" cy="140.00" r="4"/><circle class="joint" cx="104.00" cy="212.00" r="4"/><circle class="joint" cx="161.08" cy="122.23" r="4"/><circle class="joint" cx="191.84" cy="217.38" r="4"/><circle class="joint" cx="253.72" cy="221.18" r="4"/><circle class="joint" cx="258.87" cy="158.39" r="4"/><circle class="hl-shaft" cx="100.00" cy="100.00" r="8"/>
+ <path class="hl-link" d="M118.00 175.00L253.72 158.18" stroke-width="7"/><path class="hl-link" d="M104.00 212.00L253.72 221.18" stroke-width="9"/><path class="hl-lift" d="M100.00 100.00L161.08 122.23" stroke-width="9"/><path class="hl-lift" d="M161.08 122.23L191.84 217.38" stroke-width="6"/>
+ <g class="hl-implement"><path d="M253.72 158.18L253.72 221.18L318.72 221.18L318.72 203.18L277.72 203.18Z"/><path d="M283.72 221.18L288.72 243.18L309.72 243.18M313.72 221.18L318.72 243.18L335.72 243.18" fill="none" stroke-width="4"/></g>
+ <circle class="joint" cx="118.00" cy="175.00" r="4"/><circle class="joint" cx="104.00" cy="212.00" r="4"/><circle class="joint" cx="161.08" cy="122.23" r="4"/><circle class="joint" cx="191.84" cy="217.38" r="4"/><circle class="joint" cx="253.72" cy="221.18" r="4"/><circle class="joint" cx="253.72" cy="158.18" r="4"/><circle class="hl-shaft" cx="100.00" cy="100.00" r="8"/>
  <g class="hl-label"><path d="M76.00 49.00L100.00 100.00"/><text x="13" y="45">Rockshaft</text></g>
  <g class="hl-label"><path d="M164.00 49.00L130.54 111.12"/><text x="160" y="45">Lift arm</text></g>
- <g class="hl-label"><path d="M270.00 115.00L184.43 149.19"/><text x="272" y="111">Top link</text></g>
+ <g class="hl-label"><path d="M270 115L185.86 166.59"/><text x="272" y="111">Top link</text></g>
  <g class="hl-label"><path d="M270.00 186.00L176.46 169.81"/><text x="271" y="182">Lift rod</text></g>
  <g class="hl-label"><path d="M65.00 254.00L63.97 168.67"/><text x="12" y="269">Hydraulic cylinder</text></g>
  <g class="hl-label"><path d="M204.00 254.00L178.86 216.59"/><text x="172" y="269">Lower link</text></g>
  <text x="272" y="292" class="hl-small">Implement</text>
- <path class="hl-leader" d="M304 276L317.19 242.44"/>
+ <path class="hl-leader" d="M304 276L318.72 237.18"/>
  </g>
 <g transform="translate(390 35)">
  <text class="hl-heading" x="190" y="18" text-anchor="middle">Raised</text>
  <g class="hl-body"><path d="M22 228V82L46 64H118L127 88V228Z"/><path d="M28 228H119" fill="none"/><path d="M12 244H365" fill="none" stroke-width="1.5" opacity=".4"/></g>
  <path class="hl-rod" d="M40.00 185.00L132.77 122.94" stroke-width="5"/><path class="hl-cylinder" d="M40.00 185.00L88.21 152.75" stroke-width="16"/>
  <path class="hl-crank" d="M100.00 100.00L132.77 122.94" stroke-width="8"/><circle class="joint" cx="40.00" cy="185.00" r="4"/><circle class="joint" cx="132.77" cy="122.94" r="4"/>
- <path class="hl-link" d="M110.00 140.00L246.74 78.34" stroke-width="7"/><path class="hl-link" d="M104.00 212.00L235.80 140.38" stroke-width="9"/><path class="hl-lift" d="M100.00 100.00L158.91 72.53" stroke-width="9"/><path class="hl-lift" d="M158.91 72.53L181.32 169.99" stroke-width="6"/>
- <g class="hl-implement"><path d="M246.74 78.34L235.80 140.38L299.81 151.67L302.94 133.95L262.56 126.83Z"/><path d="M265.34 145.60L266.45 168.13L287.13 171.78M294.89 150.81L295.99 173.34L312.73 176.29" fill="none" stroke-width="4"/></g>
- <circle class="joint" cx="110.00" cy="140.00" r="4"/><circle class="joint" cx="104.00" cy="212.00" r="4"/><circle class="joint" cx="158.91" cy="72.53" r="4"/><circle class="joint" cx="181.32" cy="169.99" r="4"/><circle class="joint" cx="235.80" cy="140.38" r="4"/><circle class="joint" cx="246.74" cy="78.34" r="4"/><circle class="hl-shaft" cx="100.00" cy="100.00" r="8"/>
+ <path class="hl-link" d="M118.00 175.00L216.71 80.35" stroke-width="7"/><path class="hl-link" d="M104.00 212.00L235.80 140.38" stroke-width="9"/><path class="hl-lift" d="M100.00 100.00L158.91 72.53" stroke-width="9"/><path class="hl-lift" d="M158.91 72.53L181.32 169.99" stroke-width="6"/>
+ <g class="hl-implement"><path d="M216.71 80.35L235.80 140.38L297.74 120.69L292.29 103.53L253.22 115.96Z"/><path d="M264.39 131.29L275.82 150.74L295.83 144.38M292.98 122.20L304.41 141.65L320.61 136.50" fill="none" stroke-width="4"/></g>
+ <circle class="joint" cx="118.00" cy="175.00" r="4"/><circle class="joint" cx="104.00" cy="212.00" r="4"/><circle class="joint" cx="158.91" cy="72.53" r="4"/><circle class="joint" cx="181.32" cy="169.99" r="4"/><circle class="joint" cx="235.80" cy="140.38" r="4"/><circle class="joint" cx="216.71" cy="80.35" r="4"/><circle class="hl-shaft" cx="100.00" cy="100.00" r="8"/>
  <g class="hl-motion">
  <path d="M166 119A69 69 0 0 0 162 68" marker-end="url(#hl-arrow)"/>
  <path d="M213 207V161" marker-end="url(#hl-arrow)"/>
  <path d="M338 223V151" marker-end="url(#hl-arrow)"/>
  <path d="M64 151L83 138" marker-end="url(#hl-arrow)"/>
  </g>
+ <text x="190" y="269" text-anchor="middle" class="hl-small">The implement tilts as it rises.</text>
  </g>
 </g>
 </svg>
