@@ -15,14 +15,16 @@ The same tractor can plough a field, mow grass or haul a trailer simply by
 changing the machinery attached to it. Agricultural tools designed to work
 with a tractor are called [implements](glossary.md#implement).
 
-## Five connections
+<span id="five-connections"></span>
+
+## How implements connect to the tractor
 
 A plough needs to be pulled through the soil, a mower needs its blades to turn,
 and a tipping trailer needs something to raise its body. A tractor provides
 several different connections so that each machine can receive the forces, power
 and commands it needs.
 
-![Rear of a tractor showing the three-point hitch, drawbar, PTO shaft, hydraulic couplers and ISOBUS socket.](img/five-connections.svg)
+![Rear of a tractor showing the three-point hitch (the three blue links grouped by a dashed triangle), drawbar, PTO shaft, hydraulic couplers and ISOBUS socket.](img/five-connections.svg)
 
 | Connection | What passes through it | Example |
 | --- | --- | --- |
@@ -40,7 +42,9 @@ connections appropriate to a trailed machine: the drawbar to pull it, the PTO
 to drive its rollers and pickup, hydraulics to open its rear door and ISOBUS
 to report when a bale is ready.
 
-## The drawbar
+## Mechanical connections
+
+### The drawbar
 
 <figure>
 <img src="img/anatomy/tractor-drawbar.jpg" alt="A green drawbar projects below and between the two lower arms on a John Deere tractor">
@@ -75,7 +79,7 @@ farm trailer, not universal limits for agricultural couplings.
 
 <span class="sources">[UN Regulation 147, agricultural couplings and hitch rings](https://unece.org/fileadmin/DAM/trans/main/wp29/wp29regs/2020/R147e.pdf#page=34)</span>
 
-## The three-point hitch
+### The three-point hitch
 
 <figure>
 <img src="img/anatomy/tractor-hitch.jpg" alt="Two lower arms reach back from an orange tractor, with the adjustable top link stowed upright">
@@ -105,7 +109,7 @@ number. A real linkage is movable, and its lower arms can have some sideways
 movement. Adjustable stabilisers limit that movement; purpose-built two-point
 hitches also exist, for example on some planters.
 
-### Raising and lowering the implement
+#### Raising and lowering the implement
 
 The operator does not lift the implement by hand. The engine drives a pump
 which forces oil into a cylinder. The pressure of the oil moves a piston
@@ -140,7 +144,7 @@ when the top link has not been adjusted.
 
 <span id="what-if-the-tool-needs-to-tilt"></span>
 
-### Following uneven ground
+#### Following uneven ground
 
 If a mower were held at a fixed angle relative to the tractor, its blades
 could cut too close to the ground on a ridge or leave tall grass in a hollow.
@@ -207,7 +211,7 @@ support part of its weight instead of the tractor.
 
 <span class="sources">[Penn State Extension — tractor stability and instability](https://extension.psu.edu/tractor-stability-and-instability)</span>
 
-## Draft: pulling through the soil
+### Draft: pulling through the soil
 
 A plough turns over the top layer of soil, burying vegetation and crop
 residues. On a mouldboard plough, a blade called a **share** cuts underneath
@@ -234,7 +238,7 @@ Several factors determine how hard a plough is to pull:
 
 <span class="sources">[ASAE D497.5 — agricultural machinery management data](https://www.tractoresymaquinas.com/wp-content/uploads/2021/07/ASABE_D497.5.pdf#page=3)</span>
 
-### Grip and engine power
+#### Grip and engine power
 
 At the same pulling force, doubling the ground speed doubles the power
 needed at the hitch: the tractor pulls the plough twice as far each second.
@@ -262,7 +266,7 @@ A low drawbar reduces the leverage of a horizontal pull.
 
 <span class="sources">[Penn State Extension — drawbar leverage and rear overturn](https://extension.psu.edu/tractor-stability-and-instability)</span>
 
-### Position control and draft control
+#### Position control and draft control
 
 The hitch's position control maintains a selected linkage position relative to
 the tractor. This works well for carrying an implement or when a consistent
@@ -290,7 +294,9 @@ constant position alone.
 
 <span class="sources">[John Deere — load/depth mix and draft control](https://techinfo-omview.apps-prod-vpn.us.e06.c01.johndeerecloud.com/omview/omar112280/128) · [New Holland — electronic draft control and lower-link sensing](https://www.manualslib.com/manual/926989/New-Holland-T6010.html?page=181)</span>
 
-## The PTO
+## Powering implements
+
+### The PTO
 
 A plough can work simply by being pulled through the soil. A mower, on the
 other hand, needs its blades to spin much faster than the tractor's wheels,
@@ -324,7 +330,7 @@ hitch moves or the trailed machine turns. The protective guard is designed to
 remain stationary around the rotating shaft; exposed rotating parts could wind
 clothing around the shaft.
 
-### Shaft speed and engine speed
+#### Shaft speed and engine speed
 
 Common rear PTO speeds are **540 rpm** and **1,000 rpm**. These refer to
 the output shaft, not the engine or the blades. The implement's own gearing
@@ -365,7 +371,7 @@ PTO.
 
 </details>
 
-### Ground speed and working speed
+#### Ground speed and working speed
 
 When a mower enters thick grass, its blades need more torque to cut the
 extra material. The operator can select a lower driving gear so that less
@@ -387,7 +393,7 @@ and requires PTO power to drive its rotating tines.
 
 <span class="sources">[Land Pride — rotary mower operator's manual](https://cdn-assets.landpride.com/ari/attach/lp/public/manuals/310-302m.pdf#page=14) · [Case IH — tractor transmission technology](https://www.caseih.com/en/cis/our-innovations/transmission-technology)</span>
 
-## The hydraulic remote
+### The hydraulic remote
 
 The hydraulic system that lifts the three-point hitch can also supply power
 to external machinery. A trailer needs to raise its tipping body; a large
@@ -421,7 +427,7 @@ extends the cylinder to raise the body; the body comes down under its
 own weight when the valve lets oil return to the tank. It does not
 need a second powered stroke.
 
-### Pressure and flow
+#### Pressure and flow
 
 Pressure and flow are different. The pump supplies oil, but the pressure
 needed to move the piston depends on the load resisting it. A heavily
@@ -452,7 +458,32 @@ connection.
 
 <span class="sources">[John Deere — selective control valve flow adjustment, float and implement connections](https://techinfo-omview.apps-prod-vpn.us.e06.c01.johndeerecloud.com/omview/omar162529/113)</span>
 
-## The implement bus
+<span id="on-the-trucks"></span>
+
+### PTOs on trucks
+
+The idea of sharing one engine between vehicle propulsion and working
+machinery also applies to commercial vehicles. Trucks with cranes,
+tipping bodies or refuse compactors often use a PTO to drive a
+hydraulic pump. A refuse truck, for example, can lift a bin and
+compact its contents while standing still. The engine may be held
+above idle to supply enough hydraulic flow.
+
+Unlike a farm tractor, a road-going tractor unit hauling an ordinary
+box semi-trailer generally has no need for a PTO. One hauling a
+[tipper semi-trailer](truck.md#moving-loads) may have a **wet kit**:
+a PTO, hydraulic pump, oil reservoir and connections to the trailer.
+The pump sends oil through hoses to the trailer's cylinder, which
+raises the tipping body. The trailer receives hydraulic power through the hoses, not through a
+rotating shaft crossing the fifth wheel.
+
+<span class="sources">[Parker Chelsea — truck PTO applications](https://www.parker.com/Literature/Chelsea%20Products%20Division/Sales%20Literature%20PDFs%20-%20Chelsea%20SA/HY25-0193-B1_US_272F%20Series.pdf) · [Muncie Power — wet kits for tipping trailers](https://munciepower.com/company/blog_detail/wet_line_kits_for_dump_trailers_two_line_vs_three_line)</span>
+
+## Electronic control of implements
+
+<span id="the-implement-bus"></span>
+
+### ISOBUS
 
 Mechanical and hydraulic connections supply the energy that does the
 work. Modern implements can also contain sensors, electric actuators
@@ -530,25 +561,6 @@ devices involved must support the particular function being used.
 </details>
 
 <span class="sources">[AEF — ISOBUS functionalities](https://www.aef-online.org/aef-tour/) · [Erich Jaeger — ISO 11783-2 connector and pin assignments](https://www.erich-jaeger.com/fileadmin/content/03_Service/Downloads/03_Agricultural%20Vehicles/03_Posters/EJH_-_Poster_-_Information_on_ISOBUS_en.pdf) · [Amazone — spreader weighing and metering](https://amazone.net/en/products-digital-solutions/agricultural-technology/fertilising-technology/trailed-spreader/pro-weighing-system-with-torque-measuring-system-1443608)</span>
-
-## On the trucks
-
-The idea of sharing one engine between vehicle propulsion and working
-machinery also applies to commercial vehicles. Trucks with cranes,
-tipping bodies or refuse compactors often use a PTO to drive a
-hydraulic pump. A refuse truck, for example, can lift a bin and
-compact its contents while standing still. The engine may be held
-above idle to supply enough hydraulic flow.
-
-Unlike a farm tractor, a road-going tractor unit hauling an ordinary
-box semi-trailer generally has no need for a PTO. One hauling a
-[tipper semi-trailer](truck.md#moving-loads) may have a **wet kit**:
-a PTO, hydraulic pump, oil reservoir and connections to the trailer.
-The pump sends oil through hoses to the trailer's cylinder, which
-raises the tipping body. The trailer receives hydraulic power through the hoses, not through a
-rotating shaft crossing the fifth wheel.
-
-<span class="sources">[Parker Chelsea — truck PTO applications](https://www.parker.com/Literature/Chelsea%20Products%20Division/Sales%20Literature%20PDFs%20-%20Chelsea%20SA/HY25-0193-B1_US_272F%20Series.pdf) · [Muncie Power — wet kits for tipping trailers](https://munciepower.com/company/blog_detail/wet_line_kits_for_dump_trailers_two_line_vs_three_line)</span>
 
 ## What Carlito simulates
 

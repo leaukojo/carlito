@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="294" viewBox="0 0 440 294">
   <title>The back of a tractor, ready for an implement</title>
-  <desc>The three blue link ends form a triangle around the PTO shaft. The drawbar is below it. Hydraulic couplers and an ISOBUS socket flank the top link mount.</desc>
+  <desc>A dashed blue triangular bracket groups the top link and two lower links as the three-point hitch. The drawbar is below it. Hydraulic couplers and an ISOBUS socket flank the top link mount.</desc>
   <style>
     .fc { color:var(--fig-ink,#1f2b3c); fill:var(--fig-fill,#edf2f8); stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round }
     .fc text { font:600 16px system-ui,sans-serif; fill:currentColor; stroke:none }
@@ -55,6 +55,9 @@
       <text x="435" y="18" text-anchor="end">ISOBUS<tspan x="435" dy="19">socket</tspan></text>
     </g>
     <g class="link">
+      <path d="M220 132L138 225H302Z" fill="none" stroke-width="1.6" stroke-dasharray="4 4" opacity=".85"/>
+      <path class="halo" d="M57 191H110L172 186"/><path class="line" d="M57 191H110L172 186"/>
+      <text x="5" y="168">Three-point<tspan x="5" dy="19">hitch</tspan></text>
       <path d="M220 104v28" stroke-width="13"/>
       <circle cx="220" cy="132" r="10" stroke-width="5"/>
       <use href="#fc-arm"/><use href="#fc-arm" transform="translate(440 0) scale(-1 1)"/>
