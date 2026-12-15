@@ -43,10 +43,10 @@
   <use href="#cr-cylinder"/>
   <path class="cr-valve" d="M116 54V106M103 107H129"/>
   <path class="cr-flow" d="M66 114V132M90 114V132" marker-end="url(#cr-arrow)"/>
-  <text class="cr-muted" x="176" y="59" text-anchor="end">Valve closed</text>
-  <path class="cr-leader" d="M129 56H122"/>
-  <path class="cr-leader" d="M49 166L68 152"/>
-  <text class="cr-muted" x="48" y="180">Piston</text>
+  <text class="cr-muted" x="28" y="57">Valve closed</text>
+  <path class="cr-leader" d="M104 55H112"/>
+  <path class="cr-leader" d="M133 149H151"/>
+  <text class="cr-muted" x="155" y="153">Piston</text>
   <text class="cr-label" x="105" y="218" text-anchor="middle">Air stays in cylinder</text>
   <text class="cr-muted" x="105" y="235" text-anchor="middle">Pushes piston down</text>
   <text class="cr-muted" x="105" y="249" text-anchor="middle">on the next stroke</text>
@@ -57,8 +57,8 @@
   <use href="#cr-cylinder"/>
   <path class="cr-valve" d="M116 54V119M103 120H129"/>
   <path class="cr-flow" d="M65 131Q92 129 100 118Q102 112 109 106V94Q109 82 130 82H170" marker-end="url(#cr-arrow)"/>
-  <text class="cr-muted" x="176" y="59" text-anchor="end">Valve opens</text>
-  <path class="cr-leader" d="M129 56H122"/>
+  <text class="cr-muted" x="28" y="57">Valve opens</text>
+  <path class="cr-leader" d="M104 55H112"/>
   <text class="cr-muted" x="171" y="120" text-anchor="middle">Exhaust</text>
   <path class="cr-leader" d="M171 109V91"/>
   <text class="cr-label" x="105" y="218" text-anchor="middle">Compressed air escapes</text>
