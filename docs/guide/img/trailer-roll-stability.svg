@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="300" viewBox="0 0 620 300" role="img" aria-labelledby="title desc">
+<title id="title">Independent trailer roll stability control</title>
+<desc id="desc">Side view of a tractor and loaded semi-trailer. The tractor driver has not requested braking. The trailer's own electronic brake controller detects rollover risk and commands the trailer axle brakes, shown in red, slowing the whole combination.</desc>
+<style>
+svg{font:14px system-ui,-apple-system,"Segoe UI",sans-serif;--ink:var(--fig-ink,#1c1c1f);--muted:var(--fig-muted,#62626a);--fill:var(--fig-fill,#f3f1ec);--blue:var(--fig-blue,#1d5ca8);--red:var(--fig-red,#b3261e);fill:var(--ink)}
+.body{fill:var(--fill);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}.chassis,.tyre{fill:var(--ink)}.hub{fill:var(--fill);stroke:var(--muted);stroke-width:1.6}.brake{fill:var(--fill);stroke:var(--red);stroke-width:4}.line{stroke:var(--muted);stroke-width:1.5;fill:none}.glass{fill:var(--blue);fill-opacity:.22;stroke:var(--blue);stroke-width:1.2}.signal{stroke:var(--red);stroke-width:2;fill:none;stroke-dasharray:4 3}.head{fill:var(--red)}.controller{fill:var(--fill);stroke:var(--blue);stroke-width:2}.small{font-size:12px}.active{fill:var(--red);font-weight:600}.heading{font-weight:600}.muted{fill:var(--muted)}
+@media(prefers-color-scheme:dark){svg{--ink:var(--fig-ink,#e9e7e2);--muted:var(--fig-muted,#a6a6b0);--fill:var(--fig-fill,#22242a);--blue:var(--fig-blue,#8ab6ff);--red:var(--fig-red,#f08a80)}}
+</style>
+<text class="heading" x="126" y="23" text-anchor="middle">No braking request</text>
+<text class="heading" x="411" y="23" text-anchor="middle">Trailer detects rollover risk</text>
+<path class="line" d="M19 216H600"/>
+<!-- Tractor chassis, fifth wheel and cab -->
+<rect class="chassis" x="39" y="178" width="193" height="12" rx="2"/>
+<path class="chassis" d="M185 178v-8h30v8Z"/>
+<path class="body" d="M42 177V102Q42 94 50 94H74L88 62H146Q153 62 153 70V177Z"/>
+<path class="glass" d="M51 104H81L92 76H51Z"/>
+<path class="glass" d="M96 76H139V113H86Z"/>
+<path class="line" d="M83 116V168M83 116H142V168H83M125 126h10"/>
+<path class="body" d="M32 164H55V181H32Z"/>
+<rect class="body" x="116" y="181" width="47" height="14" rx="4"/>
+<!-- Trailer front rests on fifth wheel, rear on suspension -->
+<rect class="body" x="177" y="43" width="394" height="117" rx="4"/>
+<path class="line" d="M187 53H561V151H187Z"/>
+<rect class="chassis" x="183" y="160" width="382" height="10" rx="1"/>
+<path class="chassis" d="M193 170h14v8h-14Z"/>
+<path class="line" d="M271 170v22h-8v-22M256 192h21"/>
+<path class="chassis" d="M421 170h124v8H421Z"/>
+<path class="line" stroke-width="4" d="M435 178V196"/><path class="line" stroke-width="4" d="M480 178V196"/><path class="line" stroke-width="4" d="M525 178V196"/>
+<!-- wheels -->
+<circle class="tyre" cx="72" cy="195" r="21"/><circle class="hub" cx="72" cy="195" r="11"/><circle cx="72" cy="195" r="3" fill="var(--muted)"/><circle class="tyre" cx="196" cy="195" r="21"/><circle class="hub" cx="196" cy="195" r="11"/><circle cx="196" cy="195" r="3" fill="var(--muted)"/>
+<circle class="tyre" cx="435" cy="195" r="21"/><circle class="brake" cx="435" cy="195" r="11"/><circle cx="435" cy="195" r="3" fill="var(--red)"/><circle class="tyre" cx="480" cy="195" r="21"/><circle class="brake" cx="480" cy="195" r="11"/><circle cx="480" cy="195" r="3" fill="var(--red)"/><circle class="tyre" cx="525" cy="195" r="21"/><circle class="brake" cx="525" cy="195" r="11"/><circle cx="525" cy="195" r="3" fill="var(--red)"/>
+<!-- Controller and commands to trailer axles only -->
+<rect class="controller" x="309" y="177" width="52" height="27" rx="4"/>
+<path d="M318 190h8l4-6 5 12 5-6h12" stroke="var(--blue)" stroke-width="1.8" fill="none"/>
+<path class="line" d="M335 177V137H411V29"/>
+<path class="signal" d="M361 190H385V231H525"/>
+<path class="signal" d="M435 231V222"/><path class="head" d="M435 216l-4 7h8Z"/><path class="signal" d="M480 231V222"/><path class="head" d="M480 216l-4 7h8Z"/><path class="signal" d="M525 231V222"/><path class="head" d="M525 216l-4 7h8Z"/>
+<text class="small" x="335" y="222" text-anchor="middle">Trailer ECU</text>
+<text class="active" x="480" y="252" text-anchor="middle">Trailer brakes applied</text>
+<path d="M232 268H388M244 260L232 268L244 276" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="muted small" x="310" y="291" text-anchor="middle">The whole combination slows down</text>
+</svg>

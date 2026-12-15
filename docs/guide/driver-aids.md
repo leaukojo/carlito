@@ -373,6 +373,8 @@ The trailer's own wheel-speed and lateral acceleration sensors, and in some syst
 information, help it assess its rollover risk more directly. It can apply its own brakes
 to slow the combination even without a braking request from the driver.
 
+![A tractor and semi-trailer viewed from the side. The trailer controller detects rollover risk independently and activates the trailer axle brakes, slowing the whole combination without a driver brake request.](img/trailer-roll-stability.svg "The trailer can initiate braking independently of the towing vehicle.")
+
 European braking regulations require rollover control on many large air-suspended trailers.
 
 <!-- docs/sources.md § Stability control, R13 5.2.2.23 [179]; R13 Annex 21 2.2.2(a) [179] -->
