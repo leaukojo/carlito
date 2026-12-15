@@ -11,7 +11,7 @@
       .widget[data-widget="fifth-wheel"] input {flex:1;min-width:0}
       .widget[data-widget="fifth-wheel"] .fw-status {font-weight:600;text-align:center;min-height:1.5em}
     </style>
-    <div class="fw-buttons" role="group" aria-label="Mechanism"><button type="button" data-mode="lock">Locking</button><button type="button" data-mode="yaw">Yaw</button><button type="button" data-mode="pitch">Pitch</button></div>
+    <div class="fw-buttons" role="group" aria-label="Mechanism"><button type="button" data-mode="lock">Locking</button><button type="button" data-mode="yaw">Yaw</button><button type="button" data-mode="pitch">Pitch</button><button type="button" data-mode="roll">Roll</button></div>
     <svg viewBox="0 0 420 300" role="img" aria-label="Close-up of the fifth wheel locking mechanism and rotation axes" fill="var(--fig-ink)" font-size="13" font-weight="600">
       <rect width="420" height="300" rx="10" fill="var(--fig-fill)"/>
       <g class="fw-top" stroke="var(--fig-ink)" stroke-width="1.6" stroke-linejoin="round">
@@ -44,21 +44,39 @@
         <g fill="none" stroke-width="1.2"><path class="fw-side-plate" d="M36 65H82L116 99"/><path class="fw-side-jaw" d="M335 74H312L255 137" stroke="var(--fig-blue)"/><path d="M230 187L283 207H316"/><path d="M210 225L162 264H112"/><path class="fw-side-pin" d="M76 157L192 140" stroke="var(--fig-orange)"/></g>
         <g stroke="none"><text x="20" y="60">Trailer plate</text><text x="318" y="69" fill="var(--fig-blue)">Jaw</text><text x="321" y="212">Bearing</text><text x="20" y="279">Fixed chassis</text><text x="20" y="153" fill="var(--fig-orange)">Kingpin</text></g>
       </g>
+      <g class="fw-rear" display="none" stroke="var(--fig-ink)" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M28 250H392" stroke="var(--fig-muted)" stroke-dasharray="5 5"/>
+        <g class="fw-roll-assembly">
+          <rect x="60" y="83" width="300" height="12" rx="2" fill="var(--fig-grid)"/>
+          <path d="M192 95H228V112H222V132H228V141H192V132H198V112H192Z" fill="var(--fig-orange)" stroke="var(--fig-orange)"/>
+          <path d="M72 95H190V107H72ZM230 95H348V107H230Z" fill="var(--fig-blue)" fill-opacity=".3" stroke="var(--fig-blue)"/>
+          <path d="M95 107H190V115H198V129H95ZM325 107H230V115H222V129H325Z" fill="var(--fig-blue)" fill-opacity=".65" stroke="var(--fig-blue)"/>
+          <path d="M102 129H318V146H102Z" fill="var(--fig-blue)" fill-opacity=".25" stroke="var(--fig-blue)"/>
+          <path d="M113 146H145V203H113ZM275 146H307V203H275Z" fill="var(--fig-grid)"/>
+          <path d="M129 156H291" stroke="var(--fig-blue)" stroke-width="7"/>
+          <rect x="113" y="145" width="32" height="23" rx="4" fill="var(--fig-blue)" fill-opacity=".3" stroke="var(--fig-blue)"/>
+          <rect x="275" y="145" width="32" height="23" rx="4" fill="var(--fig-blue)" fill-opacity=".3" stroke="var(--fig-blue)"/>
+          <rect x="95" y="203" width="230" height="16" rx="2" fill="var(--fig-grid)"/>
+        </g>
+        <g fill="none" stroke-width="1.1"><path class="fw-roll-plate" d="M20 43H77L100 83"/><path class="fw-roll-bearing" d="M313 57H348L291 156"/><path class="fw-roll-chassis" d="M320 272H340L300 211"/></g>
+        <g stroke="none"><text x="20" y="39">Trailer plate</text><text x="312" y="38">Pivot</text><text x="312" y="53">bearings</text><text x="318" y="286" text-anchor="middle">Chassis</text></g>
+      </g>
     </svg>
     <div class="fw-status"></div>
-    <div class="fw-controls"><button type="button" class="fw-play">Pause</button><input type="range" min="0" max="1000" value="0" aria-label="Animation position"></div>`;
+    <div class="fw-controls"><button type="button" class="fw-play">Play</button><label class="fw-angle-label" hidden></label><input type="range" min="0" max="1000" value="0" aria-label="Locking sequence"><output class="fw-angle" hidden></output></div>`;
     const $ = s => root.querySelector(s);
     const modes = root.querySelectorAll('[data-mode]');
     const input = $('input'), play = $('.fw-play');
-    let mode = 'lock', position = 0, running = false, frame = 0, start = 0;
+    let mode = 'lock', position = 0, angle = 0, running = false, frame = 0, start = null;
     const clamp = x => Math.max(0, Math.min(1, x));
     function render() {
       const p = position;
-      $('.fw-top').setAttribute('display', mode === 'pitch' ? 'none' : 'inline');
+      $('.fw-top').setAttribute('display', mode === 'lock' || mode === 'yaw' ? 'inline' : 'none');
       $('.fw-side').setAttribute('display', mode === 'pitch' ? 'inline' : 'none');
+      $('.fw-rear').setAttribute('display', mode === 'roll' ? 'inline' : 'none');
       $('.fw-trailer').setAttribute('display', mode === 'yaw' ? 'inline' : 'none');
-      const yaw = 30 * Math.sin(2 * Math.PI * p), pitch = 15 * Math.sin(2 * Math.PI * p);
-      const stage = p < .5 ? p * 2 : (1-p)*2;
+      const yaw = mode === 'yaw' ? angle : 0, pitch = mode === 'pitch' ? angle : 0;
+      const stage = p;
       const travel = mode === 'lock' ? 104 * (1-clamp((stage-.06)/.38)) : 0;
       const jaw = mode === 'lock' ? 90 * (1-clamp((stage-.44)/.22)) : 0;
       const bar = mode === 'lock' ? 143 * (1-clamp((stage-.66)/.18)) : 0;
@@ -73,17 +91,40 @@
       $('.fw-side-plate').setAttribute('d','M36 65H82L'+rotated(116,99));
       $('.fw-side-jaw').setAttribute('d','M335 74H312L'+rotated(255,137));
       $('.fw-side-pin').setAttribute('d','M76 157L'+rotated(198,140));
-      $('.fw-status').textContent = mode==='yaw' ? 'Kingpin turns inside the closed jaw' : mode==='pitch' ? 'Fifth wheel and trailer tilt together' : stage<.44 ? (p<.5?'Kingpin enters the slot':'Kingpin leaves the slot') : stage<.66 ? (p<.5?'Jaw closes around the kingpin':'Jaw opens') : stage<.84 ? (p<.5?'Locking bar slides behind the jaw':'Locking bar retracts') : 'Locked — the bar prevents the jaw reopening';
-      input.value = Math.round(p*1000);
+      const roll = mode === 'roll' ? angle : 0;
+      $('.fw-roll-assembly').setAttribute('transform', 'rotate('+roll+' 210 203)');
+      function rolled(x,y) { const a=roll*Math.PI/180;return [210+(x-210)*Math.cos(a)-(y-203)*Math.sin(a),203+(x-210)*Math.sin(a)+(y-203)*Math.cos(a)].join(' '); }
+      $('.fw-roll-plate').setAttribute('d','M20 43H77L'+rolled(100,83));
+      $('.fw-roll-bearing').setAttribute('d','M313 57H348L'+rolled(291,156));
+      $('.fw-roll-chassis').setAttribute('d','M320 272H340L'+rolled(300,211));
+      $('.fw-status').textContent = mode==='yaw' ? 'Kingpin turns inside the closed jaw' : mode==='pitch' ? 'Fifth wheel and trailer tilt together' : mode==='roll' ? 'Both bearings restrict independent roll' : stage<.44 ? 'Kingpin enters the slot' : stage<.66 ? 'Jaw closes around the kingpin' : stage<.84 ? 'Locking bar slides behind the jaw' : 'Locked';
+      input.value = mode === 'lock' ? Math.round(p*1000) : angle;
+      $('.fw-angle').textContent = angle+'°';
     }
-    function stop() { running=false; cancelAnimationFrame(frame); play.textContent='Play'; }
-    function tick(now) { if (!running || !root.isConnected) { stop(); return; } if (!start) start=now-position*(mode==='lock'?12000:6000); position=((now-start)/(mode==='lock'?12000:6000))%1;render();frame=requestAnimationFrame(tick); }
-    function run() { if(running)return;running=true;start=0;play.textContent='Pause';frame=requestAnimationFrame(tick); }
-    function select(next) { mode=next;position=0;start=0;modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));render(); }
+    function stop() { running=false; cancelAnimationFrame(frame); play.textContent=position>=1?'Replay':'Play'; }
+    function tick(now) {
+      if (!running || !root.isConnected) { stop(); return; }
+      if (start===null) start=now-position*6000;
+      position=clamp((now-start)/6000);render();
+      if(position>=1) stop(); else frame=requestAnimationFrame(tick);
+    }
+    function run() { if(running || mode!=='lock')return;if(position>=1){position=0;render();}running=true;start=null;play.textContent='Pause';frame=requestAnimationFrame(tick); }
+    function select(next) {
+      stop(); mode=next;position=0;angle=0;start=null;
+      modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+      const locking=mode==='lock', limit=mode==='yaw'?35:mode==='pitch'?15:12;
+      play.hidden=!locking;play.textContent='Play';
+      $('.fw-angle-label').hidden=locking;$('.fw-angle').hidden=locking;
+      const label=locking?'Locking sequence':mode==='roll'?'Chassis roll':mode==='yaw'?'Yaw angle':'Pitch angle';
+      $('.fw-angle-label').textContent=label;
+      input.setAttribute('aria-label',label);input.min=locking?0:-limit;input.max=locking?1000:limit;input.step=1;
+      render();
+      if(locking && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) run();
+    }
     modes.forEach(b=>b.addEventListener('click',()=>select(b.dataset.mode)));
     play.addEventListener('click',()=>running?stop():run());
-    input.addEventListener('input',()=>{stop();position=Number(input.value)/1000;render();});
-    select('lock'); if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) stop(); else run();
+    input.addEventListener('input',()=>{stop();if(mode==='lock')position=Number(input.value)/1000;else angle=Number(input.value);render();});
+    select('lock');
   }
   (window.GuideWidgets = window.GuideWidgets || {})['fifth-wheel'] = make;
 })();
