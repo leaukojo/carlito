@@ -38,38 +38,39 @@ they regulate braking and driving forces to make better use of it.
 
 ## ABS
 
-In most passenger cars, the brakes are powerful enough to lock the wheels even on
-dry asphalt with good tyres. On a wet road, less brake pressure may be needed to lock
-a wheel, and on ice, even gentle braking can be enough.
+As explained in [Tyres and grip](tyres.md#the-coefficient-of-friction), the tyres limit how
+hard a car can brake. Most cars have brakes powerful enough to lock the wheels even on
+dry asphalt. On ice, even gentle braking can lock a wheel.
 
-A locked wheel stops rotating while the vehicle is still moving. Its tyre slides along
-the road instead of rolling. Anti-lock braking (ABS) prevents sustained wheel lock-up
-by regulating brake pressure at individual wheels, helping the driver brake effectively
-while retaining steering control and vehicle stability.
+ABS (anti-lock braking system) briefly reduces brake pressure when a wheel is about to
+lock, even if the driver keeps pressing the pedal. This helps the driver stay in control
+of the car and make better use of the available grip. During normal braking, ABS does
+not intervene.
 
-ABS does not intervene during ordinary braking when none of the wheels is approaching
-lock-up. It may intervene, however, even under steady pedal pressure if a wheel crosses
-a slippery patch of road.
+### Steering and stability
+
+When the front wheels lock, they slide along the road regardless of where they point.
+Turning the steering wheel has little effect. If the rear wheels lock, the rear of the
+car can swing sideways and the car may spin.
+
+ABS keeps the wheels turning so that the driver can still steer while braking hard.
+The tyres must still [share their grip between braking and turning](slip.md#sharing-grip-between-braking-and-turning).
+
+![Both drivers steer left while braking hard. With locked front wheels, the car continues largely straight towards an obstacle. With ABS, the wheels continue rolling and the car can steer around it in this example.](img/abs-steering.svg "Both drivers steer left while braking hard.")
 
 ### Braking distance
 
-A tyre usually produces its greatest braking force when the wheel is still rotating,
-but slightly more slowly than it would if rolling freely. On most paved surfaces,
-keeping the tyres near their peak grip can therefore shorten the braking distance
-compared with sliding on locked wheels.
+As shown by the [grip curve](slip.md#the-grip-curve), a locked tyre usually brakes
+less effectively than one near its peak grip. In our example, it produces only 80%
+of the maximum braking force. From 90 km/h, this means about 38 metres with all four
+wheels locked instead of 30 metres with ideal ABS on dry asphalt.
 
-During normal braking, most of the vehicle's kinetic energy is converted into heat
-by the brakes. When the wheels lock, the brake discs stop rotating, and the remaining
-energy is instead dissipated through friction between the tyres and the road.
-According to our example [grip curve](slip.md#the-grip-curve), a fully locked wheel
-produces only 80% of the maximum braking force.
+Remember that [brakes turn movement into heat](brakes.md#brakes-turn-movement-into-heat).
+When a wheel locks, its brake disc stops rotating and the heat is generated instead
+by the tyre sliding against the road.
 
-![Two identical cars brake in a straight line from 90 km/h on dry asphalt. The car with ideal ABS travels approximately 30 metres before stopping; the car sliding on four locked wheels travels approximately 38 metres. Both distances are measured from the same starting point.](img/abs-braking-distance.svg "Illustrative calculation with a peak friction coefficient of 1.05. Reaction distance is not included.")
-
-A car without ABS can also brake effectively if the driver controls pedal pressure
-well enough to avoid locking the wheels. ABS does this automatically at individual
-wheels. The actual difference in braking distance depends on the tyres, the road
-surface and how well the wheels' slip is controlled.
+A skilled driver without ABS can also brake hard without locking the wheels. ABS
+makes this possible automatically at each wheel.
 
 <details><summary>Braking on gravel and deep snow</summary>
 
@@ -81,38 +82,23 @@ every surface.
 
 </details>
 
-### Steering and stability
-
-A tyre that is sliding because its wheel is locked has little ability to generate
-a sideways force in response to steering. If the front wheels lock, turning the
-steering wheel has little effect on the direction in which the car slides. If the rear
-wheels lock, the rear of the car can swing sideways and the car may begin to spin.
-
-By preventing sustained lock-up, ABS allows the driver to steer while braking hard,
-although braking and turning still share the same limited tyre grip.
-
-![Both drivers steer left while braking hard. With locked front wheels, the car continues largely straight towards an obstacle. With ABS, the wheels continue rolling and the car can steer around it in this example.](img/abs-steering.svg "When the front wheels lock, the car continues sliding largely in its original direction, even if the driver turns the steering wheel. ABS prevents sustained wheel lock, allowing the tyres to continue producing the sideways forces needed to steer.")
-
 <span class="sources">[NHTSA evaluation of ABS on different surfaces](https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/808206)</span>
 
 ### How ABS works
 
-A [wheel-speed sensor](electronics-basics.md#speed-and-position-measurement) mounted near each
-wheel hub measures how quickly the wheel is rotating and sends this information to the ABS
-computer. The computer compares wheel speeds and how quickly they change to estimate the
-vehicle's speed and detect when a wheel is approaching lock-up.
+A [wheel-speed sensor](electronics-basics.md#speed-and-position-measurement) at each
+wheel measures how fast it is turning. The ABS computer compares these readings
+to detect wheels that are about to lock.
 
-Pressing the brake pedal operates the **[master cylinder](brakes.md#the-pedal)**, which
-pressurises the brake fluid. In older cars without ABS, this pressure was transmitted to
-the wheel brakes without electronic regulation. In most modern cars, an ABS hydraulic
-modulator sits between the master cylinder and the wheel brakes.
+As explained in [Brakes](brakes.md#the-pedal), pressing the brake pedal operates the
+master cylinder, which pressurises the brake fluid. In a car with ABS, the pressure
+passes through a hydraulic modulator before reaching the wheel brakes.
 
 ![Two hydraulic braking systems compared. In the older design, the master cylinder supplies the wheel brakes directly. In the modern design, the ABS computer receives wheel-speed signals and operates the hydraulic modulator to regulate the pressure at each wheel brake.](img/abs-hydraulic-layout.svg "ABS adds individual brake-pressure control to the hydraulic braking system. The two independent hydraulic safety circuits and brake booster are omitted for clarity.")
 
-When a wheel approaches lock-up, the computer uses electrically operated valves in the
-modulator to reduce or hold the pressure at that brake, even if the driver continues
-pressing the pedal. As the wheel recovers, the computer allows pressure to build again.
-This cycle can repeat many times per second, independently at each wheel.
+When a wheel is about to lock, the computer closes or opens valves in the modulator
+to hold or reduce brake pressure at that wheel. When it regains grip, pressure builds
+again. This can happen many times per second, independently at each wheel.
 
 Heavy trucks use the same principle, but regulate compressed air instead of hydraulic
 fluid (see [Brakes](brakes.md)).
