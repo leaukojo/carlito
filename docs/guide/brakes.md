@@ -386,9 +386,10 @@ available grip. At the same initial speed, stopping takes about one third more d
 
 </details>
 
-<div class="widget" data-widget="brake-energy"></div>
+The widget compares the available brake torque after repeated stops with an illustrative
+tyre grip limit of two thirds of the cold brake torque. The brakes do not cool between stops.
 
-*Simplified model without cooling between stops.*
+<div class="widget" data-widget="brake-energy"></div>
 
 ### The handbrake on a hot brake
 
