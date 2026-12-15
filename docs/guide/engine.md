@@ -138,6 +138,30 @@ petrol cars use **electronic fuel injection** too. The computer controls how muc
 goes in and tells the injectors how much fuel to spray. Depending on the engine, they
 spray it into the air passage leading to the cylinder or straight into the cylinder.
 
+<details id="why-petrol-and-diesel-engines-control-power-differently"><summary>Why petrol and diesel engines control power differently</summary>
+
+In a conventional petrol engine, a spark ignites a mixture of air and fuel. The
+proportions of air and fuel must remain within a suitable range for reliable combustion.
+To reduce engine power, a throttle valve restricts the incoming air, and the amount
+of fuel injected is reduced accordingly.
+
+In a diesel engine, fuel is injected into hot, compressed air. Combustion can take
+place even with a large excess of air in the cylinder. Engine power can therefore
+be controlled by varying the amount of fuel injected without restricting the
+incoming air.
+
+This difference has two important consequences:
+
+- **Fuel efficiency:** diesel engines waste less energy drawing air past a partially
+  closed throttle when operating at low power.
+- **Engine braking:** petrol engines generally produce more natural engine braking
+  because of the resistance created by the nearly closed throttle.
+
+Some modern diesel engines also have throttle valves, but these are primarily used
+for emissions control and other functions rather than controlling engine power.
+
+</details>
+
 <details id="how-did-older-engines-control-fuel"><summary>How did older engines control fuel?</summary>
 
 In older diesels, the pedal worked a mechanical linkage that helped set how much fuel
@@ -401,6 +425,19 @@ gravity can keep supplying energy as the car rolls.
 The slowing you feel is [engine braking](glossary.md#engine-braking). It usually feels
 stronger in a lower gear because the engine spins faster at the same road speed and
 the lower gear multiplies the braking torque at the wheels.
+
+Engine braking also differs between petrol and diesel engines:
+
+- **Petrol engines:** when the accelerator is released, the throttle nearly closes,
+  restricting the flow of air into the engine. The pistons must work against the low
+  pressure in the intake, absorbing energy from the moving vehicle.
+- **Diesel engines:** engine power is normally controlled by varying the amount of
+  fuel injected rather than restricting the incoming air. When fuel injection stops,
+  air can still enter the cylinders relatively freely, resulting in less pumping
+  resistance.
+
+This is why conventional diesel engines generally provide less natural engine
+braking than comparable petrol engines.
 
 In neutral, the wheels are free to roll without turning the engine, so you lose that
 slowing effect. Many modern engines also stop using fuel while the wheels keep the engine
