@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="258" viewBox="0 0 420 258">
+<title>Compression-release braking at the end of the compression stroke</title>
+<desc>Two sections of the same diesel cylinder near the top of the compression stroke, with fuel injection cut. On the left the exhaust valve stays closed, trapping compressed air that will expand and push the piston down. On the right the exhaust valve opens early, allowing compressed air to escape into the exhaust port.</desc>
+<style>
+.cr-title{font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fig-ink,#1c1c1f)}
+.cr-label{font:13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fig-ink,#1c1c1f)}
+.cr-muted{font:12px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fig-muted,#6b6b75)}
+.cr-wall{fill:var(--fig-fill,#f1eee7);stroke:var(--fig-ink,#1c1c1f);stroke-width:1.4;stroke-linejoin:round}
+.cr-moving{fill:var(--fig-blue,#1d5ca8);stroke:var(--fig-ink,#1c1c1f);stroke-width:1}
+.cr-valve{fill:none;stroke:var(--fig-blue,#1d5ca8);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.cr-air{fill:var(--fig-orange,#c45a12);opacity:.22}
+.cr-flow{fill:none;stroke:var(--fig-orange,#c45a12);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.cr-tip{fill:var(--fig-orange,#c45a12)}
+.cr-leader{fill:none;stroke:var(--fig-muted,#6b6b75);stroke-width:1}
+@media(prefers-color-scheme:dark){
+.cr-title,.cr-label{fill:var(--fig-ink,#e9e7e2)}
+.cr-muted{fill:var(--fig-muted,#a6a6b0)}
+.cr-wall{fill:var(--fig-fill,#26282e);stroke:var(--fig-ink,#e9e7e2)}
+.cr-moving{fill:var(--fig-blue,#8ab6ff);stroke:var(--fig-ink,#e9e7e2)}
+.cr-valve{stroke:var(--fig-blue,#8ab6ff)}
+.cr-air,.cr-tip{fill:var(--fig-orange,#f0a060)}
+.cr-flow{stroke:var(--fig-orange,#f0a060)}
+.cr-leader{stroke:var(--fig-muted,#a6a6b0)}
+}
+</style>
+<defs>
+  <marker id="cr-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path class="cr-tip" d="M0 0L6 3L0 6Z"/></marker>
+  <g id="cr-cylinder">
+    <!-- Longitudinal section: cylinder head surrounds a curved exhaust passage. Intake side omitted. -->
+    <path class="cr-wall" d="M32 64H177V75H129Q106 75 106 94V108H32Z"/>
+    <path class="cr-wall" d="M126 108V95Q126 89 136 89H177V108Z"/>
+    <path class="cr-wall" d="M32 108H42V196H32ZM134 108H144V196H134Z"/>
+    <rect class="cr-moving" x="43" y="139" width="90" height="19" rx="2"/>
+    <path class="cr-moving" d="M80 158H96L93 196H83Z"/>
+    <path class="cr-leader" d="M46 145H130M46 150H130"/>
+  </g>
+</defs>
+<text class="cr-muted" x="210" y="17" text-anchor="middle">End of compression stroke — no fuel injected</text>
+<path class="cr-leader" d="M210 29V247" opacity=".45"/>
+<g>
+  <text class="cr-title" x="105" y="40" text-anchor="middle">Brake off</text>
+  <rect class="cr-air" x="42" y="108" width="92" height="31"/>
+  <use href="#cr-cylinder"/>
+  <path class="cr-valve" d="M116 54V106M103 107H129"/>
+  <path class="cr-flow" d="M66 114V132M90 114V132" marker-end="url(#cr-arrow)"/>
+  <text class="cr-muted" x="176" y="59" text-anchor="end">Valve closed</text>
+  <path class="cr-leader" d="M129 56H122"/>
+  <path class="cr-leader" d="M49 166L68 152"/>
+  <text class="cr-muted" x="48" y="180">Piston</text>
+  <text class="cr-label" x="105" y="218" text-anchor="middle">Air stays in cylinder</text>
+  <text class="cr-muted" x="105" y="235" text-anchor="middle">Pushes piston down</text>
+  <text class="cr-muted" x="105" y="249" text-anchor="middle">on the next stroke</text>
+</g>
+<g transform="translate(210 0)">
+  <text class="cr-title" x="105" y="40" text-anchor="middle">Brake on</text>
+  <rect class="cr-air" x="42" y="108" width="92" height="31" opacity=".45"/>
+  <use href="#cr-cylinder"/>
+  <path class="cr-valve" d="M116 54V119M103 120H129"/>
+  <path class="cr-flow" d="M65 131Q92 129 100 118Q102 112 109 106V94Q109 82 130 82H170" marker-end="url(#cr-arrow)"/>
+  <text class="cr-muted" x="176" y="59" text-anchor="end">Valve opens</text>
+  <path class="cr-leader" d="M129 56H122"/>
+  <text class="cr-muted" x="171" y="120" text-anchor="middle">Exhaust</text>
+  <path class="cr-leader" d="M171 109V91"/>
+  <text class="cr-label" x="105" y="218" text-anchor="middle">Compressed air escapes</text>
+  <text class="cr-muted" x="105" y="235" text-anchor="middle">Little energy returned</text>
+  <text class="cr-muted" x="105" y="249" text-anchor="middle">on the next stroke</text>
+</g>
+</svg>
