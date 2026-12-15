@@ -36,10 +36,12 @@ pressing it against the road. To hold the vehicle with all four wheels locked,
 the tyres therefore need a [coefficient of friction](tyres.md#the-coefficient-of-friction)
 of at least 0.20, assuming the same coefficient at every wheel.
 
+If the parking brake holds only the rear wheels and they carry half the load,
+the required coefficient doubles to 0.40.
+
 Interestingly, this does not depend on the mass of the vehicle. Doubling its
 mass doubles the force pulling it downhill, but also doubles the force pressing
 its tyres against the road. The two effects cancel each other out.
-
 In practice, however, the coefficient of friction can decrease as the load
 increases, as we saw when discussing
 [tyre load sensitivity](slip.md#a-tyre-pressed-harder-grips-more-but-not-in-proportion).
@@ -49,19 +51,7 @@ mass doubles the braking torque needed to hold it on the same slope, assuming
 the same wheel size. If the brakes cannot hold, the vehicle rolls downhill.
 If the tyres cannot grip, it slides.
 
-If the parking brake holds only the rear wheels and they carry half the load,
-the required coefficient doubles to 0.40.
-
 <div class="widget" data-widget="holding-slope"></div>
-
-<div class="widget-limits" hidden>
-
-The car is stationary, all four wheels are held and each carries one quarter of
-the load. The widget uses Carlito's
-[tyre and ground values](surfaces.md#how-the-class-changes-grip-and-drag).
-It does not model weight distribution, tipping or stopping distance.
-
-</div>
 
 <span id="rolling-back-on-a-hill-start"></span>
 
