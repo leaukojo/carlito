@@ -20,6 +20,11 @@ the engine or motor torque, much faster than a driver could.
 | Traction control (TC) | Excessive wheelspin under power | Reduces drive torque, brakes a spinning wheel, or both |
 | Electronic stability control (ESC) | Unwanted vehicle rotation | Applies individual brakes and, when necessary, reduces drive torque |
 
+Although they have different purposes, these three functions are usually implemented in a
+single electronic control unit, commonly called the ABS/ESC module. They share wheel-speed
+sensors and brake-pressure control hardware, and communicate with other vehicle computers
+when necessary.
+
 All three systems rely on the same physical principle: a tyre can only transmit a limited
 force to the road. Beyond a certain amount of [slip](slip.md#the-grip-curve), increasing
 brake or drive torque can actually reduce the force transmitted by the tyre.
@@ -245,10 +250,6 @@ grip and weight transfer also influence the turning moment.
 <span class="sources">[Bosch on electronic stability control](https://www.bosch-mobility.com/en/solutions/braking-systems/electronic-stability-program/)</span>
 
 ### How do the three work together?
-
-In many cars one electronic control unit (ECU), often called the ABS/ESC module or ESP
-unit (electronic stability program), runs all three functions. They share wheel-speed
-readings and brake-pressure control, and the module can request changes in engine torque.
 
 Suppose a driver brakes in a left bend and the tail swings out. ESC requests additional
 braking on the right front wheel to oppose the rotation. If that wheel approaches lock-up,
