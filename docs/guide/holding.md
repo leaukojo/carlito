@@ -16,7 +16,7 @@ assist and auto hold work, and the limits of a transmission's parking lock.</p>
 A 20% slope rises 20 metres for every 100 metres measured horizontally. This is an angle
 of about 11°. A 100% slope is 45°, not vertical.
 
-On a slope, part of the vehicle's weight pulls it downhill and the rest presses it
+On a slope, gravity has two effects: it pulls the vehicle downhill and presses it
 against the road. On a 20% slope, the downhill force is one fifth of the force pressing
 the vehicle against the road.
 
@@ -71,8 +71,7 @@ the brake pedal. The brakes are released as the vehicle pulls away or after a sh
 timeout, usually a few seconds. In many cars, the function uses the same hydraulic
 valves introduced in [How ABS works](driver-aids.md#how-abs-works).
 
-<span class="sources">[Mazda on hill launch assist](https://owners-manual.mazda.com/gen/en/mazda6/mazda6_8eb2eo14k/contents/05050300.html) ·
-[Mitsubishi's electronic brake control system](https://www.jdmfsm.info/Auto/Japan/Mitsubishi/Eclipse%20Cross/GK%20Eclipse%20Cross%20%282018%29/2018%20Eclipse%20Cross%20GK%20Service%20Manual/tablet/M2/html/M235500010083200ENG.html)</span>
+<span class="sources">[Mazda on hill launch assist](https://owners-manual.mazda.com/gen/en/mazda6/mazda6_8eb2eo14k/contents/05050300.html)</span>
 
 ### Auto hold
 
@@ -81,7 +80,7 @@ designed for longer stops, including on level roads. At a red light, for example
 the driver can leave an automatic car in D without keeping a foot on the brake.
 
 The function is usually enabled with a button. The brakes release when the driver
-accelerates, and some systems automatically transfer the hold to the electric parking
+starts to move off, and some systems automatically transfer the hold to the electric parking
 brake after a prolonged stop or when the ignition is switched off.
 
 <span class="sources">[Mazda on AUTOHOLD](https://owners-manual.mazda.com/gen/en/cx-5/cx-5_8hd5ee18k/contents/05050700.html)</span>
