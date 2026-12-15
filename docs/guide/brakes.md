@@ -202,7 +202,12 @@ determines how the braking work is divided.
 | Rolling with braking slip | The wheel rotates more slowly than it would if rolling freely at the same vehicle speed. The brake surfaces still rub, so the brakes continue to heat up. Some energy is also dissipated through deformation and sliding of the tyre against the road. |
 | Fully locked (100% braking slip) | The disc or drum is stationary relative to its pads or shoes. The brake can exert torque but its surfaces no longer move against each other, so it generates no further friction heat. The sliding tyre and road dissipate that wheel's share of braking energy. |
 
-This is a simplified comparison, omitting other effects such as air drag.
+The temperature rise of the tyre and road is more difficult to estimate than that
+of a brake disc. The heat is concentrated near the contact surface and distributed
+along the road as the vehicle moves. During a prolonged skid, the rubber can become
+hot enough to soften, smear and leave dark skid marks on the road. A locked wheel
+can also wear away a single patch of tread, leaving a flat spot that causes vibration
+when the wheel rolls again.
 
 <span class="sources">[OpenStax on rolling motion](https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion) ·
 [Study of tyre energy losses under braking](https://link.springer.com/article/10.1007/s11012-025-01983-7)</span>
