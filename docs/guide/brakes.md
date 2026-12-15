@@ -607,6 +607,8 @@ so the engine absorbs more energy from the moving vehicle. Exhaust brakes are
 relatively simple and are used on many light- and medium-duty trucks as well as
 heavier vehicles.
 
+![Two cutaways of an exhaust pipe. The butterfly valve lies parallel to the gas flow during normal driving and turns across the pipe during braking, raising pressure on the engine side while restricting the flow.](img/exhaust-brake.svg "An exhaust brake restricts the flow of gas leaving the engine.")
+
 A **compression-release brake**, often called a Jake brake after the Jacobs brand,
 changes the operation of the engine's exhaust valves. Normally, when a piston
 compresses air in a cylinder, much of that energy is returned as the compressed
@@ -618,6 +620,10 @@ The engine effectively becomes an air compressor driven by the vehicle's wheels.
 Compression-release brakes can provide considerable braking power and are widely
 used on heavy-duty diesel trucks. They require changes to the operation of the
 valves, whereas a conventional exhaust brake works by restricting exhaust flow.
+
+Compression-release brakes can produce a loud, distinctive rattling sound, particularly
+on vehicles with inadequate exhaust silencers. For this reason, their use is restricted
+on some roads, especially near residential areas.
 
 Both types generally provide stronger braking at higher engine speeds. Selecting
 a lower gear can therefore increase their braking effect without increasing the
