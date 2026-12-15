@@ -15,11 +15,11 @@ through a turn and how their brakes work together.</p>
 
 <span id="two-bodies-and-a-joint"></span>
 
-A towing vehicle and its trailer are joined mechanically, but each has its own wheels
-and suspension. The joint allows them to turn relative to one another, follow changes
-in slope and, depending on its design, lean independently.
+A towing vehicle and its trailer can rotate relative to each other around three axes:
+yaw (turning), pitch (tipping forwards or backwards) and roll (leaning sideways).
+Which movements are possible depends on the design of the coupling.
 
-![Three views of the joint showing a turn from above, a change of slope from the side and sideways lean from behind.](img/hitch-motion.svg "The dashed outlines show where the trailer started.")
+![Yaw from above, pitch from the side and roll from behind.](img/hitch-motion.svg)
 
 ### Fifth wheel
 
@@ -32,8 +32,8 @@ The [kingpin](glossary.md#kingpin) is a vertical steel pin fixed under the front
 of the semi-trailer. As the tractor unit reverses underneath, the slot in the
 [fifth wheel](glossary.md#fifth-wheel) guides the kingpin into locking jaws. The
 jaws grip the narrower neck of the kingpin. In the design shown below, a locking
-bar prevents the moving jaw from reopening. The broad greased plate carries the
-trailer's weight.
+bar prevents the moving jaw from reopening. The front of the trailer rests on the greased
+plate, not on the kingpin.
 
 This arrangement allows the trailer to turn around the kingpin (yaw) and to pitch
 relative to the tractor as the road rises or falls. The pitching motion occurs
