@@ -91,52 +91,41 @@ With a trailer, the same geometry applies a second time: the trailer's wheels
 follow a tighter circle than the coupling. This is called
 [off-tracking](glossary.md#off-tracking).
 
-![The truck and trailer point in different directions at the kingpin. The trailer axle follows a smaller circle than the truck’s front axle.](img/rig-corner-paths.svg "The rig bends at the kingpin and the trailer wheels cut inside.")
+![The truck and trailer point in different directions at the kingpin. The trailer axle follows a smaller circle than the truck’s front axle.](img/rig-corner-paths.svg)
 
 The farther the trailer axle is behind the joint, the more it cuts inside a steady
 turn. The driver of a long articulated truck must therefore leave considerably more
 room on the inside of a corner than the front of the truck appears to need.
 
-<details><summary>Worked example — how far inside does the trailer run?</summary>
-
-Suppose the centre of the truck's front axle follows a circle with a radius of 12 m.
-The fifth wheel is directly above the rear axle, 4 m behind the front axle.
-The centre of the trailer's axle group is another 8 m behind the joint.
-
-![Two right triangles share the radius from the turn centre to the joint, about 11.3 m. With 4 m between truck axles and 8 m from kingpin to trailer axle, the path radius falls from 12 m to 8 m.](img/rig-turn-dimensions.svg "Measure each radius from the same centre of the turn.")
-
-In this idealised slow turn, the fixed axles point towards the same centre of rotation.
-Using Pythagoras on the two right triangles shown above:
-
-- Truck rear axle: √(12² − 4²) ≈ 11.3 m.
-- Trailer axle group: √(12² − 4² − 8²) = 8 m.
-
-The trailer's axle centre passes **4 m** inside the path of the truck's front axle.
-The inside tyres and the bodywork occupy additional space.
-
-</details>
-
 <div class="widget" data-widget="off-tracking"></div>
-
-<div class="widget-limits" hidden>
-
-The rigs are the simulator's `semi` with its box trailer and `tractor-kenney` with its farm
-tipper, measured off their models; the trailer length is from the joint to the middle of the
-trailer's axles. The turn is steady and slow, so the tyres roll where they point; at speed they
-slip sideways a little and the trailer runs a little further out. A group of two or three trailer
-axles counts as one axle at its middle. The smallest radius is the front wheels' at full lock. The
-paths are those of the axles' middles; the inside wheels run a little under a metre further in. The outlines
-are drawn to about the bodies' size.
-<!-- widgets/off-tracking.js: semi_spec.tres wheel_positions, max_steer_deg 24; fifth_wheel.gd KINGPIN_LOCAL; box_spec.tres bogie; tractor-kenney_spec.tres wheel_positions, max_steer_deg 38; drawbar.gd PIN_LOCAL, SWING_MAX_DEG; farm_tipper_spec.tres bogie; Articulation.JACKKNIFE_MAX_DEG -->
-
-</div>
 
 ## Trailer brakes
 
 A loaded semi-trailer can weigh several times as much as the tractor unit pulling it.
 To decelerate together without large forces at the coupling, both need braking
-forces appropriate to their loads. If the trailer brakes too weakly, it pushes
-the truck; if it brakes too strongly, it pulls back on the truck.
+forces appropriate to their loads.
+
+If the trailer brakes too weakly, it pushes the truck, increasing the risk of
+[jackknifing](towing.md#jackknife). If it brakes too strongly, it pulls back on
+the truck. In either case, one vehicle performs a disproportionate share of the
+braking, increasing brake wear and heating.
+
+<details><summary>How braking balance affects weight transfer</summary>
+
+As explained in [Weight transfer and rollover](weight-transfer.md#why-weight-moves),
+braking increases the load on the front wheels of a car. On a semi-trailer,
+the front is supported by the fifth wheel instead.
+
+For the same overall deceleration, increasing the trailer's share of the braking
+transfers more load from its axles onto the fifth wheel.
+
+This has a counterintuitive consequence: the harder the trailer brakes relative
+to the truck, the less weight its own axles carry. Its tyres are therefore being
+asked to provide more braking force while having less grip available.
+
+A well-balanced braking system makes better use of the grip available at all axles.
+
+</details>
 
 ### How the pedal reaches the trailer
 
