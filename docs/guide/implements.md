@@ -331,11 +331,20 @@ while the tractor is stationary, or disengage it while continuing to drive.
 <figcaption>The mower's guarded driveshaft connects the tractor's PTO to the gearbox on the cutting deck. Photo: Elliott Brown, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Port_Agric_Cutlet_Topper_at_Baddesley_Clinton.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
 
-The driveshaft typically has universal joints so that it can transmit rotation
-at an angle, and telescoping sections so that its length can change as the
-hitch moves or the trailed machine turns. The protective guard is designed to
-remain stationary around the rotating shaft; exposed rotating parts could wind
-clothing around the shaft.
+As the tractor raises an implement or turns with a trailed machine, the angle
+and distance between the tractor's PTO and the implement's input shaft can
+change. The driveshaft accommodates both movements.
+
+A **universal joint** at each end allows rotation to be transmitted between
+shafts pointing in different directions. Between these joints, two metal
+tubes with matching non-circular profiles slide inside one another. This
+**telescoping shaft** can change length while continuing to transmit torque.
+
+![A PTO driveshaft shown aligned and extended, then angled and shortened. Universal joints pivot at the ends while the inner tube slides farther into the outer tube. A cross-section shows two nested square profiles.](img/pto-driveshaft.svg "The same driveshaft in two positions, with the protective guard omitted to show the mechanism.")
+
+A protective guard surrounds the rotating components and is designed to
+remain stationary. Without it, the rotating shaft could catch clothing
+and wind it around itself.
 
 #### Shaft speed and engine speed
 

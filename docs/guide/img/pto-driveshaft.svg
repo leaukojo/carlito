@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" style="max-width:38rem" class="pto-shaft">
+<title>Universal joints and telescoping PTO driveshaft</title>
+<desc>The same unguarded schematic shaft appears in two positions. The two universal joints change angle and the inner square-profile tube slides farther into the outer tube. The tube lengths remain unchanged. The cross-section depicts an illustrative square profile; actual PTO shaft profiles vary.</desc>
+<style>
+.pto-shaft {
+ --bg:var(--fig-fill,#f3f1ec);--ink:var(--fig-ink,#1c1c1f);
+ --metal:var(--fig-grid,#e3e0d8);--outer:var(--fig-blue,#1d5ca8);
+ --inner:var(--fig-orange,#c45a12);
+}
+@media(prefers-color-scheme:dark){
+ .pto-shaft{--bg:var(--fig-fill,#22242a);--ink:var(--fig-ink,#e9e7e2);--metal:var(--fig-grid,#30323a);--outer:var(--fig-blue,#8ab6ff);--inner:var(--fig-orange,#f0a060);}
+}
+.fork{stroke:var(--ink);stroke-width:2;fill:var(--metal)}
+.line{stroke:var(--ink);stroke-width:2;fill:none}
+.cross{stroke:var(--ink);stroke-width:3.3;fill:none}
+.pto-shaft text{font:600 15px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.pto-shaft .small{font-size:13px}
+</style>
+<rect width="600" height="300" rx="16" fill="var(--bg)"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <g>
+ <g fill="var(--metal)" stroke="var(--ink)" stroke-width="1.6">
+ <rect x="36" y="67" width="29" height="14" rx="2"/>
+ <rect x="417" y="67" width="29" height="14" rx="2"/>
+ </g>
+ <g transform="translate(84 74) rotate(0.00)">
+ <!-- The inner and outer tubes retain the same lengths in both poses. -->
+ <rect x="125.00" y="-6" width="170" height="12" rx="1.5" fill="var(--inner)" stroke="var(--ink)" stroke-width="1.5"/>
+ <rect x="19" y="-11" width="170" height="22" rx="2" fill="var(--outer)" fill-opacity=".30" stroke="var(--ink)" stroke-width="1.6"/>
+ <path d="M19 -9H189M19 9H189" stroke="var(--outer)" stroke-width="3.5" fill="none"/>
+ <path d="M125.00 -6H189M125.00 6H189" stroke="var(--ink)" stroke-dasharray="4 3" opacity=".65" stroke-width="1" fill="none"/>
+ </g>
+ <g transform="translate(84 74)">
+ <g transform="rotate(0.00)"><path d="M8 -9H20V9H8" class="fork"/><path d="M8 -9V-4M8 9V4" class="line"/></g>
+ <g transform="rotate(0)"><path d="M-8 -7H-19V7H-8" class="fork"/></g>
+ <path d="M-6 0H6M0 -8V8" class="cross"/>
+ <circle r="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+ </g>
+ <g transform="translate(398 74)">
+ <g transform="rotate(0.00)"><path d="M-8 -9H-20V9H-8" class="fork"/><path d="M-8 -9V-4M-8 9V4" class="line"/></g>
+ <g transform="rotate(0)"><path d="M8 -7H19V7H8" class="fork"/></g>
+ <path d="M-6 0H6M0 -8V8" class="cross"/>
+ <circle r="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+ </g>
+ </g>
+<g>
+ <g fill="var(--metal)" stroke="var(--ink)" stroke-width="1.6">
+ <rect x="36" y="171" width="29" height="14" rx="2"/>
+ <rect x="345" y="230" width="29" height="14" rx="2"/>
+ </g>
+ <g transform="translate(84 178) rotate(13.70)">
+ <!-- The inner and outer tubes retain the same lengths in both poses. -->
+ <rect x="60.09" y="-6" width="170" height="12" rx="1.5" fill="var(--inner)" stroke="var(--ink)" stroke-width="1.5"/>
+ <rect x="19" y="-11" width="170" height="22" rx="2" fill="var(--outer)" fill-opacity=".30" stroke="var(--ink)" stroke-width="1.6"/>
+ <path d="M19 -9H189M19 9H189" stroke="var(--outer)" stroke-width="3.5" fill="none"/>
+ <path d="M60.09 -6H189M60.09 6H189" stroke="var(--ink)" stroke-dasharray="4 3" opacity=".65" stroke-width="1" fill="none"/>
+ </g>
+ <g transform="translate(84 178)">
+ <g transform="rotate(13.70)"><path d="M8 -9H20V9H8" class="fork"/><path d="M8 -9V-4M8 9V4" class="line"/></g>
+ <g transform="rotate(0)"><path d="M-8 -7H-19V7H-8" class="fork"/></g>
+ <path d="M-6 0H6M0 -8V8" class="cross"/>
+ <circle r="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+ </g>
+ <g transform="translate(326 237)">
+ <g transform="rotate(13.70)"><path d="M-8 -9H-20V9H-8" class="fork"/><path d="M-8 -9V-4M-8 9V4" class="line"/></g>
+ <g transform="rotate(0)"><path d="M8 -7H19V7H8" class="fork"/></g>
+ <path d="M-6 0H6M0 -8V8" class="cross"/>
+ <circle r="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+ </g>
+ </g>
+ <g stroke="var(--ink)" stroke-width="1.2" fill="none" opacity=".8">
+  <path d="M83 39V57M83 39H398V57"/>
+  <path d="M241 110V88"/>
+ </g>
+ <text x="241" y="30">Universal joints</text>
+ <text x="241" y="126">Telescoping tubes</text>
+ <path d="M27 145H446" stroke="var(--metal)" stroke-width="1.4"/>
+ <text x="225" y="281">Angled and shortened</text>
+ <!-- Cross-section through both hollow profiles, not a solid shaft. -->
+ <g transform="translate(510 155)">
+  <rect x="-37" y="-37" width="74" height="74" rx="7" fill="var(--outer)" stroke="var(--ink)" stroke-width="1.6"/>
+  <rect x="-27" y="-27" width="54" height="54" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.4"/>
+  <rect x="-24" y="-24" width="48" height="48" rx="3" fill="var(--inner)" stroke="var(--ink)" stroke-width="1.4"/>
+  <rect x="-15" y="-15" width="30" height="30" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/>
+ </g>
+ <text x="510" y="211">Cross-section</text>
+ <text x="510" y="229" class="small">Matching profiles</text>
+</g>
+</svg>
