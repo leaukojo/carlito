@@ -326,6 +326,21 @@ On tractors with an independent PTO, a separate clutch connects the PTO
 drive to the engine. The operator can engage the shaft with the PTO switch
 while the tractor is stationary, or disengage it while continuing to drive.
 
+<details><summary>PTO clutch arrangements</summary>
+
+- **Transmission-driven PTO:** the PTO and the wheels share the main clutch.
+  Disengaging the clutch interrupts power to both.
+- **Live PTO:** a common arrangement uses a two-stage clutch. Pressing the
+  main clutch pedal partway down disengages drive to the wheels, while pressing
+  it fully also disengages the PTO.
+- **Independent PTO:** a separately controlled clutch, often a hydraulically
+  operated wet multi-plate clutch, lets the operator engage or disengage the
+  PTO independently of the wheel drive.
+
+<span class="sources">[TractorData — PTO drive arrangements](https://www.tractordata.com/articles/technical/pto.html)</span>
+
+</details>
+
 <figure>
 <img src="img/pto-shaft-guard-topper.jpg" alt="A blue field mower standing on grass, with a yellow shaft in a protective guard running from its gearbox to the end that connects to a tractor">
 <figcaption>The mower's guarded driveshaft connects the tractor's PTO to the gearbox on the cutting deck. Photo: Elliott Brown, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Port_Agric_Cutlet_Topper_at_Baddesley_Clinton.jpg">Wikimedia Commons</a>.</figcaption>
@@ -355,18 +370,15 @@ determines the speed of its working parts.
 The operator selects the appropriate PTO ratio (if the tractor offers a
 choice) and uses the hand throttle to set the engine speed which produces
 the specified shaft speed. A mark on the tachometer or a digital PTO speed
-display helps the operator reach it. At a fixed ratio, a 10% reduction in
-engine speed also reduces shaft speed by 10%. The engine's
-[governor](engine.md#the-tractors-governor) adds fuel when the implement
-places a greater load on the engine. If the available engine torque is
-insufficient, both engine and shaft speed fall.
+display helps the operator reach it. Keeping the PTO at its intended speed
+is one reason tractors use [engine speed control rather than torque control](engine.md#what-the-accelerator-asks-for).
 
-At the same transmitted power, a faster shaft needs less torque: it makes more
-revolutions each second. This is one reason a 1,000 rpm PTO is useful for
-higher-power implements. The shaft, coupling and implement must all be designed
-for the selected speed.
+A faster shaft can transmit the same power with less torque, reducing the
+twisting stress on the driveshaft. This is one reason higher-power implements
+often use a 1,000 rpm PTO rather than a 540 rpm PTO. The shaft, coupling and
+implement must all be designed for the selected speed.
 
-<details><summary>Economy PTO and older drive systems</summary>
+<details><summary>Economy PTO</summary>
 
 Some tractors also offer a 540E (economy) setting. A different gear ratio
 allows the shaft to turn at 540 rpm while the engine runs more slowly.
@@ -378,12 +390,7 @@ This can reduce fuel use and noise when the implement needs relatively little
 power, but the engine may not be able to deliver its full rated power at that
 lower speed.
 
-Older transmission-driven PTOs may stop when the main clutch is disengaged.
-Other tractors use a two-stage clutch: pressing the pedal partway down
-disengages drive to the wheels, while pressing it fully also disengages the
-PTO.
-
-<span class="sources">[John Deere 6R 120 — rated PTO speeds](https://www.deere.com/en-us/products-solutions/tractors/utility-tractors/6r-120-tractor-mdhhquw) · [TractorData — PTO drive arrangements](https://www.tractordata.com/articles/technical/pto.html)</span>
+<span class="sources">[John Deere 6R 120 — rated PTO speeds](https://www.deere.com/en-us/products-solutions/tractors/utility-tractors/6r-120-tractor-mdhhquw)</span>
 
 </details>
 
