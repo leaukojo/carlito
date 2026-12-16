@@ -207,15 +207,29 @@ Diesel also comes in different grades, but motorists rarely choose between cetan
 
 <details><summary>Why is there a winter grade of diesel?</summary>
 
-Some hydrocarbons in diesel form wax crystals at low temperatures. These crystals can block the fuel filter even while most of the fuel in the tank remains liquid.
+Diesel contains hydrocarbons that form wax crystals as the fuel cools. The fuel gradually becomes cloudy, and the crystals can accumulate in the fuel filter, restricting the supply of fuel to the engine. The engine can lose power, stall or fail to start even though most of the fuel in the tank remains liquid.
 
-Winter diesel is blended to remain usable at lower temperatures. Fuel suppliers can also use additives that change how wax crystals grow, helping the fuel pass through the filter.
+To prevent this, refineries can adjust the composition of diesel or add substances that modify how wax crystals grow and accumulate.
 
-Japan, for example, has five standard grades of diesel, distinguished principally by their low-temperature properties. Filling stations generally supply the appropriate grade for the region and season, so the driver does not have to choose.
+Different countries have different approaches to winter diesel. Japan defines five grades according to their low-temperature properties:
 
-A truck filled with diesel in a warm region may encounter fuel supply problems if it travels into a much colder one, such as Hokkaido in winter.
+| Japanese diesel grade | Maximum pour point | Typical application |
+|---|---:|---|
+| Special No. 1 (特1号) | +5°C | Warm conditions |
+| No. 1 (1号) | −2.5°C | Milder conditions |
+| No. 2 (2号) | −7.5°C | Cooler conditions |
+| No. 3 (3号) | −20°C | Cold regions |
+| Special No. 3 (特3号) | −30°C | Severe winters |
 
-<span class="sources">[ENEOS: Japanese diesel grades](https://www.eneos.co.jp/binran/part02/chapter01/section05.html) · [Idemitsu: cold-weather diesel](https://www.idemitsu.com/en/business/factory/hokkaido/quality/index.html) · [DieselNet: Japanese diesel specifications](https://dieselnet.com/standards/jp/fuel_diesel.php)</span>
+The **pour point** describes the low-temperature limit of fuel flow under standardised test conditions. It does not guarantee that the fuel will pass through a filter at that temperature.
+
+Canada takes a different approach, specifying cold-weather fuel properties according to historical temperatures in each region and month. In the Northwest Territories, the territorial government's automotive diesel supply specification requires a **cloud point** of −48°C or lower: wax crystals must not begin to appear above that temperature.
+
+Unlike petrol grades, winter diesel grades are rarely offered as separate choices at the filling station. Instead, fuel suppliers gradually switch to colder-weather blends as winter approaches and back to summer diesel as temperatures rise. The same pump dispenses different grades throughout the year, usually without any visible change in its labelling. In particularly cold regions, some filling stations may also offer a separate extreme-cold diesel grade.
+
+This system has its limitations. A vehicle filled with diesel in Tokyo may encounter fuel supply problems if it travels to Hokkaido during winter. The same can happen to a tractor filled during summer and left unused until winter. In both cases, the vehicle itself may be perfectly suited to the cold, but the fuel in its tank may not be.
+
+<span class="sources">[ENEOS: Japanese diesel grades](https://www.eneos.co.jp/binran/part02/chapter01/section05.html) · [Idemitsu: cold-weather diesel](https://www.idemitsu.com/en/business/factory/hokkaido/quality/index.html) · [DieselNet: Japanese diesel specifications](https://dieselnet.com/standards/jp/fuel_diesel.php) · [DieselNet: Canadian diesel specifications](https://dieselnet.com/standards/ca/fuel_diesel.php) · [Northwest Territories: fuel specifications](https://www.inf.gov.nt.ca/en/services/fuel-services/fuel-specifications)</span>
 
 </details>
 

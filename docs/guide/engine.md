@@ -183,6 +183,30 @@ for emissions control and other functions rather than controlling engine power.
 
 </details>
 
+<details id="why-do-trucks-use-diesel-and-racing-cars-use-petrol"><summary>Why do trucks use diesel and racing cars use petrol?</summary>
+
+Diesel engines are generally more [fuel-efficient](fuel.md#how-much-is-burned) than petrol engines and are often designed to produce considerable torque at low engine speeds. However, producing more [torque](mechanical-basics.md#torque) does not necessarily mean producing more [power](mechanical-basics.md#power-from-a-turning-shaft): rotational speed matters too.
+
+Consider two hypothetical engines operating at their maximum-power speeds:
+
+| | Diesel engine | Petrol engine |
+|---|---:|---:|
+| Engine speed | 4,000 rpm | 8,000 rpm |
+| Torque | 400 Nm | 300 Nm |
+| Power | 168 kW | 251 kW |
+
+Despite producing less torque, the petrol engine delivers 50% more power because it rotates twice as fast.
+
+Diesel engines generally operate at lower speeds because the fuel must mix with hot, compressed air and burn within a short time. They also tend to be heavier because their components must withstand high cylinder pressures.
+
+For trucks and tractors, fuel efficiency, durability and sustained power are more important than keeping the engine light. For racing cars, producing as much power as possible from a relatively small, lightweight engine is particularly valuable.
+
+There are exceptions. The diesel-powered Audi R10 TDI won the 24 Hours of Le Mans in 2006. In endurance racing, fuel efficiency is a competitive advantage because it allows the car to travel farther between refuelling stops.
+
+<span class="sources">[Audi: Le Mans win accelerates TDI development](https://www.audi.com/en/media-releases/le-mans-win-accelerates-tdi-development-8268) · [24 Hours of Le Mans: the Audi R10 TDI](https://www.24h-lemans.com/en/news/30-cars-and-90-years-of-the-24-hours-of-le-mans-8-30-the-audi-r10-tdi-2006-9436)</span>
+
+</details>
+
 <details id="how-did-older-engines-control-fuel"><summary>How did older engines control fuel?</summary>
 
 In older diesels, the pedal worked a mechanical linkage that helped set how much fuel
