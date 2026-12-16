@@ -27,7 +27,7 @@ One distance measurement gives a circle of possible positions around the satelli
 
 The principle of finding a position from distances to known points is called **trilateration**.
 
-In three dimensions, one measured distance gives a sphere of possible positions. Two spheres intersect along a circle, and a third sphere generally reduces that circle to two points. A fourth suitably placed satellite can distinguish between the two, although one is often already implausible for a receiver near the Earth.
+In three dimensions, one measured distance gives a sphere of possible positions. Two spheres intersect along a circle, and a third sphere generally reduces that circle to two points. In theory, a fourth satellite is needed to distinguish between the two points. In practice, a receiver near the Earth's surface can often rule one out because it lies far from the surface.
 
 <div class="widget" data-widget="trilateration-3d"></div>
 
