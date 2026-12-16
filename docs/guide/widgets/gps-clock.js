@@ -62,6 +62,10 @@
     function line(a,b,color,dash){
       return el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:color,'stroke-width':2.5,'stroke-dasharray':dash||'none'},svg);
     }
+    function calculatedLabel(p,y){
+      label(svg,p[0]-15,y,'Calculated position',{'text-anchor':'end',fill:'var(--fig-red)'});
+      label(svg,p[0]-15,y+19,'from satellites 1 and 2',{'text-anchor':'end',fill:'var(--fig-red)','font-size':16});
+    }
     function draw(){
       var value=Number(input.value);values[mode]=value;
       var first=mode===0,q=solve(first?value:bias-value),agree=(first?q.error:q.mismatch)<.01;
@@ -86,7 +90,7 @@
           dot(receiver,'var(--bg)','var(--fig-ink)','actual');
           label(svg,receiver[0]+15,receiver[1]-9,'Actual position',{'text-anchor':'start'});
           dot(q.p,'var(--fig-red)','var(--bg)','calculated');
-          label(svg,q.p[0]-15,q.p[1]+(q.p[1]>receiver[1]?18:-10),'Calculated position',{'text-anchor':'end',fill:'var(--fig-red)'});
+          calculatedLabel(q.p,q.p[1]+(q.p[1]>receiver[1]?18:-29));
         }else{
           dot(q.p,'var(--fig-ink)','var(--bg)','calculated');
           label(svg,q.p[0]+15,q.p[1]-9,'Actual and calculated position',{'text-anchor':'start','font-size':17});
@@ -101,8 +105,9 @@
           dot(edge,'var(--bg)','var(--fig-red)','third-circle');
         }
         dot(q.p,agree?'var(--fig-ink)':'var(--fig-red)','var(--bg)','calculated');
-        label(svg,q.p[0]-15,q.p[1]-10,agree?'Position found':'Calculated position',{'text-anchor':'end',fill:agree?'var(--fig-ink)':'var(--fig-red)'});
-        readout.textContent=agree?'All three distances agree. Position and clock error found.':'Third distance differs by '+Math.round(q.mismatch)+' m.';
+        if(agree)label(svg,q.p[0]-15,q.p[1]-10,'Position found',{'text-anchor':'end'});
+        else calculatedLabel(q.p,q.p[1]-29);
+        readout.textContent=agree?'All three circles meet: the position and clock error have been found.':'The satellites disagree: there is no point where all three circles meet.';
       }
       output.textContent=value.toFixed(1)+' µs';
     }

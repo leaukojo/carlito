@@ -41,9 +41,13 @@ Light travels about 300 metres in one microsecond (one millionth of a second). S
 
 What happens if a GPS receiver uses only three satellites and ignores its clock error? It may calculate a position that agrees with all three measured distances, even though that position is incorrect.
 
-For simplicity, we will use two satellites in two dimensions (equivalent to our problem with three satellites in three dimensions). As before, we can rule out one of the two intersections using an approximate knowledge of where the receiver is.
+The widget below illustrates the problem using two satellites in two dimensions (equivalent to three satellites in three dimensions). As before, we can rule out one of the two intersections using an approximate knowledge of where the receiver is.
 
-Adding another satellite exposes the error: its measured distance does not agree with the calculated position. The receiver can try subtracting the same distance from all three measurements until the circles meet at a common point. This reveals both the receiver's position and its clock error.
+If the receiver ignores its clock error, the two measured distance circles can still intersect at a plausible position — but that position is wrong.
+
+Adding another satellite exposes the problem: there is no single point where all three measured distances agree.
+
+To find the correct position, the receiver assumes that the same error has affected all three distance measurements. It then looks for the correction that makes the three circles agree. That reveals both the receiver's position and the clock error.
 
 <div class="widget" data-widget="gps-clock"></div>
 
