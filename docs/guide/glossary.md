@@ -407,6 +407,11 @@ See [Towing](towing.md).
 The last fixed set of gears before the wheels, in the axle. Together with the gearbox's ratio it
 sets how many times the engine turns for each turn of the wheels.
 
+### Flex-fuel vehicle
+A vehicle designed to run on petrol, high-ethanol fuel such as E85, or mixtures of the two.
+
+See [Alternative fuels](fuel.md#alternative-fuels).
+
 ### Fluid coupling
 A device that passes turning force between two bladed wheels through circulating fluid. Some
 early automatic gearboxes used one to let the engine turn while the car was stopped.

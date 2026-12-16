@@ -245,22 +245,26 @@ At a European filling station, a petrol pump may display both **95** and **E10**
 
 Similarly, a diesel pump labelled **B7** supplies diesel containing up to 7% biodiesel.
 
-E5, E10 and B7 are ordinary road fuels in much of Europe. Most modern European vehicles are designed to use these blends without modifications.
+E5, E10 and B7 are ordinary road fuels in much of Europe, and most modern vehicles sold there can use them without modifications. However, vehicles designed for other markets may have different fuel compatibility requirements, even if their octane requirements are identical. As a result, a car imported from Japan may need different petrol from a similar car sold in Europe. For example, Toyota UK recommends E5 for imported Japanese-market models whose E10 compatibility has not been confirmed.
+
+<span class="sources">[Toyota UK: E10 compatibility and imported cars](https://mag.toyota.co.uk/e10-petrol-what-is-it-and-can-i-use-it/comment-page-52/)</span>
 
 <details><summary>What do E5, E10, E85, B7, B20 and HVO mean?</summary>
+
+Most petrol engines are designed to tolerate only a limited proportion of ethanol. A **[flex-fuel vehicle](glossary.md#flex-fuel-vehicle)** is designed to run on petrol, high-ethanol fuels such as E85, or any mixture of the two. The driver can switch between these fuels without emptying the tank, as the engine automatically adjusts to the mixture.
 
 | Label | Fuel composition | Typical compatible vehicles |
 |---|---|---|
 | E5 | Petrol with up to 5% ethanol | Almost all petrol cars |
 | E10 | Petrol with up to 10% ethanol | Most modern petrol cars |
-| E85 | Petrol with a high proportion of ethanol | Flex-fuel vehicles |
+| E85 | Petrol with a high proportion of ethanol | [Flex-fuel vehicles](glossary.md#flex-fuel-vehicle) |
 | B7 | Diesel with up to 7% biodiesel | Conventional European diesel cars and trucks |
 | B20 | Diesel with about 20% biodiesel | Diesel vehicles approved for this blend |
 | HVO100 | Pure HVO renewable diesel | Diesel vehicles approved for HVO |
 
 **Ethanol** is an alcohol that can be produced by fermenting plant material. It has a high octane rating but contains approximately 30% less energy per litre than petrol. Higher ethanol concentrations therefore tend to increase fuel consumption in litres.
 
-Ethanol can also deteriorate certain metals, seals and hoses used in older fuel systems. A **flex-fuel vehicle** uses resistant materials and an injection system that automatically adjusts to run on petrol, E85 or mixtures of the two.
+Ethanol can also deteriorate certain metals, seals and hoses used in older fuel systems. Flex-fuel vehicles use resistant materials and injection systems capable of supplying the additional fuel needed for high-ethanol blends.
 
 **Biodiesel (FAME)** is produced by chemically processing oils and fats, including used cooking oil. Higher concentrations can affect fuel system materials, storage stability and cold-weather performance.
 
