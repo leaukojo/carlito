@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 350" width="660" height="350" role="img" aria-labelledby="alt-title alt-desc" style="max-width:46rem">
 <title id="alt-title">Alternator and voltage regulation</title>
-<desc id="alt-desc">A belt transfers engine rotation to an alternator. A rotating electromagnet induces three-phase alternating voltage in the stationary stator windings. A rectifier converts the alternating current to direct current for the battery and electrical consumers, connected in parallel. A voltage regulator senses the DC supply voltage and adjusts the rotor field current through brushes and slip rings. Ground and internal wiring are omitted.</desc>
+<desc id="alt-desc">A belt transfers engine rotation to an alternator. A rotating electromagnet induces three-phase alternating voltage in the stationary stator windings. A rectifier converts the alternating current to direct current for the battery and electrical consumers, connected in parallel. A voltage regulator senses the DC supply voltage and adjusts the rotor field current through brushes and slip rings. The regulator receives electrical power from the same DC supply. Ground and internal wiring are omitted.</desc>
 <style>
 .art{--ink:var(--fig-ink,#1c1c1f);--bg:var(--fig-fill,#f3f1ec);--metal:var(--fig-grid,#dedbd3);--muted:var(--fig-muted,#60636a);--blue:var(--fig-blue,#1d5ca8);--orange:var(--fig-orange,#a4490e);--red:var(--fig-red,#b3261e)}
 @media(prefers-color-scheme:dark){.art{--ink:var(--fig-ink,#e9e7e2);--bg:var(--fig-fill,#22242a);--metal:var(--fig-grid,#34363e);--muted:var(--fig-muted,#afb1ba);--blue:var(--fig-blue,#8ab6ff);--orange:var(--fig-orange,#f0a060);--red:var(--fig-red,#f08a80)}}
@@ -55,8 +55,8 @@
 <text x="385.5" y="146" text-anchor="middle" class="small">Diodes</text>
 <!-- Positive DC supply connects battery and consumers in parallel. -->
 <path d="M433 135H477" class="dc" marker-end="url(#alt-red)"/>
-<path d="M477 135H608M512 135V88M608 135V88" class="dc"/>
-<circle cx="512" cy="135" r="3.3" fill="var(--red)"/><circle cx="608" cy="135" r="3.3" fill="var(--red)"/>
+<path d="M477 135H608M477 135V40H495.5V45M608 135V88" class="dc"/>
+<circle cx="477" cy="135" r="3.3" fill="var(--red)"/><circle cx="512" cy="135" r="3.3" fill="var(--red)"/><circle cx="608" cy="135" r="3.3" fill="var(--red)"/>
 <text x="548" y="155" text-anchor="middle" class="red-text">DC supply (+)</text>
 <text x="512" y="27" text-anchor="middle" class="head">Battery</text>
 <rect x="484" y="50" width="56" height="38" rx="5" class="outline"/>
@@ -71,6 +71,8 @@
 <rect x="313" y="251" width="120" height="47" rx="7" class="outline"/>
 <text x="373" y="270" text-anchor="middle" class="head">Voltage regulator</text>
 <text x="373" y="285" text-anchor="middle" class="small">Adjusts field current</text>
+<path d="M477 135V205H405V251" class="dc" marker-end="url(#alt-red)"/>
+<text x="440" y="195" text-anchor="middle" class="small red-text">Field supply</text>
 <path d="M512 135V274H433" class="sense" marker-end="url(#alt-sense)"/>
 <text x="521" y="231" class="small">Senses</text><text x="521" y="245" class="small">voltage</text>
 <path d="M313 274H239V172" class="field" marker-end="url(#alt-blue)"/>
