@@ -40,7 +40,7 @@ The compressed air passes through an **air dryer** before entering the storage t
 
 [ILLUSTRATION PLACEHOLDER] Engine → compressor → air dryer → reservoirs → pneumatic equipment.
 
-Truck air systems commonly operate at pressures of around 8–12 bar above atmospheric pressure, depending on their design. A pressure of 10 bar above atmospheric pressure means that a 20-litre reservoir contains approximately as much air as 220 litres at atmospheric pressure, assuming the same temperature.
+Truck air systems commonly operate at pressures of around 8–12 bar above atmospheric pressure, depending on their design.
 
 The reservoirs allow the equipment to continue operating temporarily even when the compressor is not supplying air.
 
@@ -52,15 +52,21 @@ Once the reservoirs are filled, there is no need to continue compressing air. Do
 
 A **governor** controls the compressor according to the pressure in the reservoirs. For example, it may stop compression at 12 bar (the **cut-out pressure**) and resume compression when the pressure falls to 10 bar (the **cut-in pressure**).
 
-In a conventional engine-driven compressor, the mechanism can continue turning without compressing air. This is called **unloading**.
+Many truck compressors are piston compressors driven directly by the engine's gears. Rather than mechanically disconnecting the compressor, the governor can hold its inlet valves open. The pistons continue moving, but air moves back and forth without being compressed to high pressure. This is called **unloading** and requires considerably less engine power.
 
 ### Purging the air dryer
 
-The air dryer contains a material called a **desiccant**, which captures moisture from the compressed air.
+The air dryer contains a material called a **desiccant**, which captures moisture from the compressed air. However, the desiccant can only retain a limited amount of moisture before it becomes saturated.
 
-When the reservoirs reach the cut-out pressure and the compressor unloads, a small quantity of dry compressed air flows back through the dryer, carrying accumulated moisture out into the atmosphere. This process, called **purging**, produces the characteristic hiss often heard near trucks.
+When the reservoirs reach the cut-out pressure, the governor unloads the compressor and simultaneously opens a valve in the air dryer called the **purge valve**.
 
-Non-return valves prevent the main reservoirs from emptying during this process.
+A small quantity of previously dried compressed air, stored specifically for this purpose, then flows backwards through the desiccant. As its pressure decreases, the dry air can take up moisture from the desiccant and carry it out into the atmosphere, restoring the dryer's effectiveness.
+
+This process is called **purging**. The initial burst of escaping air also expels accumulated liquid water and oil from the dryer, producing the characteristic hiss often heard near trucks. Non-return valves prevent the main reservoirs from emptying.
+
+When the pressure reaches the cut-in threshold, the purge valve closes and the compressor resumes supplying air through the dryer.
+
+This entire cycle is automatic and depends on reservoir pressure, regardless of whether the truck is moving or stationary.
 
 <span class="sources">[Ontario air brake handbook: air supply subsystem](https://www.ontario.ca/document/official-air-brake-handbook/air-supply-subsystem)</span>
 
