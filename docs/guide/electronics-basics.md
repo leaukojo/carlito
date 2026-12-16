@@ -2,14 +2,43 @@
 
 # Electrical and electronic engineering basics
 
-<p class="lead">This page introduces the electrical signals, sensors, computers and actuators used in vehicles.</p>
+<p class="lead">This page introduces electrical energy, signals, sensors, computers and actuators used in vehicles.</p>
 
-*This chapter is in progress. It currently covers rotational sensing and vehicle motion sensors.*
+*This chapter is in progress.*
 
 <!-- Planned sections for editorial review: voltage, current, resistance, power and ground;
 resistors, diodes, transistors, fuses and relays; sensor types; analogue and digital
 signals, frequency and PWM; actuators; ECUs and feedback; CAN and LIN; diagnostics
 and fail-safe operation. -->
+
+## Electromagnetic induction and generators
+
+Moving a magnet past a coil of wire produces a voltage across the coil. The voltage changes as the magnetic field through the coil changes. This is called **electromagnetic induction**. It converts mechanical energy into electrical energy in a generator, and also provides the signal in some [rotation sensors](#speed-and-position-measurement).
+
+### How the alternator generates electricity
+
+A typical vehicle alternator contains a rotating electromagnet (the **rotor**) surrounded by stationary coils of wire (the **stator**). As the rotor turns, its north and south poles pass the coils in turn. The voltage across each winding repeatedly changes direction. This produces **alternating current (AC)** when the windings are connected to a load.
+
+A typical alternator has three sets of stator windings, arranged so that their alternating voltages reach their peaks at different points during rotation. This is called three-phase AC.
+
+A battery needs current flowing in one direction to charge it. Diodes, which allow current to flow predominantly in one direction, are arranged in a circuit called a **rectifier**. It converts the alternator's three-phase AC into **direct current (DC)**, which can charge the battery and supply the vehicle's electrical equipment.
+
+### Voltage regulation
+
+The faster the rotor turns, the greater the voltage the alternator can generate for the same magnetic field. However, the vehicle needs a suitable supply voltage even as the engine speed and electrical demand change.
+
+A voltage regulator measures the supply voltage and adjusts the current flowing through the rotor's electromagnet. In a conventional alternator, this current reaches the rotating winding through brushes that press against two conductive rings (slip rings) on its shaft.
+
+- If the supply voltage falls below its target, the regulator increases the field current, strengthening the magnetic field.
+- If the supply voltage rises above its target, the regulator reduces the field current, weakening the magnetic field.
+
+This is a feedback control loop, similar to the engine's [idle control](engine.md#idling): the controller measures the result and adjusts its input to bring that result towards a target.
+
+![A belt turns the alternator rotor. The stationary windings supply three-phase alternating current to the rectifier. The rectifier supplies direct current to the battery and electrical consumers, while the voltage regulator measures the supply voltage and adjusts the rotor's field current.](img/alternator-regulation.svg)
+
+See [Battery and alternator](auxiliary.md#battery-and-alternator) for how this system supplies electricity and charges the battery in a vehicle.
+
+<span class="sources">[HELLA: alternator construction and operation](https://www.hella.com/techworld/sg/technical/car-electronics-and-electrics/starting-and-charging-system/checking-the-alternator/) · [DENSO: alternator operation and troubleshooting](https://www.denso-am.eu/news/alternator-troubleshooting)</span>
 
 ## Speed and position measurement
 
