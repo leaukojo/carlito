@@ -14,6 +14,22 @@ A combustion engine needs to be turning before it can burn fuel and keep itself 
 
 Once the engine is running, it turns an electrical generator called an **[alternator](glossary.md#alternator)**, usually through a belt. The alternator supplies the electrical equipment and replaces the energy taken from the battery during starting. The battery remains connected: it can supply extra current whenever the alternator cannot keep up with demand.
 
+<details><summary>Why not combine the starter motor and alternator?</summary>
+
+An electric machine can convert electrical energy into rotation as a motor, or rotation into electrical energy as a generator. However, a conventional starter and alternator are designed for very different jobs.
+
+The starter must produce enough torque to overcome engine compression and friction for a few seconds. Its small pinion engages the much larger gear around the flywheel, multiplying the torque delivered to the crankshaft. It disengages once the engine starts to avoid being driven at excessive speed.
+
+The alternator, by contrast, must generate electricity continuously. Its belt drive turns it faster than the engine so it can supply electricity even at idle. Using it to start the engine would require a machine and belt drive capable of transmitting much greater torque at low speed, as well as electronics that allow it to operate as a motor.
+
+Many [mild hybrids](electric-and-hybrid.md#hybrid-vehicles) use a **belt starter-generator (BSG)** in place of the conventional alternator, often operating at 48 V. It can restart the engine, recover energy during deceleration and assist the engine during acceleration. Some vehicles retain a separate starter for cold starts.
+
+An **integrated starter-generator (ISG)** can instead be coupled directly to the crankshaft or integrated into the drivetrain, allowing higher torque without relying on a belt.
+
+<span class="sources">[DENSO: starters and alternators](https://www.denso-am.eu/products/rotating-electrics) · [Valeo: 48 V belt starter-generator](https://www.valeo.com/en/catalogue/pts/48v-belt-starter-generator-ibsg/) · [Autocar: belt starter-generators and cold starting](https://www.autocarpro.in/feature/tech-talk-why-is-a-beltintegrated-startergenerator-important-for-mild-hybrids-56763)</span>
+
+</details>
+
 With the engine stopped, the battery is the only source of electrical energy in a conventional vehicle. Even with the ignition switched off, equipment such as the alarm and some computers can draw a small current. Leaving the lights on or parking for a long time can therefore leave too little energy to start the engine again.
 
 <span id="how-the-alternator-generates-electricity"></span>
