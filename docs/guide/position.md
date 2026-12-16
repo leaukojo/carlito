@@ -42,6 +42,16 @@ GPS is one of several **global navigation satellite systems (GNSS)**. Galileo, G
 
 <span class="sources">[ESA: an intuitive approach to GNSS positioning](https://gssc.esa.int/navipedia/index.php/An_intuitive_approach_to_the_GNSS_positioning) · [ESA: code-based positioning](https://gssc.esa.int/navipedia/index.php/Code_Based_Positioning_%28SPS%29) · [ESA: clock modelling](https://gssc.esa.int/navipedia/index.php/Clock_Modelling)</span>
 
+### Satellite geometry and positioning accuracy
+
+The number of visible satellites is not the only thing that matters. If they are all in the same part of the sky, moving the receiver sideways may change their measured distances very little. A small error in those distances can therefore produce a large error in the calculated position. Satellites spread across the sky provide measurements from different directions, making it easier to locate the receiver accurately.
+
+This effect is called **dilution of precision (DOP)**. Horizontal dilution of precision (HDOP) describes how the satellite geometry affects the accuracy of the horizontal position. A lower HDOP is generally better; it is a dimensionless factor, not a distance error in metres.
+
+A vehicle in a narrow canyon may still receive enough satellite signals to calculate a position, but the surrounding walls restrict the visible sky and can make that position less reliable. If too few satellites remain visible, it may lose its position fix altogether.
+
+<span class="sources">[ESA: positioning error and dilution of precision](https://gssc.esa.int/navipedia/index.php/Positioning_Error)</span>
+
 ### Latitude and longitude
 
 A position on Earth is commonly expressed using two angles: latitude (north or south of the equator) and longitude (east or west of the prime meridian through Greenwich, London).
@@ -264,7 +274,7 @@ Carlito already knows the position, orientation and velocity of each vehicle bod
 
 <details><summary>Model parameters and limitations</summary>
 
-- The world is flat, with north along negative Z and east along positive X. Its origin is mapped to latitude 48.8566° and longitude 2.3522°. No satellites, radio signals, receiver errors, magnetic compass or dead reckoning are simulated.
+- The world is flat, with north along negative Z and east along positive X. Its origin is mapped to latitude 48.8566° and longitude 2.3522°. Ground vehicles obtain their position directly from the simulation, without modelling satellite reception, receiver errors, magnetic compass measurements or dead reckoning. Their reported position is unaffected by tunnels or other obstructions. Drones additionally model satellite visibility using 16 rays cast towards different parts of the sky. Canyon walls and other obstacles can block these rays, reducing the satellite count, degrading the modelled HDOP and causing loss of GNSS fixes and GPS-dependent flight modes. Actual satellite signals, pseudoranges and clock corrections are not simulated.
 - The speedometer displays the magnitude of longitudinal body velocity rather than a wheel-based estimate. Sideways motion alone does not contribute to the reading or odometer. There is no deliberate speedometer over-reading. The odometer is unaffected by errors in tyre-size calibration or by wheelspin alone.
 - Tractor wheel slip is limited to 0–100% and reported as zero during braking slip or when wheel speed is zero. The wheel and ground speed signals are unsigned.
 - The reported accelerations are changes in world velocity projected onto the vehicle's axes, not the specific force measured by a physical accelerometer. A stationary vehicle therefore reads zero even on a slope; a freely falling body whose velocity changes under gravity would instead have a downward kinematic acceleration.
