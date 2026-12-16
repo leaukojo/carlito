@@ -654,6 +654,16 @@ four wheels pull.
 It is requested with `fwd_drive`. See
 [Differentials and four-wheel drive](differentials.md#the-tractors-diff-lock-and-front-wheel-drive).
 
+### Mild hybrid
+A vehicle whose combustion engine is assisted by a relatively small electric motor and battery.
+The motor can recover energy while slowing down, restart the engine and assist it during acceleration.
+Unlike a full hybrid, a mild hybrid generally cannot drive on electricity alone, except in some
+designs during limited low-speed manoeuvres.
+
+Many use a 48 V electrical system and a combined starter-generator. See
+[Battery and alternator](auxiliary.md#battery-and-alternator) and
+[Hybrid vehicles](electric-and-hybrid.md#hybrid-vehicles).
+
 ### Misfire
 Failure of combustion to occur correctly in a cylinder during an engine cycle.
 
