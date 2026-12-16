@@ -125,6 +125,20 @@ in newton-metres and rotational speed *n* in rpm, power *P* in watts is
   <mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mn>60</mn></mfrac>
 </math></div>
 
+## Heat transfer
+
+Heat naturally flows from hotter objects to colder ones. The greater the temperature difference, the faster heat can be transferred under otherwise identical conditions.
+
+There are three main ways in which heat is transferred:
+
+- **Conduction:** heat travels through a material. For example, the handle of a metal spoon becomes hot when the spoon is left in hot water. Metals generally conduct heat well.
+- **Convection:** heat is transferred between a surface and a moving liquid or gas. Blowing air over a hot object helps cool it by continually replacing the warmed air with cooler air.
+- **Radiation:** energy travels as electromagnetic waves, without requiring a material to carry it. This is how the Sun warms the Earth and why you can feel the heat of a fire from a distance.
+
+Engineers can increase heat transfer by increasing the exposed surface area, choosing materials that conduct heat well, or increasing the flow of air or liquid.
+
+These principles explain the design of [engine radiators](cooling.md#the-radiator-and-the-coolant), ventilated [brake discs](brakes.md#heat-and-fade) and many other vehicle components.
+
 ## Gears and gear ratios
 
 A **gear** is a wheel with teeth around its edge. When two gears fit together, or mesh, the
