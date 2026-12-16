@@ -310,6 +310,16 @@ They can be formulated for existing engines and distributed using existing fuel 
 
 <span class="sources">[US Department of Energy: alternative fuels](https://afdc.energy.gov/fuels)</span>
 
+<details><summary>Where are alternative fuels used?</summary>
+
+- **Ethanol in Brazil:** abundant sugar cane production has made ethanol widely available at ordinary filling stations. Flex-fuel cars allow drivers to choose between petrol and ethanol depending on their running costs.
+- **LPG taxis in Japan:** lower fuel costs are particularly attractive to taxis, which cover large distances every day. However, they generally need to refuel at specialised LPG stations, making LPG less convenient for private motorists.
+- **Natural gas buses in India:** cities such as Delhi introduced CNG buses to reduce urban air pollution. Buses follow predictable routes and can refuel at dedicated facilities without needing a nationwide network of CNG stations.
+
+The availability of fuel is therefore as important as the technology of the vehicle itself. An alternative fuel can be an excellent choice for a commercial fleet but impractical for a private motorist in the same country.
+
+</details>
+
 ## How much is burned
 
 A litre of petrol contains about 31 million joules of chemical energy. Only some of that energy reaches the wheels. Hot exhaust and the cooling system carry away much of the rest; friction and equipment driven by the engine also consume power.
