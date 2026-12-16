@@ -1,5 +1,3 @@
-[AI-GENERATED CONTENT AWAITING HUMAN REVIEW]
-
 # Fuel
 
 <p class="lead">This page explains fuel types, fuel delivery, consumption and fuel level measurement.</p>
