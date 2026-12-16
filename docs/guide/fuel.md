@@ -59,6 +59,34 @@ In many fuel pump assemblies, a small **jet pump** replenishes the reservoir. A 
 
 </details>
 
+## What we call fuel
+
+**Fuel** is a general term for a substance used to release energy. Petrol, diesel, natural gas and even wood are all examples of fuels.
+
+**Petroleum**, also called crude oil, is a naturally occurring liquid extracted from underground. It contains many different chemical compounds, and its composition varies depending on where it is extracted.
+
+Crude oil is not suitable for use directly in a car. Refineries separate and transform its components to produce useful products, including petrol, diesel and lubricating oil.
+
+**Petrol** (called gasoline in American English) and **diesel** are manufactured fuels. Neither has a fixed chemical composition. Instead, fuel standards define the properties they must have to work correctly in their respective engines.
+
+Manufacturers can also include ingredients that do not come from crude oil. For example, ethanol, an alcohol that can be produced from plants, can replace part of the petroleum-derived ingredients in petrol. The resulting mixture is still sold as petrol, provided it meets the relevant fuel standards.
+
+<details><summary>Where does the energy in fuel come from?</summary>
+
+Petrol and diesel consist mainly of **hydrocarbons**, chemical compounds made exclusively of carbon and hydrogen atoms. Examples include propane (C₃H₈), butane (C₄H₁₀) and octane (C₈H₁₈).
+
+When fuel burns, these atoms react with oxygen (O₂) from the air to form carbon dioxide (CO₂) and water (H₂O). Forming the new chemical bonds releases more energy than is needed to break the original bonds. The difference is released as heat, raising the temperature and pressure of the gases inside the cylinder and pushing the piston down.
+
+Ethanol (C₂H₅OH) works in much the same way, but its molecules already contain oxygen. It is partly oxidised compared with hydrocarbons, so it releases less energy when burned. This is one reason why a litre of ethanol contains less chemical energy than a litre of petrol.
+
+Different fuels therefore release different amounts of energy, even when the same volume is burned.
+
+**Where does the energy really come from?** Most of the energy stored in petroleum and plant-based fuels originally comes from the Sun. Ancient organisms captured solar energy millions of years ago before some of their remains became petroleum. Plants used to produce biofuels capture solar energy through the same process, called photosynthesis, today.
+
+Burning biofuels releases carbon that plants absorbed from the atmosphere relatively recently, whereas burning fossil fuels releases carbon stored underground for millions of years.
+
+</details>
+
 ## Types of fuel
 
 Petrol and diesel have different properties and are used in different types of engines.
