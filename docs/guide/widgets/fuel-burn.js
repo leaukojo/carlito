@@ -1,4 +1,4 @@
-// Fuel burn against engine load: choose a road speed, a slope and a gear, and see how much fuel
+// Fuel burn against engine load: choose a road speed, a slope, wind and a gear, and see how much fuel
 // a saloon car burns, per hour and per 100 km, using a steady-speed model. Plain JS and SVG,
 // no libraries.
 // Figures, all read from the simulator:
@@ -41,12 +41,14 @@
     return (FRIC_IDLE + (FRIC_RED - FRIC_IDLE) * f) * PEAK_T;
   }
   // One steady state. gear: 0-based, or -1 for idling in neutral at a standstill.
-  function solve(kmh, slopePct, gear) {
+  function solve(kmh, slopePct, gear, wind) {
     var v = kmh / 3.6;
     var th = Math.atan(slopePct / 100);
     var fRoll = CRR * MASS * G * Math.cos(th);
     var fSlope = MASS * G * Math.sin(th);
-    var fAir = 0.5 * RHO * CDA * v * v;
+    // Positive wind is a headwind; a tailwind faster than the car pushes it forward.
+    var relativeAir = (kmh + wind) / 3.6;
+    var fAir = 0.5 * RHO * CDA * relativeAir * Math.abs(relativeAir);
     var pWheels = (fRoll + fSlope + fAir) * v;
     var rpm = IDLE, pEngine = 0;
     if (gear >= 0) {
@@ -70,11 +72,11 @@
       fAir: fAir, fRoll: fRoll, fSlope: fSlope, torque: torque, brakePower: brakePower
     };
   }
-  function autoGear(kmh, slopePct) {
+  function autoGear(kmh, slopePct, wind) {
     if (kmh <= 0) return -1;
     var lowest = -1;
     for (var g = RATIOS.length - 1; g >= 0; g--) {
-      var s = solve(kmh, slopePct, g);
+      var s = solve(kmh, slopePct, g, wind);
       if (s.ok && s.rpm >= AUTO_MIN_RPM) return g;
       if (s.ok && lowest < 0) lowest = g;
     }
@@ -98,21 +100,49 @@
   }
   function kw(w) { return (Math.abs(w) < 9500 ? (Math.round(w / 100) / 10).toFixed(1) : Math.round(w / 1000)) + ' kW'; }
 
-  function selectedGear(kmh, slope, mode) {
-    return kmh === 0 ? -1 : mode === 'auto' ? autoGear(kmh, slope) : Number(mode) - 1;
+  function selectedGear(kmh, slope, mode, wind) {
+    return kmh === 0 ? -1 : mode === 'auto' ? autoGear(kmh, slope, wind) : Number(mode) - 1;
   }
-  function operatingPoint(kmh, slope, mode) {
-    var gear = selectedGear(kmh, slope, mode);
-    return kmh > 0 && gear < 0 ? { ok: false, why: 'weak' } : solve(kmh, slope, gear);
+  function operatingPoint(kmh, slope, mode, wind) {
+    var gear = selectedGear(kmh, slope, mode, wind);
+    return kmh > 0 && gear < 0 ? { ok: false, why: 'weak' } : solve(kmh, slope, gear, wind);
   }
-  function curvePoints(slope, mode) {
+  function curvePoints(slope, mode, wind) {
     var pts = [], top = 0;
     for (var k = VMIN; k <= VMAX; k++) {
-      var s = operatingPoint(k, slope, mode);
+      var s = operatingPoint(k, slope, mode, wind);
       pts.push(s.ok ? s : null);
       if (s.ok) top = Math.max(top, s.l100);
     }
     return { pts: pts, top: top };
+  }
+  // Minimise over the feasible speeds in the plotted range. Preserve separate
+  // zero-fuel intervals rather than implying a unique optimum on a descent.
+  function optimum(pts) {
+    var best = null, zeros = [], run = null;
+    pts.forEach(function (p) {
+      if (p && (!best || p.l100 < best.l100)) best = p;
+      if (p && p.lph === 0) {
+        if (!run) { run = []; zeros.push(run); }
+        run.push(p);
+      } else { run = null; }
+    });
+    return { best: best, zeros: zeros };
+  }
+  function optimumText(result, mode) {
+    if (!result.best) return 'No feasible cruising speed in the plotted range.';
+    if (result.zeros.length) {
+      var ranges = result.zeros.map(function (run) {
+        var a = run[0].kmh, b = run[run.length - 1].kmh;
+        return a === b ? String(a) : a + '–' + b;
+      }).join(', ');
+      return 'Lowest consumption: 0 L/100 km at ' + ranges + ' km/h' +
+        (mode === 'auto' ? ' (Auto).' : ' in gear ' + mode + '.') +
+        ' Fuel cut-off.';
+    }
+    var b = result.best;
+    return 'Under these conditions, lowest modelled consumption: ' + formatRate(b.l100) +
+      ' L/100 km at ' + b.kmh + ' km/h in gear ' + (b.gear + 1) + '.';
   }
   function formatRate(v) {
     if (v === 0) return '0';
@@ -123,7 +153,7 @@
   function make(root) {
     root.innerHTML = '';
     var svg = el('svg', { viewBox: '0 0 420 214', role: 'img',
-      'aria-label': 'Modelled fuel consumption per 100 km against road speed' }, root);
+      'aria-label': 'Modelled fuel consumption per 100 km against road speed, with the lowest consumption highlighted in green' }, root);
     var px = function (k) { return X0 + (X1 - X0) * (k - VMIN) / (VMAX - VMIN); };
     var ymax = 10;
     var py = function (l) { return Y0 - (Y0 - Y1) * l / ymax; };
@@ -137,26 +167,34 @@
     text(svg, 12, (Y0 + Y1) / 2, 'L/100 km', { 'text-anchor': 'middle', fill: 'var(--fig-ink)', 'font-weight': 600,
       transform: 'rotate(-90 12 ' + (Y0 + Y1) / 2 + ')' });
     var curve = el('path', { fill: 'none', stroke: 'var(--fig-blue)', 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+    var optimumLayer = el('g', { 'aria-hidden': 'true' }, svg);
     var marker = el('circle', { r: 5.5, fill: 'var(--fig-orange)', stroke: 'var(--surface)', 'stroke-width': 2 }, svg);
     var uid = 'fb' + Math.random().toString(36).slice(2, 8);
     var controls = document.createElement('div');
     controls.className = 'w-controls';
     controls.innerHTML =
-      '<label for="' + uid + '-v">Speed</label><input id="' + uid + '-v" type="range" min="0" max="150" step="10" value="90">' +
+      '<label for="' + uid + '-v">Speed</label><input id="' + uid + '-v" type="range" min="0" max="150" step="1" value="90">' +
       '<output for="' + uid + '-v"></output>' +
       '<label for="' + uid + '-s">Slope</label><input id="' + uid + '-s" type="range" min="-8" max="8" step="1" value="0">' +
       '<output for="' + uid + '-s"></output>' +
+      '<label for="' + uid + '-w">Wind</label><input id="' + uid + '-w" type="range" min="-50" max="50" step="5" value="0">' +
+      '<output for="' + uid + '-w"></output>' +
       '<label for="' + uid + '-g">Gear</label><select id="' + uid + '-g"><option value="auto">Auto</option>' +
       RATIOS.map(function (_, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + '</option>'; }).join('') +
       '</select><output for="' + uid + '-g"></output>';
     root.appendChild(controls);
     var ins = controls.querySelectorAll('input');
-    var vIn = ins[0], sIn = ins[1], gIn = controls.querySelector('select');
+    var vIn = ins[0], sIn = ins[1], wIn = ins[2], gIn = controls.querySelector('select');
     var outs = controls.querySelectorAll('output');
     var readout = document.createElement('div');
     readout.className = 'w-readout';
     readout.setAttribute('aria-live', 'polite');
     root.appendChild(readout);
+    var bestReadout = document.createElement('div');
+    bestReadout.className = 'w-readout';
+    bestReadout.setAttribute('aria-live', 'polite');
+    bestReadout.style.borderInlineStart = '3px solid var(--fig-green, #27864b)';
+    root.appendChild(bestReadout);
     function drawGrid() {
       while (grid.firstChild) grid.removeChild(grid.firstChild);
       var step = ymax <= 10 ? 2 : ymax <= 30 ? 5 : ymax <= 60 ? 10 : 20;
@@ -166,12 +204,14 @@
       }
     }
     function update() {
-      var kmh = Number(vIn.value), slope = Number(sIn.value), mode = gIn.value;
-      var gear = selectedGear(kmh, slope, mode);
+      var kmh = Number(vIn.value), slope = Number(sIn.value), wind = Number(wIn.value), mode = gIn.value;
+      var gear = selectedGear(kmh, slope, mode, wind);
       outs[0].textContent = kmh + ' km/h';
       outs[1].textContent = (slope > 0 ? '+' : '') + slope + ' %';
-      outs[2].textContent = kmh === 0 ? 'N (idle)' : gear < 0 ? '—' : mode === 'auto' ? 'Gear ' + (gear + 1) : '';
-      var c = curvePoints(slope, mode), s = operatingPoint(kmh, slope, mode);
+      outs[2].textContent = wind === 0 ? 'Still air' :
+        Math.abs(wind) + ' km/h ' + (wind > 0 ? 'headwind' : 'tailwind');
+      outs[3].textContent = kmh === 0 ? 'N (idle)' : gear < 0 ? '—' : mode === 'auto' ? 'Gear ' + (gear + 1) : '';
+      var c = curvePoints(slope, mode, wind), s = operatingPoint(kmh, slope, mode, wind);
       ymax = niceMax(Math.max(c.top, s.ok && s.l100 !== null ? s.l100 : 0, 1));
       drawGrid();
       var previous = null;
@@ -181,6 +221,22 @@
         previous = p;
         return command + px(p.kmh) + ',' + py(p.l100);
       }).join(' '));
+      var best = optimum(c.pts);
+      while (optimumLayer.firstChild) optimumLayer.removeChild(optimumLayer.firstChild);
+      var green = 'var(--fig-green, #27864b)';
+      function bestDot(p) {
+        el('circle', { cx: px(p.kmh), cy: py(p.l100), r: 8, fill: 'none',
+          stroke: green, 'stroke-width': 2.5 }, optimumLayer);
+      }
+      if (best.zeros.length) {
+        best.zeros.forEach(function (run) {
+          if (run.length === 1) { bestDot(run[0]); return; }
+          el('line', { x1: px(run[0].kmh), x2: px(run[run.length - 1].kmh),
+            y1: py(0), y2: py(0), stroke: green, 'stroke-width': 5,
+            'stroke-linecap': 'round' }, optimumLayer);
+        });
+      } else if (best.best) { bestDot(best.best); }
+      bestReadout.innerHTML = optimumText(best, mode);
       var onPlot = s.ok && kmh >= VMIN;
       marker.style.display = onPlot ? '' : 'none';
       if (onPlot) { marker.setAttribute('cx', px(kmh)); marker.setAttribute('cy', py(s.l100)); }
@@ -198,6 +254,7 @@
     }
     vIn.addEventListener('input', update);
     sIn.addEventListener('input', update);
+    wIn.addEventListener('input', update);
     gIn.addEventListener('change', update);
     update();
   }
