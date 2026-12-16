@@ -38,7 +38,10 @@ The compressed air passes through an **air dryer** before entering the storage t
 
 Truck air systems commonly operate at pressures of around 8–12 bar above atmospheric pressure, depending on their design. The reservoirs allow the equipment to continue operating temporarily even when the compressor is not supplying air.
 
-[PHOTO PLACEHOLDER] Air reservoirs mounted on a truck chassis.
+<figure>
+<img src="img/anatomy/truck-air-tanks.jpg" alt="Rear section of a truck chassis with a compressed-air reservoir." loading="lazy">
+<figcaption>Compressed-air reservoir mounted on a truck chassis. <span class="sources"><a href="https://commons.wikimedia.org/wiki/File:A_truck_chassis_section.jpg">Panoha, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · Resized for the guide.</span></figcaption>
+</figure>
 
 ### Regulating the pressure
 
@@ -64,9 +67,7 @@ When the pressure reaches the cut-in threshold, the purge valve closes and the c
 
 ## Managing the air supply
 
-To prevent a single air leak from disabling all the service brakes, trucks generally have two separate braking circuits, each with its own reservoir. In a common arrangement, the **primary circuit** supplies the rear axle brakes, while the **secondary circuit** supplies the front axle brakes. Both are controlled by the same brake pedal. If one circuit loses pressure, protective valves preserve the air in the other, allowing some braking capability to remain.
-
-![Two separate reservoirs feed independent sections of the same foot brake valve, supplying the rear and front axle brakes. Each reservoir has a pressure gauge.](img/truck-air-circuits.svg "Typical front/rear split. Control and relay valves simplified.")
+To prevent a single air leak from disabling all the service brakes, trucks generally have two separate braking circuits, each with its own reservoir. In a common arrangement, the **primary circuit** supplies the rear axle brakes, while the **secondary circuit** supplies the front axle brakes. Although the two circuits have independent air supplies, pressing the brake pedal operates both circuits simultaneously. If one circuit loses pressure, protective valves preserve the air in the other, allowing some braking capability to remain.
 
 Protective valves also help prevent equipment such as air suspension from depleting the air needed for braking.
 
