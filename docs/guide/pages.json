@@ -35,6 +35,7 @@
     { "file": "implements.md", "title": "Implements and the PTO", "group": "Trucks and Tractors" },
     { "file": "truck-air.md", "title": "Compressed-air supply", "group": "Trucks and Tractors" },
     { "file": "auxiliary.md", "title": "Electrical supply and instruments", "group": "Instruments and auxiliary systems" },
+    { "file": "climate-control.md", "title": "Climate control", "group": "Instruments and auxiliary systems" },
     { "file": "position.md", "title": "Position, heading and distance", "group": "Instruments and auxiliary systems" },
     { "file": "car.md", "title": "The cars", "group": "Basics" },
     { "file": "forces.md", "title": "Forces on a vehicle", "group": "Reference" },

@@ -68,7 +68,7 @@ The starter is one of the biggest individual loads, but it normally runs for onl
 
 A passenger-car alternator may be rated at roughly 80–150 A, with larger units rated for 200 A or more. A 150 A alternator at 14 V can supply about 2.1 kW electrically at its rated output. It takes more mechanical power from the engine than this because the conversion is not perfect. The more electrical current it produces, the more torque the engine must provide to keep it turning. Electricity from a running combustion engine is not free.
 
-The conventional belt-driven air-conditioning compressor is a **mechanical** load, not primarily a 12 V electrical load. The blower and other electrical parts of the air conditioner still use electricity. Similarly, most cabin heat in a combustion-engine car comes from hot coolant, not an electric heater. See [Heating and cooling the cabin](cooling.md#heating-and-cooling-the-cabin) for the difference between engine heat, resistance heaters and heat pumps.
+The conventional belt-driven air-conditioning compressor is a **mechanical** load, not primarily a 12 V electrical load. The blower and other electrical parts of the air conditioner still use electricity. Similarly, most cabin heat in a combustion-engine car comes from hot coolant, not an electric heater. See [Climate control](climate-control.md) for the difference between engine heat, resistance heaters and heat pumps.
 
 <span class="sources">[VARTA: examples of vehicle electrical loads](https://www.varta-automotive.com/en-gb/knowledge/articles/article-details/electrical-consumers-in-cars---how-much-power-do-they-use) · [DCR: typical electrical loads](https://www.dcr-autoelectrics.co.uk/live-converter.html) · [Delco Remy: 150 and 200 A alternators](https://www.delcoremy.com/find-a-part/product-xref/35/101211-8060)</span>
 
@@ -127,7 +127,8 @@ The fuel, cooling and truck air systems have their own pages:
 
 <span id="coolant"></span>
 
-- [Engine cooling](cooling.md): radiator, coolant, thermostat and cabin heating.
+- [Engine cooling](cooling.md): radiator, coolant and thermostat.
+- [Climate control](climate-control.md): cabin heating, air conditioning and heat pumps.
 
 <span id="a-trucks-air"></span>
 

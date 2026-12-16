@@ -170,7 +170,7 @@ A **heat pump** instead uses electricity to move heat. Under favourable conditio
 
 The greater the temperature difference between the cold and warm sides, the more difficult it generally becomes to move heat between them. This is one reason heat pumps tend to be less efficient when the outside temperature falls.
 
-See [Air conditioning](cooling.md#air-conditioning) and [Heat pumps](cooling.md#heat-pumps) for vehicle applications.
+See [Air conditioning](climate-control.md#air-conditioning) and [Heat pumps](climate-control.md#heat-pumps) for vehicle applications.
 
 <span class="sources">[US Department of Energy: air conditioning](https://www.energy.gov/energysaver/air-conditioning)</span>
 

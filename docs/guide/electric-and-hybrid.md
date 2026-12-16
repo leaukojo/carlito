@@ -7,7 +7,7 @@ an electric motor and a fuel-burning engine.</p>
 
 ## Electric vehicles
 
-Without a combustion engine to supply waste heat, electric vehicles need another way to heat the cabin. See [Heating and cooling the cabin](cooling.md#heating-and-cooling-the-cabin) for resistance heaters and heat pumps.
+Without a combustion engine to supply waste heat, electric vehicles need another way to heat the cabin. See [Climate control](climate-control.md#heat-pumps) for resistance heaters and heat pumps.
 
 A battery stores energy. When you press the accelerator, the car sends power from the
 battery to the motor. Inside the motor, magnets push and pull on a moving part to make
