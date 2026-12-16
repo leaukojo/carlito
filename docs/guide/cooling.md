@@ -86,9 +86,17 @@ This is why a tractor travelling at walking speed can need a much more powerful 
 
 Heat can also enter the cooling system from equipment other than the engine. A truck with a [hydraulic retarder](brakes.md#the-retarder) that transfers heat to the engine coolant can place considerable demands on the radiator during a descent, even when fuel injection is cut off.
 
-<details><summary>How much power does a cooling fan need?</summary>
+<details><summary>How air flows through the engine compartment</summary>
 
-Travelling at 90 km/h does not mean that air passes through the radiator at 90 km/h. The grille, radiator fins and other heat exchangers restrict airflow. A fan can increase the pressure difference across these components, forcing more air through them even at motorway speeds.
+As a vehicle moves forward, some of the oncoming air enters the grille, while much of it passes around the vehicle. Air entering the grille must pass through heat exchangers before finding its way out of the engine compartment, typically underneath the vehicle.
+
+![Simplified airflow through and around a front-engine car. Some air enters the grille, passes through the condenser, radiator and fan, then leaves underneath the engine compartment.](img/engine-compartment-airflow.svg)
+
+These components resist airflow. Much like blowing through a tightly woven fabric, moving air through them requires a pressure difference. The cooling fan increases this pressure difference, allowing more air to pass through the radiator even when the vehicle is travelling quickly.
+
+</details>
+
+<details><summary>How much power does a cooling fan need?</summary>
 
 While a passenger car's electric radiator fan typically consumes 150–800 W, a heavy truck's mechanically driven cooling fan can require up to 50 kW under demanding conditions. That is comparable to the entire engine output of a small city car.
 
