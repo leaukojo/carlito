@@ -452,9 +452,55 @@ Engines generally achieve their highest efficiency within a particular range of 
 
 </details>
 
+<details><summary>Why are large vehicles efficient at transporting goods?</summary>
+
+A heavy truck consumes much more fuel per kilometre than a passenger car, but it can also carry considerably more cargo. When transporting goods, it is therefore more meaningful to compare the energy required to transport the same load over the same distance.
+
+Consider transporting 20 tonnes of goods over 100 km:
+
+| | Semi-trailer truck | Passenger cars |
+|---|---:|---:|
+| Cargo per vehicle | 20,000 kg | 400 kg |
+| Vehicles required | 1 | 50 |
+| Fuel consumption per vehicle | 33 L/100 km | 7 L/100 km |
+| Total fuel consumed | 33 L | 350 L |
+| Total chemical energy consumed | 1,188 MJ | 11,200 MJ |
+
+*Illustrative comparison, using diesel for the truck and petrol for the cars.*
+
+In this example, the truck requires only about one-tenth of the energy to transport the same amount of goods.
+
+Several factors explain this difference:
+
+- **Vehicle weight:** less vehicle mass needs to be moved for each tonne of cargo.
+- **Aerodynamic drag:** one large vehicle experiences much less air resistance than 50 separate cars combined.
+- **Engine efficiency:** large diesel engines generally convert a greater proportion of fuel energy into mechanical work.
+- **Operating conditions:** trucks travelling long distances can operate near their most efficient engine speed and load for extended periods.
+
+The same principle explains why a fully occupied bus can transport passengers more efficiently than individual cars, and why freight trains and cargo ships can transport large quantities of goods with relatively little energy per tonne.
+
+However, these advantages depend on how much cargo or how many passengers the vehicle actually carries. An almost empty bus or truck may be less efficient than a smaller vehicle.
+
+</details>
+
 Not all the energy that fails to reach the wheels is wasted. The engine also powers the alternator, which supplies electricity to the vehicle, and the air conditioning compressor, which cools the cabin. Even some of the heat removed by the cooling system can be used to heat the cabin in winter.
 
 In commercial vehicles, useful work does not necessarily involve moving the vehicle at all. A stationary tractor can power agricultural equipment, while a truck can operate a crane or a tipping mechanism through its [power take-off (PTO)](implements.md#ptos-on-trucks).
+
+<details><summary>Why are hybrid vehicles more fuel-efficient?</summary>
+
+A hybrid vehicle combines a combustion engine with one or more electric motors and a battery. This allows it to use the energy contained in its fuel more efficiently in several ways:
+
+- **Avoiding idling.** The combustion engine can stop when the vehicle is stationary, while the battery continues to supply electrical equipment.
+- **Recovering braking energy.** Instead of converting all the vehicle's kinetic energy into heat when braking, the electric motor acts as a generator, recovering some of that energy for later use.
+- **Operating the engine more efficiently.** When little power is needed, the combustion engine can be stopped or operated at a more efficient load, with surplus power used to charge the battery.
+- **Assisting acceleration.** The electric motor can provide additional power when needed, allowing manufacturers to use an engine designed more for fuel efficiency than maximum power.
+
+These advantages are particularly significant in city traffic, where vehicles frequently stop, accelerate and operate at low engine loads. During steady motorway driving, there are fewer opportunities to recover braking energy or switch off the engine.
+
+A conventional hybrid does not need to be plugged in. All its energy ultimately comes from fuel, but less of it is wasted.
+
+</details>
 
 ### Idling and driving
 
