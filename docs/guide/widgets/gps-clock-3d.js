@@ -11,6 +11,9 @@
   function sub(a,b){return a.map(function(x,i){return x-b[i];});}
   function mul(a,k){return a.map(function(x){return x*k;});}
   function dist(a,b){return Math.hypot.apply(null,sub(a,b));}
+  // A schematic Earth tangent to the receiver. The centre is chosen so all
+  // four satellites are above the receiver's local horizon.
+  var earthRadius=.9, earthCentre=add(receiver,mul([0,.4,Math.sqrt(.84)],earthRadius));
   var trueR=sats.map(function(s){return dist(s,receiver);});
   function solve(offset){
     var r=trueR.map(function(x){return x+offset*c/metresPerUnit;});
@@ -57,6 +60,10 @@
     });
     var panel=document.createElement('div');panel.id=prefix+'-panel';panel.setAttribute('role','tabpanel');root.appendChild(panel);
     var key=document.createElement('div');key.className='gps3-key';panel.appendChild(key);
+    var earthLabel=document.createElement('label');earthLabel.style.cssText='display:flex;justify-content:center;align-items:center;gap:.4rem;margin:.4rem 0;font-size:.85rem;color:var(--muted)';
+    var earthInput=document.createElement('input');earthInput.type='checkbox';earthInput.checked=true;earthInput.style.margin='0';earthLabel.appendChild(earthInput);
+    var earthText=document.createElement('span');earthText.textContent='Show Earth (not to scale)';earthLabel.appendChild(earthText);panel.appendChild(earthLabel);
+    earthInput.addEventListener('change',draw);
     var svg=el('svg',{viewBox:'0 0 600 540',role:'img'},panel);
     var controls=document.createElement('div');controls.className='w-controls';panel.appendChild(controls);
     function slider(name,min,max,step,value,callback){
@@ -77,7 +84,6 @@
       panel.setAttribute('aria-labelledby',buttons[i].id);
       error.label.textContent=i===0?'Actual clock error':'Assumed clock error';
       error.input.min=i===0?-1.2:0;error.input.max=i===0?1.2:2.4;error.input.value=values[i];
-      key.innerHTML=i===0?'<span><i class="dashed"></i>True distance</span><span><i></i>Measured distance</span><span><i class="error"></i>Position error</span>':'<span><i></i>Corrected distance</span><span><i class="error"></i>Distance disagreement</span>';
       draw();
     }
     function project(p){
@@ -93,13 +99,38 @@
         el('path',{d:path(ring(s,r,basis[0],basis[1])),fill:'none',stroke:color,'stroke-width':truth?.8:1,'stroke-opacity':truth?.22:.36,'stroke-dasharray':truth?'4 4':'none'},svg);
       });
     }
+    function drawEarth(){
+      var q=project(earthCentre),r=earthRadius*scale,color='var(--fig-muted)';
+      el('circle',{cx:q[0],cy:q[1],r:r,fill:'var(--fig-blue)','fill-opacity':.12,stroke:color,'stroke-width':1.5,'data-earth':'surface'},svg);
+      [-.5,0,.5].forEach(function(h){
+        el('path',{d:path(ring(add(earthCentre,[0,0,earthRadius*h]),earthRadius*Math.sqrt(1-h*h),[1,0,0],[0,1,0])),fill:'none',stroke:color,'stroke-opacity':.45,'stroke-width':.8,'data-earth':'grid'},svg);
+      });
+      [0,Math.PI/3,2*Math.PI/3].forEach(function(a){
+        el('path',{d:path(ring(earthCentre,earthRadius,[Math.cos(a),Math.sin(a),0],[0,0,1])),fill:'none',stroke:color,'stroke-opacity':.45,'stroke-width':.8,'data-earth':'grid'},svg);
+      });
+      var p=project(receiver),dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy);
+      var x=q[0]+(d>1?dx/d*r*.45:0),y=q[1]+(d>1?dy/d*r*.45:0);
+      text(svg,x,y+5,'Earth',{'font-size':15,fill:color,'data-earth':'label'});
+    }
+    // The positive-z branch traces the possible positions as the common
+    // range error varies across the demonstrated interval.
+    var locus=[];
+    for(var n=0;n<=120;n++)locus.push(solve(-1.2+2.4*n/120).p);
     function draw(){
-      var first=mode===0,q=solve(first?values[0]:bias-values[1]),agree=(first?q.error:q.mismatch)<.01,count=first?3:4;
+      var first=mode===0;
+      // Keep the legend in sync with the Earth toggle.
+      key.innerHTML=first?'<span><i class="dashed"></i>True distance</span><span><i></i>Measured distance</span><span><i class="error"></i>Position error</span>'+ (earthInput.checked?'<span><i></i>Possible positions</span>':''):'<span><i></i>Corrected distance</span><span><i class="error"></i>Distance disagreement</span>';
+      var q=solve(first?values[0]:bias-values[1]),agree=(first?q.error:q.mismatch)<.01,count=first?3:4;
       az.input.value=yaw;elev.input.value=pitch;az.output.textContent=yaw+'°';elev.output.textContent=pitch+'°';error.output.textContent=values[mode].toFixed(1)+' µs';
       svg.innerHTML='';
+      if(earthInput.checked)drawEarth();
       var order=sats.map(function(s,i){return i;}).slice(0,count).sort(function(i,j){return project(sats[i])[2]-project(sats[j])[2];});
       if(first&&!agree)order.forEach(function(i){shell(i,trueR[i],true);});
       order.forEach(function(i){shell(i,q.r[i],false);});
+      if(first&&earthInput.checked){
+        el('path',{d:path(locus),fill:'none',stroke:'var(--bg)','stroke-width':4.5,'stroke-linecap':'round','data-locus':'halo'},svg);
+        el('path',{d:path(locus),fill:'none',stroke:'var(--fig-ink)','stroke-width':2,'stroke-linecap':'round','data-locus':'curve'},svg);
+      }
       order.forEach(function(i){
         var p=project(sats[i]);
         el('circle',{cx:p[0],cy:p[1],r:10,fill:'var(--bg)',stroke:colors[i],'stroke-width':2},svg);

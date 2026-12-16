@@ -13,6 +13,9 @@
   function norm(a){return Math.sqrt(dot(a,a));}
   function unit(a){return mul(a,1/norm(a));}
   function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+  // A schematic Earth tangent to the receiver. The centre is chosen so all
+  // four satellites are above the receiver's local horizon.
+  var earthRadius=.9, earthCentre=add(receiver,mul([0,.4,Math.sqrt(.84)],earthRadius));
   var radii=sats.map(function(s){return norm(sub(s,receiver));});
   // Exact two-sphere intersection and exact three-sphere solutions.
   var axis=unit(sub(sats[1],sats[0])), d=norm(sub(sats[1],sats[0]));
@@ -64,6 +67,10 @@
       var b=document.createElement('button');b.type='button';b.textContent=n+(n===1?' satellite':' satellites');group.appendChild(b);
       b.addEventListener('click',function(){step=n;draw();});return b;
     });
+    var earthLabel=document.createElement('label');earthLabel.style.cssText='display:flex;justify-content:center;align-items:center;gap:.4rem;margin:.4rem 0;font-size:.85rem;color:var(--muted)';
+    var earthInput=document.createElement('input');earthInput.type='checkbox';earthInput.checked=true;earthInput.style.margin='0';earthLabel.appendChild(earthInput);
+    var earthText=document.createElement('span');earthText.textContent='Show Earth (not to scale)';earthLabel.appendChild(earthText);root.appendChild(earthLabel);
+    earthInput.addEventListener('change',draw);
     var svg=el('svg',{viewBox:'0 0 460 340',role:'img'},root);
     var controls=document.createElement('div');controls.className='w-controls';root.appendChild(controls);
     function slider(name,min,max,value,callback){
@@ -90,11 +97,25 @@
       return [230+59*x,170-59*y,depth];
     }
     function path(points){return points.map(function(p,i){var q=project(p);return (i?'L':'M')+q[0].toFixed(2)+' '+q[1].toFixed(2);}).join(' ');}
+    function drawEarth(){
+      var q=project(earthCentre),r=earthRadius*59,color='var(--fig-muted)';
+      el('circle',{cx:q[0],cy:q[1],r:r,fill:'var(--fig-blue)','fill-opacity':.12,stroke:color,'stroke-width':1.5,'data-earth':'surface'},svg);
+      [-.5,0,.5].forEach(function(h){
+        el('path',{d:path(ring(add(earthCentre,[0,0,earthRadius*h]),earthRadius*Math.sqrt(1-h*h),[1,0,0],[0,1,0])),fill:'none',stroke:color,'stroke-opacity':.45,'stroke-width':.8,'data-earth':'grid'},svg);
+      });
+      [0,Math.PI/3,2*Math.PI/3].forEach(function(a){
+        el('path',{d:path(ring(earthCentre,earthRadius,[Math.cos(a),Math.sin(a),0],[0,0,1])),fill:'none',stroke:color,'stroke-opacity':.45,'stroke-width':.8,'data-earth':'grid'},svg);
+      });
+      var p=project(receiver),dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy);
+      var x=q[0]+(d>1?dx/d*r*.45:0),y=q[1]+(d>1?dy/d*r*.45:0);
+      label(svg,x,y+4,'Earth',{'font-size':12,'font-weight':600,fill:color,'data-earth':'label'});
+    }
     function draw(){
       buttons.forEach(function(b,i){b.setAttribute('aria-pressed',String(i+1===step));});
       az.input.value=yaw;elev.input.value=pitch;az.output.textContent=yaw+'°';elev.output.textContent=pitch+'°';
       svg.innerHTML='';svg.setAttribute('aria-label','Rotatable three-dimensional trilateration, with a perfectly synchronised clock. '+messages[step-1]);
       var order=sats.map(function(s,i){return i;}).slice(0,step).sort(function(i,j){return project(sats[i])[2]-project(sats[j])[2];});
+      if(earthInput.checked)drawEarth();
       // Orthographic projection: a sphere has a circular silhouette at every view angle.
       order.forEach(function(i){
         var q=project(sats[i]);
