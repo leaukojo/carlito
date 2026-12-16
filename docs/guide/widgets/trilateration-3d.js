@@ -1,0 +1,156 @@
+// Orthographic 3D trilateration, with an ideal receiver clock. No external libraries.
+(function install(document,window){
+  'use strict';
+  var NS='http://www.w3.org/2000/svg';
+  // Three centres in the XY plane. The fourth is outside that plane.
+  var sats=[[-1.1,0,0],[1.1,0,0],[0,1.3,0],[0,-.65,1.1]];
+  var receiver=[0,.35,.8];
+  var colors=['var(--fig-blue)','var(--fig-orange)','var(--fig-green)','var(--fig-red)'];
+  function add(a,b){return a.map(function(x,i){return x+b[i];});}
+  function sub(a,b){return a.map(function(x,i){return x-b[i];});}
+  function mul(a,k){return a.map(function(x){return x*k;});}
+  function dot(a,b){return a.reduce(function(s,x,i){return s+x*b[i];},0);}
+  function norm(a){return Math.sqrt(dot(a,a));}
+  function unit(a){return mul(a,1/norm(a));}
+  function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+  var radii=sats.map(function(s){return norm(sub(s,receiver));});
+  // Exact two-sphere intersection and exact three-sphere solutions.
+  var axis=unit(sub(sats[1],sats[0])), d=norm(sub(sats[1],sats[0]));
+  var along=(radii[0]*radii[0]-radii[1]*radii[1]+d*d)/(2*d);
+  var centre=add(sats[0],mul(axis,along)), radius=Math.sqrt(radii[0]*radii[0]-along*along);
+  var u=unit(sub(sub(sats[2],centre),mul(axis,dot(sub(sats[2],centre),axis))));
+  var v=cross(axis,u);
+  var offset=(radius*radius+dot(sub(sats[2],centre),sub(sats[2],centre))-radii[2]*radii[2])/(2*dot(sub(sats[2],centre),u));
+  var height=Math.sqrt(radius*radius-offset*offset);
+  var candidates=[add(add(centre,mul(u,offset)),mul(v,height)),add(add(centre,mul(u,offset)),mul(v,-height))];
+  function el(tag,attrs,parent){
+    var n=document.createElementNS(NS,tag);
+    Object.keys(attrs).forEach(function(k){n.setAttribute(k,attrs[k]);});
+    parent.appendChild(n);return n;
+  }
+  function label(parent,x,y,value,attrs){
+    var n=el('text',Object.assign({x:x,y:y,'font-size':13,fill:'var(--fig-ink)','text-anchor':'middle','paint-order':'stroke',stroke:'var(--fig-fill)','stroke-width':3,'stroke-linejoin':'round'},attrs||{}),parent);
+    n.textContent=value;return n;
+  }
+  function ring(c,r,u,v){
+    var out=[];
+    for(var i=0;i<=96;i++){
+      var a=2*Math.PI*i/96;
+      out.push(add(c,add(mul(u,r*Math.cos(a)),mul(v,r*Math.sin(a)))));
+    }
+    return out;
+  }
+  var intersection=ring(centre,radius,u,v);
+  // Latitude and longitude wireframes give the shells visible curvature.
+  function mesh(c,r){
+    var rings=[];
+    [-.5,0,.5].forEach(function(h){
+      rings.push(ring(add(c,[0,0,r*h]),r*Math.sqrt(1-h*h),[1,0,0],[0,1,0]));
+    });
+    [0,Math.PI/3,2*Math.PI/3].forEach(function(a){
+      rings.push(ring(c,r,[Math.cos(a),Math.sin(a),0],[0,0,1]));
+    });
+    return rings;
+  }
+  var meshes=sats.map(function(s,i){return mesh(s,radii[i]);});
+  function make(root){
+    root.innerHTML='';
+    var style=document.createElement('style');
+    style.textContent='.widget[data-widget="trilateration-3d"] .tri3-steps{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center;margin-bottom:.5rem}.widget[data-widget="trilateration-3d"] .tri3-steps button{font:inherit;color:var(--muted);background:var(--bg);border:1px solid var(--rule);border-radius:5px;padding:.35rem .6rem;cursor:pointer}.widget[data-widget="trilateration-3d"] .tri3-steps button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:650}.widget[data-widget="trilateration-3d"] .tri3-steps button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.widget[data-widget="trilateration-3d"] svg{cursor:grab}.widget[data-widget="trilateration-3d"] svg:active{cursor:grabbing}';
+    root.appendChild(style);
+    var group=document.createElement('div');group.className='tri3-steps';group.setAttribute('role','group');group.setAttribute('aria-label','Number of satellites');root.appendChild(group);
+    var step=1,yaw=-30,pitch=25,drag=null;
+    var buttons=[1,2,3,4].map(function(n){
+      var b=document.createElement('button');b.type='button';b.textContent=n+(n===1?' satellite':' satellites');group.appendChild(b);
+      b.addEventListener('click',function(){step=n;draw();});return b;
+    });
+    var svg=el('svg',{viewBox:'0 0 460 340',role:'img'},root);
+    var controls=document.createElement('div');controls.className='w-controls';root.appendChild(controls);
+    function slider(name,min,max,value,callback){
+      var id='tri3-'+name.toLowerCase()+'-'+Math.random().toString(36).slice(2,9);
+      var l=document.createElement('label');l.setAttribute('for',id);l.textContent=name;controls.appendChild(l);
+      var input=document.createElement('input');input.type='range';input.id=id;input.min=min;input.max=max;input.step=1;input.value=value;controls.appendChild(input);
+      var output=document.createElement('output');output.setAttribute('for',id);controls.appendChild(output);
+      input.addEventListener('input',function(){callback(Number(input.value));draw();});
+      return {input:input,output:output};
+    }
+    var az=slider('Rotate',-180,180,yaw,function(n){yaw=n;});
+    var elev=slider('Tilt',-80,80,pitch,function(n){pitch=n;});
+    var readout=document.createElement('div');readout.className='w-readout';readout.setAttribute('aria-live','polite');root.appendChild(readout);
+    var messages=[
+      'One distance: every point on the sphere is a possible receiver position.',
+      'Two distances: only the circle where the two spheres intersect remains possible.',
+      'Three distances: the third sphere meets that circle at two possible positions.',
+      'Four distances: the fourth sphere contains only one of the two candidates on its surface.'
+    ];
+    function project(p){
+      var a=yaw*Math.PI/180,b=pitch*Math.PI/180;
+      var x=Math.cos(a)*p[0]+Math.sin(a)*p[2],z=-Math.sin(a)*p[0]+Math.cos(a)*p[2];
+      var y=Math.cos(b)*p[1]-Math.sin(b)*z,depth=Math.sin(b)*p[1]+Math.cos(b)*z;
+      return [230+59*x,170-59*y,depth];
+    }
+    function path(points){return points.map(function(p,i){var q=project(p);return (i?'L':'M')+q[0].toFixed(2)+' '+q[1].toFixed(2);}).join(' ');}
+    function draw(){
+      buttons.forEach(function(b,i){b.setAttribute('aria-pressed',String(i+1===step));});
+      az.input.value=yaw;elev.input.value=pitch;az.output.textContent=yaw+'°';elev.output.textContent=pitch+'°';
+      svg.innerHTML='';svg.setAttribute('aria-label','Rotatable three-dimensional trilateration, with a perfectly synchronised clock. '+messages[step-1]);
+      var order=sats.map(function(s,i){return i;}).slice(0,step).sort(function(i,j){return project(sats[i])[2]-project(sats[j])[2];});
+      // Orthographic projection: a sphere has a circular silhouette at every view angle.
+      order.forEach(function(i){
+        var q=project(sats[i]);
+        el('circle',{cx:q[0],cy:q[1],r:59*radii[i],fill:colors[i],'fill-opacity':step===1?.10:.045,stroke:colors[i],'stroke-width':step===1?1.8:1.25,'stroke-opacity':step===1?.9:.55,'data-shell':i+1},svg);
+        meshes[i].forEach(function(points){el('path',{d:path(points),fill:'none',stroke:colors[i],'stroke-width':.85,'stroke-opacity':step===1?.47:.23},svg);});
+      });
+      if(step>=2){
+        el('path',{d:path(intersection),fill:'none',stroke:'var(--fig-ink)','stroke-width':step===2?3:1.5,'stroke-dasharray':step===2?'none':'4 4','stroke-opacity':step===2?1:.48,'data-intersection':'circle'},svg);
+      }
+      if(step===1){
+        var s=sats[0],q=project(s),end=[q[0]-59*radii[0],q[1]];
+        el('line',{x1:q[0],y1:q[1],x2:end[0],y2:end[1],stroke:colors[0],'stroke-width':1.8,'stroke-dasharray':'4 3'},svg);
+        label(svg,(q[0]+end[0])/2,q[1]-8,'Distance',{fill:colors[0],'font-size':12});
+      }
+      var occupied=[];
+      // Numbered satellite centres match the coloured surfaces. Keep text out of the shell mesh.
+      order.forEach(function(i){
+        var q=project(sats[i]);
+        el('circle',{cx:q[0],cy:q[1],r:9,fill:'var(--fig-fill)',stroke:colors[i],'stroke-width':2},svg);
+        label(svg,q[0],q[1]+4,String(i+1),{'font-size':11,'font-weight':700,fill:colors[i],stroke:'none'});
+        occupied.push(q);
+      });
+      if(step>=3){
+        var pts=candidates.map(function(p,i){return {p:p,q:project(p),fit:Math.abs(norm(sub(p,sats[3]))-radii[3])<1e-7};});
+        pts.forEach(function(o){
+          var q=o.q,rejected=step===4&&!o.fit;
+          if(rejected){
+            el('path',{d:'M'+(q[0]-5)+' '+(q[1]-5)+'l10 10m-10 0l10 -10',stroke:'var(--fig-muted)','stroke-width':2.5,'stroke-linecap':'round','data-candidate':'rejected'},svg);
+          }else{
+            el('circle',{cx:q[0],cy:q[1],r:6,fill:step===4?'var(--fig-ink)':'var(--fig-fill)',stroke:'var(--fig-ink)','stroke-width':2,'data-candidate':step===4?'receiver':'possible'},svg);
+          }
+        });
+        // Candidate annotations use opposite sides if the projected points approach each other.
+        pts.forEach(function(o,i){
+          var q=o.q,other=pts[1-i].q,left=q[0]<other[0]||(Math.abs(q[0]-other[0])<1&&i===0);
+          var x=q[0]+(left?-12:12),y=q[1]+4;
+          var value=step===3?'Possible position':o.fit?'Receiver':'Rejected';
+          label(svg,x,y,value,{'font-size':12,'font-weight':650,'text-anchor':left?'end':'start',fill:step===4&&!o.fit?'var(--fig-muted)':'var(--fig-ink)'});
+        });
+      }
+      if(readout.textContent!==messages[step-1])readout.textContent=messages[step-1];
+    }
+    // Mouse drag is optional; the two labelled sliders work with touch and keyboard.
+    svg.addEventListener('pointerdown',function(e){
+      if(e.pointerType!=='mouse'||e.button!==0)return;
+      drag={x:e.clientX,y:e.clientY};svg.setPointerCapture(e.pointerId);e.preventDefault();
+    });
+    svg.addEventListener('pointermove',function(e){
+      if(!drag)return;
+      yaw=Math.round(((yaw+(e.clientX-drag.x)*.7+540)%360)-180);
+      pitch=Math.round(Math.max(-80,Math.min(80,pitch+(e.clientY-drag.y)*.7)));
+      drag={x:e.clientX,y:e.clientY};draw();
+    });
+    ['pointerup','pointercancel','lostpointercapture'].forEach(function(name){svg.addEventListener(name,function(){drag=null;});});
+    draw();
+  }
+  window.GuideWidgets=window.GuideWidgets||{};
+  window.GuideWidgets['trilateration-3d']=make;
+})(document,window);

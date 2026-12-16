@@ -25,7 +25,13 @@ One distance measurement gives a circle of possible positions around the satelli
 
 <div class="widget" data-widget="trilateration"></div>
 
-The principle of finding a position from distances to known points is called **trilateration**. In three dimensions, the circles become spheres.
+The principle of finding a position from distances to known points is called **trilateration**.
+
+In three dimensions, one measured distance gives a sphere of possible positions. Two spheres intersect along a circle, and a third sphere generally reduces that circle to two points. A fourth suitably placed satellite can distinguish between the two, although one is often already implausible for a receiver near the Earth.
+
+<div class="widget" data-widget="trilateration-3d"></div>
+
+Both examples assume a perfectly synchronised receiver clock. In practice, the clock error is another unknown that the receiver must determine.
 
 ### Correcting the receiver's clock
 
