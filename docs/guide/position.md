@@ -19,13 +19,13 @@ A satellite navigation receiver can determine its position almost anywhere on Ea
 
 The satellites of the Global Positioning System ([GPS](glossary.md#gps)) orbit about 20,200 km above the Earth. Each carries precise clocks and broadcasts radio signals containing timing information and data from which the receiver calculates the satellite's position. The signals travel at the speed of light. If the receiver knows when a signal was sent and when it arrived, it can calculate how far the signal travelled.
 
-For now, assume that the receiver's clock is perfectly synchronised with the satellite clocks.
+For now, assume that the receiver's clock is perfectly synchronised with the satellite clocks, and consider the problem in two dimensions.
 
-One distance measurement tells the receiver that it is somewhere on a sphere surrounding the satellite. A second measurement restricts its possible positions to the circle where two spheres intersect. A third generally leaves two possible points in three-dimensional space. For a receiver near the Earth's surface, one of those points can usually be ruled out.
+One distance measurement gives a circle of possible positions around the satellite. A second leaves two possible positions where the circles intersect. A third identifies the receiver's position.
 
 <div class="widget" data-widget="trilateration"></div>
 
-The principle of finding a position from distances to known points is called **trilateration**.
+The principle of finding a position from distances to known points is called **trilateration**. In three dimensions, the circles become spheres.
 
 ### Correcting the receiver's clock
 
@@ -33,7 +33,7 @@ The satellites carry atomic clocks. A car's receiver uses a much cheaper quartz 
 
 Light travels about 300 metres in one microsecond (one millionth of a second). If the receiver's clock is one microsecond ahead of satellite time, every signal appears to have travelled 300 metres farther than it really has. The receiver's clock adds the **same error** to all the measured distances. These apparent distances are called **pseudoranges**.
 
-Consider a flat, two-dimensional version of the problem. If the clock is correct, the three distance circles meet at the receiver. If the clock is wrong, the circles may still cross in pairs, but not at a common point. Suppose the computer guesses that the clock is ahead by a certain amount. It subtracts the corresponding distance from all three radii. If the circles still disagree, the guess is wrong. When the correct amount has been subtracted, the three circles meet and reveal both the receiver's position and its clock error.
+Now consider trilateration with an imperfect clock, still in two dimensions. If the clock is correct, the three distance circles meet at the receiver. If the clock is wrong, the circles may still cross in pairs, but not at a common point. Suppose the computer guesses that the clock is ahead by a certain amount. It subtracts the corresponding distance from all three radii. If the circles still disagree, the guess is wrong. When the correct amount has been subtracted, the three circles meet and reveal both the receiver's position and its clock error.
 
 <div class="widget" data-widget="gps-clock"></div>
 
@@ -43,7 +43,7 @@ In this flat example, there are three unknowns: two position coordinates and the
 
 With three satellites, different assumptions about the clock error can give different possible positions in three dimensions. A fourth distance measurement provides the missing constraint, allowing the receiver to solve for its position and clock error together. There is no special clock satellite: all four contribute to the calculation.
 
-The widget works with three satellites because it is two-dimensional. A real receiver can do something similar by assuming a known altitude, for example from its last reliable position. This is called a **2D fix**. An incorrect altitude assumption also affects latitude and longitude. A fourth suitably placed satellite removes the need for that assumption and allows a **3D fix**.
+The clock-correction widget works with three satellites because it is two-dimensional. A real receiver can do something similar by assuming a known altitude, for example from its last reliable position. This is called a **2D fix**. An incorrect altitude assumption also affects latitude and longitude. A fourth suitably placed satellite removes the need for that assumption and allows a **3D fix**.
 
 With fewer than three satellites, the receiver cannot normally obtain a new position without further information. If its position is already known, even one satellite can provide a timing reference (**time-only fix**).
 
