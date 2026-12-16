@@ -53,17 +53,15 @@ To find the correct position, the receiver assumes that the same error has affec
 
 In this flat example, there are three unknowns: two position coordinates and the clock error. In three dimensions, altitude is another unknown. A GPS receiver therefore needs signals from at least four suitably placed satellites to determine its three-dimensional position independently.
 
-<details><summary>Why does a fourth satellite solve the clock error problem?</summary>
+#### From three spheres to four
 
-With three satellites, different assumptions about the clock error can give different possible positions in three dimensions. A fourth distance measurement provides the missing constraint, allowing the receiver to solve for its position and clock error together. There is no special clock satellite: all four contribute to the calculation.
+The widget below extends the clock-error example to three dimensions. With three satellites, the receiver can find a position that fits all three measured distances even if its clock is wrong. A fourth satellite reveals the disagreement. Correcting the common error in all four distances gives the correct position and clock error.
 
-The clock-correction widget works with three satellites because it is two-dimensional. A real receiver can do something similar by assuming a known altitude, for example from its last reliable position. This is called a **2D fix**. An incorrect altitude assumption also affects latitude and longitude. A fourth suitably placed satellite removes the need for that assumption and allows a **3D fix**.
+<div class="widget" data-widget="gps-clock-3d"></div>
 
-With fewer than three satellites, the receiver cannot normally obtain a new position without further information. If its position is already known, even one satellite can provide a timing reference (**time-only fix**).
+There is no special clock satellite: all four measurements contribute to the calculation. Real receivers solve equations rather than drawing spheres.
 
-Real receivers solve equations rather than drawing circles, and update the position and clock correction as new measurements arrive.
-
-</details>
+With three satellites, a receiver can still calculate a **2D fix** by assuming a known altitude. With fewer satellites it needs further information to calculate a position. If its position is already known, even one satellite can provide a timing reference (**time-only fix**).
 
 GPS is one of several **global navigation satellite systems (GNSS)**. Galileo, GLONASS and BeiDou are other examples. Many modern receivers use several systems to increase the number of satellites available.
 
