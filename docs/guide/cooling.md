@@ -24,7 +24,7 @@ Heat travels through the metal by conduction and is transferred to the passing a
 
 The cooled liquid returns to the engine and the cycle repeats.
 
-[ILLUSTRATION PLACEHOLDER] Closed cooling circuit: pump, water jacket around cylinders, thermostat with bypass, radiator tubes and fins, fan and airflow; expansion tank and heater core.
+![Coolant circulates from the pump through the engine water jacket. The thermostat controls the radiator and bypass paths. The heater core provides a separate path back to the pump, and the expansion tank connects to the return side. A fan draws air through the radiator.](img/cooling-circuit.svg)
 
 [ILLUSTRATION PLACEHOLDER] Radiator cutaway showing coolant tubes, metal fins and airflow, with arrows showing the path of heat from the coolant to the outside air.
 
