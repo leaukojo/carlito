@@ -11,47 +11,47 @@
 <text class="head" x="150" y="24">Cold engine</text>
 <path d="M83 52H177V92H195V158H225V192H195V240H160V278H100V240H65V92H83Z" fill="var(--fluid)" fill-opacity=".10" stroke="var(--ink)" stroke-width="1.4"/>
 <path d="M83 52H177M225 158V192M100 278H160" stroke="var(--bg)" stroke-width="4"/>
-<text x="130" y="43" class="small">To radiator</text><text x="248" y="148" class="small">From engine</text><text x="130" y="294" class="small">Bypass</text>
-<path d="M83 83H177" stroke="var(--ink)" stroke-width="4"/>
+<text x="130" y="43" class="small">To radiator</text><text x="256" y="147" class="small">From engine</text><text x="130" y="294" class="small">Bypass</text>
+<path d="M109 83H151" stroke="var(--ink)" stroke-width="4"/>
 <path d="M65 120H100M160 120H195" stroke="var(--ink)" stroke-width="5"/>
 <rect x="96" y="117" width="68" height="6" rx="2" class="metal"/>
 <rect x="119" y="124" width="22" height="61" rx="5" class="metal"/>
 <rect x="123" y="148" width="14" height="32" rx="3" fill="var(--wax)"/>
 <path d="M130 83V148" stroke="var(--ink)" stroke-width="4"/>
-<path d="M104 127 L114 132.66666666666666 L104 138.33333333333334 L114 144 L104 149.66666666666666 L114 155.33333333333334 L104 161 L114 166.66666666666666 L104 172.33333333333334 L114 178 L104 183.66666666666666 L114 189.33333333333334 L104 195 M146 127 L156 132.66666666666666 L146 138.33333333333334 L156 144 L146 149.66666666666666 L156 155.33333333333334 L146 161 L156 166.66666666666666 L146 172.33333333333334 L156 178 L146 183.66666666666666 L156 189.33333333333334 L146 195" stroke="var(--muted)" stroke-width="2" fill="none"/>
-<path d="M98 195H116M144 195H162" stroke="var(--ink)" stroke-width="3"/>
+<path d="M104 127.0 L114 133.9 L104 140.8 L114 147.8 L104 154.7 L114 161.6 L104 168.5 L114 175.4 L104 182.3 L114 189.3 L104 196.2 L114 203.1 L104 210.0 M146 127.0 L156 133.9 L146 140.8 L156 147.8 L146 154.7 L156 161.6 L146 168.5 L156 175.4 L146 182.3 L156 189.3 L146 196.2 L156 203.1 L146 210.0" stroke="var(--muted)" stroke-width="2" fill="none"/>
+<path d="M98 210H116M144 210H162" stroke="var(--ink)" stroke-width="3"/>
 <path d="M130 185V215" stroke="var(--ink)" stroke-width="3"/>
 <path d="M65 240H111M149 240H195" stroke="var(--ink)" stroke-width="4"/>
 <rect x="107" y="212" width="46" height="6" rx="2" class="metal"/>
 <path d="M219 175H181V228H139V270" class="flow" marker-end="url(#wt-arrow)"/>
-<text x="30" y="79" class="small">Piston</text><path d="M51 76H70L126 91" class="leader"/>
-<text x="34" y="108" class="small">Main valve</text><path d="M57 111L96 120" class="leader"/>
+<text x="30" y="79" class="small">Piston</text><path d="M51 76H72L126 91" class="leader"/>
+<text x="34" y="105" class="small">Main valve</text><path d="M62 109L96 120" class="leader"/>
 <text x="30" y="153" class="small">Spring</text><path d="M52 156H63L104 158" class="leader"/>
-<text x="35" y="202" class="small">Wax</text><text x="35" y="214" class="small">capsule</text><path d="M58 207H77L119 162" class="leader"/>
-<text x="242" y="245" class="small">Bypass valve</text><path d="M207 241L153 215" class="leader"/>
+<text x="35" y="202" class="small">Wax</text><text x="35" y="214" class="small">capsule</text><path d="M58 207H77L119 174" class="leader"/>
+<text x="250" y="258" class="small">Bypass valve</text><path d="M211 253L153 215" class="leader"/>
 <text x="150" y="320">Radiator path closed</text><text x="150" y="338" class="small">Bypass open</text>
 </g><g transform="translate(300 0)">
 <text class="head" x="150" y="24">Warm engine</text>
 <path d="M83 52H177V92H195V158H225V192H195V240H160V278H100V240H65V92H83Z" fill="var(--fluid)" fill-opacity=".10" stroke="var(--ink)" stroke-width="1.4"/>
 <path d="M83 52H177M225 158V192M100 278H160" stroke="var(--bg)" stroke-width="4"/>
-<text x="130" y="43" class="small">To radiator</text><text x="248" y="148" class="small">From engine</text><text x="130" y="294" class="small">Bypass</text>
-<path d="M83 83H177" stroke="var(--ink)" stroke-width="4"/>
+<text x="130" y="43" class="small">To radiator</text><text x="256" y="147" class="small">From engine</text><text x="130" y="294" class="small">Bypass</text>
+<path d="M109 83H151" stroke="var(--ink)" stroke-width="4"/>
 <path d="M65 120H100M160 120H195" stroke="var(--ink)" stroke-width="5"/>
 <rect x="96" y="142" width="68" height="6" rx="2" class="metal"/>
 <rect x="119" y="149" width="22" height="61" rx="5" class="metal"/>
 <rect x="123" y="165" width="14" height="40" rx="3" fill="var(--wax)"/>
 <path d="M130 83V165" stroke="var(--ink)" stroke-width="4"/>
-<path d="M104 152 L114 155.58333333333334 L104 159.16666666666666 L114 162.75 L104 166.33333333333334 L114 169.91666666666666 L104 173.5 L114 177.08333333333334 L104 180.66666666666666 L114 184.25 L104 187.83333333333334 L114 191.41666666666666 L104 195 M146 152 L156 155.58333333333334 L146 159.16666666666666 L156 162.75 L146 166.33333333333334 L156 169.91666666666666 L146 173.5 L156 177.08333333333334 L146 180.66666666666666 L156 184.25 L146 187.83333333333334 L156 191.41666666666666 L146 195" stroke="var(--muted)" stroke-width="2" fill="none"/>
-<path d="M98 195H116M144 195H162" stroke="var(--ink)" stroke-width="3"/>
+<path d="M104 152.0 L114 156.8 L104 161.7 L114 166.5 L104 171.3 L114 176.2 L104 181.0 L114 185.8 L104 190.7 L114 195.5 L104 200.3 L114 205.2 L104 210.0 M146 152.0 L156 156.8 L146 161.7 L156 166.5 L146 171.3 L156 176.2 L146 181.0 L156 185.8 L146 190.7 L156 195.5 L146 200.3 L156 205.2 L146 210.0" stroke="var(--muted)" stroke-width="2" fill="none"/>
+<path d="M98 210H116M144 210H162" stroke="var(--ink)" stroke-width="3"/>
 <path d="M130 210V240" stroke="var(--ink)" stroke-width="3"/>
 <path d="M65 240H111M149 240H195" stroke="var(--ink)" stroke-width="4"/>
 <rect x="107" y="237" width="46" height="6" rx="2" class="metal"/>
-<path d="M219 175H181V132H153V99H166V57" class="flow" marker-end="url(#wt-arrow)"/>
-<text x="30" y="79" class="small">Piston</text><path d="M51 76H70L126 91" class="leader"/>
-<text x="34" y="108" class="small">Main valve</text><path d="M57 111L96 145" class="leader"/>
+<path d="M219 175H181V132H149V105H164V57" class="flow" marker-end="url(#wt-arrow)"/>
+<text x="30" y="79" class="small">Piston</text><path d="M51 76H72L126 91" class="leader"/>
+<text x="34" y="105" class="small">Main valve</text><path d="M62 109L96 145" class="leader"/>
 <text x="30" y="153" class="small">Spring</text><path d="M52 156H63L104 170" class="leader"/>
-<text x="35" y="202" class="small">Wax</text><text x="35" y="214" class="small">capsule</text><path d="M58 207H77L119 187" class="leader"/>
-<text x="242" y="245" class="small">Bypass valve</text><path d="M207 241L153 240" class="leader"/>
+<text x="35" y="202" class="small">Wax</text><text x="35" y="214" class="small">capsule</text><path d="M58 207H77L119 198" class="leader"/>
+<text x="250" y="258" class="small">Bypass valve</text><path d="M211 253L153 240" class="leader"/>
 <text x="150" y="320">Radiator path open</text><text x="150" y="338" class="small">Bypass closed</text>
 </g>
 </g></svg>
