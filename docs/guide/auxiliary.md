@@ -1,5 +1,3 @@
-[AI-GENERATED CONTENT AWAITING HUMAN REVIEW]
-
 # Electrical supply and instruments
 
 <p class="lead">This page explains where a vehicle's electricity comes from, how the battery is kept charged and what the electrical readings and warning lamps on the dashboard mean.</p>
@@ -100,7 +98,11 @@ A long-distance truck driver may spend the night in the cab with the engine stop
 
 <details><summary>Why electric vehicles still have a low-voltage battery</summary>
 
-An electric vehicle may have a traction battery operating at hundreds of volts, but still uses a much lower voltage supply for its lights, computers and many other accessories. A DC/DC converter takes energy from the traction battery, reduces the voltage and recharges the auxiliary battery, replacing the alternator.
+An electric vehicle may have a traction battery operating at hundreds of volts, but still uses a much lower voltage supply for its lights, computers and many other accessories.
+
+Higher voltages reduce the current needed to deliver a given amount of power, but require more insulation and protection against electric shock. While these trade-offs are worthwhile for a powerful traction motor, they bring little benefit to equipment such as lights and computers. Using a low-voltage supply also allows manufacturers to reuse components developed for conventional vehicles.
+
+A DC/DC converter takes energy from the traction battery, reduces the voltage and recharges the auxiliary battery, replacing the alternator.
 
 The auxiliary battery can also power the computers and switches that connect the high-voltage battery to the rest of the vehicle. A discharged auxiliary battery can therefore prevent an electric car from starting, even when its traction battery is fully charged.
 
