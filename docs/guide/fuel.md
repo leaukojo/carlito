@@ -547,17 +547,32 @@ Fuel consumption is commonly expressed in two different ways:
 - **L/h:** the amount of fuel consumed per hour. Particularly useful for agricultural and industrial vehicles, which may perform substantial work without travelling far.
 - **L/100 km:** the amount of fuel consumed to travel a given distance. Particularly useful for road vehicles.
 
-A vehicle can consume more fuel per hour while consuming less fuel per kilometre.
+<details><summary>Measuring fuel consumption in agricultural work</summary>
+
+A tractor operating at the same engine RPM may consume 5 L/h during light work and 20 L/h when ploughing heavy soil. Fuel consumption depends on the engine's load, not just its speed.
+
+| Measurement | What it measures |
+|---|---|
+| L/h | Fuel consumption under current operating conditions |
+| L/ha | Fuel consumed per hectare of land worked |
+| L/t | Fuel consumed per tonne of material harvested or handled |
+| g/kWh | Mass of fuel consumed per unit of mechanical energy produced by the engine (brake-specific fuel consumption, or BSFC) |
+
+A tractor consuming 20 L/h but ploughing three hectares per hour is more fuel-efficient at that task than one consuming 10 L/h but ploughing only one hectare per hour, assuming comparable soil conditions and ploughing depth.
+
+Consuming less fuel per hour does not necessarily mean accomplishing the same work with less fuel.
+
+</details>
+
+Driving faster may increase fuel consumption per hour but reduce the time needed to cover the same distance. As a result, the total fuel consumed over the journey may actually decrease.
 
 For example:
 
-| Speed | Fuel consumption per hour | Fuel consumption per 100 km |
-|---|---:|---:|
-| 20 km/h | 2 L/h | 10 L/100 km |
-| 80 km/h | 4 L/h | 5 L/100 km |
-| 140 km/h | 14 L/h | 10 L/100 km |
-
-*Illustrative figures.*
+| Speed | Fuel per hour | Time to cover 100 km | Fuel per 100 km |
+|---|---:|---:|---:|
+| 20 km/h | 2 L | 5 h | 10 L |
+| 80 km/h | 4 L | 1 h 15 min | **5 L — lowest consumption per km** |
+| 140 km/h | 14 L | 43 min | 10 L |
 
 At very low speeds, the engine must run for a long time to cover a given distance. At high speeds, overcoming [air resistance](resistance.md#air-drag) requires considerably more power.
 
