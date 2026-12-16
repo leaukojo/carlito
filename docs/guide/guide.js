@@ -423,7 +423,12 @@
       markSection(route.at);
       document.title = page.title + ' | Carlito Mechanics Guide';
       startWidgets(content);
-      return upgradeFigures(article).then(function () { if (seq === showSeq) scrollToAnchor(route.at); });
+      return upgradeFigures(article).then(function () {
+        if (seq !== showSeq) return;
+        scrollToAnchor(route.at);
+        document.documentElement.dataset.guideReady = 'true';
+        window.dispatchEvent(new Event('carlito:page-ready'));
+      });
     }).catch(function (err) {
       if (seq !== showSeq) return;
       content.innerHTML = '<h1>This page could not load</h1><p>' + escapeHtml(err.message) +
