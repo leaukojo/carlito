@@ -135,9 +135,15 @@ A combustion engine produces heat that would otherwise be released into the outs
 
 Hot coolant passes through a small radiator inside the dashboard called the **heater core**. A blower pushes cabin air through its fins, warming the air before it reaches the passengers. This explains why a conventional car's heater often blows cold air for the first few minutes after starting.
 
-The blower consumes electricity (see [Electrical supply and instruments](auxiliary.md#what-uses-the-electricity)), but the heat itself largely comes from fuel the engine has already burned. Using the heater while the engine is cold can slow its warm-up.
+<details><summary>The economics of cabin heating in winter</summary>
 
-Some efficient diesel engines produce so little waste heat at low loads that the cabin heater needs help. Supplementary electric heaters produce heat from electricity, while fuel-fired heaters burn a small amount of fuel directly to provide heat.
+In a conventional car with a warm combustion engine, heating the cabin costs almost nothing in additional fuel. The heat would otherwise be released through the radiator, and the blower requires only a relatively small amount of additional electricity (see [Electrical supply and instruments](auxiliary.md#what-uses-the-electricity)).
+
+Using the heater while the engine is cold can slow its warm-up. Some efficient diesel engines also produce so little waste heat at low loads that the cabin heater needs help from a supplementary electric or fuel-fired heater, which consumes additional energy. In a hybrid vehicle, heating demand may require the combustion engine to keep running when it could otherwise switch off.
+
+Turning the cabin heater to maximum can even help remove heat from an overheating engine, since the heater core effectively acts as an additional radiator.
+
+</details>
 
 ## Air conditioning
 
