@@ -26,7 +26,7 @@ The American Global Positioning System ([GPS](glossary.md#gps)) is so widely kno
 | Galileo | European Union | About 23,200 km. |
 | BeiDou | China | A mixture of medium-altitude orbits and higher orbits, including satellites that remain above the same region of the Earth. |
 
-Each system provides positioning worldwide and has its own satellites, ground stations and radio signals. Independent systems allow countries to provide navigation services without relying on another country's satellites. Japan's QZSS and India's NavIC provide regional services rather than worldwide coverage.
+Each system operates its own group of satellites, arranged in carefully planned orbits to provide worldwide coverage. Such a group is called a **satellite constellation**. Each system also has its own ground stations and radio signals. Independent systems allow countries to provide navigation services without relying on another country's satellites. Japan's QZSS and India's NavIC provide regional services rather than worldwide coverage.
 
 A modern **multi-constellation GNSS receiver** can use signals from several systems at once. In a street surrounded by tall buildings, for example, it may have access to more satellites in the visible part of the sky than a GPS-only receiver. This can improve positioning availability and accuracy.
 
@@ -136,15 +136,15 @@ A vehicle in a narrow canyon or a street surrounded by tall buildings may still 
 
 ### Latitude and longitude
 
-A position on Earth is commonly expressed using two angles: latitude (north or south of the equator) and longitude (east or west of the prime meridian through Greenwich, London).
+A position on Earth is commonly expressed using two angles: **latitude** (north or south of the equator) and **longitude** (east or west of a chosen reference line). Lines of constant latitude are called **parallels**, while lines of constant longitude are called **meridians**. The prime meridian runs through Greenwich, London, and defines zero longitude.
+
+Latitude ranges from −90° to +90°. Longitude is normally expressed from −180° to +180°; adding or subtracting 360° describes the same meridian.
 
 GPS uses a geographical reference system called **WGS 84**. GLONASS, Galileo and BeiDou have their own closely aligned reference systems. A multi-constellation receiver can convert their coordinates into a common reference system, commonly WGS 84.
 
-WGS 84 models the Earth as an ellipsoid rather than a perfect sphere. Its equatorial radius is about 6,378 km, while its polar radius is about 6,357 km. The widget below uses a sphere for simplicity.
+WGS 84 models the Earth as an ellipsoid rather than a perfect sphere. Its equatorial radius is about 6,378 km, while its polar radius is about 6,357 km. The globe illustration uses a sphere for simplicity; the ECEF and UTM conversions use the WGS 84 ellipsoid.
 
-The same coordinates can be expressed in decimal degrees or in degrees, minutes and seconds: one degree contains 60 minutes, and one minute contains 60 seconds. A map projection converts the curved surface of the Earth to a flat map. The simple projection below uses longitude as its horizontal coordinate and latitude as its vertical coordinate.
-
-<div class="widget" data-widget="latlon-globe"></div>
+The same angles can be expressed in decimal degrees or in degrees, minutes and seconds: one degree contains 60 minutes, and one minute contains 60 seconds.
 
 <details><summary>Geodetic and geocentric latitude</summary>
 
@@ -169,26 +169,27 @@ Five decimal places of latitude allow positions about one metre apart to be writ
 
 Latitude and longitude are useful for identifying any position on Earth, but they are less convenient for measuring distances. Moving 0.001° east covers a different distance depending on the latitude.
 
-Geographical coordinates can therefore be converted into other coordinate systems depending on the application.
+Geographical coordinates can therefore be converted into other coordinate systems depending on the application. A **map projection** converts positions on the curved Earth into two coordinates on a flat surface. Different projections use different mathematical rules, so the same location can have different X and Y values.
 
 | Coordinate system | How the position is expressed |
 |---|---|
 | Geographical (WGS 84) | Latitude, longitude and height above the reference ellipsoid. |
 | Earth-centred Cartesian (ECEF) | Three coordinates (X, Y, Z) in metres, with the origin at the centre of the Earth. |
+| Equirectangular projection | X and Y in metres, proportional to longitude and latitude. |
 | Universal Transverse Mercator (UTM) | Easting and northing in metres within a geographical zone. |
 | Local Cartesian (ENU) | East, north and up distances in metres from a chosen reference point. |
 
 Coordinates expressed in metres make many engineering calculations simpler. For example, a tractor's guidance computer can plan a path exactly three metres from its previous pass without having to work with angles.
 
-These coordinate systems can describe the same physical location using very different numerical values. For a three-dimensional position, UTM coordinates must also be accompanied by a height.
+These coordinate systems can describe the same physical location using very different numerical values. A projection describes only the horizontal position; a separate height is needed for a three-dimensional position. UTM divides most of the Earth's surface into numbered zones, normally six degrees of longitude wide. An easting and northing must be accompanied by the zone and hemisphere to identify a location unambiguously.
 
 <span class="sources">[ESA: Cartesian and ellipsoidal coordinates](https://gssc.esa.int/navipedia/index.php/Cartesian_and_ellipsoidal_coordinates) · [ESA: local east, north and up coordinates](https://gssc.esa.int/navipedia/index.php/Transformations_between_ECEF_and_ENU_coordinates) · [ESA: map projections](https://gssc.esa.int/navipedia/index.php?title=Regional_Datums_and_Map_Projections)</span>
 
 </details>
 
-In Carlito, the world's origin corresponds to a position in Paris. Moving east or west changes longitude, and moving north or south changes latitude.
+A position can thus be represented by angles, by two coordinates on a map, or by three distances along axes centred on the Earth. The simple equirectangular projection uses the equator and prime meridian as its origin; UTM uses a different origin and scale for each zone.
 
-<div class="widget" data-widget="latlon-map"></div>
+<div class="widget" data-widget="latlon-globe"></div>
 
 ### Accuracy and agricultural guidance
 
@@ -376,6 +377,10 @@ These are examples of **functional safety**: designing the complete system so th
 ## What Carlito simulates
 
 Carlito already knows the position, orientation and velocity of each vehicle body from the physics simulation. Many of the readings that a real vehicle must estimate using sensors can therefore be calculated directly.
+
+The simulated world's origin corresponds to a position in Paris. Carlito converts the horizontal coordinates, measured in metres, into latitude and longitude. Moving east or west changes longitude, and moving north or south changes latitude.
+
+<div class="widget" data-widget="latlon-map"></div>
 
 | Reading | How Carlito obtains it |
 | --- | --- |
