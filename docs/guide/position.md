@@ -8,6 +8,7 @@
 <span class="badge yes" title="Position, heading, speed, distance and motion">Car</span>
 <span class="badge yes" title="As for cars, plus engine hours">Truck</span>
 <span class="badge yes" title="As for trucks, plus separate wheel and ground speeds">Tractor</span>
+<span class="badge yes" title="Satellite visibility, fix status and motion">Drone</span>
 </div>
 
 A navigation system needs to know where the vehicle is on a map. A speedometer needs to know how fast it is moving. A stability control system needs to know how quickly the vehicle is turning. These are different measurements, and no single sensor is ideal for all of them.
@@ -18,6 +19,8 @@ A satellite navigation receiver can determine its position almost anywhere on Ea
 
 The satellites of the Global Positioning System ([GPS](glossary.md#gps)) orbit about 20,200 km above the Earth. Each carries precise clocks and broadcasts radio signals containing timing information and data from which the receiver calculates the satellite's position. The signals travel at the speed of light. If the receiver knows when a signal was sent and when it arrived, it can calculate how far the signal travelled.
 
+For now, assume that the receiver's clock is perfectly synchronised with the satellite clocks.
+
 One distance measurement tells the receiver that it is somewhere on a sphere surrounding the satellite. A second measurement restricts its possible positions to the circle where two spheres intersect. A third generally leaves two possible points in three-dimensional space. For a receiver near the Earth's surface, one of those points can usually be ruled out.
 
 ![Three satellites and three circles representing the possible receiver positions at the measured distances. All three circles meet at the receiver in this simplified two-dimensional view.](img/gps-circles.svg)
@@ -26,21 +29,31 @@ The principle of finding a position from distances to known points is called **t
 
 ### Correcting the receiver's clock
 
-The satellites carry atomic clocks. A car's receiver does not need one: it uses an electronic clock based on a quartz oscillator. The difficulty is that this clock is not synchronised perfectly with the satellite clocks.
+The satellites carry atomic clocks. A car's receiver uses a much cheaper quartz oscillator instead, so its clock is not perfectly synchronised with the satellites.
 
-Light travels about 300 metres in one microsecond (one millionth of a second). If the receiver's clock is one microsecond ahead of satellite time, it thinks each signal has been travelling for one microsecond longer than it really has. Every satellite therefore appears 300 metres too far away. Crucially, the receiver's clock adds the **same error** to all the measured distances. These apparent distances are called **pseudoranges**.
+Light travels about 300 metres in one microsecond (one millionth of a second). If the receiver's clock is one microsecond ahead of satellite time, every signal appears to have travelled 300 metres farther than it really has. The receiver's clock adds the **same error** to all the measured distances. These apparent distances are called **pseudoranges**.
 
 Consider a flat, two-dimensional version of the problem. If the clock is correct, the three distance circles meet at the receiver. If the clock is wrong, the circles may still cross in pairs, but not at a common point. Suppose the computer guesses that the clock is ahead by a certain amount. It subtracts the corresponding distance from all three radii. If the circles still disagree, the guess is wrong. When the correct amount has been subtracted, the three circles meet and reveal both the receiver's position and its clock error.
 
 <div class="widget" data-widget="gps-clock"></div>
 
-In this flat example, the receiver must find three unknowns: two position coordinates and one clock offset. In the real, three-dimensional problem there are four unknowns: three position coordinates (including height) and the clock offset. Each satellite provides one distance measurement, so a fourth suitably placed satellite supplies the missing information. There is no special clock satellite: all four measurements participate in the same calculation.
+In this flat example, there are three unknowns: two position coordinates and the clock error. In three dimensions, altitude is another unknown. A GPS receiver therefore needs signals from at least four suitably placed satellites to determine its three-dimensional position independently.
 
-Real receivers solve the equations numerically rather than drawing circles. They repeatedly estimate the position and clock offset, compare the predicted signal travel times with the measurements and refine both estimates. As new measurements arrive, the receiver can continue correcting for clock drift. Atmospheric delays, reflected signals and other errors mean that the measurements will not fit together perfectly; additional satellites help the receiver find a better solution.
+<details><summary>Why does a fourth satellite solve the clock error problem?</summary>
 
-GPS is one of several **global navigation satellite systems (GNSS)**. Galileo, GLONASS and BeiDou are other examples. Many modern receivers use signals from several of these systems.
+With three satellites, different assumptions about the clock error can give different possible positions in three dimensions. A fourth distance measurement provides the missing constraint, allowing the receiver to solve for its position and clock error together. There is no special clock satellite: all four contribute to the calculation.
 
-<span class="sources">[ESA: an intuitive approach to GNSS positioning](https://gssc.esa.int/navipedia/index.php/An_intuitive_approach_to_the_GNSS_positioning) · [ESA: code-based positioning](https://gssc.esa.int/navipedia/index.php/Code_Based_Positioning_%28SPS%29) · [ESA: clock modelling](https://gssc.esa.int/navipedia/index.php/Clock_Modelling)</span>
+The widget works with three satellites because it is two-dimensional. A real receiver can do something similar by assuming a known altitude, for example from its last reliable position. This is called a **2D fix**. An incorrect altitude assumption also affects latitude and longitude. A fourth suitably placed satellite removes the need for that assumption and allows a **3D fix**.
+
+With fewer than three satellites, the receiver cannot normally obtain a new position without further information. If its position is already known, even one satellite can provide a timing reference (**time-only fix**).
+
+Real receivers solve equations rather than drawing circles, and update the position and clock correction as new measurements arrive.
+
+</details>
+
+GPS is one of several **global navigation satellite systems (GNSS)**. Galileo, GLONASS and BeiDou are other examples. Many modern receivers use several systems to increase the number of satellites available.
+
+<span class="sources">[ESA: an intuitive approach to GNSS positioning](https://gssc.esa.int/navipedia/index.php/An_intuitive_approach_to_the_GNSS_positioning) · [ESA: code-based positioning](https://gssc.esa.int/navipedia/index.php/Code_Based_Positioning_%28SPS%29) · [ESA: clock modelling](https://gssc.esa.int/navipedia/index.php/Clock_Modelling) · [ESA: receiver operations and 2D/3D positioning](https://gssc.esa.int/navipedia/index.php/Receiver_Operations)</span>
 
 ### Satellite geometry and positioning accuracy
 
@@ -48,7 +61,7 @@ The number of visible satellites is not the only thing that matters. If they are
 
 This effect is called **dilution of precision (DOP)**. Horizontal dilution of precision (HDOP) describes how the satellite geometry affects the accuracy of the horizontal position. A lower HDOP is generally better; it is a dimensionless factor, not a distance error in metres.
 
-A vehicle in a narrow canyon may still receive enough satellite signals to calculate a position, but the surrounding walls restrict the visible sky and can make that position less reliable. If too few satellites remain visible, it may lose its position fix altogether.
+A vehicle in a narrow canyon may still receive enough satellite signals to calculate a position, but the walls restrict the visible sky. Buildings can also reflect signals, making their paths longer than the direct path (**multipath**). A receiver can therefore report an incorrect position even when it still has a fix. In open country, atmospheric delays and other measurement errors remain; additional satellites can help improve the solution.
 
 <span class="sources">[ESA: positioning error and dilution of precision](https://gssc.esa.int/navipedia/index.php/Positioning_Error)</span>
 
@@ -74,16 +87,6 @@ Accurate positioning allows a guidance computer to follow a planned line across 
 
 <span class="sources">[GPS.gov: accuracy and error sources](https://www.gps.gov/gps-accuracy) · [John Deere: precision agriculture and guidance](https://www.deere.com/en-us/products-solutions/technology-solutions/precision-ag-technology/precision-essentials)</span>
 
-<details><summary>How a navigation system carries on in a tunnel</summary>
-
-Satellite signals may be blocked in tunnels or reflected by nearby buildings. Some navigation systems combine satellite positioning with measurements from the vehicle itself.
-
-Starting from the last known position, wheel rotations provide an estimate of distance travelled, and a gyroscope measures changes in direction. The system can therefore continue estimating its position even when no satellite signals are available. This method is called [dead reckoning](glossary.md#dead-reckoning).
-
-Small errors in wheel speed and heading accumulate as the journey continues. Satellite measurements, when available again, help correct the accumulated error. A road map can also help the navigation system identify which road the vehicle is most likely following.
-
-</details>
-
 ## Heading
 
 The [heading](glossary.md#heading) is the compass direction in which the vehicle points: 0° for north, 90° for east, 180° for south and 270° for west.
@@ -96,7 +99,7 @@ There are several ways of measuring heading:
 
 - An electronic compass measures the Earth's magnetic field. Its reading must be corrected for the difference between magnetic north and true north, and nearby steel or electrical equipment can disturb it.
 - A gyroscope measures changes in orientation. Starting from a known heading, the computer can keep track of subsequent turns, but small measurement errors accumulate over time.
-- A satellite navigation system with two antennas at known positions on the vehicle can determine the direction of the line between them. This allows it to measure heading even while the vehicle is stationary.
+- A satellite navigation system with two antennas mounted a known distance apart can use small differences in the received radio-wave phases to determine the direction of the line between them. This allows it to measure heading even while the vehicle is stationary, which is useful for slow-moving agricultural machinery.
 
 ### Combining sensors
 
@@ -106,13 +109,11 @@ A navigation computer can use several sensors together rather than relying on an
 
 The computer starts from its last estimate of the vehicle's position and heading. Between satellite measurements, it uses wheel rotation to estimate how far the vehicle has moved, a gyroscope to track turns, and accelerometers to help estimate changes in motion and orientation. When new satellite measurements arrive, the computer compares them with its prediction. It uses the difference to correct its estimate, allowing for the uncertainty of each measurement.
 
-For example, a car travelling through a tunnel can continue estimating its position from its own sensors. If its wheel-speed estimate is slightly wrong, the estimated distance gradually becomes wrong too. When the car emerges, satellite measurements help correct that error. Conversely, a satellite position that suddenly jumps to the other side of a street can be treated with suspicion if the other sensors show no corresponding movement.
+In a tunnel, a car can continue estimating its position from its own sensors. This is called [dead reckoning](glossary.md#dead-reckoning). Errors accumulate without an external reference, so the estimate becomes less reliable until satellite reception returns. Conversely, the computer can treat a sudden satellite position jump with suspicion if its other sensors show no corresponding movement.
 
-Many systems use a mathematical technique called a **Kalman filter** or a related method to make these predictions and corrections. The particular sensors and algorithms depend on the vehicle. A single-antenna GNSS receiver's direction of travel is not automatically the vehicle's heading.
+Many systems use a mathematical technique called a **Kalman filter** or a related method to make these predictions and corrections. The navigation application may also use the road map to identify the most likely road, a technique called **map matching**.
 
-<span class="sources">[u-blox: automotive dead reckoning](https://www.u-blox.com/en/technologies/automotive-dead-reckoning-technology)</span>
-
-<span class="sources">[VectorNav: dual-antenna GNSS heading](https://www.vectornav.com/solutions/gnss-compassing) · [VectorNav: satellite and inertial navigation](https://www.vectornav.com/resources/inertial-navigation-primer/theory-of-operation/theory-gpsins)</span>
+<span class="sources">[u-blox: automotive GNSS and dead reckoning](https://www.u-blox.com/en/car-navigation-gnss) · [VectorNav: dual-antenna GNSS heading](https://www.vectornav.com/solutions/gnss-compassing) · [VectorNav: satellite and inertial navigation](https://www.vectornav.com/resources/inertial-navigation-primer/theory-of-operation/theory-gpsins)</span>
 
 ## Speed
 
@@ -120,7 +121,9 @@ When a tyre rolls without slipping, each complete revolution moves the vehicle f
 
 A vehicle can therefore estimate its road speed by measuring wheel rotation. The sensors already used by ABS are particularly useful for this purpose (see [Speed and position measurement](electronics-basics.md#speed-and-position-measurement)). Modern vehicles can compare several wheel speeds rather than relying on a single wheel.
 
-The problem is that a rotating wheel is not necessarily moving over the ground at the speed suggested by its rotation. A spinning wheel can turn rapidly while the vehicle barely moves, and a locked wheel can stop turning while the vehicle continues sliding. A navigation receiver can provide an independent speed measurement, using the satellite signals rather than the wheels.
+The problem is that a rotating wheel is not necessarily moving over the ground at the speed suggested by its rotation. A spinning wheel can turn rapidly while the vehicle barely moves, and a locked wheel can stop turning while the vehicle continues sliding. A GNSS receiver can provide an independent speed measurement. Rather than simply subtracting successive positions, it can measure the Doppler shift of the satellite signals. Since it knows how the satellites are moving, it can estimate its own velocity, including its speed and direction of travel over the ground. This measurement does not depend on tyre size or wheelspin.
+
+<span class="sources">[ESA: GNSS position and velocity measurements](https://gssc.esa.int/navipedia/index.php/GNSS_Receivers_General_Introduction)</span>
 
 ### Why tractors measure two speeds
 
@@ -145,11 +148,9 @@ A ground-speed radar uses the same principle with radio waves. A sensor mounted 
 
 The radar measures motion along the direction of its beam. Because its mounting angle is known, it can convert that measurement into an estimate of forward ground speed on level ground. Unlike wheel-based speed, this reading does not depend on how quickly the tyres are rotating. Changes in the sensor's angle or the nature of the reflecting surface can affect the reading.
 
-Ground speed also matters to the implement. A seed drill or fertiliser spreader must adjust the amount it applies to the area actually covered, not the number of times the tractor's wheels have turned. Excessive slip can otherwise cause the machine to apply too much material per metre travelled.
+Ground speed also matters to the implement. A seed drill or fertiliser spreader must adjust the amount it applies to the area actually covered, not the number of wheel turns. See [Implements and the PTO](implements.md).
 
-<span class="sources">[DICKEY-john: Radar III ground-speed sensor](https://dickey-john.com/products/sensors/speed-sensors/radar-iii-speed-sensor/) · [John Deere: selecting the speed source](https://displaysimulator.deere.com/onscreen_help/4640/current/en/seedstar/advanced_settings_information_and_settings_speed.htm)</span>
-
-<span class="sources">[John Deere: wheel and ground speed sources](https://displaysimulator.deere.com/onscreen_help/4640/current/en/seedstar/diagnostics_machine_speeds.htm) · [John Deere: effect of speed source on seed population](https://displaysimulator.deere.com/onscreen_help/4640/current/en/seedstar/advanced_settings_information_and_settings_speed.htm)</span>
+<span class="sources">[DICKEY-john: Radar III ground-speed sensor](https://dickey-john.com/products/sensors/speed-sensors/radar-iii-speed-sensor/) · [John Deere: wheel and ground speed sources](https://displaysimulator.deere.com/onscreen_help/4640/current/en/seedstar/diagnostics_machine_speeds.htm) · [John Deere: selecting the speed source](https://displaysimulator.deere.com/onscreen_help/4640/current/en/seedstar/advanced_settings_information_and_settings_speed.htm)</span>
 
 ### Why a speedometer can read high
 
@@ -167,13 +168,11 @@ A larger tyre travels farther in one revolution, so it needs fewer revolutions t
 
 <div class="widget" data-widget="odometer"></div>
 
-<div class="widget-limits" hidden>
+<details><summary>How the wheelspin percentage is defined</summary>
 
-The widget models an odometer calibrated for a 72 cm diameter tyre and counting rotations of one wheel over 100 m. It assumes a constant rolling circumference and constant wheelspin. Its wheelspin percentage uses road speed as the reference, as in [Slip ratio](slip.md#slip-ratio-along-the-wheel), rather than the agricultural convention above. It does not include the deliberate offset of a real speedometer or comparisons between multiple wheels.
+The widget uses ground speed as its reference, as in [Slip ratio](slip.md#slip-ratio-along-the-wheel), rather than the agricultural convention above.
 
-Carlito's vehicle odometer uses body velocity instead of wheel rotations (see [What Carlito simulates](#what-carlito-simulates)).
-
-</div>
+</details>
 
 ### Electronic odometers
 
@@ -183,7 +182,7 @@ Using several wheel speeds lets the computer reject some misleading readings. Du
 
 GNSS can provide an independent speed or distance estimate and help calibrate wheel-based measurements in some systems. It is not necessarily a good sole source for a lifetime odometer: signals can be unavailable in tunnels or garages, and small changes in an inaccurate position estimate can falsely imply motion even while parked. The navigation system and the official odometer need not use the same calculation.
 
-The tyre-size effect illustrated above is real for a wheel-based system with unchanged calibration. Fitting a substantially different rolling circumference can introduce a systematic error in the recorded mileage. It can also affect other vehicle systems that rely on speed. The odometer is therefore a calibrated instrument, not an independent measurement of absolute distance; approved tyre sizes and appropriate calibration matter. Deliberately misrepresenting a vehicle's mileage is a separate issue from normal measurement error.
+The odometer remains a calibrated instrument: changing tyre size without recalibrating a wheel-based system can introduce a systematic mileage error. It can also affect the speed estimates used by ABS and other vehicle computers.
 
 <span class="sources">[Mercedes-Benz service information: calculating travel distance from wheel sensors](https://emdi.app/en/documents/gf5430p3041rq) · [UN Regulation No. 39: speedometer and odometer equipment](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A42025X1902)</span>
 
@@ -193,7 +192,7 @@ Distance is not always a useful measure of how much a vehicle has worked. A trac
 
 Wheel speeds tell a computer about the rotation of the wheels. They cannot directly tell it whether the vehicle's body is sliding sideways, rolling or rotating unexpectedly. Sensors that respond to the body's motion provide that information.
 
-Accelerometers and gyroscopes are often combined in an **inertial measurement unit (IMU)**. One measures the effect of forces on a suspended mass, while the other measures rotation by detecting how rotation affects a vibrating structure.
+Accelerometers and gyroscopes are often combined in an **inertial measurement unit (IMU)**. A six-axis IMU measures three components of acceleration and three rates of rotation.
 
 ![Two simplified inertial sensor mechanisms. The accelerometer housing accelerates to the right while a suspended mass deflects to the left relative to the housing. In the gyroscope, a mass vibrating horizontally is deflected sideways when the sensor rotates.](img/imu-sensors.svg)
 
@@ -251,7 +250,7 @@ Airbag controllers use acceleration measurements and other sensors to detect and
 
 <details><summary>How airbag systems avoid unintended deployment</summary>
 
-An airbag is a safety device that must perform two apparently opposite tasks: deploy very quickly when needed, and never deploy just because the vehicle encounters a pothole or an electronic fault.
+An airbag must deploy very quickly when needed, while avoiding deployment in response to a pothole or electronic fault.
 
 Crash algorithms examine the direction, duration and development of the acceleration pulse, not just its largest instantaneous value. A short shock may produce a high acceleration without changing the vehicle's velocity very much. Sensors in different parts of the car can provide additional information about the nature of the impact.
 
@@ -279,10 +278,12 @@ Carlito already knows the position, orientation and velocity of each vehicle bod
 | Engine hours | Accumulates time with the key in Ignition. |
 | Acceleration and yaw rate | Calculates acceleration from the change in body velocity; reads rotation rate from the physics simulation. |
 | Impact | Detects large changes in velocity and retains a fading indication of their magnitude. |
+| Drone GNSS | Counts visible sky rays, estimates HDOP and determines fix status. Position-dependent flight modes require a 3D fix. |
 
 <details><summary>Model parameters and limitations</summary>
 
-- The world is flat, with north along negative Z and east along positive X. Its origin is mapped to latitude 48.8566° and longitude 2.3522°. Ground vehicles obtain their position directly from the simulation, without modelling satellite reception, receiver errors, magnetic compass measurements or dead reckoning. Their reported position is unaffected by tunnels or other obstructions. Drones additionally model satellite visibility using 16 rays cast towards different parts of the sky. Canyon walls and other obstacles can block these rays, reducing the satellite count, degrading the modelled HDOP and causing loss of GNSS fixes and GPS-dependent flight modes. Actual satellite signals, pseudoranges and clock corrections are not simulated.
+- The world is flat, with north along negative Z and east along positive X. Its origin is mapped to latitude 48.8566° and longitude 2.3522°. Ground vehicle position readings are unaffected by tunnels or other obstructions. No vehicle simulates actual satellite signals, pseudoranges, receiver clock corrections or dead reckoning.
+- Drones cast 16 rays towards fixed directions in the sky. Obstacles reduce the satellite count and worsen the simulated HDOP, which is an approximation based on angular spread, not a full GNSS calculation. The fix state is determined by satellite count alone: 0 = no fix, 1–2 = time-only, 3 = 2D, 4 or more = 3D. Below four satellites, HDOP reports its maximum value of 10. LOITER and return-to-launch fall back to altitude hold when a 3D fix is lost. The shared latitude and longitude signals still report the true simulated position even with no fix; they are not the output of the drone's simulated receiver.
 - The speedometer displays the magnitude of longitudinal body velocity rather than a wheel-based estimate. Sideways motion alone does not contribute to the reading or odometer. There is no deliberate speedometer over-reading. The odometer is unaffected by errors in tyre-size calibration or by wheelspin alone.
 - Tractor wheel slip is limited to 0–100% and reported as zero during braking slip or when wheel speed is zero. The wheel and ground speed signals are unsigned.
 - The reported accelerations are changes in world velocity projected onto the vehicle's axes, not the specific force measured by a physical accelerometer. A stationary vehicle therefore reads zero even on a slope; a freely falling body whose velocity changes under gravity would instead have a downward kinematic acceleration.
@@ -309,7 +310,10 @@ See [simulation parameters](simulation.md#position-heading-and-distance).
 | `accLong`, `accLat` | out | m/s² | Kinematic acceleration along and across the vehicle. |
 | `yaw` | out | rad/s | Rotation rate about the body's up axis. |
 | `impact` | out | m/s² | Retained magnitude of an acceleration spike, fading with time. |
-| `ground` | out | flag | Whether all wheels are in contact with the ground. |
+| `ground` | out | flag | Whether all wheels are in contact with the ground (wheeled vehicles supporting this signal). |
+| `sats` | out | count | Visible satellite directions (drone, 0–16). |
+| `fix_type` | out | enum | No fix, time-only, 2D or 3D (drone). |
+| `hdop` | out | DOP | Estimated horizontal dilution of precision (drone). |
 
 ## Related
 
