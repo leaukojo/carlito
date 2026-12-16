@@ -18,7 +18,11 @@ When fuel burns inside a cylinder, heat passes from the hot gases into the surro
 
 In a liquid-cooled engine, passages in the engine block and cylinder head surround the cylinders. Together they form the **water jacket**. A pump circulates a liquid called **coolant** through these passages, carrying heat away from the engine.
 
-The coolant then passes through the **radiator**, usually located at the front of the vehicle. Instead of flowing through one large pipe, it travels through many narrow tubes. Thin metal fins attached to the tubes greatly increase the surface area exposed to the air, allowing more heat to escape. The cooled liquid returns to the engine and the cycle repeats.
+The coolant then passes through the **radiator**, usually located at the front of the vehicle. Instead of flowing through one large pipe, it travels through many narrow tubes. Thin metal fins attached to the tubes greatly increase the surface area exposed to the air.
+
+Heat travels through the metal by conduction and is transferred to the passing air by convection. Increasing the airflow allows more heat to be carried away. These are applications of the principles explained in [Heat transfer](mechanical-basics.md#heat-transfer).
+
+The cooled liquid returns to the engine and the cycle repeats.
 
 [ILLUSTRATION PLACEHOLDER] Closed cooling circuit: pump, water jacket around cylinders, thermostat with bypass, radiator tubes and fins, fan and airflow; expansion tank and heater core.
 
@@ -33,6 +37,23 @@ The coolant then passes through the **radiator**, usually located at the front o
 A car's engine speed and power can change considerably during a journey, yet its coolant temperature gauge usually remains close to the same position once the engine is warm. Many engines operate with coolant near 90 °C, although the exact temperature varies.
 
 The aim is not to cool the engine as much as possible, but to remove heat at roughly the same rate as it enters the cooling system.
+
+<span id="why-a-cold-engine-is-less-efficient"></span>
+<details id="why-engines-need-to-warm-up"><summary>Why engines have an optimum operating temperature</summary>
+
+Several physical properties change with temperature:
+
+- **Thermal expansion:** metal components expand as they warm up. Engineers choose their dimensions so that the clearances between moving parts are appropriate at operating temperature.
+- **Lubrication:** cold oil is thicker and creates more resistance to movement. Immediately after starting, oil may also take a little time to reach some parts of the engine. Excessively hot oil can become too thin to maintain an effective lubricating film.
+- **Combustion:** fuel evaporates less readily on cold surfaces, particularly in petrol engines. The engine computer may inject extra fuel to compensate and adjust combustion to warm the catalytic converter quickly.
+- **Heat transfer:** colder cylinder walls absorb more heat from the combustion gases, leaving less energy available for mechanical work.
+- **Material resistance:** excessive temperatures can weaken or distort metal components and damage seals and gaskets.
+
+The optimum operating temperature is therefore a compromise between efficiency, lubrication and mechanical durability. The coolant temperature gauge does not tell the whole story: the oil can take longer to warm up than the coolant.
+
+<span class="sources">[US Department of Energy: fuel economy in cold weather](https://fueleconomy.gov/FEG/coldweather.shtml)</span>
+
+</details>
 
 ### The thermostat
 
@@ -64,20 +85,6 @@ This is why a tractor travelling at walking speed can need a much more powerful 
 Heat can also enter the cooling system from equipment other than the engine. A truck with a [hydraulic retarder](brakes.md#the-retarder) that transfers heat to the engine coolant can place considerable demands on the radiator during a descent, even when fuel injection is cut off.
 
 <span class="sources">[MAHLE: how a wax thermostat works](https://techtool.mahle.com/us/pkw/components/ec03_thermo) · [Snap-on: modern cooling system design](https://www.snapon.com/EN/UK/Diagnostics/News-Centre/technical-focus/modern-cooling-system-design-and-diagnostics)</span>
-
-<span id="why-a-cold-engine-is-less-efficient"></span>
-
-## Why engines need to warm up
-
-Engine oil needs to flow between moving metal surfaces to keep them separated. Cold oil is thicker: it takes more energy to pump it through narrow passages and to move parts through it. Immediately after starting, oil may also take a little time to reach some parts of the engine.
-
-Metal expands as it warms. Engineers choose the dimensions of pistons, cylinders and other moving parts so that they fit together correctly at normal operating temperatures. When cold, the clearances between them can differ from their intended running values.
-
-In a petrol engine, cold surfaces also make it harder for injected fuel to evaporate. Some fuel can remain as liquid droplets or collect on the walls instead of mixing with the air as vapour. The engine computer may inject extra fuel to compensate, and it may also adjust combustion to warm the catalytic converter quickly.
-
-These effects explain why a cold engine can consume more fuel and experience greater wear. The coolant temperature gauge is not a perfect indication of this process: the oil can take longer to warm up than the coolant.
-
-<span class="sources">[US Department of Energy: fuel economy in cold weather](https://fueleconomy.gov/FEG/coldweather.shtml)</span>
 
 <span id="why-coolant-does-not-boil-at-100-c"></span>
 <span id="why-coolant-does-not-boil-at-100-°c"></span>
