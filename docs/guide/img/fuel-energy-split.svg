@@ -1,44 +1,37 @@
-<svg class="fuel-energy-split" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" width="420" height="250">
-<title>Where the energy of a litre of petrol goes in a car</title>
-<!-- Real cars, not the simulator. Source: fueleconomy.gov, "Where the Energy Goes: Gasoline Vehicles"
-     (https://www.fueleconomy.gov/feg/atv.shtml), combined city and highway driving: engine losses
-     68-72 %, energy to the wheels 18-25 %, drivetrain losses 3-5 %, parasitic (accessory) losses
-     4-6 %. Drawn as 70 / 10 / 20 %, bar widths to scale. The page does not split the engine's
-     heat between exhaust and coolant, so neither does the drawing. -->
+<svg class="fuel-energy-split" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 124" width="600" height="124">
+<title>Where the fuel energy goes in a petrol car</title>
+<desc>In mixed driving, approximately 70 percent is lost in the engine, 10 percent is used or lost in the drivetrain and accessories, and 20 percent reaches the wheels.</desc>
+<!-- Illustrative mixed-driving split, rounded from US DOE:
+     https://www.fueleconomy.gov/feg/atv.shtml
+     All three segment widths are proportional to the original fuel energy. -->
 <style>
-.fu-t{font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-ink,#1c1c1f)}
-.fu-s{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-muted,#6b6b75)}
-.fu-tb{font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-blue,#1d5ca8)}
-.fu-tr{font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-red,#b3261e)}
-.fu-tm{font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-muted,#6b6b75)}
-.fu-b{stroke:var(--fig-blue,#1d5ca8);stroke-width:2;fill:none}.fu-fb{fill:var(--fig-blue,#1d5ca8)}
-.fu-r{stroke:var(--fig-red,#b3261e);stroke-width:2;fill:none}.fu-fr{fill:var(--fig-red,#b3261e)}
-.fu-m{stroke:var(--fig-muted,#6b6b75);stroke-width:2;fill:none}.fu-fm{fill:var(--fig-muted,#6b6b75)}
-@media (prefers-color-scheme:dark){
-.fu-t{fill:var(--fig-ink,#e9e7e2)}.fu-s{fill:var(--fig-muted,#a6a6b0)}
-.fu-tb{fill:var(--fig-blue,#8ab6ff)}.fu-tr{fill:var(--fig-red,#f08a80)}.fu-tm{fill:var(--fig-muted,#a6a6b0)}
-.fu-b{stroke:var(--fig-blue,#8ab6ff)}.fu-fb{fill:var(--fig-blue,#8ab6ff)}
-.fu-r{stroke:var(--fig-red,#f08a80)}.fu-fr{fill:var(--fig-red,#f08a80)}
-.fu-m{stroke:var(--fig-muted,#a6a6b0)}.fu-fm{fill:var(--fig-muted,#a6a6b0)}}
+.fes-label{font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fig-ink,#1f2b3c)}
+.fes-pct{font:700 18px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fig-ink,#1f2b3c)}
+.fes-note{font:13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fig-muted,#6b6b75)}
+.fes-engine{fill:var(--fig-red,#b3261e)}
+.fes-other{fill:var(--fig-muted,#6b6b75)}
+.fes-wheel{fill:var(--fig-blue,#1d5ca8)}
 </style>
-<text class="fu-t" x="10" y="24">One litre of petrol, in a car</text>
-<!-- The bar: 400 units = all the fuel's energy -->
-<rect class="fu-fr" x="10" y="40" width="280" height="56" fill-opacity="0.3"/>
-<rect class="fu-fm" x="290" y="40" width="40" height="56" fill-opacity="0.3"/>
-<rect class="fu-fb" x="330" y="40" width="80" height="56" fill-opacity="0.3"/>
-<text class="fu-t" x="150" y="74" text-anchor="middle">70 %</text>
-<text class="fu-t" x="370" y="74" text-anchor="middle">20 %</text>
-<!-- Heat in the engine -->
-<line class="fu-r" x1="150" y1="102" x2="150" y2="132"/>
-<text class="fu-tr" x="150" y="152" text-anchor="middle">heat in the engine</text>
-<text class="fu-s" x="150" y="170" text-anchor="middle">out through the exhaust</text>
-<text class="fu-s" x="150" y="186" text-anchor="middle">and the radiator</text>
-<!-- Gears, pumps and fans -->
-<line class="fu-m" x1="310" y1="102" x2="310" y2="194"/>
-<text class="fu-tm" x="310" y="214" text-anchor="middle">10 %</text>
-<text class="fu-s" x="310" y="232" text-anchor="middle">to the gears, pumps and fans</text>
-<!-- To the wheels -->
-<line class="fu-b" x1="370" y1="102" x2="370" y2="132"/>
-<text class="fu-tb" x="370" y="152" text-anchor="middle">to the wheels</text>
-<text class="fu-s" x="370" y="170" text-anchor="middle">moves the car</text>
+<defs><clipPath id="fes-bar-clip"><rect x="16" y="31" width="568" height="40" rx="5"/></clipPath></defs>
+<text class="fes-label" x="16" y="20">Energy in the fuel (100%)</text>
+<g clip-path="url(#fes-bar-clip)">
+  <rect class="fes-engine" x="16" y="31" width="397.6" height="40" fill-opacity=".26"/>
+  <rect class="fes-other" x="413.6" y="31" width="56.8" height="40" fill-opacity=".26"/>
+  <rect class="fes-wheel" x="470.4" y="31" width="113.6" height="40" fill-opacity=".26"/>
+  <rect class="fes-engine" x="16" y="31" width="397.6" height="4"/>
+  <rect class="fes-other" x="413.6" y="31" width="56.8" height="4"/>
+  <rect class="fes-wheel" x="470.4" y="31" width="113.6" height="4"/>
+</g>
+<rect x="16" y="31" width="568" height="40" rx="5" fill="none" stroke="var(--fig-grid,#c9d3df)"/>
+<g text-anchor="middle">
+  <text class="fes-pct" x="214.8" y="58">70%</text>
+  <text class="fes-pct" x="442" y="58">10%</text>
+  <text class="fes-pct" x="527.2" y="58">20%</text>
+  <text class="fes-label" x="214.8" y="91">Engine losses</text>
+  <text class="fes-note" x="214.8" y="109">Mostly waste heat</text>
+  <text class="fes-label" x="442" y="91">Drivetrain</text>
+  <text class="fes-note" x="442" y="109">&amp; accessories</text>
+  <text class="fes-label" x="527.2" y="91">To wheels</text>
+  <text class="fes-note" x="527.2" y="109">Useful work</text>
+</g>
 </svg>

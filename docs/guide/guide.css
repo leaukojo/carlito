@@ -264,7 +264,7 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 /* ---- figures ---- */
 .page figure { margin: 1.5rem 0; }
 .page figure svg.figure-svg { display: block; width: 100%; height: auto; }
-.page figure svg.fuel-energy-split { max-width: 26rem; margin-inline: auto; }
+.page figure svg.fuel-energy-split { max-width: 40rem; margin-inline: auto; }
 .page figure svg.dual-clutch-shafts { width: 50%; margin-inline: auto; }
 .page figure img { display: block; max-height: 18rem; width: auto; border-radius: 0.55rem; }
 /* MathML glyphs can extend beyond the equation box. Give them room while allowing wide equations to scroll sideways. */
