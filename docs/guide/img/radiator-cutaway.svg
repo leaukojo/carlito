@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="350" viewBox="0 0 600 350" role="img" aria-labelledby="rc-title rc-desc">
-<title id="rc-title">How a radiator transfers heat</title><desc id="rc-desc">A simplified downflow radiator with upper and lower tanks and parallel vertical coolant tubes connected by folded metal fins. A separate enlarged section shows heat travelling from coolant through tube walls and fins into air flowing between fins.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="350" viewBox="0 0 680 350" role="img" aria-labelledby="rc-title rc-desc">
+<title id="rc-title">How a radiator transfers heat</title><desc id="rc-desc">A simplified downflow radiator with upper and lower tanks and parallel vertical coolant tubes connected by folded metal fins. An enlarged oblique cutaway shows the folded fin surfaces and airflow through the passages, with heat leaving the coolant tube walls and fins.</desc>
 <style>
 .rc{--ink:var(--fig-ink,#1c1c1f);--bg:var(--fig-fill,#f3f1ec);--metal:var(--fig-grid,#e3e0d8);--muted:var(--fig-muted,#60636a);--blue:var(--fig-blue,#1d5ca8);--hot:var(--fig-orange,#a4490e)}
 @media(prefers-color-scheme:dark){.rc{--ink:var(--fig-ink,#e9e7e2);--bg:var(--fig-fill,#22242a);--metal:var(--fig-grid,#30323a);--muted:var(--fig-muted,#afb1ba);--blue:var(--fig-blue,#8ab6ff);--hot:var(--fig-orange,#f0a060)}}
@@ -12,7 +12,7 @@
 
 
 </defs>
-<rect width="600" height="350" rx="12" fill="var(--bg)"/>
+<rect width="680" height="350" rx="12" fill="var(--bg)"/>
 <text class="head" x="235" y="24">Radiator cutaway</text>
 <!-- inlet and outlet headers, tubes and corrugated fins -->
 <path d="M30 76H145" stroke="var(--hot)" stroke-width="12" opacity=".45"/><path d="M31 76H127" class="heat"  stroke-linecap="butt"/><path d="M127 81 L137 76 L127 71Z" fill="var(--hot)" stroke="none"/>
@@ -26,19 +26,35 @@
 <text x="80" y="211">Metal fins</text><path d="M113 216H150L193 209" class="leader"/>
 <rect x="205" y="164" width="62" height="36" rx="3" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/>
 <path d="M267 164L355 110M267 200L355 256" class="leader" stroke-dasharray="4 3"/>
-<!-- enlarged horizontal section through the core: tube sections with a folded fin between them -->
-<rect x="355" y="69" width="225" height="232" rx="8" fill="var(--bg)" stroke="var(--muted)" stroke-width="1"/>
-<text x="467" y="52" class="head">Through the core</text>
-<text x="467" y="87" class="small">Coolant tubes (cross-section)</text>
-<rect x="380" y="103" width="175" height="21" rx="8" fill="var(--metal)" stroke="var(--ink)" stroke-width="1.5"/><rect x="385" y="108" width="165" height="11" rx="5" fill="var(--hot)" fill-opacity=".45"/>
-<rect x="380" y="242" width="175" height="21" rx="8" fill="var(--metal)" stroke="var(--ink)" stroke-width="1.5"/><rect x="385" y="247" width="165" height="11" rx="5" fill="var(--hot)" fill-opacity=".45"/>
-<path d="M390 124L411 242H421L442 124H452L473 242H483L504 124H514L535 242H545" stroke="var(--muted)" stroke-width="4" fill="none"/>
-<!-- Heat leaves tube wall and fin into the adjacent air channels -->
-<path d="M430 115V139" class="heat"  stroke-linecap="butt"/><path d="M425 139 L430 149 L435 139Z" fill="var(--hot)" stroke="none"/>
-<path d="M438 147L443.194 148.039" class="heat"  stroke-linecap="butt"/><path d="M442.214 152.942 L453 150 L444.175 143.136Z" fill="var(--hot)" stroke="none"/>
-<path d="M494 181L500.299 182.575" class="heat"  stroke-linecap="butt"/><path d="M499.086 187.425 L510 185 L501.511 177.724Z" fill="var(--hot)" stroke="none"/>
-<!-- Air flows perpendicular to this section, denoted by arrow-in-circle symbols -->
-<circle cx="393" cy="166" r="8" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.6"/><circle cx="410" cy="159" r="2.4" fill="var(--blue)"/><circle cx="445" cy="211" r="8" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.6"/><circle cx="450" cy="211" r="2.4" fill="var(--blue)"/><circle cx="481" cy="148" r="8" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.6"/><circle cx="490" cy="154" r="2.4" fill="var(--blue)"/><circle cx="544" cy="206" r="8" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.6"/><circle cx="529" cy="207" r="2.4" fill="var(--blue)"/>
-<text x="467" y="282" class="small">Airflow out of the page</text>
-<path d="M365 325H382" class="heat"  stroke-linecap="butt"/><path d="M382 330 L392 325 L382 320Z" fill="var(--hot)" stroke="none"/><text x="420" y="329" class="small">Heat</text><circle cx="469" cy="325" r="7" fill="none" stroke="var(--blue)" stroke-width="1.5"/><circle cx="469" cy="325" r="2" fill="var(--blue)"/><text x="514" y="329" class="small">Airflow</text>
+<!-- Enlarged oblique cutaway: coolant travels down the tubes; air travels through the fin passages along their depth. -->
+<rect x="355" y="69" width="305" height="232" rx="8" fill="var(--bg)" stroke="var(--muted)" stroke-width="1"/>
+<text x="507" y="52" class="head">Through the core</text>
+<text x="516" y="80" class="small">Coolant tubes (cut open)</text>
+<!-- Far side of the right-hand tube, then the folded fin surfaces. -->
+<path d="M550 124L612 86V214L550 252Z" fill="var(--metal)" stroke="var(--ink)" stroke-width="1.2"/>
+<rect x="530" y="124" width="20" height="128" rx="2" fill="var(--metal)" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M530 124L592 86H612L550 124Z" fill="var(--metal)" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M535 121L594 89H606L547 121Z" fill="var(--hot)" fill-opacity=".65" stroke="var(--hot)" stroke-width=".6"/>
+<path d="M410 136L472 98L592 127L530 165Z" fill="var(--metal)" stroke="var(--muted)" stroke-width="1.15"/>
+<path d="M530 165L592 127L472 156L410 194Z" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.15"/>
+<path d="M410 194L472 156L592 185L530 223Z" fill="var(--metal)" stroke="var(--muted)" stroke-width="1.15"/>
+<path d="M530 223L592 185L472 214L410 252Z" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.15"/>
+<!-- Near tube and exposed folded edge. -->
+<path d="M410 124L472 86V214L410 252Z" fill="var(--metal)" stroke="var(--ink)" stroke-width="1.2"/>
+<rect x="390" y="124" width="20" height="128" rx="2" fill="var(--metal)" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M390 124L452 86H472L410 124Z" fill="var(--metal)" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M395 121L454 89H466L407 121Z" fill="var(--hot)" fill-opacity=".65" stroke="var(--hot)" stroke-width=".6"/>
+<path d="M410 136L530 165L410 194L530 223L410 252" stroke="var(--muted)" stroke-width="2.7" fill="none"/>
+<!-- Heat flows from the tube wall and fin surfaces into the adjacent air passages. -->
+<path d="M410 160L428.00 160.00" class="heat" stroke-linecap="butt"/><path d="M428.00 164.00L437 160L428.00 156.00Z" fill="var(--hot)" stroke="none"/>
+<path d="M506 171L513.19 182.39" class="heat" stroke-linecap="butt"/><path d="M509.81 184.53L518 190L516.58 180.25Z" fill="var(--hot)" stroke="none"/>
+<path d="M410 222L428.00 222.00" class="heat" stroke-linecap="butt"/><path d="M428.00 226.00L437 222L428.00 218.00Z" fill="var(--hot)" stroke="none"/>
+<!-- Air leaves the open passages towards the viewer, parallel to the depth of the fins. -->
+<path d="M473 164L456.63 174.23" class="air" stroke-linecap="butt"/><path d="M454.51 170.84L449 179L458.75 177.62Z" fill="var(--blue)" stroke="none"/>
+<path d="M473 194L456.63 204.23" class="air" stroke-linecap="butt"/><path d="M454.51 200.84L449 209L458.75 207.62Z" fill="var(--blue)" stroke="none"/>
+<path d="M473 224L456.63 234.23" class="air" stroke-linecap="butt"/><path d="M454.51 230.84L449 239L458.75 237.62Z" fill="var(--blue)" stroke="none"/>
+<text x="516" y="283" class="small">Folded metal fins</text><path d="M500 270L472 237" class="leader"/>
+<!-- Legend uses the same arrows as the inset. -->
+<path d="M371 325L391.00 325.00" class="heat" stroke-linecap="butt"/><path d="M391.00 329.00L400 325L391.00 321.00Z" fill="var(--hot)" stroke="none"/><text x="429" y="329" class="small">Heat</text>
+<path d="M483 325L503.00 325.00" class="air" stroke-linecap="butt"/><path d="M503.00 329.00L512 325L503.00 321.00Z" fill="var(--blue)" stroke="none"/><text x="566" y="329" class="small">Airflow</text>
 </g></svg>
