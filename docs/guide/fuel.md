@@ -95,6 +95,8 @@ The **octane rating** measures petrol's resistance to knock. Higher-octane petro
 - They can use a higher compression ratio to improve fuel efficiency.
 - They can increase turbocharger boost, allowing more air and fuel into the cylinders to produce more power without increasing the engine's size.
 
+If all petrol had a high octane rating, even ordinary economy cars could be designed to take advantage of it. However, premium petrol is usually more expensive. Manufacturers of economy cars therefore tend to optimise their engines for regular petrol, while manufacturers of performance cars can justify the additional fuel cost to achieve higher power.
+
 Higher-octane petrol does not necessarily contain more energy. Nor does filling an ordinary car with premium petrol automatically make it more powerful or economical: the engine must be designed to take advantage of it.
 
 High-octane petrol is commonly associated with high-performance and racing cars, but what counts as premium petrol varies around the world. Even a small city car such as the Fiat 500 requires premium petrol in Japan.
@@ -108,6 +110,8 @@ The numbers 95 and 98 displayed on many European petrol pumps are **Research Oct
 The scale is based on two reference fuels: iso-octane, which resists knock well and is assigned a rating of 100, and n-heptane, which knocks readily and is assigned a rating of 0.
 
 Petrol rated 95 RON has the same resistance to knock in this test as a mixture of 95% iso-octane and 5% n-heptane by volume. Similarly, 98 RON corresponds to a reference mixture containing 98% iso-octane. This does not mean that the petrol actually contains these proportions. Fuels can even have ratings above 100.
+
+The difference between 95 and 98 RON is three octane points, not a 3% improvement in knock resistance. There is no direct conversion between octane rating and engine performance.
 
 American pumps generally display the **Anti-Knock Index (AKI)**, the average of RON and the Motor Octane Number (MON), measured under more demanding test conditions. A fuel rated 98 RON and 88 MON would be labelled 93 AKI in the USA: the same fuel, with a different number.
 
@@ -145,9 +149,17 @@ High-octane petrol is mainly required by engines designed to produce considerabl
 
 The weight, size or price of a vehicle does not determine its octane requirement. What matters is how its engine is designed to operate.
 
-For example, the 2024 Volkswagen Golf R in New Zealand requires at least 98 RON, while many much heavier vehicles can run on 95.
+The 2024 Volkswagen Golf GTI and Golf R sold in New Zealand both use 2.0-litre turbocharged petrol engines. However, they differ considerably in their power output and fuel requirements.
 
-<span class="sources">[Volkswagen NZ: 2024 Golf R specifications](https://www.volkswagen.co.nz/idhub/content/dam/onehub_pkw/importers/nz/pv/spec-sheets/sept-2024/Golf%20R%20MY24%20Spec%20Sheet%20-%2015%20Sep.pdf#page=1)</span>
+| | Golf GTI | Golf R |
+|---|---:|---:|
+| Engine displacement | 2.0 L | 2.0 L |
+| Maximum power | 180 kW | 235 kW |
+| Minimum octane rating | 95 RON | 98 RON |
+
+The Golf R produces about 31% more power from the same engine displacement. The additional octane points do not directly account for this power difference, but the greater resistance to knock helps engineers achieve the more demanding operating conditions of a high-performance engine.
+
+<span class="sources">[Volkswagen NZ: 2024 Golf GTI specifications](https://www.volkswagen.co.nz/idhub/content/dam/onehub_pkw/importers/nz/pv/spec-sheets/feb-2024/Golf%20GTI%20MY24%20Spec%20Sheet%20-%2008%20Feb.pdf#page=1) · [Volkswagen NZ: 2024 Golf R specifications](https://www.volkswagen.co.nz/idhub/content/dam/onehub_pkw/importers/nz/pv/spec-sheets/sept-2024/Golf%20R%20MY24%20Spec%20Sheet%20-%2015%20Sep.pdf#page=1)</span>
 
 </details>
 
