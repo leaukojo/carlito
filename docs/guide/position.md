@@ -60,6 +60,10 @@ A degree of latitude corresponds to roughly 111 km on the Earth's surface. A deg
 
 Five decimal places of latitude allow positions about one metre apart to be written down. This does not mean that a receiver actually knows its position to within a metre. The precision with which a number is stored and the accuracy of the measurement are separate things.
 
+In Carlito, the world's origin corresponds to a position in Paris. Moving east or west changes longitude, and moving north or south changes latitude.
+
+<div class="widget" data-widget="latlon-map"></div>
+
 ### Accuracy and agricultural guidance
 
 A position error of a few metres may be acceptable for showing a car on a road map. It is much less useful to a tractor that needs to drive beside its previous pass through a field without leaving an untreated strip or covering the same ground twice.
@@ -188,6 +192,10 @@ Distance is not always a useful measure of how much a vehicle has worked. A trac
 ## Acceleration and turning
 
 Wheel speeds tell a computer about the rotation of the wheels. They cannot directly tell it whether the vehicle's body is sliding sideways, rolling or rotating unexpectedly. Sensors that respond to the body's motion provide that information.
+
+Accelerometers and gyroscopes are often combined in an **inertial measurement unit (IMU)**. One measures the effect of forces on a suspended mass, while the other measures rotation by detecting how rotation affects a vibrating structure.
+
+![Two simplified inertial sensor mechanisms. The accelerometer housing accelerates to the right while a suspended mass deflects to the left relative to the housing. In the gyroscope, a mass vibrating horizontally is deflected sideways when the sensor rotates.](img/imu-sensors.svg)
 
 ### Acceleration
 
