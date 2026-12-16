@@ -1,4 +1,4 @@
-// Rotatable spherical Earth, equirectangular and UTM maps, WGS84 ECEF conversion. No external runtime dependencies.
+// Rotatable spherical Earth, world and UTM maps, WGS84 ECEF and ENU conversion. No external runtime dependencies.
 // UTM series: https://proj.org/en/stable/operations/projections/tmerc.html
 // Coastline data: Natural Earth 1:110m (public domain), https://www.naturalearthdata.com/
 (function install(document,window,coastlines){
@@ -44,6 +44,21 @@
     n=A/Math.sqrt(1-E2*Math.sin(phi)**2);
     var h=q*Math.cos(phi)+z*Math.sin(phi)-n*(1-E2*Math.sin(phi)**2);
     return [phi/D,wrap(Math.atan2(y,x)/D),h];
+  }
+
+  // ENU is an orthonormal rotation of the ECEF displacement about a geodetic reference.
+  function enuBasis(ref){
+    var a=ref[0]*D,l=ref[1]*D,s=Math.sin(a),c=Math.cos(a),sl=Math.sin(l),cl=Math.cos(l);
+    return [[-sl,cl,0],[-s*cl,-s*sl,c],[c*cl,c*sl,s]];
+  }
+  function toENU(target,ref){
+    var t=ecef(target[0],target[1],target[2]),o=ecef(ref[0],ref[1],ref[2]),d=t.map(function(x,i){return x-o[i];});
+    return enuBasis(ref).map(function(axis){return axis.reduce(function(sum,x,i){return sum+x*d[i];},0);});
+  }
+  function fromENU(v,ref){
+    var o=ecef(ref[0],ref[1],ref[2]),axes=enuBasis(ref);
+    var t=o.map(function(x,i){return x+axes.reduce(function(sum,axis,k){return sum+v[k]*axis[i];},0);});
+    return fromECEF(t[0],t[1],t[2]);
   }
   function zoneFor(a,l){
     var z=Math.min(60,Math.floor((wrap(l)+180)/6)+1);
@@ -114,7 +129,7 @@
   var flatCoast=coast.map(mapPath).join('');
   function make(root){
     root.innerHTML='';
-    var lat=48.8566,lon=2.3522,height=0,zone=31,south=false,mode='geo',viewLat=25,viewLon=-30,drag=null,local=null;
+    var lat=48.8566,lon=2.3522,height=70,reference=[48.85615,2.35083,50],zone=31,south=false,mode='geo',viewLat=25,viewLon=-30,drag=null,local=null;
     var style=html('style',{},root);
     style.textContent='.geo-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:.6rem;align-items:start}.geo-pair svg{display:block;width:100%;height:auto}.geo-title{text-align:center;font-weight:650;font-size:.9rem;margin:.2rem 0}.geo-inputs{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;justify-content:center;margin:.6rem 0}.geo-inputs label{display:flex;flex-direction:column;gap:.15rem;font-size:.85rem;min-width:0;flex:1 1 160px}.geo-inputs select,.geo-inputs input{min-width:0;width:100%;box-sizing:border-box;padding:.4rem .5rem;font:inherit;border:1px solid var(--rule);border-radius:5px;background:var(--bg);color:var(--ink)}.geo-inputs button,.geo-centre{font:inherit;font-size:.85rem;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:5px;padding:.4rem .65rem;cursor:pointer}.geo-inputs input:focus-visible,.geo-inputs button:focus-visible,.geo-centre:focus-visible,.geo-pair svg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.geo-hint{text-align:center;font-size:.8rem;color:var(--muted);margin:.3rem 0}.geo-key{display:flex;gap:.4rem 1rem;justify-content:center;flex-wrap:wrap;font-size:.85rem}.geo-key span{display:inline-flex;gap:.35rem;align-items:center}.geo-key i{width:1.2rem;border-top:3px solid currentColor;display:inline-block}.geo-coords{display:grid;grid-template-columns:auto 1fr;gap:.2rem .7rem;text-align:left;max-width:fit-content;margin:auto}.geo-coords span{font-variant-numeric:tabular-nums}';
     var pair=html('div',{class:'geo-pair'},root),globeBox=html('div',{},pair),mapBox=html('div',{},pair);
@@ -125,7 +140,7 @@
     var dragHint=html('span',{},globeHint);dragHint.textContent=' · Drag to rotate';
     var mapTitle=html('div',{class:'geo-title'},mapBox);mapTitle.textContent='Flat map — equirectangular projection';
     var map=el('svg',{viewBox:'0 0 420 290',role:'img','aria-label':'Flat latitude and longitude map. Select a point by clicking or using the coordinate fields.','style':'cursor:crosshair'},mapBox);
-    html('div',{class:'geo-hint'},mapBox).textContent='Click the map to select a point';
+    var mapHint=html('div',{class:'geo-hint'},mapBox);mapHint.textContent='Click the map to select a point';
     var key=html('div',{class:'geo-key'},root);
     [['Latitude','var(--fig-blue)'],['Longitude','var(--fig-orange)'],['Selected point','var(--fig-green)']].forEach(function(k){
       var span=html('span',{},key),i=html('i',{},span);i.style.color=k[1];if(k[0]==='Selected point'){i.style.cssText='width:.65rem;height:.65rem;border:0;border-radius:50%;background:'+k[1];}
@@ -134,12 +149,22 @@
     var picker=html('div',{class:'geo-inputs'},root);
     var choiceLabel=html('label',{},picker);html('span',{},choiceLabel).textContent='Coordinate system';
     var select=html('select',{'aria-label':'Coordinate system'},choiceLabel);
-    [['geo','Geographical (WGS 84)'],['eq','Equirectangular projection'],['utm','Universal Transverse Mercator (UTM)'],['ecef','Earth-centred Cartesian (ECEF)']].forEach(function(a){html('option',{value:a[0]},select).textContent=a[1];});select.value=mode;
-    var form=html('form',{class:'geo-inputs'},root),prefix='geo-'+Math.random().toString(36).slice(2,9),inputs=[];
+    [['geo','Geographical (WGS 84)'],['enu','Local Cartesian (ENU)'],['utm','Universal Transverse Mercator (UTM)'],['ecef','Earth-centred Cartesian (ECEF)']].forEach(function(a){html('option',{value:a[0]},select).textContent=a[1];});select.value=mode;
+    var prefix='geo-'+Math.random().toString(36).slice(2,9),inputs=[];
+    var refPanel=html('div',{},root),refTitle=html('div',{class:'geo-title'},refPanel);refTitle.textContent='Reference position (WGS 84)';
+    var refForm=html('form',{class:'geo-inputs'},refPanel),refInputs=[];
+    ['Latitude (°)','Longitude (°)','Ellipsoidal height (m)'].forEach(function(name,i){
+      var l=html('label',{for:prefix+'ref'+i},refForm);html('span',{},l).textContent=name;
+      refInputs.push(html('input',{type:'text',id:prefix+'ref'+i,autocomplete:'off',spellcheck:'false'},l));
+    });
+    html('button',{type:'submit'},refForm).textContent='Set reference';
+    var refCurrent=html('button',{type:'button',class:'geo-centre'},refForm);refCurrent.textContent='Set reference to current position';
+    var targetTitle=html('div',{class:'geo-title'},root);targetTitle.textContent='Target position';
+    var form=html('form',{class:'geo-inputs'},root);
     var status=html('div',{class:'geo-hint',role:'status'},root);
     var readout=html('div',{class:'w-readout','aria-live':'polite'},root);
-    var coords=html('div',{class:'geo-coords'},readout),values=[];
-    ['Latitude / longitude / height','Equirectangular X / Y','UTM zone / easting / northing','ECEF X / Y / Z'].forEach(function(label){html('span',{},coords).textContent=label;values.push(html('span',{},coords));});
+    var coords=html('div',{class:'geo-coords'},readout),values=[],labels=[];
+    ['Latitude / longitude / height','ENU east / north / up','UTM zone / easting / northing','ECEF X / Y / Z'].forEach(function(label){var name=html('span',{},coords);name.textContent=label;labels.push(name);values.push(html('span',{},coords));});
     function field(name,v){
       var l=html('label',{for:prefix+inputs.length},form);html('span',{},l).textContent=name;
       var n=html('input',{type:'text',id:prefix+inputs.length,autocomplete:'off',spellcheck:'false'},l);n.value=v;inputs.push(n);return n;
@@ -147,8 +172,11 @@
     function validUTM(){return lat>=-80&&lat<=84;}
     function rebuild(){
       form.innerHTML='';inputs=[];
+      refPanel.style.display=mode==='enu'?'':'none';
+      targetTitle.style.display=mode==='enu'?'':'none';
+      refInputs.forEach(function(n,i){n.value=i<2?fmt(reference[i]):metres(reference[i]);});
       if(mode==='geo'){field('Latitude (°)',fmt(lat));field('Longitude (°)',fmt(lon));field('Ellipsoidal height (m)',metres(height));}
-      else if(mode==='eq'){field('X (m)',metres(A*lon*D));field('Y (m)',metres(A*lat*D));}
+      else if(mode==='enu'){var en=toENU([lat,lon,height],reference);field('East (m)',metres(en[0]));field('North (m)',metres(en[1]));field('Up (m)',metres(en[2]));}
       else if(mode==='utm'){
         var u=validUTM()?utm(lat,lon,zone,south):null;
         field('Zone (e.g. 31N)',zone+(south?'S':'N'));field('Easting (m)',u?metres(u[0]):'');field('Northing (m)',u?metres(u[1]):'');
@@ -182,6 +210,14 @@
       }
       var p=project(lat,lon,viewLat,viewLon);
       el('circle',{cx:p[0],cy:p[1],r:5.5,fill:p[2]>=0?'var(--fig-green)':'var(--fig-fill)',stroke:'var(--fig-green)','stroke-width':2.3,'data-point':'globe'},globe);
+      if(mode==='enu'){
+        var rp=project(reference[0],reference[1],viewLat,viewLon);
+        el('circle',{cx:rp[0],cy:rp[1],r:8,fill:'none',stroke:'var(--fig-ink)','stroke-width':1.5,'stroke-dasharray':rp[2]<0?'3 2':'none','data-point':'reference'},globe);
+        // The markers overlap at planetary scale for nearby points; the local view resolves them.
+        var dx=rp[0]-GX,dy=rp[1]-GY,sign=dx<0?-1:1,x=clamp(rp[0]+sign*30,35,305),y=clamp(rp[1]+(dy<0?-23:23),14,274);
+        stroke(globe,'M'+rp[0]+' '+rp[1]+'L'+x+' '+y,'var(--fig-muted)',1);
+        text(globe,x,y+(dy<0?-3:13),'Reference',{'font-size':10});
+      }
       if(p[2]<0)text(globe,GX,284,'Selected point is on the far side',{'font-size':11});
       globe.setAttribute('aria-label','Rotatable globe, selected '+fmt(lat)+' latitude, '+fmt(lon)+' longitude.'+(p[2]<0?' Point on far side.':'')+' Use arrow keys to rotate.');
     }
@@ -191,14 +227,14 @@
       for(var l=-150;l<=150;l+=30){var x=mapPoint(0,l)[0];el('line',{x1:x,y1:MY,x2:x,y2:MY+MH,stroke:l===0?'var(--fig-muted)':'var(--fig-grid)','stroke-width':l===0?1.3:.7,'stroke-dasharray':l===0?'4 3':'none'},map);}
       for(var a=-60;a<=60;a+=30){var y=mapPoint(a,0)[1];el('line',{x1:MX,y1:y,x2:MX+MW,y2:y,stroke:a===0?'var(--fig-muted)':'var(--fig-grid)','stroke-width':a===0?1.3:.7,'stroke-dasharray':a===0?'4 3':'none'},map);}
       stroke(map,flatCoast,'var(--fig-muted)',.8);
-      [-180,-90,0,90,180].forEach(function(l){text(map,mapPoint(0,l)[0],MY+MH+17,km(A*l*D),{'font-size':10});});
-      [-90,-45,0,45,90].forEach(function(a){text(map,MX-4,mapPoint(a,0)[1]+4,km(A*a*D),{'text-anchor':'end','font-size':8});});
+      [-180,-90,0,90,180].forEach(function(l){text(map,mapPoint(0,l)[0],MY+MH+17,l+'°',{'font-size':10});});
+      [-90,-45,0,45,90].forEach(function(a){text(map,MX-4,mapPoint(a,0)[1]+4,a+'°',{'text-anchor':'end','font-size':9});});
       var p=mapPoint(lat,lon);
       stroke(map,'M'+MX+' '+p[1]+'H'+(MX+MW),'var(--fig-blue)',2);
       stroke(map,'M'+p[0]+' '+MY+'V'+(MY+MH),'var(--fig-orange)',2);
       function dot(x){el('circle',{cx:x,cy:p[1],r:4.7,fill:'var(--fig-green)',stroke:'var(--fig-fill)','stroke-width':1.3,'data-point':'map'},map);}
       dot(p[0]);if(lon===-180){stroke(map,'M'+(MX+MW)+' '+MY+'V'+(MY+MH),'var(--fig-orange)',2);dot(MX+MW);}
-      text(map,MX+MW/2,MY+MH+36,'X (km)');text(map,MX,18,'Y (km)',{'text-anchor':'start'});
+      text(map,MX+MW/2,MY+MH+36,'Longitude');text(map,MX,18,'Latitude',{'text-anchor':'start'});
     }
     // Local UTM map in the selected zone, drawn in actual projected metres.
     function drawLocalMap(){
@@ -223,15 +259,55 @@
       el('circle',{cx:pt[0],cy:pt[1],r:4.7,fill:'var(--fig-green)',stroke:'var(--fig-fill)','stroke-width':1.3,'data-point':'map'},map);
       text(map,MX+MW/2,MY+MH+36,'Easting (km)');text(map,MX,18,'Northing (km)',{'text-anchor':'start'});
     }
+    // Orthographic local 3D view. One scale for all three dimensions.
+    function drawENU(){
+      map.innerHTML='';
+      var v=toENU([lat,lon,height],reference),range=Math.max(20,Math.abs(v[0]),Math.abs(v[1]),Math.abs(v[2]));
+      var unit=Math.pow(10,Math.floor(Math.log10(range))),step=unit*(range/unit>5?2:range/unit>2?1:.5),extent=Math.max(step*2,Math.ceil(range/step)*step);
+      var o=[0,0,0],e=[v[0],0,0],en=[v[0],v[1],0],target=v;
+      var E='var(--fig-orange)',N='var(--fig-blue)',U='var(--fig-green)',ink='var(--fig-ink)',muted='var(--fig-muted)';
+      function raw(q){return [.8660254*(q[0]-q[1]),-.4*(q[0]+q[1])-.9165151*q[2]];}
+      var corners=[[-extent,-extent,0],[extent,-extent,0],[extent,extent,0],[-extent,extent,0]];
+      var axes=[[extent*1.12,0,0],[0,extent*1.12,0],[0,0,extent*1.12]];
+      var bounds=corners.concat(axes,[o,e,en,target,[0,0,Math.min(0,v[2])]]).map(raw);
+      var minx=Math.min.apply(null,bounds.map(function(q){return q[0];})),maxx=Math.max.apply(null,bounds.map(function(q){return q[0];})),miny=Math.min.apply(null,bounds.map(function(q){return q[1];})),maxy=Math.max.apply(null,bounds.map(function(q){return q[1];}));
+      var sc=Math.min(320/(maxx-minx),205/(maxy-miny)),cx=210-(minx+maxx)*sc/2,cy=130-(miny+maxy)*sc/2;
+      function pt(q){var a=raw(q);return [cx+a[0]*sc,cy+a[1]*sc];}
+      function seg(a,b,color,width,dash){var x=pt(a),y=pt(b);stroke(map,'M'+xy(x)+'L'+xy(y),color,width,dash?{'stroke-dasharray':dash}:{});}
+      function poly(q){return q.map(function(a,i){return (i?'L':'M')+xy(pt(a));}).join('')+'Z';}
+      el('path',{d:poly(corners),fill:'var(--fig-fill)',stroke:'var(--fig-muted)','stroke-width':.8},map);
+      for(var g=-extent;g<=extent+step*.01;g+=step){
+        seg([g,-extent,0],[g,extent,0],'var(--fig-grid)',.8);
+        seg([-extent,g,0],[extent,g,0],'var(--fig-grid)',.8);
+      }
+      [[[-extent,0,0],axes[0],E,'East'],[[0,-extent,0],axes[1],N,'North'],[[0,0,Math.min(0,v[2])],axes[2],U,'Up']].forEach(function(a){
+        seg(a[0],a[1],a[2],1.4);var q=pt(a[1]),start=pt(o),dx=q[0]-start[0],dy=q[1]-start[1],len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;
+        el('path',{d:'M'+xy(q)+'L'+xy([q[0]-9*ux+4*uy,q[1]-9*uy-4*ux])+'L'+xy([q[0]-9*ux-4*uy,q[1]-9*uy+4*ux])+'Z',fill:a[2]},map);
+        text(map,q[0]+ux*13,q[1]+uy*13+4,a[3],{'font-weight':700,fill:a[2]});
+      });
+      seg(o,e,E,3);seg(e,en,N,3);seg(en,target,U,3,'5 3');
+      var origin=pt(o),q=pt(target),ground=pt(en);
+      el('circle',{cx:ground[0],cy:ground[1],r:2.5,fill:U},map);
+      el('circle',{cx:origin[0],cy:origin[1],r:5,fill:'var(--fig-fill)',stroke:ink,'stroke-width':1.8},map);
+      el('circle',{cx:q[0],cy:q[1],r:4.8,fill:U,stroke:'var(--fig-fill)','stroke-width':1,'data-point':'map'},map);
+      text(map,origin[0],origin[1]+16,'Reference (0, 0, 0)',{'font-size':10,'paint-order':'stroke',stroke:'var(--fig-fill)','stroke-width':3});
+      text(map,q[0]+(q[0]<210?-9:9),q[1]-9,'Target',{'font-size':11,'text-anchor':q[0]<210?'end':'start','paint-order':'stroke',stroke:'var(--fig-fill)','stroke-width':3,'font-weight':700});
+      text(map,210,268,'Grid spacing: '+metres(step)+' m',{'font-size':11});
+      map.setAttribute('aria-label','Local east north up view. Reference at zero. Target: '+v.map(metres).join(', ')+' metres.');
+    }
     function drawMap(){
       local=null;
-      if(mode==='utm'&&validUTM()){mapTitle.textContent='UTM projection — zone '+zone+(south?'S':'N');drawLocalMap();}
-      else{mapTitle.textContent='Equirectangular projection';drawGlobalMap();}
+      map.setAttribute('style',mode==='enu'?'cursor:default':'cursor:crosshair');
+      mapHint.textContent=mode==='enu'?'Local tangent plane — not the terrain':'Click the map to select a point';
+      if(mode==='enu'){mapTitle.textContent='Local Cartesian view';drawENU();}
+      else if(mode==='utm'&&validUTM()){mapTitle.textContent='UTM projection — zone '+zone+(south?'S':'N');map.setAttribute('aria-label','UTM map. Click to select a point.');drawLocalMap();}
+      else{mapTitle.textContent='World map';map.setAttribute('aria-label','World map. Click to select a point.');drawGlobalMap();}
     }
     function draw(){
       drawGlobe();drawMap();
       values[0].textContent=fmt(lat)+'°, '+fmt(lon)+'°, '+metres(height)+' m';
-      values[1].textContent=metres(A*lon*D)+', '+metres(A*lat*D)+' m';
+      labels[1].style.display=values[1].style.display=mode==='enu'?'':'none';
+      values[1].textContent=toENU([lat,lon,height],reference).map(metres).join(', ')+' m';
       var u=validUTM()?utm(lat,lon,zone,south):null;
       values[2].textContent=u?zone+(south?'S':'N')+' · '+metres(u[0])+', '+metres(u[1])+' m':'Not defined beyond 80° S / 84° N';
       values[3].textContent=ecef(lat,lon,height).map(metres).join(', ')+' m';
@@ -240,11 +316,18 @@
       lat=a;lon=wrap(l);height=h;zone=z||zoneFor(a,lon);south=s===undefined?a<0:s;
       status.textContent='';centre();rebuild();draw();
     }
+    function setReference(q){reference=q;status.textContent='';rebuild();draw();}
+    refForm.addEventListener('submit',function(e){
+      e.preventDefault();var a=parseAngle(refInputs[0].value,true),l=parseAngle(refInputs[1].value,false),h=number(refInputs[2].value);
+      if(a===null||l===null||h===null||h< -100000||h>100000000){status.textContent='Enter a valid reference latitude, longitude and height.';return;}
+      setReference([a,wrap(l),h]);
+    });
+    refCurrent.addEventListener('click',function(){setReference([lat,lon,height]);});
     select.addEventListener('change',function(){mode=select.value;status.textContent='';rebuild();draw();});
     form.addEventListener('submit',function(e){
       e.preventDefault();var v=inputs.map(function(n){return n.value;}),a,l,h=height,z,s,q;
       if(mode==='geo'){a=parseAngle(v[0],true);l=parseAngle(v[1],false);h=number(v[2]);}
-      else if(mode==='eq'){var x=number(v[0]),y=number(v[1]);if(x!==null&&y!==null&&Math.abs(x)<=Math.PI*A&&Math.abs(y)<=Math.PI*A/2){a=y/A/D;l=x/A/D;}}
+      else if(mode==='enu'){var en=v.map(number);if(en.every(function(x){return x!==null;})){q=fromENU(en,reference);if(q){a=q[0];l=q[1];h=q[2];}}}
       else if(mode==='utm'){var m=v[0].trim().match(/^([1-9]|[1-5][0-9]|60)\s*([NS])$/i),east=number(v[1]),north=number(v[2]);if(m&&east!==null&&north!==null){z=Number(m[1]);s=m[2].toUpperCase()==='S';q=fromUTM(east,north,z,s);if(q){a=q[0];l=q[1];}}}
       else{var n=v.map(number);if(n.every(function(x){return x!==null;})){q=fromECEF(n[0],n[1],n[2]);if(q){a=q[0];l=q[1];h=q[2];}}}
       if(!Number.isFinite(a)||!Number.isFinite(l)||!Number.isFinite(h)||Math.abs(a)>90||h< -100000||h>100000000){
@@ -253,6 +336,7 @@
       setPosition(a,l,h,z,s);
     });
     map.addEventListener('click',function(e){
+      if(mode==='enu')return;
       var rect=map.getBoundingClientRect(),scale=Math.min(rect.width/420,rect.height/290);if(!scale)return;
       var x=(e.clientX-rect.left-(rect.width-420*scale)/2)/scale,y=(e.clientY-rect.top-(rect.height-290*scale)/2)/scale;
       if(x<MX||x>MX+MW||y<MY||y>MY+MH)return;

@@ -142,9 +142,9 @@ Latitude ranges from −90° to +90°. Longitude is normally expressed from −1
 
 GPS uses a geographical reference system called **WGS 84**. GLONASS, Galileo and BeiDou have their own closely aligned reference systems. A multi-constellation receiver can convert their coordinates into a common reference system, commonly WGS 84.
 
-WGS 84 models the Earth as an ellipsoid rather than a perfect sphere. Its equatorial radius is about 6,378 km, while its polar radius is about 6,357 km. The globe illustration uses a sphere for simplicity; the ECEF and UTM conversions use the WGS 84 ellipsoid.
+WGS 84 models the Earth as an ellipsoid rather than a perfect sphere. Its equatorial radius is about 6,378 km, while its polar radius is about 6,357 km. The globe illustration uses a sphere for simplicity.
 
-The same angles can be expressed in decimal degrees or in degrees, minutes and seconds: one degree contains 60 minutes, and one minute contains 60 seconds.
+The same angles can be expressed in decimal degrees or in degrees, minutes and seconds: one degree contains 60 minutes, and one minute contains 60 seconds. A third coordinate, the height above the reference ellipsoid, specifies the vertical position.
 
 <details><summary>Geodetic and geocentric latitude</summary>
 
@@ -158,6 +158,16 @@ Because the Earth is slightly flattened, there are two ways to define latitude:
 For a point on the WGS 84 ellipsoid, the two angles can differ by up to approximately 0.19°. GNSS position coordinates expressed in latitude and longitude normally use geodetic latitude. Longitude is unaffected by this distinction.
 
 <span class="sources">[NGA: WGS 84](https://earth-info.nga.mil/?action=wgs84&amp;dir=wgs84) · [ESA: GNSS reference frames](https://gssc.esa.int/navipedia/index.php/Reference_Frames_in_GNSS) · [ESA: Cartesian and ellipsoidal coordinates](https://gssc.esa.int/navipedia/index.php/Cartesian_and_ellipsoidal_coordinates)</span>
+
+</details>
+
+<details><summary>Different ways to measure height</summary>
+
+- **Ellipsoidal height:** height above the mathematical reference ellipsoid. This is the height that GNSS positioning directly calculates.
+- **Altitude above mean sea level:** height above a reference surface called the geoid, which approximates mean sea level even beneath the continents. A geoid model allows a receiver to convert ellipsoidal height to this kind of altitude.
+- **Height above ground:** the vertical distance above the local terrain. A drone can estimate this using a terrain elevation model or measure it directly using a downward-facing distance sensor.
+
+A drone flying over a mountain can therefore have a large altitude above sea level while being only a few metres above the ground.
 
 </details>
 
@@ -175,11 +185,12 @@ Geographical coordinates can therefore be converted into other coordinate system
 |---|---|
 | Geographical (WGS 84) | Latitude, longitude and height above the reference ellipsoid. |
 | Earth-centred Cartesian (ECEF) | Three coordinates (X, Y, Z) in metres, with the origin at the centre of the Earth. |
-| Equirectangular projection | X and Y in metres, proportional to longitude and latitude. |
 | Universal Transverse Mercator (UTM) | Easting and northing in metres within a geographical zone. |
-| Local Cartesian (ENU) | East, north and up distances in metres from a chosen reference point. |
+| Local Cartesian (ENU: east, north, up) | Three coordinates in metres along axes pointing east, north and up at a chosen reference point. |
 
 Coordinates expressed in metres make many engineering calculations simpler. For example, a tractor's guidance computer can plan a path exactly three metres from its previous pass without having to work with angles.
+
+In ENU, the east and north axes define a plane tangent to the reference ellipsoid at the chosen reference position (or parallel to that plane if the reference is above it). The up axis is perpendicular to this plane. This is a local coordinate system, not a model of the terrain. Changing the reference position changes the coordinates of the target even if the target itself does not move.
 
 These coordinate systems can describe the same physical location using very different numerical values. A projection describes only the horizontal position; a separate height is needed for a three-dimensional position. UTM divides most of the Earth's surface into numbered zones, normally six degrees of longitude wide. An easting and northing must be accompanied by the zone and hemisphere to identify a location unambiguously.
 
@@ -187,7 +198,7 @@ These coordinate systems can describe the same physical location using very diff
 
 </details>
 
-A position can thus be represented by angles, by two coordinates on a map, or by three distances along axes centred on the Earth. The simple equirectangular projection uses the equator and prime meridian as its origin; UTM uses a different origin and scale for each zone.
+The same position can be represented by geographical coordinates, projected coordinates in metres, or three-dimensional Cartesian coordinates. The conversions below use the WGS 84 ellipsoid. In ENU, the local view shows the displacement from the reference point, not the shape of the ground.
 
 <div class="widget" data-widget="latlon-globe"></div>
 
