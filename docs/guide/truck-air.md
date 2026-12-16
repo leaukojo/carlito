@@ -69,6 +69,8 @@ When the pressure reaches the cut-in threshold, the purge valve closes and the c
 
 To prevent a single air leak from disabling all the service brakes, trucks generally have two separate braking circuits, each with its own reservoir. In a common arrangement, the **primary circuit** supplies the rear axle brakes, while the **secondary circuit** supplies the front axle brakes. Although the two circuits have independent air supplies, pressing the brake pedal operates both circuits simultaneously. If one circuit loses pressure, protective valves preserve the air in the other, allowing some braking capability to remain.
 
+The service brake circuits should not be confused with the trailer's service line, which carries a pneumatic braking command rather than supplying air directly to the brakes (see [Towing](towing.md#how-the-pedal-reaches-the-trailer)).
+
 Protective valves also help prevent equipment such as air suspension from depleting the air needed for braking.
 
 This explains why a truck's dashboard often features **two air pressure gauges**. These indicate the pressure available in the reservoirs, not the pressure currently being sent to the brakes.
