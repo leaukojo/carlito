@@ -487,6 +487,44 @@ Not all the energy that fails to reach the wheels is wasted. The engine also pow
 
 In commercial vehicles, useful work does not necessarily involve moving the vehicle at all. A stationary tractor can power agricultural equipment, while a truck can operate a crane or a tipping mechanism through its [power take-off (PTO)](implements.md#ptos-on-trucks).
 
+### Idling and driving
+
+Although an idling engine produces no power to move the vehicle, it still consumes fuel (see [Idling](engine.md#idling)).
+
+A typical petrol car might consume around 0.8 litres per hour at idle, compared with 6 litres per hour when travelling at 100 km/h.
+
+At that rate, leaving the engine idling for an hour consumes as much fuel as driving approximately 13 km. This is one reason why automatic stop-start systems are particularly beneficial in congested traffic.
+
+<span class="sources">[US Department of Energy: driving more efficiently](https://www.fueleconomy.gov/feg/driveHabits.jsp)</span>
+
+<details id="waiting-at-a-red-light"><summary>Waiting at a red light</summary>
+
+A conventional automatic car may consume slightly more fuel when stationary in D than in N. This is because the engine must overcome the resistance of the oil circulating inside the [torque converter](coupling.md#the-torque-converter). However, automatic transmissions are designed to operate this way, and selecting N at every traffic light is generally unnecessary. Some modern automatic transmissions also disconnect the drive internally when stationary.
+
+In a manual car, disconnecting the engine by pressing the clutch or selecting neutral removes the transmission load.
+
+Automatic stop-start systems reduce fuel consumption by temporarily switching off the engine. However, restarting the engine requires a small amount of fuel and electrical energy.
+
+The **break-even time** is the duration for which the engine must remain stopped before the fuel saved exceeds the fuel needed to restart it. Below this duration, leaving the engine running may actually consume less fuel.
+
+Studies have found break-even times of around 7–10 seconds for warm petrol engines. Vehicles designed for frequent restarts may achieve shorter times. Automatic stop-start systems also consider factors such as engine temperature, battery charge and cabin heating or cooling requirements when deciding whether to stop the engine.
+
+Hybrid vehicles take this principle further, as explained below.
+
+<span class="sources">[Toyota: stopping and parking](https://www.toyota.com/content/dam/toyotaowners/digital-owners-manual-v2/en/om0e310u/chapter/ch04se010401.html) · [Toyota: stop-start operation](https://www.toyota.com/content/dam/toyotaowners/digital-owners-manual-v2/en/om35c07u/chapter/ch04se050412.html) · [US Department of Energy: restarting versus idling](https://www.energy.gov/cmei/vehicles/articles/fotw-1239-may-23-2022-idling-engine-little-10-seconds-will-use-more-fuel) · [Japan Institute of Energy: effect of idling stops on fuel consumption](https://www.jstage.jst.go.jp/article/jie1992/83/1/83_1_64/_article)</span>
+
+</details>
+
+### Slowing down without burning fuel
+
+Many modern engines stop injecting fuel entirely when the moving wheels keep the engine turning above idle speed. This is called **deceleration fuel cut-off (DFCO)**.
+
+This explains why a car's instantaneous fuel consumption display may show zero when descending a hill in gear, even though the engine is still turning.
+
+See [Engine braking](engine.md#engine-braking) for an explanation of how this works and how it differs from coasting in neutral.
+
+<span class="sources">[Mitsubishi service information on deceleration fuel shut-off](https://mitsubishitechinfo.com/data/DG/2022/02/HTML/N502040A10002600USA.htm)</span>
+
 <details><summary>Why are hybrid vehicles more fuel-efficient?</summary>
 
 A hybrid vehicle combines a combustion engine with one or more electric motors and a battery. This allows it to use the energy contained in its fuel more efficiently in several ways:
@@ -501,40 +539,6 @@ These advantages are particularly significant in city traffic, where vehicles fr
 A conventional hybrid does not need to be plugged in. All its energy ultimately comes from fuel, but less of it is wasted.
 
 </details>
-
-### Idling and driving
-
-Although an idling engine produces no power to move the vehicle, it still consumes fuel (see [Idling](engine.md#idling)).
-
-A typical petrol car might consume around 0.8 litres per hour at idle, compared with 6 litres per hour when travelling at 100 km/h.
-
-At that rate, leaving the engine idling for an hour consumes as much fuel as driving approximately 13 km. This is one reason why automatic stop-start systems are particularly beneficial in congested traffic.
-
-Fuel consumption at idle varies with engine size, temperature and the use of equipment such as air conditioning.
-
-<span class="sources">[US Department of Energy: driving more efficiently](https://www.fueleconomy.gov/feg/driveHabits.jsp)</span>
-
-<details id="waiting-at-a-red-light"><summary>Waiting at a red light</summary>
-
-A conventional automatic car may consume slightly more fuel when stationary in D than in N. This is because the engine must overcome the resistance of the oil circulating inside the [torque converter](coupling.md#the-torque-converter).
-
-In a manual car, disconnecting the engine by pressing the clutch or selecting neutral removes the transmission load. Some modern automatic transmissions also disconnect the drive internally when stationary.
-
-Vehicles equipped with automatic stop-start systems can eliminate fuel consumption altogether while waiting, by temporarily switching off the engine.
-
-<span class="sources">[Toyota: stopping and parking](https://www.toyota.com/content/dam/toyotaowners/digital-owners-manual-v2/en/om0e310u/chapter/ch04se010401.html) · [Toyota: stop-start operation](https://www.toyota.com/content/dam/toyotaowners/digital-owners-manual-v2/en/om35c07u/chapter/ch04se050412.html)</span>
-
-</details>
-
-### Slowing down without burning fuel
-
-Many modern engines stop injecting fuel entirely when the moving wheels keep the engine turning above idle speed. This is called **deceleration fuel cut-off (DFCO)**.
-
-This explains why a car's instantaneous fuel consumption display may show zero when descending a hill in gear, even though the engine is still turning.
-
-See [Engine braking](engine.md#engine-braking) for an explanation of how this works and how it differs from coasting in neutral.
-
-<span class="sources">[Mitsubishi service information on deceleration fuel shut-off](https://mitsubishitechinfo.com/data/DG/2022/02/HTML/N502040A10002600USA.htm)</span>
 
 ### Litres per hour and litres per 100 km
 
