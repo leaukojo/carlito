@@ -83,9 +83,29 @@ If the receiver already knows its position, even one satellite is enough to corr
 
 ### Satellite geometry and positioning accuracy
 
-Receiving signals from four satellites is not enough to guarantee an accurate position. Their positions in the sky also matter.
+Even after correcting the receiver's clock, the calculated distances to the satellites are never perfectly accurate. There are several reasons for this:
 
-Every distance measurement contains some error. Instead of an exact circle, imagine a narrow band containing all the possible distances. If the satellites are well spread across the sky, these bands cross at different angles, leaving a small region of possible positions. If the satellites are close together, their bands overlap over a much larger region.
+- **Measurement precision:** radio signals travel about 30 centimetres in one nanosecond (one billionth of a second). Even a tiny error in measuring their arrival time affects the calculated distance.
+- **Atmospheric delays:** the atmosphere slows the propagation of radio signals. The amount of delay depends on atmospheric conditions and the path taken by the signal.
+- **Signal reflections (multipath):** radio signals can bounce off buildings before reaching the receiver. If the direct signal is blocked, the receiver may measure the longer reflected path instead. Even when the direct signal is received, reflected signals can interfere with it and distort the arrival-time measurement.
+- **Satellite clocks:** even atomic clocks have small errors that cannot be corrected perfectly.
+- **Satellite positions:** the receiver calculates the satellites' positions from orbital information broadcast by them. This information also contains small errors.
+
+<details><summary>How GPS measures signal travel time</summary>
+
+GPS satellites transmit continuously, so the receiver cannot simply start a stopwatch when a signal is sent and stop it when the signal arrives. Each satellite transmits its own repeating digital pattern, called a ranging code. The receiver generates a copy of this pattern and shifts it in time until it matches the received signal. Comparing the two patterns in this way is called **correlation**.
+
+The time shift, together with the timing information broadcast by the satellite, allows the receiver to estimate how long the signal took to arrive. Electronic noise makes the match less precise, but the receiver can improve its estimate by comparing many parts of the pattern. It can even estimate the timing to a fraction of the interval between digital samples.
+
+A reflected signal carries the same pattern as the direct signal, but arrives later. The two radio waves can overlap at the antenna. When the receiver compares its own pattern with this mixture, the apparent best match can shift away from the true arrival time. The direct signal has not arrived any later, and the digital information may still be decoded correctly, but the measured distance can be wrong.
+
+The receiver can also measure the phase of the underlying radio wave, meaning where it is within a wave cycle. This allows much finer measurements of changes in distance, although the receiver must also determine how many complete cycles fit between it and the satellite to use phase for precise positioning. This is the principle used by [RTK](#accuracy-and-agricultural-guidance).
+
+<span class="sources">[ESA: GNSS basic observables](https://gssc.esa.int/navipedia/index.php/GNSS_Basic_Observables) · [ESA: signal correlation and tracking](https://gssc.esa.int/navipedia/index.php/Baseband_Processing) · [ESA: multipath](https://gssc.esa.int/navipedia/index.php/Multipath) · [ESA: RTK fundamentals](https://gssc.esa.int/navipedia/index.php/RTK_Fundamentals)</span>
+
+</details>
+
+How much these measurement errors affect the calculated position depends on the arrangement of the satellites in the sky. Instead of an exact circle, imagine a narrow band containing the possible distances within the measurement uncertainty. If the satellites are well spread across the sky, these bands cross at different angles, leaving a small region of possible positions. If the satellites are close together, their bands overlap over a much larger region.
 
 ![Two-dimensional example with the same distance uncertainty for both satellites. When the satellites are widely separated, their distance bands intersect in a small region. When they are close together, the region is much wider.](img/satellite-geometry.svg)
 
@@ -93,7 +113,7 @@ Every distance measurement contains some error. Instead of an exact circle, imag
 
 This amplification of measurement errors due to satellite geometry is called **dilution of precision (DOP)**. Horizontal dilution of precision (HDOP) describes this effect for latitude and longitude. The higher the HDOP, the greater the horizontal positioning uncertainty for the same measurement accuracy. An HDOP of 4 indicates twice as much horizontal positioning uncertainty as an HDOP of 2, assuming the same measurement uncertainty.
 
-A vehicle in a narrow canyon may still receive enough satellite signals to calculate a position, but the walls restrict the visible sky. Buildings can also reflect signals, making their paths longer than the direct path (**multipath**). A receiver can therefore report an incorrect position even when it still has a fix. In open country, atmospheric delays and other measurement errors remain; additional satellites can help improve the solution.
+A vehicle in a narrow canyon or a street surrounded by tall buildings may still receive enough satellite signals to calculate a position, but the restricted view of the sky can result in poor satellite geometry. Having a fix does not guarantee an accurate position.
 
 <span class="sources">[ESA: positioning error and dilution of precision](https://gssc.esa.int/navipedia/index.php/Positioning_Error)</span>
 
