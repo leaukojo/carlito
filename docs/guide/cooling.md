@@ -1,5 +1,3 @@
-[AI-GENERATED CONTENT AWAITING HUMAN REVIEW]
-
 # Engine cooling
 
 <p class="lead">This page explains engine temperature regulation and cabin heating and cooling.</p>
