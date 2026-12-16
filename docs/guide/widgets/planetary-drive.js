@@ -251,46 +251,6 @@
     ctx.restore();
   }
 
-  // Front view for arrangements not represented by the fixed-shaft cutaway.
-  // The schematic above it shows the actual input and output clutch connections.
-  function drawFace(ctx, sun, rim, carrier) {
-    ctx.resetTransform();
-    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-    const scale = ctx.canvas.height / 240;
-    ctx.setTransform(scale, 0, 0, scale, ctx.canvas.width / 2, ctx.canvas.height / 2);
-    ctx.strokeStyle = '#203950';
-    ctx.lineWidth = 1;
-    ctx.lineJoin = 'round';
-
-    function part(path, color, angle, x = 0, y = 0, mark = 0) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(angle);
-      ctx.fillStyle = color;
-      ctx.fill(path, 'evenodd');
-      ctx.stroke(path);
-      if (mark) {
-        ctx.translate(0, -mark);
-        ctx.fillStyle = '#fff';
-        ctx.fill(disc(3));
-        ctx.stroke(disc(3));
-      }
-      ctx.restore();
-    }
-
-    part(ring, colors[1], rim, 0, 0, 97);
-    part(wheel, colors[0], sun, 0, 0, 22);
-    const spin = 2 * carrier - sun + turn / 60;
-    for (const offset of pins) {
-      const a = carrier + offset;
-      const x = 60 * Math.cos(a), y = 60 * Math.sin(a);
-      part(wheel, colors[3], spin, x, y, 18);
-      part(arm, colors[2], a);
-      part(disc(5), '#a5bbce', 0, x, y);
-    }
-    part(disc(12), colors[2], carrier, 0, 0, 7);
-  }
-
   // Fixed ports. Input, brake and output connections are alternatives on each
   // row. The cutaway below shows how the three members interact inside the set.
   function connections(input, output, held, slipping = false) {
@@ -492,7 +452,6 @@
         <span data-ratio></span>
       </div>
       <svg class="planetary-connections" viewBox="0 0 464 174" fill="currentColor" font-size="14" font-weight="600" text-anchor="middle" aria-hidden="true"></svg>
-      <p data-view-note style="text-align:center"></p>
       <div class="planetary-stage">
         <div class="planetary-cutaway">
           <canvas width="1440" height="1020" role="img" aria-label="Cutaway of the sun shaft passing through the hollow ring drum. The gold basket carries the sun and ring clutches."></canvas>
@@ -514,8 +473,6 @@
       <div class="w-readout" aria-live="polite"><strong></strong><div></div></div>`;
     const ctx = root.querySelector('canvas').getContext('2d');
     const clutchLabels = root.querySelectorAll('[data-sun-state], [data-ring-state]');
-    const cutawayLabels = root.querySelector('.planetary-cutaway svg');
-    const viewNote = root.querySelector('[data-view-note]');
     const buttons = root.querySelectorAll('.planetary-options button');
     const labels = root.querySelectorAll('.planetary-key span');
     const diagram = root.querySelector('.planetary-connections');
@@ -523,7 +480,7 @@
     const slider = root.querySelector('.planetary-shift input');
     const ratio = root.querySelector('[data-ratio]');
     let visible = false;
-    let frame, last, speeds, held, driver, drivenOutput;
+    let frame, last, speeds, held, driver;
     let progress = null;
     let advancing = false;
     let slipping = false;
@@ -532,8 +489,7 @@
     let engine = 0;
 
     function render() {
-      if (drivenOutput === 2) draw(ctx, driver, held, slipping, engine, ...angles);
-      else drawFace(ctx, ...angles);
+      draw(ctx, driver, held, slipping, engine, ...angles);
     }
 
     function tick(now) {
@@ -566,15 +522,6 @@
       slider.hidden = ratio.hidden = true;
       const [, , input, output, turns] = modes[index];
       driver = input;
-      drivenOutput = output;
-      const cutaway = output === 2;
-      cutawayLabels.style.display = cutaway ? '' : 'none';
-      viewNote.textContent = cutaway
-        ? 'Cutaway: the carrier drives the output shaft.'
-        : 'Front view of the gear set. Follow the schematic above for the shaft connections.';
-      ctx.canvas.setAttribute('aria-label', cutaway
-        ? 'Cutaway showing the input clutches and the carrier output shaft.'
-        : 'Front view of the rotating planetary gear set. The connection diagram and labels identify its input, output and held member.');
       const neutral = input === null;
       const direct = turns.every(n => n === 1);
       buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
@@ -591,7 +538,7 @@
         label.parentElement.classList.toggle('active', direct ? i < 2 : i === held);
         if (neutral) label.textContent = 'At rest';
         else if (i === 3) label.textContent = direct ? 'Ride with carrier' : 'Spin on pins';
-        else if (direct && i < 2) label.textContent = 'Input ↻';
+        else if (direct && i < 2) label.textContent = 'Clutch closed ↻';
         else if (i === input) label.textContent = 'Input ↻';
         else if (i === output) label.textContent = turns[i] < 0 ? 'Output ↺' : 'Output ↻';
         else label.textContent = 'Held by brake';
@@ -607,9 +554,9 @@
         : `The ${parts[input].toLowerCase()} clutch drives the ${input === 0 ? 'orange shaft' : 'grey drum'}. The brake holds the ${parts[held].toLowerCase()} still.`;
       root.querySelector('.w-readout div').textContent = neutral
         ? 'The engine can run while the gear set stands still.'
-        : direct ? 'The whole set turns as one. The carrier drives the output shaft.'
+        : direct ? 'The whole set turns as one. The planets no longer spin on their pins.'
         : `${rotation(input)} ${turns[input] === 1 ? 'gives' : 'give'} ` +
-          `${rotation(output)} in the ${direction} direction. The ${parts[output].toLowerCase()} drives the output shaft.`;
+          `${rotation(output)} in the ${direction} direction.`;
       render();
       sync();
     }
