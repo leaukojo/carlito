@@ -251,9 +251,11 @@ Opening the throttle lets more air through, which draws more fuel from the bowl.
 
 </details>
 
-The **load** is the torque needed to turn whatever the engine is driving. It changes
-as you drive and as you switch equipment on or off. Turning on the air conditioning
-adds load, so RPM can dip before the engine makes enough extra torque to catch up.
+<span id="engine-load"></span>
+
+**Engine load** describes how hard an engine has to work to turn whatever is connected to it. Engine speed alone does not tell us how heavily an engine is loaded.
+
+For example, a car travelling uphill at 2,000 RPM requires more engine torque than the same car travelling on level ground at 2,000 RPM in the same gear. The engine must burn more fuel to produce this additional torque.
 
 RPM rises when the engine makes more torque than it takes to turn its own parts and
 whatever it’s driving. RPM holds steady when those two amounts match and falls when
@@ -289,14 +291,6 @@ as the vehicle slows.
 
 When you switch the engine off at a standstill, fuel stops flowing and friction brings
 the crankshaft to a stop.
-
-### Engine load
-
-The dashboard of a truck or tractor may show engine load as a percentage. The accelerator position tells the engine's computer what the driver wants; load tells us how hard the engine is actually working. A tractor's governor can maintain the same engine speed while a plough encounters harder soil: the governor supplies more fuel, the engine produces more torque, and the load reading rises without the pedal moving.
-
-Different instruments define their percentages differently. A torque percentage may compare delivered torque with a fixed reference torque, while another load reading may compare it with the torque available at the current RPM. A load reading is not necessarily zero at idle, and it does not directly measure fuel consumption.
-
-In Carlito, the truck and tractor signal is a J1939-style torque percentage: the full-load curve torque at the current RPM multiplied by the controller's delivered fuel fraction, divided by the engine's peak reference torque. This excludes the separate motoring term in the crank torque calculation. A powered implement raises the fuel demand. For the consequences for fuel use, see [Fuel](fuel.md#how-much-is-burned).
 
 <span id="stopping-or-stalling"></span><span id="what-makes-an-engine-stall"></span>
 
@@ -487,6 +481,18 @@ is working harder.
 
 <!-- Hand and foot throttles https://techinfo-omview.apps-prod-vpn.us.e06.c01.johndeerecloud.com/legacy/cceomview/omlvu12593_f1/Output/OMLVU12593_F15.html -->
 
+<details id="understanding-the-engine-load-gauge"><summary>Understanding the engine load gauge</summary>
+
+Many trucks and tractors display engine load as a percentage. This helps the driver see how much of the engine's available capability is being used.
+
+When a tractor encounters harder soil while ploughing, its governor supplies more fuel to maintain the working RPM. The engine produces more torque, and the load reading rises even though the hand throttle has not moved.
+
+Manufacturers calculate this percentage in different ways. It should not be confused with accelerator position or fuel consumption.
+
+See [Fuel](fuel.md#measuring-fuel-consumption-in-agricultural-work) for how engine load affects fuel consumption.
+
+</details>
+
 <span id="friction-and-engine-braking"></span>
 
 ## Engine braking
@@ -650,10 +656,16 @@ including the torque curve, idle speed, engine braking and speed limits.
 | `hand_throttle` | in | % | The tractor’s hand throttle setting, from idle (0) to top engine rpm (100). |
 | `rpm` | out | rev/min | How many turns the crankshaft makes in a minute. |
 | `throttle` | out | % | The pedal amount applied. It can read 100 even when a limiter cuts fuel. |
-| `engine_load` | out | % | How hard the engine is twisting compared with its strongest twist at any rpm. Hauling a load or running a tool can raise it (truck and tractor). |
+| `engine_load` | out | % | J1939-style engine torque percentage (truck and tractor). See the calculation below. |
 | `speed_limit` | out | km/h | The governor’s road-speed setting. Zero means there is no limit set. |
 | `fuel_rate` | out | L/h | How much fuel the engine is using, in litres per hour. |
 <!-- contract/carlito_contract.json: accel, key, hand_throttle, rpm, throttle, engine_load, speed_limit, fuel_rate -->
+
+<details><summary>How Carlito calculates engine load</summary>
+
+The `engine_load` signal is a J1939-style torque percentage: the full-load curve torque at the current RPM multiplied by the controller's delivered fuel fraction, divided by the engine's peak reference torque and expressed as a percentage. This excludes the separate motoring term in the crank torque calculation.
+
+</details>
 
 ## Scenarios
 
