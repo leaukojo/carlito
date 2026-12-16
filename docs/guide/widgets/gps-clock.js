@@ -1,6 +1,7 @@
 // Two-dimensional pseudorange example. Distances use 10 m per SVG unit, with
 // a deliberately exaggerated clock bias and satellite geometry. A least-squares
-// solution fits all three distances at each assumed clock correction.
+// solution fits all three distances. Separate modes demonstrate clock bias
+// and the estimation of an unknown clock correction.
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
@@ -10,7 +11,6 @@
   var metresPerUnit = 10, c = 300; // metres per microsecond, rounded
   var colors = ['var(--fig-blue)', 'var(--fig-orange)', 'var(--fig-green)'];
   function distance(a,b) { return Math.hypot(a[0]-b[0],a[1]-b[1]); }
-  var measured = sites.map(function(s) { return distance(s,receiver)*metresPerUnit + bias*c; });
   function bestFit(sites,radii){
     // Minimise the sum of squared range residuals, holding the assumed clock correction fixed.
     // Start at the satellite centroid, not at the true receiver position.
@@ -31,8 +31,8 @@
     }
     return p;
   }
-  function candidate(correction) {
-    var r = measured.map(function(m) { return (m-correction*c)/metresPerUnit; });
+  function candidate(actualBias,correction) {
+    var r = sites.map(function(s) { return distance(s,receiver)+(actualBias-correction)*c/metresPerUnit; });
     var p = bestFit(sites,r);
     var residual = Math.max.apply(null,r.map(function(radius,i){return Math.abs(radius-distance(sites[i],p))*metresPerUnit;}));
     return {r:r,p:p,residual:residual,error:distance(p,receiver)*metresPerUnit};
@@ -48,7 +48,22 @@
   }
   function make(root) {
     root.innerHTML='';
-    var svg=el('svg',{viewBox:'0 0 420 320',role:'img','aria-label':'Three distance circles, the actual receiver and a best-fit position. Adjust the assumed clock error to reduce the position error.'},root);
+    var mode=0, values=[1.2,0];
+    var prefix='gps-clock-'+Math.random().toString(36).slice(2,9);
+    var style=document.createElement('style');
+    style.textContent='.widget[data-widget="gps-clock"] .gps-tabs{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin-bottom:.5rem}.widget[data-widget="gps-clock"] .gps-tabs button{font:inherit;color:var(--muted);background:var(--bg);border:1px solid var(--rule);border-radius:5px;padding:.35rem .65rem;cursor:pointer}.widget[data-widget="gps-clock"] .gps-tabs button[aria-selected="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:650}.widget[data-widget="gps-clock"] .gps-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}';
+    root.appendChild(style);
+    var tabs=document.createElement('div');tabs.className='gps-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Clock error demonstration');root.appendChild(tabs);
+    var buttons=['Clock error','Correcting the clock'].map(function(name,i){
+      var b=document.createElement('button');b.type='button';b.textContent=name;b.id=prefix+'-tab-'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls',prefix+'-panel');
+      tabs.appendChild(b);b.addEventListener('click',function(){select(i);});
+      b.addEventListener('keydown',function(e){
+        var n=e.key==='ArrowRight'||e.key==='ArrowLeft'?1-i:e.key==='Home'?0:e.key==='End'?1:null;
+        if(n!==null){e.preventDefault();select(n);buttons[n].focus();}
+      });return b;
+    });
+    var panel=document.createElement('div');panel.id=prefix+'-panel';panel.setAttribute('role','tabpanel');root.appendChild(panel);
+    var svg=el('svg',{viewBox:'0 0 420 320',role:'img','aria-label':'Three distance circles, the actual receiver and a best-fit position. Adjust the assumed clock error to reduce the position error.'},panel);
     var clipId='gps-clip-'+Math.random().toString(36).slice(2,9);
     var defs=el('defs',{},svg),clip=el('clipPath',{id:clipId},defs);
     el('rect',{x:1,y:1,width:418,height:318},clip);
@@ -69,28 +84,49 @@
     var controls=document.createElement('div'); controls.className='w-controls';
     var id='gps-correction-'+Math.random().toString(36).slice(2,9);
     controls.innerHTML='<label for="'+id+'">Assumed clock error</label><input id="'+id+'" type="range" min="0" max="2.4" step="0.1" value="0"><output for="'+id+'"></output>';
-    root.appendChild(controls);
-    var input=controls.querySelector('input'),out=controls.querySelector('output');
-    var readout=document.createElement('div');readout.className='w-readout';readout.setAttribute('aria-live','polite');root.appendChild(readout);
+    panel.appendChild(controls);
+    var input=controls.querySelector('input'),out=controls.querySelector('output'),sliderLabel=controls.querySelector('label');
+    var readout=document.createElement('div');readout.className='w-readout';readout.setAttribute('aria-live','polite');panel.appendChild(readout);
+    function select(i){
+      mode=i;
+      buttons.forEach(function(b,j){b.setAttribute('aria-selected',String(j===mode));b.tabIndex=j===mode?0:-1;});
+      panel.setAttribute('aria-labelledby',buttons[mode].id);
+      sliderLabel.textContent=mode===0?'Actual clock error':'Assumed clock error';
+      input.min=mode===0?-2.4:0;input.max=2.4;input.value=values[mode];
+      update();
+    }
     function update() {
-      var correction=Number(input.value), q=candidate(correction);
-      var match=Math.abs(q.residual)<0.01;
+      var value=Number(input.value);values[mode]=value;
+      var showingError=mode===0, q=candidate(showingError?value:bias,showingError?0:value);
+      var match=q.residual<0.01;
+      function visible(node,on){node.setAttribute('visibility',on?'visible':'hidden');}
       q.r.forEach(function(radius,i){
         rings[i].setAttribute('r',radius);
-        guides[i].setAttribute('x2',q.p[0]); guides[i].setAttribute('y2',q.p[1]);
+        // Keep the error tab uncluttered; the correction tab shows the distance geometry.
+        visible(rings[i],!showingError);
+        visible(guides[i],false);
       });
       point.setAttribute('cx',q.p[0]);point.setAttribute('cy',q.p[1]);
       errorLine.setAttribute('x2',q.p[0]);errorLine.setAttribute('y2',q.p[1]);
-      errorLine.setAttribute('visibility',match?'hidden':'visible');
+      visible(actual,showingError);
+      visible(errorLine,showingError&&!match);
+      visible(actualLabel,showingError);
+      visible(point,showingError||match);
       point.setAttribute('fill',match?'var(--fig-ink)':'var(--fig-red)');
       estimatedLabel.setAttribute('x',q.p[0]-10);estimatedLabel.setAttribute('y',q.p[1]+16);
-      estimatedLabel.setAttribute('visibility',match?'hidden':'visible');
+      visible(estimatedLabel,showingError&&!match);
       actualLabel.textContent=match?'Actual and calculated position':'Actual position';
-      status.textContent=match?'All three distances agree':'The distances disagree';
-      out.textContent=correction.toFixed(1)+' µs';
-      readout.textContent='Subtract '+Math.round(correction*c)+' m from every distance. Position error: '+Math.round(q.error)+' m.';
+      status.textContent=showingError?'Clock error left uncorrected':match?'All three distances agree':'The distances disagree';
+      out.textContent=value.toFixed(1)+' µs';
+      if(showingError){
+        svg.setAttribute('aria-label','Actual and calculated receiver positions with an uncorrected clock error.');
+        readout.textContent='Position error: '+Math.round(q.error)+' m.';
+      }else{
+        svg.setAttribute('aria-label','Three distance circles. Adjust the assumed clock error until they meet at a common point.');
+        readout.textContent='Subtract '+Math.round(value*c)+' m from every distance. '+(match?'Position and clock error found.':'Distances do not agree.');
+      }
     }
-    input.addEventListener('input',update);update();
+    input.addEventListener('input',update);select(0);
   }
   window.GuideWidgets=window.GuideWidgets||{};
   window.GuideWidgets['gps-clock']=make;
