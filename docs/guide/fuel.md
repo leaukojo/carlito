@@ -570,35 +570,29 @@ Consuming less fuel per hour does not necessarily mean accomplishing the same wo
 
 </details>
 
-Driving faster may increase fuel consumption per hour but reduce the time needed to cover the same distance. As a result, the total fuel consumed over the journey may actually decrease.
+### Speed and fuel consumption
 
-For example:
+Driving twice as fast does not mean consuming twice as much fuel. To understand the relationship between speed and fuel consumption, we need to consider two competing effects.
 
-| Speed | Fuel per hour | Time to cover 100 km | Fuel per 100 km |
+**At low speeds**, a significant proportion of the fuel is consumed simply to keep the engine running. Travelling slowly means the engine must run for longer to cover the same distance. Increasing the speed can therefore reduce the amount of fuel consumed over the journey, even if the engine consumes more fuel each second.
+
+**At high speeds**, overcoming air resistance becomes increasingly demanding. As explained in [Air and rolling resistance](resistance.md#air-drag), doubling the speed approximately quadruples the aerodynamic drag. The vehicle must therefore spend four times as much energy overcoming air resistance over the same distance.
+
+These competing effects explain why cars generally have a speed at which fuel consumption per kilometre is lowest.
+
+For example, consider a car travelling 100 km on a level road:
+
+| Speed | Fuel per hour | Journey duration | Total fuel consumed |
 |---|---:|---:|---:|
 | 20 km/h | 2 L | 5 h | 10 L |
-| 80 km/h | 4 L | 1 h 15 min | **5 L — lowest consumption per km** |
+| 80 km/h | 4 L | 1 h 15 min | **5 L — lowest consumption** |
 | 140 km/h | 14 L | 43 min | 10 L |
-
-At very low speeds, the engine must run for a long time to cover a given distance. At high speeds, overcoming [air resistance](resistance.md#air-drag) requires considerably more power.
-
-![Fuel consumption in litres per hour versus steady road speed on level ground in the Carlito saloon model. The line rises from low road speeds to about 5.7 L/h at 100 km/h and rises faster at higher speeds. A separate dot at zero indicates neutral idle.](img/fuel-rate-speed.svg)
-
-There is therefore usually an intermediate speed at which a vehicle consumes the least fuel per kilometre. This speed depends on the vehicle's aerodynamic properties, transmission ratios and engine efficiency.
 
 <span id="gears-hills-and-loads"></span>
 
-Road gradient, vehicle mass and the selected gear also influence fuel consumption by changing the engine's operating speed and [load](engine.md#engine-load).
+The most economical speed varies between vehicles. A streamlined car experiences less aerodynamic drag than a large SUV. Engine efficiency and gearbox ratios also matter: even at the same road speed, selecting a different gear changes the engine's RPM and load, and therefore its fuel consumption.
 
 <div class="widget" data-widget="fuel-burn"></div>
-
-<div class="widget-limits" hidden>
-
-The car is Carlito's `sedan`, at steady speed with no wind. The curve selects the highest feasible gear that keeps the engine above 1,200 rpm where possible; the marker uses the selected gear. Gear changes explain the steps in the curve. The separate hourly graph uses the same steady-state calculation on level ground. Neither graph is a measured fuel economy map.
-
-The model uses a constant indicated petrol efficiency of 0.41. Its other losses vary with RPM and road load; a real engine's indicated efficiency also varies. At a standstill it assumes neutral idle. On a steep enough descent, braking absorbs power beyond the engine's own losses. Air conditioning and most electrical loads are not included.
-
-</div>
 
 ## What Carlito simulates
 
