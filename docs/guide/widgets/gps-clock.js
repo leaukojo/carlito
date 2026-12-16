@@ -1,6 +1,6 @@
 // Two-dimensional pseudorange example. Distances use 10 m per SVG unit, with
-// a deliberately exaggerated clock bias and satellite geometry. The first two
-// circles give a candidate on their lower intersection; the third tests it.
+// a deliberately exaggerated clock bias and satellite geometry. A least-squares
+// solution fits all three distances at each assumed clock correction.
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
@@ -11,13 +11,31 @@
   var colors = ['var(--fig-blue)', 'var(--fig-orange)', 'var(--fig-green)'];
   function distance(a,b) { return Math.hypot(a[0]-b[0],a[1]-b[1]); }
   var measured = sites.map(function(s) { return distance(s,receiver)*metresPerUnit + bias*c; });
+  function bestFit(sites,radii){
+    // Minimise the sum of squared range residuals, holding the assumed clock correction fixed.
+    // Start at the satellite centroid, not at the true receiver position.
+    var p=sites.reduce(function(a,s){return [a[0]+s[0]/sites.length,a[1]+s[1]/sites.length];},[0,0]);
+    for(var iter=0;iter<60;iter++){
+      var xx=0,xy=0,yy=0,gx=0,gy=0;
+      sites.forEach(function(s,i){
+        var dx=p[0]-s[0],dy=p[1]-s[1],d=Math.hypot(dx,dy);
+        if(d<1e-10)return;
+        var ux=dx/d,uy=dy/d,e=d-radii[i];
+        xx+=ux*ux;xy+=ux*uy;yy+=uy*uy;gx+=ux*e;gy+=uy*e;
+      });
+      var det=xx*yy-xy*xy;
+      if(det<1e-12)break;
+      var sx=(yy*gx-xy*gy)/det,sy=(xx*gy-xy*gx)/det;
+      p[0]-=sx;p[1]-=sy;
+      if(Math.hypot(sx,sy)<1e-9)break;
+    }
+    return p;
+  }
   function candidate(correction) {
     var r = measured.map(function(m) { return (m-correction*c)/metresPerUnit; });
-    var d = sites[1][0]-sites[0][0];
-    var x = (r[0]*r[0]-r[1]*r[1]+d*d)/(2*d);
-    var y = Math.sqrt(Math.max(0,r[0]*r[0]-x*x));
-    var p = [sites[0][0]+x,sites[0][1]+y];
-    return {r:r,p:p,residual:(r[2]-distance(sites[2],p))*metresPerUnit};
+    var p = bestFit(sites,r);
+    var residual = Math.max.apply(null,r.map(function(radius,i){return Math.abs(radius-distance(sites[i],p))*metresPerUnit;}));
+    return {r:r,p:p,residual:residual,error:distance(p,receiver)*metresPerUnit};
   }
   function el(tag, attrs, parent) {
     var node = document.createElementNS(NS,tag);
@@ -30,7 +48,7 @@
   }
   function make(root) {
     root.innerHTML='';
-    var svg=el('svg',{viewBox:'0 0 420 320',role:'img','aria-label':'Three distance circles. Adjust the assumed clock correction until all three meet.'},root);
+    var svg=el('svg',{viewBox:'0 0 420 320',role:'img','aria-label':'Three distance circles, the actual receiver and a best-fit position. Adjust the assumed clock error to reduce the position error.'},root);
     var clipId='gps-clip-'+Math.random().toString(36).slice(2,9);
     var defs=el('defs',{},svg),clip=el('clipPath',{id:clipId},defs);
     el('rect',{x:1,y:1,width:418,height:318},clip);
@@ -41,9 +59,13 @@
       el('circle',{cx:s[0],cy:s[1],r:5,fill:colors[i],stroke:'var(--fig-ink)','stroke-width':.6},svg);
       label(svg,s[0],s[1]+(i===2?22:-13),'Satellite '+(i+1),{'font-weight':600,fill:colors[i]});
     });
-    var point=el('circle',{r:5,fill:'var(--fig-ink)',stroke:'var(--fig-fill)','stroke-width':1.5},svg);
+    var errorLine=el('line',{x1:receiver[0],y1:receiver[1],x2:receiver[0],y2:receiver[1],stroke:'var(--fig-red)','stroke-width':2,'stroke-dasharray':'3 2'},svg);
+    var actual=el('circle',{cx:receiver[0],cy:receiver[1],r:6,fill:'var(--fig-fill)',stroke:'var(--fig-ink)','stroke-width':2},svg);
+    var point=el('circle',{r:4,fill:'var(--fig-red)',stroke:'var(--fig-fill)','stroke-width':1},svg);
     var status=label(svg,210,30,'',{'font-weight':600});
-    var legend=label(svg,0,0,'',{'font-size':12,'text-anchor':'start','paint-order':'stroke',stroke:'var(--fig-fill)','stroke-width':3,'stroke-linejoin':'round'});
+    var halo={'font-size':12,'font-weight':600,'paint-order':'stroke',stroke:'var(--fig-fill)','stroke-width':4,'stroke-linejoin':'round'};
+    var actualLabel=label(svg,receiver[0]+12,receiver[1]-10,'Actual position',Object.assign({},halo,{'text-anchor':'start'}));
+    var estimatedLabel=label(svg,0,0,'Calculated position',Object.assign({},halo,{'text-anchor':'end',fill:'var(--fig-red)'}));
     var controls=document.createElement('div'); controls.className='w-controls';
     var id='gps-correction-'+Math.random().toString(36).slice(2,9);
     controls.innerHTML='<label for="'+id+'">Assumed clock error</label><input id="'+id+'" type="range" min="0" max="2.4" step="0.1" value="0"><output for="'+id+'"></output>';
@@ -58,11 +80,15 @@
         guides[i].setAttribute('x2',q.p[0]); guides[i].setAttribute('y2',q.p[1]);
       });
       point.setAttribute('cx',q.p[0]);point.setAttribute('cy',q.p[1]);
-      legend.setAttribute('x',q.p[0]+9);legend.setAttribute('y',q.p[1]-8);
-      legend.textContent=match?'Receiver':'From circles 1 & 2';
-      status.textContent=match?'All three distances agree':'The third distance does not agree';
+      errorLine.setAttribute('x2',q.p[0]);errorLine.setAttribute('y2',q.p[1]);
+      errorLine.setAttribute('visibility',match?'hidden':'visible');
+      point.setAttribute('fill',match?'var(--fig-ink)':'var(--fig-red)');
+      estimatedLabel.setAttribute('x',q.p[0]-10);estimatedLabel.setAttribute('y',q.p[1]+16);
+      estimatedLabel.setAttribute('visibility',match?'hidden':'visible');
+      actualLabel.textContent=match?'Actual and calculated position':'Actual position';
+      status.textContent=match?'All three distances agree':'The distances disagree';
       out.textContent=correction.toFixed(1)+' µs';
-      readout.textContent='Subtract '+Math.round(correction*c)+' m from every distance. '+(match?'All three circles meet: position and clock error found.':'Third distance differs by '+Math.round(Math.abs(q.residual))+' m.');
+      readout.textContent='Subtract '+Math.round(correction*c)+' m from every distance. Position error: '+Math.round(q.error)+' m.';
     }
     input.addEventListener('input',update);update();
   }
