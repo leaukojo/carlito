@@ -86,6 +86,16 @@ This is why a tractor travelling at walking speed can need a much more powerful 
 
 Heat can also enter the cooling system from equipment other than the engine. A truck with a [hydraulic retarder](brakes.md#the-retarder) that transfers heat to the engine coolant can place considerable demands on the radiator during a descent, even when fuel injection is cut off.
 
+<details><summary>How much power does a cooling fan need?</summary>
+
+Travelling at 90 km/h does not mean that air passes through the radiator at 90 km/h. The grille, radiator fins and other heat exchangers restrict airflow. A fan can increase the pressure difference across these components, forcing more air through them even at motorway speeds.
+
+While a passenger car's electric radiator fan typically consumes 150–800 W, a heavy truck's mechanically driven cooling fan can require up to 50 kW under demanding conditions. That is comparable to the entire engine output of a small city car.
+
+This explains why trucks use controllable fan couplings: driving the fan continuously at full speed would consume a considerable amount of fuel.
+
+</details>
+
 <span class="sources">[MAHLE: how a wax thermostat works](https://techtool.mahle.com/us/pkw/components/ec03_thermo) · [Snap-on: modern cooling system design](https://www.snapon.com/EN/UK/Diagnostics/News-Centre/technical-focus/modern-cooling-system-design-and-diagnostics)</span>
 
 <span id="why-coolant-does-not-boil-at-100-c"></span>
