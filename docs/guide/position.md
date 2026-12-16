@@ -59,9 +59,19 @@ The widget below extends the clock-error example to three dimensions. With three
 
 <div class="widget" data-widget="gps-clock-3d"></div>
 
-There is no special clock satellite: all four measurements contribute to the calculation. Real receivers solve equations rather than drawing spheres.
+GPS receivers use algebra to calculate their position and clock error from the distances measured by the satellites.
 
-With three satellites, a receiver can still calculate a **2D fix** by assuming a known altitude. With fewer satellites it needs further information to calculate a position. If its position is already known, even one satellite can provide a timing reference (**time-only fix**).
+<details><summary>How receivers deal with fewer satellites</summary>
+
+With three satellites and an unknown clock error, there is no unique position. As the assumed clock error changes, the possible positions trace a curve through three-dimensional space, as demonstrated by the widget above.
+
+Instead of using a fourth satellite, the receiver can assume a known altitude, for example from its last reliable position. This limits the possible positions to where the curve intersects the surface at that altitude. The receiver can then calculate its latitude, longitude and clock error. This is called a **2D fix**. If the assumed altitude is wrong, the calculated latitude and longitude will also be affected.
+
+With only one or two satellites, the receiver needs additional information to estimate its position, which may come from other sensors.
+
+If the receiver already knows its position, even one satellite is enough to correct its clock. The receiver knows how far away the satellite is and can therefore calculate the expected signal travel time. This is called a **time-only fix**. In vehicles, GPS time can be used to set the dashboard clock, synchronise electronic systems and ensure that measurements from different sensors correspond to the same instant.
+
+</details>
 
 GPS is one of several **global navigation satellite systems (GNSS)**. Galileo, GLONASS and BeiDou are other examples. Many modern receivers use several systems to increase the number of satellites available.
 
