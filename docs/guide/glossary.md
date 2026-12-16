@@ -196,6 +196,11 @@ How hot a vehicle's brakes are. Braking heats them, and the air cools them.
 
 The hottest brake is sent as `brake_temp`, in degrees Celsius.
 
+### BSFC
+Brake-specific fuel consumption: the mass of fuel an engine consumes to produce a given amount of mechanical energy, usually expressed in grams per kilowatt-hour (g/kWh). For the same fuel, a lower BSFC means a more efficient engine.
+
+See [Measuring fuel consumption in agricultural work](fuel.md#measuring-fuel-consumption-in-agricultural-work).
+
 ## C
 
 ### CAN bus

@@ -547,7 +547,7 @@ Fuel consumption is commonly expressed in two different ways:
 - **L/h:** the amount of fuel consumed per hour. Particularly useful for agricultural and industrial vehicles, which may perform substantial work without travelling far.
 - **L/100 km:** the amount of fuel consumed to travel a given distance. Particularly useful for road vehicles.
 
-<details><summary>Measuring fuel consumption in agricultural work</summary>
+<details id="measuring-fuel-consumption-in-agricultural-work"><summary>Measuring fuel consumption in agricultural work</summary>
 
 A tractor operating at the same engine RPM may consume 5 L/h during light work and 20 L/h when ploughing heavy soil. Fuel consumption depends on the engine's load, not just its speed.
 
@@ -556,7 +556,13 @@ A tractor operating at the same engine RPM may consume 5 L/h during light work a
 | L/h | Fuel consumption under current operating conditions |
 | L/ha | Fuel consumed per hectare of land worked |
 | L/t | Fuel consumed per tonne of material harvested or handled |
-| g/kWh | Mass of fuel consumed per unit of mechanical energy produced by the engine (brake-specific fuel consumption, or BSFC) |
+| g/kWh | Engine fuel efficiency ([BSFC](glossary.md#bsfc)) |
+
+**Brake-specific fuel consumption (BSFC)** measures how much fuel an engine needs to produce mechanical energy at its output shaft. The word "brake" refers to the dynamometer used to measure the engine's output, not the vehicle's brakes.
+
+For example, a diesel engine operating at 200 g/kWh and producing 100 kW consumes 20 kg of fuel per hour.
+
+BSFC varies with engine speed and load. Manufacturers can represent these variations on a **BSFC map**, which shows the combinations of RPM and torque at which an engine operates most efficiently.
 
 A tractor consuming 20 L/h but ploughing three hectares per hour is more fuel-efficient at that task than one consuming 10 L/h but ploughing only one hectare per hour, assuming comparable soil conditions and ploughing depth.
 
