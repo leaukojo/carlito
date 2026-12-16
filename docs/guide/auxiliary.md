@@ -31,7 +31,7 @@ The engine does not turn at a constant speed, and the electrical demand changes 
 
 This is a feedback control loop, similar to the engine's [idle control](engine.md#idling): the controller measures the result and adjusts its input to bring that result towards a target.
 
-[ILLUSTRATION PLACEHOLDER] Alternator and voltage regulator: belt, rotating field winding, stationary coils, rectifier, battery and electrical loads; show regulator sensing voltage and varying field current.
+![The engine drives the alternator through a belt. The rotating electromagnet induces alternating current in the stationary stator windings. The rectifier supplies direct current to the battery and electrical consumers, while the voltage regulator senses the supply voltage and adjusts the rotor's field current through brushes and slip rings.](img/alternator-regulation.svg)
 
 The regulator cannot make the alternator deliver unlimited current. At low engine speeds, particularly at idle, its maximum output is usually lower than at higher speeds. If the lights, heaters and other equipment together need more current than it can supply, the battery provides the difference and gradually discharges, even though the engine is running.
 
