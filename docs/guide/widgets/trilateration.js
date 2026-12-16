@@ -60,7 +60,8 @@
         var upper=p[1]<sats[0][1],fits=Math.abs(dist(p,sats[2])-radii[2])<1e-6;
         if(step===3&&!fits){
           el('path',{d:'M'+(p[0]-5)+' '+(p[1]-5)+'l10 10m-10 0l10 -10',stroke:'var(--fig-muted)','stroke-width':2.2,'stroke-linecap':'round'},svg);
-          text(svg,p[0],p[1]-13,'Rejected',{'font-weight':600,fill:'var(--fig-muted)'});
+          el('line',{x1:p[0],y1:p[1]-8,x2:p[0],y2:p[1]-26,stroke:'var(--fig-muted)','stroke-width':1},svg);
+          text(svg,p[0],p[1]-32,'Rejected',{'font-weight':600,fill:'var(--fig-muted)','paint-order':'stroke',stroke:'var(--fig-fill)','stroke-width':4,'stroke-linejoin':'round'});
         }else{
           var final=step===3&&fits;
           el('circle',{cx:p[0],cy:p[1],r:final?6:5,fill:final?'var(--fig-ink)':'var(--fig-fill)',stroke:'var(--fig-ink)','stroke-width':1.6},svg);

@@ -37,7 +37,7 @@ Both examples assume a perfectly synchronised receiver clock. In practice, the c
 
 The satellites carry atomic clocks. A car's receiver uses a much cheaper quartz oscillator instead, so its clock is not perfectly synchronised with the satellites.
 
-Light travels about 300 metres in one microsecond (one millionth of a second). If the receiver's clock is one microsecond ahead of satellite time, every signal appears to have travelled 300 metres farther than it really has. The receiver's clock adds the **same error** to all the measured distances. These apparent distances are called **pseudoranges**.
+Light travels about 300 metres in one microsecond (one millionth of a second). Since the receiver uses the same clock for all satellites, a clock error affects every distance measurement by the same amount. For example, if its clock is one microsecond ahead, every satellite appears 300 metres farther away than it really is. These apparent distances are called **pseudoranges** (in navigation and radar, *range* refers to the distance between a sensor and an object).
 
 Now consider trilateration with an imperfect clock, still in two dimensions. If the clock is correct, the three distance circles meet at the receiver. If the clock is wrong, the circles may still cross in pairs, but not at a common point. Suppose the computer guesses that the clock is ahead by a certain amount. It subtracts the corresponding distance from all three radii. If the circles still disagree, the guess is wrong. When the correct amount has been subtracted, the three circles meet and reveal both the receiver's position and its clock error.
 
