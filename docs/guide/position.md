@@ -13,13 +13,30 @@
 
 A navigation system needs to know where the vehicle is on a map. A speedometer needs to know how fast it is moving. A stability control system needs to know how quickly the vehicle is turning. These are different measurements, and no single sensor is ideal for all of them.
 
-## Where it is: GPS
+<span id="where-it-is-gps"></span>
 
-GPS is an American satellite navigation system. Galileo, GLONASS and BeiDou are other examples of global navigation satellite systems (GNSS). Modern receivers often use several of these systems together, increasing the number of satellites available.
+## Where it is: satellite navigation (GNSS)
 
-A satellite navigation receiver determines its position by listening to satellites whose positions are known. It does not need to transmit anything back to them.
+The American Global Positioning System ([GPS](glossary.md#gps)) is so widely known that its name is often used for satellite navigation in general. However, GPS is only one of four independent **global navigation satellite systems (GNSS)**.
 
-The satellites of the Global Positioning System ([GPS](glossary.md#gps)) orbit about 20,200 km above the Earth. Each carries precise clocks and broadcasts radio signals containing timing information and data from which the receiver calculates the satellite's position. The signals travel at the speed of light. If the receiver knows when a signal was sent and when it arrived, it can calculate how far the signal travelled.
+| System | Operated by | Satellite orbits |
+|---|---|---|
+| GPS | United States | About 20,200 km above the Earth. |
+| GLONASS | Russia | About 19,100 km, with orbits inclined more steeply to the equator than GPS. |
+| Galileo | European Union | About 23,200 km. |
+| BeiDou | China | A mixture of medium-altitude orbits and higher orbits, including satellites that remain above the same region of the Earth. |
+
+Each system provides positioning worldwide and has its own satellites, ground stations and radio signals. Independent systems allow countries to provide navigation services without relying on another country's satellites. Japan's QZSS and India's NavIC provide regional services rather than worldwide coverage.
+
+A modern **multi-constellation GNSS receiver** can use signals from several systems at once. In a street surrounded by tall buildings, for example, it may have access to more satellites in the visible part of the sky than a GPS-only receiver. This can improve positioning availability and accuracy.
+
+<span class="sources">[United Nations: global and regional navigation systems](https://www.unoosa.org/oosa/en/ourwork/psa/schedule/2024/united-nations-workshop-on-gnss-and-related-space-technologies-in-support-of-urban-sustainability-challenges.html) · [ESA: GPS orbits](https://gssc.esa.int/navipedia/index.php/GPS_Space_Segment) · [ESA: GLONASS orbits](https://gssc.esa.int/navipedia/index.php/GLONASS_Space_Segment) · [ESA: Galileo orbits](https://gssc.esa.int/navipedia/index.php/Galileo_Space_Segment) · [BeiDou: system architecture](https://en.beidou.gov.cn/SYSTEMS/System/)</span>
+
+### How satellite navigation works
+
+The four global systems use the same basic positioning principle. A GNSS receiver determines its position by listening to satellites. It does not need to transmit anything back to them.
+
+Each satellite carries precise clocks and broadcasts radio signals containing timing information and data from which the receiver calculates the satellite's position. The signals travel at the speed of light. If the receiver knows when a signal was sent and when it arrived, it can estimate how far the signal travelled.
 
 For now, assume that the receiver's clock is perfectly synchronised with the satellite clocks, and consider the problem in two dimensions.
 
@@ -35,11 +52,11 @@ In three dimensions, one measured distance gives a sphere of possible positions.
 
 ### Correcting the receiver's clock
 
-The satellites carry atomic clocks. A car's receiver uses a much cheaper quartz oscillator instead, so its clock is not perfectly synchronised with the satellites.
+The satellites carry atomic clocks. A car's GNSS receiver uses a much cheaper quartz oscillator instead, so its clock is not perfectly synchronised with the satellites. To understand how it corrects this error, consider signals from a single constellation, such as GPS.
 
 Light travels about 300 metres in one microsecond (one millionth of a second). Since the receiver uses the same clock for all satellites, a clock error affects every distance measurement by the same amount. For example, if its clock is one microsecond ahead, every satellite appears 300 metres farther away than it really is. These apparent distances are called **pseudoranges** (in navigation and radar, *range* refers to the distance between a sensor and an object).
 
-What happens if a GPS receiver uses only three satellites and ignores its clock error? It may calculate a position that agrees with all three measured distances, even though that position is incorrect.
+A receiver that uses only three satellites and ignores its clock error may calculate a position that agrees with all three measured distances, even though that position is incorrect.
 
 The widget below illustrates this problem using two satellites in two dimensions (equivalent to three satellites in three dimensions). The two circles can still intersect even when the clock is wrong. Adding another satellite exposes the error: there is no single point where all three circles meet.
 
@@ -49,13 +66,15 @@ Since the same clock error affects all three distance measurements, the receiver
 
 #### From three spheres to four
 
-In two dimensions, the receiver must calculate three unknowns: two position coordinates and the clock error. In three dimensions, there are four unknowns: latitude, longitude, altitude and the clock error. This is why a GPS receiver normally needs at least four satellites.
+In two dimensions, the receiver must calculate three unknowns: two position coordinates and the clock error. In three dimensions, there are four unknowns: latitude, longitude, altitude and the clock error. This is why a GNSS receiver using a single constellation normally needs at least four satellites.
 
 The widget below demonstrates the same clock correction principle in three dimensions.
 
 <div class="widget" data-widget="gps-clock-3d"></div>
 
-GPS receivers use algebra to calculate their position and clock error from the timing information received from the satellites.
+GNSS receivers use algebra to calculate their position and clock error from the timing information received from the satellites.
+
+Each constellation has its own reference clock. When combining signals from different constellations, the receiver must also account for differences between their time references. If these differences are not already known, they introduce additional unknowns, which require additional satellite measurements.
 
 <details><summary>How receivers deal with fewer satellites</summary>
 
@@ -75,11 +94,11 @@ Knowing the altitude does not necessarily leave a single possible position. If s
 
 With only one or two satellites, the receiver needs additional information to estimate its position, which may come from other sensors.
 
-If the receiver already knows its position, even one satellite is enough to correct its clock. The receiver knows how far away the satellite is and can therefore calculate the expected signal travel time. This is called a **time-only fix**. In vehicles, GPS time can be used to set the dashboard clock, synchronise electronic systems and ensure that measurements from different sensors correspond to the same instant.
+If the receiver already knows its position, even one satellite is enough to correct its clock. The receiver knows how far away the satellite is and can therefore calculate the expected signal travel time. This is called a **time-only fix**. In vehicles, accurate time obtained from GNSS can be used to set the dashboard clock, synchronise electronic systems and ensure that measurements from different sensors correspond to the same instant.
 
 </details>
 
-<span class="sources">[ESA: an intuitive approach to GNSS positioning](https://gssc.esa.int/navipedia/index.php/An_intuitive_approach_to_the_GNSS_positioning) · [ESA: code-based positioning](https://gssc.esa.int/navipedia/index.php/Code_Based_Positioning_%28SPS%29) · [ESA: clock modelling](https://gssc.esa.int/navipedia/index.php/Clock_Modelling) · [ESA: receiver operations and 2D/3D positioning](https://gssc.esa.int/navipedia/index.php/Receiver_Operations)</span>
+<span class="sources">[ESA: an intuitive approach to GNSS positioning](https://gssc.esa.int/navipedia/index.php/An_intuitive_approach_to_the_GNSS_positioning) · [ESA: code-based positioning](https://gssc.esa.int/navipedia/index.php/Code_Based_Positioning_%28SPS%29) · [ESA: clock modelling](https://gssc.esa.int/navipedia/index.php/Clock_Modelling) · [ESA: GNSS time references](https://gssc.esa.int/navipedia/index.php/Time_References_in_GNSS) · [IEICE: multi-GNSS positioning](https://globals.ieice.org/en_transactions/communications/10.23919/transcom.2024EBI0001/_f) · [ESA: receiver operations and 2D/3D positioning](https://gssc.esa.int/navipedia/index.php/Receiver_Operations)</span>
 
 ### Satellite geometry and positioning accuracy
 
@@ -91,9 +110,9 @@ Even after correcting the receiver's clock, the calculated distances to the sate
 - **Satellite clocks:** even atomic clocks have small errors that cannot be corrected perfectly.
 - **Satellite positions:** the receiver calculates the satellites' positions from orbital information broadcast by them. This information also contains small errors.
 
-<details><summary>How GPS measures signal travel time</summary>
+<details><summary>How GNSS measures signal travel time</summary>
 
-GPS satellites transmit continuously, so the receiver cannot simply start a stopwatch when a signal is sent and stop it when the signal arrives. Each satellite transmits its own repeating digital pattern, called a ranging code. The receiver generates a copy of this pattern and shifts it in time until it matches the received signal. Comparing the two patterns in this way is called **correlation**.
+Navigation satellites transmit their ranging signals continuously, so the receiver cannot simply start a stopwatch when a signal is sent and stop it when the signal arrives. The ranging signals contain repeating digital patterns called ranging codes, which the receiver knows in advance. The receiver generates a copy of this pattern and shifts it in time until it matches the received signal. Comparing the two patterns in this way is called **correlation**.
 
 The time shift, together with the timing information broadcast by the satellite, allows the receiver to estimate how long the signal took to arrive. Electronic noise makes the match less precise, but the receiver can improve its estimate by comparing many parts of the pattern. It can even estimate the timing to a fraction of the interval between digital samples.
 
@@ -119,7 +138,9 @@ A vehicle in a narrow canyon or a street surrounded by tall buildings may still 
 
 A position on Earth is commonly expressed using two angles: latitude (north or south of the equator) and longitude (east or west of the prime meridian through Greenwich, London).
 
-GPS uses a geographical reference system called **WGS 84**, which models the Earth as an ellipsoid rather than a perfect sphere. Its equatorial radius is about 6,378 km, while its polar radius is about 6,357 km. The widget below uses a sphere for simplicity.
+GPS uses a geographical reference system called **WGS 84**. GLONASS, Galileo and BeiDou have their own closely aligned reference systems. A multi-constellation receiver can convert their coordinates into a common reference system, commonly WGS 84.
+
+WGS 84 models the Earth as an ellipsoid rather than a perfect sphere. Its equatorial radius is about 6,378 km, while its polar radius is about 6,357 km. The widget below uses a sphere for simplicity.
 
 The same coordinates can be expressed in decimal degrees or in degrees, minutes and seconds: one degree contains 60 minutes, and one minute contains 60 seconds. A map projection converts the curved surface of the Earth to a flat map. The simple projection below uses longitude as its horizontal coordinate and latitude as its vertical coordinate.
 
@@ -134,9 +155,9 @@ Because the Earth is slightly flattened, there are two ways to define latitude:
 
 ![Cross-section of the reference ellipsoid, showing the angle of the line from the Earth's centre and the angle of the perpendicular to the surface at the same point. Flattening is exaggerated.](img/geodetic-latitude.svg)
 
-For a point on the WGS 84 ellipsoid, the two angles can differ by up to approximately 0.19°. GPS coordinates use geodetic latitude. Longitude is unaffected by this distinction.
+For a point on the WGS 84 ellipsoid, the two angles can differ by up to approximately 0.19°. GNSS position coordinates expressed in latitude and longitude normally use geodetic latitude. Longitude is unaffected by this distinction.
 
-<span class="sources">[NGA: WGS 84](https://earth-info.nga.mil/?action=wgs84&amp;dir=wgs84) · [ESA: Cartesian and ellipsoidal coordinates](https://gssc.esa.int/navipedia/index.php/Cartesian_and_ellipsoidal_coordinates)</span>
+<span class="sources">[NGA: WGS 84](https://earth-info.nga.mil/?action=wgs84&amp;dir=wgs84) · [ESA: GNSS reference frames](https://gssc.esa.int/navipedia/index.php/Reference_Frames_in_GNSS) · [ESA: Cartesian and ellipsoidal coordinates](https://gssc.esa.int/navipedia/index.php/Cartesian_and_ellipsoidal_coordinates)</span>
 
 </details>
 
