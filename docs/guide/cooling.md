@@ -61,15 +61,17 @@ When the engine is cold, the **thermostat** restricts the flow of coolant to the
 
 As the coolant warms, the thermostat gradually opens the route to the radiator. More heat can escape. If the coolant cools again, the valve moves towards its closed position.
 
-A common thermostat achieves this without a computer or an electric motor. It contains a sealed capsule of wax. As the wax melts, it expands and pushes a piston, opening the valve against a spring. When the wax cools and contracts, the spring closes the valve again. Some modern engines use electronically controlled valves or electrically heated thermostats to adjust their operating temperature.
+A common thermostat achieves this without a computer or an electric motor. It contains a sealed capsule of wax. Wax expands considerably when it changes from a solid to a liquid, and contracts again when it solidifies. Different wax formulations melt at different temperatures, allowing engineers to select the temperature at which the thermostat begins to open.
+
+As the wax expands, it pushes a piston, opening the valve against a spring. When the wax cools and contracts, the spring closes the valve again. Some modern engines use electronically controlled valves or electrically heated thermostats to adjust their operating temperature.
 
 ![A simplified double-valve wax thermostat in two positions. When cold, the main valve closes the radiator path and leaves the bypass open. As the wax expands, the capsule moves against the spring, opening the main valve and closing the bypass.](img/wax-thermostat.svg)
 
 ### The fan
 
-The thermostat controls the flow of coolant through the radiator. The fan controls the flow of air through it.
+The radiator needs a continuous flow of air to carry heat away from the coolant. At motorway speeds, the vehicle's movement usually provides sufficient airflow. A cooling fan provides additional airflow when travelling slowly or standing still, but it may also be needed at motorway speeds, for example when a heavily loaded truck climbs a long hill or when the outside temperature is particularly high.
 
-When a car travels along a motorway, its movement often provides enough airflow without the fan. When it stops at a traffic light, the fan can draw air through the radiator instead. Passenger cars commonly use electric fans, while trucks and tractors often use large engine-driven fans with controllable couplings.
+Passenger cars commonly use electric fans, while trucks and tractors often use large engine-driven fans with controllable couplings.
 
 The amount of heat an engine produces depends on its load, but the airflow created by the vehicle's movement depends largely on its speed. These two things do not always increase together.
 
@@ -93,11 +95,11 @@ Heat can also enter the cooling system from equipment other than the engine. A t
 
 Water is effective at carrying heat, but it freezes at 0 °C and boils at 100 °C at ordinary atmospheric pressure. Neither is desirable inside an engine. Freezing water expands and can break metal components. Boiling can create pockets of vapour that separate liquid coolant from hot metal, making cooling less effective.
 
-Engine coolant usually consists of water mixed with **antifreeze**, which lowers its freezing temperature and raises its boiling temperature. Additives also protect the metal parts of the cooling system against corrosion.
+Engine coolant usually consists of water mixed with **antifreeze**, which lowers its freezing temperature and raises its boiling temperature. Coolant also contains corrosion inhibitors, which protect metal surfaces by forming thin protective layers or controlling the acidity of the liquid. These additives gradually lose their effectiveness, which is one reason coolant needs periodic replacement.
 
 The system raises the boiling temperature further by operating under pressure. Just as water can reach a higher temperature in a pressure cooker before boiling, coolant can remain liquid above 100 °C in a sealed cooling system. A pressure cap limits the pressure, while an expansion tank provides space for the coolant to expand as it warms.
 
-For example, a typical mixture containing equal amounts of water and ethylene glycol can protect against freezing down to about −37 °C and boil at about 129 °C when held at roughly 1 bar above atmospheric pressure. These are fluid limits, not normal engine operating temperatures.
+A 50/50 mixture of water and ethylene glycol freezes at about −37 °C and boils at about 108 °C at atmospheric pressure. Pressurising it to 1 bar above atmospheric pressure raises its boiling point to around 129 °C.
 
 If the system loses pressure, the same coolant can boil at a lower temperature. This is also why removing the cap of a hot cooling system can cause coolant to boil suddenly and escape.
 
@@ -107,15 +109,21 @@ If the system loses pressure, the same coolant can boil at a lower temperature. 
 
 ## Extreme temperatures
 
+Even ordinary passenger cars sold in Western Europe are designed for a wide range of climates. Manufacturers test vehicles at temperatures as low as −30 °C and as high as +50 °C, although these test temperatures are not necessarily guaranteed operating limits.
+
 As explained in [Heat transfer](mechanical-basics.md#heat-transfer), the greater the temperature difference, the faster heat can be transferred under otherwise identical conditions.
 
 With coolant at 90 °C, the temperature difference is 70 °C on a 20 °C day but only 40 °C on a 50 °C day. The radiator can still cool the engine in a desert, but it has less cooling capacity under otherwise identical conditions.
 
 Once the thermostat is fully open and the fan is running at maximum speed, the system has little remaining capacity to increase cooling. If heat enters the coolant faster than the radiator can remove it, the engine temperature continues to rise. Oil becomes thinner, metal parts can distort, and the gasket sealing the cylinder head to the block can fail. Some modern engines limit their power to reduce heat production before serious damage occurs.
 
-Cold weather presents a different problem. A running engine produces its own heat, and the thermostat can restrict radiator flow to retain it. But a vehicle parked overnight eventually approaches the outside temperature. In parts of Siberia, temperatures below −60 °C have been recorded, cold enough to exceed the protection offered by ordinary coolant mixtures. Ice or slush can obstruct coolant circulation, and expanding ice can crack the engine block or radiator. Older vehicles filled with plain water were particularly vulnerable.
+Cold weather presents a different problem. A running engine produces its own heat, and the thermostat can restrict radiator flow to retain it. But a vehicle parked overnight eventually approaches the outside temperature. In parts of Siberia, temperatures below −60 °C have been recorded, cold enough to exceed the protection offered by ordinary coolant mixtures. If the coolant begins to freeze, ice crystals can block narrow passages, preventing coolant circulation and causing the engine to overheat even in extremely cold weather. Expanding ice can also crack the engine block or radiator. Older vehicles filled with plain water were particularly vulnerable.
 
-Vehicles used in very cold regions may have coolant and lubricants selected for those temperatures, as well as a block heater or coolant heater that warms the engine before starting. This also reduces the work required from the starter motor.
+Vehicles used in cold regions may have coolant and lubricants selected for lower temperatures. In countries such as Canada, Sweden and Finland, vehicles can also be equipped with an **engine preheater**, which warms the engine block or coolant before starting.
+
+Some engine preheaters are powered by electricity from an external socket while the vehicle is parked. Others are self-contained units, typically installed under the bonnet, that burn a small amount of fuel to heat the coolant without starting the engine.
+
+Preheating makes starting easier, reduces cold-start wear and allows cabin heating to become available sooner. Although not normally essential, it can make the difference between a successful and unsuccessful start in exceptionally cold weather.
 
 <span class="sources">[WMO: Asian cold-temperature record](https://wmo.int/asu-map?map=Temp_014) · [WMO: high-temperature records](https://wmo.int/media/news/wmo-verifies-3rd-and-4th-hottest-temperature-recorded-earth) · [MAHLE: cooling-system maintenance](https://workshop-heroes.mahle.com/en/article/maintenance-cooling-circuit)</span>
 
