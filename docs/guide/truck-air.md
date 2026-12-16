@@ -1,5 +1,3 @@
-[AI-GENERATED CONTENT AWAITING HUMAN REVIEW]
-
 # Compressed-air supply
 
 <p class="lead">This page explains how trucks produce, store and distribute compressed air.</p>
@@ -12,9 +10,7 @@
 
 ## What compressed air is used for
 
-Just as a vehicle can use electricity to power electrical equipment and pressurised oil to operate [hydraulic equipment](mechanical-basics.md#hydraulics), it can use compressed air to operate mechanical devices. This is called **pneumatics**.
-
-A truck carries its own air compressor and several tanks of compressed air, allowing equipment to operate without being directly connected to the engine.
+Just as a vehicle can use electricity to power electrical equipment and pressurised oil to operate [hydraulic equipment](mechanical-basics.md#hydraulics), it can use compressed air to operate mechanical devices. This is called **pneumatics**. A truck carries its own air compressor and several tanks of compressed air, allowing equipment to operate without being directly connected to the engine.
 
 Depending on the truck, compressed air can be used for:
 
@@ -40,17 +36,13 @@ The compressed air passes through an **air dryer** before entering the storage t
 
 ![The engine drives the compressor, which supplies air through the dryer to the reservoirs and pneumatic equipment.](img/truck-air-overview.svg "The compressed-air supply system.")
 
-Truck air systems commonly operate at pressures of around 8–12 bar above atmospheric pressure, depending on their design.
-
-The reservoirs allow the equipment to continue operating temporarily even when the compressor is not supplying air.
+Truck air systems commonly operate at pressures of around 8–12 bar above atmospheric pressure, depending on their design. The reservoirs allow the equipment to continue operating temporarily even when the compressor is not supplying air.
 
 [PHOTO PLACEHOLDER] Air reservoirs mounted on a truck chassis.
 
 ### Regulating the pressure
 
-Once the reservoirs are filled, there is no need to continue compressing air. Doing so would consume engine power unnecessarily and increase the pressure beyond what the system needs.
-
-A **governor** controls the compressor according to the pressure in the reservoirs. For example, it may stop compression at 12 bar (the **cut-out pressure**) and resume compression when the pressure falls to 10 bar (the **cut-in pressure**).
+Once the reservoirs are filled, there is no need to continue compressing air. Doing so would consume engine power unnecessarily and increase the pressure beyond what the system needs. A **governor** controls the compressor according to the pressure in the reservoirs. For example, it may stop compression at 12 bar (the **cut-out pressure**) and resume compression when the pressure falls to 10 bar (the **cut-in pressure**).
 
 Many truck compressors are piston compressors driven directly by the engine's gears. Rather than mechanically disconnecting the compressor, the governor can hold its inlet valves open. The pistons continue moving, but air moves back and forth without being compressed to high pressure. This is called **unloading** and requires considerably less engine power.
 
@@ -58,15 +50,11 @@ Many truck compressors are piston compressors driven directly by the engine's ge
 
 The air dryer contains a material called a **desiccant**, which captures moisture from the compressed air. However, the desiccant can only retain a limited amount of moisture before it becomes saturated.
 
-When the reservoirs reach the cut-out pressure, the governor unloads the compressor and simultaneously opens a valve in the air dryer called the **purge valve**.
-
-A small quantity of previously dried compressed air, stored specifically for this purpose, then flows backwards through the desiccant. As its pressure decreases, the dry air can take up moisture from the desiccant and carry it out into the atmosphere, restoring the dryer's effectiveness.
+When the reservoirs reach the cut-out pressure, the governor unloads the compressor and simultaneously opens a valve in the air dryer called the **purge valve**. A small quantity of previously dried compressed air, stored specifically for this purpose, then flows backwards through the desiccant. As its pressure decreases, the dry air can take up moisture from the desiccant and carry it out into the atmosphere, restoring the dryer's effectiveness.
 
 This process is called **purging**. The initial burst of escaping air also expels accumulated liquid water and oil from the dryer, producing the characteristic hiss often heard near trucks. Non-return valves prevent the main reservoirs from emptying.
 
-When the pressure reaches the cut-in threshold, the purge valve closes and the compressor resumes supplying air through the dryer.
-
-This entire cycle is automatic and depends on reservoir pressure, regardless of whether the truck is moving or stationary.
+When the pressure reaches the cut-in threshold, the purge valve closes and the compressor resumes supplying air through the dryer. This entire cycle is automatic and depends on reservoir pressure, regardless of whether the truck is moving or stationary.
 
 ![Charging and purging compared. During charging, the compressor supplies air through the dryer to the reservoirs. During purging, the compressor is unloaded and a dedicated purge volume supplies reverse airflow through the desiccant, while the main reservoir remains isolated.](img/truck-air-purge.svg "Charging and purging in a simplified dryer with a dedicated purge volume.")
 
@@ -76,9 +64,7 @@ This entire cycle is automatic and depends on reservoir pressure, regardless of 
 
 ## Managing the air supply
 
-To prevent a single air leak from disabling all the service brakes, trucks generally have two separate braking circuits, each with its own reservoir.
-
-In a common arrangement, the **primary circuit** supplies the rear axle brakes, while the **secondary circuit** supplies the front axle brakes. Both are controlled by the same brake pedal. If one circuit loses pressure, protective valves preserve the air in the other, allowing some braking capability to remain.
+To prevent a single air leak from disabling all the service brakes, trucks generally have two separate braking circuits, each with its own reservoir. In a common arrangement, the **primary circuit** supplies the rear axle brakes, while the **secondary circuit** supplies the front axle brakes. Both are controlled by the same brake pedal. If one circuit loses pressure, protective valves preserve the air in the other, allowing some braking capability to remain.
 
 ![Two separate reservoirs feed independent sections of the same foot brake valve, supplying the rear and front axle brakes. Each reservoir has a pressure gauge.](img/truck-air-circuits.svg "Typical front/rear split. Control and relay valves simplified.")
 
@@ -88,9 +74,7 @@ This explains why a truck's dashboard often features **two air pressure gauges**
 
 After starting a truck whose reservoirs have lost pressure, the driver must wait for the compressor to rebuild a sufficient air supply before releasing the parking brake and moving off.
 
-Repeated brake applications consume stored air. If the compressor cannot replace it quickly enough, the reservoir pressure falls.
-
-See [Air and spring brakes](brakes.md#air-and-spring-brakes) for what happens when insufficient air pressure is available, and [Towing](towing.md#how-the-pedal-reaches-the-trailer) for how air is supplied to the trailer.
+Repeated brake applications consume stored air. If the compressor cannot replace it quickly enough, the reservoir pressure falls. See [Air and spring brakes](brakes.md#air-and-spring-brakes) for what happens when insufficient air pressure is available, and [Towing](towing.md#how-the-pedal-reaches-the-trailer) for how air is supplied to the trailer.
 
 <span class="sources">[Ontario air brake handbook: service brake subsystem](https://www.ontario.ca/document/official-air-brake-handbook/service-brake-subsystem)</span>
 
