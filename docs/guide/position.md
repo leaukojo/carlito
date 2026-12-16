@@ -23,7 +23,7 @@ For now, assume that the receiver's clock is perfectly synchronised with the sat
 
 One distance measurement tells the receiver that it is somewhere on a sphere surrounding the satellite. A second measurement restricts its possible positions to the circle where two spheres intersect. A third generally leaves two possible points in three-dimensional space. For a receiver near the Earth's surface, one of those points can usually be ruled out.
 
-![Three satellites and three circles representing the possible receiver positions at the measured distances. All three circles meet at the receiver in this simplified two-dimensional view.](img/gps-circles.svg)
+<div class="widget" data-widget="trilateration"></div>
 
 The principle of finding a position from distances to known points is called **trilateration**.
 
