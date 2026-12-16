@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260" role="img" aria-labelledby="dm-title dm-desc">
+<title id="dm-title">Cooling and reheating air for windscreen demisting</title>
+<desc id="dm-desc">Moist air passes through a cold evaporator, where water condenses and drains away. The dehumidified air then passes through the heater core and reaches the windscreen warm and dry.</desc>
+<style>
+.dm{--ink:var(--fig-ink,#1c1c1f);--bg:var(--fig-fill,#f3f1ec);--muted:var(--fig-muted,#60636a);--cold:#2479b0;--warm:#b55a19;--metal:var(--fig-grid,#e3e0d8)}
+@media(prefers-color-scheme:dark){.dm{--ink:var(--fig-ink,#e9e7e2);--bg:var(--fig-fill,#22242a);--muted:var(--fig-muted,#afb1ba);--cold:#79bff1;--warm:#f3a36b;--metal:var(--fig-grid,#30323a)}}
+.dm text{font:15px system-ui,sans-serif;text-anchor:middle;fill:var(--ink)}.dm .label{font-weight:600;font-size:17px}.dm .small{font-size:13px}.dm .cold{fill:var(--cold)}.dm .warm{fill:var(--warm)}.dm .arrow{stroke-width:3;fill:none;stroke-linecap:butt;stroke-linejoin:round}
+</style>
+<g class="dm">
+<rect width="720" height="260" rx="12" fill="var(--bg)"/>
+<!-- Evaporator and heater core -->
+<text x="178" y="31" class="label">Evaporator</text>
+<text x="178" y="49" class="small cold">Cooling mode</text>
+<rect x="143" y="69" width="70" height="104" rx="6" fill="var(--cold)" fill-opacity=".10" stroke="var(--cold)" stroke-width="1.7"/>
+<text x="414" y="31" class="label">Heater core</text>
+<rect x="379" y="69" width="70" height="104" rx="6" fill="var(--warm)" fill-opacity=".10" stroke="var(--warm)" stroke-width="1.7"/>
+<path d="M150 77V165" stroke="var(--cold)" stroke-width="2"/><path d="M386 77V165" stroke="var(--warm)" stroke-width="2"/><path d="M157 77V165" stroke="var(--cold)" stroke-width="2"/><path d="M393 77V165" stroke="var(--warm)" stroke-width="2"/><path d="M164 77V165" stroke="var(--cold)" stroke-width="2"/><path d="M400 77V165" stroke="var(--warm)" stroke-width="2"/><path d="M171 77V165" stroke="var(--cold)" stroke-width="2"/><path d="M407 77V165" stroke="var(--warm)" stroke-width="2"/><path d="M178 77V165" stroke="var(--cold)" stroke-width="2"/><path d="M414 77V165" stroke="var(--warm)" stroke-width="2"/><path d="M185 77V165" stroke="var(--cold)" stroke-width="2"/><path d="M421 77V165" stroke="var(--warm)" stroke-width="2"/><path d="M192 77V165" stroke="var(--cold)" stroke-width="2"/><path d="M428 77V165" stroke="var(--warm)" stroke-width="2"/><path d="M199 77V165" stroke="var(--cold)" stroke-width="2"/><path d="M435 77V165" stroke="var(--warm)" stroke-width="2"/><path d="M206 77V165" stroke="var(--cold)" stroke-width="2"/><path d="M442 77V165" stroke="var(--warm)" stroke-width="2"/>
+<!-- Flow paths -->
+<text x="77" y="96">Moist air</text>
+<path class="arrow" d="M24 121H126" stroke="var(--muted)"/><path d="M126 115L140 121L126 127Z" fill="var(--muted)"/>
+<text x="296" y="96" class="cold">Cold, dry air</text>
+<path class="arrow" d="M219 121H362" stroke="var(--cold)"/><path d="M362 115L376 121L362 127Z" fill="var(--cold)"/>
+<text x="527" y="96" class="warm">Warm, dry air</text>
+<path class="arrow" d="M455 121H546Q569 121 581 99L600 67" stroke="var(--warm)"/>
+<path d="M595 64L607 55L605 70Z" fill="var(--warm)"/>
+<!-- Windscreen, shown in profile -->
+<path d="M641 42L577 160" stroke="var(--cold)" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+<path d="M641 42L577 160" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M575 163H692" stroke="var(--muted)" stroke-width="4" stroke-linecap="round"/>
+<text x="656" y="194" class="label">Windscreen</text>
+<!-- Condensate -->
+<g fill="var(--cold)"><path d="M157 182Q145 198 157 201Q169 198 157 182Z"/><path d="M179 190Q167 206 179 209Q191 206 179 190Z"/><path d="M200 178Q188 194 200 197Q212 194 200 178Z"/></g>
+<text x="178" y="237" class="cold">Water drains out</text>
+</g></svg>
