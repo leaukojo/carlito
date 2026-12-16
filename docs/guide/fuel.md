@@ -86,7 +86,7 @@ An engine supplied entirely with the wrong fuel will generally fail to start or 
 
 ### Petrol grades and octane
 
-There are also variations within each fuel type, because different engines place different demands on their fuel.
+There are also variations within each fuel type, because different engines place different demands on their fuel. You may have heard the term “high-octane” in connection with sports cars, racing or even action films. Its meaning comes from the properties of petrol and their influence on engine performance.
 
 Compressing the air–fuel mixture more before burning it can improve an engine's efficiency, allowing it to produce the same power while burning less fuel. However, increasing compression also increases the risk of [knock](engine.md#knock).
 
@@ -96,6 +96,8 @@ The **octane rating** measures petrol's resistance to knock. Higher-octane petro
 - They can increase turbocharger boost, allowing more air and fuel into the cylinders to produce more power without increasing the engine's size.
 
 Higher-octane petrol does not necessarily contain more energy. Nor does filling an ordinary car with premium petrol automatically make it more powerful or economical: the engine must be designed to take advantage of it.
+
+High-octane petrol is commonly associated with high-performance and racing cars, but what counts as premium petrol varies around the world. Even a small city car such as the Fiat 500 requires premium petrol in Japan.
 
 <span class="sources">[US Department of Energy: selecting the right octane fuel](https://www.fueleconomy.gov/feg/octane.shtml)</span>
 
@@ -113,7 +115,7 @@ There are also genuine differences in fuel grades. European 95 RON is roughly eq
 
 In Japan, regular petrol is labelled レギュラー (regular), premium petrol ハイオク (high octane) and diesel 軽油. The corresponding nozzle colours are red, yellow and green. Japanese regular petrol typically has a lower octane rating than European regular petrol, while Japanese premium is often around 100 RON. This is a difference in knock resistance, not a general measure of fuel quality.
 
-An engine designed for European regular petrol may therefore require premium petrol in Japan. This is not limited to sports cars: ordinary small cars such as the Fiat 500 and Volkswagen Polo specify premium petrol in their Japanese versions. Manufacturers selling cars internationally can design their engines for lower-octane fuel, adapt the engine or its control software for a particular market, or retain the original engine and specify a suitable local fuel grade.
+This explains why ordinary European small cars such as the Fiat 500 and Volkswagen Polo specify premium petrol in their Japanese versions: an engine designed for European regular petrol may require a higher local fuel grade in Japan. Manufacturers selling cars internationally can design their engines for lower-octane fuel, adapt the engine or its control software for a particular market, or retain the original engine and specify a suitable local fuel grade.
 
 A higher minimum octane standard gives engineers more freedom to design fuel-efficient engines with higher compression ratios. The words regular and premium are local commercial designations, not universal engineering specifications.
 
