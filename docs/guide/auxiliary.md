@@ -58,7 +58,7 @@ These are illustrative values, not universal fault thresholds. Battery chemistry
 
 A conventional regulator aims to maintain a suitable charging voltage. Some modern vehicles also monitor the battery's temperature and estimated state of charge, and a computer decides what charging voltage to request.
 
-For example, the system may reduce alternator output during acceleration, then increase it while the driver slows down with the engine still connected to the wheels. This shifts some of the work of generating electricity to a time when the vehicle's motion can help turn the alternator. It is a modest form of energy recovery, not the high-power [regenerative braking](electric-and-hybrid.md#regenerative-braking) of an electric vehicle.
+For example, the system may reduce alternator output during acceleration, then increase it while the driver slows down with the engine still connected to the wheels. This shifts some of the work of generating electricity to a time when the vehicle's motion can help turn the alternator. It is a modest form of energy recovery, not the high-power [regenerative braking](electric-and-hybrid.md#getting-energy-back-when-slowing-down) of an electric vehicle.
 
 </details>
 
@@ -93,7 +93,7 @@ A passenger-car alternator rated at 150 A can deliver about 2.1 kW at 14 V when 
 
 When electrical demand increases, more current flows through the alternator's coils. The resulting magnetic forces oppose the rotor's motion, so the engine must exert more torque to keep it turning. At idle, the engine controller may need to increase fuel delivery to maintain the same speed. Switching on a powerful electrical consumer can therefore increase engine load even when the vehicle is stationary.
 
-The same principle works on a much larger scale when an electric vehicle's wheels turn its motor as a generator during [regenerative braking](electric-and-hybrid.md#regenerative-braking).
+The same principle works on a much larger scale when an electric vehicle's wheels turn its motor as a generator during [regenerative braking](electric-and-hybrid.md#getting-energy-back-when-slowing-down).
 
 ### 12 V and 24 V systems
 
@@ -119,7 +119,7 @@ The auxiliary battery can also power the computers and switches that connect the
 
 See [Electric and hybrid vehicles](electric-and-hybrid.md).
 
-<span class="sources">[US Department of Energy: components of an electric vehicle](https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work.html)</span>
+<span class="sources">[US Department of Energy: components of an electric vehicle](https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work)</span>
 
 </details>
 
