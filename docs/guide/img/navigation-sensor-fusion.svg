@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 314" width="480" height="314"><title>Navigation sensor fusion</title><style>
+.t{font:600 15px system-ui,sans-serif;fill:var(--fig-ink,#202124)}.s{font:13px system-ui,sans-serif;fill:var(--fig-muted,#60636a)}.b{stroke:var(--fig-ink,#202124);stroke-width:1.5;fill:var(--fig-fill,#f1eee7)}.line{fill:none;stroke:var(--fig-muted,#60636a);stroke-width:1.6;stroke-linejoin:round}.blue{stroke:var(--fig-blue,#2463a8);fill:none;stroke-width:2}.green{stroke:var(--fig-green,#347a42);fill:none;stroke-width:2}.orange{stroke:var(--fig-orange,#c45a12);fill:none;stroke-width:2}
+@media(prefers-color-scheme:dark){.t{fill:var(--fig-ink,#eee)}.s{fill:var(--fig-muted,#b9bac1)}.b{stroke:var(--fig-ink,#eee);fill:var(--fig-fill,#30323a)}.line{stroke:var(--fig-muted,#b9bac1)}.blue{stroke:var(--fig-blue,#82b5ff)}.green{stroke:var(--fig-green,#82c98b)}.orange{stroke:var(--fig-orange,#f0a060)}}
+</style>
+<g text-anchor="middle">
+<rect class="b" x="10" y="10" width="140" height="64" rx="6"/><text class="t" x="80" y="35">Wheel sensors</text><text class="s" x="80" y="54">Wheel rotation</text>
+<rect class="b" x="170" y="10" width="140" height="64" rx="6"/><text class="t" x="240" y="35">Inertial sensors</text><text class="s" x="240" y="54">Rotation, acceleration</text>
+<rect class="b" x="330" y="10" width="140" height="64" rx="6"/><text class="t" x="400" y="35">GNSS receiver</text><text class="s" x="400" y="54">Position, velocity</text>
+<path class="line" d="M80 74V92H146V110m-5-7 5 7 5-7M240 74V92H166V110m-5-7 5 7 5-7M400 74V92H346V110m-5-7 5 7 5-7"/>
+<rect class="b" x="65" y="110" width="180" height="62" rx="6"/><text class="t" x="155" y="135">Predict movement</text><text class="s" x="155" y="154">From the last estimate</text>
+<rect class="b" x="275" y="110" width="180" height="62" rx="6"/><text class="t" x="365" y="135">Correct estimate</text><text class="s" x="365" y="154">When GNSS is available</text>
+<path class="blue" d="M245 141H275m-7-5 7 5-7 5M365 172V198H240V219m-5-7 5 7 5-7"/>
+<rect class="b" x="122" y="219" width="236" height="58" rx="6"/><text class="t" x="240" y="242">Estimated vehicle state</text><text class="s" x="240" y="261">Position, heading, speed</text>
+<path class="line" stroke-dasharray="5 4" d="M122 249H28V141H65m-7-5 7 5-7 5"/>
+<text class="s" x="240" y="301">The next prediction starts from this estimate.</text></g></svg>

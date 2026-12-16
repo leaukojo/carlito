@@ -531,7 +531,7 @@ ISOBUS can do more than replace individual control panels. It also allows
 the tractor and implement to share measurements and coordinate their work
 automatically.
 
-For example, a fertiliser spreader can use the tractor's ground speed to
+For example, a fertiliser spreader can use the tractor's [ground speed](position.md#why-tractors-measure-two-speeds) to
 adjust how much fertiliser it releases, maintaining a consistent application
 rate even when the driver speeds up or slows down.
 
