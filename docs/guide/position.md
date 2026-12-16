@@ -51,15 +51,15 @@ To find the correct position, the receiver assumes that the same error has affec
 
 <div class="widget" data-widget="gps-clock"></div>
 
-In this flat example, there are three unknowns: two position coordinates and the clock error. In three dimensions, altitude is another unknown. A GPS receiver therefore needs signals from at least four suitably placed satellites to determine its three-dimensional position independently.
-
 #### From three spheres to four
 
-The widget below extends the clock-error example to three dimensions. With three satellites, the receiver can find a position that fits all three measured distances even if its clock is wrong. A fourth satellite reveals the disagreement. Correcting the common error in all four distances gives the correct position and clock error.
+In two dimensions, the receiver must calculate three unknowns: two position coordinates and the clock error. In three dimensions, there are four unknowns: latitude, longitude, altitude and the clock error. This is why a GPS receiver normally needs at least four satellites.
+
+The widget below demonstrates the same clock correction principle in three dimensions.
 
 <div class="widget" data-widget="gps-clock-3d"></div>
 
-GPS receivers use algebra to calculate their position and clock error from the distances measured by the satellites.
+GPS receivers use algebra to calculate their position and clock error from the timing information received from the satellites.
 
 <details><summary>How receivers deal with fewer satellites</summary>
 
@@ -89,13 +89,15 @@ GPS is one of several **global navigation satellite systems (GNSS)**. Galileo, G
 
 ### Satellite geometry and positioning accuracy
 
-The number of visible satellites is not the only thing that matters. If they are all in the same part of the sky, moving the receiver sideways may change their measured distances very little. A small error in those distances can therefore produce a large error in the calculated position. Satellites spread across the sky provide measurements from different directions, making it easier to locate the receiver accurately.
+Receiving signals from four satellites is not enough to guarantee an accurate position. Their positions in the sky also matter.
+
+Every distance measurement contains some error. Instead of an exact circle, imagine a narrow band containing all the possible distances. If the satellites are well spread across the sky, these bands cross at different angles, leaving a small region of possible positions. If the satellites are close together, their bands overlap over a much larger region.
 
 ![Two-dimensional example with the same distance uncertainty for both satellites. When the satellites are widely separated, their distance bands intersect in a small region. When they are close together, the region is much wider.](img/satellite-geometry.svg)
 
 *Each shaded band represents the uncertainty in one satellite distance, assuming a known receiver clock. The overlapping region contains the possible receiver positions.*
 
-This effect is called **dilution of precision (DOP)**. Horizontal dilution of precision (HDOP) describes how the satellite geometry affects the accuracy of the horizontal position. A lower HDOP is generally better; it is a dimensionless factor, not a distance error in metres.
+This amplification of measurement errors due to satellite geometry is called **dilution of precision (DOP)**. Horizontal dilution of precision (HDOP) describes this effect for latitude and longitude. The higher the HDOP, the greater the horizontal positioning uncertainty for the same measurement accuracy.
 
 A vehicle in a narrow canyon may still receive enough satellite signals to calculate a position, but the walls restrict the visible sky. Buildings can also reflect signals, making their paths longer than the direct path (**multipath**). A receiver can therefore report an incorrect position even when it still has a fix. In open country, atmospheric delays and other measurement errors remain; additional satellites can help improve the solution.
 
@@ -117,7 +119,7 @@ In Carlito, the world's origin corresponds to a position in Paris. Moving east o
 
 A position error of a few metres may be acceptable for showing a car on a road map. It is much less useful to a tractor that needs to drive beside its previous pass through a field without leaving an untreated strip or covering the same ground twice.
 
-Precision farming systems can use correction information from reference receivers at known locations. Since a reference receiver knows where it actually is, its satellite measurements help identify errors that nearby machines experience as well. A technique called **real-time kinematic positioning (RTK)** also compares the phase of the satellite radio waves, making much finer distance measurements possible. Under suitable conditions, systems using these techniques can achieve centimetre-level positioning.
+Precision farming systems can use correction information from reference receivers at known locations. Since a reference receiver knows where it actually is, its satellite measurements help identify errors that nearby machines experience as well. A technique called **real-time kinematic positioning (RTK)** uses another property of the satellite signals: their radio-wave phase. By comparing the radio waves received by the tractor with those received by a reference station, the system can detect very small differences in distance. Under suitable conditions, RTK can achieve centimetre-level positioning.
 
 Accurate positioning allows a guidance computer to follow a planned line across a field. The computer can send corrections to the steering system, and the operator can concentrate on the implement. Position information can also help compatible implements avoid applying seed or fertiliser twice in the same area (see [Implements and the PTO](implements.md)).
 
@@ -134,7 +136,7 @@ A satellite receiver with a single antenna can determine the direction in which 
 There are several ways of measuring heading:
 
 - An electronic compass measures the Earth's magnetic field. Its reading must be corrected for the difference between magnetic north and true north, and nearby steel or electrical equipment can disturb it.
-- A gyroscope measures changes in orientation. Starting from a known heading, the computer can keep track of subsequent turns, but small measurement errors accumulate over time.
+- A gyroscope measures how quickly the vehicle rotates. By keeping track of this rotation over time, the computer can estimate how far the vehicle has turned since its last known heading. Small measurement errors gradually accumulate.
 - A satellite navigation system with two antennas mounted a known distance apart can use small differences in the received radio-wave phases to determine the direction of the line between them. This allows it to measure heading even while the vehicle is stationary, which is useful for slow-moving agricultural machinery.
 
 ### Combining sensors
@@ -157,7 +159,11 @@ When a tyre rolls without slipping, each complete revolution moves the vehicle f
 
 A vehicle can therefore estimate its road speed by measuring wheel rotation. The sensors already used by ABS are particularly useful for this purpose (see [Speed and position measurement](electronics-basics.md#speed-and-position-measurement)). Modern vehicles can compare several wheel speeds rather than relying on a single wheel.
 
-The problem is that a rotating wheel is not necessarily moving over the ground at the speed suggested by its rotation. A spinning wheel can turn rapidly while the vehicle barely moves, and a locked wheel can stop turning while the vehicle continues sliding. A GNSS receiver can provide an independent speed measurement. Rather than simply subtracting successive positions, it can measure the Doppler shift of the satellite signals. Since it knows how the satellites are moving, it can estimate its own velocity, including its speed and direction of travel over the ground. This measurement does not depend on tyre size or wheelspin.
+The problem is that a rotating wheel is not necessarily moving over the ground at the speed suggested by its rotation. A spinning wheel can turn rapidly while the vehicle barely moves, and a locked wheel can stop turning while the vehicle continues sliding. A GNSS receiver can provide an independent speed measurement.
+
+An ambulance siren sounds higher-pitched as it approaches and lower-pitched as it moves away. The movement changes the frequency of the waves reaching the listener. This is called the **Doppler effect**.
+
+Rather than simply subtracting successive positions, a GNSS receiver can measure the Doppler shift of the satellite signals. Since it knows how the satellites are moving, it can estimate its own velocity, including its speed and direction of travel over the ground. This measurement does not depend on tyre size or wheelspin.
 
 <span class="sources">[ESA: GNSS position and velocity measurements](https://gssc.esa.int/navipedia/index.php/GNSS_Receivers_General_Introduction)</span>
 
@@ -176,9 +182,7 @@ This definition uses wheel speed as the reference, rather than ground speed as i
 
 ### Ground-speed radar
 
-An ambulance siren sounds higher-pitched as it approaches and lower-pitched as it moves away. The movement changes the frequency of the waves reaching the listener. This is called the **Doppler effect**.
-
-A ground-speed radar uses the same principle with radio waves. A sensor mounted on the tractor transmits microwaves diagonally towards the ground and receives some of the reflected signal. As the tractor moves towards or away from the patch of ground in its beam, the frequency of the returning signal changes. The faster the tractor moves, the larger the frequency shift.
+A ground-speed radar uses the same Doppler effect to measure movement relative to the ground, without relying on satellites or wheel rotation. A sensor mounted on the tractor transmits microwaves diagonally towards the ground and receives some of the reflected signal. As the tractor moves towards or away from the patch of ground in its beam, the frequency of the returning signal changes. The faster the tractor moves, the larger the frequency shift.
 
 ![Side view of a tractor travelling forwards. A ground-speed radar under the chassis directs a beam diagonally forwards towards the soil and receives the reflected microwaves.](img/ground-speed-radar.svg)
 
@@ -212,13 +216,11 @@ The widget uses ground speed as its reference, as in [Slip ratio](slip.md#slip-r
 
 ### Electronic odometers
 
-Modern odometers do not need a mechanical cable connecting the transmission to the dashboard. The computer can obtain a speed or distance signal from the ABS controller or another control unit over the vehicle's communication network, and store the accumulated distance in non-volatile memory so it survives when the vehicle is switched off.
+Modern odometers receive electronic speed or distance measurements from other control units, such as the ABS controller. The accumulated distance is stored in non-volatile memory so that it is retained when the vehicle is switched off.
 
-Using several wheel speeds lets the computer reject some misleading readings. During wheelspin in a two-wheel-drive car, for instance, the non-driven wheels may provide a better estimate of road speed than the driven wheels. ABS and traction control already need to identify wheels that are spinning or locking. This information can help estimate vehicle speed, but does not mean that every odometer specifically compensates for slip. If all the wheels slip together, their rotation alone cannot reveal the true speed.
+Comparing several wheel speeds can improve the distance estimate. During wheelspin in a two-wheel-drive car, for example, the non-driven wheels may provide a more reliable measurement. However, if all four wheels slip together, their rotation alone cannot reveal how far the vehicle has travelled.
 
-GNSS can provide an independent speed or distance estimate and help calibrate wheel-based measurements in some systems. It is not necessarily a good sole source for a lifetime odometer: signals can be unavailable in tunnels or garages, and small changes in an inaccurate position estimate can falsely imply motion even while parked. The navigation system and the official odometer need not use the same calculation.
-
-The odometer remains a calibrated instrument: changing tyre size without recalibrating a wheel-based system can introduce a systematic mileage error. It can also affect the speed estimates used by ABS and other vehicle computers.
+Satellite navigation can provide an independent measurement, but reception is not always available. This is one reason why navigation systems and official odometers do not necessarily use the same method to calculate distance.
 
 <span class="sources">[Mercedes-Benz service information: calculating travel distance from wheel sensors](https://emdi.app/en/documents/gf5430p3041rq) · [UN Regulation No. 39: speedometer and odometer equipment](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A42025X1902)</span>
 
@@ -278,9 +280,9 @@ A collision can change a vehicle's velocity in a very short time. The shorter th
 
 For example, a car travelling at 50 km/h that stops over half a metre undergoes a deceleration averaging about 20 g over that distance (assuming constant deceleration). That is far greater than the deceleration experienced during ordinary braking.
 
-This is one reason why the structure of a car is designed to deform in a collision. By increasing the distance and time over which the occupants slow down, deformation can reduce the forces acting on them.
+Crumple zones, seat belts and airbags all help increase the distance and time over which the occupants come to a stop. This reduces the forces acting on them.
 
-Airbag controllers use acceleration measurements and other sensors to detect and assess collisions. They must distinguish a severe crash from events such as a hard bump in the road. Whether and which airbags deploy depends on the direction, severity and development of the crash and on the design of the restraint system, not simply on exceeding one acceleration threshold.
+The airbag controller uses accelerometers and other sensors to determine whether a collision is severe enough to require deployment. A pothole can produce a brief, high acceleration without being a serious collision. The computer must therefore examine how the acceleration develops over time, rather than simply comparing it with a threshold.
 
 <span class="sources">[NHTSA: airbag activation and crash characteristics](https://www.nhtsa.gov/vehicle-safety/air-bags)</span>
 
