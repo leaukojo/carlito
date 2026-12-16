@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 580" width="820" height="580">
+<title>Selectable output clutches in a simple planetary gearbox</title>
+<desc>Two upper-half cross-sections of the same illustrative gearbox. In low gear, the ring is held by its brake and the carrier clutch drives the output drum. In reverse, the carrier is held by its brake and the ring clutch drives the same output drum via a hollow sleeve.</desc>
+<style>
+text {font:600 16px system-ui,sans-serif;fill:var(--fig-ink,#253344)}
+.small {font-size:14px}
+.heading {font-size:19px;font-weight:700}
+.leader {fill:none;stroke:#718094;stroke-width:1.3}
+@media(prefers-color-scheme:dark){text{fill:var(--fig-ink,#e3e9f2)}}
+</style>
+<defs>
+<g id="mechanism" stroke-linejoin="round" stroke-width="1.5">
+<!-- Only the upper half of a longitudinal section is drawn. -->
+<path d="M65 43H408" stroke="#9aa8b7" stroke-width="8"/>
+<path d="M45 199H786" stroke="#9aa8b7" stroke-width="1" stroke-dasharray="6 5"/>
+<!-- Input and sun -->
+<path d="M45 190H235V167H295V199H45Z" fill="#ef9628" stroke="#a95b12"/>
+<!-- Planet, supported by the carrier pin -->
+<path d="M235 107H295V165H235Z" fill="#56ae70" stroke="#286644"/>
+<path d="M235 112H295M235 160H295" stroke="#c6e8c8" stroke-width="3" stroke-dasharray="4 4"/>
+<!-- Carrier: hollow left sleeve, pin and right shaft -->
+<path d="M105 176H214V130H235V140H224V186H105Z" fill="#368cd3" stroke="#175a8d"/>
+<path d="M224 130H309V140H224Z" fill="#368cd3" stroke="#175a8d"/>
+<path d="M295 130H310V190H560V199H295V140Z" fill="#368cd3" stroke="#175a8d"/>
+<!-- Ring drum and its hollow output sleeve -->
+<path d="M200 94H350V165H503V176H338V105H200Z" fill="#899caf" stroke="#475d73"/>
+<path d="M235 105H295" stroke="#475d73" stroke-width="4" stroke-dasharray="4 4"/>
+<!-- Common output drum. Both output clutches have plates attached to this drum. -->
+<path d="M485 111H650V189H778V199H640V122H485Z" fill="#329064" stroke="#1a6042"/>
+<!-- Gearbox case fixed brake supports -->
+<path d="M132 47V157M270 47V72" stroke="#8996a5" stroke-width="10"/>
+<!-- Carrier brake fixed and rotating plates -->
+<path d="M122 157H142V164H122Z" fill="#8996a5" stroke="#526276"/>
+<path d="M122 169H142V176H122Z" fill="#368cd3" stroke="#175a8d"/>
+<!-- Ring brake fixed and rotating plates -->
+<path d="M259 72H281V79H259Z" fill="#8996a5" stroke="#526276"/>
+<path d="M259 87H281V94H259Z" fill="#899caf" stroke="#475d73"/>
+<!-- Clutch plates: rotating member plate and common output drum plate -->
+<path d="M493 137H503V176H493Z" fill="#899caf" stroke="#475d73"/>
+<path d="M511 122H521V158H511Z" fill="#329064" stroke="#1a6042"/>
+<path d="M550 145H560V199H550Z" fill="#368cd3" stroke="#175a8d"/>
+<path d="M568 122H578V181H568Z" fill="#329064" stroke="#1a6042"/>
+</g>
+<g id="labels">
+<text x="45" y="224">Input shaft</text>
+<text x="240" y="224">Sun</text>
+<text x="326" y="224">Carrier shaft</text>
+<text x="690" y="224">Output shaft</text>
+<path class="leader" d="M78 211V199M263 211V199M384 211V199M736 211V199"/>
+<text x="147" y="34" class="small">Fixed gearbox case</text>
+<text x="75" y="88" class="small">Carrier brake</text>
+<path class="leader" d="M121 92V150L129 157"/>
+<text x="291" y="66" class="small">Ring brake</text>
+<path class="leader" d="M287 70L281 75"/>
+<text x="240" y="87" class="small">Ring</text>
+<text x="242" y="123" class="small" style="fill:#173c26">Planet</text>
+<text x="365" y="147" class="small">Hollow ring sleeve</text>
+<path class="leader" d="M426 151V165"/>
+<text x="483" y="83" class="small" text-anchor="middle">Ring output</text>
+<text x="483" y="99" class="small" text-anchor="middle">clutch</text>
+<path class="leader" d="M503 102L508 128"/>
+<text x="581" y="55" class="small" text-anchor="middle">Carrier output</text>
+<text x="581" y="71" class="small" text-anchor="middle">clutch</text>
+<path class="leader" d="M581 75L564 140"/>
+<text x="677" y="91" class="small" text-anchor="middle">Output drum</text>
+<path class="leader" d="M670 95L650 111"/>
+</g>
+<marker id="power-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#c67d10"/></marker>
+</defs>
+<g transform="translate(0 30)">
+<text x="20" y="-7" class="heading">Low gear — carrier drives the output</text>
+<use href="#mechanism"/>
+<!-- Engaged ring brake and carrier output clutch -->
+<path d="M259 79H281V87H259Z" fill="#c43e4b"/>
+<path d="M560 148H568V181H560Z" fill="#a461dc"/>
+<use href="#labels"/>
+<path d="M321 194H553V164H572V116H645V194H766" fill="none" stroke="#f5b940" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#power-arrow)"/>
+</g>
+<path d="M20 275H800" stroke="#a4aebb" stroke-width="1"/>
+<g transform="translate(0 312)">
+<text x="20" y="-7" class="heading">Reverse — ring drives the output</text>
+<use href="#mechanism"/>
+<!-- Engaged carrier brake and ring output clutch -->
+<path d="M122 164H142V169H122Z" fill="#c43e4b"/>
+<path d="M503 140H511V158H503Z" fill="#a461dc"/>
+<use href="#labels"/>
+<path d="M299 100H344V170H498V148H516V116H645V194H766" fill="none" stroke="#f5b940" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#power-arrow)"/>
+</g>
+<g transform="translate(25 557)">
+<rect width="15" height="10" y="-9" fill="#c43e4b"/><text x="22" y="0" class="small">Applied brake</text>
+<rect x="165" width="15" height="10" y="-9" fill="#a461dc"/><text x="187" y="0" class="small">Engaged output clutch</text>
+<path d="M390 -4H421" stroke="#f5b940" stroke-width="3" marker-end="url(#power-arrow)"/><text x="431" y="0" class="small">Path to the output shaft</text>
+</g>
+</svg>
