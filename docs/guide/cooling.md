@@ -175,13 +175,17 @@ Turning the cabin heater to maximum can even help remove heat from an overheatin
 
 Vehicle air conditioning uses the [refrigeration circuit](mechanical-basics.md#the-refrigeration-circuit) to move heat from the cabin to the outside air, even when the outside air is hotter than the cabin.
 
-The evaporator is usually located inside the dashboard, where the blower pushes cabin air through it. The condenser is usually mounted near the engine radiator, where outside air carries the heat away. The cooling fan can help cool the condenser even when the vehicle is stationary.
+The evaporator is usually located inside the dashboard. The blower pushes air through its cold fins, cooling the air before it enters the cabin. Depending on the ventilation settings, this air comes from outside or is recirculated from inside the cabin. The condenser is usually mounted near the engine radiator, where outside air carries the heat away. The cooling fan can help cool the condenser even when the vehicle is stationary.
 
 In many combustion-engine vehicles, the compressor is driven by a belt connected to the engine. Electric and many hybrid vehicles use an electrically driven compressor, allowing the air conditioning to work without a running combustion engine.
 
 Unlike conventional cabin heating with a warm combustion engine, air conditioning requires additional power to drive the compressor. This increases fuel consumption in combustion-engine vehicles and reduces the driving range of electric vehicles.
 
-Air conditioning also removes moisture from the air. Water vapour condenses on the cold evaporator and drains outside the vehicle. This is why a puddle of water can appear underneath a parked car after the air conditioning has been running. In winter, the system can cool and dry the air before the heater warms it again, helping clear misted windows.
+Air conditioning also removes moisture from the air. Water vapour condenses on the cold evaporator and drains outside the vehicle. This is why a puddle of water can appear underneath a parked car after the air conditioning has been running.
+
+In winter, moisture from passengers' breath, wet clothing and shoes can condense on the cold windows, causing them to mist up. Many vehicles automatically switch on the air conditioning when the windscreen demisting mode is selected. The air conditioner is still working in cooling mode: air first passes through the cold evaporator, where some of its moisture condenses and drains away, before passing through the heater core. The resulting warm, dry air helps evaporate the moisture on the windows. The air conditioning is therefore useful even when the driver wants to heat rather than cool the cabin.
+
+![In windscreen demisting mode, air first passes through the cold evaporator, where moisture condenses and drains away. The air then passes through the heater core and reaches the windscreen as warm, dry air.](img/demisting-airflow.svg)
 
 ## Heat pumps
 
