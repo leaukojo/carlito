@@ -69,6 +69,7 @@ text {font:600 16px system-ui,sans-serif;fill:var(--fig-ink,#253344)}
 </defs>
 <g transform="translate(0 30)">
 <text x="20" y="-7" class="heading">Low gear</text>
+<text x="800" y="-7" text-anchor="end" class="small">Output rotates in the same direction as input</text>
 <use href="#mechanism"/>
 <!-- Engaged ring brake and carrier output clutch -->
 <path d="M259 79H281V87H259Z" fill="#c43e4b"/>
@@ -79,6 +80,7 @@ text {font:600 16px system-ui,sans-serif;fill:var(--fig-ink,#253344)}
 <path d="M20 275H800" stroke="#a4aebb" stroke-width="1"/>
 <g transform="translate(0 312)">
 <text x="20" y="-7" class="heading">Reverse</text>
+<text x="800" y="-7" text-anchor="end" class="small">Output rotates in the opposite direction to input</text>
 <use href="#mechanism"/>
 <!-- Engaged carrier brake and ring output clutch -->
 <path d="M122 164H142V169H122Z" fill="#c43e4b"/>
