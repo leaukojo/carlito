@@ -358,6 +358,12 @@ pivot behind the tractor.
 It carries much less of the trailer's weight than a truck's [fifth wheel](#fifth-wheel). See
 [Towing](towing.md).
 
+### Drive axle
+An [axle](#axle) that receives torque from the engine or electric motor to drive its wheels.
+A vehicle may have one or several drive axles.
+
+See [Differentials and four-wheel drive](differentials.md).
+
 ### Drive slip
 Slip while driving, when the tyre's surface turns a little faster than the ground passes under it.
 
@@ -1004,6 +1010,13 @@ It is called TC on cars and ASR on trucks. See
 The data link between a truck and its trailer.
 
 See [ISO 11992](#iso-11992).
+
+### Transaxle
+An assembly that combines the gearbox, [final drive](#final-drive) and [differential](#differential)
+in one unit. It is common in front-wheel-drive cars, where the engine and driven wheels are
+at the same end of the vehicle.
+
+See [Differentials and four-wheel drive](differentials.md).
 
 ### Tread
 The thick outer layer of rubber that touches the road, moulded into blocks separated by grooves.
