@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-labelledby="ac-title ac-desc">
+<title id="ac-title">Charging and purging</title><desc id="ac-desc">Two snapshots of a simplified air dryer system with a dedicated purge volume. During charging air passes upwards through the desiccant, filling both the purge volume and main reservoir. During purging the compressor inlet valve is held open, and air from the purge volume travels backwards through the desiccant and exits through the purge valve. The delivery non-return valve prevents the main reservoir from discharging.</desc>
+<style>
+.ac{--ink:var(--fig-ink,#1c1c1f);--bg:var(--fig-fill,#f3f1ec);--metal:var(--fig-grid,#e3e0d8);--muted:var(--fig-muted,#60636a);--blue:var(--fig-blue,#1d5ca8);--orange:var(--fig-orange,#a4490e)}
+@media(prefers-color-scheme:dark){.ac{--ink:var(--fig-ink,#e9e7e2);--bg:var(--fig-fill,#22242a);--metal:var(--fig-grid,#30323a);--muted:var(--fig-muted,#afb1ba);--blue:var(--fig-blue,#8ab6ff);--orange:var(--fig-orange,#f0a060)}}
+.ac text{font:14px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.ac .head{font-weight:600;font-size:16px}
+.ac .small{font-size:12px;fill:var(--muted)}
+.ac .part{fill:var(--metal);stroke:var(--ink);stroke-width:1.5}
+.ac .pipe{fill:none;stroke:var(--muted);stroke-width:2}
+.ac .air{fill:none;stroke:var(--blue);stroke-width:2.5;marker-end:url(#ac-blue)}
+.ac .wet{fill:none;stroke:var(--orange);stroke-width:2.5;marker-end:url(#ac-orange)}
+.ac .control{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4}
+.ac .tank{fill:var(--blue);fill-opacity:.12;stroke:var(--blue);stroke-width:1.5}
+</style>
+<g class="ac" stroke-linecap="round" stroke-linejoin="round">
+<defs><marker id="ac-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--blue)"/></marker><marker id="ac-orange" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--orange)"/></marker></defs>
+<rect width="600" height="600" rx="12" fill="var(--bg)"/>
+<!-- Simplified functional section, not the physical layout of a particular dryer. -->
+<g>
+<text class="head" x="300" y="24">Charging</text>
+<text class="small" x="300" y="42">From cut-in pressure (10 bar in this example)</text>
+<!-- Compressor section: compression stroke snapshot; inlet valve shut or held open. -->
+<text class="small" x="83" y="69">Outside air</text>
+<path class="pipe" d="M83 75V100"/>
+<rect class="part" x="45" y="100" width="112" height="104" rx="5"/>
+<rect x="57" y="115" width="88" height="73" fill="var(--bg)" stroke="var(--ink)"/>
+<path class="pipe" d="M83 100V115M129 115V100H184V181H235"/>
+<path d="M74 115H92" stroke="var(--blue)" stroke-width="4"/>
+<path d="M120 112H138" stroke="var(--ink)" stroke-width="3"/>
+<rect class="part" x="58" y="153" width="86" height="17" rx="2"/>
+<path class="part" d="M95 170H107V188H95Z"/>
+<path class="pipe" d="M101 184V174"/>
+<path class="wet" d="M101 147V127"/><path class="wet" d="M129 121V100H184V181H234"/>
+<text x="101" y="223">Compressor</text><text class="small" x="101" y="239">Compression stroke</text>
+<!-- Dryer has separate wet bottom and dry top plenums. -->
+<rect class="part" x="235" y="80" width="104" height="125" rx="8"/>
+<rect x="247" y="111" width="80" height="59" rx="4" fill="var(--orange)" fill-opacity=".15" stroke="var(--orange)"/>
+<circle cx="253" cy="117" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="262.6" cy="117" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="272.2" cy="117" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="281.8" cy="117" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="291.4" cy="117" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="301" cy="117" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="310.6" cy="117" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="320.2" cy="117" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="256" cy="128" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="265.6" cy="128" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="275.2" cy="128" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="284.8" cy="128" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="294.4" cy="128" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="304" cy="128" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="313.6" cy="128" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="323.2" cy="128" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="253" cy="139" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="262.6" cy="139" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="272.2" cy="139" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="281.8" cy="139" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="291.4" cy="139" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="301" cy="139" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="310.6" cy="139" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="320.2" cy="139" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="256" cy="150" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="265.6" cy="150" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="275.2" cy="150" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="284.8" cy="150" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="294.4" cy="150" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="304" cy="150" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="313.6" cy="150" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="323.2" cy="150" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="253" cy="161" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="262.6" cy="161" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="272.2" cy="161" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="281.8" cy="161" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="291.4" cy="161" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="301" cy="161" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="310.6" cy="161" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="320.2" cy="161" r="2.8" fill="var(--orange)" opacity=".48"/>
+<text x="287" y="72">Air dryer</text>
+<text class="small" x="287" y="223">Desiccant</text>
+<path class="pipe" d="M339 94H465"/>
+<!-- Dedicated purge volume, upstream of the main reservoir check valve. -->
+<path class="pipe" d="M385 94V125"/>
+<rect class="tank" x="350" y="125" width="70" height="50" rx="12"/>
+<text class="small" x="385" y="145">Purge</text><text class="small" x="385" y="160">volume</text>
+<path class="pipe" d="M465 94H493V116"/>
+<path class="part" d="M438 86L450 94 438 102Z"/><path d="M453 85V103" stroke="var(--ink)" stroke-width="2.5"/>
+<text class="small" x="449" y="71">Non-return valve</text>
+<rect class="tank" x="442" y="116" width="143" height="58" rx="29"/>
+<text x="513" y="139">Main reservoir</text><text class="small" x="513" y="156">Filling</text>
+<!-- Purge exhaust from wet-side plenum. -->
+<path class="pipe" d="M287 205V250"/>
+<path class="wet" d="M235 181H287V170"/><path class="air" d="M287 169V94H430"/><path class="air" d="M385 94V124"/><path class="air" d="M455 94H493V115"/><path d="M277 245H297" stroke="var(--ink)" stroke-width="4"/>
+<text class="small" x="287" y="280">Purge valve closed</text>
+</g><path class="pipe" d="M15 299H585" opacity=".4"/><g transform="translate(0 300)">
+<text class="head" x="300" y="24">Unloading and purging</text>
+<text class="small" x="300" y="42">At cut-out pressure (12 bar in this example)</text>
+<!-- Compressor section: compression stroke snapshot; inlet valve shut or held open. -->
+<text class="small" x="83" y="69">Outside air</text>
+<path class="pipe" d="M83 75V100"/>
+<rect class="part" x="45" y="100" width="112" height="104" rx="5"/>
+<rect x="57" y="115" width="88" height="73" fill="var(--bg)" stroke="var(--ink)"/>
+<path class="pipe" d="M83 100V115M129 115V100H184V181H235"/>
+<path d="M74 119H92" stroke="var(--blue)" stroke-width="4"/>
+<path d="M120 112H138" stroke="var(--ink)" stroke-width="3"/>
+<rect class="part" x="58" y="153" width="86" height="17" rx="2"/>
+<path class="part" d="M95 170H107V188H95Z"/>
+<path class="pipe" d="M101 184V174"/>
+<path class="wet" d="M78 139V120M88 119V77"/><path class="wet" d="M96 78V110V138"/>
+<text x="101" y="223">Compressor</text><text class="small" x="101" y="239">Inlet valve held open</text>
+<!-- Dryer has separate wet bottom and dry top plenums. -->
+<rect class="part" x="235" y="80" width="104" height="125" rx="8"/>
+<rect x="247" y="111" width="80" height="59" rx="4" fill="var(--orange)" fill-opacity=".15" stroke="var(--orange)"/>
+<circle cx="253" cy="117" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="262.6" cy="117" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="272.2" cy="117" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="281.8" cy="117" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="291.4" cy="117" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="301" cy="117" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="310.6" cy="117" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="320.2" cy="117" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="256" cy="128" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="265.6" cy="128" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="275.2" cy="128" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="284.8" cy="128" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="294.4" cy="128" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="304" cy="128" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="313.6" cy="128" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="323.2" cy="128" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="253" cy="139" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="262.6" cy="139" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="272.2" cy="139" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="281.8" cy="139" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="291.4" cy="139" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="301" cy="139" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="310.6" cy="139" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="320.2" cy="139" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="256" cy="150" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="265.6" cy="150" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="275.2" cy="150" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="284.8" cy="150" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="294.4" cy="150" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="304" cy="150" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="313.6" cy="150" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="323.2" cy="150" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="253" cy="161" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="262.6" cy="161" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="272.2" cy="161" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="281.8" cy="161" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="291.4" cy="161" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="301" cy="161" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="310.6" cy="161" r="2.8" fill="var(--orange)" opacity=".48"/><circle cx="320.2" cy="161" r="2.8" fill="var(--orange)" opacity=".48"/>
+<text x="287" y="72">Air dryer</text>
+<text class="small" x="287" y="223">Desiccant</text>
+<path class="pipe" d="M339 94H465"/>
+<!-- Dedicated purge volume, upstream of the main reservoir check valve. -->
+<path class="pipe" d="M385 94V125"/>
+<rect class="tank" x="350" y="125" width="70" height="50" rx="12"/>
+<text class="small" x="385" y="145">Purge</text><text class="small" x="385" y="160">volume</text>
+<path class="pipe" d="M465 94H493V116"/>
+<path class="part" d="M438 86L450 94 438 102Z"/><path d="M453 85V103" stroke="var(--ink)" stroke-width="2.5"/>
+<text class="small" x="449" y="71">Non-return valve</text>
+<rect class="tank" x="442" y="116" width="143" height="58" rx="29"/>
+<text x="513" y="139">Main reservoir</text><text class="small" x="513" y="156">Pressure retained</text>
+<!-- Purge exhaust from wet-side plenum. -->
+<path class="pipe" d="M287 205V250"/>
+<path class="air" d="M385 125V94H287V110"/><path class="wet" d="M287 112V205V250"/><path class="wet" d="M277 254L269 263"/><path class="wet" d="M297 254L305 263"/><path d="M458 84l12 20m0-20-12 20" stroke="var(--orange)" stroke-width="2"/><text class="small" x="513" y="191">Return flow blocked</text>
+<text class="small" x="287" y="280">Purge valve open — moist air expelled</text>
+</g>
+</g></svg>

@@ -38,7 +38,7 @@ An air compressor draws in atmospheric air and squeezes it into a smaller volume
 
 The compressed air passes through an **air dryer** before entering the storage tanks, also called **reservoirs**. Removing moisture prevents water from accumulating in the system, causing corrosion or freezing in cold weather.
 
-[ILLUSTRATION PLACEHOLDER] Engine → compressor → air dryer → reservoirs → pneumatic equipment.
+![The engine drives the compressor, which supplies air through the dryer to the reservoirs and pneumatic equipment.](img/truck-air-overview.svg "The compressed-air supply system.")
 
 Truck air systems commonly operate at pressures of around 8–12 bar above atmospheric pressure, depending on their design.
 
@@ -68,6 +68,8 @@ When the pressure reaches the cut-in threshold, the purge valve closes and the c
 
 This entire cycle is automatic and depends on reservoir pressure, regardless of whether the truck is moving or stationary.
 
+![Charging and purging compared. During charging, the compressor supplies air through the dryer to the reservoirs. During purging, the compressor is unloaded and a dedicated purge volume supplies reverse airflow through the desiccant, while the main reservoir remains isolated.](img/truck-air-purge.svg "Charging and purging in a simplified dryer with a dedicated purge volume.")
+
 <span class="sources">[Ontario air brake handbook: air supply subsystem](https://www.ontario.ca/document/official-air-brake-handbook/air-supply-subsystem)</span>
 
 <span id="two-pressure-gauges"></span>
@@ -78,7 +80,7 @@ To prevent a single air leak from disabling all the service brakes, trucks gener
 
 In a common arrangement, the **primary circuit** supplies the rear axle brakes, while the **secondary circuit** supplies the front axle brakes. Both are controlled by the same brake pedal. If one circuit loses pressure, protective valves preserve the air in the other, allowing some braking capability to remain.
 
-[ILLUSTRATION PLACEHOLDER] Separate primary and secondary reservoirs supplying the rear and front axle brakes through the same brake pedal, with protective valves and two dashboard pressure gauges.
+![Two separate reservoirs feed independent sections of the same foot brake valve, supplying the rear and front axle brakes. Each reservoir has a pressure gauge.](img/truck-air-circuits.svg "Typical front/rear split. Control and relay valves simplified.")
 
 Protective valves also help prevent equipment such as air suspension from depleting the air needed for braking.
 
