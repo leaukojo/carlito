@@ -18,24 +18,11 @@ Once the engine is running, it turns an electrical generator called an **[altern
 
 With the engine stopped, the battery is the only source of electrical energy in a conventional vehicle. Even with the ignition switched off, equipment such as the alarm and some computers can draw a small current. Leaving the lights on or parking for a long time can therefore leave too little energy to start the engine again.
 
-### How the alternator generates electricity
+<span id="how-the-alternator-generates-electricity"></span>
 
-Inside a typical alternator, the engine turns an electromagnet (the rotor) surrounded by stationary coils of wire (the stator). As the magnetic field moves past the coils, it generates a voltage in them. The direction of this voltage changes repeatedly as the rotor turns, producing **alternating current (AC)**.
+The alternator's voltage regulator adjusts its output to maintain a suitable voltage as engine speed and electrical demand change. See [How the alternator generates electricity](electronics-basics.md#how-the-alternator-generates-electricity) for an illustration of its internal operation.
 
-The battery and most of the vehicle's low-voltage equipment require **direct current (DC)**. Diodes, which allow current to flow predominantly in one direction, form a circuit called a rectifier that converts the alternator's output into DC.
-
-The engine does not turn at a constant speed, and the electrical demand changes every time equipment is switched on or off. To keep the voltage within a suitable range, a voltage regulator adjusts the current through the rotor's electromagnet:
-
-- If the voltage falls, the regulator strengthens the magnetic field, allowing the alternator to generate more current at the same speed.
-- If the voltage rises too far, the regulator weakens the magnetic field.
-
-This is a feedback control loop, similar to the engine's [idle control](engine.md#idling): the controller measures the result and adjusts its input to bring that result towards a target.
-
-![The engine drives the alternator through a belt. The rotating electromagnet induces alternating current in the stationary stator windings. The rectifier supplies direct current to the battery and electrical consumers, while the voltage regulator senses the supply voltage and adjusts the rotor's field current through brushes and slip rings.](img/alternator-regulation.svg)
-
-The regulator cannot make the alternator deliver unlimited current. At low engine speeds, particularly at idle, its maximum output is usually lower than at higher speeds. If the lights, heaters and other equipment together need more current than it can supply, the battery provides the difference and gradually discharges, even though the engine is running.
-
-<span class="sources">[HELLA: alternator construction and operation](https://www.hella.com/techworld/sg/technical/car-electronics-and-electrics/starting-and-charging-system/checking-the-alternator/) · [DENSO: alternator operation and troubleshooting](https://www.denso-am.eu/news/alternator-troubleshooting)</span>
+At low engine speeds, particularly at idle, the alternator's maximum output is usually lower than at higher speeds. If the lights, heaters and other equipment together need more current than it can supply, the battery provides the difference and gradually discharges, even though the engine is running.
 
 ### Why the voltage changes
 
