@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dual-clutch-shafts" viewBox="0 0 440 310" width="440" height="310">
+  <title>Dual-clutch gearbox in third with fourth preselected</title>
+  <style>
+    .dct { --ink-dct:var(--fig-ink,#1c1c1f); --odd-dct:var(--fig-blue,#1d5ca8); --even-dct:var(--fig-orange,#c45a12);
+      font:14px system-ui,sans-serif; fill:var(--ink-dct); text-anchor:middle }
+    @media (prefers-color-scheme:dark) {
+      .dct { --ink-dct:var(--fig-ink,#e9e7e2); --odd-dct:var(--fig-blue,#8ab6ff); --even-dct:var(--fig-orange,#f0a060) }
+    }
+    .dct .odd { color:var(--odd-dct); fill:currentColor }
+    .dct .even { color:var(--even-dct); fill:currentColor }
+    .dct .leader { fill:none; stroke:currentColor; stroke-width:1.4 }
+    .dct text { font-weight:600 }
+  </style>
+  <defs>
+    <!-- A gear seen edge-on. The centre section stretches between the two toothed ends. -->
+    <path id="dct-teeth" d="M-19 9V-3H-14V3H-9V-3H-3V3H3V-3H9V3H14V-3H19V9Z"/>
+    <path id="dct-mating-teeth" d="M-19 9V4H-13V-2H-10V4H-2V-2H2V4H10V-2H13V4H19V9Z"/>
+  </defs>
+  <g class="dct">
+    <!-- The engine drives both left-hand clutch plates. -->
+    <text x="35" y="47">Engine</text>
+    <path d="M8 114H66V126H8ZM60 91H68V149H60ZM41 120V58H108V95H100V66H49V120ZM41 120V182H108V145H100V174H49V120Z"/>
+    <path d="M13 100H35M29 95L35 100L29 105" fill="none" stroke="var(--ink-dct)" stroke-width="2"/>
+    <g class="even">
+      <text x="107" y="19">Clutch 2 open</text>
+      <path class="leader" d="M113 26V78"/>
+      <path d="M119 58H127V98H251V109H119ZM119 182H127V142H251V131H119Z"/>
+      <text x="214" y="51">Hollow shaft</text>
+      <path class="leader" d="M191 57L172 101"/>
+      <path d="M203 85H241V108H203ZM203 132H241V155H203Z"/>
+      <use href="#dct-teeth" transform="translate(222 77)"/>
+      <use href="#dct-teeth" transform="translate(222 163) scale(1 -1)"/>
+      <text x="222" y="294">4th preselected</text>
+    </g>
+    <g class="odd">
+      <text x="65" y="230">Clutch 1 closed</text>
+      <path class="leader" d="M70 211V149"/>
+      <path d="M68 91H76V114H381V126H76V149H68Z"/>
+      <text x="325" y="51">Inner shaft</text>
+      <path class="leader" d="M315 57L286 117"/>
+      <path d="M316 93H354V147H316Z"/>
+      <use href="#dct-teeth" transform="translate(335 85)"/>
+      <use href="#dct-teeth" transform="translate(335 155) scale(1 -1)"/>
+      <text x="335" y="294">3rd driving</text>
+    </g>
+    <!-- Both selected gears turn with the common output shaft. -->
+    <path d="M159 206H411V218H159ZM411 199L433 212L411 225Z"/>
+    <path d="M203 171H241V253H203Z M316 163H354V261H316Z"/>
+    <use href="#dct-mating-teeth" transform="translate(222 163)"/>
+    <use href="#dct-teeth" transform="translate(222 261) scale(1 -1)"/>
+    <use href="#dct-mating-teeth" transform="translate(335 155)"/>
+    <use href="#dct-teeth" transform="translate(335 269) scale(1 -1)"/>
+    <text x="278" y="239">Output</text>
+    <text x="278" y="256">shaft</text>
+  </g>
+</svg>

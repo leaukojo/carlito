@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="428" viewBox="0 0 640 428">
+  <title>Exploded isometric view of an automatic gearbox</title>
+  <desc>The torque converter, clutch plates, planetary gear set and output carrier share an axis. Three planet gears mesh with both the central sun and the outer ring.</desc>
+  <style>
+    svg:root:has(.auto-iso) { color-scheme:light dark; background:Canvas }
+    .auto-iso { font:600 17px system-ui,sans-serif; fill:var(--fig-ink,#202831); --ai-line:var(--fig-muted,#566572) }
+    @media (prefers-color-scheme:dark) {
+      .auto-iso { fill:var(--fig-ink,#eee); --ai-line:var(--fig-muted,#abb9c5) }
+    }
+  </style>
+  <defs>
+    <linearGradient id="ai-alloy" x2="0" y2="1">
+      <stop stop-color="#75869a"/><stop offset=".14" stop-color="#d5e0e9"/>
+      <stop offset=".26" stop-color="#fafcff"/><stop offset=".55" stop-color="#96a8ba"/>
+      <stop offset=".84" stop-color="#43546a"/><stop offset="1" stop-color="#92a2b2"/>
+    </linearGradient>
+    <linearGradient id="ai-drive" x2="0" y2="1">
+      <stop stop-color="#b8560a"/><stop offset=".2" stop-color="#ffe49c"/>
+      <stop offset=".45" stop-color="#ffb540"/><stop offset=".86" stop-color="#a74a09"/>
+      <stop offset="1" stop-color="#ffc36a"/>
+    </linearGradient>
+    <linearGradient id="ai-face" x2=".7" y2="1">
+      <stop stop-color="#f5faff"/><stop offset=".6" stop-color="#b0c0d0"/><stop offset="1" stop-color="#71879e"/>
+    </linearGradient>
+    <linearGradient id="ai-brass" x2=".7" y2="1">
+      <stop stop-color="#ffefb8"/><stop offset=".55" stop-color="#ffbd57"/><stop offset="1" stop-color="#de7c19"/>
+    </linearGradient>
+    <linearGradient id="ai-oil" x2="0" y2="1">
+      <stop stop-color="#3c91ce"/><stop offset=".24" stop-color="#9edbff"/>
+      <stop offset=".65" stop-color="#267fc5"/><stop offset="1" stop-color="#124b80"/>
+    </linearGradient>
+    <!-- Local x follows the shaft. A circular end face projects to an ellipse of aspect 1/sqrt(3). -->
+    <path id="ai-vane" d="M-4 -30Q-29 -56 -8 -81L0 -81Q-19 -55 2 -30Z" fill="url(#ai-face)" stroke="#3b536a" stroke-width="1.4"/>
+    <g id="ai-vane-quarter">
+      <use href="#ai-vane" transform="rotate(0)"/>
+      <use href="#ai-vane" transform="rotate(15)"/>
+      <use href="#ai-vane" transform="rotate(30)"/>
+      <use href="#ai-vane" transform="rotate(45)"/>
+      <use href="#ai-vane" transform="rotate(60)"/>
+      <use href="#ai-vane" transform="rotate(75)"/>
+    </g>
+    <g id="ai-plate">
+      <path d="M0 -54H6A31.18 54 0 0 1 6 54H0A31.18 54 0 0 1 0 -54Z"/>
+      <ellipse cx="6" rx="31.18" ry="54"/>
+      <ellipse cx="6" rx="24" ry="42" fill="#455469"/>
+    </g>
+    <g id="ai-pack">
+      <use href="#ai-plate" fill="url(#ai-alloy)" stroke="#465871"/>
+      <use href="#ai-plate" x="7" fill="url(#ai-drive)" stroke="#8c460f"/>
+    </g>
+    <g id="ai-wheel">
+      <circle r="20.6" stroke-width="1.4"/>
+      <circle r="22.2" fill="none" stroke="currentColor" stroke-width="5.8" stroke-dasharray="3.875 3.875" transform="rotate(-5)"/>
+      <circle r="15" fill="none" stroke-width="1.2"/>
+      <circle r="7" fill="#324659" stroke="#edf4ff" stroke-width="1.5"/>
+    </g>
+    <g id="ai-arm">
+      <path d="M-16 0L-11 -46Q0 -62 11 -46L16 0Z" fill="url(#ai-brass)"/>
+      <circle cy="-44.4" r="7" fill="url(#ai-face)"/>
+      <circle cy="-44.4" r="3" fill="#435368" stroke="none"/>
+    </g>
+  </defs>
+  <g class="auto-iso" stroke-linejoin="round">
+    <g transform="translate(56 68) rotate(30)" stroke-width="1.3" stroke="#465871">
+      <path d="M-38 0H635" stroke="var(--ai-line)" stroke-dasharray="6 6"/>
+      <!-- Converter with its front cover removed. -->
+      <path d="M-30 -12H50V12H-30A7 12 0 0 1 -30 -12Z" fill="url(#ai-drive)" stroke="#99511a"/>
+      <path d="M89 -91H65C-30 -91 -30 91 65 91H89Z" fill="url(#ai-drive)" stroke="#9b5317"/>
+      <ellipse cx="89" rx="52.54" ry="91" fill="url(#ai-brass)" stroke="#9b5317"/>
+      <g transform="translate(89 0) scale(.57735 1)">
+        <circle r="82" fill="#364f67" stroke="#9b5317" stroke-width="3"/>
+        <use href="#ai-vane-quarter"/>
+        <use href="#ai-vane-quarter" transform="rotate(90)"/>
+        <use href="#ai-vane-quarter" transform="rotate(180)"/>
+        <use href="#ai-vane-quarter" transform="rotate(270)"/>
+        <circle r="31" fill="url(#ai-brass)" stroke="#985115" stroke-width="3"/>
+      </g>
+      <path d="M96 -13H170V13H96A7.5 13 0 0 1 96 -13Z" fill="url(#ai-drive)" stroke="#99511a"/>
+      <ellipse cx="170" rx="7.5" ry="13" fill="url(#ai-brass)" stroke="#99511a"/>
+      <!-- Hydraulic piston, clutch stack and splined hub. -->
+      <use href="#ai-plate" x="201" fill="url(#ai-oil)" stroke="#17578a"/>
+      <use href="#ai-pack" x="218"/>
+      <use href="#ai-pack" x="235"/>
+      <use href="#ai-pack" x="252"/>
+      <use href="#ai-pack" x="269"/>
+      <ellipse cx="282" rx="18" ry="31" fill="url(#ai-face)"/>
+      <ellipse cx="282" rx="15" ry="26" fill="none" stroke-dasharray="3 3" stroke-width="5"/>
+      <path d="M286 -12H341V12H286A7 12 0 0 1 286 -12Z" fill="url(#ai-drive)" stroke="#99511a"/>
+      <ellipse cx="341" rx="7" ry="12" fill="url(#ai-brass)" stroke="#99511a"/>
+      <!-- Brake band, internally toothed ring, planets and sun. -->
+      <path d="M386 -79H424V79H386A45.61 79 0 0 1 386 -79Z" fill="url(#ai-alloy)"/>
+      <path d="M394 -81H412A46.76 81 0 0 0 412 81H394A46.76 81 0 0 1 394 -81Z" fill="url(#ai-oil)" stroke="#165c94"/>
+      <g transform="translate(424 0) scale(.57735 1)">
+        <circle r="79" fill="url(#ai-face)" stroke-width="2"/>
+        <circle r="69" fill="#293c50"/>
+        <circle r="66.6" fill="none" stroke="#bfced9" stroke-dasharray="3.875 3.875" stroke-width="5.8" transform="rotate(-1.667)"/>
+        <g fill="url(#ai-face)" color="#adbed0">
+          <use href="#ai-wheel" transform="translate(0 -44.4) rotate(10)"/>
+          <use href="#ai-wheel" transform="rotate(120) translate(0 -44.4) rotate(10)"/>
+          <use href="#ai-wheel" transform="rotate(240) translate(0 -44.4) rotate(10)"/>
+        </g>
+        <use href="#ai-wheel" fill="url(#ai-brass)" color="#f6ac42" stroke="#975218"/>
+      </g>
+      <!-- The three carrier pins align with the planet bores. -->
+      <g fill="url(#ai-alloy)">
+        <path d="M480 -49H522V-39H480A3 5 0 0 1 480 -49Z"/>
+        <path d="M461 17H500V27H461A3 5 0 0 1 461 17Z"/>
+        <path d="M504 17H544V27H504A3 5 0 0 1 504 17Z"/>
+      </g>
+      <g transform="translate(522 0) scale(.57735 1)" stroke="#944c13" stroke-width="2">
+        <use href="#ai-arm" transform="rotate(120)"/>
+        <use href="#ai-arm" transform="rotate(240)"/>
+        <use href="#ai-arm"/>
+        <circle r="19" fill="url(#ai-brass)"/>
+      </g>
+      <path d="M524 -12H622V12H524A7 12 0 0 1 524 -12Z" fill="url(#ai-drive)" stroke="#99511a"/>
+      <ellipse cx="622" rx="7" ry="12" fill="url(#ai-brass)" stroke="#99511a"/>
+      <path d="M585 -7H615M583 -2H613M583 3H613M585 8H615" stroke="#985219" stroke-width="2"/>
+    </g>
+    <g fill="none" stroke="var(--ai-line)" stroke-width="1.5">
+      <path d="M94 191V219M282 91V122L260 151M419 137V176L409 203M386 344V378H338M544 237V273L531 297M563 368V397"/>
+    </g>
+    <g fill="var(--ai-line)">
+      <circle cx="94" cy="191" r="3"/><circle cx="260" cy="151" r="3"/>
+      <circle cx="409" cy="203" r="3"/><circle cx="386" cy="344" r="3"/>
+      <circle cx="531" cy="297" r="3"/><circle cx="563" cy="368" r="3"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="94" y="242">Torque converter</text>
+      <text x="282" y="81">Clutch plates</text>
+      <text x="419" y="126">Brake band</text>
+      <text x="252" y="384">Planetary gear set</text>
+      <text x="544" y="226">Planet carrier</text>
+      <text x="563" y="417">Output shaft</text>
+    </g>
+  </g>
+</svg>

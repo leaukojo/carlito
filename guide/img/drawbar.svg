@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 204" width="420" height="204" class="towdb-figure" style="max-width: 34rem">
+<title>A drawbar eye and the pin that holds it between the two arms of a tractor hitch</title>
+<style>
+.towdb-figure {
+  --towdb-fill: var(--fig-fill, #f3f1ec);
+  --towdb-grid: var(--fig-grid, #e3e0d8);
+  --towdb-ink: var(--fig-ink, #1c1c1f);
+  --towdb-blue: var(--fig-blue, #1d5ca8);
+  --towdb-orange: var(--fig-orange, #a4490e);
+}
+@media (prefers-color-scheme: dark) {
+.towdb-figure {
+  --towdb-fill: var(--fig-fill, #22242a);
+  --towdb-grid: var(--fig-grid, #30323a);
+  --towdb-ink: var(--fig-ink, #e9e7e2);
+  --towdb-blue: var(--fig-blue, #8ab6ff);
+  --towdb-orange: var(--fig-orange, #f0a060);
+}
+}
+.towdb-figure text { font: 600 14px system-ui, sans-serif; fill: var(--towdb-ink); stroke: none }
+</style>
+<rect width="420" height="204" rx="14" fill="var(--towdb-fill)"/>
+<g fill="var(--towdb-grid)" stroke="var(--towdb-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" text-anchor="middle">
+  <!-- One common pin hitch, shown schematically. See Ohio State, Safe Implement Hitching, Drawbar Connection. -->
+  <path d="M195 14V190" stroke="var(--towdb-grid)" stroke-width="2"/>
+  <text x="97" y="23">From above</text>
+  <text x="307" y="23">Side cutaway</text>
+  <text x="98" y="58">Trailer eye</text>
+  <path d="M162 92H119A30 30 0 1 0 119 128H162M95 94A16 16 0 1 0 95 126A16 16 0 1 0 95 94Z"
+        fill="var(--towdb-blue)" stroke="var(--towdb-blue)" fill-opacity=".2" fill-rule="evenodd"/>
+  <path d="M95 64V77" fill="none"/>
+  <text x="98" y="175">Bar to trailer</text>
+  <path d="M142 132V145L124 159" fill="none" stroke-width="1.2"/>
+  <path d="M218 80H328V96H257V130H328V146H218"/>
+  <path d="M278 99H292V127H278Q263 113 278 99ZM318 99H394V127H318Z" stroke="var(--towdb-blue)" fill="var(--towdb-blue)" fill-opacity=".2"/>
+  <path d="M287 70H323V80H314V166H296V80H287Z" fill="var(--towdb-orange)" stroke="var(--towdb-orange)"/>
+  <path d="M281 156H328M281 156C268 156 270 172 281 168L294 163" fill="none" stroke-width="2.6"/>
+  <path d="M305 67V54M243 148V161M325 157L350 166" fill="none" stroke-width="1.2"/>
+  <text x="305" y="48">Pin</text>
+  <text x="255" y="180">Tractor fork</text>
+  <text x="362" y="181">Clip</text>
+</g>
+</svg>

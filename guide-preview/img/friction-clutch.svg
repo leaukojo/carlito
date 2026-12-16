@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 236" width="440" height="236" style="max-width: 34rem">
+<title>Clutch in section, with the disc sliding along the gearbox input shaft</title>
+<style>
+.friction-clutch {
+  --fc-bg: var(--fig-fill, #f3f1ec);
+  --fc-engine: var(--fig-orange, #a4490e);
+  --fc-steel: var(--fig-muted, #59616b);
+  --fc-input: var(--fig-blue, #1d5ca8);
+}
+@media (prefers-color-scheme: dark) {
+  .friction-clutch {
+    --fc-bg: var(--fig-fill, #22242a);
+    --fc-engine: var(--fig-orange, #f0a060);
+    --fc-steel: var(--fig-muted, #b5bbc4);
+    --fc-input: var(--fig-blue, #8ab6ff);
+  }
+}
+.friction-clutch { --fc-cycle: 8s; }
+.friction-clutch .fc-slide { animation: fc-plate var(--fc-cycle) linear infinite; }
+.friction-clutch .fc-disc { animation-name: fc-disc; }
+.friction-clutch .fc-crank { animation: fc-crank var(--fc-cycle) linear infinite; }
+.friction-clutch .fc-shaft { animation: fc-shaft var(--fc-cycle) linear infinite; }
+.friction-clutch .fc-rim { stroke: var(--fc-bg); stroke-width: 1; opacity: .85; }
+@media (prefers-reduced-motion: reduce) {
+  .friction-clutch { --fc-cycle: 12s; }
+}
+@keyframes fc-plate {
+  0%, 90%, 100% { transform: translateX(0); }
+  30%, 60% { transform: translateX(-30px); }
+}
+@keyframes fc-disc {
+  0%, 15%, 90%, 100% { transform: translateX(0); }
+  30%, 60% { transform: translateX(-15px); }
+}
+/* Each 12px of travel brings the next horizontal line into view. */
+@keyframes fc-crank {
+  from { transform: translateY(0); }
+  to { transform: translateY(120px); }
+}
+@keyframes fc-shaft {
+  0% { transform: translateY(6px); }
+  30% { transform: translateY(6px); animation-timing-function: cubic-bezier(.333,0,.667,.333); }
+  40% { transform: translateY(12px); }
+  60% { transform: translateY(36px); animation-timing-function: cubic-bezier(.333,.667,.667,1); }
+  90%, 100% { transform: translateY(54px); }
+}
+</style>
+<g class="friction-clutch" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle">
+  <!-- The rim windows scale the shaft motion by two while keeping its timing. -->
+  <defs>
+    <path id="fc-lines" d="M0 -117H12 M0 -105H12 M0 -93H12 M0 -81H12 M0 -69H12 M0 -57H12 M0 -45H12 M0 -33H12 M0 -21H12 M0 -9H12 M0 3H12 M0 15H12"/>
+  </defs>
+  <rect width="440" height="236" rx="16" fill="var(--fc-bg)"/>
+  <g fill="var(--fc-steel)">
+    <path d="M20 109H125V53H151V193H125V137H20Z"/>
+    <g class="fc-rim" transform="translate(132 0)">
+      <svg y="60" width="12" height="36" viewBox="0 0 12 18" preserveAspectRatio="none" overflow="hidden">
+        <use class="fc-crank" href="#fc-lines"/>
+      </svg>
+      <svg y="150" width="12" height="36" viewBox="0 0 12 18" preserveAspectRatio="none" overflow="hidden">
+        <use class="fc-crank" href="#fc-lines"/>
+      </svg>
+    </g>
+    <g class="fc-slide" fill="var(--fc-engine)">
+      <path d="M205 59H225V96H205Z M205 150H225V187H205Z"/>
+      <g class="fc-rim" transform="translate(209 0)">
+        <svg y="60" width="12" height="36" viewBox="0 0 12 18" preserveAspectRatio="none" overflow="hidden">
+          <use class="fc-crank" href="#fc-lines"/>
+        </svg>
+        <svg y="150" width="12" height="36" viewBox="0 0 12 18" preserveAspectRatio="none" overflow="hidden">
+          <use class="fc-crank" href="#fc-lines"/>
+        </svg>
+      </g>
+      <path d="M311 32L215 54" fill="none" stroke="var(--fc-engine)" stroke-width="1.5"/>
+    </g>
+    <path d="M99 32L138 48" fill="none" stroke="var(--fc-steel)" stroke-width="1.5"/>
+    <text x="65" y="25">Flywheel</text>
+    <text x="315" y="25" fill="var(--fc-engine)">Pressure plate</text>
+    <text x="69" y="87">Engine</text>
+  </g>
+  <g fill="var(--fc-input)">
+    <path d="M155 113H420V133H155Z"/>
+    <g class="fc-slide fc-disc">
+      <path d="M174 59H182V101H202V112H171V101H174Z M174 187H182V145H202V134H171V145H174Z"/>
+      <path d="M166 59H190V96H166Z M166 150H190V187H166Z"/>
+      <g class="fc-rim" transform="translate(172 0)">
+        <svg y="60" width="12" height="36" viewBox="0 0 12 18" preserveAspectRatio="none" overflow="hidden">
+          <use class="fc-shaft" href="#fc-lines"/>
+        </svg>
+        <svg y="150" width="12" height="36" viewBox="0 0 12 18" preserveAspectRatio="none" overflow="hidden">
+          <use class="fc-shaft" href="#fc-lines"/>
+        </svg>
+      </g>
+      <path d="M178 32V54 M202 140H244L266 195" fill="none" stroke="var(--fc-input)" stroke-width="1.5"/>
+    </g>
+    <text x="178" y="25">Friction disc</text>
+    <text x="320" y="87">Gearbox input shaft</text>
+    <text x="289" y="214">Splined hub</text>
+  </g>
+  <g stroke="var(--fc-bg)" stroke-width="2" opacity=".85">
+    <svg x="24" y="110" width="97" height="26" overflow="hidden">
+      <path class="fc-crank" d="M0 -119H97 M0 -107H97 M0 -95H97 M0 -83H97 M0 -71H97 M0 -59H97 M0 -47H97 M0 -35H97 M0 -23H97 M0 -11H97 M0 1H97 M0 13H97 M0 25H97"/>
+    </svg>
+    <svg x="158" y="114" width="258" height="18" overflow="hidden">
+      <path class="fc-shaft" d="M0 -51H258 M0 -39H258 M0 -27H258 M0 -15H258 M0 -3H258 M0 9H258"/>
+    </svg>
+  </g>
+</g>
+</svg>

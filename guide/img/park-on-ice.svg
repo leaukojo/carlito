@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 218" width="420" height="218" class="park-on-ice" style="max-width: 34rem">
+<title>The two driven wheels in Park, seen from the same side</title>
+<style>
+.park-on-ice {
+  --pi-ink: var(--fig-ink, #1c1c1f);
+  --pi-slip: var(--fig-orange, #a4490e);
+  --pi-road: var(--fig-blue, #1d5ca8);
+}
+@media (prefers-color-scheme: dark) {
+  .park-on-ice {
+    --pi-ink: var(--fig-ink, #e9e7e2);
+    --pi-slip: var(--fig-orange, #f0a060);
+    --pi-road: var(--fig-blue, #8ab6ff);
+  }
+}
+</style>
+<defs>
+  <g id="park-ice-wheel" fill="none" stroke="var(--pi-ink)">
+    <circle r="36" stroke-width="10"/>
+    <circle r="8" stroke-width="3"/>
+    <path d="M0 -31V-8 M0 8V31 M-31 0H-8 M8 0H31" stroke-width="4"/>
+  </g>
+  <g id="park-ice-turn">
+    <path d="M-48 -20A52 52 0 0 1 49 -17" fill="none" stroke="currentColor" stroke-width="4"/>
+    <path d="M40 -18L52 -4L57 -23Z" fill="currentColor"/>
+  </g>
+</defs>
+<g font-family="system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="var(--pi-ink)">
+  <text x="193" y="23">Car moves downhill</text>
+  <path d="M286 14H343V10L359 16L343 22V18H286Z"/>
+  <path d="M210 45V204" stroke="var(--pi-ink)" opacity=".22"/>
+  <g transform="translate(105 104) rotate(10)">
+    <path d="M-83 42H83" stroke="var(--pi-ink)" stroke-width="3"/>
+    <use href="#park-ice-wheel"/>
+    <use href="#park-ice-turn" color="var(--pi-road)"/>
+  </g>
+  <g transform="translate(315 104) rotate(10)">
+    <path d="M-83 42H83 M-64 49H-40 M-23 49H19 M29 49H62" stroke="var(--pi-road)" stroke-width="3"/>
+    <use href="#park-ice-wheel"/>
+    <use href="#park-ice-turn" transform="scale(-1 1)" color="var(--pi-slip)"/>
+  </g>
+  <text x="105" y="183">Dry road</text>
+  <text x="105" y="205" fill="var(--pi-road)">Rolls downhill</text>
+  <text x="315" y="183">Ice</text>
+  <text x="315" y="205" fill="var(--pi-slip)">Spins in reverse</text>
+</g>
+</svg>

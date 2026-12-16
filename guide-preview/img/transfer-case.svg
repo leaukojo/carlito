@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 164" width="420" height="164" class="tc-range" style="max-width: 34rem">
+<title>Example of a two-speed transfer case</title>
+<!-- Illustrative ratios of 1:1 and 4:1. Each circular arrow represents one turn. -->
+<style>
+.tc-range {
+  --tc-bg: var(--fig-fill, #f3f1ec);
+  --tc-text: var(--fig-ink, #1c1c1f);
+  --tc-high: var(--fig-blue, #1d5ca8);
+  --tc-low: var(--fig-orange, #a34708);
+}
+@media (prefers-color-scheme: dark) {
+  .tc-range {
+    --tc-bg: var(--fig-fill, #22242a);
+    --tc-text: var(--fig-ink, #e9e7e2);
+    --tc-high: var(--fig-blue, #8ab6ff);
+    --tc-low: var(--fig-orange, #ffb475);
+  }
+}
+</style>
+<defs>
+  <g id="tc-turn">
+    <path d="M8 -4 A9 9 0 1 0 8 4" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+    <path d="M2 -4 L10 -1 L10 -10Z" fill="currentColor"/>
+  </g>
+  <g id="tc-four">
+    <use href="#tc-turn" x="-39"/><use href="#tc-turn" x="-13"/>
+    <use href="#tc-turn" x="13"/><use href="#tc-turn" x="39"/>
+  </g>
+</defs>
+<rect width="420" height="164" rx="12" fill="var(--tc-bg)"/>
+<g font-family="system-ui, sans-serif" font-size="14" text-anchor="middle" fill="var(--tc-text)">
+  <g font-weight="600">
+    <text x="73" y="22">From gearbox</text>
+    <text x="210" y="22">Transfer case</text>
+    <text x="347" y="22">To axles</text>
+  </g>
+  <g color="var(--tc-text)">
+    <use href="#tc-four" x="73" y="53"/><use href="#tc-four" x="73" y="117"/>
+    <text x="73" y="84">4 turns</text><text x="73" y="148">4 turns</text>
+  </g>
+  <g color="var(--tc-high)" fill="currentColor">
+    <path d="M130 53H289m-7 -6 7 6 -7 6" stroke="currentColor" stroke-width="2" fill="none"/>
+    <rect x="154" y="34" width="112" height="55" rx="8" fill="var(--tc-bg)" stroke="currentColor"/>
+    <text x="210" y="55" font-weight="700">4H · High</text><text x="210" y="77">1:1</text>
+    <use href="#tc-four" x="347" y="53"/><text x="347" y="84">4 turns</text>
+  </g>
+  <g color="var(--tc-low)" fill="currentColor">
+    <path d="M130 117H289m-7 -6 7 6 -7 6" stroke="currentColor" stroke-width="2" fill="none"/>
+    <rect x="154" y="98" width="112" height="55" rx="8" fill="var(--tc-bg)" stroke="currentColor"/>
+    <text x="210" y="119" font-weight="700">4L · Low</text><text x="210" y="141">4:1</text>
+    <use href="#tc-turn" x="347" y="117"/><text x="347" y="148">1 turn</text>
+  </g>
+</g>
+</svg>

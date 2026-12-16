@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="246" viewBox="0 0 480 246" role="img" aria-labelledby="heading description">
+<title id="heading">Braking from 90 km/h on dry asphalt</title>
+<desc id="description">An illustrative comparison on a common distance scale: ideal ABS stops in about 30 metres, and sliding with all four wheels locked stops in about 38 metres. The distances exclude reaction time and use the example tyre grip curve from Carlito, not measured vehicle data.</desc>
+<style>
+.f{font:14px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fig-ink,#1c1c1f)}
+.muted{fill:var(--fig-muted,#62626a)}
+.road{fill:var(--fig-muted,#777);opacity:.12}
+.body{fill:var(--fig-fill,#f3f1ec);stroke:var(--fig-ink,#1c1c1f);stroke-width:1.2}
+.glass{fill:var(--fig-muted,#62626a);opacity:.55}
+.tyre{fill:var(--fig-ink,#1c1c1f)}
+.locked{fill:var(--fig-red,#b3261e)}
+.blue{stroke:var(--fig-blue,#1d5ca8);fill:none}
+.red{stroke:var(--fig-red,#b3261e);fill:none}
+.blue-text{fill:var(--fig-blue,#1d5ca8)}
+.red-text{fill:var(--fig-red,#b3261e)}
+@media(prefers-color-scheme:dark){.f{fill:var(--fig-ink,#e9e7e2)}.muted{fill:var(--fig-muted,#a6a6b0)}.body{fill:var(--fig-fill,#22242a);stroke:var(--fig-ink,#e9e7e2)}.glass{fill:var(--fig-muted,#a6a6b0)}.tyre{fill:var(--fig-ink,#e9e7e2)}.locked,.red-text{fill:var(--fig-red,#f08a80)}.red{stroke:var(--fig-red,#f08a80)}.blue{stroke:var(--fig-blue,#8ab6ff)}.blue-text{fill:var(--fig-blue,#8ab6ff)}}
+</style>
+<defs>
+<g id="car-body"><rect class="body" x="-36" y="-10" width="36" height="20" rx="5"/><path class="glass" d="M-23 -7H-12L-7 -5V5L-12 7H-23Z M-30 -6l4 2v8l-4 2z"/></g>
+<g id="wheels"><rect x="-30" y="-13" width="8" height="5" rx="1.5"/><rect x="-13" y="-13" width="8" height="5" rx="1.5"/><rect x="-30" y="8" width="8" height="5" rx="1.5"/><rect x="-13" y="8" width="8" height="5" rx="1.5"/></g>
+</defs>
+<g class="f">
+<text x="240" y="19" text-anchor="middle" font-size="15" font-weight="600">Hard braking on dry asphalt · 90 km/h</text>
+<text x="56" y="41" class="muted" font-size="12" text-anchor="middle">Start</text>
+<path d="M56 45V204" stroke="var(--fig-muted,#777)" stroke-dasharray="4 4" opacity=".65"/>
+<rect class="road" x="12" y="68" width="456" height="42" rx="5"/>
+<rect class="road" x="12" y="146" width="456" height="42" rx="5"/>
+<text x="12" y="61" font-weight="600">With ABS</text>
+<text x="12" y="139" font-weight="600">All four wheels locked</text>
+<g transform="translate(56 89)" opacity=".35"><use href="#car-body"/><use href="#wheels" class="tyre"/></g>
+<g transform="translate(56 167)" opacity=".35"><use href="#car-body"/><use href="#wheels" class="tyre"/></g>
+<!-- 10 drawing units per metre, rounded distances 30 and 38 m. -->
+<path class="blue" d="M56 115H356 M56 111v8 M356 111v8" stroke-width="2.5"/>
+<path class="red" d="M56 193H436 M56 189v8 M436 189v8" stroke-width="2.5"/>
+<path class="blue" d="M356 68V204" stroke-width="1.4" stroke-dasharray="4 4" opacity=".65"/>
+<path class="red" d="M436 146V204" stroke-width="1.4" stroke-dasharray="4 4" opacity=".65"/>
+<path class="red" d="M56 155H400 M56 179H400" opacity=".35" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(356 89)"><use href="#car-body"/><use href="#wheels" class="tyre"/></g>
+<g transform="translate(436 167)"><use href="#car-body"/><use href="#wheels" class="locked"/></g>
+<text x="350" y="61" text-anchor="end" class="blue-text" font-weight="600">≈ 30 m</text>
+<text x="430" y="139" text-anchor="end" class="red-text" font-weight="600">≈ 38 m</text>
+<path d="M356 215H436M356 210v10M436 210v10" stroke="var(--fig-muted,#777)" fill="none" stroke-width="1.4"/>
+<text x="396" y="235" text-anchor="middle" class="muted" font-weight="600" font-size="13">≈ 8 m farther</text>
+</g></svg>

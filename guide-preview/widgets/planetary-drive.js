@@ -1,0 +1,625 @@
+// Ideal simple planetary set. Angles are measured looking at the shaft ends.
+(function () {
+  'use strict';
+
+  const turn = 2 * Math.PI;
+  const parts = ['Sun', 'Ring', 'Carrier', 'Planets'];
+  const colors = ['#ef9628', '#899caf', '#368cd3', '#56ae70'];
+  // For each row, the first three speeds satisfy sun + 3 * ring = 4 * carrier.
+  // Whole turns make the relative speeds easy to compare in the caption.
+  const modes = [
+    ['Low gear', '4:1', 0, 2, [4, 0, 1]],
+    ['Reduction', '4:3', 1, 2, [0, 4, 3]],
+    ['Reverse', '−3:1', 0, 1, [3, -1, 0]],
+    ['Direct drive', '1:1', 0, 2, [1, 1, 1]],
+    ['Overdrive', '1:4', 2, 0, [4, 0, 1]],
+    ['Overdrive', '3:4', 2, 1, [0, 4, 3]],
+    ['Reverse', '−1:3', 1, 0, [-3, 1, 0]],
+    ['Neutral', 'No drive', null, null, [0, 0, 0]]
+  ];
+
+  function disc(radius) {
+    const path = new Path2D();
+    path.arc(0, 0, radius, 0, turn);
+    return path;
+  }
+
+  function gear(teeth, internal) {
+    const path = new Path2D();
+    for (let i = 0; i < teeth; i++) {
+      for (const [offset, height] of [[-.34, -1], [-.15, 1], [.15, 1], [.34, -1]]) {
+        const a = (i + offset) * turn / teeth;
+        const r = teeth + height * (internal ? -1.9 : 1.9);
+        path.lineTo(r * Math.cos(a), r * Math.sin(a));
+      }
+    }
+    path.closePath();
+    if (internal) path.addPath(disc(102));
+    return path;
+  }
+
+  const wheel = gear(30, false);
+  const ring = gear(90, true);
+  const arm = new Path2D();
+  arm.roundRect(10, -6, 58, 12, 6);
+  const pins = [-turn / 4, turn / 12, 5 * turn / 12];
+
+  function draw(ctx, input, held, slipping, engine, sun, rim, carrier) {
+    ctx.resetTransform();
+    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+    const scale = ctx.canvas.width / 480;
+    ctx.setTransform(scale, 0, 0, scale, 318 * scale, 196 * scale);
+    ctx.rotate(Math.PI / 6);
+    const steel = '#a5bbce';
+    const edge = '#203950';
+
+    // Project parallel cross sections onto the screen. The shaft points towards
+    // the viewer, so the nearest section of each part is painted last.
+    function solid(path, color, back, front, angle = 0, x = 0, y = 0, face = true) {
+      ctx.save();
+      ctx.scale(1 / Math.sqrt(3), 1);
+      ctx.translate(x, y);
+      for (let z = back; z <= front; z++) {
+        ctx.save();
+        ctx.translate(z * Math.SQRT2, 0);
+        ctx.rotate(angle);
+        if (face && z === front) {
+          const light = ctx.createLinearGradient(-18, -32, 18, 32);
+          light.addColorStop(0, color);
+          light.addColorStop(.42, '#ffffff');
+          light.addColorStop(1, color);
+          ctx.fillStyle = color;
+          ctx.fill(path, 'evenodd');
+          ctx.globalAlpha = .35;
+          ctx.fillStyle = light;
+          ctx.fill(path, 'evenodd');
+          ctx.globalAlpha = 1;
+          ctx.lineWidth = 1.1;
+          ctx.strokeStyle = edge;
+          ctx.stroke(path);
+        } else if (face) {
+          const shade = ctx.createLinearGradient(0, -18, 0, 18);
+          shade.addColorStop(0, edge);
+          shade.addColorStop(.35, color);
+          shade.addColorStop(1, edge);
+          ctx.fillStyle = shade;
+          ctx.fill(path, 'evenodd');
+        } else {
+          ctx.fillStyle = color;
+          ctx.fill(path, 'evenodd');
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function marker(angle, radius, x = 0, y = 0, z = 8) {
+      solid(disc(3), '#fff', z, z, 0, x + radius * Math.cos(angle), y + radius * Math.sin(angle));
+    }
+
+    // Match the shaft positions in planetary-shafts.svg.
+    const shaftEnd = 155;
+    function shaft(back, front, color, radius = 12) {
+      const depth = Math.sqrt(2 / 3);
+      const shade = ctx.createLinearGradient(0, -radius, 0, radius);
+      shade.addColorStop(0, edge);
+      shade.addColorStop(.35, color);
+      shade.addColorStop(1, edge);
+      ctx.fillStyle = shade;
+      ctx.beginPath();
+      ctx.ellipse(back * depth, 0, radius / Math.sqrt(3), radius, 0, Math.PI / 2, 3 * Math.PI / 2);
+      ctx.lineTo(front * depth, -radius);
+      ctx.lineTo(front * depth, radius);
+      ctx.fill();
+    }
+    // A common input basket surrounds two independent clutches. The inner
+    // plate drives the long sun shaft. The outer plate drives a hollow sleeve.
+    const gold = '#e4b324';
+    const collar = -108;
+    const depth = Math.sqrt(2 / 3);
+    function annulus(outer, inner) {
+      const path = disc(outer);
+      path.addPath(disc(inner));
+      return path;
+    }
+    function clutch(z, plate, engaged, sliding = false) {
+      // Leave an axial gap between the plates of a released clutch.
+      const end = engaged ? z - 5 : z - 19;
+      solid(plate, engaged ? '#8337b9' : '#9baabd', end - 5, end);
+      solid(plate, sliding ? '#ffb84a' : engaged ? '#c28af9' : '#c2ccda', z - 4, z);
+    }
+    shaft(-412, -346, gold);
+    solid(disc(52), gold, -354, -346);
+    marker(engine + turn / 4, 40, 0, 0, -346);
+    shaft(-346, input === 0 ? -310 : -323, gold);
+    clutch(-302, disc(26), input === 0);
+    shaft(-302, -158, colors[0]);
+    // Cross section of the gold basket. Its outer lip carries the ring
+    // clutch while the sun shaft runs freely through the middle.
+    const ringEngaged = input === 1 || held === -1 || slipping;
+    ctx.fillStyle = gold;
+    for (const y of [-52, 45]) {
+      const length = (ringEngaged ? 111 : 100) * depth;
+      ctx.fillRect(-350 * depth, y, length, 7);
+      ctx.strokeStyle = '#795419';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(-350 * depth, y, length, 7);
+    }
+    clutch(-232, annulus(52, 17), ringEngaged, slipping);
+    shaft(-232, -158, colors[1], 24);
+    solid(annulus(24, 16), colors[1], -232, -229);
+    // The back plate and ring are one rotating drum. Leave the near half of
+    // its cylindrical wall cut away to expose the separate sun shaft.
+    function drawDrum() {
+      const back = -158;
+      solid(annulus(102, 16), colors[1], back - 6, back);
+      solid(annulus(23, 16), colors[1], back, back + 6);
+      ctx.save();
+      ctx.translate(back * depth, 0);
+      ctx.scale(1 / Math.sqrt(3), 1);
+      ctx.rotate(rim);
+      for (let i = 0; i < 6; i++) {
+        ctx.rotate(turn / 6);
+        ctx.fillStyle = '#526980';
+        ctx.fillRect(24, -4, 72, 8);
+      }
+      ctx.restore();
+      const wall = new Path2D();
+      wall.ellipse(back * depth, 0, 102 / Math.sqrt(3), 102, 0, -Math.PI / 2, Math.PI / 2);
+      wall.ellipse(-7 * depth, 0, 102 / Math.sqrt(3), 102, 0, Math.PI / 2, -Math.PI / 2, true);
+      wall.closePath();
+      const metal = ctx.createLinearGradient(0, -102, 0, 102);
+      metal.addColorStop(0, '#849bb0');
+      metal.addColorStop(.5, '#35475a');
+      metal.addColorStop(1, '#9caec0');
+      ctx.fillStyle = metal;
+      ctx.fill(wall);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = edge;
+      ctx.stroke(wall);
+      for (let i = 0; i < 12; i++) {
+        const a = rim + i * turn / 12;
+        if (Math.cos(a) < 0) continue;
+        ctx.fillStyle = '#aec1d5';
+        ctx.fillRect(back * depth + 58 * Math.cos(a), 100 * Math.sin(a), 151 * depth, 2);
+      }
+      ctx.fillStyle = colors[1];
+      for (const y of [-102, 95]) ctx.fillRect(back * depth, y, 158 * depth, 7);
+    }
+    drawDrum();
+    // A collar gives the shaft and sun identical, front-facing witness marks.
+    const sunMark = sun + turn / 4;
+    shaft(-161, collar, colors[0]);
+    solid(disc(30), colors[0], collar - 7, collar);
+    marker(sunMark, 23, 0, 0, collar);
+    shaft(collar, -7, colors[0]);
+    const planets = pins.map(offset => {
+      const a = carrier + offset;
+      return { a, x: 60 * Math.cos(a), y: 60 * Math.sin(a) };
+    });
+    // Equal sun and planet tooth counts. Offset by half a tooth to mesh.
+    const spin = 2 * carrier - sun + turn / 60;
+    // Interleave all four gears and the ring so the near teeth hide the far ones.
+    for (let z = -7; z <= 7; z++) {
+      const face = z === 7;
+      solid(ring, face ? colors[1] : '#526980', z, z, rim, 0, 0, face);
+      solid(wheel, face ? colors[0] : '#a45514', z, z, sun, 0, 0, face);
+      for (const { x, y } of planets) {
+        solid(wheel, face ? colors[3] : '#23644b', z, z, spin, x, y, face);
+      }
+    }
+    marker(rim + turn / 4, 96);
+    marker(sunMark, 23);
+    for (const { a, x, y } of planets) {
+      solid(disc(21), '#529568', 7, 7, 0, x, y);
+      marker(spin + turn / 4, 16, x, y);
+      solid(disc(6), steel, 8, 15, 0, x, y);
+      solid(arm, colors[2], 15, 20, a);
+      solid(disc(4), steel, 20, 21, 0, x, y);
+    }
+    solid(disc(17), colors[2], 14, 34);
+    shaft(34, shaftEnd, colors[2]);
+    solid(disc(12), colors[2], shaftEnd, shaftEnd);
+    solid(disc(2.5), '#fff', shaftEnd, shaftEnd, 0, 7 * Math.cos(carrier), 7 * Math.sin(carrier));
+
+    // Schematic highlights on the ring face, sun shaft and carrier sleeve.
+    if (held === null) return;
+    const locked = held === -1;
+    ctx.save();
+    // Keep the ring highlight behind the projecting carrier shaft.
+    if (locked || held === 1) {
+      const visible = new Path2D();
+      visible.rect(-180, -110, 360, 220);
+      visible.rect(34, -12, 120, 24);
+      ctx.clip(visible, 'evenodd');
+    }
+    ctx.scale(1 / Math.sqrt(3), 1);
+    const highlight = new Path2D();
+    function outline(z, radius) {
+      const x = z * Math.SQRT2;
+      highlight.moveTo(x + radius, 0);
+      highlight.arc(x, 0, radius, 0, turn);
+    }
+    if (locked || held === 0) outline(collar, 30);
+    if (locked || held === 1) outline(7, 102);
+    if (held === 2) outline(shaftEnd, 12);
+    for (const [color, width] of [['#fff', 6], [locked ? '#863fc4' : '#c42d40', 3.5]]) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.stroke(highlight);
+    }
+    ctx.restore();
+  }
+
+  // Fixed ports. Input, brake and output connections are alternatives on each
+  // row. The cutaway below shows how the three members interact inside the set.
+  function connections(input, output, held, slipping = false) {
+    const muted = 'var(--fig-muted)';
+    const idle = 'var(--rule)';
+    function coupling(x, engaged, color) {
+      const gap = engaged ? 2.5 : 9;
+      return `<g transform="translate(${x} 0)">
+        <path d="M-27 0H-${gap}M${gap} 0H27" stroke="${engaged ? color : idle}" stroke-width="3"/>
+        <path d="M-${gap} -9V9M${gap} -9V9" stroke="${engaged ? color : muted}" stroke-width="4"/>
+      </g>`;
+    }
+    const rows = parts.slice(0, 3).map((name, i) => {
+      const sliding = slipping && i === 1;
+      const driven = i === input || (held === -1 && i === 1) || sliding;
+      const stopped = i === held;
+      const turning = i === output;
+      const drive = sliding ? '#d88910' : driven ? '#a461dc' : idle;
+      const brake = stopped ? '#d33948' : idle;
+      const out = turning ? 'var(--fig-green)' : idle;
+      return `<g transform="translate(0 ${47 + 48 * i})">
+        <path d="M66 0H97M151 0H178" stroke="${drive}" stroke-width="3"/>
+        ${coupling(124, driven, drive)}
+        ${driven ? `<path d="M177 0l-9 -5v10Z" fill="${drive}"/>` : ''}
+        <rect x="178" y="-16" width="92" height="32" rx="6" fill="var(--bg)" stroke="${colors[i]}" stroke-width="2.5"/>
+        <text x="224" y="5">${name}</text>
+        <path d="M282 0V-10H299M353 -10H395" stroke="${out}" fill="none" stroke-width="3"/>
+        <g transform="translate(0 -10)">${coupling(326, turning, out)}</g>
+        ${turning ? `<path d="M395 -10l-9 -5v10Z" fill="${out}"/>` : ''}
+        <path d="M282 0V12H299M353 12H365" stroke="${brake}" fill="none" stroke-width="3"/>
+        <path d="M270 0H282" stroke="${stopped ? brake : out}" stroke-width="3"/>
+        <g transform="translate(0 12)">${coupling(326, stopped, brake)}</g>
+        <path d="M365 4V20M365 8l5 -5M365 15l5 -5M365 21l5 -5" stroke="${stopped ? brake : muted}" stroke-width="1.7"/>
+      </g>`;
+    });
+    return `
+      <text x="124" y="17">Input clutches</text>
+      <text x="224" y="17">Gear set</text>
+      <text x="326" y="17">Output / brake</text>
+      <text x="30" y="100">Engine</text>
+      <text x="431" y="90">Wheels</text>
+      <path d="M66 45V145" stroke="#dca622" stroke-width="5"/>
+      <path d="M395 35V135" stroke="${output === null ? idle : 'var(--fig-green)'}" stroke-width="4"/>
+      ${rows.join('')}`;
+  }
+
+  // Ideal steady states. Each illustrative range connects a different gear pair to the ring.
+  function makeSplit(root) {
+    root.innerHTML = `
+      <div class="split-stage" style="--ring:${colors[1]};--sun:${colors[0]};--carrier:${colors[2]}">
+        <div class="split-engine"><strong>Engine</strong> · 1,800 rpm</div>
+        <svg viewBox="0 0 440 40" aria-hidden="true">
+          <path d="M220 0V14" stroke="currentColor" stroke-width="4"/>
+          <path d="M220 14H110V32" fill="none" stroke="var(--ring)" stroke-width="4"/>
+          <path d="M220 14H330V32" fill="none" stroke="var(--sun)" stroke-width="4"/>
+          <circle cx="220" cy="14" r="5" fill="currentColor"/>
+          <path d="M102 28h16l-8 12z" fill="var(--ring)"/>
+          <path d="M322 28h16l-8 12z" fill="var(--sun)"/>
+        </svg>
+        <div class="split-inputs">
+          <label><strong>Gears</strong>
+            <select aria-label="Mechanical range and gear ratio">
+              <option value="3">Low · 3:1</option>
+              <option value="2">Mid · 2:1</option>
+              <option value="1.5">High · 1.5:1</option>
+            </select>
+            <span data-ring></span>
+          </label>
+          <label><strong>HST</strong>
+            <input type="range" min="0" max="1800" step="20" value="1200" aria-label="Sun speed">
+            <span data-sun></span>
+          </label>
+        </div>
+        <div class="split-set">
+          <canvas width="660" height="660" role="img" aria-label="The engine drives the ring through the selected gears and the sun through the HST. The blue planet carrier drives the wheels."></canvas>
+          <svg viewBox="0 0 440 250" aria-hidden="true" fill="none" stroke-width="4">
+            <path d="M110 0V32L137 59" stroke="var(--ring)"/>
+            <path d="M330 0V15L241 104M220 138V242" stroke="var(--surface)" stroke-width="7"/>
+            <path d="M330 0V15L241 104" stroke="var(--sun)"/>
+            <path d="M220 136V242" stroke="var(--carrier)"/>
+            <g stroke="var(--surface)" stroke-width="1.5">
+              <path d="M125 60l13-13 5 18z" fill="var(--ring)"/>
+              <path d="M241 92l12 12-17 5z" fill="var(--sun)"/>
+              <path d="M211 236h18l-9 14z" fill="var(--carrier)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="split-output"><strong data-carrier></strong><br>Final drive → Wheels</div>
+      </div>
+      <div class="w-readout">
+        <strong>Share of power under load (ideal)</strong>
+        <div class="split-bar"></div>
+        <div class="split-shares"><span></span><span></span></div>
+      </div>`;
+    const canvas = root.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    const slider = root.querySelector('input');
+    const range = root.querySelector('select');
+    const ringLabel = root.querySelector('[data-ring]');
+    const sunLabel = root.querySelector('[data-sun]');
+    const carrierLabel = root.querySelector('[data-carrier]');
+    const bar = root.querySelector('.split-bar');
+    const [mechanical, hydraulic] = root.querySelectorAll('.split-shares span');
+    let rimSpeed, sunSpeed, carrierSpeed;
+    let sun = 0, rim = 0, carrier = 0;
+
+    function update() {
+      rimSpeed = 1800 / Number(range.value);
+      sunSpeed = slider.valueAsNumber;
+      carrierSpeed = (sunSpeed + 3 * rimSpeed) / 4;
+      // For the 90:30 teeth the ring takes three times the sun torque.
+      // Power = torque × angular speed. Both inputs drive in this range.
+      const share = Math.round(100 * sunSpeed / (4 * carrierSpeed));
+      const rpm = speed => speed.toLocaleString('en-US') + ' rpm';
+      ringLabel.textContent = 'Ring · ' + rpm(rimSpeed);
+      sunLabel.textContent = 'Sun · ' + rpm(sunSpeed);
+      slider.setAttribute('aria-valuetext', rpm(sunSpeed));
+      carrierLabel.textContent = 'Carrier · ' + rpm(carrierSpeed);
+      mechanical.textContent = 'Gears ' + (100 - share) + '%';
+      hydraulic.textContent = 'HST ' + share + '%';
+      bar.style.background = `linear-gradient(to left, ${colors[0]} ${share}%, ${colors[1]} ${share}%)`;
+    }
+
+    function part(path, color, angle, mark = 0) {
+      ctx.save();
+      ctx.rotate(angle);
+      ctx.fillStyle = color;
+      ctx.fill(path, 'evenodd');
+      ctx.stroke(path);
+      if (mark) {
+        ctx.translate(0, -mark);
+        ctx.fillStyle = 'white';
+        ctx.fill(dot);
+        ctx.stroke(dot);
+      }
+      ctx.restore();
+    }
+
+    const dot = disc(3), hub = disc(12), pin = disc(6), recess = disc(19);
+    function paint() {
+      ctx.setTransform(3, 0, 0, 3, 330, 330);
+      ctx.clearRect(-110, -110, 220, 220);
+      ctx.strokeStyle = '#203950';
+      ctx.lineJoin = 'round';
+      part(ring, colors[1], rim, 97);
+      part(wheel, colors[0], sun, -22);
+      for (const offset of pins) {
+        const angle = carrier + offset;
+        ctx.save();
+        ctx.translate(60 * Math.cos(angle), 60 * Math.sin(angle));
+        part(wheel, colors[3], 2 * carrier - sun + turn / 60);
+        part(recess, '#39895c', 0);
+        ctx.restore();
+        part(arm, colors[2], angle);
+        ctx.save();
+        ctx.rotate(angle);
+        ctx.translate(60, 0);
+        part(pin, offset === pins[0] ? 'white' : '#a5bbce', 0);
+        ctx.restore();
+      }
+      part(hub, colors[2], carrier);
+    }
+
+    let frame, last;
+    function tick(now) {
+      if (!root.isConnected) return;
+      const step = Math.min(100, now - last) * turn / 6000000; // 1/100 speed
+      last = now;
+      sun = (sun + sunSpeed * step) % turn;
+      rim = (rim + rimSpeed * step) % turn;
+      carrier = (carrier + carrierSpeed * step) % turn;
+      paint();
+      frame = requestAnimationFrame(tick);
+    }
+    range.addEventListener('change', update);
+    slider.addEventListener('input', update);
+    update();
+    paint();
+    const observer = new IntersectionObserver(entries => {
+      cancelAnimationFrame(frame);
+      if (!root.isConnected) observer.disconnect();
+      else if (entries[entries.length - 1].isIntersecting) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    });
+    observer.observe(root);
+  }
+
+  function make(root) {
+    if (root.dataset.layout === 'split') return makeSplit(root);
+    root.innerHTML = `
+      <div class="coupling-controls planetary-options" role="group" aria-label="Planetary gear arrangement">
+        ${modes.map(([name, ratio]) => `<button type="button">${name}<small>${ratio}</small></button>`).join('')}
+      </div>
+      <div class="coupling-controls planetary-shift">
+        <button type="button" data-shift>Shift from Low to Direct</button>
+        <input type="range" min="0" max="100" value="0" aria-label="Low to Direct shift progress">
+        <span data-ratio></span>
+      </div>
+      <svg class="planetary-connections" viewBox="0 0 464 174" fill="currentColor" font-size="14" font-weight="600" text-anchor="middle" aria-hidden="true"></svg>
+      <div class="planetary-stage">
+        <div class="planetary-cutaway">
+          <canvas width="1440" height="1020" role="img" aria-label="Cutaway of the sun shaft passing through the hollow ring drum. The gold basket carries the sun and ring clutches."></canvas>
+          <svg viewBox="0 0 480 340" aria-hidden="true" font-size="18" font-weight="600" fill="currentColor">
+            <path d="M111 26H186M95 86L58 131H13M127 116L112 193H13"
+              fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="111" cy="26" r="3"/><circle cx="95" cy="86" r="3"/><circle cx="127" cy="116" r="3"/>
+            <text x="192" y="32">Engine drive</text>
+            <text x="13" y="152">Sun clutch</text>
+            <text x="13" y="214">Ring clutch</text>
+            <text x="13" y="173" data-sun-state></text>
+            <text x="13" y="235" data-ring-state></text>
+          </svg>
+        </div>
+        <div class="planetary-key">
+          ${parts.map((part, i) => `<div style="--part:${colors[i]}"><strong>${part}</strong><span></span></div>`).join('')}
+        </div>
+      </div>
+      <div class="w-readout" aria-live="polite"><strong></strong><div></div></div>`;
+    const ctx = root.querySelector('canvas').getContext('2d');
+    const clutchLabels = root.querySelectorAll('[data-sun-state], [data-ring-state]');
+    const buttons = root.querySelectorAll('.planetary-options button');
+    const labels = root.querySelectorAll('.planetary-key span');
+    const diagram = root.querySelector('.planetary-connections');
+    const shift = root.querySelector('[data-shift]');
+    const slider = root.querySelector('.planetary-shift input');
+    const ratio = root.querySelector('[data-ratio]');
+    let visible = false;
+    let frame, last, speeds, held, driver;
+    let progress = null;
+    let advancing = false;
+    let slipping = false;
+    let phase;
+    const angles = [0, 0, 0];
+    let engine = 0;
+
+    function render() {
+      draw(ctx, driver, held, slipping, engine, ...angles);
+    }
+
+    function tick(now) {
+      if (!root.isConnected) return;
+      const elapsed = Math.max(0, Math.min(now - last, 60));
+      if (advancing) showShift(Math.min(1, progress + elapsed / 9000));
+      const step = elapsed * turn / 6000;
+      engine = (engine + step * speeds[driver]) % turn;
+      // Preserve tooth phase across changes. A brake stops a member where it is.
+      speeds.forEach((speed, i) => {
+        angles[i] = (angles[i] + speed * step) % turn;
+      });
+      last = now;
+      render();
+      frame = requestAnimationFrame(tick);
+    }
+
+    function sync() {
+      cancelAnimationFrame(frame);
+      if (visible && driver !== null) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    }
+
+    function select(index) {
+      progress = null;
+      advancing = slipping = false;
+      shift.textContent = 'Shift from Low to Direct';
+      slider.hidden = ratio.hidden = true;
+      const [, , input, output, turns] = modes[index];
+      driver = input;
+      const neutral = input === null;
+      const direct = turns.every(n => n === 1);
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+      speeds = turns.map(n => n / (turns[input] || 1));
+      held = neutral ? null : turns.indexOf(0);
+      root.dataset.mechanism = neutral ? 'open' : direct ? 'clutch' : 'brake';
+      diagram.innerHTML = connections(input, output, held);
+      clutchLabels.forEach((label, i) => {
+        const engaged = input === i || direct;
+        label.textContent = engaged ? 'Closed' : 'Open';
+        label.setAttribute('fill', engaged ? 'var(--clutch-ink)' : 'var(--muted)');
+      });
+      labels.forEach((label, i) => {
+        label.parentElement.classList.toggle('active', direct ? i < 2 : i === held);
+        if (neutral) label.textContent = 'At rest';
+        else if (i === 3) label.textContent = direct ? 'Ride with carrier' : 'Spin on pins';
+        else if (direct && i < 2) label.textContent = 'Clutch closed ↻';
+        else if (i === input) label.textContent = 'Input ↻';
+        else if (i === output) label.textContent = turns[i] < 0 ? 'Output ↺' : 'Output ↻';
+        else label.textContent = 'Held by brake';
+      });
+      function rotation(part) {
+        const count = Math.abs(turns[part]);
+        return `${count} ${count === 1 ? 'turn' : 'turns'} of the ${parts[part].toLowerCase()}`;
+      }
+      const direction = turns[output] < 0 ? 'opposite' : 'same';
+      root.querySelector('.w-readout strong').textContent = neutral ? 'All input clutches are open.'
+        : direct ? 'Both clutches close, locking the sun and ring to the same engine shaft.'
+        : input === 2 ? `A separate clutch drives the carrier. The brake holds the ${parts[held].toLowerCase()} still.`
+        : `The ${parts[input].toLowerCase()} clutch drives the ${input === 0 ? 'orange shaft' : 'grey drum'}. The brake holds the ${parts[held].toLowerCase()} still.`;
+      root.querySelector('.w-readout div').textContent = neutral
+        ? 'The engine can run while the gear set stands still.'
+        : direct ? 'The whole set turns as one. The planets no longer spin on their pins.'
+        : `${rotation(input)} ${turns[input] === 1 ? 'gives' : 'give'} ` +
+          `${rotation(output)} in the ${direction} direction.`;
+      render();
+      sync();
+    }
+
+    // Slow-motion example at constant road speed. The brake unloads before
+    // the ring accelerates. Sun + 3 × ring = 4 × carrier throughout.
+    function showShift(value) {
+      progress = value;
+      const t = Math.max(0, (value - .2) / .8);
+      const ringSpeed = .25 * t * t * (3 - 2 * t);
+      speeds = [1 - 3 * ringSpeed, ringSpeed, .25];
+      const reading = (speeds[0] / speeds[2]).toFixed(2) + ':1';
+      slider.value = Math.round(value * 100);
+      slider.setAttribute('aria-valuetext', slider.value + '% through shift, speed ratio ' + reading);
+      ratio.textContent = reading;
+      const next = value < .08 ? 'low' : value < .2 ? 'transfer' : value < 1 ? 'slip' : 'direct';
+      if (next === phase) return;
+      phase = next;
+      const braking = phase === 'low' || phase === 'transfer';
+      const direct = phase === 'direct';
+      slipping = phase === 'transfer' || phase === 'slip';
+      held = braking ? 1 : direct ? -1 : null;
+      if (direct) advancing = false;
+      diagram.innerHTML = connections(0, 2, held, slipping);
+      root.dataset.mechanism = braking ? 'brake' : direct ? 'clutch' : 'slip';
+      clutchLabels[1].textContent = slipping ? 'Slipping' : direct ? 'Closed' : 'Open';
+      clutchLabels[1].setAttribute('fill', slipping ? 'var(--fig-orange)' : direct ? 'var(--clutch-ink)' : 'var(--muted)');
+      labels[0].parentElement.classList.toggle('active', direct);
+      labels[0].textContent = direct ? 'Locked to ring ↻' : 'Input ↻';
+      labels[1].textContent = direct ? 'Locked to sun ↻' : braking ? 'Held by brake' : 'Brake released ↻';
+      labels[3].textContent = direct ? 'Ride with carrier' : 'Spin on pins';
+      const captions = {
+        low: ['Low gear · 4:1', 'The sun drives the carrier. The ring brake holds the drum still.'],
+        transfer: ['The ring brake eases off.', 'The ring clutch starts to grip. Its plates slip while the brake still holds the ring.'],
+        slip: ['The ring clutch is slipping.', 'The ring speeds up as the sun slows down. The carrier keeps turning at the same speed.'],
+        direct: ['Direct drive · 1:1', 'The sun and ring now turn together. The ring clutch has stopped slipping.']
+      };
+      root.querySelector('.w-readout strong').textContent = captions[phase][0];
+      root.querySelector('.w-readout div').textContent = captions[phase][1];
+    }
+
+    shift.addEventListener('click', () => {
+      select(0);
+      buttons[0].setAttribute('aria-pressed', false);
+      shift.textContent = 'Replay shift';
+      slider.hidden = ratio.hidden = false;
+      advancing = true;
+      phase = null;
+      showShift(0);
+    });
+    slider.addEventListener('input', () => {
+      advancing = false;
+      showShift(Number(slider.value) / 100);
+      render();
+    });
+    buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
+    select(0);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(ctx.canvas);
+  }
+
+  window.GuideWidgets = window.GuideWidgets || {};
+  window.GuideWidgets['planetary-drive'] = make;
+})();

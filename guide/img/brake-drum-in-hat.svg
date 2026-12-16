@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" width="420" height="220">
+<title>Separate parking shoes inside the hat of a rear brake disc</title>
+<desc>In a side view of the assembly, the service caliper sits over the disc at the edge. The parking shoes push out on the inside wall of a smaller drum at the centre.</desc>
+<!-- Schematic of a drum-in-hat brake with the hat face removed to expose the shoes. -->
+<style>
+.bdi-label{font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fig-ink,#1c1c1f)}
+.bdi-body{fill:var(--fig-fill,#f1eee7);stroke:var(--fig-ink,#1c1c1f);stroke-width:1.5}
+.bdi-face{fill:var(--fig-grid,#ddd9d1);stroke:var(--fig-muted,#6b6b75);stroke-width:1.5}
+.bdi-ring{fill:none;stroke:var(--fig-muted,#6b6b75);stroke-width:7}
+.bdi-shoe{fill:none;stroke:var(--fig-orange,#c45a12);stroke-width:8}
+.bdi-guide{fill:none;stroke:var(--fig-ink,#1c1c1f);stroke-width:1.3}
+.bdi-push{fill:none;stroke:var(--fig-orange,#c45a12);stroke-width:2;stroke-linejoin:round}
+@media (prefers-color-scheme:dark){
+  .bdi-label{fill:var(--fig-ink,#e9e7e2)}
+  .bdi-body{fill:var(--fig-fill,#26282e);stroke:var(--fig-ink,#e9e7e2)}
+  .bdi-face{fill:var(--fig-grid,#454752);stroke:var(--fig-muted,#a6a6b0)}
+  .bdi-ring{stroke:var(--fig-muted,#a6a6b0)}
+  .bdi-shoe,.bdi-push{stroke:var(--fig-orange,#f0a060)}
+  .bdi-guide{stroke:var(--fig-ink,#e9e7e2)}
+}
+</style>
+<circle class="bdi-face" cx="135" cy="119" r="89"/>
+<circle class="bdi-body" cx="135" cy="119" r="72"/>
+<circle class="bdi-ring" cx="135" cy="119" r="56"/>
+<circle class="bdi-face" cx="135" cy="119" r="16"/>
+<path class="bdi-shoe" d="M106,82 A47,47 0 0 0 106,156 M164,82 A47,47 0 0 1 164,156"/>
+<path class="bdi-push" d="M114,119 H97 M102,115 L97,119 102,123 M156,119 H173 M168,115 L173,119 168,123"/>
+<rect class="bdi-body" x="105" y="16" width="60" height="41" rx="8"/>
+<path class="bdi-guide" d="M114,53 H156"/>
+
+<path class="bdi-guide" d="M165,39 H242"/>
+<text class="bdi-label" x="250" y="44">Foot brake caliper</text>
+<path class="bdi-guide" d="M207,85 H242"/>
+<text class="bdi-label" x="250" y="90">Rear disc</text>
+<path class="bdi-guide" d="M192,119 H242"/>
+<text class="bdi-label" x="250" y="124">Inside of drum</text>
+<path class="bdi-guide" d="M164,155 L203,168 H242"/>
+<text class="bdi-label" x="250" y="173">Parking shoes</text>
+</svg>

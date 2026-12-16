@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="430" viewBox="0 0 600 430" role="img" aria-labelledby="ac-title ac-desc">
+<title id="ac-title">Charging and purging</title>
+<desc id="ac-desc">Two states of a simplified compressed-air supply. During charging, air passes from the compressor through the desiccant to the purge volume and main reservoir. During purging, the compressor inlet is held open, dry air flows from the purge volume backwards through the desiccant and out the purge valve, and the non-return valve isolates the main reservoir.</desc>
+<style>
+.ac{--ink:var(--fig-ink,#1c1c1f);--bg:var(--fig-fill,#f3f1ec);--metal:var(--fig-grid,#e3e0d8);--muted:var(--fig-muted,#60636a);--blue:var(--fig-blue,#1d5ca8);--orange:var(--fig-orange,#a4490e)}
+@media(prefers-color-scheme:dark){.ac{--ink:var(--fig-ink,#e9e7e2);--bg:var(--fig-fill,#22242a);--metal:var(--fig-grid,#30323a);--muted:var(--fig-muted,#afb1ba);--blue:var(--fig-blue,#8ab6ff);--orange:var(--fig-orange,#f0a060)}}
+.ac text{font:14px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.ac .head{font-weight:600;font-size:16px}.ac .small{font-size:12px;fill:var(--muted)}
+.ac .part{fill:var(--metal);stroke:var(--ink);stroke-width:1.5}.ac .tank{fill:var(--blue);fill-opacity:.12;stroke:var(--blue);stroke-width:1.5}
+.ac .pipe{fill:none;stroke:var(--muted);stroke-width:2}.ac .wet,.ac .dry,.ac .intake{fill:none;stroke-width:2.8}.ac .wet{stroke:var(--orange)}.ac .dry{stroke:var(--blue)}.ac .intake{stroke:var(--muted)}
+.ac .wet-tip{fill:var(--orange)}.ac .dry-tip{fill:var(--blue)}.ac .intake-tip{fill:var(--muted)}
+</style>
+<g class="ac" stroke-linejoin="round" stroke-linecap="round">
+<rect width="600" height="430" rx="12" fill="var(--bg)"/>
+<g>
+<text class="head" x="300" y="23">Charging — cut-in: 10 bar</text>
+
+<!-- Schematic cutaway: side ports and horizontal desiccant bed are illustrative. -->
+<rect class="part" x="73" y="64" width="105" height="100" rx="5"/>
+<rect x="85" y="78" width="81" height="74" fill="var(--bg)" stroke="var(--ink)"/>
+<rect class="part" x="85" y="119" width="81" height="14" rx="2"/><path class="part" d="M120 133H132V151H120Z"/>
+<path class="pipe" d="M21 96H85M166 96H236M344 96H474M388 96V135M252 151V185"/>
+<rect class="part" x="236" y="65" width="108" height="86" rx="8"/>
+<rect x="243" y="72" width="94" height="72" rx="3" fill="var(--bg)" stroke="var(--muted)"/>
+<rect x="274" y="72" width="30" height="72" fill="var(--orange)" fill-opacity=".19" stroke="var(--orange)"/>
+<path d="M280 79h18m-18 9h18m-18 9h18m-18 9h18m-18 9h18m-18 9h18m-18 9h18" stroke="var(--orange)" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>
+<rect class="tank" x="351" y="135" width="74" height="42" rx="13"/>
+<rect class="tank" x="474" y="73" width="112" height="46" rx="23"/>
+<rect x="426" y="87" width="28" height="18" fill="var(--bg)"/>
+<path d="M426 89L434 94M426 103L434 98" stroke="var(--ink)" stroke-width="1.5" fill="none"/>
+<text x="125" y="56">Compressor</text><text x="290" y="56">Air dryer</text>
+<text class="small" x="290" y="165">Desiccant</text>
+<path class="pipe" d="M289 154V145"/>
+<text class="small" x="388" y="152">Purge</text><text class="small" x="388" y="166">volume</text>
+<text class="small" x="440" y="61">Non-return valve</text>
+<text x="530" y="100">Reservoir</text>
+
+<text class="small" x="40" y="85">Outside air</text>
+<!-- Inlet closed on the illustrated delivery stroke; outlet open. -->
+<path d="M85 88V104" stroke="var(--ink)" stroke-width="3"/>
+<path class="wet" d="M139 96H304"/><path class="dry" d="M304 96H426M454 96H474M388 96V135"/>
+<circle cx="444" cy="96" r="4" fill="var(--ink)"/>
+<path d="M244 181H260" stroke="var(--ink)" stroke-width="3"/>
+<text class="small" x="252" y="202">Purge valve closed</text>
+<text class="small" x="530" y="135">Filling</text>
+<polygon class="wet-tip" points="202 91 211 96 202 101"/><polygon class="dry-tip" points="318 91 327 96 318 101"/><polygon class="dry-tip" points="383 116 388 125 393 116"/><polygon class="dry-tip" points="460 91 469 96 460 101"/></g>
+<path class="pipe" d="M16 213H584" opacity=".4"/>
+<g transform="translate(0 215)">
+<text class="head" x="300" y="23">Unloading and purging — cut-out: 12 bar</text>
+
+<!-- Schematic cutaway: side ports and horizontal desiccant bed are illustrative. -->
+<rect class="part" x="73" y="64" width="105" height="100" rx="5"/>
+<rect x="85" y="78" width="81" height="74" fill="var(--bg)" stroke="var(--ink)"/>
+<rect class="part" x="85" y="119" width="81" height="14" rx="2"/><path class="part" d="M120 133H132V151H120Z"/>
+<path class="pipe" d="M21 96H85M166 96H236M344 96H474M388 96V135M252 151V185"/>
+<rect class="part" x="236" y="65" width="108" height="86" rx="8"/>
+<rect x="243" y="72" width="94" height="72" rx="3" fill="var(--bg)" stroke="var(--muted)"/>
+<rect x="274" y="72" width="30" height="72" fill="var(--orange)" fill-opacity=".19" stroke="var(--orange)"/>
+<path d="M280 79h18m-18 9h18m-18 9h18m-18 9h18m-18 9h18m-18 9h18m-18 9h18" stroke="var(--orange)" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>
+<rect class="tank" x="351" y="135" width="74" height="42" rx="13"/>
+<rect class="tank" x="474" y="73" width="112" height="46" rx="23"/>
+<rect x="426" y="87" width="28" height="18" fill="var(--bg)"/>
+<path d="M426 89L434 94M426 103L434 98" stroke="var(--ink)" stroke-width="1.5" fill="none"/>
+<text x="125" y="56">Compressor</text><text x="290" y="56">Air dryer</text>
+<text class="small" x="290" y="165">Desiccant</text>
+<path class="pipe" d="M289 154V145"/>
+<text class="small" x="388" y="152">Purge</text><text class="small" x="388" y="166">volume</text>
+<text class="small" x="440" y="61">Non-return valve</text>
+<text x="530" y="100">Reservoir</text>
+
+<!-- Open inlet: air oscillates along the same straight passage; outlet closed. -->
+<path class="intake" d="M21 96H132"/><path d="M85 79V86M166 88V104" stroke="var(--ink)" stroke-width="3"/>
+<text class="small" x="125" y="179">Inlet held open</text>
+<path class="dry" d="M388 135V96H274"/><path class="wet" d="M274 96H252V185"/>
+<circle cx="438" cy="96" r="4" fill="var(--ink)"/>
+<text class="small" x="252" y="202">Purge valve open</text>
+<text class="small" x="530" y="135">Pressure retained</text>
+<polygon class="intake-tip" points="48 91 39 96 48 101"/><polygon class="intake-tip" points="107 91 116 96 107 101"/><polygon class="dry-tip" points="383 116 388 107 393 116"/><polygon class="dry-tip" points="336 91 327 96 336 101"/><polygon class="wet-tip" points="247 171 252 180 257 171"/></g>
+</g></svg>

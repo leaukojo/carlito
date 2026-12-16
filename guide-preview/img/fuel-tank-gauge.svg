@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 425" width="520" height="425" role="img" aria-labelledby="ft-title ft-desc" style="max-width: 42rem">
+<title id="ft-title">Fuel delivery and fuel level measurement</title>
+<desc id="ft-desc">Top: an example petrol fuel system with an electric pump inside the tank, external filter and injectors. Bottom: identical float senders at higher and lower fuel levels. The float moves an arm and its contact across a curved resistor track, changing the signal sent to the gauge.</desc>
+<!-- Schematic example of a port-injected petrol engine with an external filter; many vehicles integrate the filter and sender into the pump module. Electrical supply, return/pressure control and sender measurement wiring are simplified. -->
+<style>
+.ft-art{--ft-ink:var(--fig-ink,#1c1c1f);--ft-fill:var(--fig-fill,#f3f1ec);--ft-metal:var(--fig-grid,#e3e0d8);--ft-muted:var(--fig-muted,#60636a);--ft-fuel:var(--fig-orange,#a4490e);--ft-blue:var(--fig-blue,#1d5ca8);--ft-red:var(--fig-red,#b3261e)}
+@media(prefers-color-scheme:dark){.ft-art{--ft-ink:var(--fig-ink,#e9e7e2);--ft-fill:var(--fig-fill,#22242a);--ft-metal:var(--fig-grid,#30323a);--ft-muted:var(--fig-muted,#afb1ba);--ft-fuel:var(--fig-orange,#f0a060);--ft-blue:var(--fig-blue,#8ab6ff);--ft-red:var(--fig-red,#f08a80)}}
+.ft-art text{fill:var(--ft-ink);font-family:system-ui,sans-serif;font-size:13px}.ft-art .heading{font-size:15px;font-weight:650}.ft-art .small{font-size:11px}.ft-art .metal{fill:var(--ft-metal);stroke:var(--ft-ink);stroke-width:1.4}.ft-art .liquid{fill:var(--ft-fuel);fill-opacity:.24}.ft-art .level{fill:none;stroke:var(--ft-fuel);stroke-width:1.3}.ft-art .fuel-line{fill:none;stroke:var(--ft-fuel);stroke-width:3}.ft-art .hardware{fill:none;stroke:var(--ft-ink);stroke-width:1.4}.ft-art .arm{fill:none;stroke:var(--ft-ink);stroke-width:2.5}.ft-art .pivot{fill:var(--ft-ink)}.ft-art .float{fill:var(--ft-fill);stroke:var(--ft-ink);stroke-width:1.4}.ft-art .track{fill:none;stroke:var(--ft-blue);stroke-width:4}.ft-art .contact{fill:var(--ft-fill);stroke:var(--ft-ink);stroke-width:1.5}.ft-art .signal{fill:none;stroke:var(--ft-blue);stroke-width:1.6;stroke-dasharray:4 3}.ft-art .needle{fill:none;stroke:var(--ft-red);stroke-width:2.6}.ft-art .leader{fill:none;stroke:var(--ft-muted);stroke-width:1}.ft-art .label{font-size:12px}.ft-art .section{fill:var(--ft-muted);font-size:12px;font-weight:600}
+</style>
+<g class="ft-art" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <marker id="ft-fuel-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="var(--ft-fuel)"/></marker>
+  <marker id="ft-blue-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="var(--ft-blue)"/></marker>
+</defs>
+<rect width="520" height="425" rx="14" fill="var(--ft-fill)"/>
+<text class="heading" x="18" y="25">Fuel delivery</text>
+<rect x="20" y="65" width="175" height="85" rx="12" class="metal"/>
+<path d="M22 96H193V138Q193 148 183 148H32Q22 148 22 138Z" class="liquid"/>
+<path d="M22 96H193" class="level"/>
+<text x="34" y="85" class="label">Fuel tank</text>
+<!-- Submerged pump and inlet strainer -->
+<rect x="107" y="100" width="34" height="35" rx="6" class="metal"/>
+<circle cx="124" cy="117" r="10" class="hardware"/>
+<path d="M120 111L131 117 120 123Z" fill="var(--ft-fuel)"/>
+<rect x="109" y="135" width="30" height="8" rx="3" class="metal"/>
+<path d="M113 138h22M113 141h22" class="hardware" stroke-dasharray="2 3"/>
+<path d="M124 100V55H242" class="fuel-line" marker-end="url(#ft-fuel-arrow)"/>
+<rect x="113" y="62" width="22" height="6" rx="2" class="metal"/>
+<text x="182" y="45" class="label" text-anchor="middle">Fuel line</text>
+<rect x="243" y="43" width="62" height="24" rx="9" class="metal"/>
+<path d="M258 48v14m7-14v14m7-14v14m7-14v14m7-14v14" class="hardware"/>
+<text x="274" y="84" class="label" text-anchor="middle">Fuel filter</text>
+<path d="M305 55H356" class="fuel-line" marker-end="url(#ft-fuel-arrow)"/>
+<!-- Fuel rail and injectors feeding the engine -->
+<rect x="356" y="48" width="136" height="14" rx="5" class="metal"/>
+<path d="M365 55H483" class="fuel-line"/>
+<rect x="357" y="95" width="135" height="54" rx="7" class="metal"/>
+<path d="M371 95V136M404 95V136M437 95V136M470 95V136" stroke="var(--ft-muted)" stroke-width="1.2" stroke-dasharray="3 4"/>
+<path d="M373 62v9" class="fuel-line"/><rect x="368" y="71" width="10" height="18" rx="2" class="metal"/><path d="M373 89v9" class="fuel-line"/><path d="M369 101l-3 6m7-6v7m4-7 3 6" class="level"/>
+<path d="M407 62v9" class="fuel-line"/><rect x="402" y="71" width="10" height="18" rx="2" class="metal"/><path d="M407 89v9" class="fuel-line"/><path d="M403 101l-3 6m7-6v7m4-7 3 6" class="level"/>
+<path d="M441 62v9" class="fuel-line"/><rect x="436" y="71" width="10" height="18" rx="2" class="metal"/><path d="M441 89v9" class="fuel-line"/><path d="M437 101l-3 6m7-6v7m4-7 3 6" class="level"/>
+<path d="M475 62v9" class="fuel-line"/><rect x="470" y="71" width="10" height="18" rx="2" class="metal"/><path d="M475 89v9" class="fuel-line"/><path d="M471 101l-3 6m7-6v7m4-7 3 6" class="level"/>
+<text x="425" y="40" class="label" text-anchor="middle">Injectors</text>
+<text x="425" y="137" class="label" text-anchor="middle">Engine</text>
+<path d="M124 143v15" class="leader"/>
+<text x="124" y="173" class="label" text-anchor="middle">Fuel pump</text>
+<path d="M18 187H502" stroke="var(--ft-metal)" stroke-width="2"/>
+<text x="18" y="203" class="heading">Fuel level sender</text>
+<path d="M260 225V403" stroke="var(--ft-metal)" stroke-width="1.5"/>
+<g transform="translate(10 205)">
+  <rect x="10" y="55" width="160" height="112" rx="10" class="metal"/>
+  <path d="M12 80 H168 V157 Q168 165 160 165 H20 Q12 165 12 157 Z" class="liquid"/>
+  <path d="M12 80H168" class="level"/>
+  <path d="M137 55V110" class="hardware"/>
+  <path d="M114.3 99.52 A25 25 0 0 0 114.3 120.48" class="track"/>
+  <path d="M137 110 L72 80" class="arm"/>
+  <circle cx="137" cy="110" r="4" class="pivot"/>
+  <rect x="58" y="73" width="28" height="14" rx="7" class="float"/>
+  <circle cx="114.3" cy="99.52" r="3.5" class="contact"/>
+  <path d="M114.3 99.52 V45 H207 V69" class="signal" marker-end="url(#ft-blue-arrow)"/>
+  <rect x="128" y="52" width="18" height="6" rx="2" class="metal"/>
+  <rect x="178" y="69" width="58" height="70" rx="8" class="metal"/>
+  <path d="M185 111 A22 22 0 0 1 229 111" class="hardware"/>
+  <path d="M185 111l4 0 M191.4 95.4l3 3 M207 89v5 M222.6 95.4l-3 3 M229 111h-4" class="hardware"/>
+  <text x="186" y="126" class="small">E</text><text x="229" y="126" class="small" text-anchor="end">F</text>
+  <path d="M207 111 L225 101" class="needle"/>
+  <circle cx="207" cy="111" r="3" class="pivot"/>
+  <text class="small" x="164" y="37" text-anchor="middle">Electrical signal</text>
+  <path d="M59 181 L43 158 61 87" class="leader"/>
+  <text x="10" y="196" class="label">Float</text>
+  <path d="M111 181 L105 153 100 94" class="leader"/>
+  <text x="90" y="196" class="label">Arm</text>
+  <path d="M187 178 L163 153 116 117" class="leader"/>
+  <text x="147" y="193" class="label">Resistor</text>
+  <text x="147" y="207" class="label">track</text>
+</g>
+<g transform="translate(270 205)">
+  <rect x="10" y="55" width="160" height="112" rx="10" class="metal"/>
+  <path d="M12 140 H168 V157 Q168 165 160 165 H20 Q12 165 12 157 Z" class="liquid"/>
+  <path d="M12 140H168" class="level"/>
+  <path d="M137 55V110" class="hardware"/>
+  <path d="M114.3 99.52 A25 25 0 0 0 114.3 120.48" class="track"/>
+  <path d="M137 110 L72 140" class="arm"/>
+  <circle cx="137" cy="110" r="4" class="pivot"/>
+  <rect x="58" y="133" width="28" height="14" rx="7" class="float"/>
+  <circle cx="114.3" cy="120.48" r="3.5" class="contact"/>
+  <path d="M114.3 99.52 V45 H207 V69" class="signal" marker-end="url(#ft-blue-arrow)"/>
+  <rect x="128" y="52" width="18" height="6" rx="2" class="metal"/>
+  <rect x="178" y="69" width="58" height="70" rx="8" class="metal"/>
+  <path d="M185 111 A22 22 0 0 1 229 111" class="hardware"/>
+  <path d="M185 111l4 0 M191.4 95.4l3 3 M207 89v5 M222.6 95.4l-3 3 M229 111h-4" class="hardware"/>
+  <text x="186" y="126" class="small">E</text><text x="229" y="126" class="small" text-anchor="end">F</text>
+  <path d="M207 111 L189 101" class="needle"/>
+  <circle cx="207" cy="111" r="3" class="pivot"/>
+  <text class="label" x="207" y="154" text-anchor="middle">Gauge</text>
+</g>
+</g>
+</svg>

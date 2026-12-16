@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="planetary-parts" width="410" height="206" viewBox="0 0 410 206">
+  <title>Parts of a planetary gear set, viewed along the shaft</title>
+  <style>
+    svg.planetary-parts:root { color-scheme:light dark; background:Canvas }
+    .planetary-parts {
+      --pp-sun:var(--fig-orange,#c45a12); --pp-planet:var(--fig-green,#2e7d32);
+      --pp-arm:var(--fig-blue,#1d5ca8); --pp-ring:var(--fig-muted,#646c77);
+      --pp-ink:var(--fig-ink,#202831); --pp-fill:var(--fig-fill,#f3f1ec);
+    }
+    @media (prefers-color-scheme:dark) {
+      .planetary-parts {
+        --pp-sun:var(--fig-orange,#f0a060); --pp-planet:var(--fig-green,#7cc884);
+        --pp-arm:var(--fig-blue,#8ab6ff); --pp-ring:var(--fig-muted,#a6a6b0);
+        --pp-ink:var(--fig-ink,#eee); --pp-fill:var(--fig-fill,#22242a);
+      }
+    }
+  </style>
+  <defs>
+    <path id="pp-leaders" d="M94 44H119L138 41M94 98H161L189 96M314 49H258L222 44M314 94H251L232 118"/>
+    <!-- A six-unit tooth pitch gives 30 teeth on each wheel and 90 on the ring. -->
+    <g id="pp-wheel" fill="currentColor">
+      <circle r="28.648" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="3 3" stroke-dashoffset="1.5"/>
+      <circle r="26.5"/>
+      <circle r="22" fill="var(--pp-fill)"/>
+      <circle r="22" opacity=".18"/>
+    </g>
+    <g id="pp-planet" color="var(--pp-planet)">
+      <use href="#pp-wheel" transform="translate(57.296 0) rotate(6)"/>
+      <path d="M8 0H57.296" stroke="var(--pp-arm)" stroke-width="7"/>
+      <circle cx="57.296" r="6" fill="var(--pp-arm)" stroke="var(--pp-fill)" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <g transform="translate(205 103) rotate(-90)" fill="none">
+    <circle r="91" stroke="var(--pp-ring)" stroke-width="7"/>
+    <circle r="85.944" stroke="var(--pp-ring)" stroke-width="5" stroke-dasharray="3 3" stroke-dashoffset="1.5"/>
+    <use href="#pp-wheel" color="var(--pp-sun)"/>
+    <use href="#pp-planet"/>
+    <use href="#pp-planet" transform="rotate(120)"/>
+    <use href="#pp-planet" transform="rotate(240)"/>
+    <circle r="9" stroke="var(--pp-arm)" stroke-width="4" fill="var(--pp-fill)"/>
+  </g>
+  <g stroke="var(--pp-ink)" stroke-width="1.3" fill="none" stroke-linejoin="round">
+    <use href="#pp-leaders" stroke="var(--pp-fill)" stroke-width="3.5"/>
+    <use href="#pp-leaders"/>
+  </g>
+  <g fill="var(--pp-ink)" font-family="system-ui,sans-serif" font-size="15" font-weight="600">
+    <circle cx="138" cy="41" r="2.5"/><circle cx="189" cy="96" r="2.5"/>
+    <circle cx="222" cy="44" r="2.5"/><circle cx="232" cy="118" r="2.5"/>
+    <text x="86" y="49" text-anchor="end">Ring gear</text>
+    <text x="86" y="103" text-anchor="end">Sun gear</text>
+    <text x="321" y="54">Planet gear</text>
+    <text x="321" y="99">Carrier</text>
+  </g>
+</svg>

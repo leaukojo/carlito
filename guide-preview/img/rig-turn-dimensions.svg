@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 334" width="420" height="334">
+<title>Two right triangles share the radius from the turn centre to the kingpin</title>
+<!-- Worked example at 22 units/m. A 264-unit front radius and 88-unit wheelbase
+     give a 248.902-unit joint radius. The two lower legs both measure 176 units. -->
+<style>
+.rtd-bg{fill:var(--bg,#fbfcfe)}
+@media (prefers-color-scheme:dark){.rtd-bg{fill:var(--bg,#152435)}}
+.rtd-text{font:600 14px system-ui,"Segoe UI",sans-serif}
+.rtd-ink{color:var(--fig-ink,#1c1c1f)}
+.rtd-muted{color:var(--fig-muted,#6b6b75)}
+.rtd-blue{color:var(--fig-blue,#1d5ca8)}
+.rtd-orange{color:var(--fig-orange,#c45a12)}
+.rtd-paper{fill:var(--fig-fill,#f3f1ec)}
+@media (prefers-color-scheme:dark){
+.rtd-ink{color:var(--fig-ink,#e9e7e2)}
+.rtd-muted{color:var(--fig-muted,#a6a6b0)}
+.rtd-blue{color:var(--fig-blue,#8ab6ff)}
+.rtd-orange{color:var(--fig-orange,#f0a060)}
+.rtd-paper{fill:var(--fig-fill,#22242a)}
+}
+</style>
+<rect class="rtd-bg" width="100%" height="100%" rx="12"/>
+<g class="rtd-text">
+  <g class="rtd-paper">
+    <path d="M32 144 L280.9 56 V144 L156.45 268.45 Z"/>
+  </g>
+  <g class="rtd-ink" fill="currentColor">
+    <path d="M280.9 56 V144 L156.45 268.45" stroke="currentColor" stroke-width="3" fill="none"/>
+    <path d="M268.9 144 V132 H280.9 M147.96 259.96 L156.45 251.48 L164.94 259.96" stroke="currentColor" stroke-width="1.6" fill="none"/>
+    <text x="296" y="105">4 m</text>
+    <text x="238" y="226">8 m</text>
+    <text x="9" y="171">Turn</text>
+    <text x="9" y="189">centre</text>
+    <text x="296" y="149">Kingpin</text>
+    <text x="296" y="167" font-weight="400">over rear axle</text>
+  </g>
+  <g class="rtd-orange" fill="currentColor">
+    <path d="M32 144 L280.9 56" stroke="currentColor" stroke-width="2.5"/>
+    <circle cx="280.9" cy="56" r="5"/>
+    <text x="133" y="85">12 m</text>
+    <text x="280.9" y="34" text-anchor="middle">Truck’s front axle</text>
+  </g>
+  <g class="rtd-blue" fill="currentColor">
+    <path d="M32 144 L156.45 268.45" stroke="currentColor" stroke-width="2.5"/>
+    <circle cx="156.45" cy="268.45" r="5"/>
+    <text x="60" y="227">8 m</text>
+    <text x="156.45" y="296" text-anchor="middle">Trailer axle</text>
+  </g>
+  <g class="rtd-muted" fill="currentColor">
+    <path d="M32 144 H280.9" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <text x="129" y="134">11.3 m</text>
+  </g>
+  <g class="rtd-ink" fill="currentColor">
+    <circle cx="32" cy="144" r="5"/>
+    <circle cx="280.9" cy="144" r="5"/>
+  </g>
+</g>
+</svg>

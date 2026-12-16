@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 126" width="420" height="126" class="coupling-overview" style="max-width: 34rem">
+<title>The engine shaft keeps turning while the gearbox input shaft stops and starts</title>
+<style>
+.coupling-overview {
+  --co-fill: var(--fig-fill, #f3f1ec);
+  --co-metal: var(--fig-grid, #e3e0d8);
+  --co-ink: var(--fig-ink, #1c1c1f);
+  --co-engine: var(--fig-orange, #a4490e);
+  --co-input: var(--fig-blue, #1d5ca8);
+}
+@media (prefers-color-scheme: dark) {
+  .coupling-overview {
+    --co-fill: var(--fig-fill, #22242a);
+    --co-metal: var(--fig-grid, #30323a);
+    --co-ink: var(--fig-ink, #e9e7e2);
+    --co-engine: var(--fig-orange, #f0a060);
+    --co-input: var(--fig-blue, #8ab6ff);
+  }
+}
+@keyframes coupling-engine-turn {
+  to { stroke-dashoffset: -100; }
+}
+@keyframes coupling-input-turn {
+  0%, 10% { stroke-dashoffset: 0; }
+  90%, 100% { stroke-dashoffset: -300; }
+}
+.co-turn { stroke-dasharray: 40 60; }
+.co-engine-turn { animation: coupling-engine-turn 1.2s linear infinite; }
+.co-input-turn { animation: coupling-input-turn 8s ease-in-out infinite; }
+</style>
+<g stroke-linecap="round" stroke-linejoin="round" font-family="system-ui, sans-serif" font-size="17" font-weight="600" text-anchor="middle">
+  <rect width="420" height="126" rx="16" fill="var(--co-fill)"/>
+  <g fill="var(--co-metal)" stroke="var(--co-ink)" stroke-width="1.7">
+    <path d="M112 47h37v10h-37Z M283 47h53v10h-53Z"/>
+    <path d="M17 36h15l9-11h52l9 11h14v32h-14l-9 11H41l-9-11H17Z"/>
+    <rect x="145" y="22" width="142" height="60" rx="10"/>
+    <path d="m330 39 11-8h61v42h-61l-11-8Z"/>
+  </g>
+
+  <path d="M130 75v12 M308 75v12" fill="none" stroke="var(--co-ink)" stroke-width="1.25"/>
+  <g fill="none">
+    <g stroke="var(--co-engine)">
+      <ellipse cx="130" cy="52" rx="8" ry="21" opacity=".35"/>
+      <ellipse class="co-turn co-engine-turn" cx="130" cy="52" rx="8" ry="21" pathLength="100" stroke-width="3"/>
+    </g>
+    <g stroke="var(--co-input)">
+      <ellipse cx="308" cy="52" rx="8" ry="21" opacity=".35"/>
+      <ellipse class="co-turn co-input-turn" cx="308" cy="52" rx="8" ry="21" pathLength="100" stroke-width="3"/>
+    </g>
+  </g>
+
+  <g fill="var(--co-ink)">
+    <text x="66" y="58">Engine</text>
+    <text x="216" y="47" font-size="15">Clutch / <tspan x="216" y="66">Torque Converter</tspan></text>
+    <text x="367" y="58">Gearbox</text>
+    <text x="130" y="104">cannot stop</text>
+    <text x="308" y="104">can stop or turn</text>
+  </g>
+</g>
+</svg>

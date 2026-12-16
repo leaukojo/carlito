@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 177" width="420" height="177">
+<title>Liquid surging towards the front of two tanks under braking</title>
+<!-- Schematic longitudinal sections. The gap in each plate represents a hole.
+     California Commercial Driver Handbook, section 8.2. -->
+<style>
+.tbf-bg{fill:var(--bg,#fbfcfe)}
+@media (prefers-color-scheme:dark){.tbf-bg{fill:var(--bg,#152435)}}
+.tbf-label{font:600 14px system-ui,sans-serif;text-anchor:middle;fill:var(--fig-ink,#1c1c1f)}
+.tbf-tank{fill:none;stroke:var(--fig-ink,#1c1c1f);stroke-width:2}
+.tbf-water{fill:var(--fig-blue,#1d5ca8);fill-opacity:.24}
+.tbf-flow{fill:none;stroke:var(--fig-blue,#1d5ca8);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.tbf-wall{fill:none;stroke:var(--fig-orange,#c45a12);stroke-width:5}
+@media (prefers-color-scheme:dark){
+.tbf-label{fill:var(--fig-ink,#e9e7e2)}
+.tbf-tank{stroke:var(--fig-ink,#e9e7e2)}
+.tbf-water{fill:var(--fig-blue,#8ab6ff)}
+.tbf-flow{stroke:var(--fig-blue,#8ab6ff)}
+.tbf-wall{stroke:var(--fig-orange,#f0a060)}
+}
+</style>
+<rect class="tbf-bg" width="100%" height="100%" rx="12"/>
+<g class="tbf-label">
+  <text x="104" y="20">No internal walls</text>
+  <text x="316" y="20">With baffles</text>
+  <text x="104" y="162">Front</text>
+  <text x="316" y="162">Front</text>
+</g>
+<g class="tbf-tank">
+  <path d="M76 157H24l7-5m-7 5 7 5M288 157h-52l7-5m-7 5 7 5"/>
+</g>
+<defs>
+  <rect id="tbf-shell" width="184" height="100" rx="24"/>
+  <clipPath id="tbf-cut"><use href="#tbf-shell"/></clipPath>
+</defs>
+<g transform="translate(12 34)">
+  <g clip-path="url(#tbf-cut)">
+    <path class="tbf-water" d="M0 11Q55 34 184 74V100H0Z"/>
+    <path class="tbf-flow" d="M0 11Q55 34 184 74M132 76H36l9-6m-9 6 9 6"/>
+  </g>
+  <use href="#tbf-shell" class="tbf-tank"/>
+</g>
+<g transform="translate(224 34)">
+  <g clip-path="url(#tbf-cut)">
+    <path class="tbf-water" d="M0 30L62 50V32L122 52V34L184 54V100H0Z"/>
+    <path class="tbf-flow" d="M0 30L62 50M62 32L122 52M122 34L184 54"/>
+    <path class="tbf-wall" d="M62 0V60M62 84V100M122 0V60M122 84V100"/>
+    <path class="tbf-flow" d="M81 72H43l8-5m-8 5 8 5M141 72H103l8-5m-8 5 8 5"/>
+  </g>
+  <use href="#tbf-shell" class="tbf-tank"/>
+</g>
+</svg>

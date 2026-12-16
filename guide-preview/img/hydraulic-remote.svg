@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="546" viewBox="0 0 600 546" class="hydraulic-remote" style="max-width:38rem">
+<title>Single-acting and double-acting hydraulic cylinders</title>
+<desc>Three schematic circuits show single-acting extension and double-acting extension and retraction. A single-acting cylinder has one oil connection and a vent in this piston-cylinder example; an external load returns the rod and oil exits through the same hose. In the double-acting cylinder, the valve reverses the connections between pump, tank and the two work hoses. The crossing paths inside the valve are separate. The cylinder barrel and rod length remain the same in each position.</desc>
+<style>
+.hydraulic-remote{--bg:var(--fig-fill,#f3f1ec);--ink:var(--fig-ink,#1c1c1f);--metal:var(--fig-grid,#e3e0d8);--pressure:var(--fig-red,#b3261e);--return:var(--fig-blue,#1d5ca8)}
+@media(prefers-color-scheme:dark){.hydraulic-remote{--bg:var(--fig-fill,#22242a);--ink:var(--fig-ink,#e9e7e2);--metal:var(--fig-grid,#30323a);--pressure:var(--fig-red,#ff918b);--return:var(--fig-blue,#8ab6ff)}}
+.hydraulic-remote text{font-family:system-ui,sans-serif;fill:var(--ink)}
+.head{font-size:18px;font-weight:650}.label{font-size:14px;font-weight:600}.small{font-size:13px}
+</style>
+<rect width="600" height="546" rx="16" fill="var(--bg)"/>
+<g stroke-linejoin="round" stroke-linecap="butt">
+<g transform="translate(0 0)">
+<text x="24" y="25" class="head">Single-acting · extending</text>
+<rect x="91" y="52" width="78" height="82" rx="6" fill="var(--metal)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="20" y="76" class="label">Pump</text>
+<text x="130" y="153" text-anchor="middle" class="label">Valve</text>
+<path d="M65 71L82 71" fill="none" stroke="var(--pressure)" stroke-width="3.5"/><path d="M91 71L82 76L82 66Z" fill="var(--pressure)"/>
+
+<path d="M91 71L169 71" fill="none" stroke="var(--pressure)" stroke-width="3.5"/>
+<!-- Fixed cylinder barrel, two chambers and one rigid rod. -->
+<rect x="252" y="78" width="216" height="48" rx="2" fill="var(--bg)"/>
+<rect x="254" y="80" width="121" height="44" fill="var(--pressure)" opacity=".23"/>
+
+<rect x="387" y="95" width="170" height="14" rx="1" fill="var(--metal)" stroke="var(--ink)" stroke-width="1.6"/>
+<rect x="375" y="79" width="12" height="46" fill="var(--ink)"/>
+<!-- The gland stops at the rod surfaces; no line crosses the rod. -->
+<path d="M468 95V78H252V126H468V109" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+<path d="M169 71L222 71L222 48L275 48L275 69" fill="none" stroke="var(--pressure)" stroke-width="3.5"/><path d="M275 78L270 69L280 69Z" fill="var(--pressure)"/>
+<path d="M448 78V66M443 66H453" fill="none" stroke="var(--ink)" stroke-width="1.6"/><text x="448" y="57" text-anchor="middle" class="small">Vent</text>
+<path d="M486 78L548 78" fill="none" stroke="var(--ink)" stroke-width="2.4"/><path d="M557 78L548 83L548 73Z" fill="var(--ink)"/>
+<text x="390" y="153" text-anchor="middle" class="small">Gravity returns the rod; oil uses the same hose.</text>
+</g>
+<path d="M20 171H580M20 342H580" stroke="var(--metal)" stroke-width="2"/>
+<g transform="translate(0 171)">
+<text x="24" y="25" class="head">Double-acting · extending</text>
+<rect x="91" y="52" width="78" height="82" rx="6" fill="var(--metal)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="20" y="76" class="label">Pump</text><text x="20" y="120" class="label">Tank</text>
+<text x="130" y="153" text-anchor="middle" class="label">Valve</text>
+<path d="M65 71L82 71" fill="none" stroke="var(--pressure)" stroke-width="3.5"/><path d="M91 71L82 76L82 66Z" fill="var(--pressure)"/>
+<path d="M91 115L74 115" fill="none" stroke="var(--return)" stroke-width="3.5"/><path d="M65 115L74 110L74 120Z" fill="var(--return)"/>
+<path d="M91 71L169 71" fill="none" stroke="var(--pressure)" stroke-width="3.5"/><path d="M91 115L169 115" fill="none" stroke="var(--return)" stroke-width="3.5"/>
+<!-- Fixed cylinder barrel, two chambers and one rigid rod. -->
+<rect x="252" y="78" width="216" height="48" rx="2" fill="var(--bg)"/>
+<rect x="254" y="80" width="121" height="44" fill="var(--pressure)" opacity=".23"/>
+<rect x="387" y="80" width="79" height="44" fill="var(--return)" opacity=".23"/>
+<rect x="387" y="95" width="170" height="14" rx="1" fill="var(--metal)" stroke="var(--ink)" stroke-width="1.6"/>
+<rect x="375" y="79" width="12" height="46" fill="var(--ink)"/>
+<!-- The gland stops at the rod surfaces; no line crosses the rod. -->
+<path d="M468 95V78H252V126H468V109" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+<path d="M169 71L222 71L222 48L275 48L275 69" fill="none" stroke="var(--pressure)" stroke-width="3.5"/><path d="M275 78L270 69L280 69Z" fill="var(--pressure)"/>
+<path d="M448 126L448 141L222 141L222 115L178 115" fill="none" stroke="var(--return)" stroke-width="3.5"/><path d="M169 115L178 110L178 120Z" fill="var(--return)"/>
+<path d="M486 78L548 78" fill="none" stroke="var(--ink)" stroke-width="2.4"/><path d="M557 78L548 83L548 73Z" fill="var(--ink)"/>
+
+</g>
+<g transform="translate(0 342)">
+<text x="24" y="25" class="head">Double-acting · retracting</text>
+<rect x="91" y="52" width="78" height="82" rx="6" fill="var(--metal)" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="20" y="76" class="label">Pump</text><text x="20" y="120" class="label">Tank</text>
+<text x="130" y="153" text-anchor="middle" class="label">Valve</text>
+<path d="M65 71L82 71" fill="none" stroke="var(--pressure)" stroke-width="3.5"/><path d="M91 71L82 76L82 66Z" fill="var(--pressure)"/>
+<path d="M91 115L74 115" fill="none" stroke="var(--return)" stroke-width="3.5"/><path d="M65 115L74 110L74 120Z" fill="var(--return)"/>
+<path d="M91 115L169 71" fill="none" stroke="var(--return)" stroke-width="3.5"/><path d="M91 71L169 115" fill="none" stroke="var(--metal)" stroke-width="10"/><path d="M91 71L169 115" fill="none" stroke="var(--pressure)" stroke-width="3.5"/>
+<!-- Fixed cylinder barrel, two chambers and one rigid rod. -->
+<rect x="252" y="78" width="216" height="48" rx="2" fill="var(--bg)"/>
+<rect x="254" y="80" width="56" height="44" fill="var(--return)" opacity=".23"/>
+<rect x="322" y="80" width="144" height="44" fill="var(--pressure)" opacity=".23"/>
+<rect x="322" y="95" width="170" height="14" rx="1" fill="var(--metal)" stroke="var(--ink)" stroke-width="1.6"/>
+<rect x="310" y="79" width="12" height="46" fill="var(--ink)"/>
+<!-- The gland stops at the rod surfaces; no line crosses the rod. -->
+<path d="M468 95V78H252V126H468V109" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+<path d="M275 78L275 48L222 48L222 71L178 71" fill="none" stroke="var(--return)" stroke-width="3.5"/><path d="M169 71L178 66L178 76Z" fill="var(--return)"/>
+<path d="M169 115L222 115L222 141L448 141L448 135" fill="none" stroke="var(--pressure)" stroke-width="3.5"/><path d="M448 126L453 135L443 135Z" fill="var(--pressure)"/>
+<path d="M557 78L495 78" fill="none" stroke="var(--ink)" stroke-width="2.4"/><path d="M486 78L495 73L495 83Z" fill="var(--ink)"/>
+
+</g>
+<path d="M135 523H159" stroke="var(--pressure)" stroke-width="4"/><text x="169" y="528" class="label">Pressurised oil</text>
+<path d="M333 523H357" stroke="var(--return)" stroke-width="4"/><text x="367" y="528" class="label">Returning oil</text>
+</g>
+</svg>

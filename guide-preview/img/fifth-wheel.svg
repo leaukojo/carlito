@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" width="640" height="390" class="fw-motion" style="max-width:42rem">
+<title>Fifth wheel articulation and locked kingpin</title>
+<desc>The top view shows a trailer turning around its kingpin while the fifth wheel stays fixed. The side view shows the trailer and fifth wheel rocking together around a transverse bearing. The lower section shows how the jaws retain the kingpin.</desc>
+<style>
+.fw-motion{--bg:var(--fig-fill,#f3f1ec);--grid:var(--fig-grid,#e3e0d8);--ink:var(--fig-ink,#1c1c1f);--blue:var(--fig-blue,#1d5ca8);--orange:var(--fig-orange,#a4490e)}
+@media(prefers-color-scheme:dark){.fw-motion{--bg:var(--fig-fill,#22242a);--grid:var(--fig-grid,#30323a);--ink:var(--fig-ink,#e9e7e2);--blue:var(--fig-blue,#8ab6ff);--orange:var(--fig-orange,#f0a060)}}
+.fw-motion text{font:600 13px system-ui,sans-serif;fill:var(--ink);stroke:none}
+.fw-motion .fw-heading{font-size:15px}
+.fw-motion .fw-yaw{transform-origin:128px 115px;transform-box:view-box;animation:fw-yaw 10s ease-in-out infinite}
+.fw-motion .fw-pitch{transform-origin:443px 131px;transform-box:view-box;animation:fw-pitch 10s ease-in-out infinite}
+@keyframes fw-yaw{0%,50%,100%{transform:rotate(0deg)}12%{transform:rotate(-22deg)}35%{transform:rotate(22deg)}}
+@keyframes fw-pitch{0%,50%,100%{transform:rotate(0deg)}62%{transform:rotate(-9deg)}85%{transform:rotate(9deg)}}
+@media(prefers-reduced-motion:reduce){.fw-motion .fw-yaw{animation:none;transform:rotate(-22deg)}.fw-motion .fw-pitch{animation:none;transform:rotate(-9deg)}}
+</style>
+<rect width="640" height="390" rx="14" fill="var(--bg)"/>
+<g stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M320 12V220M15 225H625" stroke="var(--grid)" stroke-width="2"/>
+  <text class="fw-heading" x="160" y="23" text-anchor="middle">Yaw · top view</text>
+  <text class="fw-heading" x="480" y="23" text-anchor="middle">Pitch · side view</text>
+  <!-- Fixed tractor chassis, tyres, cab and fifth-wheel plate in top view. -->
+  <g fill="var(--grid)">
+    <rect x="48" y="101" width="108" height="28" rx="3"/>
+    <rect x="39" y="91" width="12" height="9" rx="2" fill="var(--ink)"/><rect x="39" y="130" width="12" height="9" rx="2" fill="var(--ink)"/>
+    <path d="M103 93H116V100H103ZM103 130H116V137H103ZM130 93H143V100H130ZM130 130H143V137H130Z" fill="var(--ink)"/>
+    <rect x="19" y="91" width="59" height="48" rx="8"/>
+    <path d="M29 93V137M64 93V137" fill="none"/>
+    <path d="M128 96C113 96 108 106 108 115S113 134 128 134H145L137 121H128A6 6 0 1 1 128 109H137L145 96Z" fill="var(--orange)" fill-opacity=".22" stroke="var(--orange)"/>
+  </g>
+  <!-- Dashed straight reference; the transparent trailer reveals the coupling underneath. -->
+  <rect x="97" y="88" width="179" height="54" rx="3" fill="none" stroke-dasharray="4 4" opacity=".42"/>
+  <g class="fw-yaw">
+    <rect x="97" y="88" width="179" height="54" rx="3" fill="var(--blue)" fill-opacity=".14" stroke="var(--blue)" stroke-width="2"/>
+    <path d="M128 115H268" stroke="var(--blue)" stroke-dasharray="4 4" opacity=".5"/>
+    <g fill="var(--ink)"><path d="M237 92H248V100H237ZM237 130H248V138H237ZM253 92H264V100H253ZM253 130H264V138H253Z"/></g>
+  </g>
+  <circle cx="128" cy="115" r="4.5" fill="var(--orange)" stroke="var(--bg)"/>
+  <path d="M128 115L93 64H64" fill="none" stroke="var(--orange)"/>
+  <text x="61" y="60" text-anchor="middle">Kingpin</text>
+  <!-- Fixed tractor in side view. The trailer and plate rock as one assembly. -->
+  <g fill="var(--grid)">
+    <rect x="357" y="143" width="116" height="13" rx="2"/>
+    <path d="M333 145V103L345 83H381V145Z"/>
+    <path d="M338 103L349 88H365V103Z" fill="var(--bg)"/>
+    <path d="M431 143L434 131H452L456 143Z"/>
+    <circle cx="351" cy="158" r="13" fill="var(--ink)"/><circle cx="351" cy="158" r="5"/>
+    <circle cx="434" cy="158" r="13" fill="var(--ink)"/><circle cx="434" cy="158" r="5"/>
+    <circle cx="462" cy="158" r="13" fill="var(--ink)"/><circle cx="462" cy="158" r="5"/>
+  </g>
+  <rect x="400" y="65" width="209" height="54" rx="3" fill="none" stroke-dasharray="4 4" opacity=".42"/>
+  <g class="fw-pitch">
+    <rect x="400" y="65" width="209" height="54" rx="3" fill="var(--blue)" fill-opacity=".14" stroke="var(--blue)" stroke-width="2"/>
+    <rect x="400" y="115" width="209" height="4" fill="var(--blue)" fill-opacity=".35" stroke="var(--blue)"/>
+    <path d="M439 119H447V127H439Z" fill="var(--orange)" stroke="var(--orange)"/>
+    <path d="M418 119H438V125H418ZM448 119H468V125H448Z" fill="var(--orange)" fill-opacity=".22" stroke="var(--orange)"/>
+    <path d="M429 125H457L451 131H435Z" fill="var(--orange)" fill-opacity=".22" stroke="var(--orange)"/>
+    <path d="M550 119V148H596V119" fill="var(--grid)"/>
+    <circle cx="558" cy="158" r="13" fill="var(--ink)"/><circle cx="558" cy="158" r="5" fill="var(--grid)"/>
+    <circle cx="587" cy="158" r="13" fill="var(--ink)"/><circle cx="587" cy="158" r="5" fill="var(--grid)"/>
+  </g>
+  <circle cx="443" cy="131" r="4.5" fill="var(--orange)" stroke="var(--bg)"/>
+  <path d="M443 131L484 200H503" fill="none" stroke="var(--orange)"/>
+  <text x="506" y="204">Pivot bearing</text>
+  <!-- Section through kingpin: jaws surround neck, flange below jaws. -->
+  <text class="fw-heading" x="320" y="248" text-anchor="middle">Locked kingpin · section</text>
+  <g fill="var(--grid)">
+    <rect x="235" y="269" width="170" height="12" rx="2"/>
+    <path d="M308 281H332V300H327V323H332V334H308V323H313V300H308Z" fill="var(--orange)" stroke="var(--orange)"/>
+    <path d="M240 281H306V294H240ZM334 281H400V294H334Z" fill="var(--blue)" fill-opacity=".25" stroke="var(--blue)"/>
+    <path d="M255 294H305V303H313V319H255ZM385 294H335V303H327V319H385Z"/>
+  </g>
+  <g fill="none" stroke-width="1.1"><path d="M235 275H175"/><path d="M245 287L208 309H175"/><path d="M370 310L416 325H460"/><path d="M320 337V352" stroke="var(--orange)"/></g>
+  <text x="170" y="279" text-anchor="end">Trailer plate</text>
+  <text x="170" y="313" text-anchor="end">Fifth wheel</text>
+  <text x="465" y="329">Locking jaws</text>
+  <text x="320" y="368" text-anchor="middle">Kingpin</text>
+</g>
+</svg>

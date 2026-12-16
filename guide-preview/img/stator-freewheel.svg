@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 391" width="420" height="391">
+  <title>How turbine speed and stator motion change the return flow</title>
+  <style>
+    .sf-impeller { color: var(--fig-orange,#c45a12); }
+    .sf-stator { color: var(--fig-green,#2e7d32); }
+    .sf-turbine { color: var(--fig-blue,#1d5ca8); }
+    .sf-pump { animation: sf-rise 0.8s linear infinite; }
+    .sf-runner { animation: sf-rise 0.9s linear infinite; }
+    .sf-free { animation: sf-turn 2s linear infinite; }
+    .sf-oil { stroke-dasharray: 6 14; stroke-width: 3.5; animation: sf-flow .32s linear infinite; }
+    .sf-drag { animation-duration: .65s; }
+    @keyframes sf-rise { to { transform: translateY(-28px); } }
+    @keyframes sf-turn { to { transform: translateY(-56px); } }
+    @keyframes sf-flow { to { stroke-dashoffset: -20; } }
+  </style>
+  <defs>
+    <clipPath id="sf-window"><rect width="420" height="76"/></clipPath>
+    <marker id="sf-tip" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10"
+            refX="0" refY="5" orient="auto">
+      <path d="M0 0 L11 5 L0 10Z" fill="var(--fig-blue,#1d5ca8)"/>
+    </marker>
+    <!-- Each moving row repeats after one blade spacing. -->
+    <path id="sf-pump-blade" d="M21 -8 Q42 3 66 9 V16 Q42 10 21 -1Z"/>
+    <g id="sf-pump-row" class="sf-impeller" fill="currentColor">
+      <use href="#sf-pump-blade"/>
+      <use href="#sf-pump-blade" y="28"/>
+      <use href="#sf-pump-blade" y="56"/>
+      <use href="#sf-pump-blade" y="84"/>
+    </g>
+    <path id="sf-runner-blade" d="M354 -5 Q378 -16 399 -9 V-2 Q378 -9 354 2Z"/>
+    <g id="sf-runner-row" class="sf-turbine" fill="currentColor" opacity=".72">
+      <use href="#sf-runner-blade"/>
+      <use href="#sf-runner-blade" y="28"/>
+      <use href="#sf-runner-blade" y="56"/>
+      <use href="#sf-runner-blade" y="84"/>
+      <use href="#sf-runner-blade" y="112"/>
+    </g>
+    <path id="sf-blade" stroke="none" fill="var(--fig-green,#2e7d32)" d="M156 36 Q199 46 253 16 Q262 14 258 23 Q202 56 161 42Z"/>
+    <path id="sf-redirect" d="M391 22 Q373 20 354 28 C302 50 245 61 196 55 C155 50 120 34 82 15"/>
+    <path id="sf-hit" d="M342 65 Q290 65 239 40"/>
+    <path id="sf-deflect" d="M226 39 Q179 79 83 61"/>
+    <path id="sf-pass" d="M342 65 Q290 65 239 40 C220 31 144 48 83 21"/>
+    <g id="sf-passage">
+      <use href="#sf-blade" y="-15"/>
+      <use href="#sf-pass" marker-end="url(#sf-tip)"/>
+      <use href="#sf-pass" class="sf-oil"/>
+    </g>
+  </defs>
+  <path d="M6 128 H414 M6 260 H414" stroke="var(--fig-grid,#ccc)"/>
+  <g font-family="system-ui,sans-serif" font-size="14" text-anchor="middle" fill="var(--fig-ink,#222)">
+    <g font-weight="650">
+      <g class="sf-impeller" fill="currentColor">
+        <text x="44" y="16">Impeller</text>
+        <text x="44" y="148">Impeller</text>
+        <text x="44" y="280">Impeller</text>
+      </g>
+      <g class="sf-stator" fill="currentColor">
+        <text x="207" y="16">Stator held</text>
+        <text x="207" y="148">Stator stuck</text>
+        <text x="207" y="280">Stator freewheeling</text>
+      </g>
+      <g class="sf-turbine" fill="currentColor">
+        <text x="359" y="16">Turbine at rest</text>
+        <text x="352" y="148">Turbine turning</text>
+        <text x="352" y="280">Turbine turning</text>
+      </g>
+    </g>
+    <text x="210" y="117">The stator turns the oil to help the impeller.</text>
+    <text x="210" y="249">The oil hits the back of the blade and slows down.</text>
+    <text x="210" y="381">The blades turn with the oil and let it pass.</text>
+  </g>
+  <g fill="none" stroke="var(--fig-blue,#1d5ca8)" stroke-width="1.6">
+    <g transform="translate(0 24)" clip-path="url(#sf-window)">
+      <g stroke="none">
+        <use class="sf-pump" href="#sf-pump-row"/>
+        <use href="#sf-runner-row" y="16"/>
+        <use href="#sf-blade"/>
+      </g>
+      <use href="#sf-redirect" marker-end="url(#sf-tip)"/>
+      <use href="#sf-redirect" class="sf-oil"/>
+    </g>
+    <g transform="translate(0 156)" clip-path="url(#sf-window)">
+      <g stroke="none">
+        <use class="sf-pump" href="#sf-pump-row"/>
+        <use class="sf-runner" href="#sf-runner-row"/>
+        <use href="#sf-blade"/>
+      </g>
+      <use href="#sf-hit" marker-end="url(#sf-tip)"/>
+      <use href="#sf-hit" class="sf-oil"/>
+      <use href="#sf-deflect" marker-end="url(#sf-tip)"/>
+      <use href="#sf-deflect" class="sf-oil sf-drag"/>
+    </g>
+    <g transform="translate(0 288)" clip-path="url(#sf-window)">
+      <g stroke="none">
+        <use class="sf-pump" href="#sf-pump-row"/>
+        <use class="sf-runner" href="#sf-runner-row"/>
+      </g>
+      <g class="sf-free">
+        <use href="#sf-passage" y="-56"/>
+        <use href="#sf-passage"/>
+        <use href="#sf-passage" y="56"/>
+        <use href="#sf-passage" y="112"/>
+      </g>
+    </g>
+  </g>
+</svg>

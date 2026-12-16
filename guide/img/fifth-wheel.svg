@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 224" width="420" height="224" class="towfw-figure" style="max-width: 34rem">
+<title>Fifth wheel from above and a section through its locked kingpin</title>
+<style>
+.towfw-figure {
+  --towfw-fill: var(--fig-fill, #f3f1ec);
+  --towfw-grid: var(--fig-grid, #e3e0d8);
+  --towfw-ink: var(--fig-ink, #1c1c1f);
+  --towfw-blue: var(--fig-blue, #1d5ca8);
+  --towfw-orange: var(--fig-orange, #a4490e);
+}
+@media (prefers-color-scheme: dark) {
+.towfw-figure {
+  --towfw-fill: var(--fig-fill, #22242a);
+  --towfw-grid: var(--fig-grid, #30323a);
+  --towfw-ink: var(--fig-ink, #e9e7e2);
+  --towfw-blue: var(--fig-blue, #8ab6ff);
+  --towfw-orange: var(--fig-orange, #f0a060);
+}
+}
+.towfw-figure text { font: 600 14px system-ui, sans-serif; fill: var(--towfw-ink); stroke: none }
+</style>
+<rect width="420" height="224" rx="14" fill="var(--towfw-fill)"/>
+<g fill="var(--towfw-grid)" stroke="var(--towfw-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" text-anchor="middle">
+  <!-- Schematic. The neck sits inside the jaw and the pin head below it. -->
+  <path d="M202 14V210" stroke="var(--towfw-grid)" stroke-width="2"/>
+  <text x="100" y="23">From above</text>
+  <text x="311" y="23">Side cutaway</text>
+  <path d="M29 147V92C29 16 172 16 172 92V147L148 165H133L112 112V94A12 12 0 1 0 88 94V112L67 165H53Z" fill="var(--towfw-blue)" fill-opacity=".15" stroke="var(--towfw-blue)"/>
+  <path d="M42 134V92C42 36 159 36 159 92V134M55 136V96Q55 71 78 67M145 136V96Q145 71 122 67" fill="none" stroke="var(--towfw-blue)" opacity=".6"/>
+  <circle cx="100" cy="94" r="6" stroke="var(--towfw-orange)" fill="var(--towfw-orange)"/>
+  <path d="M100 174V113M94 122L100 113L106 122" stroke="var(--towfw-orange)" stroke-width="2.5" fill="none"/>
+  <text x="100" y="192">Slot at the rear</text>
+  <text x="312" y="52">Trailer floor</text>
+  <rect x="221" y="62" width="180" height="15" rx="2"/>
+  <path d="M294 77H328V104H322V125H328V138H294V125H300V104H294Z" fill="var(--towfw-orange)" stroke="var(--towfw-orange)"/>
+  <path d="M229 78H292V96H229ZM330 78H394V96H330Z" stroke="var(--towfw-blue)" fill="var(--towfw-blue)" fill-opacity=".16"/>
+  <path d="M246 97V120H298V106H277V97ZM376 97V120H324V106H345V97Z"/>
+  <path d="M238 88L221 106V137M356 112L377 132V151" fill="none" stroke-width="1.2"/>
+  <text x="244" y="153">Plate</text>
+  <text x="371" y="168">Jaw</text>
+  <path d="M311 142V177" stroke="var(--towfw-orange)"/>
+  <text x="311" y="194">Kingpin</text>
+</g>
+</svg>

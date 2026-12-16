@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 270" width="440" height="270" style="max-width: 34rem">
+<title>Two example accelerator pedal maps at the same engine RPM</title>
+<style>
+.pedal-map-figure { --map-ink: var(--fig-ink, #1c1c1f); --map-muted: var(--fig-muted, #6b6b75); --map-grid: var(--fig-grid, #e3e0d8); --map-gentle: var(--fig-blue, #1d5ca8); --map-quick: var(--fig-orange, #c45a12); }
+@media (prefers-color-scheme: dark) {
+  .pedal-map-figure { --map-ink: var(--fig-ink, #e9e7e2); --map-muted: var(--fig-muted, #a6a6b0); --map-grid: var(--fig-grid, #30323a); --map-gentle: var(--fig-blue, #8ab6ff); --map-quick: var(--fig-orange, #f0a060); }
+}
+</style>
+<g class="pedal-map-figure" font-family="system-ui, sans-serif" font-size="15">
+  <path d="M66 51h344 M66 91h344 M66 131h344 M66 171h344 M410 51v160" fill="none" stroke="var(--map-grid)"/>
+  <path d="M238 51v160" stroke="var(--map-muted)" stroke-dasharray="3 5"/>
+  <path d="M66 47v164h348" fill="none" stroke="var(--map-ink)" stroke-width="1.5"/>
+
+  <g fill="none" stroke-width="3.5" stroke-linecap="round">
+    <path d="M66 211Q238 211 410 51 M66 24h28" stroke="var(--map-gentle)"/>
+    <path d="M66 211Q238 51 410 51 M248 24h28" stroke="var(--map-quick)" stroke-dasharray="6 4"/>
+  </g>
+  <circle cx="238" cy="171" r="4.5" fill="var(--map-gentle)"/>
+  <circle cx="238" cy="91" r="4.5" fill="var(--map-quick)"/>
+
+  <g fill="var(--map-muted)" text-anchor="end">
+    <text x="56" y="56">100</text>
+    <text x="56" y="96">75</text>
+    <text x="56" y="136">50</text>
+    <text x="56" y="176">25</text>
+    <text x="56" y="216">0</text>
+  </g>
+  <g fill="var(--map-muted)" text-anchor="middle">
+    <text x="66" y="232">0</text>
+    <text x="238" y="232">50</text>
+    <text x="410" y="232">100</text>
+  </g>
+  <g fill="var(--map-ink)">
+    <text x="103" y="29">Gentle response</text>
+    <text x="285" y="29">Quicker response</text>
+    <text x="238" y="256" text-anchor="middle" font-weight="600">Pedal pressed (%)</text>
+    <text x="17" y="131" text-anchor="middle" transform="rotate(-90 17 131)" font-weight="600">Torque requested (%)</text>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="448" viewBox="0 0 500 448" role="img" aria-labelledby="heading description">
+<title id="heading">Hydraulic braking systems without and with ABS</title>
+<desc id="description">The older design transmits pressure from the master cylinder to four wheel brakes. The modern design adds a hydraulic modulator with four independently controlled outputs. Wheel-speed sensors supply information to a computer, which commands the modulator. The two independent hydraulic safety circuits and brake booster are omitted.</desc>
+<style>
+.f{font:14px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fig-ink,#1c1c1f)}
+.block{fill:var(--fig-fill,#f3f1ec);stroke:var(--fig-ink,#1c1c1f);stroke-width:1.3}
+.ink{stroke:var(--fig-ink,#1c1c1f);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wheel{fill:var(--fig-ink,#1c1c1f)}
+.hyd{stroke:var(--fig-red,#b3261e);fill:none;stroke-width:2.2;stroke-linejoin:round}
+.brake{fill:var(--fig-red,#b3261e)}
+.mod{fill:var(--fig-red,#b3261e);fill-opacity:.08;stroke:var(--fig-red,#b3261e);stroke-width:1.4}
+.signal{stroke:var(--fig-blue,#1d5ca8);fill:none;stroke-width:1.6;stroke-dasharray:4 3;stroke-linejoin:round}
+.signal-arrow{stroke:var(--fig-blue,#1d5ca8);fill:none;stroke-width:1.6;stroke-linecap:round}
+.sensor{fill:var(--fig-blue,#1d5ca8)}
+.ecu{fill:var(--fig-blue,#1d5ca8);fill-opacity:.07;stroke:var(--fig-blue,#1d5ca8);stroke-width:1.3}
+.muted{fill:var(--fig-muted,#62626a)}.rule{stroke:var(--fig-muted,#62626a);opacity:.3}
+@media(prefers-color-scheme:dark){.f{fill:var(--fig-ink,#e9e7e2)}.block{fill:var(--fig-fill,#22242a);stroke:var(--fig-ink,#e9e7e2)}.ink{stroke:var(--fig-ink,#e9e7e2)}.wheel{fill:var(--fig-ink,#e9e7e2)}.hyd,.mod{stroke:var(--fig-red,#f08a80)}.mod,.brake{fill:var(--fig-red,#f08a80)}.signal,.signal-arrow,.ecu{stroke:var(--fig-blue,#8ab6ff)}.sensor,.ecu{fill:var(--fig-blue,#8ab6ff)}.muted{fill:var(--fig-muted,#a6a6b0)}.rule{stroke:var(--fig-muted,#a6a6b0)}}
+</style>
+<g class="f">
+<g transform="translate(0 0)">
+<text x="250" y="20" text-anchor="middle" font-weight="600" font-size="16">Without ABS (older design)</text>
+<rect class="block" x="12" y="66" width="75" height="50" rx="6"/>
+<path class="ink" d="M34 74l19 25m-8 4l17 -12" stroke-width="3"/>
+<text x="49.5" y="133" text-anchor="middle" font-size="12">Brake pedal</text>
+<path class="ink" d="M87 91H105m-6 -5l6 5 -6 5"/>
+<rect class="block" x="106" y="66" width="102" height="50" rx="6"/>
+<text x="157" y="86" text-anchor="middle">Master<tspan x="157" dy="17">cylinder</tspan></text>
+<path class="hyd" d="M208 91H382V54H419 M382 84H419 M382 91V144H419 M382 114H419"/>
+<text x="250" y="175" text-anchor="middle" class="muted" font-size="12">Brake pressure follows the driver's pedal input.</text>
+<text x="437" y="39" text-anchor="middle" font-size="12" class="muted">Wheel brakes</text>
+<rect class="wheel" x="433" y="42" width="13" height="24" rx="3"/><rect class="brake" x="419" y="47" width="17" height="14" rx="2"/><rect class="wheel" x="433" y="72" width="13" height="24" rx="3"/><rect class="brake" x="419" y="77" width="17" height="14" rx="2"/><rect class="wheel" x="433" y="102" width="13" height="24" rx="3"/><rect class="brake" x="419" y="107" width="17" height="14" rx="2"/><rect class="wheel" x="433" y="132" width="13" height="24" rx="3"/><rect class="brake" x="419" y="137" width="17" height="14" rx="2"/>
+</g><g transform="translate(0 196)">
+<text x="250" y="20" text-anchor="middle" font-weight="600" font-size="16">With ABS (modern design)</text>
+<rect class="block" x="12" y="66" width="75" height="50" rx="6"/>
+<path class="ink" d="M34 74l19 25m-8 4l17 -12" stroke-width="3"/>
+<text x="49.5" y="133" text-anchor="middle" font-size="12">Brake pedal</text>
+<path class="ink" d="M87 91H105m-6 -5l6 5 -6 5"/>
+<rect class="block" x="106" y="66" width="102" height="50" rx="6"/>
+<text x="157" y="86" text-anchor="middle">Master<tspan x="157" dy="17">cylinder</tspan></text>
+<path class="hyd" d="M208 91H235"/>
+<rect class="mod" x="235" y="34" width="110" height="130" rx="6"/>
+<text x="290" y="51" text-anchor="middle" font-weight="600">ABS modulator</text>
+<rect class="mod" x="254" y="59" width="72" height="12" rx="2"/><path class="hyd" d="M282 61l14 8m0 -8l-14 8"/><path class="hyd" d="M345 65H356V54H419"/><rect class="mod" x="254" y="84" width="72" height="12" rx="2"/><path class="hyd" d="M282 86l14 8m0 -8l-14 8"/><path class="hyd" d="M345 90H361V84H419"/><rect class="mod" x="254" y="109" width="72" height="12" rx="2"/><path class="hyd" d="M282 111l14 8m0 -8l-14 8"/><path class="hyd" d="M345 115H366V114H419"/><rect class="mod" x="254" y="134" width="72" height="12" rx="2"/><path class="hyd" d="M282 136l14 8m0 -8l-14 8"/><path class="hyd" d="M345 140H371V144H419"/>
+<rect class="ecu" x="235" y="190" width="110" height="42" rx="6"/>
+<text x="290" y="207" text-anchor="middle">ABS<tspan x="290" dy="16">computer</tspan></text>
+<path class="signal" d="M290 190V164"/><path class="signal-arrow" d="M285 171l5 -7 5 7"/>
+<path class="signal" d="M475 54V211H345"/><path class="signal-arrow" d="M352 206l-7 5 7 5"/>
+<circle class="sensor" cx="458" cy="54" r="4"/><path class="signal" d="M462 54H475"/><circle class="sensor" cx="458" cy="84" r="4"/><path class="signal" d="M462 84H475"/><circle class="sensor" cx="458" cy="114" r="4"/><path class="signal" d="M462 114H475"/><circle class="sensor" cx="458" cy="144" r="4"/><path class="signal" d="M462 144H475"/>
+<text x="420" y="183" text-anchor="middle" class="muted" font-size="12">Wheel-speed<tspan x="420" dy="14">sensors</tspan></text>
+<text x="437" y="39" text-anchor="middle" font-size="12" class="muted">Wheel brakes</text>
+<rect class="wheel" x="433" y="42" width="13" height="24" rx="3"/><rect class="brake" x="419" y="47" width="17" height="14" rx="2"/><rect class="wheel" x="433" y="72" width="13" height="24" rx="3"/><rect class="brake" x="419" y="77" width="17" height="14" rx="2"/><rect class="wheel" x="433" y="102" width="13" height="24" rx="3"/><rect class="brake" x="419" y="107" width="17" height="14" rx="2"/><rect class="wheel" x="433" y="132" width="13" height="24" rx="3"/><rect class="brake" x="419" y="137" width="17" height="14" rx="2"/>
+</g>
+<path class="rule" d="M12 187H488"/>
+<path class="hyd" d="M60 440h28"/><text x="96" y="444" font-size="12">Hydraulic circuit</text>
+<path class="signal" d="M285 440h28"/><text x="321" y="444" font-size="12">Electrical signals</text>
+</g>
+</svg>

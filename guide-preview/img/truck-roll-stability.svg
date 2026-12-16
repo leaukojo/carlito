@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="302" viewBox="0 0 620 302" role="img" aria-labelledby="title desc">
+<title id="title">Roll stability control slows a truck before rollover</title>
+<desc id="desc">Rear views of a truck in a left-hand bend. On the left the outer wheels carry most of the load and the inner wheels are nearly unloaded. On the right roll stability control applies the brakes and reduces drive torque; as speed falls, the truck leans less and the wheel loads become more balanced.</desc>
+<style>
+svg{font:14px system-ui,-apple-system,"Segoe UI",sans-serif;--ink:var(--fig-ink,#1c1c1f);--muted:var(--fig-muted,#62626a);--fill:var(--fig-fill,#f3f1ec);--orange:#a45b13;--red:var(--fig-red,#b3261e);fill:var(--ink)}
+.heading{font-size:15px;font-weight:600}.body{fill:var(--fill);stroke:var(--ink);stroke-width:2}.door{fill:none;stroke:var(--muted);stroke-width:1.3}.line,.ground{fill:none;stroke:var(--muted);stroke-width:1.5}.tyre,.chassis{fill:var(--ink)}.axle{stroke:var(--ink);stroke-width:7;stroke-linecap:round}.susp{fill:none;stroke:var(--muted);stroke-width:5;stroke-linecap:round}.lamp{fill:#783732}.lit{fill:#ee4238;stroke:#fff;stroke-width:.8}.rays{fill:none;stroke:var(--red);stroke-width:1.7;stroke-linecap:round}.load{fill:none;stroke:var(--orange);stroke-width:3}.risk,.intervention{fill:var(--red)}.intervention{font-size:12px;font-weight:600}.muted{fill:var(--muted);font-size:12px}
+@media(prefers-color-scheme:dark){svg{--ink:var(--fig-ink,#e9e7e2);--muted:var(--fig-muted,#a6a6b0);--fill:var(--fig-fill,#22242a);--orange:#f1b56e;--red:var(--fig-red,#f08a80)}}
+.head{fill:var(--orange)}.spring{fill:var(--fill);stroke:var(--muted);stroke-width:1.5}</style>
+<g transform="translate(5 0)">
+<text class="heading" x="150" y="22" text-anchor="middle">Rollover risk</text>
+<path class="ground" d="M24 245H276"/>
+<g class="tyre"><rect x="77" y="215" width="14" height="30" rx="4"/><rect x="94" y="215" width="14" height="30" rx="4"/><rect x="190" y="215" width="14" height="30" rx="4"/><rect x="207" y="215" width="14" height="30" rx="4"/></g>
+<path class="axle" d="M84 224H216"/>
+<path class="susp" d="M90 224L88.71 191.45"/><rect class="spring" x="81.35499999999999" y="203.725" width="16" height="8" rx="2"/><path class="susp" d="M210 224L207.23 210.23"/><rect class="spring" x="200.615" y="213.115" width="16" height="8" rx="2"/>
+<g transform="rotate(9 150 188)">
+<rect class="body" x="69" y="56" width="162" height="135" rx="5"/>
+<rect class="door" x="77" y="64" width="146" height="118" rx="2"/>
+<path class="line" d="M150 64V182 M139 132h6 M155 132h6"/>
+<rect class="chassis" x="72" y="192" width="156" height="13" rx="2"/>
+<rect class="lamp" x="78" y="194" width="15" height="7" rx="2"/>
+<rect class="lamp" x="207" y="194" width="15" height="7" rx="2"/>
+
+</g>
+<path class="load" d="M58 242V236"/><path class="head" d="M58 229l-5 9h10Z"/><path class="load" d="M242 242V173"/><path class="head" d="M242 166l-5 9h10Z"/>
+<text class="risk" x="150" y="265" text-anchor="middle" font-weight="600">Inner wheels nearly unloaded</text>
+<text class="muted" x="150" y="284" text-anchor="middle">Truck cornering too fast</text>
+</g>
+<path d="M288 141H326M316 132L326 141L316 150" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(315 0)">
+<text class="heading" x="150" y="22" text-anchor="middle">Roll stability control intervenes</text>
+<path class="ground" d="M24 245H276"/>
+<g class="tyre"><rect x="77" y="215" width="14" height="30" rx="4"/><rect x="94" y="215" width="14" height="30" rx="4"/><rect x="190" y="215" width="14" height="30" rx="4"/><rect x="207" y="215" width="14" height="30" rx="4"/></g>
+<path class="axle" d="M84 224H216"/>
+<path class="susp" d="M90 224L89.4 197.84"/><rect class="spring" x="81.7" y="206.92000000000002" width="16" height="8" rx="2"/><path class="susp" d="M210 224L209.24 204.12"/><rect class="spring" x="201.62" y="210.06" width="16" height="8" rx="2"/>
+<g transform="rotate(3 150 188)">
+<rect class="body" x="69" y="56" width="162" height="135" rx="5"/>
+<rect class="door" x="77" y="64" width="146" height="118" rx="2"/>
+<path class="line" d="M150 64V182 M139 132h6 M155 132h6"/>
+<rect class="chassis" x="72" y="192" width="156" height="13" rx="2"/>
+<rect class="lit" x="78" y="194" width="15" height="7" rx="2"/>
+<rect class="lit" x="207" y="194" width="15" height="7" rx="2"/>
+<path class="rays" d="M74 191l-5 -4 M74 198h-7 M97 191l5 -4 M203 191l-5 -4 M226 191l5 -4 M226 198h7"/>
+</g>
+<path class="load" d="M58 242V214"/><path class="head" d="M58 207l-5 9h10Z"/><path class="load" d="M242 242V197"/><path class="head" d="M242 190l-5 9h10Z"/>
+<text class="muted" x="150" y="265" text-anchor="middle" font-weight="600">Less load transfer as speed falls</text>
+<text class="intervention" x="150" y="284" text-anchor="middle">Brakes applied · Drive torque reduced</text>
+</g>
+</svg>

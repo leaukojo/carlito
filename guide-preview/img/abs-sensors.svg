@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 455 280" width="455" height="280">
+<title>Four wheel speed sensors report to the ABS unit, which can ease one brake at a time</title>
+<style>
+.abs-map{--ink-a:var(--fig-ink,#1c1c1f);--body-a:var(--fig-fill,#f3f1ec);--signal-a:var(--fig-blue,#1d5ca8);--brake-a:var(--fig-red,#b3261e);fill:var(--ink-a);font:16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){
+.abs-map{--ink-a:var(--fig-ink,#e9e7e2);--body-a:var(--fig-fill,#22242a);--signal-a:var(--fig-blue,#8ab6ff);--brake-a:var(--fig-red,#f08a80)}}
+.abs-map .abs-case{fill:var(--body-a);stroke:var(--ink-a);stroke-width:2}
+.abs-map .abs-signal{fill:var(--signal-a)}
+.abs-map .abs-brake{fill:var(--brake-a)}
+.abs-map .abs-label{font-weight:650}
+</style>
+<g class="abs-map">
+  <!-- Top view, front up. Only the brake being adjusted is highlighted. -->
+  <rect class="abs-case" x="25" y="8" width="158" height="264" rx="32"/>
+  <path d="M59 28 Q104 17 149 28 M59 252 Q104 263 149 252" fill="none" stroke="var(--ink-a)" opacity=".35" stroke-width="4"/>
+  <rect x="9" y="36" width="24" height="60" rx="6"/>
+  <rect x="175" y="36" width="24" height="60" rx="6"/>
+  <rect x="9" y="184" width="24" height="60" rx="6"/>
+  <rect x="175" y="184" width="24" height="60" rx="6"/>
+  <g class="abs-signal">
+    <circle cx="46" cy="56" r="7"/>
+    <circle cx="162" cy="56" r="7"/>
+    <circle cx="46" cy="224" r="7"/>
+    <circle cx="162" cy="224" r="7"/>
+    <path d="M46 56 H85 V104 M162 56 H123 V104 M46 224 H85 V176 M162 224 H123 V176"
+          stroke="var(--signal-a)" stroke-width="3" stroke-dasharray="6 3" fill="none"/>
+    <path d="M78 100 h14 l-7 12 Z M116 100 h14 l-7 12 Z M78 180 h14 l-7 -12 Z M116 180 h14 l-7 -12 Z"/>
+  </g>
+  <rect class="abs-case" x="63" y="113" width="82" height="54" rx="8"/>
+  <text class="abs-label" x="104" y="136" text-anchor="middle">ABS<tspan x="104" dy="19">unit</tspan></text>
+  <g class="abs-brake">
+    <path d="M146 139 H157 V85 H167" fill="none" stroke="var(--brake-a)" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M164 78 v14 l11 -7 Z"/>
+    <rect x="175" y="75" width="12" height="20" rx="3"/>
+  </g>
+  <g class="abs-label">
+    <circle class="abs-signal" cx="223" cy="31" r="7"/>
+    <text class="abs-signal" x="238" y="37">Wheel-speed sensors</text>
+    <text x="215" y="121">ABS unit</text>
+    <path class="abs-brake" d="M215 202 h11 v-5 l10 7 -10 7 v-5 h-11 Z"/>
+    <text class="abs-brake" x="242" y="210">Pressure control</text>
+  </g>
+  <text x="215" y="60">Electrical signals show<tspan x="215" dy="20">each wheel's speed.</tspan></text>
+  <text x="215" y="144">It spots the front right<tspan x="215" dy="20">wheel slowing too fast.</tspan></text>
+  <text x="215" y="233">Valves reduce, hold or<tspan x="215" dy="20">increase brake pressure.</tspan></text>
+</g>
+</svg>

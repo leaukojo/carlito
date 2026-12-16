@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="230" viewBox="0 0 410 230">
+  <title>Planetary gear set with input and output shafts</title>
+  <desc>The orange shaft connects to the sun gear. The blue shaft connects to the carrier, which supports the three planet gears inside the ring.</desc>
+  <style>
+    svg:root:has(.psh-view) { color-scheme:light dark; background:Canvas }
+    .psh-view { font:600 16px system-ui,sans-serif; text-anchor:middle;
+      --psh-ink:var(--fig-ink,#202831); --psh-line:var(--fig-muted,#556679) }
+    @media (prefers-color-scheme:dark) {
+      .psh-view { --psh-ink:var(--fig-ink,#eee); --psh-line:var(--fig-muted,#b3bfcc) }
+    }
+  </style>
+  <defs>
+    <linearGradient id="psh-metal" x2="0" y2="1">
+      <stop stop-color="#8393a4"/><stop offset=".24" stop-color="#edf4fc"/>
+      <stop offset=".49" stop-color="#afbfce"/><stop offset=".85" stop-color="#536377"/>
+      <stop offset="1" stop-color="#899fb4"/>
+    </linearGradient>
+    <linearGradient id="psh-orange" x2="0" y2="1">
+      <stop stop-color="#cc7319"/><stop offset=".27" stop-color="#ffe4a3"/>
+      <stop offset=".55" stop-color="#ffb13d"/><stop offset="1" stop-color="#b6540c"/>
+    </linearGradient>
+    <linearGradient id="psh-blue" x2="0" y2="1">
+      <stop stop-color="#1b67a5"/><stop offset=".23" stop-color="#a6dcff"/>
+      <stop offset=".55" stop-color="#4094d6"/><stop offset="1" stop-color="#155089"/>
+    </linearGradient>
+    <linearGradient id="psh-green" x2=".65" y2="1">
+      <stop stop-color="#bdeabf"/><stop offset=".55" stop-color="#6dbe81"/>
+      <stop offset="1" stop-color="#338553"/>
+    </linearGradient>
+    <!-- Match the front view's 30-tooth wheels and 90-tooth ring. -->
+    <g id="psh-profile">
+      <circle r="28.648" stroke="currentColor" stroke-width="5" stroke-dasharray="3 3" stroke-dashoffset="1.5" fill="none"/>
+      <circle r="26.6" fill="currentColor"/>
+    </g>
+    <!-- Extrude along the shaft, keeping the tooth phase fixed across the full width. -->
+    <g id="psh-slice" transform="scale(.57735 1)">
+      <use href="#psh-profile" transform="translate(49.62 28.648)" color="#20593d"/>
+      <use href="#psh-profile" transform="rotate(6)" color="#9e4c11"/>
+      <use href="#psh-profile" y="-57.296" color="#20593d"/>
+      <use href="#psh-profile" x="-49.62" y="28.648" color="#20593d"/>
+    </g>
+    <g id="psh-depth">
+      <use href="#psh-slice"/><use href="#psh-slice" x=".75"/>
+      <use href="#psh-slice" x="1.5"/><use href="#psh-slice" x="2.25"/>
+    </g>
+    <!-- Highlights along the exposed tips of the spur teeth. -->
+    <path id="psh-ridges" d="M0 0h12M.4 -6.5h12M1.6 -12.7h12M3.4 -18.3h12M6 -23.1h12M9 -27h12M12.4 -29.6h12"/>
+    <g id="psh-planet">
+      <g transform="translate(-18 0)" stroke="#8acc99" stroke-width="1.6" opacity=".72">
+        <use href="#psh-ridges"/><use href="#psh-ridges" transform="scale(1 -1)"/>
+      </g>
+      <g transform="translate(12 0) scale(.57735 1)">
+        <use href="#psh-profile" color="#68b87a"/>
+        <circle r="22.5" fill="url(#psh-green)" stroke="#225d41" stroke-width="1.5"/>
+        <circle r="16" fill="none" stroke="#dbffe1" stroke-width="1.3"/>
+        <circle r="10" fill="#214936" stroke="#bdddc5"/>
+      </g>
+    </g>
+    <clipPath id="psh-wall">
+      <path d="M-36 -88H0A50.81 88 0 0 1 0 88H-36A50.81 88 0 0 0 -36 -88Z"/>
+    </clipPath>
+    <g id="psh-arm">
+      <path d="M-12 0L-8 -57A8 8 0 0 1 8 -57L12 0Z"/>
+      <circle cy="-57" r="5.4" fill="url(#psh-metal)"/>
+    </g>
+  </defs>
+  <g class="psh-view" stroke-linejoin="round">
+    <!-- The shaft is projected at 30 degrees, with the gear faces foreshortened by 1/sqrt(3). -->
+    <g transform="translate(205 115) rotate(30)" stroke-width="1.3">
+      <path d="M-175 -12H0V12H-175A6.93 12 0 0 1 -175 -12Z" fill="url(#psh-orange)" stroke="#9c5013"/>
+      <path d="M-167 -6H-137M-168 0H-138M-167 6H-137" stroke="#9c5013"/>
+      <path d="M-36 -95H0A54.85 95 0 0 0 0 95H-36A54.85 95 0 0 1 -36 -95Z" fill="url(#psh-metal)" stroke="#465769"/>
+      <path d="M-27 -95A54.85 95 0 0 0 -27 95M-9 -95A54.85 95 0 0 0 -9 95" fill="none" stroke="#54697e"/>
+      <g clip-path="url(#psh-wall)">
+        <ellipse rx="50.81" ry="88" fill="#35475a"/>
+        <path d="M0 -80H30M-5 -60H38M0 -54H42M6 -30H48M10 -24H49M12 -18H50M13 -12H50M14 -6H51M14 0H51M14 6H51M13 12H50M12 18H50M6 30H48M0 54H42M-5 60H38M0 80H30" stroke="#708499" stroke-width="2"/>
+      </g>
+      <g transform="scale(.57735 1)">
+        <circle r="91.5" fill="none" stroke="url(#psh-metal)" stroke-width="7"/>
+        <circle r="95" fill="none" stroke="#445469" stroke-width="1.6"/>
+        <circle r="85.944" fill="none" stroke="#aabaca" stroke-width="5" stroke-dasharray="3 3" stroke-dashoffset="-1.5"/>
+      </g>
+      <use href="#psh-depth"/><use href="#psh-depth" x="3"/>
+      <use href="#psh-depth" x="6"/><use href="#psh-depth" x="9"/>
+      <use href="#psh-planet" x="28.65" y="28.648"/>
+      <path d="M-17.9 -3.3h12M-17.1 -9.6h12M-15.6 -15.6h12M-13.4 -20.8h12M-10.6 -25.2h12M-7.3 -28.5h12M-17.9 3.3h12M-17.1 9.6h12M-15.6 15.6h12" stroke="#ffc066" stroke-width="1.7"/>
+      <g transform="translate(12 0) scale(.57735 1)">
+        <use href="#psh-profile" transform="rotate(6)" color="#ef942d"/>
+        <circle r="22.5" fill="url(#psh-orange)" stroke="#a9520e" stroke-width="1.4"/>
+        <circle r="11" fill="#af5917" stroke="#ffdf91" stroke-width="2"/>
+      </g>
+      <use href="#psh-planet" y="-57.296"/>
+      <use href="#psh-planet" x="-28.65" y="28.648"/>
+      <g fill="url(#psh-metal)" stroke="#47586a">
+        <path d="M12 -62H44V-52H12A2.89 5 0 0 1 12 -62Z"/>
+        <path d="M-16.65 23.65H15.35V33.65H-16.65A2.89 5 0 0 1 -16.65 23.65Z"/>
+        <path d="M40.65 23.65H72.65V33.65H40.65A2.89 5 0 0 1 40.65 23.65Z"/>
+      </g>
+      <g transform="translate(44 0) scale(.57735 1)" fill="#469ae1" stroke="#114c82" stroke-width="2">
+        <use href="#psh-arm" transform="rotate(120)"/>
+        <use href="#psh-arm" transform="rotate(240)"/>
+        <use href="#psh-arm"/>
+        <circle r="17" fill="url(#psh-blue)"/>
+      </g>
+      <path d="M46 -12H175V12H46A6.93 12 0 0 1 46 -12Z" fill="url(#psh-blue)" stroke="#114c82"/>
+      <ellipse cx="175" rx="6.93" ry="12" fill="#91c6ea" stroke="#114c82"/>
+      <path d="M135 -6H166M134 0H165M135 6H166" stroke="#114c82"/>
+    </g>
+    <g stroke="var(--psh-line)" stroke-width="1.4" fill="none">
+      <path d="M54 97V34M340 130V188M277 25H251L230 31M250 161L280 187V196"/>
+    </g>
+    <g fill="var(--psh-ink)">
+      <circle cx="54" cy="34" r="2.7"/><circle cx="340" cy="188" r="2.7"/><circle cx="230" cy="31" r="2.7"/>
+      <text x="54" y="117">Input shaft</text>
+      <text x="340" y="120">Output shaft</text>
+      <text x="320" y="30">Ring gear</text>
+      <circle cx="250" cy="161" r="2.7"/>
+      <text x="280" y="214">Carrier</text>
+    </g>
+  </g>
+</svg>

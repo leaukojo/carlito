@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 192" width="420" height="192">
+<title>Front and rear wheel lock in a left bend</title>
+<desc>The car travels from left to right in each panel. Crosses mark locked wheels. The car with locked front wheels runs wide. The car with locked rear wheels swings its tail out.</desc>
+<!-- Schematic paths for a bend with ABS absent or inactive. Neither path represents a measured stop. -->
+<style>
+.bal-text{font:14px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fig-ink,#1c1c1f)}
+.bal-head{font-weight:650}
+.bal-border{fill:none;stroke:var(--fig-grid,#ddd9d1)}
+.bal-asked{fill:none;stroke:var(--fig-muted,#6b6b75);stroke-width:2;stroke-dasharray:5 5}
+.bal-path{fill:none;stroke:var(--fig-blue,#1d5ca8);stroke-width:3}
+.bal-point{fill:var(--fig-blue,#1d5ca8)}
+.bal-body{fill:var(--fig-fill,#f1eee7);stroke:var(--fig-ink,#1c1c1f);stroke-width:1.5}
+.bal-car-detail{fill:var(--fig-grid,#ddd9d1);stroke:var(--fig-muted,#6b6b75)}
+.bal-tyre{fill:var(--fig-ink,#1c1c1f)}
+.bal-lock{fill:var(--fig-fill,#f1eee7);stroke:var(--fig-red,#b3261e);stroke-width:1.5}
+@media (prefers-color-scheme:dark){
+  .bal-text{fill:var(--fig-ink,#e9e7e2)}
+  .bal-border{stroke:var(--fig-grid,#454752)}
+  .bal-asked{stroke:var(--fig-muted,#a6a6b0)}
+  .bal-path{stroke:var(--fig-blue,#8ab6ff)}.bal-point{fill:var(--fig-blue,#8ab6ff)}
+  .bal-body{fill:var(--fig-fill,#26282e);stroke:var(--fig-ink,#e9e7e2)}
+  .bal-car-detail{fill:var(--fig-grid,#454752);stroke:var(--fig-muted,#a6a6b0)}
+  .bal-tyre{fill:var(--fig-ink,#e9e7e2)}
+  .bal-lock{fill:var(--fig-fill,#26282e);stroke:var(--fig-red,#f08a80)}
+}
+</style>
+<defs>
+  <g id="bal-car">
+    <path class="bal-body" d="M-32,-8 Q-32,-14 -24,-14 H23 Q31,-14 34,-8 V8 Q31,14 23,14 H-24 Q-32,14 -32,8Z"/>
+    <path class="bal-car-detail" d="M-15,-10 H10 L15,-5 V5 L10,10 H-15 L-19,5 V-5Z"/>
+    <path class="bal-tyre" d="M24,-5 30,0 24,5Z"/>
+  </g>
+  <rect id="bal-tyre" class="bal-tyre" x="-7" y="-4" width="14" height="8" rx="2"/>
+  <g id="bal-lock">
+    <rect class="bal-lock" x="-7" y="-4.5" width="14" height="9" rx="2"/>
+    <path class="bal-lock" d="M-3,-2.5 3,2.5 M-3,2.5 3,-2.5"/>
+  </g>
+  <path id="bal-asked" class="bal-asked" d="M17,110 C72,110 134,78 181,43"/>
+</defs>
+<rect class="bal-border" x="2" y="2" width="201" height="155" rx="9"/>
+<rect class="bal-border" x="217" y="2" width="201" height="155" rx="9"/>
+<g>
+  <text class="bal-text bal-head" x="102.5" y="25" text-anchor="middle">Front wheels lock</text>
+  <use href="#bal-asked"/>
+  <path class="bal-path" d="M17,110 Q95,110 181,107"/>
+  <path class="bal-point" d="M180,102 189,107 180,112Z"/>
+  <g transform="translate(101 109) rotate(-2)">
+    <use href="#bal-tyre" x="-22" y="-15"/>
+    <use href="#bal-tyre" x="-22" y="15"/>
+    <use href="#bal-car"/>
+    <use href="#bal-lock" transform="translate(22 -15) rotate(-22)"/>
+    <use href="#bal-lock" transform="translate(22 15) rotate(-22)"/>
+  </g>
+  <text class="bal-text" x="102.5" y="145" text-anchor="middle">Car runs wide</text>
+</g>
+<g transform="translate(215)">
+  <text class="bal-text bal-head" x="102.5" y="25" text-anchor="middle">Rear wheels lock</text>
+  <use href="#bal-asked"/>
+  <path class="bal-path" d="M17,110 C86,110 145,98 182,80"/>
+  <path class="bal-point" d="M178,76 189,77 182,85Z"/>
+  <g transform="translate(101 103) rotate(-37)">
+    <use href="#bal-tyre" x="22" y="-15"/>
+    <use href="#bal-tyre" x="22" y="15"/>
+    <use href="#bal-car"/>
+    <use href="#bal-lock" x="-22" y="-15"/>
+    <use href="#bal-lock" x="-22" y="15"/>
+  </g>
+  <text class="bal-text" x="102.5" y="145" text-anchor="middle">Tail swings out</text>
+</g>
+<path class="bal-asked" d="M10,178 H32"/>
+<text class="bal-text" x="39" y="183">Intended turn</text>
+<path class="bal-path" d="M161,178 H182"/>
+<path class="bal-point" d="M181,173 190,178 181,183Z"/>
+<text class="bal-text" x="197" y="183">Car’s path</text>
+<use href="#bal-lock" x="297" y="178"/>
+<text class="bal-text" x="312" y="183">Locked tyre</text>
+</svg>

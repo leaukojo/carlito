@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" width="420" height="280" style="max-width: 34rem">
+<title>Timing belt and accessory belt</title>
+<!-- Four-stroke timing ratio from the engine guide. Pulley sizes and accessory layout are schematic. -->
+<style>
+.eb-art {
+  --eb-ink: var(--fig-ink, #1c1c1f);
+  --eb-fill: var(--fig-fill, #f3f1ec);
+  --eb-metal: var(--fig-grid, #e3e0d8);
+  --eb-muted: var(--fig-muted, #60636a);
+  --eb-timing: var(--fig-blue, #1d5ca8);
+  --eb-accessory: var(--fig-orange, #a4490e);
+}
+@media (prefers-color-scheme: dark) {
+  .eb-art {
+    --eb-ink: var(--fig-ink, #e9e7e2);
+    --eb-fill: var(--fig-fill, #22242a);
+    --eb-metal: var(--fig-grid, #30323a);
+    --eb-muted: var(--fig-muted, #afb1ba);
+    --eb-timing: var(--fig-blue, #8ab6ff);
+    --eb-accessory: var(--fig-orange, #f0a060);
+  }
+}
+</style>
+<g class="eb-art" stroke-linecap="round" stroke-linejoin="round" font-family="system-ui, sans-serif" font-size="14">
+  <rect width="420" height="280" rx="16" fill="var(--eb-fill)"/>
+  <path d="M210 19v242" stroke="var(--eb-metal)" stroke-width="2"/>
+  <g font-size="16" font-weight="650" text-anchor="middle">
+    <text x="105" y="33" fill="var(--eb-timing)">Timing belt</text>
+    <text x="315" y="33" fill="var(--eb-accessory)">Accessory belt</text>
+  </g>
+
+  <g fill="var(--eb-metal)" stroke="var(--eb-ink)" stroke-width="1.4">
+    <circle cx="84" cy="103" r="31"/>
+    <circle cx="84" cy="217" r="14"/>
+    <circle cx="267" cy="98" r="17"/>
+    <circle cx="358" cy="164" r="21"/>
+    <circle cx="270" cy="221" r="21"/>
+  </g>
+  <g fill="none" stroke-width="5">
+    <path d="M117.6 108.1 100.8 219.5a17 17 0 0 1-33.6 0L50.4 108.1a34 34 0 1 1 67.2 0Z" stroke="var(--eb-timing)"/>
+    <path d="M278 81 371 144a24 24 0 0 1 0 40l-88 57a24 24 0 0 1-37-20l1-123a20 20 0 0 1 31-17Z" stroke="var(--eb-accessory)"/>
+  </g>
+  <g fill="none" stroke="var(--eb-timing)" stroke-width="1.5" stroke-dasharray="1 4">
+    <circle cx="84" cy="103" r="27.5"/>
+    <circle cx="84" cy="217" r="10.5"/>
+  </g>
+  <g fill="var(--eb-ink)">
+    <circle cx="84" cy="103" r="3"/>
+    <circle cx="84" cy="217" r="3"/>
+    <circle cx="267" cy="98" r="3"/>
+    <circle cx="358" cy="164" r="4"/>
+    <circle cx="270" cy="221" r="4"/>
+  </g>
+  <g fill="none" stroke="var(--eb-ink)" stroke-width="1.5">
+    <path d="M68 103a16 16 0 0 1 31-5m-5-3 5 3 3-5"/>
+    <path d="M77 217a7 7 0 0 1 13-3m-4-1 4 1 1-4"/>
+  </g>
+  <g fill="none" stroke="var(--eb-muted)" stroke-width="1.2">
+    <path d="M119 103h10 M103 217h18 M282 91l12-16h10 M376 181l10 21"/>
+  </g>
+  <g fill="var(--eb-ink)">
+    <text x="134" y="105">Camshaft</text>
+    <text x="126" y="219">Crankshaft</text>
+    <text x="308" y="79">Alternator</text>
+    <text x="400" y="220" text-anchor="end">A/C</text>
+    <text x="400" y="238" text-anchor="end">compressor</text>
+    <text x="270" y="265" text-anchor="middle">Crankshaft</text>
+  </g>
+  <g fill="var(--eb-timing)" font-weight="650">
+    <text x="134" y="124">1 turn</text>
+    <text x="126" y="238">2 turns</text>
+  </g>
+</g>
+</svg>

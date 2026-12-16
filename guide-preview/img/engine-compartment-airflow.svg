@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="380" viewBox="0 0 880 380" role="img" aria-labelledby="title desc">
+<title id="title">Airflow through the front of a car</title><desc id="desc">Side cutaway showing air flowing around a car or through the grille, condenser, intercooler, radiator and fan, then out below the engine compartment.</desc>
+<style>
+.af{--ink:var(--fig-ink,#1c1c1f);--bg:var(--fig-fill,#f3f1ec);--metal:var(--fig-grid,#e3e0d8);--muted:var(--fig-muted,#60636a);--air:#237db4}
+@media(prefers-color-scheme:dark){.af{--ink:var(--fig-ink,#e9e7e2);--bg:var(--fig-fill,#22242a);--metal:var(--fig-grid,#30323a);--muted:var(--fig-muted,#afb1ba);--air:#79c3f3}}
+.af text{font:15px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}.af .label{font-weight:600}.af .airlabel{fill:var(--air)}.af .body{fill:var(--metal);stroke:var(--ink);stroke-width:1.7;stroke-linejoin:round}.af .leader{fill:none;stroke:var(--muted);stroke-width:1.2}.af .air{fill:none;stroke:var(--air);stroke-width:3;stroke-linecap:butt;stroke-linejoin:round}.af .head{fill:var(--air);stroke:none}
+</style>
+<g class="af">
+<rect width="880" height="380" rx="12" fill="var(--bg)"/>
+<!-- A streamlined hatchback, with the engine bay shown in cutaway. -->
+<path class="body" d="M140 235 Q134 226 137 205 L142 171 Q147 153 171 147 Q247 130 389 125 L461 70 Q487 51 526 51 H629 Q672 53 707 82 L764 130 Q811 138 831 159 Q841 172 842 201 L838 235 H764 A42 42 0 0 0 680 235 H411 A42 42 0 0 0 327 235 Z"/>
+<path d="M407 123 L470 78 Q492 61 528 61 H550 L548 123Z M560 61 H627 Q662 63 697 91 L736 123 H558Z" fill="#83b0c7" fill-opacity=".33" stroke="var(--muted)" stroke-width="1.2"/>
+<path d="M555 129 L551 225 M408 132 L419 224 M735 132 L752 184 M430 226 H669" fill="none" stroke="var(--muted)" stroke-width="1.1"/>
+<path d="M574 143 H595 M666 143 H687" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/>
+<path d="M145 160 Q159 147 185 145 L195 156 L145 169Z" fill="#b8d8e8" stroke="var(--muted)"/>
+<path d="M807 149 L830 162 L831 179 L810 175Z" fill="#bc6662" stroke="var(--muted)"/>
+<path d="M151 171 L163 163 L389 136 L414 150 V206 H151Z" fill="var(--bg)" stroke="var(--muted)"/>
+<g fill="#4b5058" stroke="var(--ink)" stroke-width="1.5"><circle cx="369" cy="235" r="38"/><circle cx="722" cy="235" r="38"/></g>
+<g fill="var(--metal)" stroke="var(--muted)"><circle cx="369" cy="235" r="20"/><circle cx="722" cy="235" r="20"/></g>
+<path d="M369 219V251 M353 235H385 M358 224L380 246 M358 246L380 224 M722 219V251 M706 235H738 M711 224L733 246 M711 246L733 224" stroke="var(--muted)" stroke-width="2"/>
+<!-- Cooling components, spaced apart for clarity. -->
+<path d="M139 175 V207" stroke="var(--bg)" stroke-width="6"/><path d="M141 175 V207" stroke="var(--muted)" stroke-width="4" stroke-dasharray="4 4"/>
+<g stroke="var(--ink)"><rect x="173" y="166" width="20" height="52" rx="2" fill="#8fabb8"/><rect x="218" y="161" width="20" height="57" rx="2" fill="#b9a273"/><rect x="263" y="157" width="20" height="61" rx="2" fill="#9ca5ad"/></g>
+<path d="M177 172h12m-12 6h12m-12 6h12m-12 6h12m-12 6h12m-12 6h12m-12 6h12m-12 6h12 M222 167h12m-12 6h12m-12 6h12m-12 6h12m-12 6h12m-12 6h12m-12 6h12m-12 6h12m-12 6h12 M267 163h12m-12 6h12m-12 6h12m-12 6h12m-12 6h12m-12 6h12m-12 6h12m-12 6h12m-12 6h12" fill="none" stroke="#f7f7f7" stroke-width="1"/>
+<path d="M292 157 H314 V215 H292" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+<path d="M309 187 Q324 164 315 160 Q303 168 309 187 Q294 210 303 214 Q315 205 309 187Z" fill="#626975" stroke="var(--ink)"/>
+<rect x="344" y="158" width="65" height="41" rx="5" fill="#777e87" stroke="var(--ink)"/><rect x="354" y="150" width="45" height="12" rx="3" fill="#a3a9ad" stroke="var(--ink)"/>
+<text x="376" y="183" style="fill:#fff;font-size:13px">Engine</text>
+<!-- Flow paths: arrow shafts terminate exactly at their heads. -->
+<path class="air" d="M25 108 H103 Q167 108 240 83 Q400 25 513 25 H716"/><path class="head" d="M716 19 L730 25 L716 31Z"/>
+<text x="179" y="48" class="airlabel">Air passing around the car</text>
+<path class="air" d="M25 191 H125"/><path class="head" d="M125 185 L139 191 L125 197Z"/>
+<text x="77" y="175" class="airlabel">Oncoming air</text>
+<path class="air" d="M149 191 H293"/><path class="head" d="M293 185 L307 191 L293 197Z"/>
+<path class="air" d="M319 191 Q325 191 325 210 L325 253 Q325 291 390 291 H560"/><path class="head" d="M560 285 L574 291 L560 297Z"/>
+<text x="665" y="296" class="airlabel">Air leaving underneath</text>
+<!-- Labels outside the vehicle, kept clear of the airflow and each other. -->
+<path class="leader" d="M141 207 L65 283 V327 M183 218 L157 283 V327 M228 218 V280 L258 327 M273 218 V280 L360 327 M309 157 L309 116"/>
+<text x="65" y="347" class="label">Grille</text><text x="157" y="347" class="label">Condenser</text><text x="258" y="347" class="label">Intercooler</text><text x="360" y="347" class="label">Radiator</text><text x="309" y="110" class="label">Fan</text>
+</g></svg>

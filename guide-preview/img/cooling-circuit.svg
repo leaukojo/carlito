@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="390" viewBox="0 0 600 390" role="img" aria-labelledby="cc-title cc-desc">
+<title id="cc-title">Engine coolant circuit</title>
+<desc id="cc-desc">The pump sends coolant through the water jacket around the cylinders. Hot coolant leaves the engine and flows through the thermostat to the radiator when warm, or through the bypass when cold. A heater core forms a separate branch. All returns feed the pump. An expansion tank connects to the return pipe.</desc>
+<style>
+.cc{--ink:var(--fig-ink,#1c1c1f);--bg:var(--fig-fill,#f3f1ec);--metal:var(--fig-grid,#e3e0d8);--muted:var(--fig-muted,#60636a);--blue:var(--fig-blue,#1d5ca8);--hot:var(--fig-orange,#a4490e)}
+@media(prefers-color-scheme:dark){.cc{--ink:var(--fig-ink,#e9e7e2);--bg:var(--fig-fill,#22242a);--metal:var(--fig-grid,#30323a);--muted:var(--fig-muted,#afb1ba);--blue:var(--fig-blue,#8ab6ff);--hot:var(--fig-orange,#f0a060)}}
+.cc text{font:13px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.cc .small{font-size:11px;fill:var(--muted)}
+.cc .part{fill:var(--metal);stroke:var(--ink);stroke-width:1.5}
+.cc .hot,.cc .cold,.cc .air,.cc .bypass{fill:none;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.cc .hot{stroke:var(--hot)}.cc .cold{stroke:var(--blue)}.cc .bypass{stroke:var(--hot);stroke-dasharray:7 5}.cc .air{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 3}
+.cc .leader{fill:none;stroke:var(--muted);stroke-width:1}
+</style>
+<g class="cc">
+<defs>
+
+
+
+<linearGradient id="cc-grad" x1="0" y1="1" x2="0" y2="0"><stop stop-color="var(--blue)"/><stop offset="1" stop-color="var(--hot)"/></linearGradient>
+</defs>
+<rect width="600" height="390" rx="12" fill="var(--bg)"/>
+<!-- Main circuit: pump -> block -> thermostat -> radiator -> pump -->
+<path class="cold" d="M265 320H155V286"  stroke-linecap="butt"/><path d="M163 286 L155 270 L147 286Z" fill="var(--blue)" stroke="none"/>
+<path class="cold" d="M155 230V221"  stroke-linecap="butt"/><path d="M163 221 L155 205 L147 221Z" fill="var(--blue)" stroke="none"/>
+<path class="hot" d="M155 105V75H299"  stroke-linecap="butt"/><path d="M299 83 L315 75 L299 67Z" fill="var(--hot)" stroke="none"/>
+<path class="hot" d="M365 75H500V89"  stroke-linecap="butt"/><path d="M492 89 L500 105 L508 89Z" fill="var(--hot)" stroke="none"/>
+<path class="cold" d="M500 265V320H281"  stroke-linecap="butt"/><path d="M281 312 L265 320 L281 328Z" fill="var(--blue)" stroke="none"/>
+<!-- Bypass returns to pump inlet; its route is controlled by thermostat -->
+<path class="bypass" d="M340 94V285H265V304"  stroke-linecap="butt"/><path d="M257 304 L265 320 L273 304Z" fill="var(--hot)" stroke="none"/>
+<!-- Heater branch upstream of thermostat -->
+<path class="hot" d="M235 75V32H389"  stroke-linecap="butt"/><path d="M389 40 L405 32 L389 24Z" fill="var(--hot)" stroke="none"/>
+<path class="cold" d="M465 32H570V320H516"  stroke-linecap="butt"/><path d="M516 312 L500 320 L516 328Z" fill="var(--blue)" stroke="none"/>
+<!-- Engine cutaway -->
+<rect x="67" y="105" width="176" height="100" rx="8" class="part"/>
+<rect x="78" y="116" width="154" height="78" rx="6" fill="url(#cc-grad)" fill-opacity=".55" stroke="var(--blue)"/>
+<g fill="var(--metal)" stroke="var(--ink)" stroke-width="1.5">
+<rect x="94" y="125" width="33" height="69" rx="4"/><rect x="139" y="125" width="33" height="69" rx="4"/><rect x="184" y="125" width="33" height="69" rx="4"/>
+</g>
+<g stroke="var(--ink)" fill="var(--bg)"><path d="M96 159H125V174H96Z M141 145H170V160H141Z M186 166H215V181H186Z"/><path d="M110 174V190M155 160V190M200 181V190"/></g>
+<text x="92" y="98">Engine</text>
+<path class="leader" d="M66 154H83"/><text x="39" y="145" class="small">Water</text><text x="39" y="158" class="small">jacket</text>
+<!-- Pump -->
+<circle cx="155" cy="250" r="20" class="part"/><path d="M144 259L155 237 166 259Z" fill="var(--blue)"/><text x="107" y="254">Pump</text>
+<!-- Thermostat -->
+<rect x="315" y="56" width="50" height="38" rx="6" class="part"/><path d="M324 66L354 84M324 84L354 66" stroke="var(--ink)" stroke-width="2"/><text x="340" y="48">Thermostat</text>
+<text x="303" y="207" class="small">Bypass</text><text x="303" y="221" class="small">(when cold)</text>
+<!-- Radiator -->
+<rect x="475" y="105" width="50" height="160" rx="5" class="part"/>
+<rect x="478" y="108" width="44" height="16" rx="3" fill="var(--hot)" fill-opacity=".55"/><rect x="478" y="246" width="44" height="16" rx="3" fill="var(--blue)" fill-opacity=".55"/>
+<path d="M484 124V246M495 124V246M505 124V246M516 124V246" stroke="url(#cc-grad)" stroke-width="4"/>
+<path d="M480 132H520M480 144H520M480 156H520M480 168H520M480 180H520M480 192H520M480 204H520M480 216H520M480 228H520M480 240H520" stroke="var(--muted)" stroke-width="1"/>
+<text x="465" y="285">Radiator</text>
+<!-- Fan adjacent to radiator, airflow leftward -->
+<g transform="translate(430 184)" fill="var(--metal)" stroke="var(--ink)" stroke-width="1.2"><path d="M0 0Q-19 -20 -5 -29Q8 -18 0 0Q20 -19 29 -5Q18 8 0 0Q19 20 5 29Q-8 18 0 0Q-20 19 -29 5Q-18 -8 0 0Z"/><circle r="5" fill="var(--bg)"/></g>
+<text x="430" y="229" class="small">Fan</text>
+<path class="air" d="M558 140H537.5"  stroke-linecap="butt"/><path d="M537.5 136.25 L530 140 L537.5 143.75Z" fill="var(--muted)" stroke="none"/><path class="air" d="M558 184H537.5"  stroke-linecap="butt"/><path d="M537.5 180.25 L530 184 L537.5 187.75Z" fill="var(--muted)" stroke="none"/><path class="air" d="M558 228H537.5"  stroke-linecap="butt"/><path d="M537.5 224.25 L530 228 L537.5 231.75Z" fill="var(--muted)" stroke="none"/><text x="548" y="128" class="small">Air</text>
+<!-- Heater core -->
+<rect x="405" y="16" width="60" height="32" rx="4" class="part"/><path d="M412 22H458M412 29H458M412 36H458M412 43H458" stroke="var(--hot)" stroke-width="2"/><text x="435" y="61" class="small">Heater core</text>
+<!-- Expansion tank, connected to return -->
+<path class="cold" d="M60 299V320H155"/>
+<rect x="28" y="254" width="64" height="45" rx="9" class="part"/><path d="M31 278H89V290Q89 296 81 296H39Q31 296 31 290Z" fill="var(--blue)" fill-opacity=".35"/><path d="M31 278H89" stroke="var(--blue)"/><rect x="47" y="248" width="26" height="6" rx="2" class="part"/><text x="60" y="238" class="small">Expansion tank</text>
+<!-- junctions -->
+<circle cx="235" cy="75" r="4" fill="var(--hot)"/><circle cx="265" cy="320" r="4" fill="var(--blue)"/><circle cx="500" cy="320" r="4" fill="var(--blue)"/><circle cx="155" cy="320" r="4" fill="var(--blue)"/>
+<path class="hot" d="M105 360H119"  stroke-linecap="butt"/><path d="M119 368 L135 360 L119 352Z" fill="var(--hot)" stroke="none"/><text x="193" y="364">Hot coolant</text>
+<path class="cold" d="M270 360H284"  stroke-linecap="butt"/><path d="M284 368 L300 360 L284 352Z" fill="var(--blue)" stroke="none"/><text x="367" y="364">Cooler coolant</text>
+<text x="496" y="364" class="small">Simplified circuit</text>
+</g></svg>

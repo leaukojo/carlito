@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="89" style="max-width:84px;margin-inline:auto" viewBox="26 0 138 146">
+<title>Traction or stability control OFF button</title>
+<rect x="26" width="138" height="146" rx="16" fill="#191b20"/>
+<rect x="38" y="9" width="114" height="128" rx="13" stroke="#08090b" stroke-width="5" fill="#33363c"/>
+<path d="M41 29 Q41 12 55 12 H135 Q149 12 149 29" fill="none" stroke="#777a80" stroke-width="2"/>
+<g fill="#fafafa" transform="rotate(-9 95 48)">
+  <path fill-rule="evenodd" d="M63 61 V46 L70 40 L77 25 Q95 22 113 25 L120 40 L127 46 V61 H122 V67 H113 V61 H77 V67 H68 V61 Z M77 39 H113 L109 29 H81 Z"/>
+  <path d="M69 50 H80 M110 50 H121" stroke="#33363c" stroke-width="5"/>
+</g>
+<path d="M76 74 C100 82 51 87 76 96 M117 68 C141 78 92 84 117 94" stroke="#fafafa" stroke-width="5" fill="none"/>
+<text x="95" y="123" fill="#fafafa" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="bold">OFF</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 256" width="420" height="256">
+<title>Oil flow through a hydrodynamic truck retarder</title>
+<!-- Original axial-section schematic. The rotor and stator form a ring-shaped oil chamber around the shaft. -->
+<style>
+.ort-title{font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fig-ink,#1c1c1f)}
+.ort-label{font:13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fig-ink,#1c1c1f)}
+.ort-case{fill:var(--fig-fill,#f1eee7);stroke:var(--fig-ink,#1c1c1f);stroke-width:1.6}
+.ort-link{fill:none;stroke:var(--fig-muted,#6b6b75);stroke-width:1.2;stroke-linejoin:round}
+.ort-fixed{fill:var(--fig-muted,#6b6b75)}
+.ort-driven{fill:var(--fig-blue,#1d5ca8)}
+.ort-oil{fill:none;stroke:var(--fig-orange,#c45a12);stroke-width:2.3;stroke-linecap:round}
+.ort-heat{fill:none;stroke:var(--fig-orange,#c45a12);stroke-width:2.3;stroke-dasharray:4 4}
+.ort-tip{fill:var(--fig-orange,#c45a12)}
+@media (prefers-color-scheme:dark){
+.ort-title,.ort-label{fill:var(--fig-ink,#e9e7e2)}
+.ort-case{fill:var(--fig-fill,#26282e);stroke:var(--fig-ink,#e9e7e2)}
+.ort-link{stroke:var(--fig-muted,#a6a6b0)}
+.ort-fixed{fill:var(--fig-muted,#a6a6b0)}
+.ort-driven{fill:var(--fig-blue,#8ab6ff)}
+.ort-oil,.ort-heat{stroke:var(--fig-orange,#f0a060)}
+.ort-tip{fill:var(--fig-orange,#f0a060)}
+}
+</style>
+<defs>
+  <marker id="ort-arrow" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+    <path class="ort-tip" d="M0 0 7 3.5 0 7Z"/>
+  </marker>
+  <path id="ort-shell" d="M206 59H194C166 60 148 76 148 92S166 124 194 125H206V116H194C174 115 158 106 158 92S174 69 194 68H206Z"/>
+</defs>
+
+<rect class="ort-case" x="87" y="50" width="246" height="160" rx="15"/>
+<path class="ort-driven" d="M25 123H151V89H158V171H151V137H25Z"/>
+<path class="ort-fixed" d="M262 89H271V123H332V137H271V171H262Z"/>
+
+<use href="#ort-shell" class="ort-driven"/>
+<use href="#ort-shell" class="ort-driven" transform="translate(0 260) scale(1 -1)"/>
+<use href="#ort-shell" class="ort-fixed" transform="translate(420 0) scale(-1 1)"/>
+<use href="#ort-shell" class="ort-fixed" transform="translate(420 260) scale(-1 -1)"/>
+
+<path class="ort-oil" d="M209 110C185 110 169 104 169 92S185 74 209 74" marker-end="url(#ort-arrow)"/>
+<path class="ort-oil" d="M221 74C241 76 251 83 251 92S235 110 215 110" marker-end="url(#ort-arrow)"/>
+<path class="ort-oil" d="M209 150C185 150 169 156 169 168S185 186 209 186" marker-end="url(#ort-arrow)"/>
+<path class="ort-oil" d="M221 186C241 184 251 177 251 168S235 150 215 150" marker-end="url(#ort-arrow)"/>
+<path class="ort-heat" d="M242 193L273 225H304" marker-end="url(#ort-arrow)"/>
+
+<path class="ort-link" d="M144 43V57L171 65M276 43V57L249 65M48 153V140"/>
+<text class="ort-title" x="137" y="22" text-anchor="middle">Rotor</text>
+<text class="ort-label" x="137" y="39" text-anchor="middle">Turns with driveline</text>
+<text class="ort-title" x="283" y="22" text-anchor="middle">Stator</text>
+<text class="ort-label" x="283" y="39" text-anchor="middle">Fixed to housing</text>
+<text class="ort-label" x="210" y="97" text-anchor="middle">Oil flow</text>
+<text class="ort-label" x="48" y="170" text-anchor="middle">Shaft</text>
+<text class="ort-label" x="399" y="230" text-anchor="end">Cooling system</text>
+<text class="ort-label" x="263" y="245" text-anchor="middle">Heat</text>
+</svg>

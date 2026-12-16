@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="175" viewBox="0 0 600 175" role="img" aria-labelledby="ao-title ao-desc">
+<title id="ao-title">Truck compressed-air supply</title><desc id="ao-desc">The engine mechanically drives the compressor. Atmospheric air is compressed, dried, stored and distributed to pneumatic equipment.</desc>
+<style>
+.ao{--ink:var(--fig-ink,#1c1c1f);--bg:var(--fig-fill,#f3f1ec);--metal:var(--fig-grid,#e3e0d8);--muted:var(--fig-muted,#60636a);--blue:var(--fig-blue,#1d5ca8);--orange:var(--fig-orange,#a4490e)}
+@media(prefers-color-scheme:dark){.ao{--ink:var(--fig-ink,#e9e7e2);--bg:var(--fig-fill,#22242a);--metal:var(--fig-grid,#30323a);--muted:var(--fig-muted,#afb1ba);--blue:var(--fig-blue,#8ab6ff);--orange:var(--fig-orange,#f0a060)}}
+.ao text{font:14px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.ao .head{font-weight:600;font-size:16px}
+.ao .small{font-size:12px;fill:var(--muted)}
+.ao .part{fill:var(--metal);stroke:var(--ink);stroke-width:1.5}
+.ao .pipe{fill:none;stroke:var(--muted);stroke-width:2}
+.ao .air{fill:none;stroke:var(--blue);stroke-width:2.5;marker-end:url(#ao-blue)}
+.ao .wet{fill:none;stroke:var(--orange);stroke-width:2.5;marker-end:url(#ao-orange)}
+.ao .control{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4}
+.ao .tank{fill:var(--blue);fill-opacity:.12;stroke:var(--blue);stroke-width:1.5}
+</style>
+<g class="ao" stroke-linecap="round" stroke-linejoin="round">
+<defs><marker id="ao-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--blue)"/></marker><marker id="ao-orange" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--orange)"/></marker></defs>
+<rect width="600" height="175" rx="12" fill="var(--bg)"/>
+
+<rect class="part" x="15" y="65" width="82" height="52" rx="6"/><text x="56" y="96">Engine</text>
+<path d="M97 91H124" fill="none" stroke="var(--ink)" stroke-width="5"/><text class="small" x="110" y="135">Drive</text>
+<rect class="part" x="124" y="65" width="106" height="52" rx="6"/><text x="177" y="96">Compressor</text>
+<text class="small" x="177" y="23">Outside air</text><path class="pipe" d="M177 31V55"/><path d="M172 53L177 63 182 53Z" fill="var(--muted)"/>
+<path class="wet" d="M230 91H259"/>
+<rect class="part" x="260" y="65" width="80" height="52" rx="6"/><text x="300" y="96">Air dryer</text>
+<path class="wet" d="M300 117V139" stroke-dasharray="3 4"/><text class="small" x="300" y="158">Periodic purge</text>
+<path class="air" d="M340 91H369"/>
+<rect class="tank" x="370" y="65" width="100" height="52" rx="25"/><text x="420" y="96">Reservoirs</text>
+<path class="air" d="M470 91H499"/>
+<rect class="part" x="500" y="65" width="85" height="52" rx="6"/><text x="542" y="87">Pneumatic</text><text x="542" y="104">equipment</text>
+
+</g></svg>

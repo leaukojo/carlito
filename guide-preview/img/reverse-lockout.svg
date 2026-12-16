@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="248" viewBox="0 0 460 248">
+  <title>How a lift-up ring unlocks reverse</title>
+  <defs>
+    <g id="lockout-lever" stroke="var(--fig-ink,#24252b)" stroke-width="1.5">
+      <rect x="-7" y="73" width="14" height="147" rx="3" fill="var(--fig-grid,#ddd)"/>
+      <path d="M-15 87 Q-29 72 -25 55 Q-22 41 0 41 Q22 41 25 55 Q29 72 15 87Z" fill="var(--fig-ink,#24252b)"/>
+      <path d="M-16 60 Q-14 49 0 50" fill="none" stroke="var(--fig-fill,#fff)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-94 213H80M-49 213V162H-23V213" fill="var(--fig-grid,#ddd)"/>
+    </g>
+    <g id="lockout-ring" fill="var(--fig-blue,#1d5ca8)">
+      <path d="M-12 0H12V52H-12V46H-23V32H-12Z"/>
+      <rect x="-30" y="-6" width="60" height="12" rx="5"/>
+    </g>
+  </defs>
+  <g font-family="system-ui,sans-serif" font-size="15" fill="var(--fig-ink,#24252b)">
+    <path d="M230 8V240" stroke="var(--fig-grid,#ddd)"/>
+    <g text-anchor="middle" font-weight="600" font-size="17">
+      <text x="115" y="23">Ring down</text>
+      <text x="345" y="23">Ring raised</text>
+    </g>
+    <g transform="translate(121 0)">
+      <use href="#lockout-lever"/>
+      <use href="#lockout-ring" y="138"/>
+      <path d="M-23 168V186" stroke="var(--fig-orange,#c45a12)" stroke-width="4"/>
+      <path d="M-58 135H-31M-50 184H-66" fill="none" stroke="var(--fig-ink,#24252b)"/>
+      <text x="-97" y="139">Ring</text>
+      <text x="-105" y="190">Stop</text>
+      <text x="-6" y="237" text-anchor="middle">Tab hits the stop</text>
+    </g>
+    <g transform="translate(351 0)">
+      <use href="#lockout-lever"/>
+      <use href="#lockout-ring" y="101"/>
+      <g fill="var(--fig-green,#387843)">
+        <path d="M38 140V111H32L40 99L48 111H42V140Z"/>
+        <path d="M-30 138H-76V132L-88 140L-76 148V142H-30Z"/>
+        <text x="-102" y="145" font-weight="bold">R</text>
+      </g>
+      <text x="50" y="127">Lift</text>
+      <text x="-6" y="237" text-anchor="middle">Tab clears the stop</text>
+    </g>
+  </g>
+</svg>

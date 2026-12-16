@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 176" width="420" height="176" style="max-width: 34rem">
+<title>How a sprag locks or releases two rings</title>
+<style>
+.sprag-art {
+  --sprag-fill: var(--fig-fill, #f3f1ec);
+  --sprag-metal: var(--fig-grid, #e3e0d8);
+  --sprag-ink: var(--fig-ink, #1c1c1f);
+  --sprag-motion: var(--fig-blue, #1d5ca8);
+  --sprag-cam: var(--fig-orange, #a4490e);
+}
+@media (prefers-color-scheme: dark) {
+  .sprag-art {
+    --sprag-fill: var(--fig-fill, #22242a);
+    --sprag-metal: var(--fig-grid, #30323a);
+    --sprag-ink: var(--fig-ink, #e9e7e2);
+    --sprag-motion: var(--fig-blue, #8ab6ff);
+    --sprag-cam: var(--fig-orange, #f0a060);
+  }
+}
+</style>
+<defs>
+  <path id="sprag-clutch-cam" d="M-8-18a8 8 0 0 1 16 0q0 4-3 11t0 14q3 7 3 11a8 8 0 0 1-16 0q0-4 3-11t0-14q-3-7-3-11Z"/>
+</defs>
+<g class="sprag-art" stroke-linecap="round" stroke-linejoin="round" font-family="system-ui, sans-serif" font-size="14" font-weight="600" text-anchor="middle">
+  <rect width="420" height="176" rx="16" fill="var(--sprag-fill)"/>
+  <path d="M210 20v136" stroke="var(--sprag-metal)"/>
+  <g font-size="16" fill="var(--sprag-ink)">
+    <text x="109" y="29">Locks</text>
+    <text x="311" y="29">Freewheels</text>
+  </g>
+  <g stroke="var(--sprag-motion)" stroke-width="2.3" fill="none">
+    <path d="M77 45h64m-7-5 7 5-7 5 M343 45h-64m7-5-7 5 7 5"/>
+  </g>
+  <g fill="var(--sprag-metal)" stroke="var(--sprag-ink)" stroke-width="1.25">
+    <rect x="29" y="56" width="160" height="21" rx="3"/>
+    <rect x="29" y="129" width="160" height="21" rx="3"/>
+    <rect x="231" y="56" width="160" height="21" rx="3"/>
+    <rect x="231" y="129" width="160" height="21" rx="3"/>
+  </g>
+
+  <g fill="var(--sprag-cam)">
+    <use href="#sprag-clutch-cam" transform="translate(109 103) rotate(-8)"/>
+    <use href="#sprag-clutch-cam" transform="translate(311 109.5) rotate(-50)"/>
+  </g>
+  <path d="M88 104h12" stroke="var(--sprag-ink)"/>
+  <g fill="var(--sprag-ink)">
+    <text x="109" y="71">Outer ring</text>
+    <text x="311" y="71">Outer ring</text>
+    <text x="109" y="144">Fixed inner ring</text>
+    <text x="311" y="144">Fixed inner ring</text>
+    <text x="65" y="109">Sprag</text>
+  </g>
+</g>
+</svg>

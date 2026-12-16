@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 390" width="420" height="390" style="max-width: 34rem">
+<title>Intake air, EGR and exhaust treatment in a turbocharged petrol engine</title>
+<!-- One schematic layout with high-pressure EGR upstream of the turbine and sensors on either side of the catalytic converter. -->
+<style>
+.eap-art {
+  --eap-ink: var(--fig-ink, #1c1c1f);
+  --eap-fill: var(--fig-fill, #f3f1ec);
+  --eap-metal: var(--fig-grid, #e3e0d8);
+  --eap-muted: var(--fig-muted, #60636a);
+  --eap-air: var(--fig-blue, #1d5ca8);
+  --eap-exhaust: var(--fig-orange, #a4490e);
+}
+@media (prefers-color-scheme: dark) {
+  .eap-art {
+    --eap-ink: var(--fig-ink, #e9e7e2);
+    --eap-fill: var(--fig-fill, #22242a);
+    --eap-metal: var(--fig-grid, #30323a);
+    --eap-muted: var(--fig-muted, #afb1ba);
+    --eap-air: var(--fig-blue, #8ab6ff);
+    --eap-exhaust: var(--fig-orange, #f0a060);
+  }
+}
+</style>
+<g class="eap-art" stroke-linecap="round" stroke-linejoin="round" font-family="system-ui, sans-serif" font-size="14">
+  <rect width="420" height="390" rx="16" fill="var(--eap-fill)"/>
+
+  <!-- Intake air crosses the filter, compressor and intercooler before the flow splits. -->
+  <path d="M19 68h30m-9-4 5 4-5 4 M97 68h44m-14-4 5 4-5 4 M187 68h50m-13-4 5 4-5 4 M303 68h39q15 0 15 15v54H251m42-4-6 4 6 4 M251 137v31m-4-6 4 5 4-5 M327 137v31m-4-6 4 5 4-5"
+    fill="none" stroke="var(--eap-air)" stroke-width="2.5"/>
+
+  <!-- Exhaust leaves through the heads. The runners join below the cylinders in this schematic. -->
+  <path d="M224 182h-10v56 M354 182h10v64H222q-8 0-8-8v-11h-27 M202 223l-5 4 5 4 M312 242l-6 4 6 4 M360 208l4 5 4-5 M210 203l4 5 4-5"
+    fill="none" stroke="var(--eap-exhaust)" stroke-width="2.5"/>
+
+  <!-- A metered branch sends exhaust from before the turbine back to the intake. -->
+  <g fill="none" stroke="var(--eap-exhaust)" stroke-width="2">
+    <path d="M364 226h25q8 0 8-8V116q0-8-8-8h-32" stroke-dasharray="4 4"/>
+    <path d="m383 104-6 4 6 4m10 87 4-6 4 6"/>
+  </g>
+  <path d="m391 161 12 0-12 14h12Z" fill="var(--eap-fill)" stroke="var(--eap-exhaust)" stroke-width="1.6"/>
+
+  <!-- The turbine outlet feeds the converter, muffler and tailpipe in series. -->
+  <path d="M141 227H43q-15 0-15 15v69q0 15 15 15h354 M77 223l-6 4 6 4 M61 322l6 4-6 4 M388 321l9 5-9 5"
+    fill="none" stroke="var(--eap-exhaust)" stroke-width="2.5"/>
+
+  <!-- Filter, intercooler, cylinders and turbo wheels -->
+  <g fill="var(--eap-metal)" stroke-width="1.6">
+    <rect x="49" y="51" width="48" height="34" rx="5" stroke="var(--eap-air)"/>
+    <rect x="237" y="46" width="66" height="44" rx="5" stroke="var(--eap-air)"/>
+    <rect x="224" y="169" width="54" height="50" rx="5" stroke="var(--eap-ink)"/>
+    <rect x="300" y="169" width="54" height="50" rx="5" stroke="var(--eap-ink)"/>
+    <circle cx="164" cy="68" r="23" stroke="var(--eap-air)"/>
+    <circle cx="164" cy="227" r="23" stroke="var(--eap-exhaust)"/>
+    <path d="m133 326 10-17h61l10 17-10 17h-61Z" stroke="var(--eap-exhaust)"/>
+    <rect x="270" y="309" width="67" height="34" rx="8" stroke="var(--eap-exhaust)"/>
+  </g>
+  <g fill="none" stroke-width="1.6">
+    <path d="m58 71 5-10 5 14 5-14 5 14 5-14 5 10 M247 56v24m9-24v24m9-24v24m9-24v24m9-24v24m9-24v24" stroke="var(--eap-air)"/>
+    <path d="M164 68q-8-5 0-14m0 14q5-8 14 0m-14 0q8 5 0 14m0-14q-5 8-14 0" stroke="var(--eap-air)"/>
+    <path d="M164 227q-8-5 0-14m0 14q5-8 14 0m-14 0q8 5 0 14m0-14q-5 8-14 0" stroke="var(--eap-exhaust)"/>
+    <path d="M236 195h30v9h-30z M312 195h30v9h-30z M251 204v9m76-9v9" stroke="var(--eap-ink)"/>
+    <path d="M164 92v111m-8-56h-15" stroke="var(--eap-muted)" stroke-dasharray="4 4"/>
+    <path d="M148 318h51m-51 8h51m-51 8h51 M270 326h14l10-7h19m-29 7 10 7h20m0-7h23"
+      stroke="var(--eap-exhaust)"/>
+  </g>
+  <g fill="var(--eap-fill)" stroke="var(--eap-ink)" stroke-width="1.5">
+    <rect x="98" y="309" width="9" height="22" rx="2"/>
+    <rect x="237" y="309" width="9" height="22" rx="2"/>
+  </g>
+  <path d="m102 309 20-17h9m110 17-20-17h-9" fill="none" stroke="var(--eap-muted)" stroke-width="1.3"/>
+
+  <g fill="var(--eap-ink)" text-anchor="middle">
+    <text x="73" y="35">Air filter</text>
+    <text x="164" y="35">Compressor</text>
+    <text x="270" y="35">Intercooler</text>
+    <text x="133" y="151" text-anchor="end">Turbo shaft</text>
+    <text x="293" y="124">Intake manifold</text>
+    <text x="289" y="160">Cylinders</text>
+    <text x="375" y="153">EGR</text>
+    <text x="375" y="170">valve</text>
+    <text x="289" y="271">Exhaust manifold</text>
+    <text x="164" y="271">Turbine</text>
+    <text x="172" y="297">O₂ sensors</text>
+    <text x="174" y="367">Catalytic converter</text>
+    <text x="303" y="367">Muffler</text>
+    <text x="371" y="367">Tailpipe</text>
+  </g>
+</g>
+</svg>

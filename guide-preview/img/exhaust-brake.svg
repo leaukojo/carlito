@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="254" viewBox="0 0 420 254">
+<title>Exhaust brake butterfly valve in its open and braking positions</title>
+<desc>Two longitudinal sections of the exhaust pipe. In normal driving the butterfly is parallel to the flow. During braking it turns across the pipe, restricting flow and raising pressure upstream.</desc>
+<style>
+.eb-label{font:13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fig-ink,#1c1c1f)}
+.eb-title{font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fig-ink,#1c1c1f)}
+.eb-muted{font:12px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--fig-muted,#6b6b75)}
+.eb-wall{fill:var(--fig-fill,#f1eee7);stroke:var(--fig-ink,#1c1c1f);stroke-width:1.4}
+.eb-valve{stroke:var(--fig-blue,#1d5ca8);stroke-width:6;stroke-linecap:round}
+.eb-pivot{fill:var(--fig-blue,#1d5ca8);stroke:var(--fig-ink,#1c1c1f);stroke-width:1}
+.eb-flow{fill:none;stroke:var(--fig-orange,#c45a12);stroke-width:2;stroke-linecap:round}
+.eb-tip{fill:var(--fig-orange,#c45a12)}
+.eb-pressure{fill:var(--fig-orange,#c45a12);opacity:.14}
+.eb-leader{fill:none;stroke:var(--fig-muted,#6b6b75);stroke-width:1}
+@media(prefers-color-scheme:dark){
+.eb-label,.eb-title{fill:var(--fig-ink,#e9e7e2)}
+.eb-muted{fill:var(--fig-muted,#a6a6b0)}
+.eb-wall{fill:var(--fig-fill,#26282e);stroke:var(--fig-ink,#e9e7e2)}
+.eb-valve{stroke:var(--fig-blue,#8ab6ff)}
+.eb-pivot{fill:var(--fig-blue,#8ab6ff);stroke:var(--fig-ink,#e9e7e2)}
+.eb-flow{stroke:var(--fig-orange,#f0a060)}
+.eb-tip,.eb-pressure{fill:var(--fig-orange,#f0a060)}
+.eb-leader{stroke:var(--fig-muted,#a6a6b0)}
+}
+</style>
+<defs>
+<marker id="eb-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path class="eb-tip" d="M0 0L6 3L0 6Z"/></marker>
+<g id="eb-pipe"><rect class="eb-wall" x="24" y="0" width="372" height="7"/><rect class="eb-wall" x="24" y="49" width="372" height="7"/></g>
+</defs>
+<text class="eb-title" x="24" y="18">Normal driving</text>
+<text class="eb-muted" x="24" y="37">From engine</text>
+<text class="eb-muted" x="396" y="37" text-anchor="end">To exhaust outlet</text>
+<use href="#eb-pipe" y="44"/>
+<path class="eb-flow" marker-end="url(#eb-arrow)" d="M38 62H142"/>
+<path class="eb-flow" marker-end="url(#eb-arrow)" d="M38 82H142"/>
+<path class="eb-flow" marker-end="url(#eb-arrow)" d="M258 62H379"/>
+<path class="eb-flow" marker-end="url(#eb-arrow)" d="M258 82H379"/>
+<path class="eb-valve" d="M191 72H229"/>
+<circle class="eb-pivot" cx="210" cy="72" r="4"/>
+<path class="eb-leader" d="M210 77V109"/>
+<text class="eb-label" x="210" y="123" text-anchor="middle">Butterfly valve open</text>
+<text class="eb-title" x="24" y="149">Exhaust braking</text>
+<rect class="eb-pressure" x="24" y="168" width="186" height="42"/>
+<use href="#eb-pipe" y="161"/>
+<path class="eb-flow" marker-end="url(#eb-arrow)" d="M38 178H103M117 178H181"/>
+<path class="eb-flow" marker-end="url(#eb-arrow)" d="M38 200H103M117 200H181"/>
+<path class="eb-flow" marker-end="url(#eb-arrow)" d="M184 178Q191 171 204 171H239"/>
+<path class="eb-flow" marker-end="url(#eb-arrow)" d="M246 189H304"/>
+<path class="eb-flow" marker-end="url(#eb-arrow)" d="M322 189H379"/>
+<path class="eb-valve" d="M207 172L213 206"/>
+<circle class="eb-pivot" cx="210" cy="189" r="4"/>
+<text class="eb-label" x="24" y="235">Pressure builds</text>
+<path class="eb-leader" d="M210 194V225"/>
+<text class="eb-label" x="210" y="239" text-anchor="middle">Valve restricts flow</text>
+<text class="eb-muted" x="396" y="235" text-anchor="end">Reduced flow</text>
+</svg>
