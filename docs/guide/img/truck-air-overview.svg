@@ -18,12 +18,12 @@
 <rect width="600" height="175" rx="12" fill="var(--bg)"/>
 
 <rect class="part" x="15" y="65" width="82" height="52" rx="6"/><text x="56" y="96">Engine</text>
-<path class="pipe" d="M97 91H124" stroke-width="5"/><text class="small" x="110" y="135">Drive</text>
+<path d="M97 91H124" fill="none" stroke="var(--ink)" stroke-width="5"/><text class="small" x="110" y="135">Drive</text>
 <rect class="part" x="124" y="65" width="106" height="52" rx="6"/><text x="177" y="96">Compressor</text>
-<text class="small" x="177" y="23">Outside air</text><path class="wet" d="M177 31V63"/>
+<text class="small" x="177" y="23">Outside air</text><path class="pipe" d="M177 31V55"/><path d="M172 53L177 63 182 53Z" fill="var(--muted)"/>
 <path class="wet" d="M230 91H259"/>
 <rect class="part" x="260" y="65" width="80" height="52" rx="6"/><text x="300" y="96">Air dryer</text>
-<path class="wet" d="M300 117V139"/><text class="small" x="300" y="158">Purge exhaust</text>
+<path class="wet" d="M300 117V139" stroke-dasharray="3 4"/><text class="small" x="300" y="158">Periodic purge</text>
 <path class="air" d="M340 91H369"/>
 <rect class="tank" x="370" y="65" width="100" height="52" rx="25"/><text x="420" y="96">Reservoirs</text>
 <path class="air" d="M470 91H499"/>

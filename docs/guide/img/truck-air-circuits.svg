@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="285" viewBox="0 0 600 285" role="img" aria-labelledby="ad-title ad-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="305" viewBox="0 0 600 305" role="img" aria-labelledby="ad-title ad-desc">
 <title id="ad-title">Separate service-brake circuits</title><desc id="ad-desc">A common front and rear split: two protected reservoirs each supply a separate section of a dual foot brake valve. Each reservoir has its own pressure gauge. Simplified air paths, relay valves omitted.</desc>
 <style>
 .ad{--ink:var(--fig-ink,#1c1c1f);--bg:var(--fig-fill,#f3f1ec);--metal:var(--fig-grid,#e3e0d8);--muted:var(--fig-muted,#60636a);--blue:var(--fig-blue,#1d5ca8);--orange:var(--fig-orange,#a4490e)}
@@ -15,18 +15,18 @@
 </style>
 <g class="ad" stroke-linecap="round" stroke-linejoin="round">
 <defs><marker id="ad-blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--blue)"/></marker><marker id="ad-orange" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 8 4 0 8Z" fill="var(--orange)"/></marker></defs>
-<rect width="600" height="285" rx="12" fill="var(--bg)"/>
+<rect width="600" height="305" rx="12" fill="var(--bg)"/>
 
 <text class="head" x="300" y="22">From compressor and dryer</text><path class="pipe" d="M300 30V45H145V65M300 45H455V65"/>
 <path class="part" d="M138 49L145 60 152 49Z M448 49L455 60 462 49Z"/><path d="M137 62H153M447 62H463" stroke="var(--ink)" stroke-width="2"/>
 <rect class="tank" x="55" y="65" width="180" height="42" rx="21"/><rect class="tank" x="365" y="65" width="180" height="42" rx="21"/>
-<text x="145" y="90">Primary reservoir</text><text x="455" y="90">Secondary reservoir</text>
+<text x="145" y="90">Primary reservoir</text><text x="455" y="90">Secondary reservoir</text><text class="small" x="71" y="58">Check valve</text><text class="small" x="529" y="58">Check valve</text>
 <path class="pipe" d="M55 86H31V121M545 86H569V121"/>
 <circle class="part" cx="31" cy="139" r="18"/><path d="M21 145A12 12 0 0 1 41 145M31 139l7-9" fill="none" stroke="var(--blue)" stroke-width="2"/><text class="small" x="31" y="174">Gauge</text><circle class="part" cx="569" cy="139" r="18"/><path d="M559 145A12 12 0 0 1 579 145M569 139l7-9" fill="none" stroke="var(--blue)" stroke-width="2"/><text class="small" x="569" y="174">Gauge</text>
-<path class="air" d="M145 107V145H210"/><path class="air" d="M455 107V145H390"/>
+<path class="air" d="M145 107V145H210"/><path class="wet" d="M455 107V145H390"/>
 <rect class="part" x="210" y="130" width="180" height="50" rx="5"/><path class="pipe" d="M300 130V180"/><text x="255" y="151">Primary</text><text x="345" y="151">Secondary</text><text class="small" x="255" y="167">section</text><text class="small" x="345" y="167">section</text>
 <text class="small" x="300" y="76">Brake pedal</text><path class="control" d="M300 83V117H255V130M300 117H345V130"/>
-<path class="air" d="M255 180V203H145V225"/><path class="air" d="M345 180V203H455V225"/>
-<path class="pipe" d="M89 238H201M145 225V238"/><rect class="part" x="78" y="217" width="20" height="42" rx="5"/><rect class="part" x="192" y="217" width="20" height="42" rx="5"/><circle class="tank" cx="111" cy="238" r="9"/><circle class="tank" cx="179" cy="238" r="9"/><text x="145" y="276">Rear axle brakes</text><path class="pipe" d="M399 238H511M455 225V238"/><rect class="part" x="388" y="217" width="20" height="42" rx="5"/><rect class="part" x="502" y="217" width="20" height="42" rx="5"/><circle class="tank" cx="421" cy="238" r="9"/><circle class="tank" cx="489" cy="238" r="9"/><text x="455" y="276">Front axle brakes</text>
-
+<path class="air" d="M255 180V203H145V225"/><path class="wet" d="M345 180V203H455V225"/>
+<path class="air" d="M145 225V230H96V240"/><path class="air" d="M145 230H194V240"/><rect class="part" x="85" y="241" width="22" height="20" rx="5"/><rect class="part" x="183" y="241" width="22" height="20" rx="5"/><path d="M96 261V268M194 261V268" stroke="var(--ink)" stroke-width="2"/><rect class="part" x="85" y="268" width="22" height="12" rx="2"/><rect class="part" x="183" y="268" width="22" height="12" rx="2"/><text class="small" x="145" y="255">Brake chambers</text><text x="145" y="298">Rear axle brakes</text>
+<path class="wet" d="M455 225V230H406V240"/><path class="wet" d="M455 230H504V240"/><rect class="part" x="395" y="241" width="22" height="20" rx="5"/><rect class="part" x="493" y="241" width="22" height="20" rx="5"/><path d="M406 261V268M504 261V268" stroke="var(--ink)" stroke-width="2"/><rect class="part" x="395" y="268" width="22" height="12" rx="2"/><rect class="part" x="493" y="268" width="22" height="12" rx="2"/><text class="small" x="455" y="255">Brake chambers</text><text x="455" y="298">Front axle brakes</text>
 </g></svg>
