@@ -177,6 +177,16 @@ Vehicle air conditioning uses the [refrigeration circuit](mechanical-basics.md#t
 
 The evaporator is usually located inside the dashboard. The blower pushes air through its cold fins, cooling the air before it enters the cabin. Depending on the ventilation settings, this air comes from outside or is recirculated from inside the cabin. The condenser is usually mounted near the engine radiator, where outside air carries the heat away. The cooling fan can help cool the condenser even when the vehicle is stationary.
 
+<details><summary>Why is the condenser mounted next to the radiator?</summary>
+
+Although the engine compartment can become very hot, the condenser is usually mounted in front of the engine radiator, where it receives relatively cool outside air.
+
+This arrangement allows the two systems to share the same air intake and cooling fan, saving space, weight and cost. See [The fan](#the-fan) for an illustration of how air passes through the heat exchangers.
+
+There is a trade-off: the condenser warms the air before it reaches the engine radiator, reducing its cooling capacity. Engineers must account for this additional heat when sizing the radiator and fan, particularly for vehicles operating in hot climates.
+
+</details>
+
 In many combustion-engine vehicles, the compressor is driven by a belt connected to the engine. Electric and many hybrid vehicles use an electrically driven compressor, allowing the air conditioning to work without a running combustion engine.
 
 Unlike conventional cabin heating with a warm combustion engine, air conditioning requires additional power to drive the compressor. This increases fuel consumption in combustion-engine vehicles and reduces the driving range of electric vehicles.
