@@ -123,6 +123,18 @@ Petrol 1 and Petrol 2 have different chemical compositions, as do Diesel 1 and D
 
 Real fuels are considerably more complex, containing hundreds of different compounds. Fuel standards also regulate substances such as sulphur, which contributes to air pollution, and may permit other ingredients such as ethanol and various additives.
 
+To be sold as road petrol or diesel, a fuel must meet the relevant national or regional fuel standards. These define acceptable limits for properties such as:
+
+| Petrol | Diesel |
+|---|---|
+| Resistance to knock (octane rating) | Ease of ignition (cetane number) |
+| Evaporation characteristics | Low-temperature flow properties |
+| Ethanol content | Biodiesel content |
+| Sulphur content | Sulphur content |
+| Chemical stability during storage | Viscosity and lubricating properties |
+
+Fuel manufacturers are free to use different ingredients and proportions, provided the finished fuel meets all the requirements of the applicable standard. In Europe, for example, conventional road petrol is covered by the EN 228 standard and conventional road diesel by EN 590.
+
 </details>
 
 ## Types of fuel
@@ -388,13 +400,25 @@ The availability of fuel is therefore as important as the technology of the vehi
 
 ## How much is burned
 
-A litre of petrol contains about 31 million joules of chemical energy. Only some of that energy reaches the wheels. Hot exhaust and the cooling system carry away much of the rest; friction and equipment driven by the engine also consume power.
+A litre of ordinary petrol contains roughly 31–32 million joules (MJ) of chemical energy, depending on its composition. Diesel contains around 36 MJ per litre, while ethanol contains around 21 MJ per litre.
+
+An engine converts only part of this energy into mechanical work. Much of it leaves as heat in the exhaust gases or is carried away by the cooling system. Friction, pumps and other equipment driven by the engine consume additional energy.
+
+The proportion converted into useful work varies with the engine and driving conditions. At idle, none of the fuel's energy moves the vehicle. During steady motorway driving, a greater proportion typically reaches the wheels.
 
 ![Illustrative energy split for a conventional petrol car in mixed driving: roughly 70 per cent engine losses, 10 per cent drivetrain and accessories, and 20 per cent reaching the wheels.](img/fuel-energy-split.svg)
 
-These proportions vary with the engine and driving conditions. At idle, none of the fuel's energy moves the vehicle. On a motorway, the wheels generally receive a larger share.
-
 <span class="sources">[US Department of Energy: where the energy goes](https://www.fueleconomy.gov/feg/atv.shtml)</span>
+
+<details><summary>Why is so much energy lost as heat?</summary>
+
+A combustion engine uses heat to increase the pressure of gases and push the pistons down. However, it cannot convert all that heat into mechanical work.
+
+The exhaust gases are still hot when they leave the cylinders, and some heat is transferred to the cylinder walls. The cooling system removes this heat to prevent the engine from overheating.
+
+Diesel engines generally convert a greater proportion of the fuel's energy into mechanical work than conventional petrol engines, which is one reason for their lower fuel consumption. However, diesel combustion tends to produce more nitrogen oxides and soot, requiring more sophisticated exhaust treatment systems. Better fuel efficiency does not therefore necessarily mean lower environmental impact.
+
+</details>
 
 ### Idling and driving
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" width="420" height="250">
+<svg class="fuel-energy-split" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" width="420" height="250">
 <title>Where the energy of a litre of petrol goes in a car</title>
 <!-- Real cars, not the simulator. Source: fueleconomy.gov, "Where the Energy Goes: Gasoline Vehicles"
      (https://www.fueleconomy.gov/feg/atv.shtml), combined city and highway driving: engine losses
