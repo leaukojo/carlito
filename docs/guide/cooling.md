@@ -26,7 +26,7 @@ The cooled liquid returns to the engine and the cycle repeats.
 
 ![Coolant circulates from the pump through the engine water jacket. The thermostat controls the radiator and bypass paths. The heater core provides a separate path back to the pump, and the expansion tank connects to the return side. A fan draws air through the radiator.](img/cooling-circuit.svg)
 
-[ILLUSTRATION PLACEHOLDER] Radiator cutaway showing coolant tubes, metal fins and airflow, with arrows showing the path of heat from the coolant to the outside air.
+![A radiator cutaway shows coolant flowing down through parallel tubes connected by folded metal fins. An enlarged cross-section shows heat passing from the coolant through the metal and into air flowing between the fins.](img/radiator-cutaway.svg)
 
 <span class="sources">[MAHLE: engine cooling and air conditioning](https://www.mahle-aftermarket.com/na/en/products-and-services/engine-cooling-%26-air-conditioning/)</span>
 
