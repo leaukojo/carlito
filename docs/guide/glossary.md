@@ -381,6 +381,11 @@ them back.
 
 See [The engine](engine.md#engine-braking).
 
+### Engine displacement
+The total volume swept by all the pistons during one stroke, usually expressed in litres or cubic centimetres (cc).
+
+See [Engine displacement: how engine size is measured](engine.md#engine-displacement).
+
 ### Engine load
 How hard the engine is working. It is the torque the engine is giving, as a percentage of the most
 it can give at any speed.

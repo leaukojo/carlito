@@ -117,7 +117,7 @@ American pumps generally display the **Anti-Knock Index (AKI)**, the average of 
 
 There are also genuine differences in fuel grades. European 95 RON is roughly equivalent to 90–91 AKI, and 98 RON to around 93 AKI. European regular petrol therefore generally has greater knock resistance than American regular petrol.
 
-In Japan, regular petrol is labelled レギュラー (regular), premium petrol ハイオク (high octane) and diesel 軽油. The corresponding nozzle colours are red, yellow and green. Japanese regular petrol typically has a lower octane rating than European regular petrol, while Japanese premium is often around 100 RON. This is a difference in knock resistance, not a general measure of fuel quality.
+In Japan, regular petrol is labelled レギュラー (regular), premium petrol ハイオク (high octane) and diesel 軽油. Japanese regular petrol typically has a lower octane rating than European regular petrol, while Japanese premium is often around 100 RON. This is a difference in knock resistance, not a general measure of fuel quality.
 
 This explains why ordinary European small cars such as the Fiat 500 and Volkswagen Polo specify premium petrol in their Japanese versions: an engine designed for European regular petrol may require a higher local fuel grade in Japan. Manufacturers selling cars internationally can design their engines for lower-octane fuel, adapt the engine or its control software for a particular market, or retain the original engine and specify a suitable local fuel grade.
 
@@ -153,7 +153,7 @@ The 2024 Volkswagen Golf GTI and Golf R sold in New Zealand both use 2.0-litre t
 
 | | Golf GTI | Golf R |
 |---|---:|---:|
-| Engine displacement | 2.0 L | 2.0 L |
+| [Engine displacement](glossary.md#engine-displacement) | 2.0 L | 2.0 L |
 | Maximum power | 180 kW | 235 kW |
 | Minimum octane rating | 95 RON | 98 RON |
 

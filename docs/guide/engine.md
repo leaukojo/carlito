@@ -58,6 +58,28 @@ engine every 120°. Some engines space their pushes unevenly.
 
 </details>
 
+<details id="engine-displacement"><summary>Engine displacement: how engine size is measured</summary>
+
+Engine size is commonly expressed in cubic centimetres (cc) for motorcycles and smaller engines, and in litres (L) for cars and larger engines. Both units measure the engine's **[displacement](glossary.md#engine-displacement)**: the total volume swept by all its pistons as they move from the top to the bottom of their cylinders.
+
+One litre equals 1,000 cc.
+
+| Vehicle | Typical displacement |
+|---|---:|
+| Small motorcycle | 125 cc |
+| Small city car | 1,000 cc (1 L) |
+| Family car | 2,000 cc (2 L) |
+| American V8 pickup | 5,000 cc (5 L) |
+| Heavy truck | 13,000 cc (13 L) |
+
+In a 2.0-litre four-cylinder engine, each piston sweeps a volume of 500 cc.
+
+Larger cylinders, longer piston strokes or more cylinders can increase displacement. A larger displacement generally allows an engine to take in more air, burn more fuel and produce more torque.
+
+However, displacement alone does not determine power. A [turbocharger](glossary.md#turbocharger) can force more air into smaller cylinders, allowing a smaller engine to produce as much power as a larger one.
+
+</details>
+
 <details id="what-about-two-stroke-engines"><summary>What about two-stroke engines?</summary>
 
 Some small engines, like the ones in many chainsaws, finish the cycle in one trip down
