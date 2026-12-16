@@ -139,6 +139,41 @@ Engineers can increase heat transfer by increasing the exposed surface area, cho
 
 These principles explain the design of [engine radiators](cooling.md#the-radiator-and-the-coolant), ventilated [brake discs](brakes.md#heat-and-fade) and many other vehicle components.
 
+## Refrigeration and heat pumps
+
+Heat naturally flows from hotter objects to colder ones. A refrigerator or air conditioner does the opposite: it uses energy to move heat from a cooler space to warmer surroundings.
+
+### The refrigeration circuit
+
+When water evaporates from wet skin, it absorbs heat, making the skin feel cooler. When a vapour condenses into a liquid, it releases heat. The temperature at which a liquid boils also depends on its pressure: reducing the pressure lowers its boiling temperature, while increasing the pressure raises it.
+
+A refrigeration circuit uses these properties by circulating a fluid called a **refrigerant**. Its pressure changes as it passes through four components:
+
+1. In the **evaporator**, low-pressure refrigerant boils at a temperature below that of the space being cooled, absorbing heat as it changes into vapour.
+2. The **compressor** compresses the vapour, increasing its pressure and temperature.
+3. In the **condenser**, the hot refrigerant releases heat to its surroundings and condenses into liquid at high pressure.
+4. The **expansion valve** restricts the flow of refrigerant, lowering its pressure and temperature. Some of the liquid evaporates as its pressure falls, and the cold mixture returns to the evaporator.
+
+The compressor requires energy to maintain the pressure difference. The condenser releases both the heat absorbed at the evaporator and the energy supplied to the compressor. This is why the back or sides of a refrigerator can feel warm while its interior remains cold.
+
+[ILLUSTRATION PLACEHOLDER] Refrigeration circuit with evaporator, compressor, condenser and expansion valve; distinguish high- and low-pressure sides and show heat entering and leaving.
+
+### Heating with a heat pump
+
+The same principle can be used for heating. An air conditioner cools a room by moving heat outside; a reversible air conditioner can also heat the room by moving heat in the opposite direction. Even cold outside air contains thermal energy. The refrigerant can absorb some of that energy if its evaporation temperature is lower than the outside temperature.
+
+An **electric resistance heater** converts electrical energy directly into heat. For every 1 kWh of electricity it consumes, it produces approximately 1 kWh of heat.
+
+A **heat pump** instead uses electricity to move heat. Under favourable conditions, it might consume 1 kWh of electricity and absorb another 2 kWh of heat from outside, delivering 3 kWh of heat indoors. It has not created extra energy: it has moved energy that was already present outside.
+
+[ILLUSTRATION PLACEHOLDER] Compare resistance heating with heat-pump heating using energy arrows; show electrical input, outside heat absorbed and heat delivered indoors.
+
+The greater the temperature difference between the cold and warm sides, the more difficult it generally becomes to move heat between them. This is one reason heat pumps tend to be less efficient when the outside temperature falls.
+
+See [Air conditioning](cooling.md#air-conditioning) and [Heat pumps](cooling.md#heat-pumps) for vehicle applications.
+
+<span class="sources">[US Department of Energy: air conditioning](https://www.energy.gov/energysaver/air-conditioning)</span>
+
 ## Gears and gear ratios
 
 A **gear** is a wheel with teeth around its edge. When two gears fit together, or mesh, the
