@@ -68,7 +68,7 @@ text {font:600 16px system-ui,sans-serif;fill:var(--fig-ink,#253344)}
 <marker id="power-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#c67d10"/></marker>
 </defs>
 <g transform="translate(0 30)">
-<text x="20" y="-7" class="heading">Low gear — carrier drives the output</text>
+<text x="20" y="-7" class="heading">Low gear</text>
 <use href="#mechanism"/>
 <!-- Engaged ring brake and carrier output clutch -->
 <path d="M259 79H281V87H259Z" fill="#c43e4b"/>
@@ -78,7 +78,7 @@ text {font:600 16px system-ui,sans-serif;fill:var(--fig-ink,#253344)}
 </g>
 <path d="M20 275H800" stroke="#a4aebb" stroke-width="1"/>
 <g transform="translate(0 312)">
-<text x="20" y="-7" class="heading">Reverse — ring drives the output</text>
+<text x="20" y="-7" class="heading">Reverse</text>
 <use href="#mechanism"/>
 <!-- Engaged carrier brake and ring output clutch -->
 <path d="M122 164H142V169H122Z" fill="#c43e4b"/>
