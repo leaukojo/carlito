@@ -173,38 +173,25 @@ Turning the cabin heater to maximum can even help remove heat from an overheatin
 
 ## Air conditioning
 
-A radiator can transfer heat from hot coolant to cooler outside air. But an air conditioner must do something less obvious: move heat from a cool cabin into hotter outside air.
+Vehicle air conditioning uses the [refrigeration circuit](mechanical-basics.md#the-refrigeration-circuit) to move heat from the cabin to the outside air, even when the outside air is hotter than the cabin.
 
-It does this by circulating a fluid called a **refrigerant**. When a liquid evaporates, it absorbs heat from its surroundings. You can feel this when water evaporates from wet skin. When a vapour condenses back into a liquid, it releases heat.
+The evaporator is usually located inside the dashboard, where the blower pushes cabin air through it. The condenser is usually mounted near the engine radiator, where outside air carries the heat away. The cooling fan can help cool the condenser even when the vehicle is stationary.
 
-By changing the refrigerant's pressure, the air conditioner changes the temperature at which it evaporates and condenses.
+In many combustion-engine vehicles, the compressor is driven by a belt connected to the engine. Electric and many hybrid vehicles use an electrically driven compressor, allowing the air conditioning to work without a running combustion engine.
 
-1. Inside the dashboard, low-pressure refrigerant evaporates in a heat exchanger called the **evaporator**. It absorbs heat from the cabin air passing over it.
-2. A **compressor** squeezes the refrigerant vapour, increasing its pressure and temperature.
-3. Outside the cabin, the hot refrigerant passes through another heat exchanger called the **condenser**, usually near the engine radiator. It releases heat to the outside air and condenses into liquid.
-4. An **expansion valve** restricts the flow of refrigerant, reducing its pressure and temperature before it returns to the evaporator.
-
-The compressor requires mechanical power from the engine or electrical power from a motor. The condenser releases both the heat removed from the cabin and the energy added by the compressor.
-
-[ILLUSTRATION PLACEHOLDER] Refrigeration circuit with evaporator, compressor, condenser and expansion valve; distinguish high- and low-pressure sides and show heat entering and leaving.
+Unlike conventional cabin heating with a warm combustion engine, air conditioning requires additional power to drive the compressor. This increases fuel consumption in combustion-engine vehicles and reduces the driving range of electric vehicles.
 
 Air conditioning also removes moisture from the air. Water vapour condenses on the cold evaporator and drains outside the vehicle. This is why a puddle of water can appear underneath a parked car after the air conditioning has been running. In winter, the system can cool and dry the air before the heater warms it again, helping clear misted windows.
 
 ## Heat pumps
 
-Unlike a combustion-engine car, an [electric vehicle](electric-and-hybrid.md#electric-vehicles) does not have a large, continuously hot engine from which to recover heat.
+Unlike a combustion-engine car, an [electric vehicle](electric-and-hybrid.md#electric-vehicles) does not have a large, continuously hot engine from which to recover heat. Its cabin heating may therefore rely on an electric resistance heater or a [heat pump](mechanical-basics.md#heating-with-a-heat-pump).
 
-An **electric resistance heater** converts electrical energy directly into heat, much like a household electric heater. For every 1 kWh of electricity it consumes, it produces approximately 1 kWh of heat.
+A heat pump can deliver the same amount of cabin heat while consuming considerably less battery energy than a resistance heater. Some vehicles use heat from outside air, while others can also recover heat from components such as the electric motor or battery.
 
-A **heat pump** instead uses a refrigeration circuit to move heat. In heating mode, refrigerant absorbs heat outside the cabin (even cold air contains thermal energy), and releases it inside. The compressor raises the refrigerant's temperature so that it can transfer heat to the warmer cabin.
+As the outside temperature falls, heat pumps generally become less efficient, and their available heating capacity can decrease. Some vehicles supplement their heat pump with resistance heating in severe cold. Heating the cabin can therefore have a considerable effect on an electric vehicle's driving range, particularly in winter.
 
-Under favourable conditions, a heat pump consuming 1 kWh of electricity might transfer another 2 kWh of heat from outside, delivering 3 kWh of heat to the cabin. It has not created extra energy: it has moved energy that was already present outside.
-
-[ILLUSTRATION PLACEHOLDER] Compare resistance heating with heat-pump heating using energy arrows; show electrical input, outside heat absorbed and cabin heat delivered.
-
-As the outside temperature falls, moving heat into the warm cabin generally becomes more difficult. Some vehicles supplement their heat pump with resistance heating in severe cold. Heating the cabin can therefore have a considerable effect on an electric vehicle's driving range, particularly in winter.
-
-<span class="sources">[MAHLE: cabin heat exchangers](https://www.mahle-aftermarket.com/na/en/products-and-services/engine-cooling-%26-air-conditioning/) · [US Department of Energy: heat pumps in electric vehicles](https://www.energy.gov/articles/winterizing-your-electric-vehicle) · [US Department of Energy: air conditioning](https://www.energy.gov/energysaver/air-conditioning)</span>
+<span class="sources">[MAHLE: cabin heat exchangers](https://www.mahle-aftermarket.com/na/en/products-and-services/engine-cooling-%26-air-conditioning/) · [US Department of Energy: heat pumps in electric vehicles](https://www.energy.gov/articles/winterizing-your-electric-vehicle)</span>
 
 ## What Carlito simulates
 
