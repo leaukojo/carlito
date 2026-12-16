@@ -87,6 +87,44 @@ Burning biofuels releases carbon that plants absorbed from the atmosphere relati
 
 </details>
 
+<details><summary>Why not all petrol is the same</summary>
+
+Petrol and diesel are mixtures of different hydrocarbons. These molecules vary in size and shape, which affects how the fuel behaves.
+
+| Hydrocarbon | Chemical formula | Where it is commonly found |
+|---|---|---|
+| Methane | CH₄ | Natural gas (CNG) |
+| Propane | C₃H₈ | LPG |
+| Butane | C₄H₁₀ | LPG and petrol |
+| Octane | C₈H₁₈ | Petrol |
+| Cetane | C₁₆H₃₄ | Diesel |
+
+Smaller hydrocarbon molecules generally evaporate more readily than larger ones. This explains why methane is a gas at ordinary temperatures, while petrol and diesel are liquids. It also explains why petrol, which generally contains smaller molecules than diesel, evaporates more readily.
+
+However, the chemical formula alone is not enough to determine a molecule's properties. Two molecules can contain exactly the same number and types of atoms but have them arranged differently.
+
+For example, n-octane and iso-octane both have the chemical formula C₈H₁₈. In n-octane, the carbon atoms form a straight chain, whereas in iso-octane they form a branched structure. Despite having the same chemical formula, iso-octane is much more resistant to engine knock.
+
+By selecting and blending different hydrocarbons, fuel manufacturers can adjust the properties of petrol. Two filling stations can therefore sell petrol with different chemical compositions while meeting the same fuel specifications.
+
+Consider four hypothetical fuel mixtures, taking only hydrocarbons into account:
+
+| Hydrocarbons | Examples | Petrol 1 | Petrol 2 | Diesel 1 | Diesel 2 |
+|---|---|---:|---:|---:|---:|
+| 4–6 carbon atoms | Butane, hexane | 30% | 20% | — | — |
+| 7–9 carbon atoms | Heptane, octane | 55% | 60% | — | — |
+| 10–12 carbon atoms | Decane, dodecane | 15% | 20% | 25% | 15% |
+| 13–16 carbon atoms | Tetradecane, cetane | — | — | 50% | 45% |
+| 17–20 carbon atoms | Octadecane, eicosane | — | — | 25% | 40% |
+
+*Illustrative proportions by volume, not actual commercial fuel recipes.*
+
+Petrol 1 and Petrol 2 have different chemical compositions, as do Diesel 1 and Diesel 2. Fuel standards define the properties these mixtures must have rather than prescribing an exact recipe.
+
+Real fuels are considerably more complex, containing hundreds of different compounds. Fuel standards also regulate substances such as sulphur, which contributes to air pollution, and may permit other ingredients such as ethanol and various additives.
+
+</details>
+
 ## Types of fuel
 
 Petrol and diesel have different properties and are used in different types of engines.
