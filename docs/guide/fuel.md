@@ -99,7 +99,7 @@ If all petrol had a high octane rating, even ordinary economy cars could be desi
 
 Higher-octane petrol does not necessarily contain more energy. Nor does filling an ordinary car with premium petrol automatically make it more powerful or economical: the engine must be designed to take advantage of it.
 
-High-octane petrol is commonly associated with high-performance and racing cars, but what counts as premium petrol varies around the world. Even a small city car such as the Fiat 500 requires premium petrol in Japan.
+What counts as premium petrol varies around the world. Even a small city car such as the Fiat 500 requires premium petrol in Japan.
 
 <span class="sources">[US Department of Energy: selecting the right octane fuel](https://www.fueleconomy.gov/feg/octane.shtml)</span>
 
