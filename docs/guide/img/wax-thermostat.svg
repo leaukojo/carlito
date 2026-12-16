@@ -5,7 +5,7 @@
 @media(prefers-color-scheme:dark){.wt{--ink:var(--fig-ink,#e9e7e2);--bg:var(--fig-fill,#22242a);--metal:var(--fig-grid,#30323a);--muted:var(--fig-muted,#afb1ba);--fluid:var(--fig-orange,#f0a060)}}
 .wt text{font:13px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}.wt .head{font-weight:600;font-size:15px}.wt .small{font-size:11px}.wt .metal{fill:var(--metal);stroke:var(--ink);stroke-width:1.4}.wt .leader{fill:none;stroke:var(--muted);stroke-width:1}.wt .flow{fill:none;stroke:var(--fluid);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<g class="wt"><defs><marker id="wt-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="var(--fluid)"/></marker></defs>
+<g class="wt"><defs></defs>
 <rect width="600" height="355" rx="12" fill="var(--bg)"/><path d="M300 16V339" stroke="var(--metal)" stroke-width="2"/>
 <g transform="translate(0 0)">
 <text class="head" x="150" y="24">Cold engine</text>
@@ -23,7 +23,7 @@
 <path d="M130 185V215" stroke="var(--ink)" stroke-width="3"/>
 <path d="M65 240H111M149 240H195" stroke="var(--ink)" stroke-width="4"/>
 <rect x="107" y="212" width="46" height="6" rx="2" class="metal"/>
-<path d="M219 175H181V228H139V270" class="flow" marker-end="url(#wt-arrow)"/>
+<path d="M219 175H181V228H139V257.5" class="flow"  stroke-linecap="butt"/><path d="M132.75 257.5 L139 270 L145.25 257.5Z" fill="var(--fluid)" stroke="none"/>
 <text x="30" y="79" class="small">Piston</text><path d="M51 76H72L126 91" class="leader"/>
 <text x="34" y="105" class="small">Main valve</text><path d="M62 109L96 120" class="leader"/>
 <text x="30" y="153" class="small">Spring</text><path d="M52 156H63L104 158" class="leader"/>
@@ -46,7 +46,7 @@
 <path d="M130 210V240" stroke="var(--ink)" stroke-width="3"/>
 <path d="M65 240H111M149 240H195" stroke="var(--ink)" stroke-width="4"/>
 <rect x="107" y="237" width="46" height="6" rx="2" class="metal"/>
-<path d="M219 175H181V132H149V105H164V57" class="flow" marker-end="url(#wt-arrow)"/>
+<path d="M219 175H181V132H149V105H164V69.5" class="flow"  stroke-linecap="butt"/><path d="M170.25 69.5 L164 57 L157.75 69.5Z" fill="var(--fluid)" stroke="none"/>
 <text x="30" y="79" class="small">Piston</text><path d="M51 76H72L126 91" class="leader"/>
 <text x="34" y="105" class="small">Main valve</text><path d="M62 109L96 145" class="leader"/>
 <text x="30" y="153" class="small">Spring</text><path d="M52 156H63L104 170" class="leader"/>
