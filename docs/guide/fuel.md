@@ -235,42 +235,74 @@ This system has its limitations. A vehicle filled with diesel in Tokyo may encou
 
 ### Alternative fuels
 
-Combustion engines do not necessarily need fuel extracted from crude oil. They can also burn fuels made from plants, organic waste or other raw materials.
+Petrol and diesel are traditionally produced from crude oil, but combustion engines can also use fuels made from plants, organic waste and other raw materials. These fuels can reduce dependence on petroleum and, depending on how they are produced, reduce greenhouse gas emissions.
 
-Some of these fuels can be mixed with conventional petrol or diesel without requiring modifications to compatible engines. Others require different materials, injection equipment or fuel storage systems.
+Some are already mixed into ordinary petrol and diesel, while others require specially designed engines or fuel storage systems.
 
-<details><summary>What do E5, E10, E85, B7 and HVO mean?</summary>
+#### Petrol and diesel blends
 
-Ethanol is an alcohol that can be produced by fermenting plant material. It can be mixed with petrol.
+At a European filling station, a petrol pump may display both **95** and **E10**. The number 95 indicates its octane rating, while E10 means that it contains up to 10% ethanol. A driver choosing 95 E10 is therefore still buying 95-octane petrol.
 
-Ethanol has a high octane rating but contains less energy per litre than petrol. An engine can therefore benefit from its resistance to knock while needing more litres of fuel to cover the same distance.
+Similarly, a diesel pump labelled **B7** supplies diesel containing up to 7% biodiesel.
 
-| Label | Meaning |
-|---|---|
-| E5 | Petrol containing up to 5% ethanol by volume. |
-| E10 | Petrol containing up to 10% ethanol. |
-| E85 | A high-ethanol blend for compatible flex-fuel vehicles. Its actual ethanol content can vary with the season. |
-| B7 | Diesel containing up to 7% biodiesel. |
-| B20 | Diesel containing about 20% biodiesel. |
-| HVO | Hydrotreated vegetable oil: a renewable diesel produced by converting oils and fats into hydrocarbons. |
+E5, E10 and B7 are ordinary road fuels in much of Europe. Most modern European vehicles are designed to use these blends without modifications.
 
-Biodiesel (FAME) is made by chemically processing oils and fats, including used cooking oil. Unlike FAME, HVO is chemically similar to petroleum diesel and can replace it in many engines approved for its use.
+<details><summary>What do E5, E10, E85, B7, B20 and HVO mean?</summary>
 
-The ethanol content and octane rating are separate properties. A petrol pump can be labelled both E10 and 95 RON.
+| Label | Fuel composition | Typical compatible vehicles |
+|---|---|---|
+| E5 | Petrol with up to 5% ethanol | Almost all petrol cars |
+| E10 | Petrol with up to 10% ethanol | Most modern petrol cars |
+| E85 | Petrol with a high proportion of ethanol | Flex-fuel vehicles |
+| B7 | Diesel with up to 7% biodiesel | Conventional European diesel cars and trucks |
+| B20 | Diesel with about 20% biodiesel | Diesel vehicles approved for this blend |
+| HVO100 | Pure HVO renewable diesel | Diesel vehicles approved for HVO |
+
+**Ethanol** is an alcohol that can be produced by fermenting plant material. It has a high octane rating but contains approximately 30% less energy per litre than petrol. Higher ethanol concentrations therefore tend to increase fuel consumption in litres.
+
+Ethanol can also deteriorate certain metals, seals and hoses used in older fuel systems. A **flex-fuel vehicle** uses resistant materials and an injection system that automatically adjusts to run on petrol, E85 or mixtures of the two.
+
+**Biodiesel (FAME)** is produced by chemically processing oils and fats, including used cooking oil. Higher concentrations can affect fuel system materials, storage stability and cold-weather performance.
+
+**HVO (hydrotreated vegetable oil)** is made from similar raw materials through a different chemical process. It is chemically much closer to conventional diesel, allowing many existing diesel engines to use it without modifications.
 
 <span class="sources">[US Department of Energy: fuel properties](https://afdc.energy.gov/fuels/properties) · [Fuel blends](https://afdc.energy.gov/fuels/blends) · [Renewable diesel](https://afdc.energy.gov/fuels/renewable-diesel)</span>
 
 </details>
 
-Other alternatives can change how fuel is stored on the vehicle.
+<details><summary>What happens to older vehicles when fuel standards change?</summary>
 
-| Fuel | Characteristics |
-|---|---|
-| LPG (liquefied petroleum gas) | Mainly propane and butane, stored as a liquid under pressure. Some cars can switch between petrol and LPG. |
-| CNG (compressed natural gas) | Mainly methane, stored as a gas at high pressure. Used in some cars, buses and trucks. |
-| Hydrogen | Requires specialised storage. It can be burned in a specially designed engine or used in a fuel cell to generate electricity for an [electric motor](electric-and-hybrid.md#electric-vehicles). |
+A vintage car may require 95-octane petrol but have been built before ethanol blends became widespread. Manufacturers and classic vehicle organisations publish compatibility information. Some older vehicles can also be adapted by replacing incompatible fuel system components.
 
-**Synthetic fuels** are different in how they are produced, rather than necessarily in how they are stored or used. For example, hydrogen and captured carbon dioxide can be combined using energy to make fuels with properties similar to petrol or diesel. Such fuels can be designed to suit existing engines. Burning them still releases carbon dioxide; their overall environmental impact depends on how they are made.
+Countries introducing higher ethanol concentrations often retain a lower-ethanol grade for older vehicles. In the United Kingdom, regular 95 RON petrol is generally sold as E10, while premium petrol of 97 RON or higher remains available as E5.
+
+An owner of a vintage car may therefore buy premium petrol not because the engine needs a higher octane rating, but because its fuel system cannot tolerate the ethanol concentration in regular petrol.
+
+<span class="sources">[UK government: E10 petrol explained](https://www.gov.uk/guidance/e10-petrol-explained)</span>
+
+</details>
+
+#### Gaseous fuels
+
+One advantage of petrol and diesel is that they contain considerable energy in a small volume and remain liquid at ordinary temperatures. Other fuels require more complicated storage systems, which can increase vehicle weight, cost and the space occupied by the fuel tank.
+
+| Fuel | Storage | Advantages | Disadvantages |
+|---|---|---|---|
+| LPG (liquefied petroleum gas) | Liquid under pressure | Often inexpensive; conventional petrol engines can be adapted | Additional tank; higher consumption in litres |
+| CNG (compressed natural gas) | Gas under high pressure | Lower CO₂ emissions during combustion for the same energy released | Large, heavy tanks; limited refuelling infrastructure |
+| Hydrogen | Usually gas under very high pressure | No CO₂ produced during combustion | Expensive storage; energy-intensive production; few filling stations |
+
+Some LPG vehicles allow the driver to switch between petrol and LPG. CNG is also used in commercial fleets, such as buses that return to their own refuelling facilities.
+
+Hydrogen can either be burned in a specially designed engine or used in a **fuel cell** to generate electricity for an electric motor. See [Electric and hybrid vehicles](electric-and-hybrid.md#electric-vehicles).
+
+#### Synthetic fuels
+
+Rather than adapting vehicles to different fuels, another approach is to manufacture fuels that behave like conventional petrol or diesel.
+
+For example, hydrogen and captured carbon dioxide can be combined to produce hydrocarbons similar to those found in petroleum fuels. These are sometimes called **e-fuels**.
+
+They can be formulated for existing engines and distributed using existing fuel infrastructure. However, their production requires considerable energy and is expensive. Burning them still releases CO₂, so their environmental benefits depend on how they are produced.
 
 <span class="sources">[US Department of Energy: alternative fuels](https://afdc.energy.gov/fuels)</span>
 

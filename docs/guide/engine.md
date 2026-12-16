@@ -578,6 +578,8 @@ There are two limiters in a vehicle:
   A thin film of oil keeps surfaces like the crankshaft and its bearings from rubbing.
 - **Glow plugs.** Many diesels use these small electric heaters to warm the combustion
   chamber so fuel ignites more readily during a cold start.
+  Cold weather can also cause problems before the fuel reaches the cylinders, as wax
+  crystals can block the fuel filter. This is why [winter grades of diesel](fuel.md#diesel-grades-and-cetane) exist.
 - **Engine mounts.** The mounts attach the engine to the vehicle. A flexible layer,
   often made of rubber, limits how much vibration reaches the cabin.
 
