@@ -292,11 +292,11 @@ One advantage of petrol and diesel is that they contain considerable energy in a
 
 | Fuel | Storage | Advantages | Disadvantages |
 |---|---|---|---|
-| LPG (liquefied petroleum gas) | Liquid under pressure | Often inexpensive; conventional petrol engines can be adapted | Additional tank; higher consumption in litres |
-| CNG (compressed natural gas) | Gas under high pressure | Lower CO₂ emissions during combustion for the same energy released | Large, heavy tanks; limited refuelling infrastructure |
-| Hydrogen | Usually gas under very high pressure | No CO₂ produced during combustion | Expensive storage; energy-intensive production; few filling stations |
+| LPG (liquefied petroleum gas) | Liquid under pressure | Often inexpensive; lower CO₂ and particulate emissions than petrol; conventional petrol engines can be adapted | Additional tank; higher consumption in litres |
+| CNG (compressed natural gas) | Gas under high pressure | Lower CO₂ emissions during combustion for the same energy released; conventional petrol engines can be adapted | Large, heavy tanks; limited refuelling infrastructure |
+| Hydrogen | Usually gas under very high pressure | No CO₂ produced during combustion | Requires a specially designed or substantially modified engine; expensive storage; energy-intensive production; few filling stations |
 
-Some LPG vehicles allow the driver to switch between petrol and LPG. CNG is also used in commercial fleets, such as buses that return to their own refuelling facilities.
+Both LPG and CNG can be used in adapted petrol engines. The main changes concern fuel storage, injection and engine management. Some converted vehicles retain their original petrol system, allowing the driver to switch between fuels. CNG is also used in commercial fleets, such as buses that return to their own refuelling facilities.
 
 Hydrogen can either be burned in a specially designed engine or used in a **fuel cell** to generate electricity for an electric motor. See [Electric and hybrid vehicles](electric-and-hybrid.md#electric-vehicles).
 
