@@ -22,7 +22,7 @@ The starter must produce enough torque to overcome engine compression and fricti
 
 The alternator, by contrast, must generate electricity continuously. Its belt drive turns it faster than the engine so it can supply electricity even at idle. Using it to start the engine would require a machine and belt drive capable of transmitting much greater torque at low speed, as well as electronics that allow it to operate as a motor.
 
-Many [mild hybrids](electric-and-hybrid.md#hybrid-vehicles) use a **belt starter-generator (BSG)** in place of the conventional alternator, often operating at 48 V. It can restart the engine, recover energy during deceleration and assist the engine during acceleration. Some vehicles retain a separate starter for cold starts.
+Many [mild hybrids](glossary.md#mild-hybrid) use a **belt starter-generator (BSG)** in place of the conventional alternator, often operating at 48 V. It can restart the engine, recover energy during deceleration and assist the engine during acceleration. Some vehicles retain a separate starter for cold starts.
 
 An **integrated starter-generator (ISG)** can instead be coupled directly to the crankshaft or integrated into the drivetrain, allowing higher torque without relying on a belt.
 
