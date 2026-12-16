@@ -21,13 +21,18 @@
 <text x="296" y="96" class="cold">Cold, dry air</text>
 <path class="arrow" d="M219 121H362" stroke="var(--cold)"/><path d="M362 115L376 121L362 127Z" fill="var(--cold)"/>
 <text x="527" y="96" class="warm">Warm, dry air</text>
-<path class="arrow" d="M455 121H546Q569 121 581 99L600 67" stroke="var(--warm)"/>
-<path d="M595 64L607 55L605 70Z" fill="var(--warm)"/>
-<!-- Windscreen, shown in profile -->
-<path d="M641 42L577 160" stroke="var(--cold)" stroke-width="8" stroke-linecap="round" opacity=".35"/>
-<path d="M641 42L577 160" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/>
-<path d="M575 163H692" stroke="var(--muted)" stroke-width="4" stroke-linecap="round"/>
-<text x="656" y="194" class="label">Windscreen</text>
+<!-- Warm air passes through a dashboard outlet and rises along the cabin side of the glass. -->
+<path d="M595 42L661 165" stroke="var(--cold)" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+<path d="M595 42L661 165" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M535 165H615 M638 165H661" stroke="var(--muted)" stroke-width="4" stroke-linecap="round"/>
+<path d="M615 165L618 170 M638 165L635 170" stroke="var(--muted)" stroke-width="2" fill="none"/>
+<path class="arrow" d="M455 121H491Q510 121 510 140V180Q510 198 530 198H612Q627 198 627 181V165L582 82" stroke="var(--warm)"/>
+<path d="M577 85L575 69L587 79Z" fill="var(--warm)"/>
+<text x="529" y="49" class="small">Cabin side</text>
+<text x="661" y="32" class="label">Windscreen</text>
+<path d="M661 39L627 89" stroke="var(--muted)" stroke-width="1" fill="none"/>
+<text x="650" y="235" class="small">Dashboard vent</text>
+<path d="M650 220L638 173" stroke="var(--muted)" stroke-width="1" fill="none"/>
 <!-- Condensate -->
 <g fill="var(--cold)"><path d="M157 182Q145 198 157 201Q169 198 157 182Z"/><path d="M179 190Q167 206 179 209Q191 206 179 190Z"/><path d="M200 178Q188 194 200 197Q212 194 200 178Z"/></g>
 <text x="178" y="237" class="cold">Water drains out</text>
