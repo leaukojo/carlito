@@ -1,46 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="350" viewBox="0 0 720 350" role="img" aria-labelledby="af-title af-desc">
-<title id="af-title">Airflow through and around a car</title>
-<desc id="af-desc">Side cutaway of a front-engine car. Most oncoming air passes above and beneath the body. A smaller stream enters the grille, crosses the condenser and radiator, passes the fan and leaves underneath the engine compartment.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="350" viewBox="0 0 720 350" role="img" aria-labelledby="title desc">
+<title id="title">Airflow through the front of a car</title>
+<desc id="desc">A simplified side cutaway shows outside air flowing around the car or through three stacked heat exchangers and a fan, then out underneath the engine.</desc>
 <style>
 .af{--ink:var(--fig-ink,#1c1c1f);--bg:var(--fig-fill,#f3f1ec);--metal:var(--fig-grid,#e3e0d8);--muted:var(--fig-muted,#60636a);--air:#237db4}
 @media(prefers-color-scheme:dark){.af{--ink:var(--fig-ink,#e9e7e2);--bg:var(--fig-fill,#22242a);--metal:var(--fig-grid,#30323a);--muted:var(--fig-muted,#afb1ba);--air:#79c3f3}}
-.af text{font:14px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}.af .body{fill:var(--metal);stroke:var(--ink);stroke-width:1.7;stroke-linejoin:round}.af .leader{fill:none;stroke:var(--muted);stroke-width:1}.af .air{fill:none;stroke:var(--air);stroke-width:2.8;stroke-linecap:butt;stroke-linejoin:round}.af .airlabel{fill:var(--air)}.af .head{fill:var(--air);stroke:none}
+.af text{font:14px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}.af .label{font-weight:600}.af .airlabel{fill:var(--air)}.af .body{fill:var(--metal);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}.af .leader{fill:none;stroke:var(--muted);stroke-width:1.2}.af .air{fill:none;stroke:var(--air);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.af .head{fill:var(--air)}
 </style>
 <g class="af">
 <rect width="720" height="350" rx="12" fill="var(--bg)"/>
-<!-- Vehicle silhouette and transparent engine compartment. -->
-<path class="body" d="M143 237 L143 175 Q143 152 166 145 L309 122 L375 65 Q387 53 405 53 H529 Q559 55 597 111 L650 137 Q668 147 674 170 L677 237 H630 A39 39 0 0 0 552 237 H302 A39 39 0 0 0 224 237 Z"/>
-<path d="M319 122 L387 66 H450 V122 Z M462 66 H527 Q548 67 581 119 L462 122 Z" fill="#82b3cd" fill-opacity=".22" stroke="var(--muted)" stroke-width="1.2"/>
-<path d="M450 124 V219 M461 124 V219 M319 125 V217" stroke="var(--muted)" fill="none" stroke-width="1"/>
-<path d="M144 167 L169 155 H309 V216 H146Z" fill="var(--bg)" stroke="var(--muted)" stroke-width="1"/>
-<circle cx="263" cy="237" r="35" fill="#535862" stroke="var(--ink)" stroke-width="1.5"/><circle cx="263" cy="237" r="17" fill="var(--metal)" stroke="var(--muted)"/>
-<circle cx="591" cy="237" r="35" fill="#535862" stroke="var(--ink)" stroke-width="1.5"/><circle cx="591" cy="237" r="17" fill="var(--metal)" stroke="var(--muted)"/>
-<!-- Open grille, heat exchanger stack and fan. -->
-<path d="M143 173 V201" stroke="var(--bg)" stroke-width="5"/>
-<path d="M145 173 V201" stroke="var(--muted)" stroke-width="4" stroke-dasharray="3 4"/>
-<rect x="169" y="161" width="9" height="51" rx="1" fill="#8e989e" stroke="var(--ink)"/>
-<rect x="186" y="157" width="13" height="59" rx="2" fill="#a7afb4" stroke="var(--ink)"/>
-<path d="M171 166H176 M188 163H197" stroke="#f5f5f5" stroke-width="1"/><path d="M171 172H176 M188 169H197" stroke="#f5f5f5" stroke-width="1"/><path d="M171 178H176 M188 175H197" stroke="#f5f5f5" stroke-width="1"/><path d="M171 184H176 M188 181H197" stroke="#f5f5f5" stroke-width="1"/><path d="M171 190H176 M188 187H197" stroke="#f5f5f5" stroke-width="1"/><path d="M171 196H176 M188 193H197" stroke="#f5f5f5" stroke-width="1"/><path d="M171 202H176 M188 199H197" stroke="#f5f5f5" stroke-width="1"/><path d="M171 208H176 M188 205H197" stroke="#f5f5f5" stroke-width="1"/>
-<path d="M206 159 H222 V214 H206" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
-<path d="M219 186 Q230 164 222 162 Q210 170 219 186 Q207 207 214 211 Q228 201 219 186Z" fill="#626975" stroke="var(--ink)" stroke-width="1"/>
-<rect x="245" y="161" width="63" height="50" rx="5" fill="#8b9198" stroke="var(--ink)"/>
-<rect x="252" y="151" width="48" height="14" rx="3" fill="#a4a9ae" stroke="var(--ink)"/>
-<text x="276" y="191" style="font-size:12px;fill:#17191c">Engine</text>
-<!-- Air bypass and internal paths; explicit arrowheads. -->
-<path class="air" d="M22 115 H94 Q128 115 171 99 Q257 77 309 49 Q354 26 409 26 H535"/>
-<path class="head" d="M535 21 L547 26 L535 31Z"/>
-<text class="airlabel" x="181" y="36">Air passing around the car</text>
-<path class="air" d="M22 184 H130"/><path class="head" d="M130 179 L142 184 L130 189Z"/>
-<path class="air" d="M148 184 H208"/><path class="head" d="M208 179 L220 184 L208 189Z"/>
-<path class="air" d="M228 184 Q236 184 236 199 Q235 214 220 218 Q204 225 207 244 Q210 278 314 280 H369"/>
-<path class="head" d="M369 275 L381 280 L369 285Z"/>
-<path class="air" d="M22 253 H94 Q129 253 160 275 Q174 289 193 289"/>
-<path class="head" d="M193 284 L205 289 L193 294Z"/>
-<text class="airlabel" x="72" y="165">Oncoming air</text>
-<text class="airlabel" x="440" y="285">Air leaving underneath</text>
-<!-- Component labels -->
-<text x="78" y="221">Grille</text><path class="leader" d="M99 216 L141 198"/>
-<text x="89" y="310">Condenser</text><path class="leader" d="M120 297 L173 212"/>
-<text x="180" y="331">Radiator</text><path class="leader" d="M180 315 L192 216"/>
-<text x="280" y="331">Fan</text><path class="leader" d="M272 315 L221 212"/>
+<!-- Side cutaway: front at left. The cooling stack is enlarged for clarity. -->
+<path class="body" d="M142 240 V161 Q142 139 167 133 L363 112 L428 57 Q440 46 459 46 H547 Q579 49 609 108 L654 128 Q677 140 680 162 V240 H639 A35 35 0 0 0 569 240 H419 A35 35 0 0 0 349 240Z"/>
+<path d="M376 111 L442 62 H497 V111Z M509 62 H547 Q569 65 593 111Z" fill="#82b3cd" fill-opacity=".24" stroke="var(--muted)"/>
+<path d="M151 154 L363 125 V211 H151Z" fill="var(--bg)" stroke="var(--muted)"/>
+<path d="M365 122 V213 M503 116 V213" stroke="var(--muted)" fill="none"/>
+<circle cx="384" cy="240" r="32" fill="#535862" stroke="var(--ink)"/><circle cx="384" cy="240" r="15" fill="var(--metal)"/>
+<circle cx="604" cy="240" r="32" fill="#535862" stroke="var(--ink)"/><circle cx="604" cy="240" r="15" fill="var(--metal)"/>
+<!-- Grille and three example exchangers -->
+<path d="M142 161 V206" stroke="var(--bg)" stroke-width="6"/><path d="M144 161 V206" stroke="var(--muted)" stroke-width="4" stroke-dasharray="4 4"/>
+<rect x="174" y="147" width="18" height="66" rx="2" fill="#8fabb8" stroke="var(--ink)"/><path d="M177 153h12" stroke="#f7f7f7" stroke-width="1"/><path d="M177 159h12" stroke="#f7f7f7" stroke-width="1"/><path d="M177 165h12" stroke="#f7f7f7" stroke-width="1"/><path d="M177 171h12" stroke="#f7f7f7" stroke-width="1"/><path d="M177 177h12" stroke="#f7f7f7" stroke-width="1"/><path d="M177 183h12" stroke="#f7f7f7" stroke-width="1"/><path d="M177 189h12" stroke="#f7f7f7" stroke-width="1"/><path d="M177 195h12" stroke="#f7f7f7" stroke-width="1"/><path d="M177 201h12" stroke="#f7f7f7" stroke-width="1"/><path d="M177 207h12" stroke="#f7f7f7" stroke-width="1"/><rect x="207" y="147" width="18" height="66" rx="2" fill="#b9a273" stroke="var(--ink)"/><path d="M210 153h12" stroke="#f7f7f7" stroke-width="1"/><path d="M210 159h12" stroke="#f7f7f7" stroke-width="1"/><path d="M210 165h12" stroke="#f7f7f7" stroke-width="1"/><path d="M210 171h12" stroke="#f7f7f7" stroke-width="1"/><path d="M210 177h12" stroke="#f7f7f7" stroke-width="1"/><path d="M210 183h12" stroke="#f7f7f7" stroke-width="1"/><path d="M210 189h12" stroke="#f7f7f7" stroke-width="1"/><path d="M210 195h12" stroke="#f7f7f7" stroke-width="1"/><path d="M210 201h12" stroke="#f7f7f7" stroke-width="1"/><path d="M210 207h12" stroke="#f7f7f7" stroke-width="1"/><rect x="240" y="147" width="18" height="66" rx="2" fill="#9ca5ad" stroke="var(--ink)"/><path d="M243 153h12" stroke="#f7f7f7" stroke-width="1"/><path d="M243 159h12" stroke="#f7f7f7" stroke-width="1"/><path d="M243 165h12" stroke="#f7f7f7" stroke-width="1"/><path d="M243 171h12" stroke="#f7f7f7" stroke-width="1"/><path d="M243 177h12" stroke="#f7f7f7" stroke-width="1"/><path d="M243 183h12" stroke="#f7f7f7" stroke-width="1"/><path d="M243 189h12" stroke="#f7f7f7" stroke-width="1"/><path d="M243 195h12" stroke="#f7f7f7" stroke-width="1"/><path d="M243 201h12" stroke="#f7f7f7" stroke-width="1"/><path d="M243 207h12" stroke="#f7f7f7" stroke-width="1"/>
+<path d="M265 147 H284 V213 H265" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+<path d="M280 180 Q296 151 286 150 Q273 159 280 180 Q266 209 274 211 Q291 201 280 180Z" fill="#626975" stroke="var(--ink)"/>
+<rect x="307" y="160" width="54" height="46" rx="5" fill="#777e87" stroke="var(--ink)"/><rect x="315" y="151" width="40" height="13" rx="3" fill="#9ba1a8" stroke="var(--ink)"/>
+<text x="334" y="188" style="fill:#fff;font-size:12px">Engine</text>
+<!-- Airflow around vehicle and through stack. -->
+<path class="air" d="M24 91 H112 Q157 91 201 76 Q315 46 394 28 H549"/><path class="head" d="M549 22 L563 28 L549 34Z"/>
+<text x="207" y="36" class="airlabel">Air passing around the car</text>
+<text x="73" y="160" class="airlabel">Oncoming air</text>
+<path class="air" d="M24 180 H128"/><path class="head" d="M128 174 L142 180 L128 186Z"/>
+<path class="air" d="M151 180 H267"/><path class="head" d="M267 175 L280 180 L267 185Z"/>
+<path class="air" d="M289 180 Q299 183 299 206 Q299 223 316 240 Q331 259 349 276 H469"/><path class="head" d="M469 270 L483 276 L469 282Z"/>
+<text x="550" y="280" class="airlabel">Air leaving underneath</text>
+<!-- Staggered labels with separate non-crossing leader lines -->
+<text x="105" y="241" class="label">Grille</text><path class="leader" d="M128 235 L145 205"/>
+<text x="110" y="288" class="label">Condenser</text><path class="leader" d="M151 281 L183 213"/>
+<text x="207" y="323" class="label">Intercooler</text><path class="leader" d="M207 306 V213"/>
+<text x="282" y="290" class="label">Radiator</text><path class="leader" d="M260 276 L249 213"/>
+<text x="310" y="116" class="label">Fan</text><path class="leader" d="M299 120 L282 148"/>
 </g></svg>
