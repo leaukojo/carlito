@@ -24,11 +24,23 @@ One distance measurement tells the receiver that it is somewhere on a sphere sur
 
 The principle of finding a position from distances to known points is called **trilateration**.
 
-In practice, the receiver has a much less accurate clock than the satellites. Light travels about 300 metres in just one microsecond (one millionth of a second). A tiny timing error can therefore make all the calculated distances wrong by hundreds of metres. With signals from at least four suitably placed satellites, the receiver can calculate its three-dimensional position and the error in its own clock together. Additional satellites generally help improve the solution.
+### Correcting the receiver's clock
+
+The satellites carry atomic clocks. A car's receiver does not need one: it uses an electronic clock based on a quartz oscillator. The difficulty is that this clock is not synchronised perfectly with the satellite clocks.
+
+Light travels about 300 metres in one microsecond (one millionth of a second). If the receiver's clock is one microsecond ahead of satellite time, it thinks each signal has been travelling for one microsecond longer than it really has. Every satellite therefore appears 300 metres too far away. Crucially, the receiver's clock adds the **same error** to all the measured distances. These apparent distances are called **pseudoranges**.
+
+Consider a flat, two-dimensional version of the problem. If the clock is correct, the three distance circles meet at the receiver. If the clock is wrong, the circles may still cross in pairs, but not at a common point. Suppose the computer guesses that the clock is ahead by a certain amount. It subtracts the corresponding distance from all three radii. If the circles still disagree, the guess is wrong. When the correct amount has been subtracted, the three circles meet and reveal both the receiver's position and its clock error.
+
+<div class="widget" data-widget="gps-clock"></div>
+
+In this flat example, the receiver must find three unknowns: two position coordinates and one clock offset. In the real, three-dimensional problem there are four unknowns: three position coordinates (including height) and the clock offset. Each satellite provides one distance measurement, so a fourth suitably placed satellite supplies the missing information. There is no special clock satellite: all four measurements participate in the same calculation.
+
+Real receivers solve the equations numerically rather than drawing circles. They repeatedly estimate the position and clock offset, compare the predicted signal travel times with the measurements and refine both estimates. As new measurements arrive, the receiver can continue correcting for clock drift. Atmospheric delays, reflected signals and other errors mean that the measurements will not fit together perfectly; additional satellites help the receiver find a better solution.
 
 GPS is one of several **global navigation satellite systems (GNSS)**. Galileo, GLONASS and BeiDou are other examples. Many modern receivers use signals from several of these systems.
 
-<span class="sources">[GPS.gov: GPS and its satellites](https://www.gps.gov/gps) · [GPS.gov: trilateration](https://www.gps.gov/trilateration) · [GPS.gov: accuracy](https://www.gps.gov/gps-accuracy)</span>
+<span class="sources">[ESA: an intuitive approach to GNSS positioning](https://gssc.esa.int/navipedia/index.php/An_intuitive_approach_to_the_GNSS_positioning) · [ESA: code-based positioning](https://gssc.esa.int/navipedia/index.php/Code_Based_Positioning_%28SPS%29) · [ESA: clock modelling](https://gssc.esa.int/navipedia/index.php/Clock_Modelling)</span>
 
 ### Latitude and longitude
 
@@ -72,7 +84,19 @@ There are several ways of measuring heading:
 - A gyroscope measures changes in orientation. Starting from a known heading, the computer can keep track of subsequent turns, but small measurement errors accumulate over time.
 - A satellite navigation system with two antennas at known positions on the vehicle can determine the direction of the line between them. This allows it to measure heading even while the vehicle is stationary.
 
-Systems can combine these measurements to compensate for their respective weaknesses.
+### Combining sensors
+
+A navigation computer can use several sensors together rather than relying on any one of them. This is called **sensor fusion**.
+
+![A navigation computer combines wheel rotation and inertial measurements to predict movement, then corrects the estimate using satellite measurements when available.](img/navigation-sensor-fusion.svg)
+
+The computer starts from its last estimate of the vehicle's position and heading. Between satellite measurements, it uses wheel rotation to estimate how far the vehicle has moved, a gyroscope to track turns, and accelerometers to help estimate changes in motion and orientation. When new satellite measurements arrive, the computer compares them with its prediction. It uses the difference to correct its estimate, allowing for the uncertainty of each measurement.
+
+For example, a car travelling through a tunnel can continue estimating its position from its own sensors. If its wheel-speed estimate is slightly wrong, the estimated distance gradually becomes wrong too. When the car emerges, satellite measurements help correct that error. Conversely, a satellite position that suddenly jumps to the other side of a street can be treated with suspicion if the other sensors show no corresponding movement.
+
+Many systems use a mathematical technique called a **Kalman filter** or a related method to make these predictions and corrections. The particular sensors and algorithms depend on the vehicle. A single-antenna GNSS receiver's direction of travel is not automatically the vehicle's heading.
+
+<span class="sources">[u-blox: automotive dead reckoning](https://www.u-blox.com/en/technologies/automotive-dead-reckoning-technology)</span>
 
 <span class="sources">[VectorNav: dual-antenna GNSS heading](https://www.vectornav.com/solutions/gnss-compassing) · [VectorNav: satellite and inertial navigation](https://www.vectornav.com/resources/inertial-navigation-primer/theory-of-operation/theory-gpsins)</span>
 
@@ -97,7 +121,19 @@ If the wheels turn as though the tractor were travelling at 10 km/h but it actua
 
 This definition uses wheel speed as the reference, rather than ground speed as in the general [slip ratio](slip.md#slip-ratio-along-the-wheel) used elsewhere in the guide. Both compare the same two speeds, but their percentages are not interchangeable.
 
+### Ground-speed radar
+
+An ambulance siren sounds higher-pitched as it approaches and lower-pitched as it moves away. The movement changes the frequency of the waves reaching the listener. This is called the **Doppler effect**.
+
+A ground-speed radar uses the same principle with radio waves. A sensor mounted on the tractor transmits microwaves diagonally towards the ground and receives some of the reflected signal. As the tractor moves towards or away from the patch of ground in its beam, the frequency of the returning signal changes. The faster the tractor moves, the larger the frequency shift.
+
+![Side view of a tractor travelling forwards. A ground-speed radar under the chassis directs a beam diagonally forwards towards the soil and receives the reflected microwaves.](img/ground-speed-radar.svg)
+
+The radar measures motion along the direction of its beam. Because its mounting angle is known, it can convert that measurement into an estimate of forward ground speed on level ground. Unlike wheel-based speed, this reading does not depend on how quickly the tyres are rotating. Changes in the sensor's angle or the nature of the reflecting surface can affect the reading.
+
 Ground speed also matters to the implement. A seed drill or fertiliser spreader must adjust the amount it applies to the area actually covered, not the number of times the tractor's wheels have turned. Excessive slip can otherwise cause the machine to apply too much material per metre travelled.
+
+<span class="sources">[DICKEY-john: Radar III ground-speed sensor](https://dickey-john.com/products/sensors/speed-sensors/radar-iii-speed-sensor/) · [John Deere: selecting the speed source](https://displaysimulator.deere.com/onscreen_help/4640/current/en/seedstar/advanced_settings_information_and_settings_speed.htm)</span>
 
 <span class="sources">[John Deere: wheel and ground speed sources](https://displaysimulator.deere.com/onscreen_help/4640/current/en/seedstar/diagnostics_machine_speeds.htm) · [John Deere: effect of speed source on seed population](https://displaysimulator.deere.com/onscreen_help/4640/current/en/seedstar/advanced_settings_information_and_settings_speed.htm)</span>
 
@@ -125,6 +161,18 @@ Carlito's vehicle odometer uses body velocity instead of wheel rotations (see [W
 
 </div>
 
+### Electronic odometers
+
+Modern odometers do not need a mechanical cable connecting the transmission to the dashboard. The computer can obtain a speed or distance signal from the ABS controller or another control unit over the vehicle's communication network, and store the accumulated distance in non-volatile memory so it survives when the vehicle is switched off.
+
+Using several wheel speeds lets the computer reject some misleading readings. During wheelspin in a two-wheel-drive car, for instance, the non-driven wheels may provide a better estimate of road speed than the driven wheels. ABS and traction control already need to identify wheels that are spinning or locking. This information can help estimate vehicle speed, but does not mean that every odometer specifically compensates for slip. If all the wheels slip together, their rotation alone cannot reveal the true speed.
+
+GNSS can provide an independent speed or distance estimate and help calibrate wheel-based measurements in some systems. It is not necessarily a good sole source for a lifetime odometer: signals can be unavailable in tunnels or garages, and small changes in an inaccurate position estimate can falsely imply motion even while parked. The navigation system and the official odometer need not use the same calculation.
+
+The tyre-size effect illustrated above is real for a wheel-based system with unchanged calibration. Fitting a substantially different rolling circumference can introduce a systematic error in the recorded mileage. It can also affect other vehicle systems that rely on speed. The odometer is therefore a calibrated instrument, not an independent measurement of absolute distance; approved tyre sizes and appropriate calibration matter. Deliberately misrepresenting a vehicle's mileage is a separate issue from normal measurement error.
+
+<span class="sources">[Mercedes-Benz service information: calculating travel distance from wheel sensors](https://emdi.app/en/documents/gf5430p3041rq) · [UN Regulation No. 39: speedometer and odometer equipment](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A42025X1902)</span>
+
 Distance is not always a useful measure of how much a vehicle has worked. A tractor powering a stationary pump, for example, may not move at all for several hours. Many working vehicles therefore have an [hour meter](glossary.md#hour-meter) as well as an odometer. See [Engine hours](auxiliary.md#engine-hours) for how operating time is used to schedule maintenance.
 
 ## Acceleration and turning
@@ -135,7 +183,7 @@ Wheel speeds tell a computer about the rotation of the wheels. They cannot direc
 
 When a car brakes, the occupants tend to continue moving forwards until the seat belt or another part of the car slows them down. An [accelerometer](glossary.md#accelerometer) uses the same principle on a much smaller scale: a tiny suspended mass moves relative to the sensor housing when the housing accelerates. Electronics measure that movement (see [Accelerometers](electronics-basics.md#accelerometers)).
 
-The direction of the measurement matters. A longitudinal sensor measures along the vehicle's length, a lateral sensor measures across it, and a vertical sensor measures upwards and downwards relative to the body.
+The direction of the measurement matters. A longitudinal sensor measures along the vehicle's length, a lateral sensor measures across it, and a vertical sensor measures upwards and downwards relative to the body. With forwards defined as positive, braking from 100 km/h to a standstill in four seconds corresponds to an average longitudinal acceleration of about −7 m/s², or a deceleration of 7 m/s² (about 0.7 g).
 
 A vehicle can accelerate sideways even when its speedometer reading is constant. In a bend, its direction of travel is changing, so the tyres must exert a sideways force to turn it. This is the force you feel through the seat when cornering. See [Speed and acceleration](mechanical-basics.md#speed-and-acceleration).
 
@@ -147,7 +195,11 @@ When a sensor is sitting on a table, gravity pulls its tiny mass downwards while
 
 If the whole sensor is dropped, gravity accelerates both the housing and the suspended mass downwards together. Ignoring air resistance, the suspension no longer needs to support the mass, so the accelerometer reads zero.
 
-On a slope, part of the 1 g reading lies along the vehicle's longitudinal axis. It can resemble the reading produced by acceleration or braking on a level road. A computer that needs the actual change in velocity must account for the vehicle's orientation and gravity.
+On a slope, part of the 1 g reading lies along the vehicle's longitudinal axis. A stationary car pointing up a 10° slope would report about +1.7 m/s² along its forward axis, as though it were accelerating forwards on level ground.
+
+The computer cannot simply subtract a fixed number: the contribution changes as the body pitches and rolls. If it wants to know how the vehicle's velocity is actually changing, it must estimate the direction of gravity relative to the sensor and remove the corresponding contribution from each axis in software.
+
+A gyroscope can track changes in orientation, while other measurements such as wheel speed and GNSS help distinguish acceleration from tilt. When the vehicle is stationary, the accelerometer itself provides a useful gravity reference. This is another application of [sensor fusion](#combining-sensors).
 
 <span class="sources">[VectorNav: attitude and accelerometer measurements](https://www.vectornav.com/resources/inertial-navigation-primer/theory-of-operation/theory-ahrs)</span>
 
@@ -178,6 +230,22 @@ This is one reason why the structure of a car is designed to deform in a collisi
 Airbag controllers use acceleration measurements and other sensors to detect and assess collisions. They must distinguish a severe crash from events such as a hard bump in the road. Whether and which airbags deploy depends on the direction, severity and development of the crash and on the design of the restraint system, not simply on exceeding one acceleration threshold.
 
 <span class="sources">[NHTSA: airbag activation and crash characteristics](https://www.nhtsa.gov/vehicle-safety/air-bags)</span>
+
+<details><summary>How airbag systems avoid unintended deployment</summary>
+
+An airbag is a safety device that must perform two apparently opposite tasks: deploy very quickly when needed, and never deploy just because the vehicle encounters a pothole or an electronic fault.
+
+Crash algorithms examine the direction, duration and development of the acceleration pulse, not just its largest instantaneous value. A short shock may produce a high acceleration without changing the vehicle's velocity very much. Sensors in different parts of the car can provide additional information about the nature of the impact.
+
+The electronics also need protection against their own failures. Depending on the design, an independent **safing** function checks whether the conditions for deployment are plausible before the controller can activate the restraints. Separate monitoring circuitry and redundant processing can reduce the chance that a single fault will cause an unintended activation.
+
+The controller runs diagnostic checks on sensors, wiring, electronics and firing circuits. If it detects a fault, it can illuminate the airbag warning lamp. A reserve of electrical energy, usually stored in capacitors, allows the system to operate for a short time if the vehicle's normal electrical supply is interrupted during the crash.
+
+These are examples of **functional safety**: designing the complete system so that faults do not easily lead to dangerous behaviour. The exact architecture and deployment decisions vary between vehicles.
+
+<span class="sources">[HELLA: airbag system design and diagnostics](https://www.hella.com/techworld/sg/technical/car-electronics-and-electrics/car-airbag-system/) · [NXP: airbag reference platform](https://community.nxp.com/t5/NXP-Designs-Knowledge-Base/RDAIRBAGPSI5-Airbag-Reference-Platform/ta-p/1119765) · [NXP: airbag power supply and safing](https://www.nxp.com/products/power-management/pmics-and-sbcs/12-v-24-v-and-48-v-sbc-solutions/airbag-power-supply-and-psi5-sensor-interface%3AMC33789)</span>
+
+</details>
 
 ## What Carlito simulates
 

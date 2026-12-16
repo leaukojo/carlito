@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310" width="480" height="310"><title>Tractor Doppler ground-speed radar</title><style>
+.t{font:600 15px system-ui,sans-serif;fill:var(--fig-ink,#202124)}.s{font:13px system-ui,sans-serif;fill:var(--fig-muted,#60636a)}.b{stroke:var(--fig-ink,#202124);stroke-width:1.5;fill:var(--fig-fill,#f1eee7)}.line{fill:none;stroke:var(--fig-muted,#60636a);stroke-width:1.6;stroke-linejoin:round}.blue{stroke:var(--fig-blue,#2463a8);fill:none;stroke-width:2}.green{stroke:var(--fig-green,#347a42);fill:none;stroke-width:2}.orange{stroke:var(--fig-orange,#c45a12);fill:none;stroke-width:2}
+@media(prefers-color-scheme:dark){.t{fill:var(--fig-ink,#eee)}.s{fill:var(--fig-muted,#b9bac1)}.b{stroke:var(--fig-ink,#eee);fill:var(--fig-fill,#30323a)}.line{stroke:var(--fig-muted,#b9bac1)}.blue{stroke:var(--fig-blue,#82b5ff)}.green{stroke:var(--fig-green,#82c98b)}.orange{stroke:var(--fig-orange,#f0a060)}}
+</style>
+<path class="line" d="M12 246H468"/><path class="line" opacity=".5" d="M20 257l12 4m14 6 13-4m29-7 14 4m24 7 12-4m29-7 14 4m24 7 12-4m30-7 14 4m24 7 12-4m30-7 14 4m24 7 12-4m30-7 14 4"/>
+<g stroke="var(--fig-ink,#202124)" stroke-width="2" stroke-linejoin="round" fill="var(--fig-fill,#e8e5dc)">
+<path d="M95 169V76h97l23 57h125l19 15v61H91Z"/><path d="M106 84h78l17 45h-95z" fill="#89acbf" fill-opacity=".55"/><path d="M120 76V65h67v11M215 134v30h125M300 133v-23h8v23"/><rect x="205" y="181" width="70" height="20" rx="3"/>
+<circle cx="127" cy="194" r="51" fill="#3b3e43"/><circle cx="127" cy="194" r="28" fill="var(--fig-fill,#e8e5dc)"/><circle cx="127" cy="194" r="9"/><circle cx="341" cy="213" r="32" fill="#3b3e43"/><circle cx="341" cy="213" r="18" fill="var(--fig-fill,#e8e5dc)"/><circle cx="341" cy="213" r="5"/>
+</g>
+<path class="blue" d="M241 35H365m-10-6 10 6-10 6"/><text class="t" x="303" y="24" text-anchor="middle">Forward motion</text>
+<rect class="b" x="250" y="197" width="27" height="13" rx="2" transform="rotate(26 263 203)"/>
+<path class="line" d="M254 203H221V221H171"/><text class="t" x="167" y="225" text-anchor="end">Radar sensor</text>
+<path d="M267 207L301 246H329Z" fill="#3782c0" opacity=".16"/>
+<path class="blue" d="M268 208L318 245m-9-2 9 2-4-8"/><path class="orange" d="M306 245L265 213m3 8-3-8 9 2"/>
+<path class="blue" d="M372 269h22"/><text class="s" x="400" y="273">Sent</text><path class="orange" d="M372 291h22"/><text class="s" x="400" y="295">Echo</text>
+<text class="s" x="12" y="285">The echo's frequency changes with ground speed.</text>
+</svg>
