@@ -12,83 +12,152 @@
 
 ## The radiator and the coolant
 
-The gas inside a cylinder becomes extremely hot when fuel burns. Some of that heat leaves with the exhaust, but some passes into the cylinder walls and cylinder head. Without a way to remove it, the metal and lubricating oil would become too hot.
+As explained in [Fuel](fuel.md#how-much-is-burned), an engine converts only part of the fuel's energy into mechanical work. Some of the remaining energy leaves through the exhaust, and some heats the engine itself. The cooling system removes this heat while keeping the engine at a suitable operating temperature.
 
-In a typical liquid-cooled engine, passages in the block and head surround the cylinders. Together they form the **water jacket**. A pump circulates a mixture of water and antifreeze, called **coolant**, through these passages. The coolant carries heat away from the metal.
+When fuel burns inside a cylinder, heat passes from the hot gases into the surrounding metal. Without cooling, the metal and lubricating oil would eventually become too hot to function properly.
 
-The hot coolant flows through the narrow tubes of the **radiator**, usually at the front of the vehicle. Thin metal fins attached to the tubes provide a large surface in contact with the air. Heat travels from the coolant through the tube walls and fins into the air, and the cooler liquid returns to the engine.
+In a liquid-cooled engine, passages in the engine block and cylinder head surround the cylinders. Together they form the **water jacket**. A pump circulates a liquid called **coolant** through these passages, carrying heat away from the engine.
 
-When the car is moving, air flows through the radiator. At low speed or at a standstill, a fan provides the airflow instead. Trucks and tractors can have a large engine-driven fan with a controllable coupling; passenger cars commonly use electric fans.
+The coolant then passes through the **radiator**, usually located at the front of the vehicle. Instead of flowing through one large pipe, it travels through many narrow tubes. Thin metal fins attached to the tubes greatly increase the surface area exposed to the air, allowing more heat to escape. The cooled liquid returns to the engine and the cycle repeats.
 
 [ILLUSTRATION PLACEHOLDER] Closed cooling circuit: pump, water jacket around cylinders, thermostat with bypass, radiator tubes and fins, fan and airflow; expansion tank and heater core.
 
+[ILLUSTRATION PLACEHOLDER] Radiator cutaway showing coolant tubes, metal fins and airflow, with arrows showing the path of heat from the coolant to the outside air.
+
 <span class="sources">[MAHLE: engine cooling and air conditioning](https://www.mahle-aftermarket.com/na/en/products-and-services/engine-cooling-%26-air-conditioning/)</span>
 
-## The thermostat
+<span id="the-thermostat"></span>
 
-The aim is not to keep the engine as cold as possible. Many engines operate with coolant near 90 °C, although the target varies with design and operating conditions.
+## Controlling engine temperature
 
-When the engine is cold, coolant circulates mainly through the engine and a bypass rather than through the main radiator. This helps the engine warm up. As the coolant warms, a **thermostat** gradually opens the route to the radiator. If the coolant cools again, the valve moves back towards its closed position.
+A car's engine speed and power can change considerably during a journey, yet its coolant temperature gauge usually remains close to the same position once the engine is warm. Many engines operate with coolant near 90 °C, although the exact temperature varies.
 
-A common thermostat works without an electric motor or a computer. Inside it is a sealed capsule of wax. At a chosen temperature, the wax melts and expands, moving a piston against a spring and opening the valve. As the wax cools and contracts, the spring closes the valve. Some modern engines also use an electrically heated thermostat or other electronically controlled valves to adjust the target temperature.
+The aim is not to cool the engine as much as possible, but to remove heat at roughly the same rate as it enters the cooling system.
+
+### The thermostat
+
+When the engine is cold, the **thermostat** restricts the flow of coolant to the radiator. In a common design, coolant circulates through the engine and a shorter passage called a bypass instead. This allows the engine to warm up quickly.
+
+As the coolant warms, the thermostat gradually opens the route to the radiator. More heat can escape. If the coolant cools again, the valve moves towards its closed position.
+
+A common thermostat achieves this without a computer or an electric motor. It contains a sealed capsule of wax. As the wax melts, it expands and pushes a piston, opening the valve against a spring. When the wax cools and contracts, the spring closes the valve again. Some modern engines use electronically controlled valves or electrically heated thermostats to adjust their operating temperature.
 
 [ILLUSTRATION PLACEHOLDER] Wax thermostat cutaway, cold and hot: wax capsule, piston, spring and valve; show how flow is diverted towards the radiator.
 
-The thermostat controls coolant flow; the fan controls airflow. Once the thermostat is fully open and the fan is running, the system has less scope to increase cooling. A heavy climb in hot weather can demand more cooling than ordinary cruising.
+### The fan
+
+The thermostat controls the flow of coolant through the radiator. The fan controls the flow of air through it.
+
+When a car travels along a motorway, its movement often provides enough airflow without the fan. When it stops at a traffic light, the fan can draw air through the radiator instead. Passenger cars commonly use electric fans, while trucks and tractors often use large engine-driven fans with controllable couplings.
+
+The amount of heat an engine produces depends on its load, but the airflow created by the vehicle's movement depends largely on its speed. These two things do not always increase together.
+
+| Operating conditions | Heat entering the cooling system | Airflow from vehicle movement |
+| --- | --- | --- |
+| Car waiting at a traffic light | Relatively little | Almost none |
+| Car cruising on a motorway | Moderate | High |
+| Truck climbing a steep hill slowly | High | Limited |
+| Tractor ploughing a field | High | Very limited |
+
+This is why a tractor travelling at walking speed can need a much more powerful cooling fan than a car travelling at motorway speed.
+
+Heat can also enter the cooling system from equipment other than the engine. A truck with a [hydraulic retarder](brakes.md#the-retarder) that transfers heat to the engine coolant can place considerable demands on the radiator during a descent, even when fuel injection is cut off.
 
 <span class="sources">[MAHLE: how a wax thermostat works](https://techtool.mahle.com/us/pkw/components/ec03_thermo) · [Snap-on: modern cooling system design](https://www.snapon.com/EN/UK/Diagnostics/News-Centre/technical-focus/modern-cooling-system-design-and-diagnostics)</span>
 
-### Why a cold engine is less efficient
+<span id="why-a-cold-engine-is-less-efficient"></span>
 
-Cold oil is thicker, which makes it harder to pump and creates greater resistance as moving parts shear the oil between them. Immediately after starting, some surfaces also have not yet received their normal supply of oil. The engine's metal parts have not expanded to their intended operating clearances.
+## Why engines need to warm up
 
-In a cold petrol engine, some of the injected fuel can condense on cold surfaces instead of forming a combustible vapour. The computer may inject extra fuel during warm-up and use special strategies to heat the catalytic converter. These effects increase fuel consumption, and repeated cold starts can contribute to wear.
+Engine oil needs to flow between moving metal surfaces to keep them separated. Cold oil is thicker: it takes more energy to pump it through narrow passages and to move parts through it. Immediately after starting, oil may also take a little time to reach some parts of the engine.
 
-Once the engine is warm, the lubricant flows more readily and the parts operate closer to their intended dimensions. Coolant reaching its normal temperature does not necessarily mean that the oil is fully warm as well.
+Metal expands as it warms. Engineers choose the dimensions of pistons, cylinders and other moving parts so that they fit together correctly at normal operating temperatures. When cold, the clearances between them can differ from their intended running values.
+
+In a petrol engine, cold surfaces also make it harder for injected fuel to evaporate. Some fuel can remain as liquid droplets or collect on the walls instead of mixing with the air as vapour. The engine computer may inject extra fuel to compensate, and it may also adjust combustion to warm the catalytic converter quickly.
+
+These effects explain why a cold engine can consume more fuel and experience greater wear. The coolant temperature gauge is not a perfect indication of this process: the oil can take longer to warm up than the coolant.
 
 <span class="sources">[US Department of Energy: fuel economy in cold weather](https://fueleconomy.gov/FEG/coldweather.shtml)</span>
 
-## Why coolant does not boil at 100 °C
+<span id="why-coolant-does-not-boil-at-100-c"></span>
+<span id="why-coolant-does-not-boil-at-100-°c"></span>
 
-Two things make liquid coolant more useful than plain water:
+## Antifreeze and pressurisation
 
-- Mixing water with the correct antifreeze lowers its freezing point and raises its boiling point. Additives also protect metals against corrosion.
-- A sealed cooling system can operate above atmospheric pressure. The higher pressure makes it harder for vapour bubbles to form, raising the boiling temperature further. The pressure cap limits the pressure; the expansion tank accommodates liquid expansion as it warms.
+Water is effective at carrying heat, but it freezes at 0 °C and boils at 100 °C at ordinary atmospheric pressure. Neither is desirable inside an engine. Freezing water expands and can break metal components. Boiling can create pockets of vapour that separate liquid coolant from hot metal, making cooling less effective.
 
-As an example, a commercial 50/50 ethylene-glycol coolant protects down to about −37 °C and boils at about 129 °C with a 15 psi (roughly 1 bar above atmospheric pressure) cap. Those are fluid limits, not recommended engine operating temperatures. Different mixtures and pressure caps have different limits.
+Engine coolant usually consists of water mixed with **antifreeze**, which lowers its freezing temperature and raises its boiling temperature. Additives also protect the metal parts of the cooling system against corrosion.
 
-If the cooling system loses pressure through a leak or a defective cap, coolant can boil at a lower temperature. Never open the cap of a hot pressurised cooling system: releasing pressure can cause hot coolant to boil suddenly and escape.
+The system raises the boiling temperature further by operating under pressure. Just as water can reach a higher temperature in a pressure cooker before boiling, coolant can remain liquid above 100 °C in a sealed cooling system. A pressure cap limits the pressure, while an expansion tank provides space for the coolant to expand as it warms.
 
-<span class="sources">[Mobil: coolant freeze and boiling protection](https://www.mobil.com/en/mx/passenger-vehicle-lube/pds/as-xx-mobil-coolant-conventional-series) · [AAA: coolant safety](https://mn-ia.aaa.com/Automotive/auto_maintenance_text.aspx?section=Fluids)</span>
+For example, a typical mixture containing equal amounts of water and ethylene glycol can protect against freezing down to about −37 °C and boil at about 129 °C when held at roughly 1 bar above atmospheric pressure. These are fluid limits, not normal engine operating temperatures.
 
-## Very cold and very hot weather
+If the system loses pressure, the same coolant can boil at a lower temperature. This is also why removing the cap of a hot cooling system can cause coolant to boil suddenly and escape.
 
-Outside temperature and coolant temperature are not the same thing. Even in a 50 °C desert, coolant near 90 °C can lose heat to the air, but the temperature difference is much smaller than on a cool day. Conversely, even below freezing, a running engine can maintain hot coolant by restricting flow through the radiator.
+<span class="sources">[Mobil: coolant freeze and boiling protection](https://www.mobil.com/en/mx/passenger-vehicle-lube/pds/as-xx-mobil-coolant-conventional-series)</span>
 
-Extreme temperatures do occur in places where people drive: Siberian settlements have recorded below −60 °C, and Death Valley has recorded above 50 °C.
+<span id="very-cold-and-very-hot-weather"></span>
 
-| Condition | What can happen |
-| --- | --- |
-| Coolant freezes | Ice or slush can block circulation. Expanding ice can crack a radiator or engine block. This was a particular risk with plain water in older cooling systems, but modern coolant also has a limit. |
-| Extreme cold before starting | The battery supplies less current, oil thickens and the starter needs more torque. Diesel fuel can form wax crystals that obstruct the filter unless suited to the temperature. |
-| Extreme heat under load | The radiator has less temperature difference with the air. If it cannot remove heat quickly enough, coolant temperature rises, pressure can force coolant out, and vapour can interrupt circulation. Hot oil loses viscosity; metal parts can distort and the head gasket can fail. |
-| Hot weather in traffic | The radiator depends on its fan, and the air-conditioning system releases additional heat near the radiator. A failed fan can make overheating more likely at a standstill. |
+## Extreme temperatures
 
-In very cold regions, vehicles may use appropriate low-temperature coolant, oil and winter diesel, and a block or coolant heater powered from an external socket or a fuel-fired heater. In hot regions, cooling systems are designed for the intended operating conditions, but a leak, blocked radiator or heavy load can still overwhelm them. Some modern engines reduce power or display a stop warning before serious damage occurs.
+Heat flows from hotter objects to colder ones. The greater the temperature difference between the radiator and the outside air, the more easily the radiator can transfer heat.
+
+With coolant at 90 °C, the temperature difference is 70 °C on a 20 °C day but only 40 °C on a 50 °C day. The radiator can still cool the engine in a desert, but it has less cooling capacity under otherwise identical conditions.
+
+Once the thermostat is fully open and the fan is running at maximum speed, the system has little remaining capacity to increase cooling. If heat enters the coolant faster than the radiator can remove it, the engine temperature continues to rise. Oil becomes thinner, metal parts can distort, and the gasket sealing the cylinder head to the block can fail. Some modern engines limit their power to reduce heat production before serious damage occurs.
+
+Cold weather presents a different problem. A running engine produces its own heat, and the thermostat can restrict radiator flow to retain it. But a vehicle parked overnight eventually approaches the outside temperature. In parts of Siberia, temperatures below −60 °C have been recorded, cold enough to exceed the protection offered by ordinary coolant mixtures. Ice or slush can obstruct coolant circulation, and expanding ice can crack the engine block or radiator. Older vehicles filled with plain water were particularly vulnerable.
+
+Vehicles used in very cold regions may have coolant and lubricants selected for those temperatures, as well as a block heater or coolant heater that warms the engine before starting. This also reduces the work required from the starter motor.
 
 <span class="sources">[WMO: Asian cold-temperature record](https://wmo.int/asu-map?map=Temp_014) · [WMO: high-temperature records](https://wmo.int/media/news/wmo-verifies-3rd-and-4th-hottest-temperature-recorded-earth) · [MAHLE: cooling-system maintenance](https://workshop-heroes.mahle.com/en/article/maintenance-cooling-circuit)</span>
 
-## Heating and cooling the cabin
+<span id="heating-and-cooling-the-cabin"></span>
 
-In most combustion-engine cars, cabin heating uses heat the engine would otherwise have to get rid of. Hot coolant also passes through a small radiator inside the dashboard, called the **heater core**. A fan blows air through its fins and into the cabin. That is why the heater can blow cold air for the first few minutes after starting a cold car.
+## Cabin heating
 
-The fan consumes electricity, but the heat itself largely comes from fuel the engine has already burned. Taking that heat from a cold engine can delay warm-up. Some efficient diesels use supplementary electrical or fuel-fired heaters because there is not always enough waste heat, especially at idle.
+A combustion engine produces heat that would otherwise be released into the outside air. Some of this heat can instead be used to warm the cabin.
 
-Air conditioning works differently. A compressor circulates refrigerant through a refrigeration circuit. The refrigerant absorbs heat as it evaporates in a heat exchanger inside the cabin and releases heat as it condenses in another heat exchanger outside. The compressor needs power from the engine or an electric motor. In winter the air conditioning may still run to remove moisture from the air before the heater warms it again.
+Hot coolant passes through a small radiator inside the dashboard called the **heater core**. A blower pushes cabin air through its fins, warming the air before it reaches the passengers. This explains why a conventional car's heater often blows cold air for the first few minutes after starting.
 
-In an [electric vehicle](electric-and-hybrid.md), there is no large, continuously hot combustion engine. Some vehicles use electric resistance heating, which turns electrical energy directly into heat. Others use a **heat pump**, a refrigeration system arranged to move heat into the cabin instead of out. Even cold outside air contains thermal energy. A heat pump can deliver several units of heat for each unit of electrical energy it consumes under favourable conditions; its advantage decreases in severe cold, and some vehicles supplement it with resistance heat.
+The blower consumes electricity (see [Electrical supply and instruments](auxiliary.md#what-uses-the-electricity)), but the heat itself largely comes from fuel the engine has already burned. Using the heater while the engine is cold can slow its warm-up.
 
-<span class="sources">[MAHLE: cabin heat exchangers](https://www.mahle-aftermarket.com/na/en/products-and-services/engine-cooling-%26-air-conditioning/) · [US Department of Energy: heat pumps in electric vehicles](https://www.energy.gov/articles/winterizing-your-electric-vehicle)</span>
+Some efficient diesel engines produce so little waste heat at low loads that the cabin heater needs help. Supplementary electric heaters produce heat from electricity, while fuel-fired heaters burn a small amount of fuel directly to provide heat.
+
+## Air conditioning
+
+A radiator can transfer heat from hot coolant to cooler outside air. But an air conditioner must do something less obvious: move heat from a cool cabin into hotter outside air.
+
+It does this by circulating a fluid called a **refrigerant**. When a liquid evaporates, it absorbs heat from its surroundings. You can feel this when water evaporates from wet skin. When a vapour condenses back into a liquid, it releases heat.
+
+By changing the refrigerant's pressure, the air conditioner changes the temperature at which it evaporates and condenses.
+
+1. Inside the dashboard, low-pressure refrigerant evaporates in a heat exchanger called the **evaporator**. It absorbs heat from the cabin air passing over it.
+2. A **compressor** squeezes the refrigerant vapour, increasing its pressure and temperature.
+3. Outside the cabin, the hot refrigerant passes through another heat exchanger called the **condenser**, usually near the engine radiator. It releases heat to the outside air and condenses into liquid.
+4. An **expansion valve** restricts the flow of refrigerant, reducing its pressure and temperature before it returns to the evaporator.
+
+The compressor requires mechanical power from the engine or electrical power from a motor. The condenser releases both the heat removed from the cabin and the energy added by the compressor.
+
+[ILLUSTRATION PLACEHOLDER] Refrigeration circuit with evaporator, compressor, condenser and expansion valve; distinguish high- and low-pressure sides and show heat entering and leaving.
+
+Air conditioning also removes moisture from the air. Water vapour condenses on the cold evaporator and drains outside the vehicle. This is why a puddle of water can appear underneath a parked car after the air conditioning has been running. In winter, the system can cool and dry the air before the heater warms it again, helping clear misted windows.
+
+## Heat pumps
+
+Unlike a combustion-engine car, an [electric vehicle](electric-and-hybrid.md#electric-vehicles) does not have a large, continuously hot engine from which to recover heat.
+
+An **electric resistance heater** converts electrical energy directly into heat, much like a household electric heater. For every 1 kWh of electricity it consumes, it produces approximately 1 kWh of heat.
+
+A **heat pump** instead uses a refrigeration circuit to move heat. In heating mode, refrigerant absorbs heat outside the cabin (even cold air contains thermal energy), and releases it inside. The compressor raises the refrigerant's temperature so that it can transfer heat to the warmer cabin.
+
+Under favourable conditions, a heat pump consuming 1 kWh of electricity might transfer another 2 kWh of heat from outside, delivering 3 kWh of heat to the cabin. It has not created extra energy: it has moved energy that was already present outside.
+
+[ILLUSTRATION PLACEHOLDER] Compare resistance heating with heat-pump heating using energy arrows; show electrical input, outside heat absorbed and cabin heat delivered.
+
+As the outside temperature falls, moving heat into the warm cabin generally becomes more difficult. Some vehicles supplement their heat pump with resistance heating in severe cold. Heating the cabin can therefore have a considerable effect on an electric vehicle's driving range, particularly in winter.
+
+<span class="sources">[MAHLE: cabin heat exchangers](https://www.mahle-aftermarket.com/na/en/products-and-services/engine-cooling-%26-air-conditioning/) · [US Department of Energy: heat pumps in electric vehicles](https://www.energy.gov/articles/winterizing-your-electric-vehicle) · [US Department of Energy: air conditioning](https://www.energy.gov/energysaver/air-conditioning)</span>
 
 ## What Carlito simulates
 
