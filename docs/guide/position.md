@@ -119,13 +119,51 @@ A vehicle in a narrow canyon or a street surrounded by tall buildings may still 
 
 A position on Earth is commonly expressed using two angles: latitude (north or south of the equator) and longitude (east or west of the prime meridian through Greenwich, London).
 
+GPS uses a geographical reference system called **WGS 84**, which models the Earth as an ellipsoid rather than a perfect sphere. Its equatorial radius is about 6,378 km, while its polar radius is about 6,357 km. The widget below uses a sphere for simplicity.
+
 The same coordinates can be expressed in decimal degrees or in degrees, minutes and seconds: one degree contains 60 minutes, and one minute contains 60 seconds. A map projection converts the curved surface of the Earth to a flat map. The simple projection below uses longitude as its horizontal coordinate and latitude as its vertical coordinate.
 
 <div class="widget" data-widget="latlon-globe"></div>
 
+<details><summary>Geodetic and geocentric latitude</summary>
+
+Because the Earth is slightly flattened, there are two ways to define latitude:
+
+- **Geocentric latitude:** the angle between the equatorial plane and a line from the centre of the Earth to the point.
+- **Geodetic latitude:** the angle between the equatorial plane and a line perpendicular to the reference ellipsoid at that point.
+
+![Cross-section of the reference ellipsoid, showing the angle of the line from the Earth's centre and the angle of the perpendicular to the surface at the same point. Flattening is exaggerated.](img/geodetic-latitude.svg)
+
+For a point on the WGS 84 ellipsoid, the two angles can differ by up to approximately 0.19°. GPS coordinates use geodetic latitude. Longitude is unaffected by this distinction.
+
+<span class="sources">[NGA: WGS 84](https://earth-info.nga.mil/?action=wgs84&amp;dir=wgs84) · [ESA: Cartesian and ellipsoidal coordinates](https://gssc.esa.int/navipedia/index.php/Cartesian_and_ellipsoidal_coordinates)</span>
+
+</details>
+
 A degree of latitude corresponds to roughly 111 km on the Earth's surface. A degree of longitude corresponds to roughly the same distance at the equator, but a shorter distance nearer the poles, where the lines of longitude converge. Near Paris, a degree of longitude covers only about 73 km.
 
 Five decimal places of latitude allow positions about one metre apart to be written down. This does not mean that a receiver actually knows its position to within a metre. The precision with which a number is stored and the accuracy of the measurement are separate things.
+
+<details><summary>Other ways to express a position</summary>
+
+Latitude and longitude are useful for identifying any position on Earth, but they are less convenient for measuring distances. Moving 0.001° east covers a different distance depending on the latitude.
+
+Geographical coordinates can therefore be converted into other coordinate systems depending on the application.
+
+| Coordinate system | How the position is expressed |
+|---|---|
+| Geographical (WGS 84) | Latitude, longitude and height above the reference ellipsoid. |
+| Earth-centred Cartesian (ECEF) | Three coordinates (X, Y, Z) in metres, with the origin at the centre of the Earth. |
+| Universal Transverse Mercator (UTM) | Easting and northing in metres within a geographical zone. |
+| Local Cartesian (ENU) | East, north and up distances in metres from a chosen reference point. |
+
+Coordinates expressed in metres make many engineering calculations simpler. For example, a tractor's guidance computer can plan a path exactly three metres from its previous pass without having to work with angles.
+
+These coordinate systems can describe the same physical location using very different numerical values. For a three-dimensional position, UTM coordinates must also be accompanied by a height.
+
+<span class="sources">[ESA: Cartesian and ellipsoidal coordinates](https://gssc.esa.int/navipedia/index.php/Cartesian_and_ellipsoidal_coordinates) · [ESA: local east, north and up coordinates](https://gssc.esa.int/navipedia/index.php/Transformations_between_ECEF_and_ENU_coordinates) · [ESA: map projections](https://gssc.esa.int/navipedia/index.php?title=Regional_Datums_and_Map_Projections)</span>
+
+</details>
 
 In Carlito, the world's origin corresponds to a position in Paris. Moving east or west changes longitude, and moving north or south changes latitude.
 
