@@ -109,8 +109,6 @@ How much these measurement errors affect the calculated position depends on the 
 
 ![Two-dimensional example with the same distance uncertainty for both satellites. When the satellites are widely separated, their distance bands intersect in a small region. When they are close together, the region is much wider.](img/satellite-geometry.svg)
 
-*Both examples use the same distance uncertainty and assume a synchronised receiver clock.*
-
 This amplification of measurement errors due to satellite geometry is called **dilution of precision (DOP)**. Horizontal dilution of precision (HDOP) describes this effect for latitude and longitude. The higher the HDOP, the greater the horizontal positioning uncertainty for the same measurement accuracy. An HDOP of 4 indicates twice as much horizontal positioning uncertainty as an HDOP of 2, assuming the same measurement uncertainty.
 
 A vehicle in a narrow canyon or a street surrounded by tall buildings may still receive enough satellite signals to calculate a position, but the restricted view of the sky can result in poor satellite geometry. Having a fix does not guarantee an accurate position.
@@ -120,6 +118,10 @@ A vehicle in a narrow canyon or a street surrounded by tall buildings may still 
 ### Latitude and longitude
 
 A position on Earth is commonly expressed using two angles: latitude (north or south of the equator) and longitude (east or west of the prime meridian through Greenwich, London).
+
+The same coordinates can be expressed in decimal degrees or in degrees, minutes and seconds: one degree contains 60 minutes, and one minute contains 60 seconds. A map projection converts the curved surface of the Earth to a flat map. The simple projection below uses longitude as its horizontal coordinate and latitude as its vertical coordinate.
+
+<div class="widget" data-widget="latlon-globe"></div>
 
 A degree of latitude corresponds to roughly 111 km on the Earth's surface. A degree of longitude corresponds to roughly the same distance at the equator, but a shorter distance nearer the poles, where the lines of longitude converge. Near Paris, a degree of longitude covers only about 73 km.
 
