@@ -268,4 +268,4 @@ The parameters the simulator uses for this, and where each is set, are listed in
 - [Slip and the grip curve](slip.md): why a wheel's turning is not the vehicle's speed.
 - [ABS, traction and stability control](driver-aids.md): the systems that use the wheel speeds and
   the yaw rate.
-- [Fuel, coolant, battery and air](auxiliary.md): the other readings on the dashboard.
+- [Electrical supply and instruments](auxiliary.md): battery voltage, warning lamps and engine hours.
