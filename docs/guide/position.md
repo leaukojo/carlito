@@ -29,7 +29,7 @@ One distance measurement gives a circle of possible positions around the satelli
 
 The principle of finding a position from distances to known points is called **trilateration**.
 
-In three dimensions, one measured distance gives a sphere of possible positions. Two spheres intersect along a circle, and a third sphere generally reduces that circle to two points. In theory, a fourth satellite is needed to distinguish between the two points. In practice, a receiver near the Earth's surface can often rule one out because it lies far from the surface.
+In three dimensions, one measured distance gives a sphere of possible positions. Two spheres intersect along a circle, and a third sphere generally reduces that circle to two points. In theory, a fourth satellite is needed to distinguish between the two points. In practice, a car's receiver can often rule out one of the two positions because it lies far from the Earth's surface. A spacecraft cannot rely on the same assumption.
 
 <div class="widget" data-widget="trilateration-3d"></div>
 
@@ -61,7 +61,7 @@ GPS receivers use algebra to calculate their position and clock error from the t
 
 With three satellites and an unknown clock error, there is no unique position. As the assumed clock error changes, the possible positions trace a curve through three-dimensional space, as demonstrated by the widget above.
 
-Instead of using a fourth satellite, the receiver can assume a known altitude, for example from its last reliable position. This limits the possible positions to where the curve intersects the surface at that altitude. The receiver can then calculate its latitude, longitude and clock error. This is called a **2D fix**. If the assumed altitude is wrong, the calculated latitude and longitude will also be affected.
+Instead of using a fourth satellite, the receiver can assume a known altitude, for example from its last reliable position. Knowing the receiver's altitude provides an additional geometric constraint: its approximate distance from the centre of the Earth. Unlike a distance measured from a satellite, this constraint is unaffected by the receiver's clock error. This limits the possible positions to where the curve intersects the surface at that altitude. The receiver can then calculate its latitude, longitude and clock error. This is called a **2D fix**. If the assumed altitude is wrong, the calculated latitude and longitude will also be affected.
 
 | Satellites | Receiver clock | Altitude | Possible positions |
 |---|---|---|---|
