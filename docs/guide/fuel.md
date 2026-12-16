@@ -404,9 +404,16 @@ A litre of ordinary petrol contains roughly 31–32 million joules (MJ) of chemi
 
 An engine converts only part of this energy into mechanical work. Much of it leaves as heat in the exhaust gases or is carried away by the cooling system. Friction, pumps and other equipment driven by the engine consume additional energy.
 
-The proportion converted into useful work varies with the engine and driving conditions. At idle, none of the fuel's energy moves the vehicle. During steady motorway driving, a greater proportion typically reaches the wheels.
+The proportion of energy reaching the wheels also depends on driving conditions. For a conventional petrol car:
 
-![Illustrative energy split for a conventional petrol car in mixed driving: roughly 70 per cent engine losses, 10 per cent drivetrain and accessories, and 20 per cent reaching the wheels.](img/fuel-energy-split.svg)
+| Driving conditions | Fuel energy reaching the wheels |
+|---|---:|
+| Idling | 0% |
+| City driving | 14–20% |
+| Mixed driving | 18–25% |
+| Motorway driving | 22–30% |
+
+During steady motorway driving, the engine generally operates more efficiently than in city traffic, where it frequently idles and operates at low loads.
 
 <span class="sources">[US Department of Energy: where the energy goes](https://www.fueleconomy.gov/feg/atv.shtml)</span>
 
@@ -419,6 +426,35 @@ The exhaust gases are still hot when they leave the cylinders, and some heat is 
 Diesel engines generally convert a greater proportion of the fuel's energy into mechanical work than conventional petrol engines, which is one reason for their lower fuel consumption. However, diesel combustion tends to produce more nitrogen oxides and soot, requiring more sophisticated exhaust treatment systems. Better fuel efficiency does not therefore necessarily mean lower environmental impact.
 
 </details>
+
+<details><summary>How efficient are different engines?</summary>
+
+An engine's **thermal efficiency** is the proportion of the fuel's chemical energy converted into mechanical power at the engine's output shaft. This does not account for additional losses between the engine and the wheels.
+
+The following figures represent approximate maximum efficiencies under favourable operating conditions:
+
+| Engine type | Maximum thermal efficiency |
+|---|---:|
+| Petrol motorcycle engine | Around 30% |
+| Conventional petrol car engine | 30–36% |
+| Highly efficient modern petrol engine | 40–41% |
+| Diesel passenger car engine | 40–43% |
+| Agricultural tractor diesel engine | 35–45% |
+| Heavy truck diesel engine | 43–46% |
+| Particularly efficient modern truck engine | Up to 50% |
+| Large marine diesel engine | Up to 54% |
+
+For example, Toyota's Dynamic Force petrol engine achieves a maximum thermal efficiency of 40%, while Scania's Super truck diesel engine reaches 50%.
+
+Engines generally achieve their highest efficiency within a particular range of speeds and loads. Trucks cruising on motorways and tractors performing sustained agricultural work can operate within this range for extended periods. Passenger cars in city traffic rarely do.
+
+<span class="sources">[Published engine efficiency comparison (Table 4)](https://www.mdpi.com/1996-1073/15/4/1443) · [Agricultural tractor engine measurements](https://www.sciencedirect.com/science/article/pii/S0263224123012010) · [Toyota Dynamic Force engine](https://global.toyota/en/mobility/tnga/powertrain2018/engine/) · [Scania Super](https://www.scania.com/group/en/home/newsroom/news/2022/the-beating-heart-of-the-new-powertrain.html)</span>
+
+</details>
+
+Not all the energy that fails to reach the wheels is wasted. The engine also powers the alternator, which supplies electricity to the vehicle, and the air conditioning compressor, which cools the cabin. Even some of the heat removed by the cooling system can be used to heat the cabin in winter.
+
+In commercial vehicles, useful work does not necessarily involve moving the vehicle at all. A stationary tractor can power agricultural equipment, while a truck can operate a crane or a tipping mechanism through its [power take-off (PTO)](implements.md#ptos-on-trucks).
 
 ### Idling and driving
 
