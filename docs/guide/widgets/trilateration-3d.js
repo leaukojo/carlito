@@ -15,7 +15,7 @@
   function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
   // A schematic Earth tangent to the receiver. The centre is chosen so all
   // four satellites are above the receiver's local horizon.
-  var earthRadius=.9, earthCentre=add(receiver,mul([0,.4,Math.sqrt(.84)],earthRadius));
+  var earthRadius=.9, earthCentre=add(receiver,mul([0,.63,Math.sqrt(1-.63*.63)],earthRadius));
   var radii=sats.map(function(s){return norm(sub(s,receiver));});
   // Exact two-sphere intersection and exact three-sphere solutions.
   var axis=unit(sub(sats[1],sats[0])), d=norm(sub(sats[1],sats[0]));
@@ -56,6 +56,18 @@
     return rings;
   }
   var meshes=sats.map(function(s,i){return mesh(s,radii[i]);});
+  // First range sphere intersected with Earth.
+  var eAxis=unit(sub(earthCentre,sats[0])),eD=norm(sub(earthCentre,sats[0]));
+  var eAlong=(radii[0]*radii[0]-earthRadius*earthRadius+eD*eD)/(2*eD);
+  var eCentre=add(sats[0],mul(eAxis,eAlong)),eRadius=Math.sqrt(radii[0]*radii[0]-eAlong*eAlong);
+  var eU=unit(cross(eAxis,[1,0,0])),eV=cross(eAxis,eU);
+  var earthRing=ring(eCentre,eRadius,eU,eV);
+  // Intersections of the two-range circle with Earth.
+  var eDelta=sub(earthCentre,centre),eProjection=sub(eDelta,mul(axis,dot(eDelta,axis)));
+  var eDir=unit(eProjection),ePerp=cross(axis,eDir);
+  var eOffset=(radius*radius+dot(eDelta,eDelta)-earthRadius*earthRadius)/(2*norm(eProjection));
+  var eHeight=Math.sqrt(Math.max(0,radius*radius-eOffset*eOffset));
+  var earthPoints=[add(add(centre,mul(eDir,eOffset)),mul(ePerp,eHeight)),add(add(centre,mul(eDir,eOffset)),mul(ePerp,-eHeight))];
   function make(root){
     root.innerHTML='';
     var style=document.createElement('style');
@@ -71,6 +83,12 @@
     var earthInput=document.createElement('input');earthInput.type='checkbox';earthInput.checked=true;earthInput.style.margin='0';earthLabel.appendChild(earthInput);
     var earthText=document.createElement('span');earthText.textContent='Show Earth (not to scale)';earthLabel.appendChild(earthText);root.appendChild(earthLabel);
     earthInput.addEventListener('change',draw);
+    var earthKey=document.createElement('div');
+    earthKey.style.cssText='display:flex;align-items:center;justify-content:center;gap:.5rem;font-size:.85rem;color:var(--muted)';
+    var earthSymbol=document.createElement('span');earthSymbol.style.cssText='display:inline-block;width:.65rem;height:.65rem;border:2px solid var(--fig-green);transform:rotate(45deg);background:var(--bg)';
+    earthKey.appendChild(earthSymbol);
+    var earthKeyText=document.createElement('span');earthKeyText.textContent='Intersection with Earth';earthKey.appendChild(earthKeyText);
+    root.appendChild(earthKey);
     var svg=el('svg',{viewBox:'0 0 460 340',role:'img'},root);
     var controls=document.createElement('div');controls.className='w-controls';root.appendChild(controls);
     function slider(name,min,max,value,callback){
@@ -110,7 +128,16 @@
       var x=q[0]+(d>1?dx/d*r*.45:0),y=q[1]+(d>1?dy/d*r*.45:0);
       label(svg,x,y+4,'Earth',{'font-size':12,'font-weight':600,fill:color,'data-earth':'label'});
     }
+    function markEarth(p){
+      var q=project(p),x=q[0],y=q[1],d=6;
+      var shape='M'+x+' '+(y-d)+'L'+(x+d)+' '+y+'L'+x+' '+(y+d)+'L'+(x-d)+' '+y+'Z';
+      el('path',{d:shape,fill:'none',stroke:'var(--bg)','stroke-width':4,'stroke-linejoin':'round','data-earth-hit':'halo'},svg);
+      el('path',{d:shape,fill:'none',stroke:'var(--fig-green)','stroke-width':2.5,'stroke-linejoin':'round','data-earth-hit':'point'},svg);
+    }
     function draw(){
+      earthKey.style.display=earthInput.checked?'flex':'none';
+      earthSymbol.style.transform=step===1?'none':'rotate(45deg)';
+      earthSymbol.style.borderRadius=step===1?'50%':'0';
       buttons.forEach(function(b,i){b.setAttribute('aria-pressed',String(i+1===step));});
       az.input.value=yaw;elev.input.value=pitch;az.output.textContent=yaw+'°';elev.output.textContent=pitch+'°';
       svg.innerHTML='';svg.setAttribute('aria-label','Rotatable three-dimensional trilateration, with a perfectly synchronised clock. '+messages[step-1]);
@@ -156,7 +183,24 @@
           label(svg,x,y,value,{'font-size':12,'font-weight':650,'text-anchor':left?'end':'start',fill:step===4&&!o.fit?'var(--fig-muted)':'var(--fig-ink)'});
         });
       }
-      if(readout.textContent!==messages[step-1])readout.textContent=messages[step-1];
+      if(earthInput.checked){
+        if(step===1){
+          var curve=path(earthRing);
+          el('path',{d:curve,fill:'none',stroke:'var(--bg)','stroke-width':5,'data-earth-hit':'halo'},svg);
+          el('path',{d:curve,fill:'none',stroke:'var(--fig-green)','stroke-width':2.8,'data-earth-hit':'ring'},svg);
+        }else if(step===2){
+          earthPoints.forEach(markEarth);
+        }else{
+          candidates.filter(function(p){
+            return Math.abs(norm(sub(p,earthCentre))-earthRadius)<1e-7 &&
+              (step===3||Math.abs(norm(sub(p,sats[3]))-radii[3])<1e-7);
+          }).forEach(markEarth);
+        }
+      }
+      var message=messages[step-1];
+      if(earthInput.checked)message+=[' On Earth, only the highlighted circle is possible.',' On Earth, only the two highlighted points remain.',' Only one of these positions lies on Earth.',' The remaining position lies on Earth.'][step-1];
+      if(readout.textContent!==message)readout.textContent=message;
+      svg.setAttribute('aria-label',message);
     }
     // Mouse drag is optional; the two labelled sliders work with touch and keyboard.
     svg.addEventListener('pointerdown',function(e){

@@ -64,6 +64,12 @@
     var earthInput=document.createElement('input');earthInput.type='checkbox';earthInput.checked=true;earthInput.style.margin='0';earthLabel.appendChild(earthInput);
     var earthText=document.createElement('span');earthText.textContent='Show Earth (not to scale)';earthLabel.appendChild(earthText);panel.appendChild(earthLabel);
     earthInput.addEventListener('change',draw);
+    var earthKey=document.createElement('div');
+    earthKey.style.cssText='display:flex;align-items:center;justify-content:center;gap:.5rem;font-size:.85rem;color:var(--muted)';
+    var earthSymbol=document.createElement('span');earthSymbol.style.cssText='display:inline-block;width:.65rem;height:.65rem;border:2px solid var(--fig-green);transform:rotate(45deg);background:var(--bg)';
+    earthKey.appendChild(earthSymbol);
+    var earthKeyText=document.createElement('span');earthKeyText.textContent='Intersection with Earth';earthKey.appendChild(earthKeyText);
+    panel.appendChild(earthKey);
     var svg=el('svg',{viewBox:'0 0 600 540',role:'img'},panel);
     var controls=document.createElement('div');controls.className='w-controls';panel.appendChild(controls);
     function slider(name,min,max,step,value,callback){
@@ -116,11 +122,35 @@
     // range error varies across the demonstrated interval.
     var locus=[];
     for(var n=0;n<=120;n++)locus.push(solve(-1.2+2.4*n/120).p);
+    // Find true 3D intersections along the displayed possible-position curve.
+    var earthHits=[];
+    function altitudeAt(t){return dist(solve(t).p,earthCentre)-earthRadius;}
+    for(var k=0;k<120;k++){
+      var lo=-1.2+2.4*k/120,hi=-1.2+2.4*(k+1)/120,fl=altitudeAt(lo),fh=altitudeAt(hi);
+      if(Math.abs(fl)<1e-9)earthHits.push(solve(lo).p);
+      else if(fl*fh<0&&Math.abs(fh)>=1e-9){
+        for(var j=0;j<45;j++){
+          var mid=(lo+hi)/2,fm=altitudeAt(mid);
+          if(fl*fm<=0)hi=mid;
+          else{lo=mid;fl=fm;}
+        }
+        earthHits.push(solve((lo+hi)/2).p);
+      }
+    }
+    if(Math.abs(altitudeAt(1.2))<1e-9)earthHits.push(solve(1.2).p);
+    function markEarth(p){
+      var q=project(p),x=q[0],y=q[1],d=10;
+      var shape='M'+x+' '+(y-d)+'L'+(x+d)+' '+y+'L'+x+' '+(y+d)+'L'+(x-d)+' '+y+'Z';
+      el('path',{d:shape,fill:'none',stroke:'var(--bg)','stroke-width':4,'stroke-linejoin':'round','data-earth-hit':'halo'},svg);
+      el('path',{d:shape,fill:'none',stroke:'var(--fig-green)','stroke-width':2.5,'stroke-linejoin':'round','data-earth-hit':'point'},svg);
+    }
     function draw(){
       var first=mode===0;
       // Keep the legend in sync with the Earth toggle.
       key.innerHTML=first?'<span><i class="dashed"></i>True distance</span><span><i></i>Measured distance</span><span><i class="error"></i>Position error</span>'+ (earthInput.checked?'<span><i></i>Possible positions</span>':''):'<span><i></i>Corrected distance</span><span><i class="error"></i>Distance disagreement</span>';
       var q=solve(first?values[0]:bias-values[1]),agree=(first?q.error:q.mismatch)<.01,count=first?3:4;
+      var showHits=earthInput.checked&&(first||agree);
+      earthKey.style.display=showHits?'flex':'none';
       az.input.value=yaw;elev.input.value=pitch;az.output.textContent=yaw+'°';elev.output.textContent=pitch+'°';error.output.textContent=values[mode].toFixed(1)+' µs';
       svg.innerHTML='';
       if(earthInput.checked)drawEarth();
@@ -157,6 +187,10 @@
       text(svg,145,28,agree?(first?'Actual and calculated position':'Position found'):'Calculated position',{fill:color,'font-size':agree&&first?15:17});
       if(!agree)text(svg,145,49,'from satellites 1–3',{fill:color,'font-size':15});
       var message=first?'All three measured distances agree. Position error: '+Math.round(q.error)+' m.':agree?'All four spheres meet: the position and clock error have been found.':'The satellites disagree: there is no point where all four spheres meet.';
+      if(showHits){
+        earthHits.forEach(markEarth);
+        if(first)message+=' The highlighted point is where the curve meets Earth.';
+      }
       if(readout.textContent!==message)readout.textContent=message;
       svg.setAttribute('aria-label',message);
     }
