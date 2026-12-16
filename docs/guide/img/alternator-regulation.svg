@@ -25,7 +25,7 @@
 <path d="M78 65 A18 18 0 0 1 95 79" class="mech" marker-end="url(#alt-mech)"/>
 <text x="78" y="235" text-anchor="middle">Engine pulley</text>
 <text x="78" y="49" text-anchor="middle" class="small">Alternator pulley</text>
-<path d="M103 83H152" class="mech" marker-end="url(#alt-mech)"/>
+<path d="M103 83H148" class="mech" marker-end="url(#alt-mech)"/>
 <!-- Alternator cross-section: six representative winding groups around a simplified two-pole rotor. -->
 <rect x="155" y="37" width="291" height="278" rx="12" fill="none" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 4"/>
 <text x="300" y="27" text-anchor="middle" class="head">Alternator</text>
@@ -46,18 +46,18 @@
 <text x="171" y="59" class="small">Stator</text>
 <path d="M186 210L219 165" class="leader"/>
 <text x="170" y="225">Rotor</text>
-<text x="170" y="240" class="small">Electromagnet</text>
+
 <!-- Functional connection, not a literal routing through the stator. -->
 <path d="M306 119H338M310 135H338M306 151H338" class="ac"/>
-<text x="326" y="100" text-anchor="middle" class="small blue-text">3-phase AC</text>
+<text x="350" y="88" text-anchor="middle" class="small blue-text">3-phase AC</text>
 <rect x="338" y="109" width="95" height="54" rx="7" class="outline"/>
 <text x="385.5" y="129" text-anchor="middle" class="head">Rectifier</text>
 <text x="385.5" y="146" text-anchor="middle" class="small">Diodes</text>
 <!-- Positive DC supply connects battery and consumers in parallel. -->
 <path d="M433 135H477" class="dc" marker-end="url(#alt-red)"/>
 <path d="M477 135H608M477 135V40H495.5V45M608 135V88" class="dc"/>
-<circle cx="477" cy="135" r="3.3" fill="var(--red)"/><circle cx="512" cy="135" r="3.3" fill="var(--red)"/><circle cx="608" cy="135" r="3.3" fill="var(--red)"/>
-<text x="548" y="155" text-anchor="middle" class="red-text">DC supply (+)</text>
+<circle cx="477" cy="135" r="3.3" fill="var(--red)"/><circle cx="555" cy="135" r="3.3" fill="var(--red)"/><circle cx="608" cy="135" r="3.3" fill="var(--red)"/>
+<text x="517" y="155" text-anchor="middle" class="small red-text">DC supply (+)</text>
 <text x="512" y="27" text-anchor="middle" class="head">Battery</text>
 <rect x="484" y="50" width="56" height="38" rx="5" class="outline"/>
 <rect x="491" y="45" width="9" height="5" class="metal"/><rect x="524" y="45" width="9" height="5" class="metal"/>
@@ -68,16 +68,16 @@
 <path d="M589 62l12 12M601 62l-12 12" stroke="var(--ink)" stroke-width="1.2"/>
 <circle cx="621" cy="68" r="9" fill="none" stroke="var(--ink)" stroke-width="1.4"/><text x="621" y="72" text-anchor="middle" class="small">M</text>
 <!-- Regulator: feedback is a measurement, field current is a separate functional connection. -->
-<rect x="313" y="251" width="120" height="47" rx="7" class="outline"/>
-<text x="373" y="270" text-anchor="middle" class="head">Voltage regulator</text>
-<text x="373" y="285" text-anchor="middle" class="small">Adjusts field current</text>
+<rect x="300" y="251" width="145" height="47" rx="7" class="outline"/>
+<text x="372.5" y="270" text-anchor="middle" class="head">Voltage regulator</text>
+<text x="372.5" y="285" text-anchor="middle" class="small">Adjusts field current</text>
 <path d="M477 135V205H405V251" class="dc" marker-end="url(#alt-red)"/>
 <text x="440" y="195" text-anchor="middle" class="small red-text">Field supply</text>
-<path d="M512 135V274H433" class="sense" marker-end="url(#alt-sense)"/>
-<text x="521" y="231" class="small">Senses</text><text x="521" y="245" class="small">voltage</text>
-<path d="M313 274H239V172" class="field" marker-end="url(#alt-blue)"/>
-<text x="251" y="253" class="small blue-text">Field</text><text x="251" y="266" class="small blue-text">current</text>
-<text x="239" y="290" class="small" text-anchor="middle">Via brushes and slip rings</text>
+<path d="M555 135V274H445" class="sense" marker-end="url(#alt-sense)"/>
+<text x="565" y="232" class="small">Senses</text><text x="565" y="246" class="small">voltage</text>
+<path d="M300 274H239V172" class="field" marker-end="url(#alt-blue)"/>
+<text x="251" y="226" class="small blue-text">Field</text><text x="251" y="240" class="small blue-text">current</text>
+<text x="228" y="301" class="small" text-anchor="middle">Via brushes and slip rings</text>
 <text x="330" y="333" text-anchor="middle" class="small">Functional diagram · ground connections and internal wiring omitted</text>
 </g>
 </svg>
