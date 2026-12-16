@@ -179,8 +179,6 @@ This is why some manufacturers recommend 98 but also permit 95, while others req
 | 98 recommended, 95 permitted | May reduce performance or efficiency, but is within the intended operating conditions. |
 | 98 minimum | The engine's knock control may not provide sufficient protection. Engine damage is possible. |
 
-The vehicle handbook or fuel filler label specifies which grades are permitted.
-
 <span class="sources">[US Department of Energy: selecting the right octane fuel](https://www.fueleconomy.gov/feg/octane.shtml) · [Bosch: engine management and knock control](https://manualzz.com/doc/31845973/bosch-me-motronic-engine-management-technical-instruction)</span>
 
 </details>
@@ -201,15 +199,17 @@ If the manufacturer permits 95, the engine is designed to accommodate it. If 98 
 
 While engineers try to prevent spontaneous ignition in a petrol engine, they rely on it in a diesel engine.
 
-The **cetane number** measures how readily diesel fuel ignites under standardised test conditions. A higher cetane number generally means a shorter delay between injection and ignition, which can improve cold starting, reduce combustion noise and help the engine run more smoothly. It does not necessarily mean more power or better fuel economy.
+The **cetane number** measures how readily diesel fuel ignites under standardised test conditions. A higher cetane number generally means a shorter delay between injection and ignition. Less fuel accumulates before combustion begins, resulting in a more gradual rise in pressure and smoother, quieter engine operation. Fuel that ignites more readily also makes starting easier when the engine is cold.
 
-Diesel also comes in different grades, but motorists rarely choose between cetane ratings at the filling station. Ordinary road diesel must already meet a fuel quality standard. Some stations sell premium diesel with additional additives, but unlike petrol, diesel is not generally sold by its ignition rating.
+Some filling stations offer premium diesel with a higher cetane number and additional cleaning additives. Unlike premium petrol, drivers can benefit from these properties even if their engine was designed for ordinary diesel. Premium diesel does not necessarily provide more power or better fuel economy.
+
+Diesel also comes in seasonal grades, which describe its ability to flow at low temperatures rather than its ignition properties.
 
 <details><summary>Why is there a winter grade of diesel?</summary>
 
 Diesel contains hydrocarbons that form wax crystals as the fuel cools. The fuel gradually becomes cloudy, and the crystals can accumulate in the fuel filter, restricting the supply of fuel to the engine. The engine can lose power, stall or fail to start even though most of the fuel in the tank remains liquid.
 
-To prevent this, refineries can adjust the composition of diesel or add substances that modify how wax crystals grow and accumulate.
+To prevent this, refineries can adjust the composition of diesel or add substances that modify how wax crystals grow and accumulate. These measures can increase production costs, and some winter blends contain slightly less energy per litre, increasing fuel consumption. This is why extreme-cold diesel is not generally supplied throughout the year.
 
 Different countries have different approaches to winter diesel. Japan defines five grades according to their low-temperature properties:
 
@@ -227,7 +227,7 @@ Canada takes a different approach, specifying cold-weather fuel properties accor
 
 Unlike petrol grades, winter diesel grades are rarely offered as separate choices at the filling station. Instead, fuel suppliers gradually switch to colder-weather blends as winter approaches and back to summer diesel as temperatures rise. The same pump dispenses different grades throughout the year, usually without any visible change in its labelling. In particularly cold regions, some filling stations may also offer a separate extreme-cold diesel grade.
 
-This system has its limitations. A vehicle filled with diesel in Tokyo may encounter fuel supply problems if it travels to Hokkaido during winter. The same can happen to a tractor filled during summer and left unused until winter. In both cases, the vehicle itself may be perfectly suited to the cold, but the fuel in its tank may not be.
+This system has its limitations. A vehicle filled with diesel in Tokyo may encounter fuel supply problems if it travels to the much colder northern island of Hokkaido during winter. The same can happen to a tractor filled during summer and left unused until winter. In both cases, the vehicle itself may be perfectly suited to the cold, but the fuel in its tank may not be.
 
 <span class="sources">[ENEOS: Japanese diesel grades](https://www.eneos.co.jp/binran/part02/chapter01/section05.html) · [Idemitsu: cold-weather diesel](https://www.idemitsu.com/en/business/factory/hokkaido/quality/index.html) · [DieselNet: Japanese diesel specifications](https://dieselnet.com/standards/jp/fuel_diesel.php) · [DieselNet: Canadian diesel specifications](https://dieselnet.com/standards/ca/fuel_diesel.php) · [Northwest Territories: fuel specifications](https://www.inf.gov.nt.ca/en/services/fuel-services/fuel-specifications)</span>
 
