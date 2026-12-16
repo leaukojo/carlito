@@ -107,7 +107,7 @@ If the system loses pressure, the same coolant can boil at a lower temperature. 
 
 ## Extreme temperatures
 
-Heat flows from hotter objects to colder ones. The greater the temperature difference between the radiator and the outside air, the more easily the radiator can transfer heat.
+As explained in [Heat transfer](mechanical-basics.md#heat-transfer), the greater the temperature difference, the faster heat can be transferred under otherwise identical conditions.
 
 With coolant at 90 °C, the temperature difference is 70 °C on a 20 °C day but only 40 °C on a 50 °C day. The radiator can still cool the engine in a desert, but it has less cooling capacity under otherwise identical conditions.
 
