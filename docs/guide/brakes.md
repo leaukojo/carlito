@@ -361,7 +361,7 @@ stop a car.
 
 Friction generates heat in the brake pads and discs. During a hard stop, their temperature
 can rise considerably in a matter of seconds. Afterwards, the brakes gradually cool as
-they transfer heat to the surrounding air.
+they transfer heat to the surrounding air (see [Heat transfer](mechanical-basics.md#heat-transfer)).
 
 ### What fade changes
 
