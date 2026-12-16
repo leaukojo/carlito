@@ -63,7 +63,7 @@ As the coolant warms, the thermostat gradually opens the route to the radiator. 
 
 A common thermostat achieves this without a computer or an electric motor. It contains a sealed capsule of wax. As the wax melts, it expands and pushes a piston, opening the valve against a spring. When the wax cools and contracts, the spring closes the valve again. Some modern engines use electronically controlled valves or electrically heated thermostats to adjust their operating temperature.
 
-[ILLUSTRATION PLACEHOLDER] Wax thermostat cutaway, cold and hot: wax capsule, piston, spring and valve; show how flow is diverted towards the radiator.
+![A simplified double-valve wax thermostat in two positions. When cold, the main valve closes the radiator path and leaves the bypass open. As the wax expands, the capsule moves against the spring, opening the main valve and closing the bypass.](img/wax-thermostat.svg)
 
 ### The fan
 
