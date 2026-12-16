@@ -74,13 +74,13 @@ Diesel contains more energy per litre, but fuel consumption also depends on how 
 
 <details><summary>What happens if you use the wrong fuel?</summary>
 
-**Petrol in a diesel engine.** Diesel fuel also lubricates moving parts inside the high-pressure injection pump and injectors. Petrol has poorer lubricating properties, so mixing it with diesel can cause excessive wear or even pump failure.
+**Petrol in a diesel engine.** Petrol resists spontaneous ignition, whereas a diesel engine relies on it. Diesel fuel also lubricates moving parts inside the high-pressure injection pump and injectors. Petrol has poorer lubricating properties, so mixing it with diesel can cause excessive wear or even pump failure.
 
 **Diesel in a petrol engine.** Diesel does not evaporate as readily as petrol, making it difficult to form the air–fuel mixture needed for spark ignition. The engine may [misfire](glossary.md#misfire), produce smoke or fail to start. Unburned fuel can also damage the catalytic converter.
 
 Diesel filling nozzles are generally wider than petrol nozzles, making it difficult to put diesel into many petrol cars. The reverse mistake is easier.
 
-In either case, the driver should not start the engine and should arrange to have the tank drained.
+An engine supplied entirely with the wrong fuel will generally fail to start or keep running. However, if the wrong fuel is mixed with the correct fuel, the engine may continue running despite the risk of damage. The contaminated fuel will need to be drained.
 
 </details>
 
@@ -105,21 +105,27 @@ The numbers 95 and 98 displayed on many European petrol pumps are **Research Oct
 
 The scale is based on two reference fuels: iso-octane, which resists knock well and is assigned a rating of 100, and n-heptane, which knocks readily and is assigned a rating of 0.
 
-Petrol rated 95 RON has the same resistance to knock in this test as a mixture of 95% iso-octane and 5% n-heptane by volume. Similarly, 98 RON corresponds to a reference mixture containing 98% iso-octane. This does not mean that the petrol actually contains these proportions. Fuels can even have octane ratings above 100.
+Petrol rated 95 RON has the same resistance to knock in this test as a mixture of 95% iso-octane and 5% n-heptane by volume. Similarly, 98 RON corresponds to a reference mixture containing 98% iso-octane. This does not mean that the petrol actually contains these proportions. Fuels can even have ratings above 100.
 
-Not every country uses the same numbers or names for its petrol grades.
+American pumps generally display the **Anti-Knock Index (AKI)**, the average of RON and the Motor Octane Number (MON), measured under more demanding test conditions. A fuel rated 98 RON and 88 MON would be labelled 93 AKI in the USA: the same fuel, with a different number.
 
-| Grade | Europe (common grades) | Japan (JIS minimum) | USA (common grades) |
+There are also genuine differences in fuel grades. European 95 RON is roughly equivalent to 90–91 AKI, and 98 RON to around 93 AKI. European regular petrol therefore generally has greater knock resistance than American regular petrol.
+
+In Japan, regular petrol is labelled レギュラー (regular), premium petrol ハイオク (high octane) and diesel 軽油. The corresponding nozzle colours are red, yellow and green. Japanese regular petrol typically has a lower octane rating than European regular petrol, while Japanese premium is often around 100 RON. This is a difference in knock resistance, not a general measure of fuel quality.
+
+An engine designed for European regular petrol may therefore require premium petrol in Japan. This is not limited to sports cars: ordinary small cars such as the Fiat 500 and Volkswagen Polo specify premium petrol in their Japanese versions. Manufacturers selling cars internationally can design their engines for lower-octane fuel, adapt the engine or its control software for a particular market, or retain the original engine and specify a suitable local fuel grade.
+
+A higher minimum octane standard gives engineers more freedom to design fuel-efficient engines with higher compression ratios. The words regular and premium are local commercial designations, not universal engineering specifications.
+
+| Grade | Europe (common grades) | Japan (JIS minimum; typical) | USA (common grades) |
 |---|---|---|---|
-| Regular | 95 RON | 89 RON | 87 AKI |
+| Regular | 95 RON | 89 RON; around 90 | 87 AKI |
 | Mid-grade | Varies | — | 89 AKI |
-| Premium | 98 RON | 96 RON | 91–93 AKI |
+| Premium | 98 RON | 96 RON; around 100 | 91–93 AKI |
 
-North American pumps generally display the **Anti-Knock Index (AKI)**, which averages the results of two different octane tests. The numbers on this scale cannot be compared directly with RON. Japan's figures are minimum requirements; the actual octane rating can be higher.
+Typical values are not guaranteed minimums, and requirements vary by vehicle and market.
 
-In Japan, regular petrol is labelled レギュラー (regular), premium petrol ハイオク (high octane) and diesel 軽油. The corresponding nozzle colours are red, yellow and green. A European car requiring at least 95 RON may therefore need premium petrol in Japan, even though 95 is a regular grade in much of Europe.
-
-<span class="sources">[US Energy Information Administration: octane in depth](https://www.eia.gov/energyexplained/gasoline/octane-in-depth.php) · [JAF: Japanese fuel grades](https://jaf.or.jp/common/kuruma-qa/category-construction/subcategory-engine/faq080) · [JAF: refuelling in Japan](https://english.jaf.or.jp/safe-driving/traffic-rules-in-japan)</span>
+<span class="sources">[US Energy Information Administration: octane in depth](https://www.eia.gov/energyexplained/gasoline/octane-in-depth.php) · [US Department of Energy: octane grades](https://www.fueleconomy.gov/feg/octane.shtml) · [JAF: Japanese fuel grades](https://jaf.or.jp/common/kuruma-qa/category-construction/subcategory-engine/faq080) · [Volkswagen Japan: Polo](https://www.volkswagen.co.jp/ja/models/polo.html) · [Fiat Japan: owner's manuals](https://www.fiat-auto.co.jp/owner/)</span>
 
 </details>
 

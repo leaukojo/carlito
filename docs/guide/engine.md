@@ -84,6 +84,12 @@ See [Petrol grades and octane](fuel.md#petrol-grades-and-octane) for how fuel af
 
 </details>
 
+The properties of the fuel influence how an engine is designed. Petrol that resists
+knock allows engineers to use higher compression ratios for better fuel efficiency,
+or higher turbocharger boost for more power. Diesel engines instead need fuel that
+ignites readily in hot, compressed air. See [Types of fuel](fuel.md#types-of-fuel)
+for the differences between fuels and why engines require particular grades.
+
 <span id="starting-changing-speed-and-stopping"></span>
 
 ## Starting
