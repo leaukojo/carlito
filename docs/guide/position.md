@@ -2,244 +2,208 @@
 
 # Position, heading and distance
 
-<p class="lead">This page explains how a vehicle measures where it is, which way it points, how
-fast and how far it goes, and how it is shaken.</p>
+<p class="lead">This page explains how a vehicle determines its position, direction, speed and distance travelled, and how its computers measure the motion of its body.</p>
 
-<div class="badges" role="group" aria-label="Vehicle families">
-<span class="badge yes" title="Every car and van: GPS position, heading, speed, odometer, accelerations, turning rate and impacts">Car</span>
-<span class="badge yes" title="Every truck: all of these, plus an hour meter">Truck</span>
-<span class="badge yes" title="Both tractors: all of these, plus an hour meter and a true ground speed beside the wheel speed">Tractor</span>
+<div class="badges" role="group" aria-label="Vehicle families in Carlito">
+<span class="badge yes" title="Position, heading, speed, distance and motion">Car</span>
+<span class="badge yes" title="As for cars, plus engine hours">Truck</span>
+<span class="badge yes" title="As for trucks, plus separate wheel and ground speeds">Tractor</span>
 </div>
 
-A driver looks out of the window to see where the car is going. The vehicle itself has no eyes,
-yet its navigation shows it on a map, its speedometer shows its speed, and its airbags know when it
-has hit something. Each of these comes from a sensor that measures one thing well and has its own
-way of being wrong. How does a vehicle know where it is, which way it points and how far it has
-gone?
+A navigation system needs to know where the vehicle is on a map. A speedometer needs to know how fast it is moving. A stability control system needs to know how quickly the vehicle is turning. These are different measurements, and no single sensor is ideal for all of them.
 
 ## Where it is: GPS
 
-![Three satellites at the top, each with a circle round it whose radius is its distance to the receiver. The three circles cross at one point, where the receiver is.](img/gps-circles.svg "The receiver sits where the distance circles cross (drawn flat; in space they are spheres).")
+A satellite navigation receiver can determine its position almost anywhere on Earth without sending a signal of its own. It listens to satellites whose positions are known.
 
-A [GPS](glossary.md#gps) receiver works out its position from the signals of satellites orbiting
-about 20,000 km above the Earth. Each satellite carries a very precise clock, and keeps sending
-out the time on its clock and where it is. The signal travels at the speed of light, about
-300,000 km each second, so the time it takes to arrive gives the satellite's distance.
+The satellites of the Global Positioning System ([GPS](glossary.md#gps)) orbit about 20,200 km above the Earth. Each carries precise clocks and broadcasts radio signals containing timing information and data from which the receiver calculates the satellite's position. The signals travel at the speed of light. If the receiver knows when a signal was sent and when it arrived, it can calculate how far the signal travelled.
 
-Example — the travel time from a satellite straight overhead.
+One distance measurement tells the receiver that it is somewhere on a sphere surrounding the satellite. A second measurement restricts its possible positions to the circle where two spheres intersect. A third generally leaves two possible points in three-dimensional space. For a receiver near the Earth's surface, one of those points can usually be ruled out.
 
-<div class="formula"><math display="block">
-  <mfrac><mrow><mn>20,000</mn><mtext> km</mtext></mrow><mrow><mn>300,000</mn><mtext> km/s</mtext></mrow></mfrac>
-  <mo>≈</mo><mrow><mn>0.07</mn><mtext> s</mtext></mrow>
-</math></div>
-<!-- Wikipedia, "Global Positioning System": "Orbiting at an altitude of approximately 20,200 km" -->
+![Three satellites and three circles representing the possible receiver positions at the measured distances. All three circles meet at the receiver in this simplified two-dimensional view.](img/gps-circles.svg)
 
-Knowing its distance from one satellite, the receiver knows only that it sits somewhere on a sphere
-round that satellite. A second satellite narrows this to the circle where the two spheres cross,
-and a third to a point (the drawing shows the same idea flat, with circles).
+The principle of finding a position from distances to known points is called **trilateration**.
 
-Why does a receiver need four satellites, then? Because its own clock is cheap, and the timing
-has to be extremely precise. Light goes 300 metres in a millionth of a second, so a receiver
-clock wrong by a millionth of a second would put the receiver 300 metres out. The fourth
-satellite lets the receiver work out its own clock's error as well as its position.
-<!-- Wikipedia, "Global Positioning System": "at a minimum, four satellites must be in view of the receiver for it to compute four unknown quantities" (three position coordinates and the deviation of its own clock from satellite time) -->
+In practice, the receiver has a much less accurate clock than the satellites. Light travels about 300 metres in just one microsecond (one millionth of a second). A tiny timing error can therefore make all the calculated distances wrong by hundreds of metres. With signals from at least four suitably placed satellites, the receiver can calculate its three-dimensional position and the error in its own clock together. Additional satellites generally help improve the solution.
 
-The position comes out as a latitude (how far north or south of the equator, in degrees) and a
-longitude (how far east or west of a line through Greenwich, in London). A degree of latitude is
-about 111 km everywhere. A degree of longitude gets shorter away from the equator, because the
-lines of longitude all meet at the poles. Near Paris, for example, a degree of longitude is only
-about two thirds as long as one of latitude.
-<!-- VehicleTelemetry METERS_PER_DEG_LAT 111320; cos(48.86 deg) = 0.66 -->
+GPS is one of several **global navigation satellite systems (GNSS)**. Galileo, GLONASS and BeiDou are other examples. Many modern receivers use signals from several of these systems.
 
-Five decimal places of latitude give a resolution of about one metre.
+<span class="sources">[GPS.gov: GPS and its satellites](https://www.gps.gov/gps) · [GPS.gov: trilateration](https://www.gps.gov/trilateration) · [GPS.gov: accuracy](https://www.gps.gov/gps-accuracy)</span>
 
-<div class="formula"><math display="block">
-  <mrow><mn>0.00001</mn><mtext>°</mtext></mrow><mo>×</mo><mrow><mn>111</mn><mtext> km/°</mtext></mrow>
-  <mo>≈</mo><mrow><mn>1.1</mn><mtext> m</mtext></mrow>
-</math></div>
+### Latitude and longitude
+
+A position on Earth is commonly expressed using two angles: latitude (north or south of the equator) and longitude (east or west of the prime meridian through Greenwich, London).
+
+A degree of latitude corresponds to roughly 111 km on the Earth's surface. A degree of longitude corresponds to roughly the same distance at the equator, but a shorter distance nearer the poles, where the lines of longitude converge. Near Paris, a degree of longitude covers only about 73 km.
+
+Five decimal places of latitude allow positions about one metre apart to be written down. This does not mean that a receiver actually knows its position to within a metre. The precision with which a number is stored and the accuracy of the measurement are separate things.
+
+### Accuracy and agricultural guidance
+
+A position error of a few metres may be acceptable for showing a car on a road map. It is much less useful to a tractor that needs to drive beside its previous pass through a field without leaving an untreated strip or covering the same ground twice.
+
+Precision farming systems can use correction information from reference receivers at known locations. Since a reference receiver knows where it actually is, its satellite measurements help identify errors that nearby machines experience as well. A technique called **real-time kinematic positioning (RTK)** also compares the phase of the satellite radio waves, making much finer distance measurements possible. Under suitable conditions, systems using these techniques can achieve centimetre-level positioning.
+
+Accurate positioning allows a guidance computer to follow a planned line across a field. The computer can send corrections to the steering system, and the operator can concentrate on the implement. Position information can also help compatible implements avoid applying seed or fertiliser twice in the same area (see [Implements and the PTO](implements.md)).
+
+<span class="sources">[GPS.gov: accuracy and error sources](https://www.gps.gov/gps-accuracy) · [John Deere: precision agriculture and guidance](https://www.deere.com/en-us/products-solutions/technology-solutions/precision-ag-technology/precision-essentials)</span>
 
 <details><summary>How a navigation system carries on in a tunnel</summary>
 
-In a tunnel, or between tall buildings, the satellite signals are blocked or bounce off walls. A
-car's navigation keeps going by working out where the car must have got to from where it last
-knew it was: the wheels' turning gives the distance travelled, and a [gyroscope](glossary.md#gyroscope) (see
-[Acceleration and turning](#acceleration-and-turning)) gives each change of direction. Sailors
-call this [dead reckoning](glossary.md#dead-reckoning). Small errors add up, so the position drifts, and it snaps back when the
-satellites are seen again.
+Satellite signals may be blocked in tunnels or reflected by nearby buildings. Some navigation systems combine satellite positioning with measurements from the vehicle itself.
+
+Starting from the last known position, wheel rotations provide an estimate of distance travelled, and a gyroscope measures changes in direction. The system can therefore continue estimating its position even when no satellite signals are available. This method is called [dead reckoning](glossary.md#dead-reckoning).
+
+Small errors in wheel speed and heading accumulate as the journey continues. Satellite measurements, when available again, help correct the accumulated error. A road map can also help the navigation system identify which road the vehicle is most likely following.
 
 </details>
 
 ## Heading
 
-The [heading](glossary.md#heading) is the compass direction in which the vehicle's nose points:
-0° for north, 90° east, 180° south and 270° west.
+The [heading](glossary.md#heading) is the compass direction in which the vehicle points: 0° for north, 90° for east, 180° for south and 270° for west.
 
-The heading is not always the direction the vehicle travels. A car sliding on ice with its nose
-turned a quarter of a turn to the side travels forward but points sideways, so its heading and its
-direction of travel are 90° apart. A tractor working across a steep slope points a little uphill
-of where it goes, because its tyres must slip slightly sideways to hold it against the slope.
+Heading and direction of travel are not necessarily the same. A car pointing north while reversing travels south. A car sliding sideways on ice can move in almost any direction while its nose continues to point elsewhere. Even during ordinary cornering, the tyres develop [slip angles](slip.md#slip-angle-across-the-wheel), so the vehicle's movement need not be exactly aligned with its body.
 
-How does a vehicle know its heading? A GPS receiver can tell the direction of travel from how its
-position changes, but only while the vehicle moves, and that is the direction of travel, not of
-the nose. An electronic compass measures the Earth's magnetic field, which points to the magnetic
-north pole, not quite the same place as the north of a map (the difference depends on where you
-are). A gyroscope measures each turn, as below. Real systems combine them.
+A satellite receiver with a single antenna can determine the direction in which the antenna is moving, called the **course over ground**. This does not tell it which way the vehicle points when stationary, reversing or sliding sideways.
+
+There are several ways of measuring heading:
+
+- An electronic compass measures the Earth's magnetic field. Its reading must be corrected for the difference between magnetic north and true north, and nearby steel or electrical equipment can disturb it.
+- A gyroscope measures changes in orientation. Starting from a known heading, the computer can keep track of subsequent turns, but small measurement errors accumulate over time.
+- A satellite navigation system with two antennas at known positions on the vehicle can determine the direction of the line between them. This allows it to measure heading even while the vehicle is stationary.
+
+Systems can combine these measurements to compensate for their respective weaknesses.
+
+<span class="sources">[VectorNav: dual-antenna GNSS heading](https://www.vectornav.com/solutions/gnss-compassing) · [VectorNav: satellite and inertial navigation](https://www.vectornav.com/resources/inertial-navigation-primer/theory-of-operation/theory-gpsins)</span>
 
 ## Speed
 
-The speedometer shows how fast the vehicle goes, without a sign: driving forward and reversing at
-the same pace both read the same. Other systems need the direction too, so the speed along the
-vehicle can also be given as positive forwards and negative in reverse.
+When a tyre rolls without slipping, each complete revolution moves the vehicle forward by approximately one tyre circumference. If a wheel turns twice as fast, the vehicle is moving twice as fast, provided its effective rolling circumference remains the same.
 
-Most vehicles measure speed from how fast their wheels turn. That goes wrong whenever the wheels
-[slip](slip.md#slip-ratio-along-the-wheel): a spinning wheel turns faster than the vehicle moves,
-and a locked wheel does not turn at all while the vehicle still slides. So a tractor, whose driven
-wheels always slip a little when it pulls, can also measure its true speed over the ground (with a
-radar pointed at the ground, or with GPS). For a tractor pulling in the field, the difference
-between the two gives the driving slip.
+A vehicle can therefore estimate its road speed by measuring wheel rotation. The sensors already used by ABS are particularly useful for this purpose (see [Speed and position measurement](electronics-basics.md#speed-and-position-measurement)). Modern vehicles can compare several wheel speeds rather than relying on a single wheel.
 
-<div class="formula"><math display="block">
-  <mtext>Wheel slip</mtext><mo>=</mo>
-  <mfrac><mrow><mtext>wheel speed</mtext><mo>−</mo><mtext>ground speed</mtext></mrow><mtext>wheel speed</mtext></mfrac>
-</math></div>
+The problem is that a rotating wheel is not necessarily moving over the ground at the speed suggested by its rotation. A spinning wheel can turn rapidly while the vehicle barely moves, and a locked wheel can stop turning while the vehicle continues sliding. A navigation receiver can provide an independent speed measurement, using the satellite signals rather than the wheels.
 
-Example — a tractor moving at 8.5 km/h.
+### Why tractors measure two speeds
 
-<div class="formula"><math display="block">
-  <mfrac><mrow><mrow><mn>10</mn><mtext> km/h</mtext></mrow><mo>−</mo><mrow><mn>8.5</mn><mtext> km/h</mtext></mrow></mrow><mrow><mn>10</mn><mtext> km/h</mtext></mrow></mfrac>
-  <mo>=</mo><mrow><mn>15</mn><mtext>%</mtext></mrow>
-</math></div>
+A tractor pulling a plough needs its tyres to exert a large force on the soil. The driven wheels turn faster than the tractor advances, partly because the soil and tyres deform and partly because the tyres may slide through the soil.
 
-A car's speedometer usually reads a little high, and that is on purpose. In Europe the law says
-it may never show less than the true speed, so makers set it to read slightly over, to stay on
-the safe side as the tyres wear and their size changes.
-<!-- Wikipedia, "Speedometer": UN ECE Regulation 39, "The indicated speed must never be less than the actual speed", and not more than 110 percent of the true speed plus 4 km/h -->
+The operator needs to know how much of that wheel rotation is being lost to slip. The tractor can compare two measurements:
+
+- **Wheel speed** is the speed calculated from the driven wheels' rotation and their effective rolling circumference.
+- **Ground speed** is how fast the tractor is actually advancing. It can be measured independently using satellite navigation or a radar directed at the ground.
+
+If the wheels turn as though the tractor were travelling at 10 km/h but it actually travels at 8.5 km/h, it covers only 85% of the distance it would cover without slip. An agricultural wheel-slip display using this convention reports 15% slip.
+
+This definition uses wheel speed as the reference, rather than ground speed as in the general [slip ratio](slip.md#slip-ratio-along-the-wheel) used elsewhere in the guide. Both compare the same two speeds, but their percentages are not interchangeable.
+
+Ground speed also matters to the implement. A seed drill or fertiliser spreader must adjust the amount it applies to the area actually covered, not the number of times the tractor's wheels have turned. Excessive slip can otherwise cause the machine to apply too much material per metre travelled.
+
+<span class="sources">[John Deere: wheel and ground speed sources](https://displaysimulator.deere.com/onscreen_help/4640/current/en/seedstar/diagnostics_machine_speeds.htm) · [John Deere: effect of speed source on seed population](https://displaysimulator.deere.com/onscreen_help/4640/current/en/seedstar/advanced_settings_information_and_settings_speed.htm)</span>
+
+### Why a speedometer can read high
+
+A road vehicle's speedometer normally displays the magnitude of its speed, not whether it is moving forwards or backwards. The computer can use a signed longitudinal speed separately: positive forwards and negative backwards.
+
+Many road vehicle speedometers intentionally indicate a slightly higher speed than the vehicle's actual speed. UN Regulation No. 39 requires the indicated speed not to be lower than actual speed under its specified approval test conditions, and limits how much higher it may be. Manufacturers therefore allow a margin for differences in tyre rolling circumference and other measurement errors. The rule does not guarantee an accurate reading under every possible condition or after fitting tyres of a different size.
+
+<span class="sources">[UN Regulation No. 39: speedometer and odometer equipment](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A42025X1902)</span>
 
 ## Distance and time
 
-The [odometer](glossary.md#odometer) adds up the distance travelled. A car usually counts the
-turns of a wheel and multiplies them by the distance one turn covers, which is the tyre's
-circumference.
+An [odometer](glossary.md#odometer) records the accumulated distance travelled by a vehicle. A wheel-based odometer counts rotations and adds a predetermined distance for each revolution.
 
-<div class="formula"><math display="block">
-  <mtext>Distance</mtext><mo>=</mo><mtext>wheel turns</mtext><mo>×</mo><mi>π</mi><mo>×</mo>
-  <mtext>tyre diameter</mtext>
-</math></div>
-
-Example — 442 turns of a tyre 72 cm across.
-
-<div class="formula"><math display="block">
-  <mn>442</mn><mo>×</mo><mi>π</mi><mo>×</mo><mrow><mn>0.72</mn><mtext> m</mtext></mrow><mo>≈</mo>
-  <mrow><mn>1,000</mn><mtext> m</mtext></mrow>
-</math></div>
-<!-- sedan_spec.tres wheel_radius 0.36 -->
-
-The odometer only counts turns; it is told once how far each turn goes. So anything that changes
-the tyre's size changes the reading. A bigger tyre covers more road with each turn, so it turns
-fewer times and the odometer reads short, and the speedometer, counting the same turns, reads low.
-A worn tyre is a little smaller than a new one, and a spinning wheel counts turns that moved the
-car nowhere.
+A larger tyre travels farther in one revolution, so it needs fewer revolutions to cover the same road. If the computer still assumes the original, smaller circumference, the odometer underestimates the distance. A smaller or worn tyre has the opposite effect. Wheelspin can also add rotations without adding the corresponding distance. A speedometer calculated from those same rotations and the same calibration would be affected in the same direction.
 
 <div class="widget" data-widget="odometer"></div>
 
 <div class="widget-limits" hidden>
 
-The odometer is set for a tyre 72 cm across, the size of the simulator's `sedan`'s tyres, and
-counts every turn of one wheel. The wheelspin is held steady over the whole 100 m. The simulator's
-own odometer does not count wheel turns (see the Simplification list below).
-<!-- widgets/odometer.js: sedan_spec.tres wheel_radius 0.36 -->
+The widget models an odometer calibrated for a 72 cm diameter tyre and counting rotations of one wheel over 100 m. It assumes a constant rolling circumference and constant wheelspin. Its wheelspin percentage uses road speed as the reference, as in [Slip ratio](slip.md#slip-ratio-along-the-wheel), rather than the agricultural convention above. It does not include the deliberate offset of a real speedometer or comparisons between multiple wheels.
+
+Carlito's vehicle odometer uses body velocity instead of wheel rotations (see [What Carlito simulates](#what-carlito-simulates)).
 
 </div>
 
-The [hour meter](glossary.md#hour-meter) adds up the time the engine has run. Trucks and tractors
-have one because they can work for hours without going far: a tractor driving a pump through its
-[PTO](glossary.md#pto), for example, covers no distance at all, but its engine still wears. Such
-machines are serviced by hours rather than by kilometres.
+Distance is not always a useful measure of how much a vehicle has worked. A tractor powering a stationary pump, for example, may not move at all for several hours. Many working vehicles therefore have an [hour meter](glossary.md#hour-meter) as well as an odometer. See [Engine hours](auxiliary.md#engine-hours) for how operating time is used to schedule maintenance.
 
 ## Acceleration and turning
 
-An [accelerometer](glossary.md#accelerometer) measures [acceleration](mechanical-basics.md#speed-and-acceleration)
-along and across the vehicle. Inside is a tiny mass held by springs. When the vehicle speeds up,
-the case has to push the mass along with it. How far the springs bend gives the acceleration.
+Wheel speeds tell a computer about the rotation of the wheels. They cannot directly tell it whether the vehicle's body is sliding sideways, rolling or rotating unexpectedly. Sensors that respond to the body's motion provide that information.
 
-Example — braking from 100 km/h (about 28 m/s) to a stop in 4 s.
+### Acceleration
 
-<div class="formula"><math display="block">
-  <mtext>Average deceleration</mtext><mo>=</mo>
-  <mfrac><mrow><mn>28</mn><mtext> m/s</mtext></mrow><mrow><mn>4</mn><mtext> s</mtext></mrow></mfrac>
-  <mo>=</mo><mrow><mn>7</mn><mtext> m/s²</mtext></mrow>
-</math></div>
+When a car brakes, the occupants tend to continue moving forwards until the seat belt or another part of the car slows them down. An [accelerometer](glossary.md#accelerometer) uses the same principle on a much smaller scale: a tiny suspended mass moves relative to the sensor housing when the housing accelerates. Electronics measure that movement (see [Accelerometers](electronics-basics.md#accelerometers)).
 
-You might expect an accelerometer standing still to read zero. It does not: an accelerometer
-pointing up reads 1 g on a parked car, because the ground pushes the car (and the tiny mass) up
-against gravity, and that push bends the springs just as speeding up would. In free fall, with
-nothing pushing on it, it reads zero. So an accelerometer cannot tell gravity from acceleration,
-which is why a tilted sensor on a slope reads part of gravity as if the car were speeding up or
-braking.
-<!-- Wikipedia, "Accelerometer": "An accelerometer at rest relative to the Earth's surface will indicate approximately 1 g upwards"; "an accelerometer that is in free fall will measure zero acceleration" -->
+The direction of the measurement matters. A longitudinal sensor measures along the vehicle's length, a lateral sensor measures across it, and a vertical sensor measures upwards and downwards relative to the body.
 
-A gyroscope measures the [yaw rate](glossary.md#yaw): how fast the vehicle turns, seen from above.
-It is usually given in [radians per second](mechanical-basics.md#rotational-speed).
+A vehicle can accelerate sideways even when its speedometer reading is constant. In a bend, its direction of travel is changing, so the tyres must exert a sideways force to turn it. This is the force you feel through the seat when cornering. See [Speed and acceleration](mechanical-basics.md#speed-and-acceleration).
 
-Example — one lap of a roundabout in 20 s.
+<details><summary>Why an accelerometer reads 1 g while standing still</summary>
 
-<div class="formula"><math display="block">
-  <mtext>Average yaw rate</mtext><mo>=</mo>
-  <mfrac><mrow><mn>6.28</mn><mtext> rad</mtext></mrow><mrow><mn>20</mn><mtext> s</mtext></mrow></mfrac>
-  <mo>≈</mo><mrow><mn>0.31</mn><mtext> rad/s</mtext></mrow>
-</math></div>
+An accelerometer does not directly measure the rate at which its velocity changes relative to the Earth. It measures the effect of forces other than gravity on its suspended mass.
 
-[Stability control](driver-aids.md#stability-control) compares the measured yaw rate with how
-fast the steering asks the car to turn.
+When a sensor is sitting on a table, gravity pulls its tiny mass downwards while the suspension holds it up. The resulting deflection produces a reading of about 1 g along its upward measurement axis, even though its position is not changing.
+
+If the whole sensor is dropped, gravity accelerates both the housing and the suspended mass downwards together. Ignoring air resistance, the suspension no longer needs to support the mass, so the accelerometer reads zero.
+
+On a slope, part of the 1 g reading lies along the vehicle's longitudinal axis. It can resemble the reading produced by acceleration or braking on a level road. A computer that needs the actual change in velocity must account for the vehicle's orientation and gravity.
+
+<span class="sources">[VectorNav: attitude and accelerometer measurements](https://www.vectornav.com/resources/inertial-navigation-primer/theory-of-operation/theory-ahrs)</span>
+
+</details>
+
+### Turning
+
+A gyroscope measures the rate at which its housing rotates (see [Yaw-rate sensors](electronics-basics.md#yaw-rate-sensors)). A vehicle can rotate about three axes:
+
+| Rotation | What happens |
+| --- | --- |
+| [Yaw](glossary.md#yaw) | The nose turns left or right, as seen from above. |
+| [Pitch](glossary.md#pitch) | The nose rises or dips, for example under acceleration or braking. |
+| [Roll](glossary.md#roll) | One side of the vehicle rises relative to the other, for example during cornering. |
+
+The yaw rate describes how quickly the vehicle turns, not how far it has already turned. A car can be pointing east and have a yaw rate of zero. A car spinning on ice may have a large yaw rate even if its forward speed is almost zero.
+
+[Electronic stability control](driver-aids.md#stability-control) uses the steering angle and estimated road speed to work out how quickly the vehicle should be turning. It compares that expected behaviour with measurements of yaw rate and lateral acceleration, and can brake individual wheels to correct an unwanted rotation. In this application the computer needs to know how the car is turning, not whether it is heading north or south.
 
 ## Impacts
 
-A crash or a hard landing is a very short, very large acceleration. If the deceleration stays
-constant during the impact, its magnitude is
+A collision can change a vehicle's velocity in a very short time. The shorter the time over which the vehicle stops, the greater the deceleration and the forces needed to stop its occupants.
 
-<div class="formula"><math display="block">
-  <mtext>Deceleration</mtext><mo>=</mo>
-  <mfrac><msup><mtext>impact speed</mtext><mn>2</mn></msup><mrow><mn>2</mn><mo>×</mo><mtext>stopping distance</mtext></mrow></mfrac>
-</math></div>
+For example, a car travelling at 50 km/h that stops over half a metre undergoes a deceleration averaging about 20 g over that distance (assuming constant deceleration). That is far greater than the deceleration experienced during ordinary braking.
 
-Example — a car hits at about 50 km/h (14 m/s) and stops in 0.5 m.
+This is one reason why the structure of a car is designed to deform in a collision. By increasing the distance and time over which the occupants slow down, deformation can reduce the forces acting on them.
 
-<div class="formula"><math display="block">
-  <mfrac><msup><mrow><mo>(</mo><mrow><mn>14</mn><mtext> m/s</mtext></mrow><mo>)</mo></mrow><mn>2</mn></msup><mrow><mn>2</mn><mo>×</mo><mrow><mn>0.5</mn><mtext> m</mtext></mrow></mrow></mfrac>
-  <mo>≈</mo><mrow><mn>200</mn><mtext> m/s²</mtext></mrow>
-</math></div>
+Airbag controllers use acceleration measurements and other sensors to detect and assess collisions. They must distinguish a severe crash from events such as a hard bump in the road. Whether and which airbags deploy depends on the direction, severity and development of the crash and on the design of the restraint system, not simply on exceeding one acceleration threshold.
 
-That is about 20 [g](glossary.md#units), far more than normal braking. Crash sensors watch
-for jolts like this to decide when to fire the airbags.
+<span class="sources">[NHTSA: airbag activation and crash characteristics](https://www.nhtsa.gov/vehicle-safety/air-bags)</span>
 
 ## What Carlito simulates
 
-The parameters the simulator uses for this, and where each is set, are listed in
-[How the simulation works](simulation.md#position-heading-and-distance):
+Carlito already knows the position, orientation and velocity of each vehicle body from the physics simulation. Many of the readings that a real vehicle must estimate using sensors can therefore be calculated directly.
 
-- **Simulation-wide**:
-  - [Map origin](simulation.md#map-origin) (`GPS_ORIGIN_LAT`, `GPS_ORIGIN_LON`)
-  - [Impact threshold](simulation.md#impact-threshold) (`IMPACT_THRESHOLD`)
+| Reading | How Carlito obtains it |
+| --- | --- |
+| Position | Converts the world's horizontal coordinates to latitude and longitude near Paris. |
+| Heading | Calculates the compass direction from the body's forward axis. |
+| Speed and odometer | Uses the component of body velocity along the forward axis. The odometer accumulates its magnitude over time. |
+| Tractor wheel and ground speeds | Calculates wheel speed from mean rear-axle rotation and tyre radius; ground speed is the magnitude of longitudinal body velocity. |
+| Tractor wheel slip | Calculates driving slip from the two speeds, using wheel speed as the reference. |
+| Engine hours | Accumulates time with the key in Ignition. |
+| Acceleration and yaw rate | Calculates acceleration from the change in body velocity; reads rotation rate from the physics simulation. |
+| Impact | Detects large changes in velocity and retains a fading indication of their magnitude. |
 
-<details><summary>Simplification list</summary>
+<details><summary>Model parameters and limitations</summary>
 
-- **A world near Paris.** The world's origin is pinned to a spot in Paris, and metres are turned
-  into degrees from there.
-  <!-- VehicleTelemetry GPS_ORIGIN_LAT 48.8566, GPS_ORIGIN_LON 2.3522 -->
-- **Perfect sensors.** The position and the heading are exact, with no drift, no loss of signal in
-  tunnels or between buildings, and no magnetic north.
-- **No curvature of the Earth.** The map is flat, which is accurate over the size of a level.
-- **An odometer that cannot be fooled.** It adds up the body's own speed along its length, not the
-  turns of a wheel, so tyre size and wheelspin do not change it.
-  <!-- VehicleTelemetry.odo_step: |speed| x delta -->
-- **No gravity in the accelerometers.** They read only the change in motion, so a parked car reads
-  zero, and so does a falling one.
-  <!-- VehicleTelemetry.body_accel: "Kinematic, with no gravity term, so a body at rest and one in free fall both read zero" -->
-- **No memory.** The odometer and the hour meter start from zero at every respawn.
-  <!-- contract engine_hours: "Reseeds to 0 on respawn, like the odometer" -->
-- **A simple impact detector.** Any jolt over about 2.5 g counts. Its size is held, then shrinks
-  by 40 m/s² each second, so even a short jolt stays readable for a moment.
-  <!-- BaseVehicle IMPACT_THRESHOLD 25 m/s², IMPACT_DECAY 40 m/s² per s -->
+- The world is flat, with north along negative Z and east along positive X. Its origin is mapped to latitude 48.8566° and longitude 2.3522°. No satellites, radio signals, receiver errors, magnetic compass or dead reckoning are simulated.
+- The speedometer displays the magnitude of longitudinal body velocity rather than a wheel-based estimate. Sideways motion alone does not contribute to the reading or odometer. There is no deliberate speedometer over-reading. The odometer is unaffected by errors in tyre-size calibration or by wheelspin alone.
+- Tractor wheel slip is limited to 0–100% and reported as zero during braking slip or when wheel speed is zero. The wheel and ground speed signals are unsigned.
+- The reported accelerations are changes in world velocity projected onto the vehicle's axes, not the specific force measured by a physical accelerometer. A stationary vehicle therefore reads zero even on a slope; a freely falling body whose velocity changes under gravity would instead have a downward kinematic acceleration.
+- The odometer and engine hour meter reset when the vehicle respawns.
+- The impact detector uses the magnitude of the change in velocity per unit time, in any direction. A value of at least 25 m/s² (about 2.5 g) triggers an indication. The retained value decays by 40 m/s² per second unless a larger qualifying spike occurs. This is not a model of an airbag deployment algorithm.
+
+See [simulation parameters](simulation.md#position-heading-and-distance).
 
 </details>
 
@@ -247,25 +211,26 @@ The parameters the simulator uses for this, and where each is set, are listed in
 
 | Signal | Direction | Unit | What it shows |
 | --- | --- | --- | --- |
-| `lat`, `lon` | out | deg | The GPS position, around the Paris origin. |
-| `posX`, `posZ` | out | m | The same position in the simulator's own metres. |
-| `heading` | out | deg | Where the nose points: 0 north, 90 east. |
-| `speed` | out | m/s | Speed along the vehicle, negative in reverse. |
-| `kmh` | out | km/h | The speedometer, always positive. |
-| `wheel_speed`, `ground_speed` | out | km/h | The speed from the wheels, and the true speed over the ground (Tractor). |
-| `wheel_slip` | out | % | How far `wheel_speed` runs ahead of `ground_speed`, as a share of `wheel_speed` (Tractor). |
-| `odo` | out | km | Distance since the last spawn. |
-| `engine_hours` | out | h | Engine running time (Truck and tractor). |
-| `accLong`, `accLat` | out | m/s² | Acceleration along and across the vehicle. |
-| `yaw` | out | rad/s | How fast the vehicle turns. |
-| `impact` | out | m/s² | The size of the last jolt over 2.5 g, fading away. |
-| `ground` | out | flag | Every wheel touching the ground. |
-<!-- contract/carlito_contract.json: lat, lon, posX, posZ, heading, speed, kmh, wheel_speed, ground_speed, wheel_slip, odo, engine_hours, accLong, accLat, yaw, impact, ground; WheelDrive.fill_slip clears ground if any wheel is off the road -->
+| `lat`, `lon` | out | deg | Latitude and longitude around the Paris origin. |
+| `posX`, `posZ` | out | m | Position in the simulator's horizontal coordinates. |
+| `heading` | out | deg | Direction the nose points: 0 north, 90 east. |
+| `speed` | out | m/s | Signed longitudinal body speed, negative when moving backwards. |
+| `kmh` | out | km/h | Magnitude of longitudinal speed, for the speedometer. |
+| `wheel_speed`, `ground_speed` | out | km/h | Rear-wheel-based speed and longitudinal ground speed (tractor). |
+| `wheel_slip` | out | % | Driving slip relative to wheel speed (tractor). |
+| `odo` | out | km | Accumulated longitudinal distance since the last spawn. |
+| `engine_hours` | out | h | Time with the key in Ignition (truck and tractor). |
+| `accLong`, `accLat` | out | m/s² | Kinematic acceleration along and across the vehicle. |
+| `yaw` | out | rad/s | Rotation rate about the body's up axis. |
+| `impact` | out | m/s² | Retained magnitude of an acceleration spike, fading with time. |
+| `ground` | out | flag | Whether all wheels are in contact with the ground. |
 
 ## Related
 
-- [Glossary](glossary.md): every term on this page.
-- [Slip and the grip curve](slip.md): why a wheel's turning is not the vehicle's speed.
-- [ABS, traction and stability control](driver-aids.md): the systems that use the wheel speeds and
-  the yaw rate.
-- [Electrical supply and instruments](auxiliary.md): battery voltage, warning lamps and engine hours.
+- [Electrical and electronic engineering basics](electronics-basics.md): how rotation and motion sensors work.
+- [Mechanical engineering basics](mechanical-basics.md): velocity, acceleration and forces.
+- [Slip and the grip curve](slip.md): the difference between wheel rotation and movement over the ground.
+- [ABS, traction and stability control](driver-aids.md): how vehicle computers use motion measurements.
+- [Implements and the PTO](implements.md): controlling work performed by agricultural machinery.
+- [Electrical supply and instruments](auxiliary.md): instrument readings, warning lamps and engine hours.
+- [Glossary](glossary.md).
