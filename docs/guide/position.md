@@ -39,7 +39,11 @@ The satellites carry atomic clocks. A car's receiver uses a much cheaper quartz 
 
 Light travels about 300 metres in one microsecond (one millionth of a second). Since the receiver uses the same clock for all satellites, a clock error affects every distance measurement by the same amount. For example, if its clock is one microsecond ahead, every satellite appears 300 metres farther away than it really is. These apparent distances are called **pseudoranges** (in navigation and radar, *range* refers to the distance between a sensor and an object).
 
-Now consider trilateration with an imperfect clock, returning to two dimensions. If the clock is correct, the three distance circles meet at the receiver. If the clock is wrong, the circles may still cross in pairs, but not at a common point. Ignoring the clock error and finding the position that best fits all three distances can give an incorrect position. Suppose the computer guesses that the clock is ahead by a certain amount. It subtracts the corresponding distance from all three radii. If the circles still disagree, the guess is wrong. When the correct amount has been subtracted, the three circles meet and reveal both the receiver's position and its clock error.
+What happens if a GPS receiver uses only three satellites and ignores its clock error? It may calculate a position that agrees with all three measured distances, even though that position is incorrect.
+
+For simplicity, we will use two satellites in two dimensions (equivalent to our problem with three satellites in three dimensions). As before, we can rule out one of the two intersections using an approximate knowledge of where the receiver is.
+
+Adding another satellite exposes the error: its measured distance does not agree with the calculated position. The receiver can try subtracting the same distance from all three measurements until the circles meet at a common point. This reveals both the receiver's position and its clock error.
 
 <div class="widget" data-widget="gps-clock"></div>
 
