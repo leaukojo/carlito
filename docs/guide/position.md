@@ -1,4 +1,3 @@
-[AI-GENERATED CONTENT AWAITING HUMAN REVIEW]
 
 # Position, heading and distance
 
