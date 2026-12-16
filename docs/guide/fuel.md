@@ -504,67 +504,66 @@ A conventional hybrid does not need to be plugged in. All its energy ultimately 
 
 ### Idling and driving
 
-The engine needs fuel even when the car is stationary. Its pistons, bearings and pumps must keep moving, and a petrol engine must draw air past its partly closed throttle. Combustion releases much more energy than is needed for that mechanical work; much of the energy leaves as heat. The fuel does not all go into overcoming friction.
+Although an idling engine produces no power to move the vehicle, it still consumes fuel (see [Idling](engine.md#idling)).
 
-Consider a car which burns 0.8 L/h at idle and uses 6 L/100 km at a steady 100 km/h:
+A typical petrol car might consume around 0.8 litres per hour at idle, compared with 6 litres per hour when travelling at 100 km/h.
 
-| Situation | Fuel per hour | Fuel in 10 minutes |
-| --- | ---: | ---: |
-| Idling | 0.8 L | 0.13 L |
-| Driving at 100 km/h | 6 L | 1 L |
+At that rate, leaving the engine idling for an hour consumes as much fuel as driving approximately 13 km. This is one reason why automatic stop-start systems are particularly beneficial in congested traffic.
 
-This example is illustrative, not a measurement of a particular car. Idling requires much less fuel per hour, but it gets the car nowhere. Engine size, temperature and accessories such as air conditioning affect both figures. The US Department of Energy gives approximately 0.95–1.9 L/h as a broad idling estimate; small warm engines with little accessory load can use less.
+Fuel consumption at idle varies with engine size, temperature and the use of equipment such as air conditioning.
 
 <span class="sources">[US Department of Energy: driving more efficiently](https://www.fueleconomy.gov/feg/driveHabits.jsp)</span>
 
-### Slowing down without burning fuel
+<details id="waiting-at-a-red-light"><summary>Waiting at a red light</summary>
 
-**A moving car can keep its engine turning without burning any fuel.**
+A conventional automatic car may consume slightly more fuel when stationary in D than in N. This is because the engine must overcome the resistance of the oil circulating inside the [torque converter](coupling.md#the-torque-converter).
 
-When you release the accelerator in gear, the direction of power transmission can reverse. Instead of the engine turning the wheels, the moving wheels turn the engine through the gearbox. In many modern injection engines, the computer stops injecting fuel entirely while the wheels keep the engine sufficiently above idle speed. This is called **deceleration fuel cut-off**.
+In a manual car, disconnecting the engine by pressing the clutch or selecting neutral removes the transmission load. Some modern automatic transmissions also disconnect the drive internally when stationary.
 
-Shift to neutral, and the connection to the wheels is lost. The engine must now burn fuel to keep itself turning at idle. This is why shifting to neutral on a descent where you need to slow down can actually increase fuel consumption, as well as removing [engine braking](engine.md#engine-braking).
-
-Fuel injection resumes before the engine falls to idle; cold engines and other operating conditions can also prevent fuel cut-off. Coasting in gear slows the car more quickly than coasting with the engine disconnected. If you need to maintain momentum rather than slow down, the overall fuel use depends on the whole journey, not just whether the instantaneous reading is zero. Some automatic cars manage a separate sailing mode themselves. Do not select neutral to coast downhill: keeping the vehicle under control comes first.
-
-<span class="sources">[Mitsubishi service information on deceleration fuel shut-off](https://mitsubishitechinfo.com/data/DG/2022/02/HTML/N502040A10002600USA.htm) · [Highway Code, rule 122 on coasting](https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158)</span>
-
-### Waiting at a red light
-
-When the vehicle is stationary, its wheels can no longer keep the engine turning. Fuel cut-off during a descent and fuel use while waiting at a light are therefore two different situations.
-
-- **Manual:** for an ordinary wait, select neutral, release the clutch pedal and hold the car with the brake. Leaving a gear selected with the clutch fully pressed also disconnects the engine, but keeps the clutch release mechanism loaded. For a very brief stop, remaining ready to move off can be appropriate.
-- **Conventional automatic:** in D, a [torque converter](coupling.md#the-torque-converter) may still transmit a small torque to the stationary wheels. The brakes prevent movement, but the engine has to keep circulating oil in the converter. N usually removes some of that load. For a normal short stop, leaving the selector in D and holding the brake is the intended operation of many automatics. Repeatedly selecting N is not necessary. For a longer wait, follow the vehicle's handbook and secure the vehicle.
-- **Stop-start systems:** many cars switch the engine off automatically at a stop and restart when the driver is ready to move. Depending on the design, selecting N or releasing the brake changes this behaviour. Some dual-clutch and automatic transmissions also disconnect the drive internally while stopped.
-
-See [Holding still](holding.md#temporary-stops) for the ways the brakes keep the vehicle stationary.
+Vehicles equipped with automatic stop-start systems can eliminate fuel consumption altogether while waiting, by temporarily switching off the engine.
 
 <span class="sources">[Toyota: stopping and parking](https://www.toyota.com/content/dam/toyotaowners/digital-owners-manual-v2/en/om0e310u/chapter/ch04se010401.html) · [Toyota: stop-start operation](https://www.toyota.com/content/dam/toyotaowners/digital-owners-manual-v2/en/om35c07u/chapter/ch04se050412.html)</span>
 
+</details>
+
+### Slowing down without burning fuel
+
+Many modern engines stop injecting fuel entirely when the moving wheels keep the engine turning above idle speed. This is called **deceleration fuel cut-off (DFCO)**.
+
+This explains why a car's instantaneous fuel consumption display may show zero when descending a hill in gear, even though the engine is still turning.
+
+See [Engine braking](engine.md#engine-braking) for an explanation of how this works and how it differs from coasting in neutral.
+
+<span class="sources">[Mitsubishi service information on deceleration fuel shut-off](https://mitsubishitechinfo.com/data/DG/2022/02/HTML/N502040A10002600USA.htm)</span>
+
 ### Litres per hour and litres per 100 km
 
-Fuel consumption can be displayed in two ways:
+Fuel consumption is commonly expressed in two different ways:
 
-- **L/h** measures how quickly fuel is leaving the tank right now. It works at any speed, including when the vehicle is stopped. It is particularly useful on tractors, which may spend hours operating machinery without travelling far.
-- **L/100 km** measures how much fuel is used to cover a given distance. It is useful for comparing road journeys.
+- **L/h:** the amount of fuel consumed per hour. Particularly useful for agricultural and industrial vehicles, which may perform substantial work without travelling far.
+- **L/100 km:** the amount of fuel consumed to travel a given distance. Particularly useful for road vehicles.
 
-At 10 km/h, it takes ten hours to cover 100 km. At 50 km/h, it takes only two. Even if the faster car uses more fuel each hour, it may use less fuel to finish the trip. At zero speed, litres per 100 km has no finite meaning.
+A vehicle can consume more fuel per hour while consuming less fuel per kilometre.
 
-The graph below shows the modelled hourly fuel consumption of Carlito's saloon on level ground, at a steady speed in the gear selected by the existing fuel widget. Its idle point is shown separately: the engine idles in neutral.
+For example:
+
+| Speed | Fuel consumption per hour | Fuel consumption per 100 km |
+|---|---:|---:|
+| 20 km/h | 2 L/h | 10 L/100 km |
+| 80 km/h | 4 L/h | 5 L/100 km |
+| 140 km/h | 14 L/h | 10 L/100 km |
+
+*Illustrative figures.*
+
+At very low speeds, the engine must run for a long time to cover a given distance. At high speeds, overcoming [air resistance](resistance.md#air-drag) requires considerably more power.
 
 ![Fuel consumption in litres per hour versus steady road speed on level ground in the Carlito saloon model. The line rises from low road speeds to about 5.7 L/h at 100 km/h and rises faster at higher speeds. A separate dot at zero indicates neutral idle.](img/fuel-rate-speed.svg)
 
-At low speeds, the engine's own losses continue for the entire journey, and low gears can keep the engine spinning relatively fast. At high speeds, the car needs much more power to push air out of its way: doubling the speed roughly quadruples the air resistance and requires about eight times the aerodynamic power. See [Air and rolling resistance](resistance.md).
+There is therefore usually an intermediate speed at which a vehicle consumes the least fuel per kilometre. This speed depends on the vehicle's aerodynamic properties, transmission ratios and engine efficiency.
 
-These effects explain why the curve in litres per 100 km has a minimum even though the car generally burns more fuel each hour as it goes faster. Real engines also change their efficiency with RPM and load, and transmission ratios differ, so there is no single most economical speed for every car.
+<span id="gears-hills-and-loads"></span>
 
-### Gears, hills and loads
-
-At a given road speed, a higher gear lets the engine turn more slowly while supplying the same power to the wheels. This can reduce engine friction and pumping losses. A gear can also be too high: the engine may shake or be unable to supply the torque required, and a lower gear is then necessary.
-
-A climb adds the work of lifting the vehicle. A heavier vehicle takes more energy to climb or accelerate and usually has more rolling resistance, but extra mass by itself does not increase aerodynamic drag. A headwind or roof box changes the work needed to push through the air. Going downhill, gravity supplies some of the required power and can eventually drive the engine instead.
-
-Try changing the speed, slope and gear below. Compare the hourly fuel rate in the readout with the fuel per 100 km on the graph. At 0 km/h, note how the engine still uses fuel.
+Road gradient, vehicle mass and the selected gear also influence fuel consumption by changing the engine's operating speed and [load](engine.md#engine-load).
 
 <div class="widget" data-widget="fuel-burn"></div>
 
