@@ -67,6 +67,16 @@ With three satellites and an unknown clock error, there is no unique position. A
 
 Instead of using a fourth satellite, the receiver can assume a known altitude, for example from its last reliable position. This limits the possible positions to where the curve intersects the surface at that altitude. The receiver can then calculate its latitude, longitude and clock error. This is called a **2D fix**. If the assumed altitude is wrong, the calculated latitude and longitude will also be affected.
 
+| Satellites | Receiver clock | Altitude | Possible positions |
+|---|---|---|---|
+| 2 | Known | Unknown | A circle |
+| 2 | Known | Known | Generally two points |
+| 3 | Unknown | Unknown | A curve in space |
+| 3 | Unknown | Known | One or more isolated points (2D fix) |
+| 4 | Unknown | Unknown | Normally one point (3D fix) |
+
+Knowing the altitude does not necessarily leave a single possible position. If several candidates remain, the receiver can use its last known position to resolve the ambiguity.
+
 With only one or two satellites, the receiver needs additional information to estimate its position, which may come from other sensors.
 
 If the receiver already knows its position, even one satellite is enough to correct its clock. The receiver knows how far away the satellite is and can therefore calculate the expected signal travel time. This is called a **time-only fix**. In vehicles, GPS time can be used to set the dashboard clock, synchronise electronic systems and ensure that measurements from different sensors correspond to the same instant.
@@ -80,6 +90,10 @@ GPS is one of several **global navigation satellite systems (GNSS)**. Galileo, G
 ### Satellite geometry and positioning accuracy
 
 The number of visible satellites is not the only thing that matters. If they are all in the same part of the sky, moving the receiver sideways may change their measured distances very little. A small error in those distances can therefore produce a large error in the calculated position. Satellites spread across the sky provide measurements from different directions, making it easier to locate the receiver accurately.
+
+![Two-dimensional example with the same distance uncertainty for both satellites. When the satellites are widely separated, their distance bands intersect in a small region. When they are close together, the region is much wider.](img/satellite-geometry.svg)
+
+*Each shaded band represents the uncertainty in one satellite distance, assuming a known receiver clock. The overlapping region contains the possible receiver positions.*
 
 This effect is called **dilution of precision (DOP)**. Horizontal dilution of precision (HDOP) describes how the satellite geometry affects the accuracy of the horizontal position. A lower HDOP is generally better; it is a dimensionless factor, not a distance error in metres.
 
