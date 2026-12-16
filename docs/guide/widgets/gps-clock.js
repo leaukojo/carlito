@@ -102,8 +102,8 @@
       function visible(node,on){node.setAttribute('visibility',on?'visible':'hidden');}
       q.r.forEach(function(radius,i){
         rings[i].setAttribute('r',radius);
-        // Keep the error tab uncluttered; the correction tab shows the distance geometry.
-        visible(rings[i],!showingError);
+        // Both tabs show the distance geometry; only the error tab reveals both positions.
+        visible(rings[i],true);
         visible(guides[i],false);
       });
       point.setAttribute('cx',q.p[0]);point.setAttribute('cy',q.p[1]);
