@@ -376,6 +376,8 @@ automatic gearboxes often combine several planetary sets instead.
 
 <div class="widget" data-widget="planetary-drive"></div>
 
+![Two cross-sections of the same planetary gearbox. In low gear, the carrier shaft connects to the output drum through its clutch. In reverse, the ring drives a hollow sleeve surrounding the carrier shaft, and its own clutch connects that sleeve to the same output drum.](img/planetary-output-clutches.svg "One possible arrangement of the output clutches, shown in longitudinal section above the shaft centreline. The two shafts can turn independently because the ring sleeve is hollow.")
+
 The buttons switch instantly, but a real gearbox transfers the load gradually. Two
 clutches can briefly share the load while one slips. For a shift from **Low gear** to
 **Direct drive** in this example, the sun clutch stays closed. Oil pressure eases off
