@@ -213,8 +213,6 @@ Typical values are not guaranteed minimums, and requirements vary by vehicle and
 
 <details><summary>Which vehicles need high-octane petrol?</summary>
 
-High-octane petrol is mainly required by engines designed to produce considerable power for their size or to operate with high compression ratios.
-
 | Vehicle type | Typical octane requirements |
 |---|---|
 | Ordinary passenger cars | Generally designed for regular petrol. |
@@ -264,8 +262,6 @@ This is why some manufacturers recommend 98 but also permit 95, while others req
 Knock control is partly reactive: the engine may need to detect the onset of knock before it knows how much to adjust its ignition timing. However, modern sensors can detect very mild knock long before the driver hears anything. Occasional mild events are generally tolerated by engines designed to operate near the knock limit. Strong or sustained knock can damage the engine.
 
 Furthermore, the ECU can remember previous ignition timing corrections at different engine speeds and loads. When the engine returns to those conditions, it can apply the correction before knock occurs again. It does not need to rediscover the knock limit every time the driver accelerates. This is called **adaptive knock control**.
-
-If the manufacturer permits 95, the engine is designed to accommodate it. If 98 is required, the computer may not have enough adjustment range to protect the engine on 95.
 
 <span class="sources">[SAE: adaptive knock control](https://saemobilus.sae.org/papers/a-table-update-method-adaptive-knock-control-2006-01-0607)</span>
 
@@ -380,7 +376,7 @@ Hydrogen can either be burned in a specially designed engine or used in a **fuel
 
 Rather than adapting vehicles to different fuels, another approach is to manufacture fuels that behave like conventional petrol or diesel.
 
-For example, hydrogen and captured carbon dioxide can be combined to produce hydrocarbons similar to those found in petroleum fuels. These are sometimes called **e-fuels**.
+For example, hydrogen and captured carbon dioxide can be combined to produce hydrocarbons similar to those found in petroleum fuels. When the hydrogen is produced by using electricity to split water, the resulting fuels are called **e-fuels (electrofuels)**.
 
 They can be formulated for existing engines and distributed using existing fuel infrastructure. However, their production requires considerable energy and is expensive. Burning them still releases CO₂, so their environmental benefits depend on how they are produced.
 
@@ -515,7 +511,7 @@ Hybrid vehicles take this principle further, as explained below.
 
 ### Slowing down without burning fuel
 
-Many modern engines stop injecting fuel entirely when the moving wheels keep the engine turning above idle speed. This is called **deceleration fuel cut-off (DFCO)**.
+When the driver releases the accelerator while driving in gear, many modern engines stop injecting fuel entirely, provided the moving wheels keep the engine turning sufficiently fast. This is called **deceleration fuel cut-off (DFCO)**. Fuel injection resumes as the engine approaches idle speed or when the driver requests power again.
 
 This explains why a car's instantaneous fuel consumption display may show zero when descending a hill in gear, even though the engine is still turning.
 
@@ -585,6 +581,8 @@ For example, consider a car travelling 100 km on a level road:
 | 20 km/h | 2 L | 5 h | 10 L |
 | 80 km/h | 4 L | 1 h 15 min | **5 L — lowest consumption** |
 | 140 km/h | 14 L | 43 min | 10 L |
+
+*Illustrative fuel consumption figures. The most economical speed varies between vehicles.*
 
 <span id="gears-hills-and-loads"></span>
 

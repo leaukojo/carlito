@@ -24,7 +24,7 @@
   var PEAK_T = 185, FRIC_IDLE = 0.07, FRIC_RED = 0.25;
   var ETA = 0.41, LHV = 41.05e6, DENSITY = 0.757;
   var AUTO_MIN_RPM = 1200; // the gear the widget picks: the highest that keeps the engine above this
-  var X0 = 52, X1 = 404, Y0 = 168, Y1 = 18, VMIN = 10, VMAX = 150;
+  var X0 = 52, X1 = 404, Y0 = 168, Y1 = 18, VMIN = 0, VMAX = 150;
 
   function torqueAt(rpm) {
     if (rpm <= CURVE[0][0]) return CURVE[0][1];
@@ -105,11 +105,17 @@
   }
   function operatingPoint(kmh, slope, mode, wind) {
     var gear = selectedGear(kmh, slope, mode, wind);
-    return kmh > 0 && gear < 0 ? { ok: false, why: 'weak' } : solve(kmh, slope, gear, wind);
+    if (kmh > 0 && gear < 0) {
+      // At crawling speeds even first gear may require clutch slip.
+      var first = solve(kmh, slope, 0, wind);
+      return { ok: false, why: first.why === 'low' ? 'crawl' : 'weak' };
+    }
+    return solve(kmh, slope, gear, wind);
   }
   function curvePoints(slope, mode, wind) {
     var pts = [], top = 0;
-    for (var k = VMIN; k <= VMAX; k++) {
+    // L/100 km is undefined at standstill, so start at the first positive speed.
+    for (var k = VMIN + 1; k <= VMAX; k++) {
       var s = operatingPoint(k, slope, mode, wind);
       pts.push(s.ok ? s : null);
       if (s.ok) top = Math.max(top, s.l100);
@@ -160,7 +166,7 @@
     var grid = el('g', {}, svg);
     el('path', { d: 'M' + X0 + ',' + (Y1 - 6) + ' L' + X0 + ',' + Y0 + ' L' + (X1 + 4) + ',' + Y0,
       fill: 'none', stroke: 'var(--fig-ink)', 'stroke-width': 1.5 }, svg);
-    [10, 50, 100, 150].forEach(function (k) {
+    [0, 50, 100, 150].forEach(function (k) {
       text(svg, px(k), Y0 + 16, String(k), { 'text-anchor': k === 150 ? 'end' : 'middle' });
     });
     text(svg, (X0 + X1) / 2, Y0 + 32, 'Road speed (km/h)', { 'text-anchor': 'middle', fill: 'var(--fig-ink)', 'font-weight': 600 });
@@ -237,11 +243,12 @@
         });
       } else if (best.best) { bestDot(best.best); }
       bestReadout.innerHTML = optimumText(best, mode);
-      var onPlot = s.ok && kmh >= VMIN;
+      var onPlot = s.ok && s.l100 !== null && kmh > VMIN;
       marker.style.display = onPlot ? '' : 'none';
       if (onPlot) { marker.setAttribute('cx', px(kmh)); marker.setAttribute('cy', py(s.l100)); }
       if (!s.ok) {
-        readout.textContent = s.why === 'low' ? 'This gear would put the engine below idle speed.'
+        readout.textContent = s.why === 'crawl' ? 'Too slow to drive with the clutch fully engaged.'
+          : s.why === 'low' ? 'This gear would put the engine below idle speed.'
           : s.why === 'high' ? 'This gear would put the engine above its maximum RPM.'
           : 'Not enough engine torque to maintain this speed and slope in the selected gear.';
         return;
