@@ -88,11 +88,19 @@ Heat can also enter the cooling system from equipment other than the engine. A t
 
 <details><summary>How air flows through the engine compartment</summary>
 
-As a vehicle moves forward, some of the oncoming air enters the grille, while much of it passes around the vehicle. Air entering the grille must pass through heat exchangers before finding its way out of the engine compartment, typically underneath the vehicle.
+The grille at the front of a car allows outside air to enter the engine compartment. Behind it, several components may need this airflow:
 
-![Simplified airflow through and around a front-engine car. Some air enters the grille, passes through the condenser, radiator and fan, then leaves underneath the engine compartment.](img/engine-compartment-airflow.svg)
+- The **radiator**, which removes heat from the engine coolant.
+- The [**condenser**](#air-conditioning), which releases heat collected from the cabin by the air-conditioning system.
+- The [**intercooler**](engine.md#other-parts-in-and-around-the-engine), found on many turbocharged engines, which cools the compressed air before it enters the engine.
 
-These components resist airflow. Much like blowing through a tightly woven fabric, moving air through them requires a pressure difference. The cooling fan increases this pressure difference, allowing more air to pass through the radiator even when the vehicle is travelling quickly.
+These components are all *heat exchangers*: they transfer heat from one fluid to another without mixing them. They are often mounted one behind another, so the same outside air passes through several of them. The exact arrangement varies between vehicles.
+
+![Simplified example of a car with three heat exchangers mounted behind the grille. Some oncoming air passes around the car; some passes through the heat exchangers and fan before leaving underneath the engine compartment.](img/engine-compartment-airflow.svg)
+
+Each contains numerous narrow air passages. Although these passages provide a large surface area for heat transfer, they also make it harder for air to pass through. Much of the oncoming air therefore takes an easier path around the vehicle.
+
+The cooling fan draws additional air through the heat exchangers. This is why it can improve cooling even when the vehicle is travelling at motorway speeds.
 
 </details>
 
