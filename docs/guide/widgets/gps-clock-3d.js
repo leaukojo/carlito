@@ -2,24 +2,30 @@
 (function install(document,window){
   'use strict';
   var NS='http://www.w3.org/2000/svg';
-  // Symmetric satellite geometry, with a fourth centre outside the plane.
-  // The permitted offsets keep both three-sphere intersections real.
-  var sats=[[-1.1,0,0],[1.1,0,0],[0,1.3,0],[0,-1.25,1.6]];
-  var receiver=[0,.35,1.05],bias=1.2,metresPerUnit=1200,c=300;
+  // Unequal ranges and an asymmetric triangle of satellite centres.
+  // The first three lie in z=0; the fourth is outside that plane.
+  var sats=[[-1.4,-.25,0],[.65,.2,0],[-.35,1.65,0],[0,-1.25,1.6]];
+  var receiver=[.55,.25,.85],bias=1.2,metresPerUnit=1200,c=300;
   var colors=['var(--fig-blue)','var(--fig-orange)','var(--fig-green)','var(--fig-muted)'];
   function add(a,b){return a.map(function(x,i){return x+b[i];});}
   function sub(a,b){return a.map(function(x,i){return x-b[i];});}
   function mul(a,k){return a.map(function(x){return x*k;});}
   function dist(a,b){return Math.hypot.apply(null,sub(a,b));}
+  function dot(a,b){return a.reduce(function(sum,x,i){return sum+x*b[i];},0);}
   // A schematic Earth tangent to the receiver. The centre is chosen so all
   // four satellites are above the receiver's local horizon.
-  var earthRadius=.9, earthCentre=add(receiver,mul([0,.4,Math.sqrt(.84)],earthRadius));
+  var earthRadius=.9, earthCentre=add(receiver,mul([.75,.6,Math.sqrt(1-.75*.75-.6*.6)],earthRadius));
   var trueR=sats.map(function(s){return dist(s,receiver);});
   function solve(offset){
     var r=trueR.map(function(x){return x+offset*c/metresPerUnit;});
-    var x=(r[0]*r[0]-r[1]*r[1])/(4*1.1);
-    var y=(r[0]*r[0]-r[2]*r[2]-2*1.1*x-1.1*1.1+1.3*1.3)/(2*1.3);
-    var z=Math.sqrt(r[0]*r[0]-(x+1.1)*(x+1.1)-y*y);
+    // Subtract the first squared range equation from the other two.
+    // This gives a 2x2 linear system for x and y without assuming symmetry.
+    var a=sub(sats[1],sats[0]),b=sub(sats[2],sats[0]);
+    var d1=(r[0]*r[0]-r[1]*r[1]+dot(sats[1],sats[1])-dot(sats[0],sats[0]))/2;
+    var d2=(r[0]*r[0]-r[2]*r[2]+dot(sats[2],sats[2])-dot(sats[0],sats[0]))/2;
+    var det=a[0]*b[1]-a[1]*b[0];
+    var x=(d1*b[1]-a[1]*d2)/det,y=(a[0]*d2-d1*b[0])/det;
+    var z=Math.sqrt(r[0]*r[0]-(x-sats[0][0])*(x-sats[0][0])-(y-sats[0][1])*(y-sats[0][1]));
     // Prior approximate position knowledge excludes the negative-z intersection.
     var p=[x,y,z];
     return {r:r,p:p,error:dist(p,receiver)*metresPerUnit,mismatch:Math.abs(dist(p,sats[3])-r[3])*metresPerUnit};
@@ -46,7 +52,7 @@
   }
   function make(root){
     root.innerHTML='';
-    var mode=0,values=[1.2,0],yaw=-60,pitch=20,drag=null,scale=53;
+    var mode=0,values=[1.2,0],yaw=15,pitch=55,drag=null,scale=60;
     var prefix='gps3-'+Math.random().toString(36).slice(2,9);
     var style=document.createElement('style');
     style.textContent='.widget[data-widget="gps-clock-3d"] .gps3-tabs{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center;margin-bottom:.5rem}.widget[data-widget="gps-clock-3d"] .gps3-tabs button{font:inherit;color:var(--muted);background:var(--bg);border:1px solid var(--rule);border-radius:5px;padding:.35rem .6rem;cursor:pointer}.widget[data-widget="gps-clock-3d"] .gps3-tabs button[aria-selected="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:650}.widget[data-widget="gps-clock-3d"] .gps3-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.widget[data-widget="gps-clock-3d"] svg{cursor:grab}.widget[data-widget="gps-clock-3d"] svg:active{cursor:grabbing}.widget[data-widget="gps-clock-3d"] .gps3-key{display:flex;justify-content:center;flex-wrap:wrap;gap:.3rem 1rem;font-size:.85rem;color:var(--muted)}.widget[data-widget="gps-clock-3d"] .gps3-key span{display:inline-flex;gap:.35rem;align-items:center}.widget[data-widget="gps-clock-3d"] .gps3-key i{display:inline-block;width:1.5rem;border-top:2px solid var(--ink)}.widget[data-widget="gps-clock-3d"] .gps3-key i.dashed{border-top-style:dashed}.widget[data-widget="gps-clock-3d"] .gps3-key i.error{border-color:var(--fig-red);border-top-style:dashed}';
