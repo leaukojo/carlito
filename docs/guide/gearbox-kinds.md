@@ -368,6 +368,11 @@ pin and travel around the sun when the carrier turns.
 - **Reverse.** A brake holds the carrier, so the planets spin on fixed pins. The sun drives the
   ring in the opposite direction.
 
+In low gear, reduction and direct drive, the carrier drives the output shaft. In reverse,
+the carrier is held still, so the output must be taken from the ring instead. To obtain all
+the ratios shown below from a single planetary set, clutches must connect different members
+to the input and output shafts. The connection diagram shows these alternative paths. Real
+automatic gearboxes often combine several planetary sets instead.
 
 <div class="widget" data-widget="planetary-drive"></div>
 
@@ -403,9 +408,9 @@ Three turns of the sun drive the ring one turn backwards.
   <mfrac><mn>90</mn><mn>30</mn></mfrac><mo>=</mo><mo>−</mo><mn>3</mn>
 </math></div>
 
-**Reverse (−1:3).** The brake still holds the carrier. Closing the ring clutch instead
-swaps the input and output, so the ratio flips. One turn of the ring drives the sun
-three turns backwards.
+**Reverse (−1:3).** The brake still holds the carrier. Connecting the ring to the input
+shaft and the sun to the output shaft swaps their roles, so the ratio flips. One turn of
+the ring drives the sun three turns backwards.
 
 <div class="formula"><math display="block">
   <mtext>Reverse ratio</mtext><mo>=</mo><mo>−</mo>
