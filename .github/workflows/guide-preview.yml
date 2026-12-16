@@ -1,11 +1,6 @@
 # Temporary documentation-only preview. Remove before the final squash PR.
 name: Guide preview
 on:
-  push:
-    branches: [docs/guide-rework]
-    paths:
-      - 'docs/guide/**'
-      - '.github/workflows/guide-preview.yml'
   workflow_dispatch:
 
 permissions:
