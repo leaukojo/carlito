@@ -32,9 +32,10 @@
     label(svg,315,278,'1 km east');
     var eastLine=el('line',{x1:CX,y1:CY,x2:CX,y2:CY,stroke:'var(--fig-blue)','stroke-width':2.5,'stroke-dasharray':'5 3'},svg);
     var northLine=el('line',{x1:CX,y1:CY,x2:CX,y2:CY,stroke:'var(--fig-orange)','stroke-width':2.5,'stroke-dasharray':'5 3'},svg);
-    el('circle',{cx:CX,cy:CY,r:4,fill:'var(--fig-muted)'},svg);
-    label(svg,CX-8,CY+17,'Paris origin',{'text-anchor':'end','paint-order':'stroke',stroke:'var(--fig-fill)','stroke-width':3});
+    el('circle',{cx:CX,cy:CY,r:8,fill:'none',stroke:'var(--fig-muted)','stroke-width':1.7},svg);
+
     var point=el('circle',{cx:CX,cy:CY,r:6,fill:'var(--fig-ink)',stroke:'var(--fig-fill)','stroke-width':1.5},svg);
+    var legend=document.createElement('div');legend.style.cssText='text-align:center;font-size:.85rem;color:var(--muted);margin:.2rem 0';legend.textContent='○ Paris origin    ● Vehicle';root.appendChild(legend);
     var controls=document.createElement('div');controls.className='w-controls';
     var id='latlon-'+Math.random().toString(36).slice(2,9);
     controls.innerHTML='<label for="'+id+'-x">East / west</label><input id="'+id+'-x" type="range" min="-1000" max="1000" step="50" value="500"><output for="'+id+'-x"></output>'+

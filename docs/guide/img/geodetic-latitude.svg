@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 345" width="650" height="345" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 345" width="720" height="345" role="img" aria-labelledby="title desc">
 <title id="title">Geodetic and geocentric latitude</title>
 <desc id="desc">A flattened Earth cross-section with two lines to the same point. The blue line starts at the centre. The orange line is perpendicular to the ellipsoid and crosses the equatorial plane farther east. The two angles are measured from the equatorial plane. Flattening is exaggerated.</desc>
 <style>
@@ -20,11 +20,10 @@ text{font:15px system-ui,sans-serif;fill:var(--ink)}.small{font-size:13px;fill:v
 <circle cx="245" cy="188" r="4.2" class="point"/>
 <circle cx="310.20" cy="188" r="3.1" fill="var(--orange)"/>
 <circle cx="365.21" cy="106.68" r="4.5" class="point"/>
-<path class="leader" d="M245.00 195.00V232H206"/>
-<text x="201" y="237" text-anchor="end" class="small">Earth’s centre</text>
-<path class="leader" d="M360.21 101.68L335.21 72.68H296"/>
-<text x="291" y="76.68" text-anchor="end" class="small">Same surface point</text>
+<text x="234" y="205" text-anchor="end" class="small" style="paint-order:stroke;stroke:var(--paper);stroke-width:3">Earth’s centre</text>
+<path class="leader" d="M367.5 103L421 43H448"/>
+<text x="454" y="47" class="small">Same surface point</text>
 <g class="blue"><path class="line" d="M445 108H469"/><text class="key label" x="480" y="113">Geocentric latitude</text><text x="480" y="133" class="small">Line from centre</text></g>
 <g class="orange"><path class="line" d="M445 167H469"/><text class="key label" x="480" y="172">Geodetic latitude</text><text x="480" y="192" class="small">Perpendicular to surface</text></g>
-<text x="535" y="274" text-anchor="middle" class="small">Flattening exaggerated</text>
+<text x="565" y="274" text-anchor="middle" class="small">Flattening exaggerated</text>
 </svg>

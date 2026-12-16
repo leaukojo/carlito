@@ -4,11 +4,11 @@
 </style>
 <g text-anchor="middle">
 <rect class="b" x="10" y="10" width="140" height="64" rx="6"/><text class="t" x="80" y="35">Wheel sensors</text><text class="s" x="80" y="54">Wheel rotation</text>
-<rect class="b" x="170" y="10" width="140" height="64" rx="6"/><text class="t" x="240" y="35">Inertial sensors</text><text class="s" x="240" y="54">Rotation, acceleration</text>
+<rect class="b" x="170" y="10" width="140" height="64" rx="6"/><text class="t" x="240" y="35">Inertial sensors</text><text class="s" x="240" y="51">Rotation and</text><text class="s" x="240" y="65">acceleration</text>
 <rect class="b" x="330" y="10" width="140" height="64" rx="6"/><text class="t" x="400" y="35">GNSS receiver</text><text class="s" x="400" y="54">Position, velocity</text>
 <path class="line" d="M80 74V92H146V110m-5-7 5 7 5-7M240 74V92H166V110m-5-7 5 7 5-7M400 74V92H346V110m-5-7 5 7 5-7"/>
 <rect class="b" x="65" y="110" width="180" height="62" rx="6"/><text class="t" x="155" y="135">Predict movement</text><text class="s" x="155" y="154">From the last estimate</text>
-<rect class="b" x="275" y="110" width="180" height="62" rx="6"/><text class="t" x="365" y="135">Correct estimate</text><text class="s" x="365" y="154">When GNSS is available</text>
+<rect class="b" x="275" y="110" width="180" height="62" rx="6"/><text class="t" x="365" y="135">Correct estimate</text><text class="s" x="365" y="151">When GNSS</text><text class="s" x="365" y="165">is available</text>
 <path class="blue" d="M245 141H275m-7-5 7 5-7 5M365 172V198H240V219m-5-7 5 7 5-7"/>
 <rect class="b" x="122" y="219" width="236" height="58" rx="6"/><text class="t" x="240" y="242">Estimated vehicle state</text><text class="s" x="240" y="261">Position, heading, speed</text>
 <path class="line" stroke-dasharray="5 4" d="M122 249H28V141H65m-7-5 7 5-7 5"/>

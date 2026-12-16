@@ -120,9 +120,7 @@
       [0,Math.PI/3,2*Math.PI/3].forEach(function(a){
         el('path',{d:path(ring(earthCentre,earthRadius,[Math.cos(a),Math.sin(a),0],[0,0,1])),fill:'none',stroke:color,'stroke-opacity':.45,'stroke-width':.8,'data-earth':'grid'},svg);
       });
-      var p=project(receiver),dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy);
-      var x=q[0]+(d>1?dx/d*r*.45:0),y=q[1]+(d>1?dy/d*r*.45:0);
-      text(svg,x,y+5,'Earth',{'font-size':15,fill:color,'data-earth':'label'});
+
     }
     // The positive-z branch traces the possible positions as the common
     // range error varies across the demonstrated interval.
@@ -155,6 +153,7 @@
       // Keep the legend in sync with the Earth toggle.
       key.innerHTML=first?'<span><i class="dashed"></i>True distance</span><span><i></i>Measured distance</span><span><i class="error"></i>Position error</span>'+ (earthInput.checked?'<span><i></i>Possible positions</span>':''):'<span><i></i>Corrected distance</span><span><i class="error"></i>Distance disagreement</span>';
       var q=solve(first?values[0]:bias-values[1]),agree=(first?q.error:q.mismatch)<.01,count=first?3:4;
+      key.innerHTML+=agree?'<span>● Position found</span>':(first?'<span>○ Actual position</span>':'')+'<span style="color:var(--fig-red)">● Calculated position</span>';
       var showHits=earthInput.checked&&(first||agree);
       earthKey.style.display=showHits?'flex':'none';
       az.input.value=yaw;elev.input.value=pitch;az.output.textContent=yaw+'°';elev.output.textContent=pitch+'°';error.output.textContent=values[mode].toFixed(1)+' µs';
@@ -167,31 +166,38 @@
         el('path',{d:path(locus),fill:'none',stroke:'var(--bg)','stroke-width':4.5,'stroke-linecap':'round','data-locus':'halo'},svg);
         el('path',{d:path(locus),fill:'none',stroke:'var(--fig-ink)','stroke-width':2,'stroke-linecap':'round','data-locus':'curve'},svg);
       }
+      // Displace badges only when satellite centres overlap in projection.
+      var badgePositions=[];
       order.forEach(function(i){
-        var p=project(sats[i]);
-        el('circle',{cx:p[0],cy:p[1],r:10,fill:'var(--bg)',stroke:colors[i],'stroke-width':2},svg);
-        text(svg,p[0],p[1]+5,String(i+1),{fill:colors[i],'font-size':13,stroke:'none'});
+        var p=project(sats[i]),q=[p[0],p[1]],r=10;
+        if(badgePositions.some(function(v){return Math.hypot(v[0]-q[0],v[1]-q[1])<2*r+3;})){
+          var found=false;
+          for(var d=2*r+5;d<=4*r+10&&!found;d+=r)for(var k=0;k<8&&!found;k++){
+            var a=k*Math.PI/4,c=[p[0]+d*Math.cos(a),p[1]+d*Math.sin(a)];
+            if(!badgePositions.some(function(v){return Math.hypot(v[0]-c[0],v[1]-c[1])<2*r+3;})){q=c;found=true;}
+          }
+          el('circle',{cx:p[0],cy:p[1],r:2.5,fill:colors[i]},svg);
+          el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:colors[i],'stroke-width':1},svg);
+        }
+        badgePositions.push(q);
+        el('circle',{cx:q[0],cy:q[1],r:r,fill:'var(--bg)',stroke:colors[i],'stroke-width':2},svg);
+        text(svg,q[0],q[1]+4,String(i+1),{'font-size':11,'font-weight':700,fill:colors[i],stroke:'none'});
       });
       var p=project(q.p),actual=project(receiver);
       if(first&&!agree){
         line(svg,p,actual,{stroke:'var(--fig-red)','stroke-width':2.5,'stroke-dasharray':'4 3'});
         el('circle',{cx:actual[0],cy:actual[1],r:5,fill:'var(--bg)',stroke:'var(--fig-ink)','stroke-width':2,'data-point':'actual'},svg);
-        line(svg,actual,[455,38]);
-        text(svg,455,28,'Actual position');
+
       }
       if(!first&&!agree){
         var s=sats[3],edge=project(add(s,mul(sub(q.p,s),q.r[3]/dist(q.p,s))));
         line(svg,p,edge,{stroke:'var(--fig-red)','stroke-width':3,'stroke-dasharray':'5 3'});
         el('circle',{cx:edge[0],cy:edge[1],r:4,fill:'var(--bg)',stroke:'var(--fig-red)','stroke-width':2,'data-point':'fourth-surface'},svg);
-        var mid=[(p[0]+edge[0])/2,(p[1]+edge[1])/2];
-        line(svg,mid,[300,505],{stroke:'var(--fig-red)'});
-        text(svg,300,525,'Disagreement',{fill:'var(--fig-red)'});
+
       }
       var color=agree?'var(--fig-ink)':'var(--fig-red)';
       el('circle',{cx:p[0],cy:p[1],r:6,fill:color,stroke:'var(--bg)','stroke-width':1.5,'data-point':'calculated'},svg);
-      line(svg,p,[145,agree?38:58],{stroke:color});
-      text(svg,145,28,agree?(first?'Actual and calculated position':'Position found'):'Calculated position',{fill:color,'font-size':agree&&first?15:17});
-      if(!agree)text(svg,145,49,'from satellites 1–3',{fill:color,'font-size':15});
+
       var message=first?'All three measured distances agree. Position error: '+Math.round(q.error)+' m.':agree?'All four spheres meet: the position and clock error have been found.':'The satellites disagree: there is no point where all four spheres meet.';
       if(showHits){
         earthHits.forEach(markEarth);

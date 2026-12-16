@@ -19,7 +19,7 @@
     parent.appendChild(n);return n;
   }
   function text(parent,x,y,value,attrs){
-    var t=el('text',Object.assign({x:x,y:y,'font-size':13,fill:'var(--fig-ink)','text-anchor':'middle'},attrs||{}),parent);
+    var t=el('text',Object.assign({x:x,y:y,'font-size':13,fill:'var(--fig-ink)','text-anchor':'middle','paint-order':'stroke',stroke:'var(--fig-fill)','stroke-width':3,'stroke-linejoin':'round'},attrs||{}),parent);
     t.textContent=value;return t;
   }
   function make(root){
@@ -52,9 +52,9 @@
         var s=sats[j],rad=radii[j],end=j===0?[s[0]-rad,s[1]]:j===1?[s[0]+rad,s[1]]:[s[0],s[1]+rad];
         el('line',{x1:s[0],y1:s[1],x2:end[0],y2:end[1],stroke:colors[j],'stroke-width':1.5,'stroke-dasharray':'4 3'},svg);
         el('circle',{cx:s[0],cy:s[1],r:4.5,fill:colors[j]},svg);
-        text(svg,s[0],s[1]+(j===2?-10:20),'Satellite '+(j+1),{'font-weight':600,fill:colors[j]});
+        text(svg,s[0],s[1]+(j===2?19:20),'Satellite '+(j+1),{'font-weight':600,fill:colors[j]});
         if(j<2)text(svg,(s[0]+end[0])/2,s[1]-8,'Distance '+(j+1),{fill:colors[j],'font-size':12});
-        else text(svg,s[0]+8,(s[1]+end[1])/2+4,'Distance 3',{fill:colors[j],'font-size':12,'text-anchor':'start'});
+        else text(svg,s[0]+11,(s[1]+end[1])/2+12,'Distance 3',{fill:colors[j],'font-size':12,'text-anchor':'start'});
       }
       if(step>=2)candidates.forEach(function(p){
         var upper=p[1]<sats[0][1],fits=Math.abs(dist(p,sats[2])-radii[2])<1e-6;

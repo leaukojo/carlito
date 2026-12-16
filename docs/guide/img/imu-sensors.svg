@@ -14,9 +14,9 @@
 <path class="line" d="M16 132H29l5-10 9 20 9-20 9 20 9-10h8"/>
 <path class="line" d="M124 132h9l9-10 14 20 14-20 14 20 14-20 14 20 12-10h20"/>
 <rect class="mass" x="78" y="111" width="46" height="42" rx="3"/>
-<text class="s" x="101" y="137">Mass</text>
+<text class="s" x="101" y="137" style="paint-order:stroke;stroke:var(--fig-fill,#f1eee7);stroke-width:3">Mass</text>
 <path class="orange" d="M130 166H101m8-5-8 5 8 5"/>
-<text class="s" x="130" y="211">Mass shifts relative to housing</text>
+<text class="s" x="130" y="211">Mass shifts within housing</text>
 <path class="line" stroke-dasharray="4 3" d="M77 230h18"/><text class="s" x="101" y="234" text-anchor="start">Rest position</text>
 <text class="t" x="390" y="22">MEMS gyroscope</text>
 <text class="s" x="390" y="43">Housing rotates</text>
@@ -25,11 +25,11 @@
 <path class="line" stroke-dasharray="4 3" d="M295 128H485M390 85V181"/>
 <rect class="line" x="367" y="112" width="46" height="32" rx="3" stroke-dasharray="4 3"/>
 <rect class="mass" x="367" y="134" width="46" height="32" rx="3"/>
-<text class="s" x="390" y="154">Mass</text>
-<path class="blue" d="M339 103H441m-8-5 8 5-8 5"/>
-<text class="s" x="390" y="94">Vibration (one instant)</text>
+<text class="s" x="390" y="154" style="paint-order:stroke;stroke:var(--fig-fill,#f1eee7);stroke-width:3">Mass</text>
+<path class="blue" d="M339 106H441m-8-5 8 5-8 5"/>
+<text class="s" x="390" y="96">Vibration</text>
 <path class="orange" d="M425 128V151m-5-8 5 8 5-8"/>
-<text class="s" x="390" y="211">Rotation causes sideways motion</text>
+<text class="s" x="390" y="211">Mass deflects sideways</text>
 <path class="orange" d="M317 230h18m-6-4 6 4-6 4"/><text class="s" x="341" y="234" text-anchor="start">Coriolis deflection</text>
 </g>
 </svg>

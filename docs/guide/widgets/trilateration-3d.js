@@ -89,6 +89,7 @@
     earthKey.appendChild(earthSymbol);
     var earthKeyText=document.createElement('span');earthKeyText.textContent='Intersection with Earth';earthKey.appendChild(earthKeyText);
     root.appendChild(earthKey);
+    var pointKey=document.createElement('div');pointKey.style.cssText='text-align:center;font-size:.85rem;color:var(--muted);margin:.25rem 0';root.appendChild(pointKey);
     var svg=el('svg',{viewBox:'0 0 460 340',role:'img'},root);
     var controls=document.createElement('div');controls.className='w-controls';root.appendChild(controls);
     function slider(name,min,max,value,callback){
@@ -124,9 +125,7 @@
       [0,Math.PI/3,2*Math.PI/3].forEach(function(a){
         el('path',{d:path(ring(earthCentre,earthRadius,[Math.cos(a),Math.sin(a),0],[0,0,1])),fill:'none',stroke:color,'stroke-opacity':.45,'stroke-width':.8,'data-earth':'grid'},svg);
       });
-      var p=project(receiver),dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy);
-      var x=q[0]+(d>1?dx/d*r*.45:0),y=q[1]+(d>1?dy/d*r*.45:0);
-      label(svg,x,y+4,'Earth',{'font-size':12,'font-weight':600,fill:color,'data-earth':'label'});
+
     }
     function markEarth(p){
       var q=project(p),x=q[0],y=q[1],d=6;
@@ -157,13 +156,24 @@
         el('line',{x1:q[0],y1:q[1],x2:end[0],y2:end[1],stroke:colors[0],'stroke-width':1.8,'stroke-dasharray':'4 3'},svg);
         label(svg,(q[0]+end[0])/2,q[1]-8,'Distance',{fill:colors[0],'font-size':12});
       }
-      var occupied=[];
-      // Numbered satellite centres match the coloured surfaces. Keep text out of the shell mesh.
+      pointKey.textContent=step===3?'○ Possible positions':step===4?'● Receiver    × Rejected position':'';
+      pointKey.style.display=step>=3?'block':'none';
+      // Displace badges only when satellite centres overlap in projection.
+      var badgePositions=[];
       order.forEach(function(i){
-        var q=project(sats[i]);
-        el('circle',{cx:q[0],cy:q[1],r:9,fill:'var(--fig-fill)',stroke:colors[i],'stroke-width':2},svg);
+        var p=project(sats[i]),q=[p[0],p[1]],r=9;
+        if(badgePositions.some(function(v){return Math.hypot(v[0]-q[0],v[1]-q[1])<2*r+3;})){
+          var found=false;
+          for(var d=2*r+5;d<=4*r+10&&!found;d+=r)for(var k=0;k<8&&!found;k++){
+            var a=k*Math.PI/4,c=[p[0]+d*Math.cos(a),p[1]+d*Math.sin(a)];
+            if(!badgePositions.some(function(v){return Math.hypot(v[0]-c[0],v[1]-c[1])<2*r+3;})){q=c;found=true;}
+          }
+          el('circle',{cx:p[0],cy:p[1],r:2.5,fill:colors[i]},svg);
+          el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:colors[i],'stroke-width':1},svg);
+        }
+        badgePositions.push(q);
+        el('circle',{cx:q[0],cy:q[1],r:r,fill:'var(--fig-fill)',stroke:colors[i],'stroke-width':2},svg);
         label(svg,q[0],q[1]+4,String(i+1),{'font-size':11,'font-weight':700,fill:colors[i],stroke:'none'});
-        occupied.push(q);
       });
       if(step>=3){
         var pts=candidates.map(function(p,i){return {p:p,q:project(p),fit:Math.abs(norm(sub(p,sats[3]))-radii[3])<1e-7};});
@@ -175,13 +185,7 @@
             el('circle',{cx:q[0],cy:q[1],r:6,fill:step===4?'var(--fig-ink)':'var(--fig-fill)',stroke:'var(--fig-ink)','stroke-width':2,'data-candidate':step===4?'receiver':'possible'},svg);
           }
         });
-        // Candidate annotations use opposite sides if the projected points approach each other.
-        pts.forEach(function(o,i){
-          var q=o.q,other=pts[1-i].q,left=q[0]<other[0]||(Math.abs(q[0]-other[0])<1&&i===0);
-          var x=q[0]+(left?-12:12),y=q[1]+4;
-          var value=step===3?'Possible position':o.fit?'Receiver':'Rejected';
-          label(svg,x,y,value,{'font-size':12,'font-weight':650,'text-anchor':left?'end':'start',fill:step===4&&!o.fit?'var(--fig-muted)':'var(--fig-ink)'});
-        });
+
       }
       if(earthInput.checked){
         if(step===1){

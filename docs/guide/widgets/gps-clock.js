@@ -62,10 +62,6 @@
     function line(a,b,color,dash){
       return el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:color,'stroke-width':2.5,'stroke-dasharray':dash||'none'},svg);
     }
-    function calculatedLabel(p,y){
-      label(svg,p[0]-15,y,'Calculated position',{'text-anchor':'end',fill:'var(--fig-red)'});
-      label(svg,p[0]-15,y+19,'from satellites 1 and 2',{'text-anchor':'end',fill:'var(--fig-red)','font-size':16});
-    }
     function draw(){
       var value=Number(input.value);values[mode]=value;
       var first=mode===0,q=solve(first?value:bias-value),agree=(first?q.error:q.mismatch)<.01;
@@ -82,18 +78,16 @@
         label(svg,s[0],s[1]+(j===2?24:-15),'Satellite '+(j+1),{fill:colors[j]});
       }
       // The upper intersection is excluded by the assumed approximate receiver location.
-      dot(q.other,'var(--bg)','var(--fig-muted)','other');
-      label(svg,q.other[0],q.other[1]-15,'Other intersection',{'font-size':15,'font-weight':400,fill:'var(--fig-muted)'});
+      el('path',{d:'M'+(q.other[0]-5)+' '+(q.other[1]-5)+'l10 10m-10 0l10 -10',stroke:'var(--fig-muted)','stroke-width':2.5,'data-point':'other'},svg);
       if(first){
         if(!agree){
           line(receiver,q.p,'var(--fig-red)','5 3');
           dot(receiver,'var(--bg)','var(--fig-ink)','actual');
-          label(svg,receiver[0]+15,receiver[1]-9,'Actual position',{'text-anchor':'start'});
           dot(q.p,'var(--fig-red)','var(--bg)','calculated');
-          calculatedLabel(q.p,q.p[1]+(q.p[1]>receiver[1]?18:-29));
+
         }else{
           dot(q.p,'var(--fig-ink)','var(--bg)','calculated');
-          label(svg,q.p[0]+15,q.p[1]-9,'Actual and calculated position',{'text-anchor':'start','font-size':17});
+
         }
         readout.textContent='Both measured distances agree. Position error: '+Math.round(q.error)+' m.';
       }else{
@@ -105,10 +99,10 @@
           dot(edge,'var(--bg)','var(--fig-red)','third-circle');
         }
         dot(q.p,agree?'var(--fig-ink)':'var(--fig-red)','var(--bg)','calculated');
-        if(agree)label(svg,q.p[0]-15,q.p[1]-10,'Position found',{'text-anchor':'end'});
-        else calculatedLabel(q.p,q.p[1]-29);
+
         readout.textContent=agree?'All three circles meet: the position and clock error have been found.':'The satellites disagree: there is no point where all three circles meet.';
       }
+      key.innerHTML=(first?'<span><i class="dashed"></i>True distance</span><span><i></i>Measured distance</span><span><i class="error"></i>Position error</span>':'<span><i></i>Corrected distance</span><span><i class="error"></i>Distance disagreement</span>')+(agree?'<span>● Position found</span>':(first?'<span>○ Actual position</span>':'')+'<span style="color:var(--fig-red)">● Calculated position</span>')+'<span>× Other intersection</span>';
       output.textContent=value.toFixed(1)+' µs';
     }
     input.addEventListener('input',draw);select(0);

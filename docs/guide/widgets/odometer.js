@@ -55,8 +55,8 @@
     var odoBar = el('rect', { x: bx(0), y: ODO_Y, height: BAR_H, fill: 'var(--fig-fill)', stroke: 'var(--fig-blue)', 'stroke-width': 1.5 }, svg);
     var roadTicks = el('path', { fill: 'none', stroke: 'var(--fig-ink)', 'stroke-width': 0.75 }, svg);
     var odoTicks = el('path', { fill: 'none', stroke: 'var(--fig-blue)', 'stroke-width': 0.75 }, svg);
-    var odoLabel = text(svg, 0, ODO_Y + 13, '', { fill: 'var(--fig-blue)', 'font-weight': 600 });
-    text(svg, bx(ROAD) + 6, ROAD_Y + 13, '100 m', { fill: 'var(--fig-ink)', 'font-weight': 600 });
+    var odoLabel = text(svg, BX1, ODO_Y - 8, '', { fill: 'var(--fig-blue)', 'font-weight': 600 });
+    text(svg, BX1, ROAD_Y - 8, '100 m', { 'text-anchor':'end',fill: 'var(--fig-ink)', 'font-weight': 600 });
     var turnsLabel = text(svg, bx(ROAD / 2), ROAD_Y + BAR_H + 30, '', { 'text-anchor': 'middle' });
 
     var uid = 'od' + Math.random().toString(36).slice(2, 8);
@@ -103,8 +103,7 @@
       roadTicks.setAttribute('d', ticks(ROAD / turns, whole, ROAD_Y));
       odoTicks.setAttribute('d', ticks(perTurnRef, whole, ODO_Y));
       odoBar.setAttribute('width', bx(reading) - bx(0));
-      odoLabel.setAttribute('x', bx(Math.min(reading, SCALE_MAX)) + (reading > 135 ? -6 : 6));
-      odoLabel.setAttribute('text-anchor', reading > 135 ? 'end' : 'start');
+      odoLabel.setAttribute('text-anchor', 'end');
       odoLabel.textContent = Math.round(reading) + ' m';
       turnsLabel.textContent = 'the same ' + Math.round(turns) + ' turns of the wheel';
 
