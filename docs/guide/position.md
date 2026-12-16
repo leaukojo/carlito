@@ -15,7 +15,9 @@ A navigation system needs to know where the vehicle is on a map. A speedometer n
 
 ## Where it is: GPS
 
-A satellite navigation receiver can determine its position almost anywhere on Earth without sending a signal of its own. It listens to satellites whose positions are known.
+GPS is an American satellite navigation system. Galileo, GLONASS and BeiDou are other examples of global navigation satellite systems (GNSS). Modern receivers often use several of these systems together, increasing the number of satellites available.
+
+A satellite navigation receiver determines its position by listening to satellites whose positions are known. It does not need to transmit anything back to them.
 
 The satellites of the Global Positioning System ([GPS](glossary.md#gps)) orbit about 20,200 km above the Earth. Each carries precise clocks and broadcasts radio signals containing timing information and data from which the receiver calculates the satellite's position. The signals travel at the speed of light. If the receiver knows when a signal was sent and when it arrived, it can calculate how far the signal travelled.
 
@@ -31,8 +33,6 @@ In three dimensions, one measured distance gives a sphere of possible positions.
 
 <div class="widget" data-widget="trilateration-3d"></div>
 
-Both examples assume a perfectly synchronised receiver clock. In practice, the clock error is another unknown that the receiver must determine.
-
 ### Correcting the receiver's clock
 
 The satellites carry atomic clocks. A car's receiver uses a much cheaper quartz oscillator instead, so its clock is not perfectly synchronised with the satellites.
@@ -41,13 +41,9 @@ Light travels about 300 metres in one microsecond (one millionth of a second). S
 
 What happens if a GPS receiver uses only three satellites and ignores its clock error? It may calculate a position that agrees with all three measured distances, even though that position is incorrect.
 
-The widget below illustrates the problem using two satellites in two dimensions (equivalent to three satellites in three dimensions). As before, we can rule out one of the two intersections using an approximate knowledge of where the receiver is.
+The widget below illustrates this problem using two satellites in two dimensions (equivalent to three satellites in three dimensions). The two circles can still intersect even when the clock is wrong. Adding another satellite exposes the error: there is no single point where all three circles meet.
 
-If the receiver ignores its clock error, the two measured distance circles can still intersect at a plausible position — but that position is wrong.
-
-Adding another satellite exposes the problem: there is no single point where all three measured distances agree.
-
-To find the correct position, the receiver assumes that the same error has affected all three distance measurements. It then looks for the correction that makes the three circles agree. That reveals both the receiver's position and the clock error.
+Since the same clock error affects all three distance measurements, the receiver can correct them together. By finding the correction that makes the circles meet, it determines both its position and its clock error.
 
 <div class="widget" data-widget="gps-clock"></div>
 
@@ -83,8 +79,6 @@ If the receiver already knows its position, even one satellite is enough to corr
 
 </details>
 
-GPS is one of several **global navigation satellite systems (GNSS)**. Galileo, GLONASS and BeiDou are other examples. Many modern receivers use several systems to increase the number of satellites available.
-
 <span class="sources">[ESA: an intuitive approach to GNSS positioning](https://gssc.esa.int/navipedia/index.php/An_intuitive_approach_to_the_GNSS_positioning) · [ESA: code-based positioning](https://gssc.esa.int/navipedia/index.php/Code_Based_Positioning_%28SPS%29) · [ESA: clock modelling](https://gssc.esa.int/navipedia/index.php/Clock_Modelling) · [ESA: receiver operations and 2D/3D positioning](https://gssc.esa.int/navipedia/index.php/Receiver_Operations)</span>
 
 ### Satellite geometry and positioning accuracy
@@ -95,9 +89,9 @@ Every distance measurement contains some error. Instead of an exact circle, imag
 
 ![Two-dimensional example with the same distance uncertainty for both satellites. When the satellites are widely separated, their distance bands intersect in a small region. When they are close together, the region is much wider.](img/satellite-geometry.svg)
 
-*Each shaded band represents the uncertainty in one satellite distance, assuming a known receiver clock. The overlapping region contains the possible receiver positions.*
+*Both examples use the same distance uncertainty and assume a synchronised receiver clock.*
 
-This amplification of measurement errors due to satellite geometry is called **dilution of precision (DOP)**. Horizontal dilution of precision (HDOP) describes this effect for latitude and longitude. The higher the HDOP, the greater the horizontal positioning uncertainty for the same measurement accuracy.
+This amplification of measurement errors due to satellite geometry is called **dilution of precision (DOP)**. Horizontal dilution of precision (HDOP) describes this effect for latitude and longitude. The higher the HDOP, the greater the horizontal positioning uncertainty for the same measurement accuracy. An HDOP of 4 indicates twice as much horizontal positioning uncertainty as an HDOP of 2, assuming the same measurement uncertainty.
 
 A vehicle in a narrow canyon may still receive enough satellite signals to calculate a position, but the walls restrict the visible sky. Buildings can also reflect signals, making their paths longer than the direct path (**multipath**). A receiver can therefore report an incorrect position even when it still has a fix. In open country, atmospheric delays and other measurement errors remain; additional satellites can help improve the solution.
 
@@ -119,7 +113,9 @@ In Carlito, the world's origin corresponds to a position in Paris. Moving east o
 
 A position error of a few metres may be acceptable for showing a car on a road map. It is much less useful to a tractor that needs to drive beside its previous pass through a field without leaving an untreated strip or covering the same ground twice.
 
-Precision farming systems can use correction information from reference receivers at known locations. Since a reference receiver knows where it actually is, its satellite measurements help identify errors that nearby machines experience as well. A technique called **real-time kinematic positioning (RTK)** uses another property of the satellite signals: their radio-wave phase. By comparing the radio waves received by the tractor with those received by a reference station, the system can detect very small differences in distance. Under suitable conditions, RTK can achieve centimetre-level positioning.
+A reference receiver is installed at a precisely known location. It can compare its satellite measurements with the distances it expects to measure, revealing errors that nearby tractors may experience as well.
+
+**Real-time kinematic positioning (RTK)** goes further by examining the radio waves themselves. Rather than relying only on the signal's timing information, it also measures where it is within each wave cycle (its phase). By comparing these measurements with those from the reference station and resolving the number of complete wave cycles, RTK can achieve centimetre-level positioning under suitable conditions.
 
 Accurate positioning allows a guidance computer to follow a planned line across a field. The computer can send corrections to the steering system, and the operator can concentrate on the implement. Position information can also help compatible implements avoid applying seed or fertiliser twice in the same area (see [Implements and the PTO](implements.md)).
 
@@ -159,6 +155,8 @@ When a tyre rolls without slipping, each complete revolution moves the vehicle f
 
 A vehicle can therefore estimate its road speed by measuring wheel rotation. The sensors already used by ABS are particularly useful for this purpose (see [Speed and position measurement](electronics-basics.md#speed-and-position-measurement)). Modern vehicles can compare several wheel speeds rather than relying on a single wheel.
 
+A road vehicle's speedometer normally displays the magnitude of its speed, not whether it is moving forwards or backwards. The computer can use a signed longitudinal speed separately: positive forwards and negative backwards.
+
 The problem is that a rotating wheel is not necessarily moving over the ground at the speed suggested by its rotation. A spinning wheel can turn rapidly while the vehicle barely moves, and a locked wheel can stop turning while the vehicle continues sliding. A GNSS receiver can provide an independent speed measurement.
 
 An ambulance siren sounds higher-pitched as it approaches and lower-pitched as it moves away. The movement changes the frequency of the waves reaching the listener. This is called the **Doppler effect**.
@@ -171,14 +169,14 @@ Rather than simply subtracting successive positions, a GNSS receiver can measure
 
 A tractor pulling a plough needs its tyres to exert a large force on the soil. The driven wheels turn faster than the tractor advances, partly because the soil and tyres deform and partly because the tyres may slide through the soil.
 
-The operator needs to know how much of that wheel rotation is being lost to slip. The tractor can compare two measurements:
+Excessive wheel slip wastes energy, reduces the tractor's working speed and can damage the soil. To measure slip, the tractor can compare two measurements:
 
 - **Wheel speed** is the speed calculated from the driven wheels' rotation and their effective rolling circumference.
 - **Ground speed** is how fast the tractor is actually advancing. It can be measured independently using satellite navigation or a radar directed at the ground.
 
 If the wheels turn as though the tractor were travelling at 10 km/h but it actually travels at 8.5 km/h, it covers only 85% of the distance it would cover without slip. An agricultural wheel-slip display using this convention reports 15% slip.
 
-This definition uses wheel speed as the reference, rather than ground speed as in the general [slip ratio](slip.md#slip-ratio-along-the-wheel) used elsewhere in the guide. Both compare the same two speeds, but their percentages are not interchangeable.
+This definition uses wheel speed as the reference, rather than ground speed as in the general [slip ratio](slip.md#slip-ratio-along-the-wheel) used elsewhere in the guide. Both compare the same two speeds, but their percentages are not interchangeable. The odometer example below uses the conventional slip ratio, with ground speed as the reference.
 
 ### Ground-speed radar
 
@@ -194,8 +192,6 @@ Ground speed also matters to the implement. A seed drill or fertiliser spreader 
 
 ### Why a speedometer can read high
 
-A road vehicle's speedometer normally displays the magnitude of its speed, not whether it is moving forwards or backwards. The computer can use a signed longitudinal speed separately: positive forwards and negative backwards.
-
 Many road vehicle speedometers intentionally indicate a slightly higher speed than the vehicle's actual speed. UN Regulation No. 39 requires the indicated speed not to be lower than actual speed under its specified approval test conditions, and limits how much higher it may be. Manufacturers therefore allow a margin for differences in tyre rolling circumference and other measurement errors. The rule does not guarantee an accurate reading under every possible condition or after fitting tyres of a different size.
 
 <span class="sources">[UN Regulation No. 39: speedometer and odometer equipment](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A42025X1902)</span>
@@ -208,15 +204,9 @@ A larger tyre travels farther in one revolution, so it needs fewer revolutions t
 
 <div class="widget" data-widget="odometer"></div>
 
-<details><summary>How the wheelspin percentage is defined</summary>
-
-The widget uses ground speed as its reference, as in [Slip ratio](slip.md#slip-ratio-along-the-wheel), rather than the agricultural convention above.
-
-</details>
-
 ### Electronic odometers
 
-Modern odometers receive electronic speed or distance measurements from other control units, such as the ABS controller. The accumulated distance is stored in non-volatile memory so that it is retained when the vehicle is switched off.
+Modern odometers receive electronic speed or distance measurements from other control units, such as the ABS controller. The accumulated distance is stored in non-volatile memory (memory that retains its contents without electrical power).
 
 Comparing several wheel speeds can improve the distance estimate. During wheelspin in a two-wheel-drive car, for example, the non-driven wheels may provide a more reliable measurement. However, if all four wheels slip together, their rotation alone cannot reveal how far the vehicle has travelled.
 
@@ -237,6 +227,8 @@ Accelerometers and gyroscopes are often combined in an **inertial measurement un
 ### Acceleration
 
 When a car brakes, the occupants tend to continue moving forwards until the seat belt or another part of the car slows them down. An [accelerometer](glossary.md#accelerometer) uses the same principle on a much smaller scale: a tiny suspended mass moves relative to the sensor housing when the housing accelerates. Electronics measure that movement (see [Accelerometers](electronics-basics.md#accelerometers)).
+
+An acceleration of 1 g corresponds to approximately 9.81 m/s², the acceleration of an object falling freely near the Earth's surface.
 
 The direction of the measurement matters. A longitudinal sensor measures along the vehicle's length, a lateral sensor measures across it, and a vertical sensor measures upwards and downwards relative to the body. With forwards defined as positive, braking from 100 km/h to a standstill in four seconds corresponds to an average longitudinal acceleration of about −7 m/s², or a deceleration of 7 m/s² (about 0.7 g).
 
@@ -262,7 +254,9 @@ A gyroscope can track changes in orientation, while other measurements such as w
 
 ### Turning
 
-A gyroscope measures the rate at which its housing rotates (see [Yaw-rate sensors](electronics-basics.md#yaw-rate-sensors)). A vehicle can rotate about three axes:
+A gyroscope measures the rate at which its housing rotates (see [Yaw-rate sensors](electronics-basics.md#yaw-rate-sensors)). In a miniature electronic gyroscope, a tiny mass vibrates continuously. When the sensor rotates, the motion of that mass is deflected sideways by the Coriolis effect. Measuring this deflection allows the electronics to determine the rotation rate.
+
+A vehicle can rotate about three axes:
 
 | Rotation | What happens |
 | --- | --- |
@@ -288,11 +282,7 @@ The airbag controller uses accelerometers and other sensors to determine whether
 
 <details><summary>How airbag systems avoid unintended deployment</summary>
 
-An airbag must deploy very quickly when needed, while avoiding deployment in response to a pothole or electronic fault.
-
-Crash algorithms examine the direction, duration and development of the acceleration pulse, not just its largest instantaneous value. A short shock may produce a high acceleration without changing the vehicle's velocity very much. Sensors in different parts of the car can provide additional information about the nature of the impact.
-
-The electronics also need protection against their own failures. Depending on the design, an independent **safing** function checks whether the conditions for deployment are plausible before the controller can activate the restraints. Separate monitoring circuitry and redundant processing can reduce the chance that a single fault will cause an unintended activation.
+Detecting a collision correctly is only part of the problem. The airbag controller must also prevent a failure in its own electronics from causing an unintended deployment. Depending on the design, an independent **safing** function checks whether the conditions for deployment are plausible before the controller can activate the restraints. Separate monitoring circuitry and redundant processing can reduce the chance that a single fault will cause an unintended activation.
 
 The controller runs diagnostic checks on sensors, wiring, electronics and firing circuits. If it detects a fault, it can illuminate the airbag warning lamp. A reserve of electrical energy, usually stored in capacitors, allows the system to operate for a short time if the vehicle's normal electrical supply is interrupted during the crash.
 
