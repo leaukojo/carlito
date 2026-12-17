@@ -48,7 +48,9 @@ The receiver can add or subtract the same distance from all three pseudoranges u
 
 #### From three spheres to four
 
-In the two-dimensional example, there are three unknowns: two position coordinates and the clock error. In three dimensions, there are four: three position coordinates and the clock error. This is why a receiver using a single GNSS system normally needs at least four satellites to obtain a **3D fix**, a position including height. The widgets assume that clock error is the only measurement error. In reality, even after clock correction the spheres may not meet at exactly one point. With extra satellite measurements, the receiver can use mathematics to find the position and clock correction that best fit the measured distances.
+In the two-dimensional example, there are three unknowns: two position coordinates and the clock error. In three dimensions, there are four: three position coordinates and the clock error. This is why a receiver using a single GNSS system normally needs at least four satellites to obtain a **3D fix**, a position including height. This model is simplified: it assumes that the receiver's clock error is the only source of measurement error. In reality, atmospheric delays, reflected signals and other effects also introduce errors, as explained in [Satellite geometry and positioning accuracy](#satellite-geometry-and-positioning-accuracy).
+
+The underlying principle remains the same: additional satellite measurements provide more information, which can help the receiver reduce the effects of measurement errors.
 
 <div class="widget" data-widget="gps-clock-3d"></div>
 
