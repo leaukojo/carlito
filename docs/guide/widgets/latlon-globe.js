@@ -159,7 +159,7 @@
     }
     function draw(){
       drawGlobe();drawGlobalMap();
-      values[0].textContent=fmt(lat)+'°, '+fmt(lon)+'°, '+metres(height)+' m';
+      values[0].textContent=fmt(lat)+'° ('+dms(lat,true)+'), '+fmt(lon)+'° ('+dms(lon,false)+'), '+metres(height)+' m';
       var u=validUTM()?utm(lat,lon,zone,south):null;
       values[1].textContent=u?zone+(south?'S':'N')+' · '+metres(u[0])+', '+metres(u[1])+' m':'Not defined beyond 80° S / 84° N';
       values[2].textContent=ecef(lat,lon,height).map(metres).join(', ')+' m';
