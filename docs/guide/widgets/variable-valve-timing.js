@@ -19,12 +19,12 @@
     var id = 'vvt-' + ++count;
     root.innerHTML = `
       <div class="w-controls">
-        <label for="${id}">Timing adjustment</label>
+        <label for="${id}">Timing adjustment (crankshaft degrees)</label>
         <input id="${id}" type="range" min="-40" max="40" step="2" value="0">
         <output for="${id}" data-adjustment></output>
       </div>
-      <svg viewBox="0 0 540 360" aria-hidden="true" focusable="false" style="display:block;max-width:38rem;margin:.65rem auto 0">
-        <rect width="540" height="360" rx="8" fill="var(--fig-fill)"/>
+      <svg viewBox="0 0 540 340" aria-hidden="true" focusable="false" style="display:block;max-width:38rem;margin:.65rem auto 0">
+        <rect width="540" height="340" rx="8" fill="var(--fig-fill)"/>
         <g font-family="system-ui,sans-serif" fill="var(--fig-ink)" font-size="14">
           <text x="18" y="24" font-weight="650">Camshaft phaser</text>
           <g transform="translate(120 92)">
@@ -39,7 +39,7 @@
               <circle r="5" fill="var(--fig-blue)"/>
             </g>
           </g>
-          <path d="M178 62H201M148 103L180 116H201" fill="none" stroke="var(--fig-muted)" stroke-width="1.2"/>
+          <path d="M166 62H201M148 103L180 116H201" fill="none" stroke="var(--fig-muted)" stroke-width="1.2"/>
           <text x="208" y="67">Outer pulley (reference)</text>
           <text x="208" y="121" fill="var(--fig-blue)">Inner part and camshaft</text>
           <text x="208" y="92" data-offset font-weight="650"></text>
@@ -71,7 +71,6 @@
             <text x="${x(180)}" y="308" style="text-anchor:middle">180°</text>
             <text x="281" y="327" style="text-anchor:middle">Crankshaft angle (0° = start of intake stroke)</text>
           </g>
-          <text x="281" y="348" font-size="12" text-anchor="middle" style="text-anchor:middle" fill="var(--fig-muted)">Illustrative timing, not a particular engine</text>
         </g>
       </svg>
       <div class="w-readout" role="status"><strong data-events></strong> <span>Duration: 230° of crankshaft rotation.</span></div>
@@ -83,7 +82,7 @@
       var shift = slider.valueAsNumber;
       var state = shift === 0 ? 'Reference' : shift > 0 ? 'Advanced' : 'Retarded';
       find('[data-adjustment]').textContent = state + (shift ? ' ' + Math.abs(shift) + '°' : '');
-      find('[data-offset]').textContent = shift ? Math.abs(shift / 2) + '° ' + (shift > 0 ? 'ahead' : 'behind') : 'No angular offset';
+      find('[data-offset]').textContent = shift ? 'Camshaft: ' + Math.abs(shift / 2) + '° ' + (shift > 0 ? 'ahead' : 'behind') : 'Camshaft: 0° offset';
       find('[data-rotor]').setAttribute('transform', 'rotate(' + shift / 2 + ')');
       find('[data-curve]').setAttribute('d', curve(shift));
       find('[data-open]').setAttribute('cx', x(openAt - shift));
