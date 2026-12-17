@@ -261,11 +261,22 @@ lever for each selection.
 
 A **splitter** works on the same principle but makes a much smaller change in
 ratio. It gives the driver two closely spaced ratios for each gear setting,
-allowing the engine speed to drop by less between shifts. Some heavy truck
-gearboxes use both a range selector and a splitter button on the gear lever:
-the range selector lets the driver reuse the gear lever positions at higher
-speeds, while the splitter provides smaller steps between gears.
-<span class="sources">[John Deere on separate gear and range levers](https://www.deere.com/en-us/products-solutions/tractors/utility-tractors/6m-130-open-operator-station-tractor-nja1nkw) · [Eaton on its 18-speed range-and-splitter gearbox](https://www.eaton.com/content/dam/eaton/products/transmissions/vehicle-transmissions/rt-18/TRDR0800EN-US_0614.pdf#page=7)</span>
+allowing the engine speed to drop by less between shifts.
+
+**Heavy truck gearboxes often combine both a range section and a splitter.**
+The Volvo I-Shift, for example, has just three basic forward gear ratios.
+Two splitter settings give six ratios in low range, and high range provides
+another six: 3 × 2 × 2 = 12 forward gears. The computer selects the main gear,
+splitter setting and range automatically.
+
+On a manual truck such as one fitted with an Eaton Fuller 18-speed gearbox,
+the gear lever has a range selector and a splitter button. The driver can
+change between two closely spaced ratios without moving the main gear lever
+to another position. When the driver reaches the top of low range, the range
+selector lets them use the same lever positions again for higher road speeds.
+The 18-speed splits gears in both ranges, while the 13-speed version splits
+gears only in high range.
+<span class="sources">[John Deere on separate gear and range levers](https://www.deere.com/en-us/products-solutions/tractors/utility-tractors/6m-130-open-operator-station-tractor-nja1nkw) · [Volvo on I-Shift architecture](https://www.volvogroup.com/en/news-and-media/news/2010/nov/news-91020.html) · [ZF on TraXon prevalence](https://press.zf.com/press/en/releases/release_39297.html) · [ZF on TraXon architecture](https://press.zf.com/press/en/media/media_2109.html) · [Freightliner on Eaton Fuller 13- and 18-speed gearboxes](https://www.dtnatechlit.com/portal-public/0000113194-108sd-and-114sd-drivers-manual/0000113194.xml/$/0000111771)</span>
 
 An example of how four speed steps and four ranges produce sixteen forward gears
 is illustrated in [the powershift section](#the-powershift).
