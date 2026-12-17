@@ -450,12 +450,13 @@ can be changed to obtain all the ratios from a single planetary set.
 
 <details><summary>How the output shaft connects to different gears</summary>
 
-The gearbox has only one output shaft, even though the carrier and ring can both
-drive it in this example. The ring can be connected to a hollow sleeve surrounding
-the carrier shaft. Each shaft has its own clutch, so the gearbox can connect either
-one to the output without locking the two together.
+The gearbox has only one output shaft, even though the sun, ring and carrier
+can each drive it. Hollow sleeves allow all three shafts to turn independently.
+Each has its own output clutch, so the gearbox can connect any one of them
+to the output drum. The illustration shows only the output clutches and the
+brakes, not the clutches that select the input.
 
-![Two cross-sections of the same planetary gearbox. In low gear, the carrier shaft connects to the output drum through its clutch. In reverse, the ring drives a hollow sleeve surrounding the carrier shaft, and its own clutch connects that sleeve to the same output drum.](img/planetary-output-clutches.svg "One possible arrangement of the output clutches, shown in longitudinal section above the shaft centreline. The two shafts can turn independently because the ring sleeve is hollow.")
+![Three upper-half cross-sections of an illustrative planetary gearbox. The carrier drives the output drum in low gear, the ring in reverse and the sun in overdrive. Each uses its own output clutch.](img/planetary-output-clutches.svg "Three possible output connections. The orange sun shaft runs inside the blue carrier sleeve, which in turn runs inside the grey ring sleeve.")
 
 </details>
 
