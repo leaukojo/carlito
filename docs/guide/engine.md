@@ -644,10 +644,11 @@ manufacturer's timing-belt replacement schedule matters.
 
 The **accessory belt**, often visible outside the engine, drives equipment such as
 the alternator and air-conditioning compressor. A **serpentine belt** winds around
-several pulleys to drive them together. Unlike the [timing drive](#the-timing-drive),
-it does not need to keep the shafts at precise angles relative to each other.
+several pulleys to drive them together. A spring-loaded **tensioner pulley** keeps
+the belt tight enough to grip. Unlike the [timing drive](#the-timing-drive),
+the accessory drive does not need to keep the shafts at precise angles relative to each other.
 
-![On the left, a timing belt connects the camshaft and crankshaft pulleys. On the right, an accessory belt drives the alternator and air-conditioning compressor from the crankshaft.](img/engine-belts.svg "Timing drive and accessory drive compared.")
+![A single accessory belt runs around the crankshaft pulley, alternator and air-conditioning compressor. A tensioner pulley presses against the back of the belt.](img/engine-accessory-drive.svg "Example of a serpentine accessory belt.")
 
 - **Engine block and cylinder head.** The block contains the cylinders. The head closes
   them at the top and usually holds the valves. The **head gasket** seals the joint around
