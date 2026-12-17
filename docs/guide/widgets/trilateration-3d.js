@@ -167,7 +167,6 @@
       if(step===1){
         var s=sats[0],q=project(s),end=[q[0]-59*radii[0],q[1]];
         el('line',{x1:q[0],y1:q[1],x2:end[0],y2:end[1],stroke:colors[0],'stroke-width':1.8,'stroke-dasharray':'4 3'},svg);
-        label(svg,(q[0]+end[0])/2,q[1]-8,'Distance',{fill:colors[0],'font-size':12});
       }
       pointKey.textContent=step===3?'○ Possible positions':step===4?'● Receiver    × Rejected position':'';
       pointKey.style.display=step>=3?'block':'none';
@@ -213,6 +212,10 @@
               (step===3||Math.abs(norm(sub(p,sats[3]))-radii[3])<1e-7);
           }).forEach(markEarth);
         }
+      }
+      if(step===1){
+        var p=project(sats[0]);
+        label(svg,p[0]-59*radii[0]/2,p[1]-10,'Distance',{fill:colors[0],'font-size':12,stroke:'var(--bg)','stroke-width':3});
       }
       var message=messages[step-1];
       if(earthInput.checked)message+=[' On Earth, only the highlighted circle is possible.',' On Earth, only the two highlighted points remain.',' Only one of these positions lies on Earth.',' The remaining position lies on Earth.'][step-1];
