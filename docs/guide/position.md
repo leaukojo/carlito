@@ -91,11 +91,15 @@ Four independent GNSS systems provide worldwide coverage. Each uses a group of s
 
 Each system has its own ground stations and radio signals, allowing countries to provide navigation services without relying on another country's satellites. Japan's QZSS and India's NavIC provide regional services.
 
+All four systems use radio waves in a similar range of frequencies (roughly 1.2–1.6 GHz, in the microwave region). Some frequencies are shared, but the systems use different signal codes.
+
+Unlike FM radio or mobile phone signals, which come from relatively nearby transmitters, GNSS signals have travelled thousands of kilometres from space and are already extremely weak when they reach the Earth. FM radio also uses much lower frequencies, which generally travel through and around obstacles more easily. Walls, roofs and especially reinforced concrete can weaken satellite signals enough to prevent reception. GNSS can sometimes work indoors, but even a receivable signal may give an inaccurate distance if it has been reflected off a building.
+
 A **multi-constellation GNSS receiver** can listen to several systems at once. This increases the chances of receiving enough signals when part of the sky is hidden by buildings.
 
 Each constellation has its own reference clock. When combining signals from different constellations, the receiver must also account for differences between their time references. If these differences are not already known, they introduce additional unknowns, which require additional satellite measurements.
 
-<span class="sources">[United Nations: global and regional navigation systems](https://www.unoosa.org/oosa/en/ourwork/psa/schedule/2024/united-nations-workshop-on-gnss-and-related-space-technologies-in-support-of-urban-sustainability-challenges.html) · [ESA: GPS orbits](https://gssc.esa.int/navipedia/index.php/GPS_Space_Segment) · [ESA: GLONASS orbits](https://gssc.esa.int/navipedia/index.php/GLONASS_Space_Segment) · [ESA: Galileo orbits](https://gssc.esa.int/navipedia/index.php/Galileo_Space_Segment) · [BeiDou: system architecture](https://en.beidou.gov.cn/SYSTEMS/System/)</span>
+<span class="sources">[United Nations: global and regional navigation systems](https://www.unoosa.org/oosa/en/ourwork/psa/schedule/2024/united-nations-workshop-on-gnss-and-related-space-technologies-in-support-of-urban-sustainability-challenges.html) · [ESA: GPS orbits](https://gssc.esa.int/navipedia/index.php/GPS_Space_Segment) · [ESA: GLONASS orbits](https://gssc.esa.int/navipedia/index.php/GLONASS_Space_Segment) · [ESA: Galileo orbits](https://gssc.esa.int/navipedia/index.php/Galileo_Space_Segment) · [BeiDou: system architecture](https://en.beidou.gov.cn/SYSTEMS/System/) · [ESA: GNSS signal frequencies](https://gssc.esa.int/navipedia/index.php/GNSS_signal) · [GPS.gov: signal blockage and accuracy](https://www.gps.gov/gps-accuracy)</span>
 
 ### Latitude and longitude
 
