@@ -594,7 +594,8 @@ open at different moments, even though the whole shaft turns together.
 Engine designers can place the camshaft in the engine block or in the cylinder head,
 above the valves.
 
-- **OHV** (*overhead valve*), also called a pushrod engine: the camshaft sits in the
+- **OHV** (*overhead valve*), the usual name for a pushrod engine: the valves sit
+  above the piston, as in the other two arrangements, but the camshaft sits in the
   block. Each cam lobe lifts a tappet and a long **pushrod**, which tilts a rocker arm
   to push the valve down.
 - **SOHC** (*single overhead camshaft*): one camshaft per cylinder head operates both
@@ -616,25 +617,26 @@ Pushrod engines are still used in many heavy-duty diesels and some large petrol 
 Overhead-cam engines are common in passenger cars. All three arrangements can be
 designed for different numbers of valves per cylinder.
 
-<span class="sources">[Engine valve train arrangements](https://www.sciencedirect.com/topics/engineering/conrod) · [Camshaft and valvetrain engineering](https://www.epi-eng.com/piston_engine_technology/valvetrain_technology_1.htm)</span>
+<span class="sources">[TVS Motor on valve train arrangements](https://www.tvsmotor.com/media/blog/ohv-sohc-and-dohc-valve-trains-how-they-work-and-their-respective-pros-and-cons/) · [Camshaft and valvetrain engineering](https://www.epi-eng.com/piston_engine_technology/valvetrain_technology_1.htm)</span>
 
 </details>
 
 ## The timing drive
 
 During one [four-stroke cycle](#the-four-stroke-cycle), the crankshaft turns twice,
-but each valve needs to open only once. The camshaft therefore makes one turn for
+but each valve normally opens just once. The camshaft therefore makes one turn for
 every two turns of the crankshaft. At 3,000 engine rpm, it turns at 1,500 rpm.
 
 A **timing drive** connects the two shafts. In a belt-driven engine, the toothed
 pulley on the camshaft has twice as many teeth as the pulley on the crankshaft.
 Each turn of the crankshaft moves enough belt to turn the camshaft halfway round.
 
-The starting positions of the two shafts matter just as much as their speeds.
-At the top of the compression stroke, both valves must be closed. At the top
-of the exhaust stroke, the piston is in the same position, but the camshaft
-has turned another half-turn. The points in the cycle at which the valves
-open and close are called **valve timing**.
+The angular positions of the two shafts relative to each other matter just as much
+as their speeds. At the end of the compression stroke, both valves must be closed
+so combustion can build pressure. One crankshaft turn later, at the end of the
+exhaust stroke, the piston is in the same position but the camshaft has turned
+another half-turn, ready for the next intake stroke. The points in the cycle
+at which the valves open and close are called **valve timing**.
 
 Move the slider through two crankshaft turns. The right-hand view shows just
 the inlet valve of one cylinder, opening during the intake stroke. Real engines
@@ -648,24 +650,31 @@ Engines use several types of timing drive:
   light and quiet, but ages and usually needs replacement at specified intervals.
 - **Timing chain:** a metal chain running on toothed wheels called sprockets.
   It usually runs in engine oil and can last a long time, but its joints,
-  guides and tensioner can wear.
+  guides and tensioner (the part that takes up slack) can wear.
 - **Timing gears:** meshing gears keep the shafts in step. They are durable
   and commonly used in heavy-duty diesels, but can add weight and noise.
 
 <span class="sources">[Haynes on timing drives](https://us.haynes.com/blogs/tips-tutorials/beginners-guide-what-timing-belt-chain) · [CDX on engine geartrains](https://courses.cdxlearning.online/mod/book/tool/print/index.php?id=55296)</span>
 
-<details id="when-valve-timing-is-lost"><summary>What happens if the timing belt breaks?</summary>
+<details id="when-valve-timing-is-lost"><summary>What happens when valve timing is lost?</summary>
 
-If the belt breaks, the crankshaft may keep turning while the camshaft stops.
-In many engines, an open valve extends into space that the piston occupies
-when it reaches the top of its stroke. Correct timing keeps the two apart.
-Without it, a rising piston can hit an open valve, bending the valve or
-damaging the piston. This design is called an **interference engine**.
+A timing belt does not have to break for the valves to fall out of step with the
+pistons. A loose belt or chain can jump one or more teeth on a pulley or sprocket.
+Wear at the joints of a timing chain can also gradually increase its length and
+alter the valve timing. Even a small timing error can reduce power or make the
+engine run unevenly.
+
+If a belt breaks, the crankshaft may keep turning while the camshaft stops. In many
+engines, an open valve extends into space that the piston occupies when it reaches
+the top of its stroke. Correct timing keeps the two apart. If the timing error is
+large enough, a rising piston can hit an open valve, bending the valve or damaging
+the piston. This design is called an **interference engine**.
 
 In a non-interference engine, there is enough clearance to avoid that collision.
-The engine will still stop running if its timing drive fails. This is why the
-manufacturer's timing-belt replacement schedule matters.
-<span class="sources">[Haynes on interference engines](https://au.haynes.com/blogs/tips-tutorials/what-is-an-interference-engine)</span>
+Incorrect timing can still prevent the engine from running. This is why the
+manufacturer's timing-belt replacement schedule and regular engine maintenance matter.
+
+<span class="sources">[Haynes on interference engines](https://au.haynes.com/blogs/tips-tutorials/what-is-an-interference-engine) · [Porsche service manual on timing belt faults](https://charm.li/Porsche/1987/924%20S%20L4-2479cc%202.5L/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Timing%20Components/Timing%20Belt/Fundamentals%20and%20Basics/General%20Information/) · [Timing chain wear and timing errors](https://www.underhoodservice.com/timing-chain-service/)</span>
 
 </details>
 
