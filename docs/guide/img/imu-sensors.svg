@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" width="520" height="260">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 245" width="520" height="245">
 <title>Accelerometer and vibrating MEMS gyroscope principles</title>
 <desc>Left: a housing accelerates to the right, and a mass suspended on springs shifts left relative to the housing. Right: a housing rotates anticlockwise; when a vibrating mass moves right, its Coriolis deflection is downwards in the rotating frame.</desc>
 <style>
-.t{font:600 16px system-ui,sans-serif;fill:var(--fig-ink,#202124)}.s{font:13px system-ui,sans-serif;fill:var(--fig-muted,#60636a)}.frame{fill:var(--fig-fill,#f1eee7);stroke:var(--fig-ink,#202124);stroke-width:1.5}.mass{fill:var(--fig-blue,#2463a8);fill-opacity:.22;stroke:var(--fig-blue,#2463a8);stroke-width:1.7}.line{fill:none;stroke:var(--fig-muted,#60636a);stroke-width:1.5;stroke-linejoin:round}.blue{fill:none;stroke:var(--fig-blue,#2463a8);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.orange{fill:none;stroke:var(--fig-orange,#c45a12);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-@media(prefers-color-scheme:dark){.t{fill:var(--fig-ink,#eee)}.s{fill:var(--fig-muted,#b9bac1)}.frame{fill:var(--fig-fill,#30323a);stroke:var(--fig-ink,#eee)}.mass{fill:var(--fig-blue,#82b5ff);stroke:var(--fig-blue,#82b5ff)}.line{stroke:var(--fig-muted,#b9bac1)}.blue{stroke:var(--fig-blue,#82b5ff)}.orange{stroke:var(--fig-orange,#f0a060)}}
+.t{font:600 16px system-ui,sans-serif;fill:var(--fig-ink,#202124)}.s{font:13px system-ui,sans-serif;fill:var(--fig-muted,#60636a)}.frame{fill:var(--fig-fill,#f1eee7);stroke:var(--fig-ink,#202124);stroke-width:1.5}.mass{fill:color-mix(in srgb,var(--fig-blue,#2463a8) 22%,var(--fig-fill,#f1eee7));stroke:var(--fig-blue,#2463a8);stroke-width:1.7}.line{fill:none;stroke:var(--fig-muted,#60636a);stroke-width:1.5;stroke-linejoin:round}.blue{fill:none;stroke:var(--fig-blue,#2463a8);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.orange{fill:none;stroke:var(--fig-orange,#c45a12);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+@media(prefers-color-scheme:dark){.t{fill:var(--fig-ink,#eee)}.s{fill:var(--fig-muted,#b9bac1)}.frame{fill:var(--fig-fill,#30323a);stroke:var(--fig-ink,#eee)}.mass{fill:color-mix(in srgb,var(--fig-blue,#82b5ff) 22%,var(--fig-fill,#30323a));stroke:var(--fig-blue,#82b5ff)}.line{stroke:var(--fig-muted,#b9bac1)}.blue{stroke:var(--fig-blue,#82b5ff)}.orange{stroke:var(--fig-orange,#f0a060)}}
 </style>
 <g text-anchor="middle">
 <text class="t" x="130" y="22">Accelerometer</text>
@@ -14,7 +14,7 @@
 <path class="line" d="M16 132H29l5-10 9 20 9-20 9 20 9-10h8"/>
 <path class="line" d="M124 132h9l9-10 14 20 14-20 14 20 14-20 14 20 12-10h20"/>
 <rect class="mass" x="78" y="111" width="46" height="42" rx="3"/>
-<text class="s" x="101" y="137" style="paint-order:stroke;stroke:var(--fig-fill,#f1eee7);stroke-width:3">Mass</text>
+<text class="s" x="101" y="137" style="paint-order:stroke;stroke:var(--fig-fill,#f1eee7);stroke-width:2">Mass</text>
 <path class="orange" d="M130 166H101m8-5-8 5 8 5"/>
 <text class="s" x="130" y="211">Mass shifts within housing</text>
 <path class="line" stroke-dasharray="4 3" d="M77 230h18"/><text class="s" x="101" y="234" text-anchor="start">Rest position</text>
@@ -25,7 +25,7 @@
 <path class="line" stroke-dasharray="4 3" d="M295 128H485M390 85V181"/>
 <rect class="line" x="367" y="112" width="46" height="32" rx="3" stroke-dasharray="4 3"/>
 <rect class="mass" x="367" y="134" width="46" height="32" rx="3"/>
-<text class="s" x="390" y="154" style="paint-order:stroke;stroke:var(--fig-fill,#f1eee7);stroke-width:3">Mass</text>
+<text class="s" x="390" y="154" style="paint-order:stroke;stroke:var(--fig-fill,#f1eee7);stroke-width:2">Mass</text>
 <path class="blue" d="M339 106H441m-8-5 8 5-8 5"/>
 <text class="s" x="390" y="96">Vibration</text>
 <path class="orange" d="M425 128V151m-5-8 5 8 5-8"/>
