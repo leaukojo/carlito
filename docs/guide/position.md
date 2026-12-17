@@ -403,12 +403,6 @@ Many systems use a mathematical technique called a **Kalman filter** or a relate
 
 ## What Carlito simulates
 
-Carlito already knows the position, orientation and velocity of each vehicle body from the physics simulation. Many of the readings that a real vehicle must estimate using sensors can therefore be calculated directly.
-
-The simulated world's origin corresponds to a position in Paris. Carlito converts the horizontal coordinates, measured in metres, into latitude and longitude. Moving east or west changes longitude, and moving north or south changes latitude.
-
-<div class="widget" data-widget="latlon-map"></div>
-
 | Reading | How Carlito obtains it |
 | --- | --- |
 | Position | Converts the world's horizontal coordinates to latitude and longitude near Paris. |
