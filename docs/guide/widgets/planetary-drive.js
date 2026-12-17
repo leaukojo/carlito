@@ -450,6 +450,10 @@
           ${parts.slice(0, 3).map((name, i) => '<option value="' + i + '">' + name + '</option>').join('')}
         </select></label>
       </div>
+      <div class="coupling-controls" role="group" aria-label="Gear set view">
+        <button type="button" data-view="front" aria-pressed="true">Front view</button>
+        <button type="button" data-view="3d" aria-pressed="false">3D view</button>
+      </div>
       <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center">
         <canvas width="660" height="660" style="width:min(100%, 19rem);height:auto;margin-inline:auto" role="img"
           aria-label="Animated end view of a planetary gear set with coloured sun, ring, planets and carrier."></canvas>
@@ -466,6 +470,8 @@
       <div class="w-readout">Positive speeds turn clockwise; negative speeds turn anticlockwise. A speed of zero holds that member still.</div>`;
     const ctx = root.querySelector('canvas').getContext('2d');
     const select = root.querySelector('select');
+    const viewButtons = [...root.querySelectorAll('[data-view]')];
+    let view = 'front';
     const inputs = [...root.querySelectorAll('input')];
     const labels = [...root.querySelectorAll('[data-speed]')];
     const planetLabel = root.querySelector('[data-planets]');
@@ -510,10 +516,81 @@
       }
       ctx.restore();
     }
+    // Oblique orthographic projection of the same set, with axial depth.
+    // The near gear faces, pins and carrier are painted in that order.
+    function paint3D() {
+      const [sun, rim, carrier] = angles;
+      const planets = pins.map(offset => {
+        const angle = carrier + offset;
+        return {angle, x: 60 * Math.cos(angle), y: 60 * Math.sin(angle)};
+      });
+      const spin = 2 * carrier - sun + turn / 60;
+      const depth = Math.sqrt(2 / 3);
+      const squash = 1 / Math.sqrt(3);
+      const edge = '#203950';
+      ctx.setTransform(2.65, 0, 0, 2.65, 330, 330);
+      ctx.rotate(Math.PI / 6);
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 1.1;
+      function layer(path, color, z, angle = 0, x = 0, y = 0, face = false) {
+        ctx.save();
+        ctx.translate(z * depth, 0);
+        ctx.scale(squash, 1);
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.fillStyle = color;
+        ctx.fill(path, 'evenodd');
+        if (face) {
+          ctx.strokeStyle = edge;
+          ctx.stroke(path);
+        }
+        ctx.restore();
+      }
+      function shaft(radius, back, front, color, shade) {
+        const section = disc(radius);
+        for (let z = back; z < front; z++) layer(section, shade, z);
+        layer(section, color, front, 0, 0, 0, true);
+      }
+      function mark(angle, radius, z, x = 0, y = 0) {
+        layer(dot, '#fff', z, 0, x + radius * Math.cos(angle), y + radius * Math.sin(angle), true);
+      }
+      // Sun shaft extends rearwards; carrier shaft extends towards the viewer.
+      shaft(11, -72, -9, colors[0], '#a45514');
+      // Interleave the meshing profiles in axial order, preserving their
+      // relative tooth phases and showing the solid width of each gear.
+      for (let z = -9; z <= 9; z++) {
+        const face = z === 9;
+        layer(ring, face ? colors[1] : '#526980', z, rim, 0, 0, face);
+        layer(wheel, face ? colors[0] : '#a45514', z, sun, 0, 0, face);
+        for (const {x, y} of planets) {
+          layer(wheel, face ? colors[3] : '#23644b', z, spin, x, y, face);
+        }
+      }
+      mark(rim - turn / 4, 97, 9);
+      mark(sun + turn / 4, 22, 9);
+      for (const {x, y} of planets) {
+        mark(spin - turn / 4, 16, 9, x, y);
+        for (let z = 10; z < 23; z++) layer(pin, '#63788c', z, 0, x, y);
+        layer(pin, '#a5bbce', 23, 0, x, y, true);
+      }
+      for (let z = 19; z <= 24; z++) {
+        const face = z === 24;
+        for (const {angle} of planets) {
+          layer(arm, face ? colors[2] : '#205886', z, angle, 0, 0, face);
+        }
+        layer(hub, face ? colors[2] : '#205886', z, carrier, 0, 0, face);
+      }
+      for (const {x, y} of planets) layer(disc(4), '#a5bbce', 25, 0, x, y, true);
+      shaft(10, 24, 68, colors[2], '#205886');
+      mark(carrier - turn / 4, 6, 68);
+    }
+
     function paint() {
+      ctx.resetTransform();
+      ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+      if (view === '3d') return paint3D();
       const [sun, rim, carrier] = angles;
       ctx.setTransform(3, 0, 0, 3, 330, 330);
-      ctx.clearRect(-110, -110, 220, 220);
       ctx.strokeStyle = '#203950';
       ctx.lineJoin = 'round';
       part(ring, colors[1], rim, 97);
@@ -533,6 +610,14 @@
       }
       part(hub, colors[2], carrier);
     }
+    viewButtons.forEach(button => button.addEventListener('click', () => {
+      view = button.dataset.view;
+      viewButtons.forEach(item => item.setAttribute('aria-pressed', item === button));
+      ctx.canvas.setAttribute('aria-label', view === '3d'
+        ? 'Animated 3D view of the sun shaft, ring, planet gears, carrier pins and carrier shaft.'
+        : 'Animated end view of a planetary gear set with coloured sun, ring, planets and carrier.');
+      paint();
+    }));
     let frame, last;
     function tick(now) {
       if (!root.isConnected) return;
