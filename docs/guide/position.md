@@ -297,11 +297,9 @@ Agricultural displays often calculate slip as a percentage of wheel speed, as in
 
 A ground-speed radar can measure speed even without satellite reception. The sensor transmits microwaves diagonally towards the soil and receives the reflected signal. As the tractor moves, the Doppler effect changes the frequency of the echo. The faster the tractor moves, the larger the shift.
 
+The computer uses the radar's mounting angle to convert the measured speed along the beam into ground speed. A seed drill or fertiliser spreader can use this speed to apply the correct amount per unit of area, even when the wheels slip (see [Implements and the PTO](implements.md)).
+
 ![Side view of a tractor travelling forwards. A ground-speed radar under the chassis directs a beam diagonally forwards towards the soil and receives the reflected microwaves.](img/ground-speed-radar.svg)
-
-The radar measures motion along the beam, so the computer uses the known mounting angle to calculate forward ground speed on level ground. Changes in this angle or in the reflecting surface can affect the reading.
-
-Ground speed also matters to the implement. A seed drill or fertiliser spreader must adjust the amount it applies to the area actually covered, not the number of wheel turns. See [Implements and the PTO](implements.md).
 
 <span class="sources">[DICKEY-john: Radar III ground-speed sensor](https://dickey-john.com/products/sensors/speed-sensors/radar-iii-speed-sensor/) · [John Deere: wheel and ground speed sources](https://displaysimulator.deere.com/onscreen_help/4640/current/en/seedstar/diagnostics_machine_speeds.htm) · [John Deere: selecting the speed source](https://displaysimulator.deere.com/onscreen_help/4640/current/en/seedstar/advanced_settings_information_and_settings_speed.htm)</span>
 
