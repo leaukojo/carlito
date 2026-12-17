@@ -76,7 +76,8 @@
     earthKey.appendChild(earthSymbol);
     var earthKeyText=document.createElement('span');earthKeyText.textContent='Intersection with Earth';earthKey.appendChild(earthKeyText);
     panel.appendChild(earthKey);
-    var svg=el('svg',{viewBox:'0 0 600 540',role:'img'},panel);
+    var svg=el('svg',{viewBox:'30 0 540 540',role:'img'},panel);
+    svg.style.cssText='max-width:34rem;margin-inline:auto';
     var controls=document.createElement('div');controls.className='w-controls';panel.appendChild(controls);
     function slider(name,min,max,step,value,callback){
       var id=prefix+'-'+name.toLowerCase().replace(/ /g,'-');
@@ -169,7 +170,7 @@
       // Displace badges only when satellite centres overlap in projection.
       var badgePositions=[];
       order.forEach(function(i){
-        var p=project(sats[i]),q=[p[0],p[1]],r=10;
+        var p=project(sats[i]),q=[p[0],p[1]],r=11;
         if(badgePositions.some(function(v){return Math.hypot(v[0]-q[0],v[1]-q[1])<2*r+3;})){
           var found=false;
           for(var d=2*r+5;d<=4*r+10&&!found;d+=r)for(var k=0;k<8&&!found;k++){
@@ -181,7 +182,7 @@
         }
         badgePositions.push(q);
         el('circle',{cx:q[0],cy:q[1],r:r,fill:'var(--bg)',stroke:colors[i],'stroke-width':2},svg);
-        text(svg,q[0],q[1]+4,String(i+1),{'font-size':11,'font-weight':700,fill:colors[i],stroke:'none'});
+        text(svg,q[0],q[1]+4.5,String(i+1),{'font-size':13,'font-weight':700,fill:colors[i],stroke:'none'});
       });
       var p=project(q.p),actual=project(receiver);
       if(first&&!agree){
