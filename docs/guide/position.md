@@ -153,7 +153,9 @@ Imagine a drone flying over a mountain. Its height above the ground tells the pi
 
 The reference ellipsoid is a smooth mathematical shape, chosen to approximate the Earth. It is convenient for calculating positions, which is why GNSS uses it. However, it does not accurately represent mean sea level everywhere.
 
-Imagine an ocean at rest, without tides or currents, extending through imaginary canals beneath the continents. Its surface would be level according to gravity, so water would not flow from one part of it to another. Because the Earth's mass is unevenly distributed, this surface would have an irregular shape rather than follow a perfect ellipsoid. A model of this surface is called the **geoid**.
+Measuring altitude above sea level is straightforward at the coast, but inland we need to know where sea level would be if the ocean extended beneath the land. The **geoid** is a model of the surface of this imaginary ocean, calculated from the Earth's gravity.
+
+Unlike the smooth reference ellipsoid, the geoid has an irregular shape because the Earth's mass is unevenly distributed and its gravitational pull varies from place to place. [This visualisation from the European Space Agency (ESA)](https://visuals.earth.esa.int/data/geoid) shows the geoid with its irregularities greatly exaggerated.
 
 There are therefore three useful ways to describe height:
 
