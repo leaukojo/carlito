@@ -262,7 +262,7 @@ shows the assembled wheels sliced along the shaft axis.
 As the wheels turn, each trough keeps the same curved profile in this section. The blades
 divide the trough into passages. When the wheels turn at different speeds, each impeller
 passage faces one turbine passage after another across the gap. Select **Show blades** to
-slow the animation and see where the blades cross the cutting plane. 
+hold the green cutting planes still and see the blades pass through the section.
 
 <div class="widget" data-widget="coupling-fans" data-coupling-stage="shaped-wheels"></div>
 
