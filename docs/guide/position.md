@@ -48,7 +48,7 @@ The receiver can add or subtract the same distance from all three pseudoranges u
 
 #### From three spheres to four
 
-In the two-dimensional example, there are three unknowns: two position coordinates and the clock error. In three dimensions, there are four: three position coordinates and the clock error. A real receiver finds them by solving equations. This is why a receiver using a single constellation normally needs at least four satellites to obtain a **3D fix**, a position including height.
+In the two-dimensional example, there are three unknowns: two position coordinates and the clock error. In three dimensions, there are four: three position coordinates and the clock error. A real receiver finds them by solving equations. This is why a receiver using a single GNSS system normally needs at least four satellites to obtain a **3D fix**, a position including height.
 
 <div class="widget" data-widget="gps-clock-3d"></div>
 
@@ -58,7 +58,7 @@ With three satellites and an unknown clock error, the possible positions form a 
 
 If the receiver assumes a known height, for example from its last reliable position, it can look for points where this curve crosses the surface at that height. Unlike a measured satellite distance, the assumed height is unaffected by the clock error. The receiver can then determine its horizontal position and clock error, using its last known position to help choose between candidates if necessary. This is called a **2D fix**. An incorrect assumed height can also introduce horizontal position errors.
 
-| Satellites | Receiver clock | Altitude | Possible positions |
+| Satellites | Receiver clock | Height | Possible positions |
 |---|---|---|---|
 | 2 | Known | Unknown | A circle |
 | 2 | Known | Known | Generally two points |
@@ -115,7 +115,7 @@ A **map projection** converts positions on the curved Earth into two coordinates
 |---|---|
 | Geographical (WGS 84) | Latitude, longitude and height above the reference ellipsoid. |
 | Earth-centred Cartesian (ECEF) | Three coordinates (X, Y, Z) in metres, with the origin at the centre of the Earth. |
-| Universal Transverse Mercator (UTM) | Easting and northing in metres within a geographical zone. |
+| Universal Transverse Mercator (UTM) | Easting and northing (eastward and northward coordinates) in metres within a geographical zone. |
 | Local Cartesian (ENU: east, north, up) | Three coordinates in metres along axes pointing east, north and up at a chosen reference point. |
 
 Select a position on the map and change the coordinate system to see how the same location can be expressed in different ways. The conversions use WGS 84, although the interactive globe is drawn as a sphere.
@@ -230,9 +230,9 @@ Rather than simply subtracting successive positions, a GNSS receiver can measure
 
 <span class="sources">[ESA: GNSS position and velocity measurements](https://gssc.esa.int/navipedia/index.php/GNSS_Receivers_General_Introduction)</span>
 
-Tyre size also affects wheel-based speed measurements. A larger tyre needs fewer revolutions to cover the same road. If the computer still uses the original, smaller circumference, it underestimates the speed. Smaller or worn tyres have the opposite effect. The same error affects the calculated [distance travelled](#distance-and-time).
-
 ### Why a speedometer can read high
+
+Tyre size also affects wheel-based speed measurements. A larger tyre needs fewer revolutions to cover the same road. If the computer still uses the original, smaller circumference, it underestimates the speed. Smaller or worn tyres have the opposite effect. The same error affects the calculated [distance travelled](#distance-and-time).
 
 Many road vehicle speedometers intentionally indicate a slightly higher speed than the vehicle's actual speed. UN Regulation No. 39 requires the indicated speed not to be lower than actual speed under its specified approval test conditions, and limits how much higher it may be. Manufacturers therefore allow a margin for differences in tyre rolling circumference and other measurement errors. The rule does not guarantee an accurate reading under every possible condition or after fitting tyres of a different size.
 
