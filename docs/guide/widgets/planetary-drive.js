@@ -445,12 +445,13 @@
   function makeBasics(root) {
     const rpm = n => (Math.abs(n) < 1e-8 ? 0 : n).toLocaleString('en-GB', {maximumFractionDigits: 1}) + ' rpm';
     root.innerHTML = `
-      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center">
+      <div class="coupling-controls" role="group" aria-label="Gear set view" style="justify-content:center;margin-bottom:.65rem">
+        <button type="button" data-view="front" aria-pressed="true">Front view</button>
+        <button type="button" data-view="3d" aria-pressed="false">3D view</button>
+        <button type="button" data-view="shafts" aria-pressed="false">Shafts</button>
+      </div>
+      <div data-motion-panel style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center">
         <div style="flex:1 1 15rem;min-width:0;display:grid;justify-items:center;gap:.35rem">
-          <div class="coupling-controls" role="group" aria-label="Gear set view" style="justify-content:center">
-            <button type="button" data-view="front" aria-pressed="true">Front view</button>
-            <button type="button" data-view="3d" aria-pressed="false">3D view</button>
-          </div>
           <canvas width="660" height="660" style="display:block;width:100%;max-width:19rem;height:auto" role="img"
             aria-label="Animated end view of a planetary gear set with coloured sun, ring, planets and carrier."></canvas>
         </div>
@@ -480,13 +481,68 @@
           </div>
         </div>
       </div>
-      <div class="w-readout">Positive speeds turn clockwise; negative speeds turn anticlockwise. A speed of zero holds that member still.</div>`;
+      <div data-motion-note class="w-readout">Positive speeds turn clockwise; negative speeds turn anticlockwise. A speed of zero holds that member still.</div>
+      <div data-shaft-panel style="display:none">
+        <div class="coupling-controls" role="group" aria-label="Power flow example" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.4rem">
+          ${['Combine power','Split power','Reduction','Reverse'].map((name,i) => `<button type="button" data-example="${i}" aria-pressed="false">${name}</button>`).join('')}
+        </div>
+        <svg viewBox="0 0 560 240" role="img" aria-label="Longitudinal section showing three independent coaxial connections: sun shaft, hollow ring sleeve and carrier shaft." style="display:block;width:100%;max-width:35rem;margin:.7rem auto" font-size="15" font-weight="600" fill="currentColor">
+          <!-- The dashed line is the common axis, not a physical connection. -->
+          <path d="M20 125H540" stroke="var(--fig-muted)" stroke-dasharray="5 5" opacity=".55"/>
+          <!-- The orange shaft passes inside the ring sleeve without touching it. -->
+          <path d="M52 116H268V134H52Z" fill="${colors[0]}" stroke="#9c5013" stroke-width="1.4"/>
+          <!-- Upper and lower halves of a hollow sleeve and its integral ring drum. -->
+          <g fill="${colors[1]}" stroke="#526980" stroke-width="1.5" stroke-linejoin="round">
+            <path d="M116 92H210V43H310V56H225V103H116Z"/>
+            <path d="M116 158H210V207H310V194H225V147H116Z"/>
+            <!-- Section through the internally toothed ring. -->
+            <path d="M243 56H310V67H302V62H294V67H286V62H278V67H270V62H262V67H254V62H243Z"/>
+            <path d="M243 194H310V183H302V188H294V183H286V188H278V183H270V188H262V183H254V188H243Z"/>
+          </g>
+          <!-- Sun and two planet sections. The lower planet represents another pin. -->
+          <g fill="${colors[0]}" stroke="#9c5013" stroke-width="1.5">
+            <path d="M252 103H309V116H252ZM252 134H309V147H252Z"/>
+            <path d="M252 103V101H309V103M252 147V149H309V147" fill="none" stroke-width="3"/>
+          </g>
+          <g fill="${colors[3]}" stroke="#23644b" stroke-width="1.5">
+            <rect x="252" y="67" width="57" height="34" rx="2"/>
+            <rect x="252" y="149" width="57" height="34" rx="2"/>
+            <path d="M254 70H307M254 98H307M254 152H307M254 180H307" fill="none" stroke-width="2" opacity=".75"/>
+          </g>
+          <!-- Carrier pins, carrier arms and its separate shaft. -->
+          <g fill="${colors[2]}" stroke="#205886" stroke-width="1.5" stroke-linejoin="round">
+            <path d="M275 80H337V88H275ZM275 162H337V170H275Z"/>
+            <path d="M330 75H344V116H503V134H344V175H330Z"/>
+          </g>
+          <g stroke="var(--fig-muted)" stroke-width="1.2" fill="none">
+            <path d="M87 29V112M156 211V158M402 29V116"/>
+          </g>
+          <g text-anchor="middle">
+            <text x="87" y="20">Sun shaft</text>
+            <text x="156" y="229">Ring sleeve</text>
+            <text x="402" y="20">Carrier shaft</text>
+          </g>
+          <g data-shaft-arrows></g>
+        </svg>
+        <div data-shaft-roles style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem">
+          ${parts.slice(0,3).map((name,i) => `<div style="border-top:4px solid ${colors[i]};padding:.4rem .2rem;text-align:center;min-width:0;overflow-wrap:anywhere">
+            <strong>${name}</strong><div data-role style="font-weight:650"></div>
+            <div data-shaft-speed></div><div data-torque></div><div data-power style="font-size:.9em;color:var(--muted)"></div>
+          </div>`).join('')}
+        </div>
+        <div class="w-readout"><strong data-example-title></strong><div data-example-caption></div><div style="margin-top:.4rem;font-size:.85em;color:var(--muted)">Ideal steady-speed example. Arrows show the direction of power, not rotation. A stationary shaft can transmit torque but no power.</div></div>
+      </div>`;
     const ctx = root.querySelector('canvas').getContext('2d');
     const calculateButtons = [...root.querySelectorAll('[data-calculate]')];
     const calculatedHints = [...root.querySelectorAll('[data-calculated]')];
     let calculated = 2;
     const viewButtons = [...root.querySelectorAll('[data-view]')];
     let view = 'front';
+    const motionPanel = root.querySelector('[data-motion-panel]');
+    const motionNote = root.querySelector('[data-motion-note]');
+    const shaftPanel = root.querySelector('[data-shaft-panel]');
+    const exampleButtons = [...root.querySelectorAll('[data-example]')];
+    let example = -1, torqueDirection = 1;
     const inputs = [...root.querySelectorAll('input')];
     const labels = [...root.querySelectorAll('[data-speed]')];
     const planetLabel = root.querySelector('[data-planets]');
@@ -508,14 +564,81 @@
         inputs[i].setAttribute('aria-valuetext', rpm(speeds[i]));
       });
       planetLabel.textContent = rpm(speeds[2] - speeds[0]);
+      if (view === 'shafts') updateShafts();
     }
     calculateButtons.forEach((button, i) => button.addEventListener('click', () => {
       if (calculated === i) return;
       inputs[calculated].value = Math.max(-2000, Math.min(2000, Math.round(speeds[calculated] / 100) * 100));
       calculated = i;
+      example = -1;
       update();
     }));
-    inputs.forEach(input => input.addEventListener('input', update));
+    inputs.forEach(input => input.addEventListener('input', () => {
+      example = -1;
+      update();
+    }));
+
+    // A prescribed steady torque direction is needed: speeds alone do not
+    // determine which member supplies power. External torques sum to zero.
+    const examples = [
+      {speeds:[1600,800,1000], calculated:2, sign:1, title:'Two inputs, one output',
+        caption:'The sun and ring drive the carrier. Their torques add: 100 + 300 = 400 N·m.'},
+      {speeds:[1600,800,1000], calculated:2, sign:-1, title:'One input, two outputs',
+        caption:'The carrier drives both the sun and ring. Their torque shares are fixed by the tooth counts; their power shares depend on speed.'},
+      {speeds:[1600,0,400], calculated:2, sign:1, title:'One member held still',
+        caption:'A brake holds the ring. The sun drives the carrier four times more slowly, with four times the torque.'},
+      {speeds:[1200,-400,0], calculated:1, sign:1, title:'Reverse rotation',
+        caption:'A brake holds the carrier. The sun drives the ring in the opposite direction at one third of its speed.'}
+    ];
+    const shaftRoles = [...root.querySelectorAll('[data-role]')];
+    const shaftSpeeds = [...root.querySelectorAll('[data-shaft-speed]')];
+    const shaftTorques = [...root.querySelectorAll('[data-torque]')];
+    const shaftPowers = [...root.querySelectorAll('[data-power]')];
+    const arrows = root.querySelector('[data-shaft-arrows]');
+    const exampleTitle = root.querySelector('[data-example-title]');
+    const exampleCaption = root.querySelector('[data-example-caption]');
+    function updateShafts() {
+      const torques = [100,300,-400].map(t => t * torqueDirection);
+      const powers = speeds.map((n,i) => n * torques[i] * turn / 60000);
+      const ink = p => p > 1e-8 ? '#a461dc' : p < -1e-8 ? 'var(--fig-green)' : '#d33948';
+      // Each arrow terminates at its own shaft. The ring arrow approaches
+      // the upper wall of the hollow sleeve, not the central sun shaft.
+      const ports = [[18,49,125],[79,113,97],[542,506,125]];
+      const lines = ports.map(([outer,inner,y],i) => {
+        const p = powers[i], color = ink(p);
+        if (Math.abs(p) < 1e-8) {
+          return `<g stroke="${color}" stroke-width="3" stroke-linecap="round">
+            <path d="M${inner} ${y-10}V${y+10}M${inner-5} ${y-10}V${y+10}"/>
+          </g>`;
+        }
+        const from = p > 0 ? outer : inner, to = p > 0 ? inner : outer;
+        const d = Math.sign(to-from);
+        return `<g stroke="${color}" fill="${color}" stroke-width="3" stroke-linecap="round">
+          <path d="M${from} ${y}H${to-d*7}" fill="none"/>
+          <path d="M${to} ${y}l${-d*9} -5v10Z" stroke="none"/>
+        </g>`;
+      });
+      arrows.innerHTML = lines.join('');
+      powers.forEach((p,i) => {
+        shaftRoles[i].textContent = p > 1e-8 ? 'Input' : p < -1e-8 ? 'Output' : example >= 2 ? 'Held still' : 'Stationary';
+        shaftRoles[i].style.color = ink(p);
+        shaftSpeeds[i].textContent = rpm(speeds[i]);
+        shaftTorques[i].textContent = Math.abs(torques[i]) + ' N·m';
+        shaftPowers[i].textContent = Math.abs(p).toFixed(1) + ' kW';
+      });
+      exampleButtons.forEach((button,i) => button.setAttribute('aria-pressed', i === example));
+      exampleTitle.textContent = example >= 0 ? examples[example].title : 'Power flow at the current speeds';
+      exampleCaption.textContent = example >= 0 ? examples[example].caption
+        : 'For this illustration, the applied torque direction is fixed. Choose an example to see a particular input and output arrangement.';
+    }
+    exampleButtons.forEach((button,i) => button.addEventListener('click', () => {
+      const preset = examples[i];
+      calculated = preset.calculated;
+      torqueDirection = preset.sign;
+      example = i;
+      inputs.forEach((input,j) => {input.value = preset.speeds[j];});
+      update();
+    }));
 
     const dot = disc(3), hub = disc(12), pin = disc(6);
     function part(path, color, angle, mark = 0) {
@@ -604,6 +727,7 @@
     function paint() {
       ctx.resetTransform();
       ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+      if (view === 'shafts') return;
       if (view === '3d') return paint3D();
       const [sun, rim, carrier] = angles;
       ctx.setTransform(3, 0, 0, 3, 330, 330);
@@ -629,6 +753,11 @@
     viewButtons.forEach(button => button.addEventListener('click', () => {
       view = button.dataset.view;
       viewButtons.forEach(item => item.setAttribute('aria-pressed', item === button));
+      const showShafts = view === 'shafts';
+      motionPanel.style.display = showShafts ? 'none' : 'flex';
+      motionNote.style.display = showShafts ? 'none' : 'block';
+      shaftPanel.style.display = showShafts ? 'block' : 'none';
+      if (showShafts) updateShafts();
       ctx.canvas.setAttribute('aria-label', view === '3d'
         ? 'Animated 3D view of the sun shaft, ring, planet gears, carrier pins and carrier shaft.'
         : 'Animated end view of a planetary gear set with coloured sun, ring, planets and carrier.');
