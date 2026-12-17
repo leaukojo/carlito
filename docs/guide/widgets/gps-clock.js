@@ -43,6 +43,7 @@
     var panel=document.createElement('div');panel.id=prefix+'-panel';panel.setAttribute('role','tabpanel');root.appendChild(panel);
     var key=document.createElement('div');key.className='gps-key';panel.appendChild(key);
     var svg=el('svg',{viewBox:'-45 -55 710 600',role:'img'},panel);
+    svg.style.cssText='max-width:38rem;margin-inline:auto';
     var controls=document.createElement('div');controls.className='w-controls';panel.appendChild(controls);
     var sliderLabel=document.createElement('label');sliderLabel.setAttribute('for',prefix+'-slider');controls.appendChild(sliderLabel);
     var input=document.createElement('input');input.type='range';input.id=prefix+'-slider';input.step=.1;controls.appendChild(input);
@@ -66,6 +67,8 @@
       var value=Number(input.value);values[mode]=value;
       var first=mode===0,q=solve(first?value:bias-value),agree=(first?q.error:q.mismatch)<.01;
       svg.innerHTML='';
+      // Fixed bounds within each tab include the full range of clock offsets.
+      svg.setAttribute('viewBox',first?'-32 -45 678 450':'-32 -45 678 575');
       svg.setAttribute('aria-label',first?'Two distance circles still intersect when the clock error is ignored, producing an incorrect position.':'Three distance circles. Adjust the assumed clock error until the third circle passes through the calculated position.');
       var count=first?2:3;
       for(var i=0;i<count;i++){
