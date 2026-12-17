@@ -398,6 +398,30 @@ Some cars have a **brake-throttle override** that reduces engine power when the 
 accelerator inputs conflict. The engine can then settle at a lower speed.
 <span class="sources">[NHTSA's description of brake-throttle override](https://www.nhtsa.gov/sites/nhtsa.gov/files/fmvss_124_bto_nprm_final.pdf#page=15)</span>
 
+<details id="torque-converter-with-manual-gearbox"><summary>Why not use a torque converter with a manual gearbox?</summary>
+
+A torque converter would let a manual car pull away smoothly and stop in gear without
+stalling. But a friction clutch does another job: it disconnects the engine during a gear
+change. Even with its lock-up clutch open, a torque converter can still pass torque
+through the oil. This can make the old gear difficult to disengage and force the
+[synchronisers](gearbox-kinds.md#synchronising-speeds) to work against that torque
+while matching speeds.
+
+One solution is to fit both devices: a torque converter for pulling away and a separate
+friction clutch for changing gears. The converter adds weight, cost and an oil circuit
+that must carry away the heat generated during slip. For most manual cars, a friction
+clutch alone does both jobs with less hardware.
+
+Nevertheless, the combination has been used in practice. The Porsche 911 Sportomatic
+had a manual gear lever but no clutch pedal: touching the lever operated a separate
+clutch automatically. Some heavy-haulage trucks use the same combination, with either
+manual or automated gear selection. The converter multiplies torque when pulling a
+very heavy load away from rest and avoids wearing out the friction clutch by slipping
+it during the start.
+<span class="sources">[Porsche Sportomatic road test](https://www.caranddriver.com/reviews/a15143072/1968-porsche-911-sportomatic-archived-road-test-review/) · [ZF Transmatic manual gearbox](https://archive.commercialmotor.com/article/2nd-january-1976/19/automated-heavy-driving-) · [ZF TraXon Torque](https://www.zf.com/products/en/special_vehicles/products_64416.html)</span>
+
+</details>
+
 ## Dual clutch
 
 A [dual-clutch gearbox](gearbox-kinds.md#the-dual-clutch-gearbox) gives the engine two paths
