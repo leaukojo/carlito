@@ -449,6 +449,7 @@
         <button type="button" data-view="front" aria-pressed="true">Front view</button>
         <button type="button" data-view="3d" aria-pressed="false">3D view</button>
         <button type="button" data-view="shafts" aria-pressed="false">Shafts</button>
+        <button type="button" data-view="shafts3d" aria-pressed="false">3D shafts</button>
       </div>
       <div data-motion-panel style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center">
         <div style="flex:1 1 15rem;min-width:0;display:grid;justify-items:center;gap:.35rem">
@@ -486,7 +487,7 @@
         <div class="coupling-controls" role="group" aria-label="Power flow example" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.4rem">
           ${['Combine power','Split power','Reduction','Reverse'].map((name,i) => `<button type="button" data-example="${i}" aria-pressed="false">${name}</button>`).join('')}
         </div>
-        <svg viewBox="0 0 560 240" role="img" aria-label="Longitudinal section showing three independent coaxial connections: sun shaft, hollow ring sleeve and carrier shaft." style="display:block;width:100%;max-width:35rem;margin:.7rem auto" font-size="15" font-weight="600" fill="currentColor">
+        <svg data-shaft-section viewBox="0 0 560 240" role="img" aria-label="Longitudinal section showing three independent coaxial connections: sun shaft, hollow ring sleeve and carrier shaft." style="display:block;width:100%;max-width:35rem;margin:.7rem auto" font-size="15" font-weight="600" fill="currentColor">
           <!-- The dashed line is the common axis, not a physical connection. -->
           <path d="M20 125H540" stroke="var(--fig-muted)" stroke-dasharray="5 5" opacity=".55"/>
           <!-- The orange shaft passes inside the ring sleeve without touching it. -->
@@ -524,6 +525,7 @@
           </g>
           <g data-shaft-arrows></g>
         </svg>
+        <canvas data-shaft-3d width="1120" height="640" role="img" aria-label="Animated oblique view of three independent shafts and the planetary gears" style="display:none;width:100%;max-width:35rem;height:auto;margin:.7rem auto"></canvas>
         <div data-shaft-roles style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem">
           ${parts.slice(0,3).map((name,i) => `<div style="border-top:4px solid ${colors[i]};padding:.4rem .2rem;text-align:center;min-width:0;overflow-wrap:anywhere">
             <strong>${name}</strong><div data-role style="font-weight:650"></div>
@@ -541,6 +543,10 @@
     const motionPanel = root.querySelector('[data-motion-panel]');
     const motionNote = root.querySelector('[data-motion-note]');
     const shaftPanel = root.querySelector('[data-shaft-panel]');
+    const shaftSection = root.querySelector('[data-shaft-section]');
+    const shaftCanvas = root.querySelector('[data-shaft-3d]');
+    const shaftCtx = shaftCanvas.getContext('2d');
+    const isShaftView = () => view === 'shafts' || view === 'shafts3d';
     const exampleButtons = [...root.querySelectorAll('[data-example]')];
     let example = 0, torqueDirection = 1;
     const inputs = [...root.querySelectorAll('input')];
@@ -564,7 +570,7 @@
         inputs[i].setAttribute('aria-valuetext', rpm(speeds[i]));
       });
       planetLabel.textContent = rpm(speeds[2] - speeds[0]);
-      if (view === 'shafts') updateShafts();
+      if (isShaftView()) updateShafts();
     }
     calculateButtons.forEach((button, i) => button.addEventListener('click', () => {
       if (calculated === i) return;
@@ -657,7 +663,8 @@
     }
     // Oblique orthographic projection of the same set, with axial depth.
     // The near gear faces, pins and carrier are painted in that order.
-    function paint3D() {
+    function paint3D(context = ctx, withShafts = false) {
+      const ctx = context;
       const [sun, rim, carrier] = angles;
       const planets = pins.map(offset => {
         const angle = carrier + offset;
@@ -667,8 +674,11 @@
       const depth = Math.sqrt(2 / 3);
       const squash = 1 / Math.sqrt(3);
       const edge = '#203950';
-      ctx.setTransform(2.65, 0, 0, 2.65, 330, 330);
-      ctx.rotate(Math.PI / 6);
+      const zoom = withShafts ? 1.46 : 2.65;
+      const inclination = withShafts ? Math.PI / 12 : Math.PI / 6;
+      ctx.setTransform(withShafts ? 2 * zoom : zoom, 0, 0, withShafts ? 2 * zoom : zoom,
+        withShafts ? 620 : 330, withShafts ? 320 : 330);
+      ctx.rotate(inclination);
       ctx.lineJoin = 'round';
       ctx.lineWidth = 1.1;
       function layer(path, color, z, angle = 0, x = 0, y = 0, face = false) {
@@ -693,8 +703,44 @@
       function mark(angle, radius, z, x = 0, y = 0) {
         layer(dot, '#fff', z, 0, x + radius * Math.cos(angle), y + radius * Math.sin(angle), true);
       }
+      // Shaft witness stripes follow the cylindrical surface. Only draw
+      // stripes on the half facing the viewer.
+      function stripes(radius, back, front, angle) {
+        for (let i = 0; i < 3; i++) {
+          const phase = angle + i * turn / 3;
+          if (Math.cos(phase) > 0) continue;
+          const x = radius * Math.cos(phase) * squash;
+          const y = radius * Math.sin(phase);
+          ctx.strokeStyle = '#e9f4fa';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(back * depth + x, y);
+          ctx.lineTo(front * depth + x, y);
+          ctx.stroke();
+        }
+        ctx.lineWidth = 1.1;
+      }
       // Sun shaft extends rearwards; carrier shaft extends towards the viewer.
-      shaft(11, -72, -9, colors[0], '#a45514');
+      shaft(11, withShafts ? -184 : -72, -9, colors[0], '#a45514');
+      if (withShafts) {
+        stripes(11, -178, -153, sun);
+        const annulus = (outer, inner) => {
+          const p = disc(outer);
+          p.addPath(disc(inner));
+          return p;
+        };
+        // A continuous annular sleeve leaves radial clearance around the
+        // sun shaft. Its rear web joins the outer rim, not the sun.
+        const sleeve = annulus(25, 15);
+        for (let z = -116; z < -30; z++) layer(sleeve, '#526980', z);
+        layer(sleeve, colors[1], -30, rim, 0, 0, true);
+        stripes(25, -110, -92, rim);
+        const web = annulus(102, 15);
+        for (let z = -32; z < -26; z++) layer(web, '#526980', z);
+        layer(web, colors[1], -26, rim, 0, 0, true);
+        const drum = annulus(102, 97);
+        for (let z = -25; z < -9; z++) layer(drum, '#526980', z);
+      }
       // Interleave the meshing profiles in axial order, preserving their
       // relative tooth phases and showing the solid width of each gear.
       for (let z = -9; z <= 9; z++) {
@@ -720,14 +766,92 @@
         layer(hub, face ? colors[2] : '#205886', z, carrier, 0, 0, face);
       }
       for (const {x, y} of planets) layer(disc(4), '#a5bbce', 25, 0, x, y, true);
-      shaft(10, 24, 68, colors[2], '#205886');
-      mark(carrier - turn / 4, 6, 68);
+      const carrierEnd = withShafts ? 123 : 68;
+      shaft(10, 24, carrierEnd, colors[2], '#205886');
+      if (withShafts) stripes(10, 89, 117, carrier);
+      mark(carrier - turn / 4, 6, carrierEnd);
+      if (withShafts) drawShaftLabels(ctx, zoom, inclination);
+    }
+
+    function drawShaftLabels(ctx, zoom, inclination) {
+      // Convert the same axial projection to screen coordinates for
+      // independent labels and arrows, which stay horizontal and readable.
+      const depth = Math.sqrt(2 / 3), squash = 1 / Math.sqrt(3);
+      const c = Math.cos(inclination), s = Math.sin(inclination);
+      function project(z, x = 0, y = 0) {
+        const u = z * depth + x * squash;
+        return [310 + zoom * (c*u - s*y), 160 + zoom * (s*u + c*y)];
+      }
+      ctx.setTransform(2, 0, 0, 2, 0, 0);
+      const theme = getComputedStyle(root);
+      const muted = theme.getPropertyValue('--fig-muted').trim() || '#64748b';
+      const text = theme.getPropertyValue('--ink').trim() || '#203950';
+      const green = theme.getPropertyValue('--fig-green').trim() || '#268348';
+      const powers = speeds.map((n,i) => n * [100,300,-400][i] * torqueDirection);
+      function label(name, anchor, x, y, bend, align = 'center') {
+        ctx.strokeStyle = muted;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(...anchor);
+        ctx.lineTo(...bend);
+        ctx.lineTo(x, y < bend[1] ? y + 5 : y - 16);
+        ctx.stroke();
+        ctx.fillStyle = text;
+        ctx.font = '600 15px system-ui, sans-serif';
+        ctx.textAlign = align;
+        ctx.fillText(name, x, y);
+      }
+      label('Sun shaft', project(-161, 0, -11), 103, 31, [125, 53]);
+      label('Ring sleeve', project(-90, 0, 25), 119, 274, [169, 242]);
+      label('Carrier shaft', project(97, 0, 10), 465, 283, [465, 245]);
+      // Power enters/leaves along each independent connection. The sleeve
+      // arrow is offset onto its outer wall so it cannot be read as sun drive.
+      const ports = [
+        [project(-225), project(-187)],
+        [project(-154, 0, 24), project(-117, 0, 24)],
+        [project(165), project(126)]
+      ];
+      ports.forEach(([outer,inner],i) => {
+        const p = powers[i];
+        const color = p > 0 ? '#a461dc' : p < 0 ? green : '#d33948';
+        ctx.strokeStyle = ctx.fillStyle = color;
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        if (Math.abs(p) < 1e-8) {
+          const [x,y] = inner;
+          ctx.beginPath();
+          for (const offset of [0,5]) {
+            ctx.moveTo(x-c*offset-s*9, y-s*offset+c*9);
+            ctx.lineTo(x-c*offset+s*9, y-s*offset-c*9);
+          }
+          ctx.stroke();
+          return;
+        }
+        const from = p > 0 ? outer : inner, to = p > 0 ? inner : outer;
+        const d = Math.hypot(to[0]-from[0], to[1]-from[1]);
+        const dx = (to[0]-from[0])/d, dy = (to[1]-from[1])/d;
+        ctx.beginPath();
+        ctx.moveTo(...from);
+        ctx.lineTo(to[0]-dx*8,to[1]-dy*8);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(...to);
+        ctx.lineTo(to[0]-dx*10-dy*5,to[1]-dy*10+dx*5);
+        ctx.lineTo(to[0]-dx*10+dy*5,to[1]-dy*10-dx*5);
+        ctx.closePath();
+        ctx.fill();
+      });
     }
 
     function paint() {
+      if (view === 'shafts3d') {
+        shaftCtx.resetTransform();
+        shaftCtx.clearRect(0,0,shaftCanvas.width,shaftCanvas.height);
+        return paint3D(shaftCtx, true);
+      }
+      if (view === 'shafts') return;
       ctx.resetTransform();
       ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-      if (view === 'shafts') return;
       if (view === '3d') return paint3D();
       const [sun, rim, carrier] = angles;
       ctx.setTransform(3, 0, 0, 3, 330, 330);
@@ -753,7 +877,9 @@
     viewButtons.forEach(button => button.addEventListener('click', () => {
       view = button.dataset.view;
       viewButtons.forEach(item => item.setAttribute('aria-pressed', item === button));
-      const showShafts = view === 'shafts';
+      const showShafts = isShaftView();
+      shaftSection.style.display = view === 'shafts' ? 'block' : 'none';
+      shaftCanvas.style.display = view === 'shafts3d' ? 'block' : 'none';
       motionPanel.style.display = showShafts ? 'none' : 'flex';
       motionNote.style.display = showShafts ? 'none' : 'block';
       shaftPanel.style.display = showShafts ? 'block' : 'none';
