@@ -268,8 +268,6 @@ There are several ways of measuring heading:
 
 When a tyre rolls freely, each revolution moves the vehicle by approximately one tyre circumference. The computer can estimate road speed from the number of revolutions per second, using the [wheel-speed sensors](electronics-basics.md#speed-and-position-measurement) already used by ABS.
 
-A speedometer normally displays speed without indicating whether the vehicle is moving forwards or backwards. The computer can also use a signed speed along the vehicle's length (longitudinal speed): positive forwards, negative backwards.
-
 As explained in [Slip and the grip curve](slip.md#slip-ratio-along-the-wheel), the rotation of a wheel does not always reflect the movement of the vehicle. Comparing several wheel sensors helps: during wheelspin in a two-wheel-drive car, the non-driven wheels may give a better estimate. If all wheels slip together, however, an independent measurement such as GNSS is useful.
 
 An ambulance siren sounds higher-pitched as it approaches and lower-pitched as it moves away. The movement changes the frequency of the waves reaching the listener. This is called the **Doppler effect**.
