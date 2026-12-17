@@ -141,6 +141,18 @@
       buttons.forEach(function(b,i){b.setAttribute('aria-pressed',String(i+1===step));});
       az.input.value=yaw;elev.input.value=pitch;az.output.textContent=yaw+'°';elev.output.textContent=pitch+'°';
       svg.innerHTML='';svg.setAttribute('aria-label','Rotatable three-dimensional trilateration, with a perfectly synchronised clock. '+messages[step-1]);
+      // Frame the active spheres, keeping a fixed scale for each step as the view rotates.
+      var bodies=sats.slice(0,step).map(function(s,i){return {centre:s,r:radii[i]};});
+      if(earthInput.checked)bodies.push({centre:earthCentre,r:earthRadius});
+      var diameter=0,left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+      bodies.forEach(function(a){
+        bodies.forEach(function(b){diameter=Math.max(diameter,norm(sub(a.centre,b.centre))+a.r+b.r);});
+        var q=project(a.centre),r=a.r*59;
+        left=Math.min(left,q[0]-r);right=Math.max(right,q[0]+r);top=Math.min(top,q[1]-r);bottom=Math.max(bottom,q[1]+r);
+      });
+      var size=Math.ceil(diameter*59+28),cx=(left+right)/2,cy=(top+bottom)/2;
+      svg.setAttribute('viewBox',[cx-size/2,cy-size/2,size,size].join(' '));
+      svg.style.maxWidth=(28*size/340)+'rem';
       var order=sats.map(function(s,i){return i;}).slice(0,step).sort(function(i,j){return project(sats[i])[2]-project(sats[j])[2];});
       if(earthInput.checked)drawEarth();
       // Orthographic projection: a sphere has a circular silhouette at every view angle.
