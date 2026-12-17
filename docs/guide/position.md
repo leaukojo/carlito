@@ -153,6 +153,8 @@ For a point on the WGS 84 ellipsoid, the two angles can differ by up to approxim
 - **Altitude above mean sea level:** height above a reference surface called the geoid, which approximates mean sea level even beneath the continents. A geoid model allows a receiver to convert ellipsoidal height to this kind of altitude.
 - **Height above ground:** the vertical distance above the local terrain. A drone can estimate this using a terrain elevation model or measure it directly using a downward-facing distance sensor.
 
+Depending on the location, the geoid can lie above or below the reference ellipsoid by as much as about 100 metres. If local mean sea level is 30 metres below the ellipsoid, a car 10 metres above sea level has an ellipsoidal height of −20 metres.
+
 A drone flying over a mountain can therefore have a large altitude above sea level while being only a few metres above the ground.
 
 </details>
