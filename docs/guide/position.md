@@ -34,6 +34,36 @@ In three dimensions, each distance measurement gives a sphere rather than a circ
 
 <div class="widget" data-widget="trilateration-3d"></div>
 
+<details><summary>What data does a GPS satellite transmit?</summary>
+
+A GPS satellite continuously broadcasts a **navigation message**. It does not send its current coordinates directly: instead, it sends mathematical parameters that allow the receiver to calculate the satellite's position at the time the signal was transmitted.
+
+| Data | Purpose |
+|---|---|
+| Timing information | Identifies when parts of the signal were transmitted. |
+| **Ephemeris** | Precise orbital parameters describing the transmitting satellite's orbit. |
+| Clock corrections | Account for small errors in the satellite's clock. |
+| **Almanac** | Approximate orbital information about the entire constellation, helping the receiver find other satellites. |
+| Satellite health | Indicates whether a satellite should be used for navigation. |
+| Ionospheric model | Helps estimate delays caused by the electrically charged upper atmosphere. |
+| UTC parameters | Allow GPS time to be converted to Coordinated Universal Time (UTC), the basis of civil time. |
+
+The traditional civilian GPS signal (L1 C/A) carries this message at just 50 bits per second. A frame of 1,500 bits takes 30 seconds to transmit and is divided into five subframes:
+
+| Subframe | Main contents |
+|---|---|
+| 1 | Satellite clock corrections and health information. |
+| 2–3 | Ephemeris. |
+| 4–5 | Almanac and other system information, spread across successive frames. |
+
+The clock and ephemeris data repeat every 30 seconds, while the full 25-frame cycle takes 12 minutes 30 seconds. A receiver starting without up-to-date orbital information must wait to receive it, although it does not need the entire almanac before calculating a position. Newer GPS signals use different message formats and data rates.
+
+Despite this low data rate, GPS can measure signal delays much shorter than the duration of a single message bit. The distance measurements use a much faster repeating digital pattern transmitted alongside the navigation data (see [How GNSS measures signal travel time](#satellite-geometry-and-positioning-accuracy)).
+
+<span class="sources">[ESA: GPS navigation message](https://gssc.esa.int/navipedia/index.php/GPS_Navigation_Message) · [ESA: GPS satellite position calculation](https://gssc.esa.int/navipedia/index.php/GPS_and_Galileo_Satellite_Coordinates_Computation)</span>
+
+</details>
+
 ### Correcting the receiver's clock
 
 The satellites carry extremely accurate atomic clocks. A car's GNSS receiver uses a much cheaper clock based on the regular vibrations of a quartz crystal. Its clock can drift, so we can no longer assume that it is perfectly synchronised with the satellites.
