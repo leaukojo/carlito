@@ -270,9 +270,7 @@ When a tyre rolls freely, each revolution moves the vehicle by approximately one
 
 As explained in [Slip and the grip curve](slip.md#slip-ratio-along-the-wheel), the rotation of a wheel does not always reflect the movement of the vehicle. Comparing several wheel sensors helps: during wheelspin in a two-wheel-drive car, the non-driven wheels may give a better estimate. If all wheels slip together, however, an independent measurement such as GNSS is useful.
 
-An ambulance siren sounds higher-pitched as it approaches and lower-pitched as it moves away. The movement changes the frequency of the waves reaching the listener. This is called the **Doppler effect**.
-
-Rather than simply subtracting successive positions, a GNSS receiver can measure the Doppler shift of the satellite signals. Since it knows how the satellites are moving, it can estimate its own velocity, including its speed and direction of travel over the ground. This measurement does not depend on tyre size or wheelspin.
+An approaching ambulance's siren sounds higher-pitched than a receding one: this is the **Doppler effect**. A GNSS receiver measures similar frequency shifts in satellite signals and accounts for the satellites' motion to determine its own speed and direction of travel, independently of tyre size and wheelspin.
 
 <span class="sources">[ESA: GNSS position and velocity measurements](https://gssc.esa.int/navipedia/index.php/GNSS_Receivers_General_Introduction)</span>
 
