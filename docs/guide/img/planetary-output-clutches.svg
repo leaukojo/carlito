@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 862" width="820" height="862">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 890" width="820" height="890">
 <title>Selectable output clutches in a simple planetary gearbox</title>
 <desc>Three upper-half cross-sections of the same illustrative gearbox. The carrier drives the output drum in low gear, the ring in reverse, and the sun in overdrive. Hollow sleeves allow the three shafts to turn independently.</desc>
 <style>
@@ -47,33 +47,33 @@ text {font:600 16px system-ui,sans-serif;fill:var(--fig-ink,#253344)}
 <text x="45" y="224">Sun shaft</text>
 <text x="240" y="224">Sun</text>
 <text x="326" y="224">Carrier sleeve</text>
-<text x="690" y="224">Output shaft</text>
-<path class="leader" d="M78 211V199M263 211V199M384 211V188M736 211V199"/>
+<text x="736" y="224" text-anchor="middle">Output shaft</text>
+<path class="leader" d="M78 211V199M263 211V199M384 211V184M736 211V199"/>
 <text x="147" y="34" class="small">Fixed gearbox case</text>
-<text x="75" y="88" class="small">Carrier brake</text>
-<path class="leader" d="M121 92V150L129 157"/>
+<text x="20" y="81" class="small">Carrier</text>
+<text x="20" y="97" class="small">brake</text>
+<path class="leader" d="M76 94H103V151L126 160"/>
 <text x="291" y="66" class="small">Ring brake</text>
 <path class="leader" d="M287 70L281 75"/>
 <text x="202" y="87" class="small">Ring</text>
+<path class="leader" d="M217 90V97"/>
 <text x="242" y="123" class="small" style="fill:#173c26">Planet</text>
 <text x="365" y="147" class="small">Ring sleeve</text>
 <path class="leader" d="M409 151V165"/>
-<text x="483" y="83" class="small" text-anchor="middle">Ring output</text>
-<text x="483" y="99" class="small" text-anchor="middle">clutch</text>
-<path class="leader" d="M503 102L507 146"/>
-<text x="552" y="35" class="small" text-anchor="middle">Carrier output</text>
-<text x="552" y="51" class="small" text-anchor="middle">clutch</text>
-<path class="leader" d="M552 55L564 157"/>
-<text x="650" y="58" class="small" text-anchor="middle">Sun output</text>
-<text x="650" y="74" class="small" text-anchor="middle">clutch</text>
-<path class="leader" d="M635 78L616 160"/>
+<text x="562" y="34" text-anchor="middle">Output clutches</text>
+<text x="480" y="68" class="small" text-anchor="middle">Ring</text>
+<path class="leader" d="M480 73L507 146"/>
+<text x="562" y="68" class="small" text-anchor="middle">Carrier</text>
+<path class="leader" d="M562 73L564 157"/>
+<text x="635" y="68" class="small" text-anchor="middle">Sun</text>
+<path class="leader" d="M635 73L616 160"/>
 <text x="718" y="91" class="small" text-anchor="middle">Output drum</text>
 <path class="leader" d="M691 95L650 111"/>
 </g>
 <marker id="power-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#c67d10"/></marker>
 </defs>
 <g transform="translate(0 30)">
-<text x="20" y="-7" class="heading">Low gear</text>
+<text x="20" y="-7" class="heading">Low gear · 4:1</text>
 <text x="800" y="-7" text-anchor="end" class="small">Sun input · Carrier output</text>
 <use href="#mechanism"/>
 <!-- Engaged ring brake and carrier output clutch -->
@@ -84,7 +84,7 @@ text {font:600 16px system-ui,sans-serif;fill:var(--fig-ink,#253344)}
 </g>
 <path d="M20 275H800" stroke="#a4aebb" stroke-width="1"/>
 <g transform="translate(0 312)">
-<text x="20" y="-7" class="heading">Reverse</text>
+<text x="20" y="-7" class="heading">Reverse · −3:1</text>
 <text x="800" y="-7" text-anchor="end" class="small">Sun input · Ring output</text>
 <use href="#mechanism"/>
 <!-- Engaged carrier brake and ring output clutch -->
@@ -95,7 +95,7 @@ text {font:600 16px system-ui,sans-serif;fill:var(--fig-ink,#253344)}
 </g>
 <path d="M20 557H800" stroke="#a4aebb" stroke-width="1"/>
 <g transform="translate(0 594)">
-<text x="20" y="-7" class="heading">Overdrive</text>
+<text x="20" y="-7" class="heading">Overdrive · 1:4</text>
 <text x="800" y="-7" text-anchor="end" class="small">Carrier input · Sun output</text>
 <use href="#mechanism"/>
 <!-- Engaged ring brake and sun output clutch -->
@@ -104,7 +104,8 @@ text {font:600 16px system-ui,sans-serif;fill:var(--fig-ink,#253344)}
 <use href="#labels"/>
 <path d="M321 194H607V166H624V116H645V194H766" fill="none" stroke="#f5b940" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#power-arrow)"/>
 </g>
-<g transform="translate(25 839)">
+<path d="M20 839H800" stroke="#a4aebb" stroke-width="1"/>
+<g transform="translate(25 866)">
 <rect width="15" height="10" y="-9" fill="#c43e4b"/><text x="22" y="0" class="small">Applied brake</text>
 <rect x="165" width="15" height="10" y="-9" fill="#a461dc"/><text x="187" y="0" class="small">Engaged output clutch</text>
 <path d="M390 -4H421" stroke="#f5b940" stroke-width="3" marker-end="url(#power-arrow)"/><text x="431" y="0" class="small">Path to the output shaft</text>
