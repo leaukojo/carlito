@@ -22,7 +22,7 @@
 <text class="s" x="390" y="43">Housing rotates</text>
 <path class="blue" d="M431 69A42 22 0 0 0 349 69m2-9-2 9 9-3"/>
 <rect class="frame" x="276" y="77" width="228" height="112" rx="7"/>
-<path class="line" stroke-dasharray="4 3" d="M295 128H485M390 85V181"/>
+<path class="line" stroke-dasharray="4 3" d="M295 128H485M390 112V181"/>
 <rect class="line" x="367" y="112" width="46" height="32" rx="3" stroke-dasharray="4 3"/>
 <rect class="mass" x="367" y="134" width="46" height="32" rx="3"/>
 <text class="s" x="390" y="154" style="paint-order:stroke;stroke:var(--fig-fill,#f1eee7);stroke-width:2">Mass</text>
