@@ -658,15 +658,10 @@ Engines use several types of timing drive:
 
 <details id="variable-valve-timing"><summary>Variable valve timing (VVT)</summary>
 
-The valves do not necessarily open and close exactly when the piston changes direction.
-For example, the inlet valve can stay open after the piston starts moving up at the
-end of the intake stroke. At high engine speeds, the incoming air has enough momentum
-to keep flowing into the cylinder for a little longer. At low speeds, keeping the
-valve open too long can let some of that air flow back out.
-
-With fixed valve timing, the designer must choose a compromise. **Variable valve
-timing (VVT)** allows the engine to adjust the opening and closing points while
-it runs, according to its speed and load.
+As explained in [The torque curve](#the-torque-curve), keeping the inlet valve open
+after the intake stroke can improve cylinder filling at high engine speeds but
+allow air to flow back out at low speeds. **Variable valve timing (VVT)** lets the
+engine adjust when its valves open and close according to its speed and load.
 
 One common method uses a **camshaft phaser** built into the timing pulley or
 sprocket. The outer part is driven by the belt or chain, while the inner part is
@@ -678,18 +673,16 @@ Turning the camshaft ahead of its usual position **advances** the valve timing
 (the valve opens and closes earlier). Turning it back **retards** the timing.
 Once the adjustment is made, the camshaft still turns at half the crankshaft's speed.
 
-Move the slider to compare the timing of an inlet valve with its reference setting.
-A simple camshaft phaser shifts the whole opening period without changing how far
-the valve opens or how many degrees it stays open.
+A camshaft phaser shifts the whole opening period without changing how far the valve
+opens or how many degrees of crankshaft rotation it stays open for.
 
 <div class="widget" data-widget="variable-valve-timing"></div>
 
-Adjusting valve timing can improve cylinder filling and torque, reduce fuel
-consumption and help control emissions. Engines with separate inlet and exhaust
-camshafts can also adjust **valve overlap**, the short period when both sets of
-valves are open near the end of the exhaust stroke. The best setting depends on
-the engine and operating conditions; advancing the camshaft is not always better
-at low speeds, nor is retarding it always better at high speeds.
+Adjusting valve timing can improve torque and fuel efficiency. By varying the timing
+of one camshaft relative to the other, engines with separate inlet and exhaust
+camshafts can also adjust **valve overlap**, the period when both valves are open
+around the end of the exhaust stroke. This can help control emissions. The best
+setting depends on the engine's speed and load.
 
 <span class="sources">[Toyota VVT-i service description](https://charm.li/Toyota/2005/Camry%20V6-3.0L%20%281MZ-FE%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Camshaft%2C%20Lifters%20and%20Push%20Rods/Variable%20Valve%20Timing%20Actuator/Description%20and%20Operation/) · [Review of variable valve actuation](https://www.mdpi.com/2076-3417/10/4/1216)</span>
 
