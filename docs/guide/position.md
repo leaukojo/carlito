@@ -54,7 +54,7 @@ The underlying principle remains the same: additional satellite measurements pro
 
 <div class="widget" data-widget="gps-clock-3d"></div>
 
-A normal GNSS position fix also provides accurate time, which vehicles can use to set the dashboard clock and synchronise electronic systems.
+Since a normal GNSS position fix also determines the receiver's clock error, it provides accurate time as well as position. Vehicles can use this time to set the dashboard clock and synchronise electronic systems.
 
 <details><summary>How receivers deal with fewer satellites</summary>
 
