@@ -40,8 +40,8 @@ turns the crankshaft through four phases.
 <div class="widget" data-widget="engine-cycle"></div>
 
 The inlet valve lets fresh air into the cylinder, and the exhaust valve lets burnt gases
-out. See [the camshaft](#the-camshaft) for how the engine opens and closes them at the
-right moments.
+out. See [the camshaft](#the-camshaft) for how they open and close, and
+[the timing drive](#the-timing-drive) for how the engine keeps them in step with the piston.
 
 <details id="how-many-cylinders-do-real-vehicles-have"><summary>How many cylinders do real vehicles have?</summary>
 
@@ -332,7 +332,7 @@ the wheels drive the engine that fast.
   the piston starts moving up. At higher RPM, the faster incoming air has more momentum,
   so it can keep flowing in until the valve closes. A [turbocharger](glossary.md#turbocharger)
   may also supply less extra air at low speed.
-- In the **middle of the range**, the air passages and valve timing often help the
+- In the **middle of the range**, the air passages and [valve timing](#the-timing-drive) often help the
   cylinders fill better. Many engines make their strongest twist here. In the same
   gear, more engine torque gives the wheels a harder push.
 - At **high RPM**, the valves spend less time open on each stroke, so less air may get
@@ -582,17 +582,64 @@ A camshaft can carry several lobes along its length. Each lobe operates a valve 
 group of valves. The lobes point in different directions around the shaft so the valves
 open at different moments, even though the whole shaft turns together.
 
-## Other parts in and around the engine
+## The timing drive
 
-- **Timing drive.** A toothed **timing belt**, **timing chain** or set of gears connects
-  the crankshaft to one or more [camshafts](#the-camshaft). In a four-stroke engine,
-  the drive turns each camshaft once for every two crankshaft turns and keeps the
-  valves in step with the pistons.
-- **Accessory belt.** A belt often visible outside the engine takes power from a
-  crankshaft pulley to run equipment such as the alternator and air-conditioning
-  compressor. A **serpentine belt** winds around several pulleys to drive them together.
+During one [four-stroke cycle](#the-four-stroke-cycle), the crankshaft turns twice,
+but each valve needs to open only once. The camshaft therefore makes one turn for
+every two turns of the crankshaft. At 3,000 engine rpm, it turns at 1,500 rpm.
+
+A **timing drive** connects the two shafts. In a belt-driven engine, the toothed
+pulley on the camshaft has twice as many teeth as the pulley on the crankshaft.
+Each turn of the crankshaft moves enough belt to turn the camshaft halfway round.
+
+The starting positions of the two shafts matter just as much as their speeds.
+At the top of the compression stroke, both valves must be closed. At the top
+of the exhaust stroke, the piston is in the same position, but the camshaft
+has turned another half-turn. The points in the cycle at which the valves
+open and close are called **valve timing**.
+
+Move the slider through two crankshaft turns. The right-hand view shows just
+the inlet valve of one cylinder, opening during the intake stroke. Real engines
+often open and close their valves a little before or after the stroke boundaries.
+
+<div class="widget" data-widget="timing-drive"></div>
+
+Engines use several types of timing drive:
+
+- **Timing belt:** a toothed flexible belt reinforced with strong fibres. It is
+  light and quiet, but ages and usually needs replacement at specified intervals.
+- **Timing chain:** a metal chain running on toothed wheels called sprockets.
+  It usually runs in engine oil and can last a long time, but its joints,
+  guides and tensioner can wear.
+- **Timing gears:** meshing gears keep the shafts in step. They are durable
+  and commonly used in heavy-duty diesels, but can add weight and noise.
+
+<span class="sources">[Haynes on timing drives](https://us.haynes.com/blogs/tips-tutorials/beginners-guide-what-timing-belt-chain) · [CDX on engine geartrains](https://courses.cdxlearning.online/mod/book/tool/print/index.php?id=55296)</span>
+
+<details id="when-valve-timing-is-lost"><summary>What happens if the timing belt breaks?</summary>
+
+If the belt breaks, the crankshaft may keep turning while the camshaft stops.
+In many engines, an open valve extends into space that the piston occupies
+when it reaches the top of its stroke. Correct timing keeps the two apart.
+Without it, a rising piston can hit an open valve, bending the valve or
+damaging the piston. This design is called an **interference engine**.
+
+In a non-interference engine, there is enough clearance to avoid that collision.
+The engine will still stop running if its timing drive fails. This is why the
+manufacturer's timing-belt replacement schedule matters.
+<span class="sources">[Haynes on interference engines](https://au.haynes.com/blogs/tips-tutorials/what-is-an-interference-engine)</span>
+
+</details>
+
+A timing belt should not be confused with the **accessory belt**, often visible
+outside the engine. The latter takes power from the crankshaft to run equipment
+such as the alternator and air-conditioning compressor. A **serpentine belt**
+winds around several pulleys to drive them together. Unlike the timing drive,
+it does not need to maintain a precise angular relationship between shafts.
 
 ![On the left, a timing belt loops around a large camshaft pulley above a smaller crankshaft pulley. On the right, a belt from the crankshaft loops around the alternator and air-conditioning compressor pulleys.](img/engine-belts.svg "The timing drive sets the camshaft’s rotation. The accessory drive takes power from the crankshaft to run equipment.")
+
+## Other parts in and around the engine
 
 - **Engine block and cylinder head.** The block contains the cylinders. The head closes
   them at the top and usually holds the valves. The **head gasket** seals the joint around
