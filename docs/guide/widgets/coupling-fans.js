@@ -148,7 +148,7 @@
       return `<path transform="rotate(${i * 360 / WHEEL_BLADE_COUNT})" d="M20 0 L79 0 L75 5 Z"/>`;
     }).join('');
     return `
-      <svg viewBox="0 0 360 268" role="img" aria-label="From the engine end, the impeller and turbine are shown apart. Each shaded plane turns with its wheel and shaft.">
+      <svg viewBox="0 0 360 268" role="img" aria-label="From the engine end, the impeller and turbine are shown apart. The green planes indicate the longitudinal section. In Show blades mode the planes remain fixed while the wheels turn.">
         <defs>
           <linearGradient id="${id}-shaft-shade" x2="0" y2="100%">
             <stop offset="0" stop-color="white" stop-opacity=".15"/>
@@ -408,12 +408,14 @@
     var detail = element.querySelector('[data-wheel-detail]');
     var end = element.querySelector('[data-end-mark]');
     var stripe = element.querySelector('[data-stripe]');
-    return function (angle) {
-      // Project a rotating diameter onto the elliptical face. The axial edges stay horizontal.
+    return function (angle, fixedPlane) {
+      // In Flow only, rotate the diameter to illustrate the invariant trough profile.
+      // In Show blades, use a common stationary vertical section for both wheels.
       var phase = angle * Math.PI / 180;
       var sin = Math.sin(phase);
       var cos = Math.cos(phase);
-      plane.setAttribute('transform', `matrix(1 0 ${-0.55 * sin} ${cos} 0 0)`);
+      plane.setAttribute('transform', fixedPlane ? 'matrix(1 0 0 1 0 0)' :
+        `matrix(1 0 ${-0.55 * sin} ${cos} 0 0)`);
       detail.setAttribute('transform', `rotate(${angle})`);
       if (end) end.setAttribute('transform', `rotate(${angle})`);
       stripe.setAttribute('transform', `translate(${5.5 * cos} ${9 * sin}) scale(1 ${Math.max(0, cos)})`);
@@ -440,8 +442,9 @@
     var impellerBlades = root.querySelector('[data-impeller-blades]');
     var turbineBlades = root.querySelector('[data-turbine-blades]');
 
-    // Opposite blades cross the fixed section together. Soften the edges of
-    // each crossing and slow both wheels equally to make the timing visible.
+    // The vertical plane crosses opposite blades together. With 16 blades,
+    // crossings occur at multiples of the blade pitch (including 90 degrees).
+    // Soften the edges of each crossing.
     function bladeOpacity(angle) {
       return Math.pow((1 + Math.cos(angle * WHEEL_BLADE_COUNT * Math.PI / 180)) / 2, 3);
     }
@@ -454,6 +457,9 @@
     function updateBladeView() {
       sections.setAttribute('display', choice.checked ? 'inline' : 'none');
       if (choice.checked) drawBlades();
+      // Redraw immediately, even when the speed slider is at zero.
+      poweredRotation(poweredAngle, choice.checked);
+      drivenRotation(drivenAngle, choice.checked);
     }
 
     if (choice) {
@@ -469,13 +475,16 @@
       var elapsed = previousTime === null ? 0 : Math.min((now - previousTime) / 1000, 0.05);
       previousTime = now;
       var showingBlades = choice && choice.checked;
-      var rotationRate = showingBlades ? 0.035 : 0.16;
+      // Use the same slow playback rate in both section views; the radio
+      // buttons change visibility, not the speed. Keep other stages unchanged.
+      var playback = choice ? 0.035 / 0.16 : 1;
+      var rotationRate = 0.16 * playback;
       poweredAngle = (poweredAngle + poweredRpm * elapsed * rotationRate) % 360;
       drivenAngle = (drivenAngle + drivenRpm * elapsed * rotationRate) % 360;
       if (showingBlades) drawBlades();
-      poweredRotation(poweredAngle);
-      drivenRotation(drivenAngle);
-      var flowRate = freewheeling ? 0.035 : 0.07;
+      poweredRotation(poweredAngle, showingBlades);
+      drivenRotation(drivenAngle, showingBlades);
+      var flowRate = (freewheeling ? 0.035 : 0.07) * playback;
       flowOffset = (flowOffset + poweredRpm * elapsed * flowRate) % 24;
       flowMotion.setAttribute('stroke-dashoffset', -flowOffset);
       if (returnMotion) returnMotion.setAttribute('stroke-dashoffset', -flowOffset);
