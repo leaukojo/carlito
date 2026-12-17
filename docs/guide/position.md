@@ -54,6 +54,8 @@ The underlying principle remains the same: additional satellite measurements pro
 
 <div class="widget" data-widget="gps-clock-3d"></div>
 
+A normal GNSS position fix also provides accurate time, which vehicles can use to set the dashboard clock and synchronise electronic systems.
+
 <details><summary>How receivers deal with fewer satellites</summary>
 
 With three satellites and an unknown clock error, the possible positions form a curve in space: each assumed clock error gives different possible positions.
@@ -68,9 +70,7 @@ If the receiver assumes a known height, for example from its last reliable posit
 | 3 | Unknown | Known | One or more isolated points (2D fix) |
 | 4 | Unknown | Unknown | Normally one point (3D fix) |
 
-With only one or two satellites, a receiver needs additional information to estimate its position. For example, a car parked overnight can remember its last known position and use it as a starting estimate when it is restarted. A moving car can estimate how far it has travelled and how much it has turned using its wheel sensors and gyroscopes, as explained in [Combining sensors](#combining-sensors).
-
-A normal GNSS position fix also provides accurate time, which vehicles can use to set the dashboard clock and synchronise electronic systems.
+With only one or two satellites, a receiver needs additional information to estimate its position (see [Combining sensors](#combining-sensors)).
 
 For a receiver installed at a known, fixed location, even one satellite is enough to correct its clock: the receiver can calculate how long the signal should take to arrive. This is called a **time-only fix** and is particularly useful for telecommunications infrastructure.
 
@@ -352,6 +352,8 @@ These are examples of **functional safety**: designing the complete system so th
 </details>
 
 ## Combining sensors
+
+A car parked overnight can remember its last known position and use it as a starting estimate when it is restarted, assuming it has not been moved. Once the car starts moving, its other sensors can help track how its position changes.
 
 Satellite navigation, wheel sensors, accelerometers and gyroscopes all provide different clues about the vehicle's motion. Combining their measurements to obtain a more reliable estimate is called **sensor fusion**.
 
