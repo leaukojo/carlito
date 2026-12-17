@@ -16,7 +16,7 @@
   function position(east,north){return [LAT+north/M,LON+east/MLON];}
   function make(root) {
     root.innerHTML='';
-    var svg=el('svg',{viewBox:'0 0 420 290',role:'img','aria-label':'Equal-distance local grid centred on the Paris origin, with a movable vehicle and latitude and longitude readouts.'},root);
+    var svg=el('svg',{viewBox:'0 0 420 276',role:'img','aria-label':'Equal-distance local grid centred on the Paris origin, with a movable vehicle and latitude and longitude readouts.'},root);
     for(var i=-1000;i<=1000;i+=500){
       var x=CX+i*S,y=CY-i*S;
       el('line',{x1:x,y1:CY-105,x2:x,y2:CY+105,stroke:'var(--fig-grid)','stroke-width':1},svg);
@@ -28,8 +28,9 @@
     label(svg,333,143,'East (+X)',{'text-anchor':'start','font-weight':600});
     label(svg,210,261,'South (+Z)');
     label(svg,99,143,'West (−X)',{'text-anchor':'end'});
-    label(svg,105,278,'1 km west');
-    label(svg,315,278,'1 km east');
+    label(svg,105,264,'1 km west');
+    label(svg,315,264,'1 km east');
+    svg.style.cssText='max-width:31rem;margin-inline:auto';
     var eastLine=el('line',{x1:CX,y1:CY,x2:CX,y2:CY,stroke:'var(--fig-blue)','stroke-width':2.5,'stroke-dasharray':'5 3'},svg);
     var northLine=el('line',{x1:CX,y1:CY,x2:CX,y2:CY,stroke:'var(--fig-orange)','stroke-width':2.5,'stroke-dasharray':'5 3'},svg);
     el('circle',{cx:CX,cy:CY,r:8,fill:'none',stroke:'var(--fig-muted)','stroke-width':1.7},svg);
