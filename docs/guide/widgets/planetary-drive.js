@@ -472,7 +472,7 @@
                 <input type="range" min="-2000" max="2000" step="100" value="${[2000, 1000, 0][i]}"
                   aria-label="${name} speed" style="display:block;width:100%;margin:.1rem 0;min-width:0;height:1.5rem;accent-color:${colors[i]}">
               </label>
-              <div data-calculated style="display:none;color:var(--muted);font-size:.85em;line-height:1.5rem;margin-top:.3rem">Calculated from the other two</div>
+              <div data-calculated style="display:none;color:var(--muted);font-size:.85em;line-height:1.5rem;margin-top:.3rem">Calculated</div>
             </div>`).join('')}
           <div style="border-left:4px solid ${colors[3]};padding:.25rem .55rem">
             <div style="display:flex;justify-content:space-between;align-items:baseline;gap:.3rem;flex-wrap:wrap">
@@ -482,7 +482,7 @@
           </div>
         </div>
       </div>
-      <div data-motion-note class="w-readout">Positive speeds turn clockwise; negative speeds turn anticlockwise. A speed of zero holds that member still.</div>
+      <div data-motion-note class="w-readout">Positive: clockwise. Negative: anticlockwise.</div>
       <div data-shaft-panel style="display:none">
         <div class="coupling-controls" role="group" aria-label="Power flow example" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.4rem">
           ${['Combine power','Split power','Reduction','Reverse'].map((name,i) => `<button type="button" data-example="${i}" aria-pressed="false">${name}</button>`).join('')}
@@ -532,7 +532,7 @@
             <div data-shaft-speed></div><div data-torque></div><div data-power style="font-size:.9em;color:var(--muted)"></div>
           </div>`).join('')}
         </div>
-        <div class="w-readout"><strong data-example-title></strong><div data-example-caption></div><div style="margin-top:.4rem;font-size:.85em;color:var(--muted)">Ideal steady-speed example. Arrows show the direction of power, not rotation. A stationary shaft can transmit torque but no power.</div></div>
+        <div class="w-readout"><strong data-example-title></strong><div data-example-caption></div></div>
       </div>`;
     const ctx = root.querySelector('canvas').getContext('2d');
     const calculateButtons = [...root.querySelectorAll('[data-calculate]')];
@@ -588,13 +588,13 @@
     // determine which member supplies power. External torques sum to zero.
     const examples = [
       {speeds:[2000,1000,1250], calculated:2, sign:1, title:'Two inputs, one output',
-        caption:'The sun and ring drive the carrier. Their torques add: 100 + 300 = 400 N·m.'},
+        caption:'Sun and ring torques add at the carrier: 100 + 300 = 400 N·m.'},
       {speeds:[2000,1000,1250], calculated:2, sign:-1, title:'One input, two outputs',
-        caption:'The carrier drives both the sun and ring. Their torque shares are fixed by the tooth counts; their power shares depend on speed.'},
+        caption:'The carrier drives the sun and ring. Power splits according to their speeds.'},
       {speeds:[1600,0,400], calculated:2, sign:1, title:'One member held still',
-        caption:'A brake holds the ring. The sun drives the carrier four times more slowly, with four times the torque.'},
+        caption:'Holding the ring gives a 4:1 reduction and four times the input torque.'},
       {speeds:[1200,-400,0], calculated:1, sign:1, title:'Reverse rotation',
-        caption:'A brake holds the carrier. The sun drives the ring in the opposite direction at one third of its speed.'}
+        caption:'Holding the carrier makes the ring turn backwards at one third of the sun speed.'}
     ];
     const shaftRoles = [...root.querySelectorAll('[data-role]')];
     const shaftSpeeds = [...root.querySelectorAll('[data-shaft-speed]')];
@@ -635,7 +635,7 @@
       exampleButtons.forEach((button,i) => button.setAttribute('aria-pressed', i === example));
       exampleTitle.textContent = example >= 0 ? examples[example].title : 'Power flow at the current speeds';
       exampleCaption.textContent = example >= 0 ? examples[example].caption
-        : 'For this illustration, the applied torque direction is fixed. Choose an example to see a particular input and output arrangement.';
+        : 'Power flow assumes the torque direction of the last selected example.';
     }
     exampleButtons.forEach((button,i) => button.addEventListener('click', () => {
       const preset = examples[i];
