@@ -267,7 +267,7 @@
       var axes=[[extent*1.12,0,0],[0,extent*1.12,0],[0,0,extent*1.12]];
       var bounds=corners.concat(axes,[o,e,en,target,[0,0,Math.min(0,v[2])]]).map(raw);
       var minx=Math.min.apply(null,bounds.map(function(q){return q[0];})),maxx=Math.max.apply(null,bounds.map(function(q){return q[0];})),miny=Math.min.apply(null,bounds.map(function(q){return q[1];})),maxy=Math.max.apply(null,bounds.map(function(q){return q[1];}));
-      var sc=Math.min(350/(maxx-minx),195/(maxy-miny)),cx=210-(minx+maxx)*sc/2,cy=118-(miny+maxy)*sc/2;
+      var sc=Math.min(350/(maxx-minx),185/(maxy-miny)),cx=210-(minx+maxx)*sc/2,cy=125-(miny+maxy)*sc/2;
       function pt(q){var a=raw(q);return [cx+a[0]*sc,cy+a[1]*sc];}
       function seg(a,b,color,width,dash){var x=pt(a),y=pt(b);stroke(map,'M'+xy(x)+'L'+xy(y),color,width,dash?{'stroke-dasharray':dash}:{});}
       function poly(q){return q.map(function(a,i){return (i?'L':'M')+xy(pt(a));}).join('')+'Z';}
