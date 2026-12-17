@@ -188,6 +188,98 @@ with about 30 N·m. The output turns three times slower and twists three times h
 the same power in an ideal gear pair. A real pair loses a little power to friction.
 See [Gearbox and shifting](gearbox.md#what-a-gear-does) for how a vehicle uses this trade.
 
+## Planetary gears
+
+A pair of ordinary gears connects two shafts at a fixed speed ratio. A **planetary gear
+set** connects three rotating members instead. It can combine power from two shafts into
+one, split power from one shaft between two, or act as a fixed-ratio gear if one member
+is held still.
+
+<div class="figure-row planetary-views">
+<figure>
+<img src="img/planetary-parts.svg" alt="Front view of a planetary gear set. Three green planet gears mesh with the central orange sun gear and the inner teeth of the outer ring gear. The blue carrier joins the three planet pins.">
+</figure>
+<figure>
+<img src="img/planetary-shafts.svg" alt="Isometric view of the orange sun shaft connected to the sun gear and the blue carrier shaft connected to the carrier. Three green planet gears mesh with the sun and the outer ring gear.">
+</figure>
+</div>
+
+The **sun gear** sits in the middle. The **planet gears** mesh with it and with the
+**ring gear**, which has teeth facing inwards. Each planet spins on a pin attached to
+the **carrier**, a frame that joins the pins. When the carrier turns, the planets
+travel around the sun as well as spinning on their own pins.
+
+The sun, ring and carrier can each be connected to a shaft or drum centred on the
+same axis. The side view shows the sun and carrier shafts; the ring can have its own
+connection, for example through a hollow sleeve around another shaft. None of these
+three members is inherently the input or the output.
+
+### How the three speeds are related
+
+Imagine turning the sun while holding the ring still. The planets cannot simply spin
+in place: their teeth must roll along the inside of the ring. As they travel around
+the sun, they carry the carrier with them. If the ring also turns, its motion changes
+how quickly the planets travel around the sun.
+
+The set in the illustration has a 30-tooth sun and a 90-tooth ring. Its carrier's
+speed is a weighted average of the sun and ring speeds: the ring has three times as
+many teeth, so its speed has three times as much influence.
+
+**Carrier speed = (sun speed + 3 × ring speed) ÷ 4**
+
+Choose which member's speed to calculate and adjust the other two. Negative speeds
+mean rotation in the opposite direction.
+
+<div class="widget" data-widget="planetary-drive" data-layout="basics"></div>
+
+### Combining and splitting power
+
+Suppose two motors drive the sun and ring in the same direction while the carrier
+drives a load. In an ideal gear set turning at steady speeds, the torque applied to
+the ring must be three times the torque applied to the sun. The gear teeth exert
+forces at different distances from the central axis, giving the ring three times
+the leverage. The carrier delivers the sum of the two torques.
+
+| Member | Speed | Torque | Power |
+| --- | ---: | ---: | ---: |
+| Sun (input) | 2,000 rpm | 100 N·m | 20.9 kW |
+| Ring (input) | 1,000 rpm | 300 N·m | 31.4 kW |
+| Carrier (output) | 1,250 rpm | 400 N·m | 52.4 kW |
+
+The two input powers add up to the output power (allowing for rounding). The
+input torques cannot be chosen independently at steady speed: their proportions
+are determined by the tooth counts. In practice, friction reduces the power delivered
+to the load slightly.
+
+The same mechanism can work the other way round. Drive the carrier and take power
+from the sun and ring. Their torques are still in the same proportions, but the
+division of power depends on how fast each turns. If one shaft stops, it can still
+exert torque, but it transfers no power because it is not moving.
+
+### Obtaining fixed gear ratios
+
+Holding one member still leaves only one possible output speed for each input speed.
+For the same gear set:
+
+- Hold the ring and drive the sun at 4 rpm: the carrier turns at 1 rpm in the
+  same direction, giving a 4:1 reduction.
+- Hold the sun and drive the ring at 4 rpm: the carrier turns at 3 rpm,
+  giving a 4:3 reduction.
+- Hold the carrier and drive the sun at 3 rpm: the ring turns at −1 rpm,
+  giving a −3:1 reverse ratio. Swapping input and output gives −1:3.
+- Connect the sun and ring so they turn together: the carrier must turn at
+  the same speed. This gives a 1:1 ratio, with no relative movement between the gears.
+
+Swapping input and output in a reduction produces an overdrive: the output turns
+faster than the input, but delivers less torque.
+
+<span class="sources">[Planetary gear speed and torque relationships](https://www.sciencedirect.com/topics/engineering/planetary-gear) · [Planetary gear arrangements and ratios](https://mechanics.ju.se/MachineElements/planetary-gears.html)</span>
+
+[Automatic gearboxes](gearbox-kinds.md#the-automatic-gearbox) use clutches and brakes
+to select these arrangements. [Tractor power-split CVTs](gearbox-kinds.md#the-tractors-power-split-cvt)
+and [hybrid e-CVTs](gearbox-kinds.md#the-hybrid-e-cvt) instead make use of the ability
+to combine or split power while varying the relative speeds.
+
 ## Universal joints
 
 A rigid shaft can transmit rotation between two machines, but their shafts

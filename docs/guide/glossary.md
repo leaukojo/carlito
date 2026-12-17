@@ -763,12 +763,9 @@ See [What the accelerator asks for](engine.md#what-the-accelerator-asks-for).
 The nose of a vehicle tipping up or down. A car pitches forward when it brakes.
 
 ### Planetary gear set
-A sun gear in the middle, planet gears around it on a carrier, and a ring gear around the outside
-with its teeth facing inwards. Holding one part still and driving another gives a different ratio
-for each choice.
-
-Automatic gearboxes are built from them. See
-[Kinds of gearbox](gearbox-kinds.md#the-automatic-gearbox).
+A gear arrangement with three rotating members: the sun gear, ring gear and planet carrier.
+It can combine or split power between three shafts, or provide a fixed gear ratio when one
+member is held still. See [Planetary gears](mechanical-basics.md#planetary-gears).
 
 ### Power
 How fast work is done, in watts (W) or kilowatts (kW). An engine's power is its torque times how

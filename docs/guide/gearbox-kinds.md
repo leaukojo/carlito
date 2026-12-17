@@ -418,22 +418,11 @@ A conventional [automatic gearbox](glossary.md#automatic-gearbox) receives drive
 through a [torque converter](coupling.md#fluid-coupling). Oil pressure applies clutches
 that connect rotating parts and brakes that hold parts against the gearbox case. The
 combination of clutches and brakes in use determines how power passes through the
-[planetary gear sets](glossary.md#planetary-gear-set).
+[planetary gear sets](mechanical-basics.md#planetary-gears).
 <span class="sources">[Toyota technical training on the torque converter, gear sets and oil valves](https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2001%20Fundamentals%20of%20Automatic%20Transmissions.pdf#page=3)</span>
 
-<div class="figure-row planetary-views">
-<figure>
-<img src="img/planetary-parts.svg" alt="Front view of a planetary gear set. Three green planet gears mesh with the central orange sun gear and the inner teeth of the outer ring gear. The blue carrier joins the three planet pins.">
-</figure>
-<figure>
-<img src="img/planetary-shafts.svg" alt="Isometric view of the orange input shaft connected to the sun gear and the blue output shaft connected to the carrier. Three green planet gears mesh with the sun and the outer ring gear.">
-</figure>
-</div>
-
-A planetary set has a sun gear in the middle, planet gears around it, and a ring gear with teeth
-facing inwards. The carrier is a frame that holds the planets' pins. Each planet can spin on its
-pin and travel around the sun when the carrier turns.
-<span class="sources">[Toyota technical training on simple planetary gear operation](https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2021%20Automatic%20Transmission%20Basics.pdf#page=8)</span>
+The same gear set can provide different ratios depending on which of its members
+are connected to the input and output shafts and which are held still.
 
 - **Low gear.** A brake holds the ring. The sun drives the planets, which roll around inside the
   ring and turn the carrier more slowly than the sun.
@@ -463,42 +452,10 @@ lock together and the brake is fully released. This gradual transfer reduces the
 the driver feels during the shift.
 <span class="sources">[Clutch pressure and torque transfer during an upshift](https://www.nature.com/articles/s41598-022-17413-7)</span>
 
-<details><summary>Work out the low and reverse gear ratios</summary>
-
 The illustration uses a 90-tooth ring and a 30-tooth sun. The buttons show input turns
-to output turns. A minus sign means the output turns in the opposite direction.
-
-**Low gear (4:1).** The sun clutch closes and the brake holds the ring. The sun turns
-four times for each turn of the carrier.
-
-<div class="formula"><math display="block">
-  <mtext>Low gear ratio</mtext><mo>=</mo><mn>1</mn><mo>+</mo>
-  <mfrac><mtext>ring teeth</mtext><mtext>sun teeth</mtext></mfrac><mo>=</mo>
-  <mn>1</mn><mo>+</mo><mfrac><mn>90</mn><mn>30</mn></mfrac><mo>=</mo><mn>4</mn>
-</math></div>
-
-**Reverse (−3:1).** The sun clutch stays closed, but the brake now holds the carrier.
-Three turns of the sun drive the ring one turn backwards.
-
-<div class="formula"><math display="block">
-  <mtext>Reverse ratio</mtext><mo>=</mo><mo>−</mo>
-  <mfrac><mtext>ring teeth</mtext><mtext>sun teeth</mtext></mfrac><mo>=</mo><mo>−</mo>
-  <mfrac><mn>90</mn><mn>30</mn></mfrac><mo>=</mo><mo>−</mo><mn>3</mn>
-</math></div>
-
-**Reverse (−1:3).** The brake still holds the carrier. Connecting the ring to the input
-shaft and the sun to the output shaft swaps their roles, so the ratio flips. One turn of
-the ring drives the sun three turns backwards.
-
-<div class="formula"><math display="block">
-  <mtext>Reverse ratio</mtext><mo>=</mo><mo>−</mo>
-  <mfrac><mtext>sun teeth</mtext><mtext>ring teeth</mtext></mfrac><mo>=</mo><mo>−</mo>
-  <mfrac><mn>30</mn><mn>90</mn></mfrac><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac>
-</math></div>
-
-<span class="sources">[Gear ratio derivations](https://www.tec-science.com/mechanical-power-transmission/planetary-gear/transmission-ratios-of-planetary-gears-willis-equation/)</span>
-
-</details>
+to output turns; a minus sign indicates reverse rotation. See
+[obtaining fixed gear ratios](mechanical-basics.md#obtaining-fixed-gear-ratios)
+for how these ratios follow from the gear geometry.
 
 The planetary set above has five possible forward ratios. The lowest gear has the
 largest ratio (**4:1**) and the highest gear has the smallest (**1:4**, or **0.25:1**).
@@ -939,7 +896,7 @@ keeps spinning at the same speed. A **power-split CVT** (also called a **hydrome
 CVT**) lets the tractor change ground speed while the engine and [PTO](glossary.md#pto)
 hold steady.
 
-The engine's power splits into two paths that meet at a [planetary gearset](glossary.md#planetary-gear-set).
+The engine's power splits into two paths that meet at a [planetary gear set](mechanical-basics.md#planetary-gears).
 In one arrangement, the mechanical gears drive the **ring**, while a
 [hydrostatic transmission](#hydrostatic-transmission-hst) drives the **sun**.
 The **planet carrier** drives the wheels through the final drive.
@@ -960,7 +917,7 @@ and controls add to the cost of building and repairing the transmission.
 
 ### The hybrid e-CVT
 
-Like a tractor's power-split CVT, a hybrid power-split e-CVT uses a planetary gearset to combine a mechanical power path with a continuously variable power path. However, instead of using a hydrostatic system to control the transmission ratio, it uses an electrical system. This allows the engine speed to vary independently of the vehicle speed, without physically changing gears.
+Like a tractor's power-split CVT, a hybrid power-split e-CVT uses a [planetary gear set](mechanical-basics.md#planetary-gears) to connect a mechanical power path with a continuously variable one. Instead of a hydrostatic system, it uses an electrical system. In a common arrangement, the engine drives the carrier, the ring is connected to the wheels through reduction gears, and a motor-generator controls the sun speed. Varying the sun speed changes the relationship between engine and road speed without physically changing gears.
 
 The system combines a petrol engine with two electric motor-generators, both capable of producing mechanical power or generating electricity. The first (MG1) is connected to the sun gear of the planetary gearset and primarily controls the effective transmission ratio. By resisting the rotation of the sun gear while it is turning, it can also generate electricity from the engine's power. The second (MG2) is mechanically connected to the transmission output and primarily drives the wheels or recovers energy during braking. (Unlike petrol engines, electric motors can produce torque from a standstill, rotate in either direction and stop producing torque while continuing to rotate, allowing them to remain permanently connected without requiring a clutch.)
 

@@ -20,6 +20,11 @@ In many hybrids, the motor can move the car on its own at low speeds and help th
 when you accelerate. Some hybrids can run farther on electricity and can be charged
 from a plug.
 
+Some hybrids use a [planetary gear set](mechanical-basics.md#planetary-gears) to divide
+engine power between a mechanical drive path and a motor-generator. Controlling the
+motor-generator's speed lets the engine operate at different speeds for the same road
+speed. See [The hybrid e-CVT](gearbox-kinds.md#the-hybrid-e-cvt).
+
 ## Getting energy back when slowing down
 
 In many electric and hybrid vehicles, the wheels can turn the motor as the car slows.

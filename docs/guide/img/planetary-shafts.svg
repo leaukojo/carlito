@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="410" height="230" viewBox="0 0 410 230">
-  <title>Planetary gear set with input and output shafts</title>
+  <title>Planetary gear set with sun and carrier shafts</title>
   <desc>The orange shaft connects to the sun gear. The blue shaft connects to the carrier, which supports the three planet gears inside the ring.</desc>
   <style>
     svg:root:has(.psh-view) { color-scheme:light dark; background:Canvas }
@@ -111,8 +111,8 @@
     </g>
     <g fill="var(--psh-ink)">
       <circle cx="54" cy="34" r="2.7"/><circle cx="340" cy="188" r="2.7"/><circle cx="230" cy="31" r="2.7"/>
-      <text x="54" y="117">Input shaft</text>
-      <text x="340" y="120">Output shaft</text>
+      <text x="54" y="117">Sun shaft</text>
+      <text x="340" y="120">Carrier shaft</text>
       <text x="320" y="30">Ring gear</text>
       <circle cx="250" cy="161" r="2.7"/>
       <text x="280" y="214">Carrier</text>
