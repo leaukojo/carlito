@@ -414,30 +414,37 @@ Sequential gearboxes are particularly common in motorcycles and purpose-built ra
 
 ## The automatic gearbox
 
-A conventional [automatic gearbox](glossary.md#automatic-gearbox) receives drive from the engine
-through a [torque converter](coupling.md#fluid-coupling). Oil pressure applies clutches
-that connect rotating parts and brakes that hold parts against the gearbox case. The
-combination of clutches and brakes in use determines how power passes through the
-[planetary gear sets](mechanical-basics.md#planetary-gears).
+At the heart of a conventional [automatic gearbox](glossary.md#automatic-gearbox) are
+one or more [planetary gear sets](mechanical-basics.md#planetary-gears). Although they
+may look complicated, their principle is simple: they can combine power from two
+shafts into one, or split power from one shaft between two others.
+
+By choosing which shaft to drive, which to take power from and which to hold still,
+the same set of gears can produce several different gear ratios, including reverse.
+
+An automatic gearbox uses clutches and brakes operated by oil pressure to switch
+between these combinations. The clutches connect rotating parts, while the brakes
+hold parts against the gearbox case. By connecting several planetary gear sets
+together, engineers can obtain even more gear ratios without needing a separate
+pair of gears for each one.
+
+The engine normally drives the gearbox through a
+[torque converter](coupling.md#fluid-coupling).
 <span class="sources">[Toyota technical training on the torque converter, gear sets and oil valves](https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2001%20Fundamentals%20of%20Automatic%20Transmissions.pdf#page=3)</span>
 
-The same gear set can provide different ratios depending on which of its members
-are connected to the input and output shafts and which are held still.
+The illustration below shows how the combinations introduced in
+[Basics](mechanical-basics.md#obtaining-fixed-gear-ratios) can be selected using
+clutches and brakes:
 
-- **Low gear.** A brake holds the ring. The sun drives the planets, which roll around inside the
-  ring and turn the carrier more slowly than the sun.
-- **Reduction.** The brake releases the ring and another brake holds the sun. The engine
-  now drives the ring. The planets roll around the fixed sun and turn the carrier.
+- **Low gear.** The sun clutch closes and the ring brake holds the ring still.
+- **Reduction.** The ring clutch closes and the sun brake holds the sun still.
 - **Direct drive.** Both input clutches close, joining the sun and ring to the engine.
-  The whole set turns together at the input speed.
-- **Reverse.** A brake holds the carrier, so the planets spin on fixed pins. The sun drives the
-  ring in the opposite direction.
+- **Reverse.** The sun clutch closes and the carrier brake holds the carrier still.
 
-In low gear, reduction and direct drive, the carrier drives the output shaft. In reverse,
-the carrier is held still, so the output must be taken from the ring instead. To obtain all
-the ratios shown below from a single planetary set, clutches must connect different members
-to the input and output shafts. The connection diagram shows these alternative paths. Real
-automatic gearboxes often combine several planetary sets instead.
+In the first three configurations, a clutch connects the carrier to the output shaft.
+In reverse, the carrier is held still, so a different clutch connects the ring to
+the output shaft. The connection diagram shows how the input and output connections
+can be changed to obtain all the ratios from a single planetary set.
 
 <div class="widget" data-widget="planetary-drive"></div>
 
@@ -460,10 +467,10 @@ for how these ratios follow from the gear geometry.
 The planetary set above has five possible forward ratios. The lowest gear has the
 largest ratio (**4:1**) and the highest gear has the smallest (**1:4**, or **0.25:1**).
 
-A production automatic can combine several sets to get more ratios. For example,
-connect the first carrier to the carrier of a second set. Hold the second sun still
-and take the output from its ring. This adds a **3:4** overdrive after the **4:1**
-reduction. The ratios multiply, giving **3:1** between the original 4:1 and 4:3.
+For example, connect the first carrier to the carrier of a second set. Hold the
+second sun still and take the output from its ring. This adds a **3:4** overdrive
+after the **4:1** reduction. The ratios multiply, giving **3:1** between the
+original 4:1 and 4:3.
 
 ![One set turns 12 input turns into 3 output turns. A second set in overdrive turns those 3 turns into 4.](img/planetary-series.svg "With the same 12 input turns, the second set increases the output from 3 turns to 4.")
 
