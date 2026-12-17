@@ -252,34 +252,75 @@ sets of selectable gear ratios in series. Power passes through both sets, so
 their ratios multiply.
 
 Selecting a different **range** changes the overall ratio for every gear in the main
-gearbox. Imagine a tractor
-with four numbered gears and two ranges, low and high. In low range, those four
-gears cover slow speeds for field work. In high range, the same four gear settings
-give higher speeds for travelling. That gives eight forward gears using just
-four main gear settings and two range settings. Some tractors have a separate
-lever for each selection.
+gearbox. Imagine a tractor with four numbered gears and two ranges, low and high.
+In low range, those four gears cover slow speeds for field work. In high range, the
+same four gear settings give higher speeds for travelling. That gives eight forward
+gears using just four main gear settings and two range settings.
 
 A **splitter** works on the same principle but makes a much smaller change in
 ratio. It gives the driver two closely spaced ratios for each gear setting,
 allowing the engine speed to drop by less between shifts.
 
-**Heavy truck gearboxes often combine both a range section and a splitter.**
-The Volvo I-Shift, for example, has just three basic forward gear ratios.
-Two splitter settings give six ratios in low range, and high range provides
-another six: 3 × 2 × 2 = 12 forward gears. The computer selects the main gear,
-splitter setting and range automatically.
-
-On a manual truck such as one fitted with an Eaton Fuller 18-speed gearbox,
-the gear lever has a range selector and a splitter button. The driver can
-change between two closely spaced ratios without moving the main gear lever
-to another position. When the driver reaches the top of low range, the range
-selector lets them use the same lever positions again for higher road speeds.
-The 18-speed splits gears in both ranges, while the 13-speed version splits
-gears only in high range.
-<span class="sources">[John Deere on separate gear and range levers](https://www.deere.com/en-us/products-solutions/tractors/utility-tractors/6m-130-open-operator-station-tractor-nja1nkw) · [Volvo on I-Shift architecture](https://www.volvogroup.com/en/news-and-media/news/2010/nov/news-91020.html) · [ZF on TraXon prevalence](https://press.zf.com/press/en/releases/release_39297.html) · [ZF on TraXon architecture](https://press.zf.com/press/en/media/media_2109.html) · [Freightliner on Eaton Fuller 13- and 18-speed gearboxes](https://www.dtnatechlit.com/portal-public/0000113194-108sd-and-114sd-drivers-manual/0000113194.xml/$/0000111771)</span>
-
 An example of how four speed steps and four ranges produce sixteen forward gears
 is illustrated in [the powershift section](#the-powershift).
+
+**Heavy truck gearboxes often combine both a range section and a splitter.**
+<span class="sources">[Volvo on I-Shift architecture](https://www.volvogroup.com/en/news-and-media/news/2010/nov/news-91020.html) · [ZF on TraXon prevalence](https://press.zf.com/press/en/releases/release_39297.html) · [ZF on TraXon architecture](https://press.zf.com/press/en/media/media_2109.html)</span>
+
+<details><summary>How truck and tractor drivers change gears</summary>
+
+**Manual truck.** On an Eaton Fuller 18-speed gearbox, the driver has an H-pattern
+gear lever with two extra controls on its knob.
+
+<figure>
+<svg viewBox="0 0 640 260" role="img" aria-label="A schematic truck gear knob with a splitter button on its side and a range selector below the front of the knob.">
+  <rect x="253" y="140" width="38" height="106" rx="11" fill="#8a98a5" stroke="#34495e" stroke-width="2"/>
+  <rect x="224" y="30" width="96" height="125" rx="27" fill="#34495e" stroke="#203040" stroke-width="3"/>
+  <rect x="237" y="44" width="69" height="60" rx="12" fill="#526474"/>
+  <path d="M250 61V86 M271 61V86 M293 61V86 M250 73H293" stroke="#e8edf2" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <rect x="314" y="65" width="22" height="32" rx="5" fill="#d58a36" stroke="#744819" stroke-width="2"/>
+  <path d="M247 135H297L290 160H254Z" fill="#6aa2d1" stroke="#294c70" stroke-width="2"/>
+  <g stroke="#66788a" stroke-width="1.7" fill="none" stroke-linecap="round">
+    <path d="M224 55H176L150 43"/>
+    <path d="M336 81H365L390 64"/>
+    <path d="M297 147H356L390 165"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="currentColor" font-size="17">
+    <text x="12" y="39" font-weight="600">Gear knob</text>
+    <text x="12" y="61" font-size="14">Move to select a gear</text>
+    <text x="397" y="59" font-weight="600">Splitter button</text>
+    <text x="397" y="81" font-size="14">Low / high split</text>
+    <text x="397" y="160" font-weight="600">Range selector</text>
+    <text x="397" y="182" font-size="14">Low / high range</text>
+  </g>
+</svg>
+<figcaption>Schematic of a truck gear knob. The position and shape of the controls vary between models.</figcaption>
+</figure>
+
+- To make a small upshift within the same gear, the driver moves the splitter
+  button to high and briefly takes the load off the gearbox. The gear lever stays
+  in the same position.
+- To move from the top of low range to the next gear, the driver selects high
+  range before moving the gear lever. The range changes as the lever passes
+  through neutral, so the same lever positions can be used again.
+
+The 18-speed gearbox permits splitting in both ranges. The related 13-speed
+gearbox permits splitting only in high range.
+<span class="sources">[Freightliner driver manual, range and splitter controls](https://www.dtnatechlit.com/portal-public/0000113194-108sd-and-114sd-drivers-manual/0000113194.xml/$/0000111771)</span>
+
+**Manual tractor.** A separate range lever is common. The operator selects a
+range suited to the work, then uses the main gear lever to change speed within
+that range. On some tractors the range gearbox is not synchronised, so the
+operator must stop before changing ranges.
+<span class="sources">[John Deere operator manual, gear and range levers](https://techinfo-omview.apps-prod-vpn.us.e06.c01.johndeerecloud.com/legacy/cceomview/omlvu12593_f1/Output/OMLVU12593_F15.html)</span>
+
+**Automated truck.** A standard 12-speed Volvo I-Shift has three main forward
+gear ratios, two splitter settings and two ranges: 3 × 2 × 2 = 12. The computer
+selects all three settings automatically, rather than the driver operating
+separate switches.
+<span class="sources">[Volvo I-Shift architecture](https://www.volvogroup.com/en/news-and-media/news/2010/nov/news-91020.html)</span>
+
+</details>
 
 ## The automated manual
 
