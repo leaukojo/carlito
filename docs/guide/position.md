@@ -1,6 +1,3 @@
-[PAGE AWAITING REVIEW]
-
-
 # Position, heading and distance
 
 <p class="lead">This page explains how a vehicle determines its position, direction, speed and distance travelled, and how its computers measure the motion of its body.</p>
