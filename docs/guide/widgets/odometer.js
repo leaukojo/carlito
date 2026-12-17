@@ -12,7 +12,7 @@
   var ROAD = 100;              // m of road driven
   var SCALE_MAX = 150;         // m at the right end of the bars
   var BX0 = 140, BX1 = 404;    // bar span
-  var ROAD_Y = 30, ODO_Y = 93, BAR_H = 18;
+  var ROAD_Y = 30, ODO_Y = 100, BAR_H = 18;
   var GROUND_Y = 120, WHEEL_X = 66, PX_PER_M = 100; // the wheels drawn at 100 units per metre
 
   function el(name, attrs, parent) {
@@ -49,9 +49,12 @@
 
     // The bars.
     text(svg, BX0, ROAD_Y - 8, 'Road driven', { fill: 'var(--fig-ink)', 'font-weight': 600 });
-    text(svg, BX0, ODO_Y - 8, 'What the odometer counts', { fill: 'var(--fig-ink)', 'font-weight': 600 });
+    text(svg, BX0, ODO_Y - 8, 'Odometer reading', { fill: 'var(--fig-ink)', 'font-weight': 600 });
     [0, 50, 100, 150].forEach(function (m) {
-      el('line', { x1: bx(m), y1: ROAD_Y - 2, x2: bx(m), y2: ODO_Y + BAR_H + 4, stroke: 'var(--fig-grid)' }, svg);
+      // Separate grid strips leave the headings and the turn count unobstructed.
+      [ROAD_Y, ODO_Y].forEach(function (y) {
+        el('line', { x1: bx(m), y1: y - 2, x2: bx(m), y2: y + BAR_H + 4, stroke: 'var(--fig-grid)' }, svg);
+      });
       text(svg, bx(m), ODO_Y + BAR_H + 18, m + ' m', { 'text-anchor': m === 0 ? 'start' : m === 150 ? 'end' : 'middle', 'font-size': 12 });
     });
     el('rect', { x: bx(0), y: ROAD_Y, width: bx(ROAD) - bx(0), height: BAR_H, fill: 'var(--fig-fill)', stroke: 'var(--fig-ink)', 'stroke-width': 1 }, svg);
@@ -60,7 +63,7 @@
     var odoTicks = el('path', { fill: 'none', stroke: 'var(--fig-blue)', 'stroke-width': 0.75 }, svg);
     var odoLabel = text(svg, BX1, ODO_Y - 8, '', { fill: 'var(--fig-blue)', 'font-weight': 600 });
     text(svg, BX1, ROAD_Y - 8, '100 m', { 'text-anchor':'end',fill: 'var(--fig-ink)', 'font-weight': 600 });
-    var turnsLabel = text(svg, (BX0 + BX1) / 2, ROAD_Y + BAR_H + 19, '', { 'text-anchor': 'middle' });
+    var turnsLabel = text(svg, (BX0 + BX1) / 2, ROAD_Y + BAR_H + 22, '', { 'text-anchor': 'middle' });
 
     var uid = 'od' + Math.random().toString(36).slice(2, 8);
     var controls = document.createElement('div');
@@ -108,7 +111,7 @@
       odoBar.setAttribute('width', bx(reading) - bx(0));
       odoLabel.setAttribute('text-anchor', 'end');
       odoLabel.textContent = Math.round(reading) + ' m';
-      turnsLabel.textContent = 'the same ' + Math.round(turns) + ' turns of the wheel';
+      turnsLabel.textContent = 'Same ' + Math.round(turns) + ' wheel turns';
 
       var err = reading / ROAD - 1;
       var errText = Math.abs(err) < 0.005 ? 'exactly right'
