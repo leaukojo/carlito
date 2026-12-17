@@ -414,10 +414,6 @@ Sequential gearboxes are particularly common in motorcycles and purpose-built ra
 
 ## The automatic gearbox
 
-![Cutaway of an automatic gearbox in low gear. From left to right, the engine drives the torque converter, the closed clutch drives the sun gear and the planet carrier turns the output shaft. Blue lines lead from the oil valves to the clutch and brake.](img/automatic-cutaway.svg "Follow the gold parts from the engine to the output shaft. In this low gear, oil pressure closes the clutch and applies the brake to hold the ring gear still.")
-
-![Exploded isometric view of the torque converter, clutch plates, planetary gear set and output shaft. A blue brake band wraps around the ring gear. The three pins of the carrier line up with the centres of the planet gears.](img/automatic-isometric.svg "The same gearbox with the case removed and the parts spread apart. The carrier’s three pins fit into the planet gears. In low gear, the carrier turns the output shaft.")
-
 A conventional [automatic gearbox](glossary.md#automatic-gearbox) receives drive from the engine
 through a [torque converter](coupling.md#fluid-coupling). Oil pressure applies clutches
 that connect rotating parts and brakes that hold parts against the gearbox case. The
