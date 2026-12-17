@@ -90,7 +90,8 @@
     var earthKeyText=document.createElement('span');earthKeyText.textContent='Intersection with Earth';earthKey.appendChild(earthKeyText);
     root.appendChild(earthKey);
     var pointKey=document.createElement('div');pointKey.style.cssText='text-align:center;font-size:.85rem;color:var(--muted);margin:.25rem 0';root.appendChild(pointKey);
-    var svg=el('svg',{viewBox:'0 0 460 340',role:'img'},root);
+    var svg=el('svg',{viewBox:'60 0 340 340',role:'img'},root);
+    svg.style.cssText='max-width:28rem;margin-inline:auto';
     var controls=document.createElement('div');controls.className='w-controls';root.appendChild(controls);
     function slider(name,min,max,value,callback){
       var id='tri3-'+name.toLowerCase()+'-'+Math.random().toString(36).slice(2,9);
