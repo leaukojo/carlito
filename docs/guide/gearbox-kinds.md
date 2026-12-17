@@ -251,7 +251,8 @@ Rather than adding a separate gear pair for every speed, a gearbox can use two
 sets of selectable gear ratios in series. Power passes through both sets, so
 their ratios multiply.
 
-A **range** changes all the ratios of the main gearbox at once. Imagine a tractor
+Selecting a different **range** changes the overall ratio for every gear in the main
+gearbox. Imagine a tractor
 with four numbered gears and two ranges, low and high. In low range, those four
 gears cover slow speeds for field work. In high range, the same four gear settings
 give higher speeds for travelling. That gives eight forward gears using just
@@ -571,12 +572,13 @@ on one clutch as it builds up pressure on the next.
 
 A powershift gearbox may have several [ranges](#ranges-and-splitters), each with
 several speed steps. The difference between a partial and a full powershift is
-whether the tractor can keep pulling when it changes ranges.
+whether the tractor can keep pulling when it changes ranges. Suppose the ranges
+are labelled A, B, C and D, with four speed steps numbered 1 to 4 in each range.
 
 - A **partial powershift** (also called a semi-powershift) lets the tractor
   shift under load within a range, but changing ranges interrupts the drive.
-  For example, with four speed steps per range, the tractor can keep pulling
-  from A3 to A4, but briefly loses drive when changing from A4 to B1.
+  The tractor can keep pulling from A3 to A4, but briefly loses drive when
+  changing from A4 to B1.
 - A **full powershift** lets the tractor shift under load through all its
   forward gears, including the change from A4 to B1.
 
