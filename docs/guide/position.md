@@ -115,11 +115,9 @@ A degree of latitude corresponds to roughly 111 km on the Earth's surface. A deg
 
 ![Meridians converge towards both poles. The highlighted meridians are 30 degrees apart; a separate scale compares the distance per degree of longitude at the equator, at the latitude of Paris and at the north pole.](img/latitude-longitude.svg)
 
-Five decimal places of latitude allow positions about one metre apart to be written down. This does not mean that a receiver actually knows its position to within a metre. The precision with which a number is stored and the accuracy of the measurement are separate things.
+Assuming the coordinates are accurate, five decimal places of latitude allow positions about one metre apart to be written down. For engineering calculations, coordinates in metres are often easier to use than angles. A tractor's guidance computer, for example, can plan its next pass exactly three metres from its previous one.
 
-For engineering calculations, coordinates in metres are often easier to use than angles. A tractor's guidance computer, for example, can plan its next pass exactly three metres from its previous one.
-
-A **map projection** converts positions on the curved Earth into two coordinates on a flat surface. Different projections can assign different X and Y values to the same location. A three-dimensional **Cartesian coordinate system** instead describes a position using distances along three perpendicular axes.
+A **map projection** converts positions on the curved Earth into two coordinates on a flat surface. One of the best-known examples is the Mercator projection, a version of which is used by Google Maps in its flat map view. It makes regions near the poles appear much larger than they really are. Other projections make different compromises: no flat map can preserve all shapes, areas and distances. A three-dimensional **Cartesian coordinate system** instead describes a position using distances along three perpendicular axes.
 
 | Coordinate system | How the position is expressed |
 |---|---|
@@ -128,9 +126,9 @@ A **map projection** converts positions on the curved Earth into two coordinates
 | Universal Transverse Mercator (UTM) | Easting and northing (eastward and northward coordinates) in metres within a geographical zone. |
 | Local Cartesian (ENU: east, north, up) | Three coordinates in metres along axes pointing east, north and up at a chosen reference point. |
 
-UTM divides most of the Earth's surface into numbered zones, normally six degrees of longitude wide. The zone number and hemisphere (north or south of the equator) identify which part of the Earth the easting and northing refer to. A separate height is needed to describe the position in three dimensions.
+UTM divides most of the Earth's surface into numbered zones, normally six degrees of longitude wide. The zone number and hemisphere (north or south of the equator) identify which part of the Earth the easting and northing refer to.
 
-Select a position on the map and change the coordinate system to see how the same location can be expressed in different ways. The conversions use WGS 84, although the interactive globe is drawn as a sphere.
+Select a position on the map to see its geographical, UTM and Earth-centred Cartesian coordinates. The conversions use WGS 84, although the interactive globe is drawn as a sphere.
 
 <div class="widget" data-widget="latlon-globe"></div>
 
@@ -165,7 +163,7 @@ A drone flying over a mountain can therefore have a large altitude above sea lev
 
 In ENU, the east and north axes form a flat plane touching the reference ellipsoid at the reference point (or parallel to that plane if the point is above the ellipsoid). The up axis is perpendicular to it. This plane is a coordinate reference, not a model of the terrain. Changing the reference point changes the target's coordinates even if the target does not move.
 
-<span class="sources">[ESA: Cartesian and ellipsoidal coordinates](https://gssc.esa.int/navipedia/index.php/Cartesian_and_ellipsoidal_coordinates) · [ESA: local east, north and up coordinates](https://gssc.esa.int/navipedia/index.php/Transformations_between_ECEF_and_ENU_coordinates) · [ESA: map projections](https://gssc.esa.int/navipedia/index.php?title=Regional_Datums_and_Map_Projections)</span>
+<span class="sources">[ESA: Cartesian and ellipsoidal coordinates](https://gssc.esa.int/navipedia/index.php/Cartesian_and_ellipsoidal_coordinates) · [ESA: local east, north and up coordinates](https://gssc.esa.int/navipedia/index.php/Transformations_between_ECEF_and_ENU_coordinates) · [ESA: map projections](https://gssc.esa.int/navipedia/index.php?title=Regional_Datums_and_Map_Projections) · [USGS: map projection trade-offs](https://www.usgs.gov/faqs/how-are-different-map-projections-used) · [Google Maps: map coordinates](https://developers.google.com/maps/documentation/javascript/coordinates)</span>
 
 </details>
 
