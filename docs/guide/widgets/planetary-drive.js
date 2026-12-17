@@ -259,8 +259,8 @@
     function coupling(x, engaged, color) {
       const gap = engaged ? 2.5 : 9;
       return `<g transform="translate(${x} 0)">
-        <path d="M-27 0H-${gap}M${gap} 0H27" stroke="${engaged ? color : idle}" stroke-width="3"/>
-        <path d="M-${gap} -9V9M${gap} -9V9" stroke="${engaged ? color : muted}" stroke-width="4"/>
+        <path d="M-27 0H-${gap}M${gap} 0H27" stroke="${engaged ? color : idle}" stroke-width="${engaged && color === 'var(--fig-green)' ? 5 : 3}"/>
+        <path d="M-${gap} -9V9M${gap} -9V9" stroke="${engaged ? color : muted}" stroke-width="${engaged && color === 'var(--fig-green)' ? 6 : 4}"/>
       </g>`;
     }
     const rows = parts.slice(0, 3).map((name, i) => {
@@ -275,13 +275,14 @@
         <path d="M66 0H97M151 0H178" stroke="${drive}" stroke-width="3"/>
         ${coupling(124, driven, drive)}
         ${driven ? `<path d="M177 0l-9 -5v10Z" fill="${drive}"/>` : ''}
+        ${turning ? `<rect x="174" y="-20" width="100" height="40" rx="9" fill="none" stroke="${out}" stroke-width="2.5"/>` : ''}
         <rect x="178" y="-16" width="92" height="32" rx="6" fill="var(--bg)" stroke="${colors[i]}" stroke-width="2.5"/>
         <text x="224" y="5">${name}</text>
-        <path d="M282 0V-10H299M353 -10H395" stroke="${out}" fill="none" stroke-width="3"/>
+        <path d="M282 0V-10H299M353 -10H395" stroke="${out}" fill="none" stroke-width="${turning ? 5 : 3}"/>
         <g transform="translate(0 -10)">${coupling(326, turning, out)}</g>
         ${turning ? `<path d="M395 -10l-9 -5v10Z" fill="${out}"/>` : ''}
         <path d="M282 0V12H299M353 12H365" stroke="${brake}" fill="none" stroke-width="3"/>
-        <path d="M270 0H282" stroke="${stopped ? brake : out}" stroke-width="3"/>
+        <path d="M270 0H282" stroke="${stopped ? brake : out}" stroke-width="${turning ? 5 : 3}"/>
         <g transform="translate(0 12)">${coupling(326, stopped, brake)}</g>
         <path d="M365 4V20M365 8l5 -5M365 15l5 -5M365 21l5 -5" stroke="${stopped ? brake : muted}" stroke-width="1.7"/>
       </g>`;
@@ -291,9 +292,9 @@
       <text x="224" y="17">Gear set</text>
       <text x="326" y="17">Output / brake</text>
       <text x="30" y="100">Engine</text>
-      <text x="431" y="90">Wheels</text>
+      <text x="431" y="90" fill="${output === null ? muted : 'var(--fig-green)'}">Output</text>
       <path d="M66 45V145" stroke="#dca622" stroke-width="5"/>
-      <path d="M395 35V135" stroke="${output === null ? idle : 'var(--fig-green)'}" stroke-width="4"/>
+      <path d="M395 35V135M395 85H404" stroke="${output === null ? idle : 'var(--fig-green)'}" stroke-width="${output === null ? 3 : 5}" fill="none"/>
       ${rows.join('')}`;
   }
 
@@ -936,6 +937,7 @@
             <text x="13" y="214">Ring clutch</text>
             <text x="13" y="173" data-sun-state></text>
             <text x="13" y="235" data-ring-state></text>
+            <g data-output-callout fill="var(--fig-green)" stroke="var(--fig-green)"></g>
           </svg>
         </div>
         <div class="planetary-key">
@@ -948,6 +950,28 @@
     const buttons = root.querySelectorAll('.planetary-options button');
     const labels = root.querySelectorAll('.planetary-key span');
     const diagram = root.querySelector('.planetary-connections');
+    const outputCallout = root.querySelector('[data-output-callout]');
+    function showOutput(output) {
+      // Project a point on the visible sun shaft, ring face or carrier shaft.
+      // Output clutches themselves are represented in the connection diagram.
+      const callouts = [
+        {path:'M270 168L218 269H148',x:148,y:291,anchor:'start',point:[270,168],name:'Sun output'},
+        {path:'M374 111L407 65H466',x:466,y:56,anchor:'end',point:[374,111],name:'Ring output'},
+        {path:'M428 259L438 293H466',x:466,y:315,anchor:'end',point:[428,259],name:'Carrier output'}
+      ];
+      const c = callouts[output];
+      outputCallout.innerHTML = c ? `<path d="${c.path}" fill="none" stroke="var(--bg)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="${c.path}" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="${c.point[0]}" cy="${c.point[1]}" r="4.5" stroke="var(--bg)" stroke-width="1.5"/>
+        <text x="${c.x}" y="${c.y}" text-anchor="${c.anchor}" stroke="var(--bg)" stroke-width="4" paint-order="stroke" font-size="17">${c.name}</text>` : '';
+      labels.forEach((label,i) => {
+        const selected = i === output;
+        label.parentElement.style.outline = selected ? '2px solid var(--fig-green)' : '';
+        label.parentElement.style.outlineOffset = selected ? '3px' : '';
+        label.style.color = selected ? 'var(--fig-green)' : '';
+        label.style.fontWeight = selected ? '650' : '';
+      });
+    }
     const shift = root.querySelector('[data-shift]');
     const slider = root.querySelector('.planetary-shift input');
     const ratio = root.querySelector('[data-ratio]');
@@ -1001,6 +1025,7 @@
       held = neutral ? null : turns.indexOf(0);
       root.dataset.mechanism = neutral ? 'open' : direct ? 'clutch' : 'brake';
       diagram.innerHTML = connections(input, output, held);
+      showOutput(output);
       clutchLabels.forEach((label, i) => {
         const engaged = input === i || direct;
         label.textContent = engaged ? 'Closed' : 'Open';
@@ -1053,6 +1078,7 @@
       held = braking ? 1 : direct ? -1 : null;
       if (direct) advancing = false;
       diagram.innerHTML = connections(0, 2, held, slipping);
+      showOutput(2);
       root.dataset.mechanism = braking ? 'brake' : direct ? 'clutch' : 'slip';
       clutchLabels[1].textContent = slipping ? 'Slipping' : direct ? 'Closed' : 'Open';
       clutchLabels[1].setAttribute('fill', slipping ? 'var(--fig-orange)' : direct ? 'var(--clutch-ink)' : 'var(--muted)');
