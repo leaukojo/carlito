@@ -36,11 +36,14 @@
     // The wheels: the set-for tyre dashed, the fitted tyre solid, both standing on the road.
     el('line', { x1: 12, y1: GROUND_Y, x2: 122, y2: GROUND_Y, stroke: 'var(--fig-ink)', 'stroke-width': 1.5 }, svg);
     var refR = REF_D / 2 * PX_PER_M;
-    el('circle', { cx: WHEEL_X, cy: GROUND_Y - refR, r: refR, fill: 'none', stroke: 'var(--fig-muted)',
-      'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, svg);
     var tyre = el('circle', { cx: WHEEL_X, fill: 'none', stroke: 'var(--fig-blue)', 'stroke-width': 7 }, svg);
     var rim = el('circle', { cx: WHEEL_X, fill: 'var(--fig-fill)', stroke: 'var(--fig-muted)', 'stroke-width': 1 }, svg);
     var hub = el('circle', { cx: WHEEL_X, r: 3, fill: 'var(--fig-muted)' }, svg);
+    // Draw the calibration outline last so it remains visible even at the fitted diameter.
+    el('circle', { cx: WHEEL_X, cy: GROUND_Y - refR, r: refR, fill: 'none', stroke: 'var(--bg)',
+      'stroke-width': 3.5, 'stroke-dasharray': '4 3' }, svg);
+    el('circle', { cx: WHEEL_X, cy: GROUND_Y - refR, r: refR, fill: 'none', stroke: 'var(--fig-muted)',
+      'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, svg);
     var sizeLabel = text(svg, WHEEL_X, GROUND_Y + 18, '', { 'text-anchor': 'middle', fill: 'var(--fig-ink)' });
     text(svg, WHEEL_X, GROUND_Y + 34, 'Dashed: 72 cm', { 'text-anchor': 'middle', 'font-size': 12 });
 
