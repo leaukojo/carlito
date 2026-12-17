@@ -68,13 +68,15 @@ If the receiver assumes a known height, for example from its last reliable posit
 | 3 | Unknown | Known | One or more isolated points (2D fix) |
 | 4 | Unknown | Unknown | Normally one point (3D fix) |
 
-With only one or two satellites, the receiver needs additional information, such as measurements from other sensors, to estimate its position.
+With only one or two satellites, a receiver needs additional information to estimate its position. For example, a car parked overnight can remember its last known position and use it as a starting estimate when it is restarted. A moving car can estimate how far it has travelled and how much it has turned using its wheel sensors and gyroscopes, as explained in [Combining sensors](#combining-sensors).
 
-If it already knows its position, it can calculate how long a satellite signal should take to arrive. Even one satellite is then enough to correct its clock. This is called a **time-only fix**. Vehicles can use GNSS time to set the dashboard clock or synchronise measurements made by different electronic systems.
+A normal GNSS position fix also provides accurate time, which vehicles can use to set the dashboard clock and synchronise electronic systems.
+
+For a receiver installed at a known, fixed location, even one satellite is enough to correct its clock: the receiver can calculate how long the signal should take to arrive. This is called a **time-only fix** and is particularly useful for telecommunications infrastructure.
 
 </details>
 
-<span class="sources">[ESA: an intuitive approach to GNSS positioning](https://gssc.esa.int/navipedia/index.php/An_intuitive_approach_to_the_GNSS_positioning) · [ESA: code-based positioning](https://gssc.esa.int/navipedia/index.php/Code_Based_Positioning_%28SPS%29) · [ESA: clock modelling](https://gssc.esa.int/navipedia/index.php/Clock_Modelling) · [ESA: GNSS time references](https://gssc.esa.int/navipedia/index.php/Time_References_in_GNSS) · [IEICE: multi-GNSS positioning](https://globals.ieice.org/en_transactions/communications/10.23919/transcom.2024EBI0001/_f) · [ESA: receiver operations and 2D/3D positioning](https://gssc.esa.int/navipedia/index.php/Receiver_Operations)</span>
+<span class="sources">[ESA: an intuitive approach to GNSS positioning](https://gssc.esa.int/navipedia/index.php/An_intuitive_approach_to_the_GNSS_positioning) · [ESA: code-based positioning](https://gssc.esa.int/navipedia/index.php/Code_Based_Positioning_%28SPS%29) · [ESA: clock modelling](https://gssc.esa.int/navipedia/index.php/Clock_Modelling) · [ESA: GNSS time references](https://gssc.esa.int/navipedia/index.php/Time_References_in_GNSS) · [IEICE: multi-GNSS positioning](https://globals.ieice.org/en_transactions/communications/10.23919/transcom.2024EBI0001/_f) · [ESA: receiver operations and 2D/3D positioning](https://gssc.esa.int/navipedia/index.php/Receiver_Operations) · [u-blox: receiver startup and time mode](https://content.u-blox.com/sites/default/files/products/documents/u-blox6-GPS-GLONASS-QZSS-V14_ReceiverDescrProtSpec_%28GPS.G6-SW-12013%29_Public.pdf)</span>
 
 ### Satellite constellations
 
