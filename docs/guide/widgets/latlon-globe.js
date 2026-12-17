@@ -267,7 +267,7 @@
       var axes=[[extent*1.12,0,0],[0,extent*1.12,0],[0,0,extent*1.12]];
       var bounds=corners.concat(axes,[o,e,en,target,[0,0,Math.min(0,v[2])]]).map(raw);
       var minx=Math.min.apply(null,bounds.map(function(q){return q[0];})),maxx=Math.max.apply(null,bounds.map(function(q){return q[0];})),miny=Math.min.apply(null,bounds.map(function(q){return q[1];})),maxy=Math.max.apply(null,bounds.map(function(q){return q[1];}));
-      var sc=Math.min(320/(maxx-minx),205/(maxy-miny)),cx=210-(minx+maxx)*sc/2,cy=130-(miny+maxy)*sc/2;
+      var sc=Math.min(350/(maxx-minx),195/(maxy-miny)),cx=210-(minx+maxx)*sc/2,cy=118-(miny+maxy)*sc/2;
       function pt(q){var a=raw(q);return [cx+a[0]*sc,cy+a[1]*sc];}
       function seg(a,b,color,width,dash){var x=pt(a),y=pt(b);stroke(map,'M'+xy(x)+'L'+xy(y),color,width,dash?{'stroke-dasharray':dash}:{});}
       function poly(q){return q.map(function(a,i){return (i?'L':'M')+xy(pt(a));}).join('')+'Z';}
@@ -279,7 +279,7 @@
       [[[-extent,0,0],axes[0],E,'East'],[[0,-extent,0],axes[1],N,'North'],[[0,0,Math.min(0,v[2])],axes[2],U,'Up']].forEach(function(a){
         seg(a[0],a[1],a[2],1.4);var q=pt(a[1]),start=pt(o),dx=q[0]-start[0],dy=q[1]-start[1],len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;
         el('path',{d:'M'+xy(q)+'L'+xy([q[0]-9*ux+4*uy,q[1]-9*uy-4*ux])+'L'+xy([q[0]-9*ux-4*uy,q[1]-9*uy+4*ux])+'Z',fill:a[2]},map);
-        text(map,q[0]+ux*13,q[1]+uy*13+4,a[3],{'font-weight':700,fill:a[2],'paint-order':'stroke',stroke:'var(--bg)','stroke-width':3,'stroke-linejoin':'round'});
+        text(map,q[0]+ux*15,q[1]+uy*15+4,a[3],{'font-size':13,'font-weight':700,fill:a[2],'paint-order':'stroke',stroke:'var(--bg)','stroke-width':3,'stroke-linejoin':'round'});
       });
       seg(o,e,E,3);seg(e,en,N,3);seg(en,target,U,3,'5 3');
       var origin=pt(o),q=pt(target),ground=pt(en);
@@ -287,11 +287,12 @@
       el('circle',{cx:origin[0],cy:origin[1],r:7,fill:'var(--fig-fill)',stroke:ink,'stroke-width':1.8},map);
       el('circle',{cx:q[0],cy:q[1],r:4.8,fill:U,stroke:'var(--fig-fill)','stroke-width':1,'data-point':'map'},map);
 
-      text(map,210,268,'Grid spacing: '+metres(step)+' m',{'font-size':11});
+      text(map,210,238,'Grid spacing: '+metres(step)+' m',{'font-size':12});
       map.setAttribute('aria-label','Local east north up view. Reference at zero. Target: '+v.map(metres).join(', ')+' metres.');
     }
     function drawMap(){
       local=null;
+      map.setAttribute('viewBox',mode==='enu'?'0 0 420 252':'0 0 420 290');
       map.setAttribute('style',mode==='enu'?'cursor:default':'cursor:crosshair');
       mapHint.textContent=mode==='enu'?'Local tangent plane — not the terrain':'Click the map to select a point';
       if(mode==='enu'){mapTitle.textContent='Local Cartesian view';drawENU();}
