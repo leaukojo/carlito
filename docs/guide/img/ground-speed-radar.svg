@@ -9,7 +9,7 @@
 </g>
 <path class="blue" d="M241 35H365m-10-6 10 6-10 6"/><text class="t" x="303" y="24" text-anchor="middle">Forward motion</text>
 <rect class="b" x="250" y="197" width="27" height="13" rx="2" transform="rotate(26 263 203)"/>
-<path class="line" d="M257 208L224 235V272H210"/><text class="t" x="205" y="276" text-anchor="end">Radar sensor</text>
+<path class="line" d="M253 207L240 225H234"/><text class="t" x="231" y="223" text-anchor="end">Radar</text><text class="t" x="231" y="238" text-anchor="end">sensor</text>
 <path d="M267 207L301 246H329Z" fill="#3782c0" opacity=".16"/>
 <path class="blue" d="M268 208L318 245m-9-2 9 2-4-8"/><path class="orange" d="M306 245L265 213m3 8-3-8 9 2"/>
 <path class="blue" d="M282 272h22"/><text class="s" x="310" y="276">Sent</text><path class="orange" d="M372 272h22"/><text class="s" x="400" y="276">Echo</text>
