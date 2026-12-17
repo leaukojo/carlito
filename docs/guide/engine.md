@@ -589,6 +589,37 @@ open at different moments, even though the whole shaft turns together.
 
 </details>
 
+<details id="camshaft-arrangements"><summary>Camshaft arrangements: OHV, SOHC and DOHC</summary>
+
+Engine designers can place the camshaft in the engine block or in the cylinder head,
+above the valves.
+
+- **OHV** (*overhead valve*), also called a pushrod engine: the camshaft sits in the
+  block. Each cam lobe lifts a tappet and a long **pushrod**, which tilts a rocker arm
+  to push the valve down.
+- **SOHC** (*single overhead camshaft*): one camshaft per cylinder head operates both
+  the inlet and exhaust valves, often through rocker arms.
+- **DOHC** (*double overhead camshaft*): two camshafts per cylinder head, usually one
+  for the inlet valves and the other for the exhaust valves. An engine with two rows
+  of cylinders, such as a V6, can therefore have four camshafts.
+
+![Three schematic engine cross-sections show a camshaft in the block operating a valve through a pushrod and rocker arm, one overhead camshaft operating two valves through rocker arms, and two overhead camshafts operating the valves through tappets.](img/engine-camshaft-arrangements.svg "Three ways of operating overhead valves. Only one valve is shown in the pushrod example.")
+
+A pushrod engine can be more compact because it does not need camshafts in the
+cylinder heads. However, the extra moving parts between the camshaft and the valves
+make it harder to control their motion at very high engine speeds. Overhead
+camshafts shorten this path. A DOHC layout also makes it easier to arrange several
+valves around the combustion chamber and control the inlet and exhaust valves
+independently, at the cost of more parts and larger cylinder heads.
+
+Pushrod engines are still used in many heavy-duty diesels and some large petrol V8s.
+Overhead-cam engines are common in passenger cars. All three arrangements can be
+designed for different numbers of valves per cylinder.
+
+<span class="sources">[Engine valve train arrangements](https://www.sciencedirect.com/topics/engineering/conrod) · [Camshaft and valvetrain engineering](https://www.epi-eng.com/piston_engine_technology/valvetrain_technology_1.htm)</span>
+
+</details>
+
 ## The timing drive
 
 During one [four-stroke cycle](#the-four-stroke-cycle), the crankshaft turns twice,
