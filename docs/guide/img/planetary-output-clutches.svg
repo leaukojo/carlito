@@ -54,21 +54,21 @@ text {font:600 16px system-ui,sans-serif;fill:var(--fig-ink,#253344)}
 <path class="leader" d="M121 92V150L129 157"/>
 <text x="291" y="66" class="small">Ring brake</text>
 <path class="leader" d="M287 70L281 75"/>
-<text x="240" y="87" class="small">Ring</text>
+<text x="202" y="87" class="small">Ring</text>
 <text x="242" y="123" class="small" style="fill:#173c26">Planet</text>
-<text x="365" y="147" class="small">Hollow ring sleeve</text>
-<path class="leader" d="M426 151V165"/>
+<text x="365" y="147" class="small">Ring sleeve</text>
+<path class="leader" d="M409 151V165"/>
 <text x="483" y="83" class="small" text-anchor="middle">Ring output</text>
 <text x="483" y="99" class="small" text-anchor="middle">clutch</text>
-<path class="leader" d="M503 102L508 128"/>
+<path class="leader" d="M503 102L507 146"/>
 <text x="552" y="35" class="small" text-anchor="middle">Carrier output</text>
 <text x="552" y="51" class="small" text-anchor="middle">clutch</text>
-<path class="leader" d="M552 55L564 140"/>
+<path class="leader" d="M552 55L564 157"/>
 <text x="650" y="58" class="small" text-anchor="middle">Sun output</text>
 <text x="650" y="74" class="small" text-anchor="middle">clutch</text>
-<path class="leader" d="M635 78L616 145"/>
-<text x="677" y="91" class="small" text-anchor="middle">Output drum</text>
-<path class="leader" d="M670 95L650 111"/>
+<path class="leader" d="M635 78L616 160"/>
+<text x="718" y="91" class="small" text-anchor="middle">Output drum</text>
+<path class="leader" d="M691 95L650 111"/>
 </g>
 <marker id="power-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#c67d10"/></marker>
 </defs>
