@@ -337,6 +337,10 @@ converter's design. A ratio of 2 means that 100 N·m at the impeller produces 20
 at the turbine. The torque does not double again each time the oil goes round:
 the oil continuously transfers torque, and the stator supplies the extra reaction torque.
 If the speeds and input torque stay the same, the output torque stays the same too.
+With the turbine stationary, the ratio is called the **stall torque ratio**. For example,
+the 2000 Toyota Camry's A541E automatic gearbox has a ratio of 1.8, while the
+Allison 2500 truck gearbox offers converters with ratios from 1.58 to 2.05.
+<span class="sources">[Toyota Camry service manual](https://www.carmanualsonline.info/toyota-camry-2000-service-repair-manual/180/) · [Allison 2500 specifications](https://copelandintl.com/shop/on-highway/1k-2k/allison-2500-series/)</span>
 <span class="sources">[Torque converter characteristics, EU Regulation 2017/2400, Annex VI](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=oj%3AJOL_2017_349_R)</span>
 
 ### Add the lock-up clutch
