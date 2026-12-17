@@ -12,8 +12,8 @@
   var ROAD = 100;              // m of road driven
   var SCALE_MAX = 150;         // m at the right end of the bars
   var BX0 = 140, BX1 = 404;    // bar span
-  var ROAD_Y = 40, ODO_Y = 128, BAR_H = 18;
-  var GROUND_Y = 156, WHEEL_X = 66, PX_PER_M = 100; // the wheels drawn at 100 units per metre
+  var ROAD_Y = 30, ODO_Y = 93, BAR_H = 18;
+  var GROUND_Y = 120, WHEEL_X = 66, PX_PER_M = 100; // the wheels drawn at 100 units per metre
 
   function el(name, attrs, parent) {
     var e = document.createElementNS(NS, name);
@@ -30,7 +30,7 @@
 
   function make(root) {
     root.innerHTML = '';
-    var svg = el('svg', { viewBox: '0 0 420 200', role: 'img',
+    var svg = el('svg', { viewBox: '0 0 420 162', role: 'img',
       'aria-label': 'The fitted tyre beside the tyre the odometer is set for, and two bars: the 100 m of road driven, and the distance the odometer counts from the same wheel turns' }, root);
 
     // The wheels: the set-for tyre dashed, the fitted tyre solid, both standing on the road.
@@ -42,7 +42,7 @@
     var rim = el('circle', { cx: WHEEL_X, fill: 'var(--fig-fill)', stroke: 'var(--fig-muted)', 'stroke-width': 1 }, svg);
     var hub = el('circle', { cx: WHEEL_X, r: 3, fill: 'var(--fig-muted)' }, svg);
     var sizeLabel = text(svg, WHEEL_X, GROUND_Y + 18, '', { 'text-anchor': 'middle', fill: 'var(--fig-ink)' });
-    text(svg, WHEEL_X, GROUND_Y + 34, 'dashed: set for 72 cm', { 'text-anchor': 'middle', 'font-size': 12 });
+    text(svg, WHEEL_X, GROUND_Y + 34, 'Dashed: 72 cm', { 'text-anchor': 'middle', 'font-size': 12 });
 
     // The bars.
     text(svg, BX0, ROAD_Y - 8, 'Road driven', { fill: 'var(--fig-ink)', 'font-weight': 600 });
@@ -57,7 +57,7 @@
     var odoTicks = el('path', { fill: 'none', stroke: 'var(--fig-blue)', 'stroke-width': 0.75 }, svg);
     var odoLabel = text(svg, BX1, ODO_Y - 8, '', { fill: 'var(--fig-blue)', 'font-weight': 600 });
     text(svg, BX1, ROAD_Y - 8, '100 m', { 'text-anchor':'end',fill: 'var(--fig-ink)', 'font-weight': 600 });
-    var turnsLabel = text(svg, bx(ROAD / 2), ROAD_Y + BAR_H + 30, '', { 'text-anchor': 'middle' });
+    var turnsLabel = text(svg, (BX0 + BX1) / 2, ROAD_Y + BAR_H + 19, '', { 'text-anchor': 'middle' });
 
     var uid = 'od' + Math.random().toString(36).slice(2, 8);
     var controls = document.createElement('div');
