@@ -108,6 +108,25 @@ See [Petrol grades and octane](fuel.md#petrol-grades-and-octane) for how fuel af
 
 </details>
 
+## The camshaft
+
+The inlet and exhaust valves must open and close at the right moments in the four-stroke
+cycle. In most engines, a **camshaft** operates them mechanically. It is a rotating shaft
+with specially shaped bumps called **cam lobes**.
+
+As a lobe turns towards a valve, it pushes the valve open against a spring. As the lobe
+turns away, the spring pushes the valve back against its **seat**, sealing the cylinder.
+The cam can act through a sliding part called a tappet, as shown below, or through a
+lever called a rocker arm.
+
+Turn the cam with the slider. Notice how the spring compresses as the valve opens.
+
+<div class="widget" data-widget="camshaft"></div>
+
+A camshaft can carry several lobes along its length. Each lobe operates a valve or a
+group of valves. The lobes point in different directions around the shaft so the valves
+open at different moments, even though the whole shaft turns together.
+
 <span id="starting-changing-speed-and-stopping"></span>
 
 ## Starting
@@ -561,11 +580,10 @@ There are two limiters in a vehicle:
 
 ## Other parts in and around the engine
 
-- **Camshaft and timing drive.** A toothed **timing belt**, **timing chain** or set of
-  gears connects the crankshaft to one or more camshafts. Raised lobes on each camshaft
-  push the valves open, and springs close them. In a four-stroke engine, the drive
-  turns each camshaft once for every two crankshaft turns and keeps the valves in
-  step with the pistons.
+- **Timing drive.** A toothed **timing belt**, **timing chain** or set of gears connects
+  the crankshaft to one or more [camshafts](#the-camshaft). In a four-stroke engine,
+  the drive turns each camshaft once for every two crankshaft turns and keeps the
+  valves in step with the pistons.
 - **Accessory belt.** A belt often visible outside the engine takes power from a
   crankshaft pulley to run equipment such as the alternator and air-conditioning
   compressor. A **serpentine belt** winds around several pulleys to drive them together.
