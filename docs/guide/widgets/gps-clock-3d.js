@@ -167,8 +167,9 @@
         el('path',{d:path(locus),fill:'none',stroke:'var(--bg)','stroke-width':4.5,'stroke-linecap':'round','data-locus':'halo'},svg);
         el('path',{d:path(locus),fill:'none',stroke:'var(--fig-ink)','stroke-width':2,'stroke-linecap':'round','data-locus':'curve'},svg);
       }
-      // Displace badges only when satellite centres overlap in projection.
-      var badgePositions=[];
+      // Keep numbered satellite badges clear of the calculated and actual positions.
+      var badgePositions=[project(q.p)];
+      if(first&&!agree)badgePositions.push(project(receiver));
       order.forEach(function(i){
         var p=project(sats[i]),q=[p[0],p[1]],r=11;
         if(badgePositions.some(function(v){return Math.hypot(v[0]-q[0],v[1]-q[1])<2*r+3;})){
