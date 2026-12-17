@@ -16,13 +16,13 @@ iframe{border:0;width:100%;flex:1;min-height:0}
 <body>
 <header>
 <strong>Live preview</strong>
-<span id="status" role="status" aria-live="polite">Connecting to GitHub…</span>
+<span id="status" role="status" aria-live="polite">Preparing preview…</span>
 <a id="revision" target="_blank" rel="noopener" hidden></a>
-<button id="check" type="button" disabled>Check now</button>
+<button id="check" type="button" disabled>Load latest</button>
 <a id="snapshot" href="../">Deployed version</a>
 </header>
 <iframe id="guide" title="Carlito Mechanics Guide" hidden></iframe>
 <noscript>JavaScript is required for live preview. Use the deployed version instead.</noscript>
-<script src="live.js"></script>
+<script src="live.js?v=manual-1"></script>
 </body>
 </html>

@@ -8,15 +8,11 @@
   const revision = document.getElementById('revision');
   const checkButton = document.getElementById('check');
   const snapshot = document.getElementById('snapshot');
-  let current = '', busy = false, timer, interval = 30000, blockedUntil = 0, lastCheck = 0;
+  let current = '', busy = false, blockedUntil = 0;
   let restore = null;
 
   function updateLinks() {
     snapshot.href = '../' + location.hash;
-  }
-  function schedule() {
-    clearTimeout(timer);
-    if (!document.hidden) timer = setTimeout(check, Math.max(interval, blockedUntil - Date.now()));
   }
   function syncHash() {
     try {
@@ -73,20 +69,16 @@
     if (busy) return;
     if (Date.now() < blockedUntil) {
       status.textContent = 'GitHub rate limit reached; retry after ' + new Date(blockedUntil).toLocaleTimeString();
-      schedule();
       return;
     }
     busy = true;
     checkButton.disabled = true;
-    lastCheck = Date.now();
+    status.textContent = 'Checking docs/guide-rework…';
     try {
       const response = await fetch(api, {cache:'no-store', credentials:'omit'});
       const remaining = response.headers.get('x-ratelimit-remaining');
       const reset = Number(response.headers.get('x-ratelimit-reset')) * 1000;
-      if (remaining !== null) {
-        interval = Number(remaining) < 30 ? 65000 : 30000;
-        if (Number(remaining) === 0) blockedUntil = Math.max(Date.now()+65000, reset || 0);
-      }
+      if (remaining === '0') blockedUntil = reset || Date.now() + 65000;
       if (response.status === 403 || response.status === 429) {
         const retryAfter = Number(response.headers.get('retry-after'));
         blockedUntil = Math.max(blockedUntil, Date.now() + (retryAfter > 0 ? retryAfter*1000 : 65000));
@@ -96,22 +88,15 @@
       const sha = data.object && data.object.sha;
       if (!/^[0-9a-f]{40}$/.test(sha || '')) throw new Error('Invalid branch revision');
       if (sha !== current) await show(sha);
-      status.textContent = 'Up to date · checked ' + new Date().toLocaleTimeString() +
-        (interval > 30000 ? ' · slower checks (API quota)' : '');
+      status.textContent = 'Last checked at ' + new Date().toLocaleTimeString();
     } catch (error) {
       status.textContent = (current ? 'Showing last loaded revision · ' : '') + error.message;
     } finally {
       busy = false;
       checkButton.disabled = false;
-      schedule();
     }
   }
   checkButton.addEventListener('click', check);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) clearTimeout(timer);
-    else if (Date.now() - lastCheck > 5000) check();
-    else schedule();
-  });
   async function boot() {
     updateLinks();
     if (!('serviceWorker' in navigator)) throw new Error('Live mode requires service worker support');
@@ -132,7 +117,8 @@
         if (navigator.serviceWorker.controller) done();
       });
     }
-    await check();
+    status.textContent = 'Click Load latest to preview docs/guide-rework.';
+    checkButton.disabled = false;
   }
   boot().catch(error => { status.textContent = error.message + ' · use the deployed version'; });
 })();
