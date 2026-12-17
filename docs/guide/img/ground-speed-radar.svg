@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" width="480" height="330"><title>Tractor Doppler ground-speed radar</title><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 315" width="480" height="315"><title>Tractor Doppler ground-speed radar</title><style>
 .t{font:600 15px system-ui,sans-serif;fill:var(--fig-ink,#202124)}.s{font:13px system-ui,sans-serif;fill:var(--fig-muted,#60636a)}.b{stroke:var(--fig-ink,#202124);stroke-width:1.5;fill:var(--fig-fill,#f1eee7)}.line{fill:none;stroke:var(--fig-muted,#60636a);stroke-width:1.6;stroke-linejoin:round}.blue{stroke:var(--fig-blue,#2463a8);fill:none;stroke-width:2}.green{stroke:var(--fig-green,#347a42);fill:none;stroke-width:2}.orange{stroke:var(--fig-orange,#c45a12);fill:none;stroke-width:2}
 @media(prefers-color-scheme:dark){.t{fill:var(--fig-ink,#eee)}.s{fill:var(--fig-muted,#b9bac1)}.b{stroke:var(--fig-ink,#eee);fill:var(--fig-fill,#30323a)}.line{stroke:var(--fig-muted,#b9bac1)}.blue{stroke:var(--fig-blue,#82b5ff)}.green{stroke:var(--fig-green,#82c98b)}.orange{stroke:var(--fig-orange,#f0a060)}}
 </style>
@@ -12,6 +12,6 @@
 <path class="line" d="M257 208L224 235V272H210"/><text class="t" x="205" y="276" text-anchor="end">Radar sensor</text>
 <path d="M267 207L301 246H329Z" fill="#3782c0" opacity=".16"/>
 <path class="blue" d="M268 208L318 245m-9-2 9 2-4-8"/><path class="orange" d="M306 245L265 213m3 8-3-8 9 2"/>
-<path class="blue" d="M372 269h22"/><text class="s" x="400" y="273">Sent</text><path class="orange" d="M372 291h22"/><text class="s" x="400" y="295">Echo</text>
-<text class="s" x="240" y="319" text-anchor="middle">The echo’s frequency changes with ground speed.</text>
+<path class="blue" d="M282 272h22"/><text class="s" x="310" y="276">Sent</text><path class="orange" d="M372 272h22"/><text class="s" x="400" y="276">Echo</text>
+<text class="s" x="240" y="304" text-anchor="middle">The echo’s frequency changes with ground speed.</text>
 </svg>
