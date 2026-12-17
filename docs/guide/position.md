@@ -147,23 +147,27 @@ For a point on the WGS 84 ellipsoid, the two angles can differ by up to approxim
 
 </details>
 
-<details><summary>Different ways to measure height</summary>
+<details><summary>Reference surfaces and local coordinates</summary>
 
-- **Ellipsoidal height:** height above the mathematical reference ellipsoid. This is the height that GNSS positioning directly calculates.
-- **Altitude above mean sea level:** height above a reference surface called the geoid, which approximates mean sea level even beneath the continents. A geoid model allows a receiver to convert ellipsoidal height to this kind of altitude.
-- **Height above ground:** the vertical distance above the local terrain. A drone can estimate this using a terrain elevation model or measure it directly using a downward-facing distance sensor.
+Imagine a drone flying over a mountain. Its height above the ground tells the pilot how much clearance it has, while its altitude above sea level is useful for navigation. Both describe the same position, but they measure height from different surfaces.
 
-Depending on the location, the geoid can lie above or below the reference ellipsoid by as much as about 100 metres. If local mean sea level is 30 metres below the ellipsoid, a car 10 metres above sea level has an ellipsoidal height of −20 metres.
+The reference ellipsoid is a smooth mathematical shape, chosen to approximate the Earth. It is convenient for calculating positions, which is why GNSS uses it. However, it does not accurately represent mean sea level everywhere.
 
-A drone flying over a mountain can therefore have a large altitude above sea level while being only a few metres above the ground.
+Imagine an ocean at rest, without tides or currents, extending through imaginary canals beneath the continents. Its surface would be level according to gravity, so water would not flow from one part of it to another. Because the Earth's mass is unevenly distributed, this surface would have an irregular shape rather than follow a perfect ellipsoid. A model of this surface is called the **geoid**.
 
-</details>
+There are therefore three useful ways to describe height:
 
-<details><summary>Other ways to express a position</summary>
+- **Ellipsoidal height:** measured from the reference ellipsoid. This is the height GNSS directly calculates.
+- **Altitude above mean sea level:** measured relative to the geoid, or a similar reference surface. A GNSS receiver can use a geoid model to convert ellipsoidal height into altitude.
+- **Height above ground:** measured from the terrain directly below the vehicle. A drone can estimate it using a terrain map or measure it using a downward-facing distance sensor.
 
-In ENU, the east and north axes form a flat plane touching the reference ellipsoid at the reference point (or parallel to that plane if the point is above the ellipsoid). The up axis is perpendicular to it. This plane is a coordinate reference, not a model of the terrain. Changing the reference point changes the target's coordinates even if the target does not move.
+The geoid can lie above or below the ellipsoid by about 100 metres in some regions. If the geoid is 30 metres below the ellipsoid, a car 10 metres above sea level has an ellipsoidal height of −20 metres.
 
-<span class="sources">[ESA: Cartesian and ellipsoidal coordinates](https://gssc.esa.int/navipedia/index.php/Cartesian_and_ellipsoidal_coordinates) · [ESA: local east, north and up coordinates](https://gssc.esa.int/navipedia/index.php/Transformations_between_ECEF_and_ENU_coordinates) · [ESA: map projections](https://gssc.esa.int/navipedia/index.php?title=Regional_Datums_and_Map_Projections) · [USGS: map projection trade-offs](https://www.usgs.gov/faqs/how-are-different-map-projections-used) · [Google Maps: map coordinates](https://developers.google.com/maps/documentation/javascript/coordinates)</span>
+A vehicle does not always need a coordinate system covering the entire Earth. For example, a tractor working in a field can use the field entrance as a reference point and describe its position in metres east, north and up from there. This is the local **ENU** coordinate system.
+
+The east and north axes lie in a flat plane tangent to the ellipsoid at the reference point (or parallel to that plane if the reference point is above the ellipsoid). The up axis is perpendicular to the plane. The plane does not follow the slopes of the field: a tractor driving over a hill changes its up coordinate. Choosing a different reference point changes all three coordinates, even if the tractor stays still.
+
+<span class="sources">[ESA: Cartesian and ellipsoidal coordinates](https://gssc.esa.int/navipedia/index.php/Cartesian_and_ellipsoidal_coordinates) · [ESA: local east, north and up coordinates](https://gssc.esa.int/navipedia/index.php/Transformations_between_ECEF_and_ENU_coordinates) · [ESA: map projections](https://gssc.esa.int/navipedia/index.php?title=Regional_Datums_and_Map_Projections) · [USGS: map projection trade-offs](https://www.usgs.gov/faqs/how-are-different-map-projections-used) · [Google Maps: map coordinates](https://developers.google.com/maps/documentation/javascript/coordinates) · [NOAA: what is the geoid?](https://oceanservice.noaa.gov/facts/geoid.html)</span>
 
 </details>
 
