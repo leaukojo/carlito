@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="660" height="340" viewBox="0 0 660 340" style="max-width:44rem">
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="360" viewBox="0 0 660 360" style="max-width:44rem">
 <title>Pushrod, single overhead camshaft and double overhead camshaft layouts</title>
 <desc>Schematic cross-sections comparing the path from the camshaft to the valves, with the valves closed. Ports and detailed housings are omitted.</desc>
 <style>
@@ -18,8 +18,8 @@
   </g>
 </defs>
 <g class="va" font-family="system-ui,sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
-  <rect width="660" height="340" rx="12" fill="var(--fill)"/>
-  <path d="M220 16V324M440 16V324" stroke="var(--metal)" stroke-width="2"/>
+  <rect width="660" height="360" rx="12" fill="var(--fill)"/>
+  <path d="M220 16V330M440 16V330" stroke="var(--metal)" stroke-width="2"/>
   <g fill="var(--ink)" text-anchor="middle">
     <g font-weight="650" font-size="17"><text x="110" y="27">OHV</text><text x="330" y="27">SOHC</text><text x="550" y="27">DOHC</text></g>
     <text x="110" y="46">Pushrod</text><text x="330" y="46">One overhead cam</text><text x="550" y="46">Two overhead cams</text>
@@ -30,14 +30,14 @@
     <path d="M80 197H92V301H80Z M171 197H183V301H171Z"/>
     <path d="M25 218V288H73V218" fill="none" stroke-dasharray="3 3"/>
     <path d="M245 183H295V189L285 197H245Z M305 183H355V189L345 197H315L305 189Z M365 183H415V197H375L365 189Z"/>
-    <path d="M277 197H289V301H277Z M371 197H383V301H371Z"/>
+    <path d="M268 197H280V301H268Z M380 197H392V301H380Z"/>
     <path d="M465 183H515V189L505 197H465Z M525 183H575V189L565 197H535L525 189Z M585 183H635V197H595L585 189Z"/>
-    <path d="M497 197H509V301H497Z M591 197H603V301H591Z"/>
+    <path d="M488 197H500V301H488Z M600 197H612V301H600Z"/>
   </g>
   <g fill="var(--metal)" stroke="var(--ink)" stroke-width="1.4">
     <rect x="92" y="270" width="79" height="20" rx="2"/>
-    <rect x="289" y="270" width="82" height="20" rx="2"/>
-    <rect x="509" y="270" width="82" height="20" rx="2"/>
+    <rect x="280" y="270" width="100" height="20" rx="2"/>
+    <rect x="500" y="270" width="100" height="20" rx="2"/>
   </g>
   <!-- OHV: the pushrod lifts the left end of the rocker, which lowers the valve. -->
   <use href="#va-cam" transform="translate(49 265) rotate(180)"/>
@@ -57,17 +57,17 @@
   <g fill="var(--metal)" stroke="var(--ink)"><circle cx="270" cy="121" r="5"/><circle cx="390" cy="121" r="5"/></g>
   <use href="#va-valve" transform="translate(300 130)"/>
   <use href="#va-valve" transform="translate(360 130)"/>
-  <g fill="var(--ink)" font-size="13"><text x="330" y="310" text-anchor="middle">Two rocker arms</text></g>
+  <g fill="var(--ink)" font-size="13"><text x="330" y="321" text-anchor="middle">Two rocker arms</text></g>
   <!-- DOHC: individual shafts act on tappets immediately above the valves. -->
   <use href="#va-cam" transform="translate(520 107)"/>
   <use href="#va-cam" transform="translate(580 107)"/>
   <g fill="var(--metal)" stroke="var(--ink)"><rect x="505" y="125" width="30" height="5" rx="1"/><rect x="565" y="125" width="30" height="5" rx="1"/></g>
   <use href="#va-valve" transform="translate(520 130)"/>
   <use href="#va-valve" transform="translate(580 130)"/>
-  <g fill="var(--ink)" font-size="13"><text x="550" y="310" text-anchor="middle">Direct-acting tappets</text></g>
+  <g fill="var(--ink)" font-size="13"><text x="550" y="321" text-anchor="middle">Direct-acting tappets</text></g>
   <g font-size="13" fill="var(--ink)">
-    <circle cx="265" cy="327" r="5" fill="var(--cam)"/><text x="276" y="331">Camshaft</text>
-    <circle cx="370" cy="327" r="5" fill="var(--valve)"/><text x="381" y="331">Valve</text>
+    <circle cx="265" cy="345" r="5" fill="var(--cam)"/><text x="276" y="349">Camshaft</text>
+    <circle cx="370" cy="345" r="5" fill="var(--valve)"/><text x="381" y="349">Valve</text>
   </g>
 </g>
 </svg>
