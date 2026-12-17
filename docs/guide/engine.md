@@ -201,8 +201,8 @@ This difference has two important consequences:
 
 - **Fuel efficiency:** diesel engines waste less energy drawing air past a partially
   closed throttle when operating at low power.
-- **Engine braking:** petrol engines generally produce more natural engine braking
-  because of the resistance created by the nearly closed throttle.
+- **[Engine braking](#engine-braking):** this restriction also affects how strongly
+  the engine slows the vehicle when the accelerator is released.
 
 Some modern diesel engines also have throttle valves, but these are primarily used
 for emissions control and other functions rather than controlling engine power.
@@ -269,7 +269,7 @@ sets how fast the engine can spin under its own power.
 
 <details id="what-changes-the-load"><summary>What changes the load?</summary>
 
-- **Air conditioning.** In many cars a belt from the engine drives the **compressor**.
+- **Air conditioning.** In many cars the [accessory belt](#accessory-belt) drives the **compressor**.
   It takes torque to squeeze the fluid that carries heat out of the cabin, even while
   the car is stopped.
 - **Electrical equipment.** The cabin fan and lights use electricity. The
@@ -383,14 +383,11 @@ faster and build that extra pressure, called **boost**.
 
 <details id="how-do-engines-differ"><summary>How do car, truck and tractor engines differ?</summary>
 
-Heavy truck and larger tractor engines often have more **displacement** than car
-engines. That’s the total volume the pistons sweep through. A larger engine can take
-in more air and burn more fuel per cycle, producing more torque at the same RPM.
-
-Four pistons are common in petrol cars and six are common in heavy trucks. Small
-tractors often have three or four, and many larger tractors have six. A four-cylinder
-tractor can still have more displacement than a four-cylinder car if each cylinder
-is bigger.
+Heavy truck and larger tractor engines often have more [displacement](#engine-displacement)
+than car engines, allowing them to produce more torque at low RPM. The
+[number of cylinders](#how-many-cylinders-do-real-vehicles-have) alone does not tell us
+how large an engine is: a four-cylinder tractor can have much larger cylinders
+than a four-cylinder car.
 
 These engines often have a longer stroke, too. Their pistons travel farther on each
 turn, so lower RPM keeps piston speeds down. The extra torque lets them make high
@@ -582,6 +579,16 @@ A camshaft can carry several lobes along its length. Each lobe operates a valve 
 group of valves. The lobes point in different directions around the shaft so the valves
 open at different moments, even though the whole shaft turns together.
 
+<details id="cylinder-head-cutaway"><summary>See the mechanism in a real cylinder head</summary>
+
+<!-- Valve labels https://pt.wikipedia.org/wiki/V%C3%A1lvula_(motor)#Constitui%C3%A7%C3%A3o_e_funcionamento -->
+<figure>
+<a class="image-link" href="img/engine-gallery/cylinder-head-valves.jpg" target="_blank" rel="noopener" aria-label="Open the cylinder head photo"><img src="img/engine-gallery/cylinder-head-valves.jpg" width="596" height="447" loading="lazy" alt="Two angled valves in a cutaway cylinder head, with numbered arrows pointing to the valves, springs and cams."></a>
+<figcaption>Cylinder head cutaway: valve head (1), stem (2), spring (3), tappet (4), cam (5), valve seat (6) and valve guide (7). The guide keeps the valve stem aligned as it slides. Photo by Stahlkocher, annotated by AntoniusJ, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Cabe%C3%A7a_de_motor_vista_em_corte_V%C3%A1lvulas.JPG">Wikimedia Commons</a>.</figcaption>
+</figure>
+
+</details>
+
 ## The timing drive
 
 During one [four-stroke cycle](#the-four-stroke-cycle), the crankshaft turns twice,
@@ -631,15 +638,16 @@ manufacturer's timing-belt replacement schedule matters.
 
 </details>
 
-A timing belt should not be confused with the **accessory belt**, often visible
-outside the engine. The latter takes power from the crankshaft to run equipment
-such as the alternator and air-conditioning compressor. A **serpentine belt**
-winds around several pulleys to drive them together. Unlike the timing drive,
-it does not need to maintain a precise angular relationship between shafts.
-
-![On the left, a timing belt loops around a large camshaft pulley above a smaller crankshaft pulley. On the right, a belt from the crankshaft loops around the alternator and air-conditioning compressor pulleys.](img/engine-belts.svg "The timing drive sets the camshaft’s rotation. The accessory drive takes power from the crankshaft to run equipment.")
-
 ## Other parts in and around the engine
+
+<span id="accessory-belt"></span>
+
+The **accessory belt**, often visible outside the engine, drives equipment such as
+the alternator and air-conditioning compressor. A **serpentine belt** winds around
+several pulleys to drive them together. Unlike the [timing drive](#the-timing-drive),
+it does not need to keep the shafts at precise angles relative to each other.
+
+![On the left, a timing belt connects the camshaft and crankshaft pulleys. On the right, an accessory belt drives the alternator and air-conditioning compressor from the crankshaft.](img/engine-belts.svg "Timing drive and accessory drive compared.")
 
 - **Engine block and cylinder head.** The block contains the cylinders. The head closes
   them at the top and usually holds the valves. The **head gasket** seals the joint around
@@ -681,8 +689,7 @@ it does not need to maintain a precise angular relationship between shafts.
 
 ![Fresh air passes through the filter, turbo compressor and intercooler to the intake manifold. Exhaust from the cylinders joins in the exhaust manifold. A dashed branch sends some exhaust back to the intake through the EGR valve. The rest flows through the turbine, past oxygen sensors on either side of the catalytic converter, then through the muffler and out the tailpipe.](img/engine-air-path.svg "One turbocharged petrol layout. The EGR valve branches off before the turbine. The catalytic converter and muffler sit farther along the exhaust pipe.")
 
-<!-- Camshaft timing https://us.haynes.com/blogs/tips-tutorials/beginners-guide-what-timing-belt-chain
-     Accessory drive https://www.gatesconnect.com/content/gates/au/en/innovations-and-solutions/automotive-and-on-highway-solutions/protect-the-ride.html
+<!-- Accessory drive https://www.gatesconnect.com/content/gates/au/en/innovations-and-solutions/automotive-and-on-highway-solutions/protect-the-ride.html
      Head gasket https://www.felpro.com/content/dam/marketing/North-America/felpro/pdfs/article-bulletins/Fel-Pro%20TechTip_How%20to%20Prepare%20an%20Engine%20Surface%20for%20Gasket%20Installation.pdf#page=1
      Oil circuit https://workshop-heroes.mahle.com/en/article/running-smoothly
      Intake and charge-air cooling https://www.garrettmotion.com/knowledge-center-category/oem/basic/
@@ -756,12 +763,6 @@ Select a photo to open it in a new tab.
 <figure>
 <a class="image-link" href="img/engine-gallery/bmw-inline-six-block.jpg" target="_blank" rel="noopener" aria-label="Open the BMW cylinder block photo"><img src="img/engine-gallery/bmw-inline-six-block.jpg" width="960" height="680" loading="lazy" alt="Six circular bores in a straight row across the top of a bare engine block."></a>
 <figcaption>BMW N52 engine block. Each piston slides inside one of the six bores. Photo by 160SX, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:BMW_6-cylinder_block_Al-Mg.jpg">Wikimedia Commons</a>.</figcaption>
-</figure>
-
-<!-- Valve labels https://pt.wikipedia.org/wiki/V%C3%A1lvula_(motor)#Constitui%C3%A7%C3%A3o_e_funcionamento -->
-<figure>
-<a class="image-link" href="img/engine-gallery/cylinder-head-valves.jpg" target="_blank" rel="noopener" aria-label="Open the cylinder head photo"><img src="img/engine-gallery/cylinder-head-valves.jpg" width="596" height="447" loading="lazy" alt="Two angled valves in a cutaway cylinder head, with numbered arrows pointing to the valves, springs and cams."></a>
-<figcaption>Cylinder head cutaway. The cam (5) presses the tappet (4) to open the valve. The spring (3) returns the valve head (1) to its seat (6). The stem (2) slides in the guide (7). Photo by Stahlkocher, annotated by AntoniusJ, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Cabe%C3%A7a_de_motor_vista_em_corte_V%C3%A1lvulas.JPG">Wikimedia Commons</a>.</figcaption>
 </figure>
 
 <figure>
