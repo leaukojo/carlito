@@ -159,8 +159,8 @@
       }
       pointKey.textContent=step===3?'○ Possible positions':step===4?'● Receiver    × Rejected position':'';
       pointKey.style.display=step>=3?'block':'none';
-      // Displace badges only when satellite centres overlap in projection.
-      var badgePositions=[];
+      // Keep numbered satellite badges clear of each other and the candidate positions.
+      var badgePositions=step>=3?candidates.map(project):[];
       order.forEach(function(i){
         var p=project(sats[i]),q=[p[0],p[1]],r=9;
         if(badgePositions.some(function(v){return Math.hypot(v[0]-q[0],v[1]-q[1])<2*r+3;})){
