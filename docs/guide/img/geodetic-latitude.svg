@@ -1,29 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 29 630 313" width="630" height="313" role="img" aria-labelledby="title desc">
-<title id="title">Geodetic and geocentric latitude</title>
-<desc id="desc">A flattened Earth cross-section with two lines to the same point. The blue line starts at the centre. The orange line is perpendicular to the ellipsoid and crosses the equatorial plane farther east. The two angles are measured from the equatorial plane. Flattening is exaggerated.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 29 630 313" width="630" height="313" class="geodetic-latitude-diagram" role="img" aria-labelledby="geodetic-latitude-title geodetic-latitude-desc">
+<title id="geodetic-latitude-title">Geodetic and geocentric latitude</title>
+<desc id="geodetic-latitude-desc">A flattened Earth cross-section with two lines to the same point. The blue line starts at the centre. The orange line is perpendicular to the ellipsoid and crosses the equatorial plane away from the centre. The two angles are measured from the equatorial plane. Flattening is exaggerated.</desc>
 <style>
-svg{--ink:var(--fig-ink,#202124);--muted:var(--fig-muted,#60636a);--paper:var(--fig-fill,#f1eee7);--blue:var(--fig-blue,#2463a8);--orange:var(--fig-orange,#c45a12)}
-text{font:15px system-ui,sans-serif;fill:var(--ink)}.small{font-size:13px;fill:var(--muted)}.label{font-weight:600}.blue{color:var(--blue)}.orange{color:var(--orange)}.line{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.angle{fill:none;stroke:currentColor;stroke-width:2.6}.key{fill:currentColor}.axis{stroke:var(--muted);stroke-width:1.3;stroke-dasharray:5 4}.leader{fill:none;stroke:var(--muted);stroke-width:1}.point{fill:var(--ink);stroke:var(--paper);stroke-width:1.4}
-@media(prefers-color-scheme:dark){svg{--ink:var(--fig-ink,#eee);--muted:var(--fig-muted,#b9bac1);--paper:var(--fig-fill,#30323a);--blue:var(--fig-blue,#82b5ff);--orange:var(--fig-orange,#f0a060)}}
+.geodetic-latitude-diagram{--ink:var(--fig-ink,#202124);--muted:var(--fig-muted,#60636a);--paper:var(--fig-fill,#f1eee7);--blue:var(--fig-blue,#2463a8);--orange:var(--fig-orange,#c45a12)}
+.geodetic-latitude-diagram text{font:15px system-ui,sans-serif;fill:var(--ink)}.geodetic-latitude-diagram .gl-small{font-size:13px;fill:var(--muted)}.geodetic-latitude-diagram .gl-label{font-weight:600}.geodetic-latitude-diagram .gl-blue{color:var(--blue)}.geodetic-latitude-diagram .gl-orange{color:var(--orange)}.geodetic-latitude-diagram .gl-line{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.geodetic-latitude-diagram .gl-angle{fill:none;stroke:currentColor;stroke-width:2.6}.geodetic-latitude-diagram .gl-key{fill:currentColor}.geodetic-latitude-diagram .gl-axis{stroke:var(--muted);stroke-width:1.3;stroke-dasharray:5 4}.geodetic-latitude-diagram .gl-leader{fill:none;stroke:var(--muted);stroke-width:1}.geodetic-latitude-diagram .gl-point{fill:var(--ink);stroke:var(--paper);stroke-width:1.4}
+@media(prefers-color-scheme:dark){.geodetic-latitude-diagram{--ink:var(--fig-ink,#eee);--muted:var(--fig-muted,#b9bac1);--paper:var(--fig-fill,#30323a);--blue:var(--fig-blue,#82b5ff);--orange:var(--fig-orange,#f0a060)}}
 </style>
 <ellipse cx="245" cy="188" rx="170" ry="115" fill="var(--paper)" stroke="var(--muted)" stroke-width="1.6"/>
-<path class="axis" d="M55 188H435 M245 62V314" fill="none"/>
-<text x="245" y="53" text-anchor="middle" class="small">North pole</text>
-<text x="245" y="330" text-anchor="middle" class="small">South pole</text>
-<text x="100" y="212" text-anchor="middle" class="small">Equatorial plane</text>
-<path class="blue line" d="M245.00 188.00L365.21 106.68"/>
-<path class="orange line" d="M310.20 188.00L395.46 61.96"/>
+<path class="gl-axis" d="M55 188H435 M245 62V314" fill="none"/>
+<text x="245" y="53" text-anchor="middle" class="gl-small">North pole</text>
+<text x="245" y="330" text-anchor="middle" class="gl-small">South pole</text>
+<text x="93" y="177" class="gl-small">Equatorial plane</text>
+<path class="gl-blue gl-line" d="M245.00 188.00L365.21 106.68"/>
+<path class="gl-orange gl-line" d="M310.20 188.00L395.46 61.96"/>
 <path d="M346.16 93.80L384.26 119.57" stroke="var(--muted)" stroke-width="1.2" fill="none"/>
-<path class="orange line" d="M371.37 97.57 L380.48 103.74 L374.32 112.85" style="stroke-width:1.3"/>
-<path class="blue angle" d="M305.00 188.00 A60 60 0 0 0 294.70 154.38"/>
-<path class="orange angle" d="M357.20 188.00 A47 47 0 0 0 336.53 149.07"/>
-<circle cx="245" cy="188" r="4.2" class="point"/>
+<path class="gl-orange gl-line" d="M371.37 97.57 L380.48 103.74 L374.32 112.85" style="stroke-width:1.3"/>
+<path class="gl-blue gl-line" d="M245 188H305" style="stroke-width:1.5"/>
+<path class="gl-orange gl-line" d="M310.2 188H357.2" style="stroke-width:1.5"/>
+<path class="gl-blue gl-angle" d="M305.00 188.00 A60 60 0 0 0 294.70 154.38"/>
+<path class="gl-orange gl-angle" d="M357.20 188.00 A47 47 0 0 0 336.53 149.07"/>
+<circle cx="245" cy="188" r="4.2" class="gl-point"/>
 <circle cx="310.20" cy="188" r="3.1" fill="var(--orange)"/>
-<circle cx="365.21" cy="106.68" r="4.5" class="point"/>
-<text x="234" y="205" text-anchor="end" class="small" style="paint-order:stroke;stroke:var(--paper);stroke-width:3">Earth’s centre</text>
-<path class="leader" d="M367.5 103L421 43H448"/>
-<text x="454" y="47" class="small">Same surface point</text>
-<g class="blue"><path class="line" d="M445 108H469"/><text class="key label" x="480" y="113">Geocentric latitude</text><text x="480" y="133" class="small">Line from centre</text></g>
-<g class="orange"><path class="line" d="M445 167H469"/><text class="key label" x="480" y="172">Geodetic latitude</text><text x="480" y="192" class="small">Perpendicular to surface</text></g>
-<text x="565" y="230" text-anchor="middle" class="small">Flattening exaggerated</text>
+<circle cx="365.21" cy="106.68" r="4.5" class="gl-point"/>
+<text x="245" y="211" text-anchor="middle" class="gl-small" style="paint-order:stroke;stroke:var(--paper);stroke-width:5">Earth’s centre</text>
+<path class="gl-leader" d="M365.21 100V68L421 43H448"/>
+<text x="454" y="47" class="gl-small">Same surface point</text>
+<g class="gl-blue"><path class="gl-line" d="M445 108H469"/><text class="gl-key gl-label" x="480" y="113">Geocentric latitude</text><text x="480" y="133" class="gl-small">Line from Earth’s centre</text></g>
+<g class="gl-orange"><path class="gl-line" d="M445 167H469"/><text class="gl-key gl-label" x="480" y="172">Geodetic latitude</text><text x="480" y="192" class="gl-small">Perpendicular to surface</text></g>
+<text x="480" y="230" class="gl-small">Flattening exaggerated</text>
 </svg>
