@@ -22,6 +22,12 @@ grip; it keeps each tyre near the best part of its grip curve. It is standard on
 trucks, but racing cars and tractors often have none. See
 [ABS, traction and stability control](driver-aids.md).
 
+### Accessory belt
+A belt that carries power from the crankshaft to equipment such as the alternator and
+air-conditioning compressor. A serpentine belt drives several pulleys with a single belt.
+
+See [Other parts in and around the engine](engine.md#accessory-belt).
+
 ### Accelerator
 The pedal that asks the engine for more power. It is also called the throttle pedal.
 
@@ -202,6 +208,12 @@ Brake-specific fuel consumption: the mass of fuel an engine consumes to produce 
 See [Measuring fuel consumption in agricultural work](fuel.md#measuring-fuel-consumption-in-agricultural-work).
 
 ## C
+
+### Camshaft
+A rotating shaft with specially shaped lobes that push the engine valves open at the
+right moments. Springs close the valves again.
+
+See [The camshaft](engine.md#the-camshaft).
 
 ### CAN bus
 A two-wire network that the electronic parts of a vehicle use to send each other short messages.
@@ -582,6 +594,13 @@ turns this wheel (also called the pump) to send oil toward the [turbine](#turbin
 An object's resistance to changing how it moves. A heavy vehicle takes more force to speed up,
 slow down or turn, and spinning parts, like wheels and the engine's crank, resist changing their
 spin.
+
+### Interference engine
+An engine in which an open valve can occupy space needed by the piston near the top
+of its stroke. Correct valve timing prevents a collision; failure of the timing drive
+can cause serious damage.
+
+See [The timing drive](engine.md#the-timing-drive).
 
 ### ISO 11992
 The message set for the data link between a truck and its trailer, carried on two pins of the
@@ -973,6 +992,12 @@ radiator. A pellet of wax inside it melts and expands as it heats, which opens t
 
 See [Fuel](fuel.md), [Engine cooling](cooling.md), [Electrical supply and instruments](auxiliary.md) and [Compressed-air supply](truck-air.md).
 
+### Timing drive
+A belt, chain or set of gears that keeps the camshaft synchronised with the crankshaft.
+In a four-stroke engine, it turns the camshaft once for every two crankshaft turns.
+
+See [The timing drive](engine.md#the-timing-drive).
+
 ### Torque
 The turning effect of a force, measured in newton-metres.
 
@@ -1052,6 +1077,12 @@ down) cures it.
 [Understeer and oversteer](understeer.md) explains it.
 
 ## V
+
+### Valve timing
+The points in the engine's cycle at which the inlet and exhaust valves open and close,
+relative to the position of the crankshaft.
+
+See [The timing drive](engine.md#the-timing-drive).
 
 ### Variant
 One vehicle model within a family in the simulator. The `sedan` and the `taxi` are variants of the
