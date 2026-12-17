@@ -305,17 +305,13 @@ The computer uses the radar's mounting angle to convert the measured speed along
 
 ## Distance and time
 
-An [odometer](glossary.md#odometer) records the total distance travelled. A wheel-based odometer uses the same principle as a wheel-based speedometer: it adds a predetermined distance for every revolution.
+An [odometer](glossary.md#odometer) records the total distance a vehicle has travelled, a useful measure of its use when scheduling maintenance or buying a used vehicle. A trip meter measures distance in the same way but can be reset by the driver, for example at the start of a journey.
 
-The tyre-size errors described above affect the distance reading too. Wheelspin adds revolutions without a corresponding increase in distance. In the widget, 30% wheelspin means that the wheel speed is 30% higher than the ground speed.
+In a modern car, the odometer normally uses the same wheel rotation measurements as the speedometer, adding a distance for each revolution. The accumulated total is saved in **non-volatile memory**, so disconnecting the battery does not reset it.
+
+As with the speedometer, an incorrect tyre size or wheelspin can affect the reading. Change the tyre diameter or wheelspin below to see how much distance the odometer counts over 100 metres of actual travel. Here, 30% wheelspin means that the wheel speed is 30% higher than the ground speed.
 
 <div class="widget" data-widget="odometer"></div>
-
-### Electronic odometers
-
-Modern odometers receive electronic speed or distance measurements from other control units, such as the ABS controller. The accumulated distance is stored in **non-volatile memory**, which retains its contents even when electrical power is removed.
-
-A wheel-based odometer inherits the limitations of the wheel-based speed estimate described above. Navigation systems can also estimate distance using GNSS, but satellite reception is not always available. The two systems do not necessarily use the same measurements.
 
 <span class="sources">[Mercedes-Benz service information: calculating travel distance from wheel sensors](https://emdi.app/en/documents/gf5430p3041rq) · [UN Regulation No. 39: speedometer and odometer equipment](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A42025X1902)</span>
 
