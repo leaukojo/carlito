@@ -330,6 +330,15 @@ behaves much like the simple fluid coupling we started with.
 
 ![Oil flows from right to left. With the turbine at rest, the held stator redirects the oil towards the rising impeller blades. When the turbine nearly matches the impeller speed, a stuck stator obstructs the oil while a freewheeling stator lets it pass.](img/stator-freewheel.svg)
 
+The **torque multiplication ratio** is the turbine torque divided by the impeller torque.
+It is not constant: it is highest when the turbine stands still and falls towards 1
+as the turbine catches up with the impeller. The exact relationship depends on the
+converter's design. A ratio of 2 means that 100 N·m at the impeller produces 200 N·m
+at the turbine. The torque does not double again each time the oil goes round:
+the oil continuously transfers torque, and the stator supplies the extra reaction torque.
+If the speeds and input torque stay the same, the output torque stays the same too.
+<span class="sources">[Torque converter characteristics, EU Regulation 2017/2400, Annex VI](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=oj%3AJOL_2017_349_R)</span>
+
 ### Add the lock-up clutch
 
 At a steady cruise, the stator freewheels and the turbine nearly catches up with the impeller.
