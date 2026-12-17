@@ -30,7 +30,7 @@ To understand how the distances reveal a position, let's first assume that the r
 
 <div class="widget" data-widget="trilateration"></div>
 
-In three dimensions, each distance measurement gives a sphere rather than a circle. Two spheres intersect along a circle, and a third generally reduces that circle to two possible positions. A fourth measurement can distinguish between them, although a car's receiver can often reject one because it lies far from the Earth's surface. A spacecraft cannot rely on the same assumption.
+In three dimensions, each distance measurement gives a sphere rather than a circle. Two spheres intersect along a circle, and a third generally reduces that circle to two possible positions. A spacecraft relying only on these distance measurements would need a fourth satellite to distinguish between the two points. A car's receiver, however, already has another piece of information: the car must be somewhere near the Earth's surface, whose shape and position are known. This is often enough to rule out one of the two points.
 
 <div class="widget" data-widget="trilateration-3d"></div>
 
