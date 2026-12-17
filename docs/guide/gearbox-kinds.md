@@ -505,6 +505,22 @@ The first set converts 12 input turns into 3 turns, and the second converts thos
 
 </details>
 
+<details><summary>Why most automatics have only one reverse gear</summary>
+
+The illustration shows two possible reverse ratios: a 3:1 reduction and a 1:3
+overdrive. A reduction is much more useful for reversing a car, since it provides
+more torque at low speed. Most passenger cars need only one reverse gear.
+Manufacturers do not necessarily use every ratio that their gear sets could provide.
+
+There are exceptions. The Mercedes-Benz 7G-Tronic uses a different reverse ratio
+in Sport and Comfort modes, with less torque multiplication in Comfort mode.
+Some Allison 4000 Series gearboxes for heavy vehicles have two reverse ratios,
+allowing either very slow manoeuvring under load or faster reversing, depending
+on the model.
+<span class="sources">[Mercedes 722.9 technical information](https://midauto.com/automatic-transmissions/mercedes-benz/722-9-7g-tronic/722-9-technical-information) · [Allison 4000 Series specifications](https://www.allisontransmission.com/applications--products/products/4000-series)</span>
+
+</details>
+
 ### The parking pawl
 
 A [parking pawl](glossary.md#park-pawl) is a mechanical locking device found in most
