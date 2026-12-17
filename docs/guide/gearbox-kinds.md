@@ -241,6 +241,34 @@ The second press of the clutch pedal lets the driver select the new gear once th
 
 </details>
 
+## Ranges and splitters
+
+Trucks and tractors often need more gears than cars, both to cover a wider range of
+speeds and to make smaller changes in speed or torque. See
+[why trucks and tractors often have more gears](gearbox.md#why-trucks-and-tractors-often-have-more-gears).
+
+Rather than adding a separate gear pair for every speed, a gearbox can use two
+sets of selectable gear ratios in series. Power passes through both sets, so
+their ratios multiply.
+
+A **range** changes all the ratios of the main gearbox at once. Imagine a tractor
+with four numbered gears and two ranges, low and high. In low range, those four
+gears cover slow speeds for field work. In high range, the same four gear settings
+give higher speeds for travelling. That gives eight forward gears using just
+four main gear settings and two range settings. Some tractors have a separate
+lever for each selection.
+
+A **splitter** works on the same principle but makes a much smaller change in
+ratio. It gives the driver two closely spaced ratios for each gear setting,
+allowing the engine speed to drop by less between shifts. Some heavy truck
+gearboxes use both a range selector and a splitter button on the gear lever:
+the range selector lets the driver reuse the gear lever positions at higher
+speeds, while the splitter provides smaller steps between gears.
+<span class="sources">[John Deere on separate gear and range levers](https://www.deere.com/en-us/products-solutions/tractors/utility-tractors/6m-130-open-operator-station-tractor-nja1nkw) · [Eaton on its 18-speed range-and-splitter gearbox](https://www.eaton.com/content/dam/eaton/products/transmissions/vehicle-transmissions/rt-18/TRDR0800EN-US_0614.pdf#page=7)</span>
+
+An example of how four speed steps and four ranges produce sixteen forward gears
+is illustrated in [the powershift section](#the-powershift).
+
 ## The automated manual
 
 An [automated manual transmission](glossary.md#amt) (AMT) is essentially a conventional
@@ -537,7 +565,24 @@ clutch grips. For a smooth shift, the computer gradually reduces the pressure
 on one clutch as it builds up pressure on the next.
 <span class="sources">[Case powershift clutch control](https://patents.google.com/patent/US6205875B1/en)</span>
 
-### How eight clutches give sixteen gears
+<span id="can-the-tractor-keep-pulling-across-a-range-change"></span>
+
+### Partial and full powershift
+
+A powershift gearbox may have several [ranges](#ranges-and-splitters), each with
+several speed steps. The difference between a partial and a full powershift is
+whether the tractor can keep pulling when it changes ranges.
+
+- A **partial powershift** (also called a semi-powershift) lets the tractor
+  shift under load within a range, but changing ranges interrupts the drive.
+  For example, with four speed steps per range, the tractor can keep pulling
+  from A3 to A4, but briefly loses drive when changing from A4 to B1.
+- A **full powershift** lets the tractor shift under load through all its
+  forward gears, including the change from A4 to B1.
+
+<span class="sources">[Farmers Weekly on full and semi-powershifts](https://www.fwi.co.uk/machinery/tractors/understanding-cvt-and-powershift-transmissions-when-buying-a-tractor)</span>
+
+<details id="how-eight-clutches-give-sixteen-gears"><summary>How eight clutches give sixteen gears</summary>
 
 In this example, the engine drives two sets of gears in series. One of four
 clutches selects a speed step (1 to 4). One of four more selects a **range**
@@ -547,19 +592,7 @@ set of four speeds, so four steps and four ranges give **16 forward gears**.
 
 <div class="widget" data-widget="powershift-ranges"></div>
 
-### Can the tractor keep pulling across a range change?
-
-Powershift transmissions fall into two main categories.
-
-- A **partial powershift** (also called a semi-powershift) lets the tractor
-  shift under load within a range. Changing ranges interrupts the drive.
-  In the example above, the tractor keeps pulling from third to fourth but
-  briefly loses drive from fourth to fifth.
-- A **full powershift** lets the tractor shift under load through all its
-  forward gears, including the change from fourth to fifth.
-
-<span class="sources">[Farmers Weekly on full and semi-powershifts](https://www.fwi.co.uk/machinery/tractors/understanding-cvt-and-powershift-transmissions-when-buying-a-tractor)</span>
-
+</details>
 
 ## The CVT: no steps at all
 
