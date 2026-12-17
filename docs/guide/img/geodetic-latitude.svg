@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 345" width="720" height="345" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="42 29 630 313" width="630" height="313" role="img" aria-labelledby="title desc">
 <title id="title">Geodetic and geocentric latitude</title>
 <desc id="desc">A flattened Earth cross-section with two lines to the same point. The blue line starts at the centre. The orange line is perpendicular to the ellipsoid and crosses the equatorial plane farther east. The two angles are measured from the equatorial plane. Flattening is exaggerated.</desc>
 <style>
@@ -25,5 +25,5 @@ text{font:15px system-ui,sans-serif;fill:var(--ink)}.small{font-size:13px;fill:v
 <text x="454" y="47" class="small">Same surface point</text>
 <g class="blue"><path class="line" d="M445 108H469"/><text class="key label" x="480" y="113">Geocentric latitude</text><text x="480" y="133" class="small">Line from centre</text></g>
 <g class="orange"><path class="line" d="M445 167H469"/><text class="key label" x="480" y="172">Geodetic latitude</text><text x="480" y="192" class="small">Perpendicular to surface</text></g>
-<text x="565" y="274" text-anchor="middle" class="small">Flattening exaggerated</text>
+<text x="565" y="230" text-anchor="middle" class="small">Flattening exaggerated</text>
 </svg>
