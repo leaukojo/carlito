@@ -159,6 +159,19 @@
       earthKey.style.display=showHits?'flex':'none';
       az.input.value=yaw;elev.input.value=pitch;az.output.textContent=yaw+'°';elev.output.textContent=pitch+'°';error.output.textContent=values[mode].toFixed(1)+' µs';
       svg.innerHTML='';
+      // Centre the currently visible range spheres. The frame size covers the
+      // largest ranges in this tab, so rotating or changing clock error does not zoom.
+      var bodies=sats.slice(0,count).map(function(s,i){return {centre:s,r:Math.max(q.r[i],first?trueR[i]:0),maxR:trueR[i]+1.2*c/metresPerUnit};});
+      if(earthInput.checked)bodies.push({centre:earthCentre,r:earthRadius,maxR:earthRadius});
+      var diameter=0,left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+      bodies.forEach(function(a){
+        bodies.forEach(function(b){diameter=Math.max(diameter,dist(a.centre,b.centre)+a.maxR+b.maxR);});
+        var p=project(a.centre),r=a.r*scale;
+        left=Math.min(left,p[0]-r);right=Math.max(right,p[0]+r);top=Math.min(top,p[1]-r);bottom=Math.max(bottom,p[1]+r);
+      });
+      var size=Math.ceil(diameter*scale+44),cx=(left+right)/2,cy=(top+bottom)/2;
+      svg.setAttribute('viewBox',[cx-size/2,cy-size/2,size,size].join(' '));
+      svg.style.maxWidth=(34*size/540)+'rem';
       if(earthInput.checked)drawEarth();
       var order=sats.map(function(s,i){return i;}).slice(0,count).sort(function(i,j){return project(sats[i])[2]-project(sats[j])[2];});
       if(first&&!agree)order.forEach(function(i){shell(i,trueR[i],true);});
