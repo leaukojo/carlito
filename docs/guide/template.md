@@ -2,152 +2,47 @@
 
 # The page template
 
-<p class="lead">This page explains the conventions for writing and maintaining the guide.</p>
+<p class="lead">This page explains the guide's authoring conventions.</p>
 
-Use a reviewed chapter such as [Brakes](brakes.md) or [Compressed-air supply](truck-air.md)
-as a reference. The guide is a book, not a collection of pages forced into the same format.
+## Editorial checklist
 
-## Structure
+- British English; curious 12-year-old audience. Simplify language, not engineering.
+- Start with “This page explains …” in a lead paragraph.
+- Purpose before mechanism; introduce terms, explain cause and effect, compare designs.
+- Centralise shared knowledge in Basics; link to the glossary.
+- Follow reviewed chapters such as [Brakes](brakes.md) and [Compressed-air supply](truck-air.md), not a rigid skeleton.
+- Include badges, simulator tables, limitations, sloppyCAN signals, scenarios and related links only where useful.
+- Verify claims against reliable sources; distinguish real vehicles from simulator settings.
+- Check the code and contract using the [inventory](inventory.md); record discrepancies in [open questions](open_questions.md).
 
-Start a teaching page with a title and a lead:
+## Markup reference
 
-```markdown
-# Chapter title
+| Element | Convention |
+| --- | --- |
+| Lead | `<p class="lead">This page explains …</p>` |
+| Badges | `div.badges` containing `span.badge.yes`, `some` or `no`; Car, Truck, Tractor in order; descriptive `title` attributes. |
+| Figure | `![Alt text](img/example.svg "Caption.")` |
+| Photo | `figure`, `img`, `figcaption`; verify licence, credit author and link source. |
+| Widget | `<div class="widget" data-widget="name"></div>` |
+| Widget limits | Adjacent `<div class="widget-limits" hidden>` with blank lines around Markdown content. |
+| Equation | `<div class="formula"><math display="block">…</math></div>` |
+| Optional detail | `<details><summary>Title</summary>` with blank lines around content. |
+| Visible note | `<div class="box note">` |
+| Sources | `<span class="sources">[Title](URL)</span>`; separate links with ` · `. |
+| Simulator values | Nearby HTML comment identifying the code or specification. |
+| Signals | Signal / Direction / Unit / What it shows; use `contract/carlito_contract.json`. |
+| Scenarios | `forces.md#example-emergency-stop`; IDs in `widgets/forces.js`. |
 
-<p class="lead">This page explains ...</p>
+## Illustrations and widgets
 
-## First topic
-```
+- SVGs: unique CSS class and marker/gradient ID prefixes; shared `--fig-*` colours with standalone light/dark fallbacks.
+- Widgets: `widgets/name.js`, register `window.GuideWidgets[name]`; reuse `widget-kit.js`, `w-controls` and `w-readout`.
+- Plain JavaScript and SVG; labelled controls, keyboard access and appropriate `aria-live="polite"` readouts.
+- Clear educational purpose; no redundant instructions. Verify geometry, arrows, labels and physical accuracy.
 
-Organise the explanation around what the reader needs to understand, rather than a fixed
-number or order of sections. Introduce terms before using them. Explain the purpose of a
-mechanism before its operation, and connect it to the driver's controls where useful.
+## Before committing
 
-Include the following only where relevant:
-
-- Vehicle badges indicating which families have the equipment in Carlito.
-- **What Carlito simulates:** a concise account of what is modelled, often a table with a
-  collapsed box for parameters and limitations. Link to [How the simulation works](simulation.md)
-  for implementation details instead of repeating them.
-- **What you see in sloppyCAN:** relevant signals, in a table.
-- **Scenarios:** links to existing examples in [Forces on a vehicle](forces.md).
-- **Related:** links to chapters that genuinely complement the subject.
-
-Basics and reference pages need not include simulator sections.
-
-## Writing and accuracy
-
-Write in British English for an intellectually curious 12-year-old. Assume intelligence,
-not prior knowledge. Simplify language, not engineering. Explain cause and effect, use
-meaningful examples, and distinguish the designs and trade-offs of different vehicle families.
-Avoid rhetorical questions in the prose, unnecessary caveats and repetition.
-
-Centralise shared concepts in the Basics chapters; link to their explanations rather than
-repeating them. Use the [glossary](glossary.md) for terminology. Keep optional detail in
-collapsed boxes, not explanations essential to understanding the chapter.
-
-Verify technical claims against reliable sources actually consulted. Round illustrative
-numbers where appropriate, include units and distinguish real-world examples from simulator
-settings. Cite simulator-specific values in nearby HTML comments naming their code or
-specification. Use the [inventory](inventory.md) to locate the implementation, and verify it
-against the code and contract. Record unresolved discrepancies in [Open questions and ideas](open_questions.md).
-
-## Markup
-
-### Badges
-
-Use Car, Truck and Tractor in that order, where applicable. The classes are
-`badge yes`, `badge some` and `badge no`. The title describes the actual equipment or
-behaviour in Carlito, including exceptions.
-
-```html
-<div class="badges" role="group" aria-label="Vehicle families in Carlito">
-<span class="badge yes" title="Which vehicles, and how">Car</span>
-<span class="badge some" title="Which variants">Truck</span>
-<span class="badge no" title="Why not">Tractor</span>
-</div>
-```
-
-### Figures
-
-- Keep illustrations near the explanation they support. Use descriptive alt text and a
-  short caption: `![Description](img/example.svg "Caption.")`.
-- Store guide images in `img/`. For external photographs, verify the licence and credit
-  the author, licence and source using a `<figure>` with an `<img>` and `<figcaption>`.
-- SVGs are inlined by the guide. Prefix CSS classes and marker/gradient IDs uniquely to
-  prevent collisions. Use the shared `--fig-*` colour tokens in `guide.css`, with
-  standalone light/dark fallbacks. Check labels, arrows, geometry and readability at
-  desktop and phone widths.
-
-### Widgets
-
-Embed a widget with `<div class="widget" data-widget="name"></div>`. Register its
-constructor as `window.GuideWidgets[name]` in `widgets/name.js`. Use plain JavaScript
-and SVG, the shared colours and controls (`w-controls`, `w-readout`, and helpers in
-`widget-kit.js`). Label interactive controls and support keyboard access; use
-`aria-live="polite"` for appropriate changing readouts.
-
-Give a widget a clear educational purpose. Avoid instructions that merely repeat what
-its controls already communicate. Document any important simplification in an adjacent
-`<div class="widget-limits" hidden>` block, which the shared limits button displays.
-Leave blank lines inside the block for Markdown content.
-
-### Signals table
-
-Use the names, directions and units in `contract/carlito_contract.json`. Direction is
-relative to Carlito: in is a command from sloppyCAN, out is a value reported by Carlito.
-Identify applicable vehicle families and variants where necessary.
-
-```markdown
-| Signal | Direction | Unit | What it shows |
-| --- | --- | --- | --- |
-| `speed` | out | m/s | Signed longitudinal speed. |
-```
-
-[All sloppyCAN signals](signals.md) is generated by `tools/gen_guide_signals.mjs`.
-
-### Formulas
-
-Use MathML for display equations, inside a `formula` wrapper. Explain symbols and
-include units where needed.
-
-```html
-<div class="formula"><math display="block">
-  <mtext>Current</mtext><mo>=</mo>
-  <mfrac><mtext>power</mtext><mtext>voltage</mtext></mfrac>
-</math></div>
-```
-
-### Boxes
-
-Use `<details><summary>Title</summary>` for optional explanations, worked examples
-and supporting tables. Leave blank lines after the summary and before the closing
-`</details>` so Markdown renders. Use `<div class="box note">` for a note that
-should remain visible.
-
-### Links
-
-Use relative Markdown links to guide pages and their headings. Glossary links open
-definitions on hover. Heading anchors use lower-case text with punctuation removed
-and spaces replaced by hyphens; check the actual anchor in the rendered guide.
-
-Put references next to the claims they support:
-
-```html
-<span class="sources">[Source title](https://example.com)</span>
-```
-
-Separate multiple references in the same span with ` · `. For a forces example, use
-a link such as `forces.md#example-emergency-stop`; the preset IDs are in
-`widgets/forces.js`.
-
-## Adding or reviewing a page
-
-Read the existing chapter and relevant reviewed chapters before editing. For a new page,
-register it in `pages.json`, update the inventory where applicable and add genuinely new
-glossary terms.
-
-Run `node tools/check_docs.mjs` and inspect the rendered guide (for local preview,
-`npx serve docs/guide`). Check the affected links, diagrams and widgets, including
-narrow layouts and both colour themes. Review the final diff and retain human-review
-warnings unless their removal has been explicitly requested.
+- New page: register in `pages.json`; update inventory and glossary where applicable.
+- Run `node tools/check_docs.mjs`.
+- Inspect rendered output (`npx serve docs/guide`), including phone width and both themes.
+- Review the final diff and links. Preserve human-review warnings unless explicitly asked to remove them.
