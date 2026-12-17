@@ -27,5 +27,4 @@
 <text x="454" y="47" class="gl-small">Same surface point</text>
 <g class="gl-blue"><path class="gl-line" d="M445 108H469"/><text class="gl-key gl-label" x="480" y="113">Geocentric latitude</text><text x="480" y="133" class="gl-small">Line from Earth’s centre</text></g>
 <g class="gl-orange"><path class="gl-line" d="M445 167H469"/><text class="gl-key gl-label" x="480" y="172">Geodetic latitude</text><text x="480" y="192" class="gl-small">Perpendicular to surface</text></g>
-<text x="480" y="230" class="gl-small">Flattening exaggerated</text>
 </svg>
