@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" role="img" aria-labelledby="title desc">
+<title id="title">Latitude, longitude and the distance between meridians</title>
+<desc id="desc">A spherical Earth viewed from its equatorial plane. Parallels run east to west and meridians meet at both poles. Two highlighted meridians, zero and thirty degrees east, are closer together at 49 degrees north than at the equator. A comparison shows the distance per degree of longitude: approximately zero at the pole, 73 kilometres at Paris's latitude and 111 kilometres at the equator.</desc>
+<style>
+svg{--ink:var(--fig-ink,#202124);--muted:var(--fig-muted,#60636a);--paper:var(--fig-fill,#f1eee7);--blue:var(--fig-blue,#2463a8);--orange:var(--fig-orange,#c45a12)}
+text{font:15px system-ui,sans-serif;fill:var(--ink)}.small{font-size:13px;fill:var(--muted)}.heading{font-weight:600;font-size:16px}.grid{fill:none;stroke:var(--muted);stroke-opacity:.48;stroke-width:1}.equator{stroke:var(--ink);stroke-width:1.5}.meridian{fill:none;stroke:var(--blue);stroke-width:2}.distance{fill:none;stroke:var(--orange);stroke-width:4;stroke-linecap:round}.end{fill:var(--orange);stroke:var(--paper);stroke-width:1}.leader{fill:none;stroke:var(--muted);stroke-width:1.1}.label{paint-order:stroke;stroke:var(--paper);stroke-width:3;stroke-linejoin:round}.pole{fill:var(--ink)}.blue{fill:var(--blue)}.orange{fill:var(--orange)}.divider{stroke:var(--muted);stroke-opacity:.25}
+@media(prefers-color-scheme:dark){svg{--ink:var(--fig-ink,#eee);--muted:var(--fig-muted,#b9bac1);--paper:var(--fig-fill,#30323a);--blue:var(--fig-blue,#82b5ff);--orange:var(--fig-orange,#f0a060)}}
+</style>
+<circle cx="218" cy="170" r="135" fill="var(--paper)" stroke="var(--muted)" stroke-width="1.5"/>
+<path d="M218 35A130.4 135 0 0 0 218 305" class="grid"/>
+<path d="M218 35A95.46 135 0 0 0 218 305" class="grid"/>
+<path d="M218 35V305" class="grid"/>
+<path d="M218 35A95.46 135 0 0 1 218 305" class="grid"/>
+<path d="M218 35A130.4 135 0 0 1 218 305" class="grid"/>
+<path d="M150.5 286.91H285.5" class="grid"/>
+<path d="M101.09 237.5H334.91" class="grid"/>
+<path d="M101.09 102.5H334.91" class="grid"/>
+<path d="M150.5 53.09H285.5" class="grid"/>
+<path d="M129.43 68.11H306.57" class="grid"/>
+<path d="M83 170H353" class="equator"/>
+<path d="M218 35A34.94 135 0 0 0 218 305" class="meridian"/>
+<path d="M218 35A34.94 135 0 0 1 218 305" class="meridian"/>
+<path class="distance" d="M183.06 170H252.94"/><circle class="end" cx="183.06" cy="170" r="3"/><circle class="end" cx="252.94" cy="170" r="3"/>
+<path class="distance" d="M195.08 68.11H240.92"/><circle class="end" cx="195.08" cy="68.11" r="3"/><circle class="end" cx="240.92" cy="68.11" r="3"/>
+<circle cx="218" cy="35" r="3.4" class="pole"/>
+<circle cx="218" cy="305" r="3.4" class="pole"/>
+<text x="218" y="23" text-anchor="middle">North pole</text>
+<text x="218" y="325" text-anchor="middle">South pole</text>
+<path class="leader" d="M72 102.5H122.23"/>
+<text x="9" y="106">Parallel</text>
+<path class="leader" d="M78 134L124.63 141.93"/>
+<text x="9" y="138">Meridian</text>
+<path class="leader" d="M76 170H83"/>
+<text x="9" y="175">Equator</text>
+<path class="leader" d="M108 266H160L194.62 270.32"/>
+<text x="9" y="250" class="blue">Prime</text>
+<text x="9" y="269" class="blue">meridian (0°)</text>
+<text x="260.94" y="187" class="blue label">30° E</text>
+<text x="248.92" y="73.11" class="orange label">49° N</text>
+<path class="divider" d="M374 22V318"/>
+<text x="398" y="43" class="heading">Distance per 1° of longitude</text>
+<text x="398" y="76">North pole (90° N)</text>
+<circle cx="400" cy="92" r="3" fill="var(--orange)"/>
+<text x="410" y="97" class="orange">0 km</text>
+<text x="398" y="137">Paris latitude (49° N)</text>
+<path class="distance" d="M400 153H518.38"/>
+<text x="528.38" y="158" class="orange">≈ 73 km</text>
+<text x="398" y="198">Equator (0°)</text>
+<path class="distance" d="M400 214H580"/>
+<text x="590" y="219" class="orange">≈ 111 km</text>
+<text x="398" y="267" class="small">The blue meridians on the globe</text>
+<text x="398" y="285" class="small">are 30° apart in longitude.</text>
+</svg>
