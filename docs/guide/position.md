@@ -175,10 +175,12 @@ The east and north axes lie in a flat plane tangent to the ellipsoid at the refe
 
 Correcting the receiver's clock does not eliminate every error in the measured distances:
 
-- **Measurement precision:** radio signals travel about 30 centimetres in one nanosecond (one billionth of a second). Even a tiny error in measuring their arrival time affects the calculated distance.
+- **Measurement precision:** radio signals travel about 30 centimetres in one nanosecond (one billionth of a second).
 - **Atmospheric delays:** the atmosphere slows radio signals by different amounts depending on the conditions and the path they take.
 - **Signal reflections (multipath):** signals can bounce off buildings. A reflected signal travels farther than a direct signal and can also interfere with it.
 - **Satellite clocks and positions:** even atomic clocks have small errors, and the orbital information broadcast by satellites is not perfectly accurate.
+
+Unlike the receiver's clock error, which affects all distance measurements by the same amount, these errors can affect each satellite measurement differently. A single correction cannot remove them all, making them more difficult to deal with.
 
 The arrangement of the satellites also matters. In the two-dimensional example, an uncertain distance gives a narrow band rather than an exact circle. When satellites are well spread apart, the bands can cross at large angles, leaving a small region of possible positions. When satellites are close together, the same bands overlap over a much larger region.
 
