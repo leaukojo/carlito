@@ -39,6 +39,10 @@ turns the crankshaft through four phases.
 
 <div class="widget" data-widget="engine-cycle"></div>
 
+The inlet valve lets fresh air into the cylinder, and the exhaust valve lets burnt gases
+out. See [the camshaft](#the-camshaft) for how the engine opens and closes them at the
+right moments.
+
 <details id="how-many-cylinders-do-real-vehicles-have"><summary>How many cylinders do real vehicles have?</summary>
 
 Each cylinder gives one push every two turns. Adding cylinders gives the crankshaft
@@ -107,25 +111,6 @@ Under certain conditions, the pressure and temperature become high enough to cau
 See [Petrol grades and octane](fuel.md#petrol-grades-and-octane) for how fuel affects the risk of knock.
 
 </details>
-
-## The camshaft
-
-The inlet and exhaust valves must open and close at the right moments in the four-stroke
-cycle. In most engines, a **camshaft** operates them mechanically. It is a rotating shaft
-with specially shaped bumps called **cam lobes**.
-
-As a lobe turns towards a valve, it pushes the valve open against a spring. As the lobe
-turns away, the spring pushes the valve back against its **seat**, sealing the cylinder.
-The cam can act through a sliding part called a tappet, as shown below, or through a
-lever called a rocker arm.
-
-Turn the cam with the slider. Notice how the spring compresses as the valve opens.
-
-<div class="widget" data-widget="camshaft"></div>
-
-A camshaft can carry several lobes along its length. Each lobe operates a valve or a
-group of valves. The lobes point in different directions around the shaft so the valves
-open at different moments, even though the whole shaft turns together.
 
 <span id="starting-changing-speed-and-stopping"></span>
 
@@ -577,6 +562,25 @@ There are two limiters in a vehicle:
      Fuel cut for engine or vehicle overspeed https://www.fordservicecontent.com/ford_content/catalog/motorcraft/2002_vill_00_010_0.pdf#page=15
      Downhill overspeed with a drive limiter https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2KF012720AA_2022.02_en_.pdf#page=152
      Brake-assisted downhill control https://www.volvocars.com/en-ca/support/car/v60-cross-country/19w17/article/f1df148bc7f01a62c0a81f6f0b6b960e/6ad2ed5cc7f4dc58c0a81f6f114e051a/754ebd3f8e0b2cfbc0a8015102d981f8/ -->
+
+## The camshaft
+
+The inlet and exhaust valves must open and close at the right moments in the four-stroke
+cycle. In most engines, a **camshaft** operates them mechanically. It is a rotating shaft
+with specially shaped bumps called **cam lobes**.
+
+As a lobe turns towards a valve, it pushes the valve open against a spring. As the lobe
+turns away, the spring pushes the valve back against its **seat**, sealing the cylinder.
+The cam can act through a sliding part called a tappet, as shown below, or through a
+lever called a rocker arm.
+
+Turn the cam with the slider. Notice how the spring compresses as the valve opens.
+
+<div class="widget" data-widget="camshaft"></div>
+
+A camshaft can carry several lobes along its length. Each lobe operates a valve or a
+group of valves. The lobes point in different directions around the shaft so the valves
+open at different moments, even though the whole shaft turns together.
 
 ## Other parts in and around the engine
 
