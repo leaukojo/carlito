@@ -36,7 +36,7 @@ In three dimensions, each distance measurement gives a sphere rather than a circ
 
 ### Correcting the receiver's clock
 
-The satellites carry atomic clocks. A car's GNSS receiver uses a much cheaper quartz oscillator instead, so we can no longer assume that its clock is perfectly synchronised with the satellites.
+The satellites carry extremely accurate atomic clocks. A car's GNSS receiver uses a much cheaper clock based on the regular vibrations of a quartz crystal. Its clock can drift, so we can no longer assume that it is perfectly synchronised with the satellites.
 
 Light travels about 300 metres in one microsecond (one millionth of a second). Since the receiver uses the same clock for all satellites, a clock error affects every distance measurement by the same amount. For example, if its clock is one microsecond ahead, every satellite appears 300 metres farther away than it really is. These apparent distances are called **pseudoranges** (in navigation and radar, *range* refers to the distance between a sensor and an object).
 
@@ -48,7 +48,7 @@ The receiver can add or subtract the same distance from all three pseudoranges u
 
 #### From three spheres to four
 
-In the two-dimensional example, there are three unknowns: two position coordinates and the clock error. In three dimensions, there are four: three position coordinates and the clock error. A real receiver finds them by solving equations. This is why a receiver using a single GNSS system normally needs at least four satellites to obtain a **3D fix**, a position including height.
+In the two-dimensional example, there are three unknowns: two position coordinates and the clock error. In three dimensions, there are four: three position coordinates and the clock error. This is why a receiver using a single GNSS system normally needs at least four satellites to obtain a **3D fix**, a position including height. The widgets assume that clock error is the only measurement error. In reality, even after clock correction the spheres may not meet at exactly one point. With extra satellite measurements, the receiver can use mathematics to find the position and clock correction that best fit the measured distances.
 
 <div class="widget" data-widget="gps-clock-3d"></div>
 
@@ -118,6 +118,8 @@ A **map projection** converts positions on the curved Earth into two coordinates
 | Universal Transverse Mercator (UTM) | Easting and northing (eastward and northward coordinates) in metres within a geographical zone. |
 | Local Cartesian (ENU: east, north, up) | Three coordinates in metres along axes pointing east, north and up at a chosen reference point. |
 
+UTM divides most of the Earth's surface into numbered zones, normally six degrees of longitude wide. The zone number and hemisphere (north or south of the equator) identify which part of the Earth the easting and northing refer to. A separate height is needed to describe the position in three dimensions.
+
 Select a position on the map and change the coordinate system to see how the same location can be expressed in different ways. The conversions use WGS 84, although the interactive globe is drawn as a sphere.
 
 <div class="widget" data-widget="latlon-globe"></div>
@@ -150,8 +152,6 @@ A drone flying over a mountain can therefore have a large altitude above sea lev
 <details><summary>Other ways to express a position</summary>
 
 In ENU, the east and north axes form a flat plane touching the reference ellipsoid at the reference point (or parallel to that plane if the point is above the ellipsoid). The up axis is perpendicular to it. This plane is a coordinate reference, not a model of the terrain. Changing the reference point changes the target's coordinates even if the target does not move.
-
-UTM divides most of the Earth's surface into numbered zones, normally six degrees of longitude wide. The zone and hemisphere are needed to identify a location from its easting and northing. A separate height is needed to describe its position in three dimensions.
 
 <span class="sources">[ESA: Cartesian and ellipsoidal coordinates](https://gssc.esa.int/navipedia/index.php/Cartesian_and_ellipsoidal_coordinates) · [ESA: local east, north and up coordinates](https://gssc.esa.int/navipedia/index.php/Transformations_between_ECEF_and_ENU_coordinates) · [ESA: map projections](https://gssc.esa.int/navipedia/index.php?title=Regional_Datums_and_Map_Projections)</span>
 
@@ -186,7 +186,7 @@ When a reflected signal overlaps the direct signal at the antenna, the best matc
 
 For finer distance measurements, the receiver can also examine the radio wave itself, as described in [Accuracy and agricultural guidance](#accuracy-and-agricultural-guidance).
 
-<span class="sources">[ESA: GNSS basic observables](https://gssc.esa.int/navipedia/index.php/GNSS_Basic_Observables) · [ESA: signal correlation and tracking](https://gssc.esa.int/navipedia/index.php/Baseband_Processing) · [ESA: multipath](https://gssc.esa.int/navipedia/index.php/Multipath) · [ESA: RTK fundamentals](https://gssc.esa.int/navipedia/index.php/RTK_Fundamentals)</span>
+<span class="sources">[ESA: GNSS basic observables](https://gssc.esa.int/navipedia/index.php/GNSS_Basic_Observables) · [ESA: signal correlation and tracking](https://gssc.esa.int/navipedia/index.php/Baseband_Processing) · [ESA: multipath](https://gssc.esa.int/navipedia/index.php/Multipath)</span>
 
 </details>
 
@@ -194,13 +194,13 @@ For finer distance measurements, the receiver can also examine the radio wave it
 
 A position error of a few metres may be acceptable for showing a car on a road map. It is much less useful to a tractor that needs to drive beside its previous pass through a field without leaving an untreated strip or covering the same ground twice.
 
-A fixed GNSS receiver at a precisely known location can compare its satellite measurements with the distances it expects to measure. This helps identify errors that a nearby tractor's receiver may experience as well.
+A fixed GNSS receiver, called a **base station**, is installed at a precisely known location. Its measurements help correct errors that affect both the base station and a nearby tractor's receiver. The tractor receives data from the base station over a separate communication link, such as a radio connection or a mobile internet connection.
 
 **Real-time kinematic positioning (RTK)** also measures the phase of the radio wave, meaning where the signal is within a wave cycle. A fraction of a cycle represents a much smaller distance than ordinary measurements of signal travel time can reliably distinguish. The receiver compares its phase measurements with those from a reference station and determines how many complete cycles are involved. Under suitable conditions, RTK can achieve centimetre-level positioning.
 
 Accurate positioning allows a guidance computer to follow a planned line across a field. The computer can send corrections to the steering system, and the operator can concentrate on the implement. Position information can also help compatible implements avoid applying seed or fertiliser twice in the same area (see [Implements and the PTO](implements.md)).
 
-<span class="sources">[GPS.gov: accuracy and error sources](https://www.gps.gov/gps-accuracy) · [John Deere: precision agriculture and guidance](https://www.deere.com/en-us/products-solutions/technology-solutions/precision-ag-technology/precision-essentials)</span>
+<span class="sources">[ESA: RTK fundamentals](https://gssc.esa.int/navipedia/index.php/RTK_Fundamentals) · [GPS.gov: accuracy and error sources](https://www.gps.gov/gps-accuracy) · [John Deere: precision agriculture and guidance](https://www.deere.com/en-us/products-solutions/technology-solutions/precision-ag-technology/precision-essentials)</span>
 
 ## Heading
 
@@ -212,7 +212,7 @@ There are several ways of measuring heading:
 
 - An electronic compass measures the Earth's magnetic field. Its reading must be corrected for the difference between magnetic north and true north, and nearby steel or electrical equipment can disturb it.
 - A [gyroscope](#turning) measures how quickly the vehicle rotates. The computer can track changes from a known heading, although small measurement errors accumulate over time.
-- A satellite navigation system with two antennas mounted a known distance apart can use small differences in the received radio-wave phases to determine the direction of the line between them. This allows it to measure heading even while the vehicle is stationary, which is useful for slow-moving agricultural machinery.
+- A satellite navigation system can use two antennas mounted a known distance apart along the vehicle's body. If one antenna is closer to a satellite than the other, the signal travels a slightly shorter distance to reach it. Comparing the radio-wave phases at both antennas reveals this difference in distance once the number of complete wave cycles is known. Using measurements from several satellites, the receiver can determine the orientation of the line between the antennas and therefore the vehicle's heading. This works even while stationary, which is useful for slow-moving agricultural machinery.
 
 <span class="sources">[VectorNav: dual-antenna GNSS heading](https://www.vectornav.com/solutions/gnss-compassing)</span>
 
@@ -271,7 +271,7 @@ The tyre-size errors described above affect the distance reading too. Wheelspin 
 
 ### Electronic odometers
 
-Modern odometers receive electronic speed or distance measurements from other control units, such as the ABS controller. The accumulated distance is stored in non-volatile memory (memory that retains its contents without electrical power).
+Modern odometers receive electronic speed or distance measurements from other control units, such as the ABS controller. The accumulated distance is stored in **non-volatile memory**, which retains its contents even when electrical power is removed.
 
 A wheel-based odometer inherits the limitations of the wheel-based speed estimate described above. Navigation systems can also estimate distance using GNSS, but satellite reception is not always available. The two systems do not necessarily use the same measurements.
 
@@ -284,6 +284,8 @@ Many working vehicles also have an [hour meter](glossary.md#hour-meter), which r
 Wheel sensors measure the rotation of the wheels, but a stability control system needs to know how the vehicle's body is moving. Two types of sensors provide this information: accelerometers measure acceleration, and gyroscopes measure rotation rate. They are often combined in an **inertial measurement unit (IMU)**. A six-axis IMU measures acceleration along three axes and rotation about those same three axes.
 
 ### Acceleration
+
+Acceleration describes how quickly velocity changes. A vehicle accelerates when its speed changes or when its direction of travel changes, even at constant speed. Acceleration is measured in metres per second per second (m/s²).
 
 An [accelerometer](glossary.md#accelerometer) contains a tiny suspended mass that moves relative to its housing when the housing accelerates. Electronics measure that displacement (see [Accelerometers](electronics-basics.md#accelerometers)).
 
@@ -351,9 +353,9 @@ Satellite navigation, wheel sensors, accelerometers and gyroscopes all provide d
 
 ![A navigation computer combines wheel rotation and inertial measurements to predict movement, then corrects the estimate using satellite measurements when available.](img/navigation-sensor-fusion.svg)
 
-A navigation computer starts from its last estimate of position and heading. Wheel rotation estimates how far the vehicle has moved, gyroscopes track turns, and accelerometers help track changes in motion. When new GNSS measurements arrive, the computer corrects its prediction according to the uncertainty of each measurement.
+Wheel sensors, gyroscopes and accelerometers can track movement continuously, even between GNSS position updates, but their errors can accumulate. GNSS provides an independent position reference. A navigation computer uses wheel rotation to estimate distance moved, gyroscopes to track turns and accelerometers to track changes in motion. When a new GNSS position arrives, the computer compares it with its prediction and corrects the estimate, giving more weight to whichever information is more reliable.
 
-In a tunnel, a car can continue estimating its position from its own sensors. This is called [dead reckoning](glossary.md#dead-reckoning). Errors accumulate without an external reference, so the estimate becomes less reliable until satellite reception returns. Conversely, the computer can treat a sudden satellite position jump with suspicion if its other sensors show no corresponding movement.
+In a tunnel, a car can continue estimating its position from its own sensors. This is called [dead reckoning](glossary.md#dead-reckoning). Without an external position reference, the estimate becomes less reliable until satellite reception returns. Conversely, the computer can treat a sudden satellite position jump with suspicion if its other sensors show no corresponding movement.
 
 Many systems use a mathematical technique called a **Kalman filter** or a related method to make these predictions and corrections. The navigation application may also use the road map to identify the most likely road, a technique called **map matching**.
 
