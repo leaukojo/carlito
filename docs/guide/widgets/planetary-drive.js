@@ -490,14 +490,14 @@
           <!-- The dashed line is the common axis, not a physical connection. -->
           <path d="M20 125H540" stroke="var(--fig-muted)" stroke-dasharray="5 5" opacity=".55"/>
           <!-- The orange shaft passes inside the ring sleeve without touching it. -->
-          <path d="M52 116H268V134H52Z" fill="${colors[0]}" stroke="#9c5013" stroke-width="1.4"/>
+          <path d="M52 116H309V134H52Z" fill="${colors[0]}" stroke="#9c5013" stroke-width="1.4"/>
           <!-- Upper and lower halves of a hollow sleeve and its integral ring drum. -->
           <g fill="${colors[1]}" stroke="#526980" stroke-width="1.5" stroke-linejoin="round">
             <path d="M116 92H210V43H310V56H225V103H116Z"/>
             <path d="M116 158H210V207H310V194H225V147H116Z"/>
             <!-- Section through the internally toothed ring. -->
-            <path d="M243 56H310V67H302V62H294V67H286V62H278V67H270V62H262V67H254V62H243Z"/>
-            <path d="M243 194H310V183H302V188H294V183H286V188H278V183H270V188H262V183H254V188H243Z"/>
+            <path d="M243 56H310V62H302V56H294V62H286V56H278V62H270V56H262V62H254V56H243Z"/>
+            <path d="M243 194H310V188H302V194H294V188H286V194H278V188H270V194H262V188H254V194H243Z"/>
           </g>
           <!-- Sun and two planet sections. The lower planet represents another pin. -->
           <g fill="${colors[0]}" stroke="#9c5013" stroke-width="1.5">
@@ -505,13 +505,13 @@
             <path d="M252 103V101H309V103M252 147V149H309V147" fill="none" stroke-width="3"/>
           </g>
           <g fill="${colors[3]}" stroke="#23644b" stroke-width="1.5">
-            <rect x="252" y="67" width="57" height="34" rx="2"/>
-            <rect x="252" y="149" width="57" height="34" rx="2"/>
-            <path d="M254 70H307M254 98H307M254 152H307M254 180H307" fill="none" stroke-width="2" opacity=".75"/>
+            <rect x="252" y="61" width="57" height="42" rx="2"/>
+            <rect x="252" y="147" width="57" height="42" rx="2"/>
+            <path d="M254 64H307M254 100H307M254 150H307M254 186H307" fill="none" stroke-width="2" opacity=".75"/>
           </g>
           <!-- Carrier pins, carrier arms and its separate shaft. -->
           <g fill="${colors[2]}" stroke="#205886" stroke-width="1.5" stroke-linejoin="round">
-            <path d="M275 80H337V88H275ZM275 162H337V170H275Z"/>
+            <path d="M275 77H337V85H275ZM275 165H337V173H275Z"/>
             <path d="M330 75H344V116H503V134H344V175H330Z"/>
           </g>
           <g stroke="var(--fig-muted)" stroke-width="1.2" fill="none">
@@ -542,7 +542,7 @@
     const motionNote = root.querySelector('[data-motion-note]');
     const shaftPanel = root.querySelector('[data-shaft-panel]');
     const exampleButtons = [...root.querySelectorAll('[data-example]')];
-    let example = -1, torqueDirection = 1;
+    let example = 0, torqueDirection = 1;
     const inputs = [...root.querySelectorAll('input')];
     const labels = [...root.querySelectorAll('[data-speed]')];
     const planetLabel = root.querySelector('[data-planets]');
@@ -581,9 +581,9 @@
     // A prescribed steady torque direction is needed: speeds alone do not
     // determine which member supplies power. External torques sum to zero.
     const examples = [
-      {speeds:[1600,800,1000], calculated:2, sign:1, title:'Two inputs, one output',
+      {speeds:[2000,1000,1250], calculated:2, sign:1, title:'Two inputs, one output',
         caption:'The sun and ring drive the carrier. Their torques add: 100 + 300 = 400 N·m.'},
-      {speeds:[1600,800,1000], calculated:2, sign:-1, title:'One input, two outputs',
+      {speeds:[2000,1000,1250], calculated:2, sign:-1, title:'One input, two outputs',
         caption:'The carrier drives both the sun and ring. Their torque shares are fixed by the tooth counts; their power shares depend on speed.'},
       {speeds:[1600,0,400], calculated:2, sign:1, title:'One member held still',
         caption:'A brake holds the ring. The sun drives the carrier four times more slowly, with four times the torque.'},
