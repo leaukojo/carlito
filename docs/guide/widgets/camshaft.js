@@ -52,7 +52,7 @@
           <path d="M328 68H220"/>
           <path d="M82 122H143L169 102" data-tappet-line/>
           <path d="M328 155H265L235 155" data-spring-line/>
-          <path d="M82 266H135L182 245"/>
+          <path d="M91 281H137L184 243"/>
           <path d="M328 278H265L232 242" data-valve-line/>
         </g>
         <g font-family="system-ui,sans-serif" font-size="16" font-weight="550" fill="var(--fig-ink)">
@@ -60,7 +60,7 @@
           <text x="336" y="73">Camshaft</text>
           <text x="74" y="127" text-anchor="end">Tappet</text>
           <text x="336" y="160">Spring</text>
-          <text x="74" y="271" text-anchor="end">Valve seat</text>
+          <text x="-20" y="286" text-anchor="start" style="text-anchor:start">Valve seat</text>
           <text x="336" y="283">Valve</text>
           <text x="210" y="307" text-anchor="middle" fill="var(--fig-muted)">Cylinder</text>
         </g>
