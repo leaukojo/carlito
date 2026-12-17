@@ -932,12 +932,13 @@
             <path d="M111 26H186M95 86L58 131H13M127 116L112 193H13"
               fill="none" stroke="currentColor" stroke-width="1.5"/>
             <circle cx="111" cy="26" r="3"/><circle cx="95" cy="86" r="3"/><circle cx="127" cy="116" r="3"/>
-            <text x="192" y="32">Engine drive</text>
+            <text x="192" y="32" data-input-basket>Engine drive</text>
             <text x="13" y="152">Sun clutch</text>
             <text x="13" y="214">Ring clutch</text>
             <text x="13" y="173" data-sun-state></text>
             <text x="13" y="235" data-ring-state></text>
             <g data-output-callout fill="var(--fig-green)" stroke="var(--fig-green)"></g>
+            <g data-carrier-input fill="var(--clutch-ink)" stroke="var(--clutch-ink)"></g>
           </svg>
         </div>
         <div class="planetary-key">
@@ -951,7 +952,9 @@
     const labels = root.querySelectorAll('.planetary-key span');
     const diagram = root.querySelector('.planetary-connections');
     const outputCallout = root.querySelector('[data-output-callout]');
-    function showOutput(output) {
+    const carrierInput = root.querySelector('[data-carrier-input]');
+    const inputBasket = root.querySelector('[data-input-basket]');
+    function showOutput(output, input) {
       // Project a point on the visible sun shaft, ring face or carrier shaft.
       // Output clutches themselves are represented in the connection diagram.
       const callouts = [
@@ -964,6 +967,11 @@
         <path d="${c.path}" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
         <circle cx="${c.point[0]}" cy="${c.point[1]}" r="4.5" stroke="var(--bg)" stroke-width="1.5"/>
         <text x="${c.x}" y="${c.y}" text-anchor="${c.anchor}" stroke="var(--bg)" stroke-width="4" paint-order="stroke" font-size="17">${c.name}</text>` : '';
+      inputBasket.textContent = input === 2 ? 'Input basket' : 'Engine drive';
+      carrierInput.innerHTML = input === 2 ? `<path d="M428 259L438 293H466" fill="none" stroke="var(--bg)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M428 259L438 293H466" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="428" cy="259" r="4.5" stroke="var(--bg)" stroke-width="1.5"/>
+        <text x="466" y="315" text-anchor="end" stroke="var(--bg)" stroke-width="4" paint-order="stroke" font-size="17">Carrier input</text>` : '';
       labels.forEach((label,i) => {
         const selected = i === output;
         label.parentElement.style.outline = selected ? '2px solid var(--fig-green)' : '';
@@ -1025,7 +1033,7 @@
       held = neutral ? null : turns.indexOf(0);
       root.dataset.mechanism = neutral ? 'open' : direct ? 'clutch' : 'brake';
       diagram.innerHTML = connections(input, output, held);
-      showOutput(output);
+      showOutput(output, input);
       clutchLabels.forEach((label, i) => {
         const engaged = input === i || direct;
         label.textContent = engaged ? 'Closed' : 'Open';
@@ -1047,7 +1055,7 @@
       const direction = turns[output] < 0 ? 'opposite' : 'same';
       root.querySelector('.w-readout strong').textContent = neutral ? 'All input clutches are open.'
         : direct ? 'Both clutches close, locking the sun and ring to the same engine shaft.'
-        : input === 2 ? `A separate clutch drives the carrier. The brake holds the ${parts[held].toLowerCase()} still.`
+        : input === 2 ? `A separate input clutch (not shown in the cutaway) drives the carrier. The brake holds the ${parts[held].toLowerCase()} still.`
         : `The ${parts[input].toLowerCase()} clutch drives the ${input === 0 ? 'orange shaft' : 'grey drum'}. The brake holds the ${parts[held].toLowerCase()} still.`;
       root.querySelector('.w-readout div').textContent = neutral
         ? 'The engine can run while the gear set stands still.'
@@ -1078,7 +1086,7 @@
       held = braking ? 1 : direct ? -1 : null;
       if (direct) advancing = false;
       diagram.innerHTML = connections(0, 2, held, slipping);
-      showOutput(2);
+      showOutput(2, 0);
       root.dataset.mechanism = braking ? 'brake' : direct ? 'clutch' : 'slip';
       clutchLabels[1].textContent = slipping ? 'Slipping' : direct ? 'Closed' : 'Open';
       clutchLabels[1].setAttribute('fill', slipping ? 'var(--fig-orange)' : direct ? 'var(--clutch-ink)' : 'var(--muted)');
