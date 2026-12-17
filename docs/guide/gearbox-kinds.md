@@ -448,35 +448,62 @@ can be changed to obtain all the ratios from a single planetary set.
 
 <div class="widget" data-widget="planetary-drive"></div>
 
+<details><summary>How the output shaft connects to different gears</summary>
+
+The gearbox has only one output shaft, even though the carrier and ring can both
+drive it in this example. The ring can be connected to a hollow sleeve surrounding
+the carrier shaft. Each shaft has its own clutch, so the gearbox can connect either
+one to the output without locking the two together.
+
 ![Two cross-sections of the same planetary gearbox. In low gear, the carrier shaft connects to the output drum through its clutch. In reverse, the ring drives a hollow sleeve surrounding the carrier shaft, and its own clutch connects that sleeve to the same output drum.](img/planetary-output-clutches.svg "One possible arrangement of the output clutches, shown in longitudinal section above the shaft centreline. The two shafts can turn independently because the ring sleeve is hollow.")
 
-The buttons switch instantly, but a real gearbox transfers the load gradually. Two
-clutches can briefly share the load while one slips. For a shift from **Low gear** to
-**Direct drive** in this example, the sun clutch stays closed. Oil pressure eases off
-the ring brake as pressure builds in the ring clutch. The clutch starts to turn the
-ring while its plates still slip. Once the ring catches up with the sun, the plates
-lock together and the brake is fully released. This gradual transfer reduces the jolt
-the driver feels during the shift.
+</details>
+
+Unlike a single-clutch manual gearbox, a conventional automatic can change gear
+while continuing to drive the wheels. Rather than disconnecting the engine and
+selecting another pair of gears, it gradually transfers the load from one clutch
+or brake to another. This is one reason automatic gear changes can feel so smooth.
+
+<details><summary>What happens during a gear change</summary>
+
+Select **Shift from Low to Direct** in the illustration above. In low gear, the
+sun clutch is closed and the ring brake holds the ring still. To change into
+direct drive, the sun clutch stays closed while oil pressure is gradually reduced
+at the ring brake and increased at the ring clutch.
+
+As the clutch begins to grip, its plates slip and take over the load from the brake.
+Once the brake releases the ring, the clutch brings it up to the speed of the sun.
+The engine slows down while the carrier continues turning at the same speed.
+When the sun and ring reach the same speed, the clutch locks them together and the
+gear ratio is 1:1.
 <span class="sources">[Clutch pressure and torque transfer during an upshift](https://www.nature.com/articles/s41598-022-17413-7)</span>
 
-The illustration uses a 90-tooth ring and a 30-tooth sun. The buttons show input turns
-to output turns; a minus sign indicates reverse rotation. See
-[obtaining fixed gear ratios](mechanical-basics.md#obtaining-fixed-gear-ratios)
-for how these ratios follow from the gear geometry.
+</details>
 
-The planetary set above has five possible forward ratios. The lowest gear has the
-largest ratio (**4:1**) and the highest gear has the smallest (**1:4**, or **0.25:1**).
+Many modern automatic gearboxes have eight, nine or ten forward gears, compared
+with five or six in a typical manual gearbox. More ratios allow smaller changes
+in engine speed between gears, a wider range of ratios, or both.
 
-For example, connect the first carrier to the carrier of a second set. Hold the
-second sun still and take the output from its ring. This adds a **3:4** overdrive
-after the **4:1** reduction. The ratios multiply, giving **3:1** between the
-original 4:1 and 4:3.
+<details><summary>How several planetary gear sets provide more ratios</summary>
+
+The single planetary set in the illustration has a 30-tooth sun and a 90-tooth
+ring. It can provide five forward ratios, from a 4:1 reduction to a 1:4 overdrive.
+See [Basics](mechanical-basics.md#obtaining-fixed-gear-ratios) for how these ratios
+are obtained. The buttons show input turns to output turns; a minus sign indicates
+reverse rotation.
+
+Connecting two sets in series allows their gear ratios to be multiplied. For
+example, suppose the first set is in its 4:1 reduction and its carrier drives the
+carrier of a second set. Hold the second sun still and take the output from the
+second ring. The second set now provides a 3:4 overdrive.
+
+The first set converts 12 input turns into 3 turns, and the second converts those
+3 turns into 4. The combined ratio is therefore 3:1, an additional ratio between
+4:1 and 4:3.
 
 ![One set turns 12 input turns into 3 output turns. A second set in overdrive turns those 3 turns into 4.](img/planetary-series.svg "With the same 12 input turns, the second set increases the output from 3 turns to 4.")
 
-In modern passenger cars, conventional automatics usually have more forward gears
-than manuals. Many have eight, nine or ten, while most manuals have five or six.
-The extra gears can give smaller steps between ratios, a wider range, or both.
+</details>
 
 ### The parking pawl
 
