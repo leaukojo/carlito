@@ -26,8 +26,8 @@
         <input id="${id}" type="range" min="0" max="360" step="1" value="0">
         <output for="${id}" data-angle></output>
       </div>
-      <svg viewBox="0 0 420 310" aria-hidden="true" focusable="false" style="max-width:34rem;margin:0.65rem auto 0">
-        <rect width="420" height="310" rx="8" fill="var(--fig-fill)"/>
+      <svg viewBox="-40 0 500 320" aria-hidden="true" focusable="false" style="max-width:34rem;margin:0.65rem auto 0">
+        <rect x="-40" width="500" height="320" rx="8" fill="var(--fig-fill)"/>
         <g stroke="var(--fig-ink)" stroke-width="1.5" stroke-linejoin="round">
           <!-- Head and valve seat: the valve opens down into the cylinder. -->
           <path d="M97 191H197V231L182 245H97Z M323 191H223V231L238 245H323Z"
@@ -48,21 +48,21 @@
           <path data-spring fill="none" stroke="var(--fig-muted)" stroke-width="3" stroke-linejoin="round"/>
         </g>
         <g fill="none" stroke="var(--fig-muted)" stroke-width="1.2">
-          <path d="M133 31H156L174 46" data-lobe-line/>
-          <path d="M285 56H255L221 68"/>
-          <path d="M126 111H154L169 102" data-tappet-line/>
-          <path d="M291 155H266L236 155"/>
-          <path d="M127 214H151L182 245"/>
-          <path d="M287 278H259L232 242" data-valve-line/>
+          <path d="M82 44H130L182 68" data-lobe-line/>
+          <path d="M328 68H220"/>
+          <path d="M82 122H143L169 102" data-tappet-line/>
+          <path d="M328 155H265L235 155" data-spring-line/>
+          <path d="M82 266H135L182 245"/>
+          <path d="M328 278H265L232 242" data-valve-line/>
         </g>
-        <g font-family="system-ui,sans-serif" font-size="13" fill="var(--fig-ink)">
-          <text x="29" y="35">Cam lobe</text>
-          <text x="289" y="60">Camshaft</text>
-          <text x="75" y="115">Tappet</text>
-          <text x="295" y="159">Spring</text>
-          <text x="48" y="218">Valve seat</text>
-          <text x="291" y="282">Valve</text>
-          <text x="210" y="300" text-anchor="middle" fill="var(--fig-muted)">Cylinder</text>
+        <g font-family="system-ui,sans-serif" font-size="16" font-weight="550" fill="var(--fig-ink)">
+          <text x="74" y="49" text-anchor="end">Cam lobe</text>
+          <text x="336" y="73">Camshaft</text>
+          <text x="74" y="127" text-anchor="end">Tappet</text>
+          <text x="336" y="160">Spring</text>
+          <text x="74" y="271" text-anchor="end">Valve seat</text>
+          <text x="336" y="283">Valve</text>
+          <text x="210" y="307" text-anchor="middle" fill="var(--fig-muted)">Cylinder</text>
         </g>
       </svg>
       <div class="w-readout" role="status"><strong data-state></strong> <span data-explanation></span></div>
@@ -86,10 +86,15 @@
       find('[data-cam]').setAttribute('transform', 'translate(210 68) rotate(' + angle + ')');
       find('[data-valve]').setAttribute('transform', 'translate(0 ' + lift + ')');
       find('[data-spring]').setAttribute('d', spring);
-      var tipX = 210 + 48 * sin, tipY = 68 - 48 * cos;
-      find('[data-lobe-line]').setAttribute('d', 'M133 31H151L' + tipX + ' ' + tipY);
-      find('[data-tappet-line]').setAttribute('d', 'M126 111H154L169 ' + (102 + lift));
-      find('[data-valve-line]').setAttribute('d', 'M287 278H259L232 ' + (242 + lift));
+      // Point to the outer profile from the left, not across the rotating cam.
+      var edge = points.reduce(function (best, p) {
+        var x = p[0] * cos - p[1] * sin;
+        return x < best[0] ? [x, p[0] * sin + p[1] * cos] : best;
+      }, [Infinity, 0]);
+      find('[data-lobe-line]').setAttribute('d', 'M82 44H130L' + (210 + edge[0]) + ' ' + (68 + edge[1]));
+      find('[data-tappet-line]').setAttribute('d', 'M82 122H143L169 ' + (102 + lift));
+      find('[data-spring-line]').setAttribute('d', 'M328 155H265L235 ' + (top + (190 - top) * 5 / 12));
+      find('[data-valve-line]').setAttribute('d', 'M328 278H265L232 ' + (242 + lift));
       find('[data-angle]').textContent = angle + '°';
       var closed = lift < 0.05;
       find('[data-state]').textContent = closed ? 'Valve closed.' : 'Valve open.';
