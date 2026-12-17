@@ -190,7 +190,7 @@ The arrangement of the satellites also matters. In the two-dimensional example, 
 
 **Dilution of precision (DOP)** describes how satellite geometry amplifies distance measurement errors. Horizontal dilution of precision (HDOP) describes this effect for the horizontal position. For the same distance measurement uncertainty, an HDOP of 4 means twice the horizontal position uncertainty of an HDOP of 2.
 
-A vehicle in a narrow canyon or a street surrounded by tall buildings may still receive enough satellite signals to calculate a position, but the restricted view of the sky can result in poor satellite geometry. Having a fix does not guarantee an accurate position.
+A vehicle in a narrow canyon or a street surrounded by tall buildings may still receive enough satellite signals to calculate a position, but the restricted view of the sky can result in poor satellite geometry.
 
 <span class="sources">[ESA: positioning error and dilution of precision](https://gssc.esa.int/navipedia/index.php/Positioning_Error)</span>
 
