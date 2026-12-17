@@ -61,7 +61,7 @@ The receiver can add or subtract the same distance from all three pseudoranges u
 
 #### From three spheres to four
 
-A real receiver solves these equations mathematically. In three dimensions it must find four unknowns: three coordinates describing its position, plus the clock error. This is why a receiver using a single constellation normally needs at least four satellites to obtain a **3D fix**, a position including height.
+In the two-dimensional example, there are three unknowns: two position coordinates and the clock error. In three dimensions, there are four: three position coordinates and the clock error. A real receiver finds them by solving equations. This is why a receiver using a single constellation normally needs at least four satellites to obtain a **3D fix**, a position including height.
 
 <div class="widget" data-widget="gps-clock-3d"></div>
 
@@ -192,7 +192,7 @@ A position error of a few metres may be acceptable for showing a car on a road m
 
 A fixed GNSS receiver at a precisely known location can compare its satellite measurements with the distances it expects to measure. This helps identify errors that a nearby tractor's receiver may experience as well.
 
-**Real-time kinematic positioning (RTK)** also measures the phase of the radio wave, meaning where the signal is within a wave cycle. A fraction of a cycle represents a much smaller distance than ordinary code-based timing can reliably measure. The receiver compares its phase measurements with those from a reference station and determines how many complete cycles are involved. Under suitable conditions, RTK can achieve centimetre-level positioning.
+**Real-time kinematic positioning (RTK)** also measures the phase of the radio wave, meaning where the signal is within a wave cycle. A fraction of a cycle represents a much smaller distance than ordinary measurements of signal travel time can reliably distinguish. The receiver compares its phase measurements with those from a reference station and determines how many complete cycles are involved. Under suitable conditions, RTK can achieve centimetre-level positioning.
 
 Accurate positioning allows a guidance computer to follow a planned line across a field. The computer can send corrections to the steering system, and the operator can concentrate on the implement. Position information can also help compatible implements avoid applying seed or fertiliser twice in the same area (see [Implements and the PTO](implements.md)).
 
@@ -228,7 +228,7 @@ Rather than simply subtracting successive positions, a GNSS receiver can measure
 
 ### Why tractors measure two speeds
 
-A tractor pulling a plough needs its tyres to exert a large force on the soil. Some slip is normal, but excessive slip wastes energy, slows the work and can damage the soil. To measure it, tractors compare two speeds:
+A tractor pulling a plough needs its tyres to exert a large force on the soil. As the tyres and soil deform or slide, the driven wheels turn faster than the tractor advances. Some slip is normal, but excessive slip wastes energy, slows the work and can damage the soil. To measure it, tractors compare two speeds:
 
 - **Wheel speed** is the speed calculated from the driven wheels' rotation and their effective rolling circumference.
 - **Ground speed** is how fast the tractor is actually advancing. It can be measured independently using satellite navigation or a radar directed at the ground.
@@ -259,7 +259,7 @@ Many road vehicle speedometers intentionally indicate a slightly higher speed th
 
 An [odometer](glossary.md#odometer) records the total distance travelled. A wheel-based odometer uses the same principle as a wheel-based speedometer: it adds a predetermined distance for every revolution.
 
-A larger tyre needs fewer revolutions to cover the same road. If the computer still uses the original, smaller circumference, it underestimates both speed and distance. Smaller or worn tyres have the opposite effect, while wheelspin can add revolutions without adding distance. The widget uses the general slip ratio, measured relative to ground speed.
+A larger tyre needs fewer revolutions to cover the same road. If the computer still uses the original, smaller circumference, it underestimates both speed and distance. Smaller or worn tyres have the opposite effect, while wheelspin can add revolutions without adding distance. In the widget, 30% wheelspin means that the wheel speed is 30% higher than the ground speed.
 
 <div class="widget" data-widget="odometer"></div>
 
@@ -289,7 +289,7 @@ In a vehicle, acceleration can be measured along three directions:
 - **Lateral:** sideways, for example when cornering at steady speed.
 - **Vertical:** upwards and downwards relative to the vehicle, for example when driving over a bump.
 
-Braking from 100 km/h to a standstill in four seconds produces an average longitudinal acceleration of about −7 m/s², or −0.7 g. The minus sign indicates acceleration opposite to the vehicle's forward direction. See [Speed and acceleration](mechanical-basics.md#speed-and-acceleration) for the definition of acceleration and g.
+Braking from 100 km/h to a standstill in four seconds produces an average longitudinal acceleration of about −7 m/s², or −0.7 g. The minus sign indicates acceleration opposite to the vehicle's forward direction. One g corresponds to about 9.81 m/s² (see [Speed and acceleration](mechanical-basics.md#speed-and-acceleration)).
 
 <details><summary>Why an accelerometer reads 1 g while standing still</summary>
 
@@ -325,7 +325,7 @@ Each of these sensors has its own strengths and limitations. Combining their mea
 
 ![A navigation computer combines wheel rotation and inertial measurements to predict movement, then corrects the estimate using satellite measurements when available.](img/navigation-sensor-fusion.svg)
 
-A navigation computer starts from its last known position and heading. Wheel rotation estimates how far the vehicle has moved, gyroscopes track turns, and accelerometers help track changes in motion. When new GNSS measurements arrive, the computer corrects its prediction according to the uncertainty of each measurement.
+A navigation computer starts from its last estimate of position and heading. Wheel rotation estimates how far the vehicle has moved, gyroscopes track turns, and accelerometers help track changes in motion. When new GNSS measurements arrive, the computer corrects its prediction according to the uncertainty of each measurement.
 
 In a tunnel, a car can continue estimating its position from its own sensors. This is called [dead reckoning](glossary.md#dead-reckoning). Errors accumulate without an external reference, so the estimate becomes less reliable until satellite reception returns. Conversely, the computer can treat a sudden satellite position jump with suspicion if its other sensors show no corresponding movement.
 
