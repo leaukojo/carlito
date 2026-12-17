@@ -445,60 +445,76 @@
   function makeBasics(root) {
     const rpm = n => (Math.abs(n) < 1e-8 ? 0 : n).toLocaleString('en-GB', {maximumFractionDigits: 1}) + ' rpm';
     root.innerHTML = `
-      <div class="coupling-controls">
-        <label>Calculate speed of <select aria-label="Member whose speed is calculated">
-          ${parts.slice(0, 3).map((name, i) => '<option value="' + i + '">' + name + '</option>').join('')}
-        </select></label>
-      </div>
-      <div class="coupling-controls" role="group" aria-label="Gear set view">
-        <button type="button" data-view="front" aria-pressed="true">Front view</button>
-        <button type="button" data-view="3d" aria-pressed="false">3D view</button>
-      </div>
       <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center">
-        <canvas width="660" height="660" style="width:min(100%, 19rem);height:auto;margin-inline:auto" role="img"
-          aria-label="Animated end view of a planetary gear set with coloured sun, ring, planets and carrier."></canvas>
-        <div style="flex:1 1 13rem;display:grid;gap:.75rem">
+        <div style="flex:1 1 15rem;min-width:0;display:grid;justify-items:center;gap:.35rem">
+          <div class="coupling-controls" role="group" aria-label="Gear set view" style="justify-content:center">
+            <button type="button" data-view="front" aria-pressed="true">Front view</button>
+            <button type="button" data-view="3d" aria-pressed="false">3D view</button>
+          </div>
+          <canvas width="660" height="660" style="display:block;width:100%;max-width:19rem;height:auto" role="img"
+            aria-label="Animated end view of a planetary gear set with coloured sun, ring, planets and carrier."></canvas>
+        </div>
+        <div style="flex:1 1 16rem;min-width:0;display:grid;gap:.65rem">
+          <div>
+            <strong>Calculate speed of</strong>
+            <div class="coupling-controls" role="group" aria-label="Member whose speed is calculated"
+              style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:.3rem">
+              ${parts.slice(0, 3).map((name, i) => `<button type="button" data-calculate="${i}"
+                aria-pressed="${i === 2}" style="padding:.35rem .2rem;min-height:2.5rem">${name}</button>`).join('')}
+            </div>
+          </div>
           ${parts.slice(0, 3).map((name, i) => `
-            <div style="border-left:4px solid ${colors[i]};padding-left:.65rem">
-              <label><strong>${name}</strong> · <span data-speed></span>
-                <input type="range" min="-2000" max="2000" step="100" value="${[2000, 1000, 0][i]}" aria-label="${name} speed" style="display:block;width:100%">
+            <div style="border-left:4px solid ${colors[i]};padding:.25rem .55rem;min-width:0">
+              <label style="display:flex;justify-content:space-between;align-items:baseline;gap:.3rem;flex-wrap:wrap">
+                <strong>${name}</strong><span data-speed style="font-variant-numeric:tabular-nums;font-weight:650"></span>
+                <input type="range" min="-2000" max="2000" step="100" value="${[2000, 1000, 0][i]}"
+                  aria-label="${name} speed" style="display:block;width:100%;margin:.1rem 0;min-width:0;height:1.5rem;accent-color:${colors[i]}">
               </label>
+              <div data-calculated style="display:none;color:var(--muted);font-size:.85em;line-height:1.5rem;margin-top:.3rem">Calculated from the other two</div>
             </div>`).join('')}
-          <div style="border-left:4px solid ${colors[3]};padding-left:.65rem"><strong>Planets</strong> · <span data-planets></span></div>
+          <div style="border-left:4px solid ${colors[3]};padding:.25rem .55rem">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:.3rem;flex-wrap:wrap">
+              <strong>Planets</strong><span data-planets style="font-variant-numeric:tabular-nums;font-weight:650"></span>
+            </div>
+            <div style="font-size:.85em;color:var(--muted)">Relative to the carrier</div>
+          </div>
         </div>
       </div>
       <div class="w-readout">Positive speeds turn clockwise; negative speeds turn anticlockwise. A speed of zero holds that member still.</div>`;
     const ctx = root.querySelector('canvas').getContext('2d');
-    const select = root.querySelector('select');
+    const calculateButtons = [...root.querySelectorAll('[data-calculate]')];
+    const calculatedHints = [...root.querySelectorAll('[data-calculated]')];
+    let calculated = 2;
     const viewButtons = [...root.querySelectorAll('[data-view]')];
     let view = 'front';
     const inputs = [...root.querySelectorAll('input')];
     const labels = [...root.querySelectorAll('[data-speed]')];
     const planetLabel = root.querySelector('[data-planets]');
     const speeds = [2000, 1000, 1250], angles = [0, 0, 0];
-    select.value = '2';
     function update() {
-      const calculated = Number(select.value);
+      calculateButtons.forEach((button, i) => button.setAttribute('aria-pressed', i === calculated));
       inputs.forEach((input, i) => {
         input.style.display = i === calculated ? 'none' : 'block';
         input.disabled = i === calculated;
+        calculatedHints[i].style.display = i === calculated ? 'block' : 'none';
+        input.closest('label').parentElement.style.background = i === calculated ? 'var(--code-bg)' : 'transparent';
         if (i !== calculated) speeds[i] = input.valueAsNumber;
       });
       if (calculated === 0) speeds[0] = 4 * speeds[2] - 3 * speeds[1];
       if (calculated === 1) speeds[1] = (4 * speeds[2] - speeds[0]) / 3;
       if (calculated === 2) speeds[2] = (speeds[0] + 3 * speeds[1]) / 4;
       labels.forEach((label, i) => {
-        label.textContent = rpm(speeds[i]) + (i === calculated ? ' (calculated)' : '');
+        label.textContent = rpm(speeds[i]);
         inputs[i].setAttribute('aria-valuetext', rpm(speeds[i]));
       });
-      planetLabel.textContent = rpm(speeds[2] - speeds[0]) + ' relative to carrier';
+      planetLabel.textContent = rpm(speeds[2] - speeds[0]);
     }
-    select.addEventListener('change', () => {
-      inputs.forEach((input, i) => {
-        if (input.disabled) input.value = Math.max(-2000, Math.min(2000, Math.round(speeds[i] / 100) * 100));
-      });
+    calculateButtons.forEach((button, i) => button.addEventListener('click', () => {
+      if (calculated === i) return;
+      inputs[calculated].value = Math.max(-2000, Math.min(2000, Math.round(speeds[calculated] / 100) * 100));
+      calculated = i;
       update();
-    });
+    }));
     inputs.forEach(input => input.addEventListener('input', update));
 
     const dot = disc(3), hub = disc(12), pin = disc(6);
