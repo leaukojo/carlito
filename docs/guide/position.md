@@ -91,9 +91,9 @@ Four independent GNSS systems provide worldwide coverage. Each uses a group of s
 
 Each system has its own ground stations and radio signals, allowing countries to provide navigation services without relying on another country's satellites. Japan's QZSS and India's NavIC provide regional services.
 
-All four systems use similar radio frequencies (roughly 1.2–1.6 GHz). Unlike signals from nearby mobile phone masts, satellite signals are already extremely weak when they reach the Earth. FM radio also uses lower frequencies, which generally pass through and around obstacles more easily. Walls and roofs can therefore prevent GNSS reception even where phones and radios still work.
+All four global systems use similar radio frequencies (roughly 1.2–1.6 GHz). Buildings can block GNSS reception even where phones and FM radios still work: satellite signals are extremely weak after travelling thousands of kilometres, while phone masts are much closer and FM radio uses lower frequencies that generally pass through and around obstacles more easily.
 
-A **multi-constellation GNSS receiver** can listen to several systems at once. This increases the chances of receiving enough signals when part of the sky is hidden by buildings.
+A **multi-constellation GNSS receiver** can listen to several systems at once. When buildings block part of the sky, this increases the chances of finding enough satellites in the remaining visible area.
 
 Each constellation has its own reference clock. When combining signals from different constellations, the receiver must also account for differences between their time references. If these differences are not already known, they introduce additional unknowns, which require additional satellite measurements.
 
