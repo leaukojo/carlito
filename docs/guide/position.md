@@ -107,7 +107,9 @@ Latitude ranges from −90° to +90°. Longitude is normally expressed from −1
 
 GPS uses a geographical reference system called **WGS 84**. It models the Earth as a slightly flattened sphere, called an **ellipsoid**: the equatorial radius is about 6,378 km and the polar radius about 6,357 km. GLONASS, Galileo and BeiDou use their own closely aligned reference systems, whose coordinates can be converted to WGS 84.
 
-The same angles can be expressed in decimal degrees or in degrees, minutes and seconds: one degree contains 60 minutes, and one minute contains 60 seconds. A third coordinate, the height above the reference ellipsoid, specifies the vertical position.
+The same angles can be expressed in decimal degrees or in degrees, minutes and seconds: one degree contains 60 minutes, and one minute contains 60 seconds.
+
+Latitude and longitude alone cannot distinguish a car from a drone hovering above it. A third coordinate is needed: the **ellipsoidal height**, measured perpendicular to the surface of the reference ellipsoid. This is not the height above the ground or above sea level, because neither of those surfaces coincides exactly with the ellipsoid.
 
 A degree of latitude corresponds to roughly 111 km on the Earth's surface. A degree of longitude corresponds to roughly the same distance at the equator, but a shorter distance nearer the poles, where the lines of longitude converge. Near Paris, a degree of longitude covers only about 73 km.
 
