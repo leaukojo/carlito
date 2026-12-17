@@ -113,6 +113,8 @@ Latitude and longitude alone cannot distinguish a car from a drone hovering abov
 
 A degree of latitude corresponds to roughly 111 km on the Earth's surface. A degree of longitude corresponds to roughly the same distance at the equator, but a shorter distance nearer the poles, where the lines of longitude converge. Near Paris, a degree of longitude covers only about 73 km.
 
+![Meridians converge towards both poles. The highlighted meridians are 30 degrees apart; a separate scale compares the distance per degree of longitude at the equator, at the latitude of Paris and at the north pole.](img/latitude-longitude.svg)
+
 Five decimal places of latitude allow positions about one metre apart to be written down. This does not mean that a receiver actually knows its position to within a metre. The precision with which a number is stored and the accuracy of the measurement are separate things.
 
 For engineering calculations, coordinates in metres are often easier to use than angles. A tractor's guidance computer, for example, can plan its next pass exactly three metres from its previous one.
