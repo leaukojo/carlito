@@ -261,10 +261,9 @@ A **splitter** works on the same principle but makes a much smaller change in
 ratio. It gives the driver two closely spaced ratios for each gear setting,
 allowing the engine speed to drop by less between shifts.
 
-An example of how four speed steps and four ranges produce sixteen forward gears
-is illustrated in [the powershift section](#the-powershift).
-
-**Heavy truck gearboxes often combine both a range section and a splitter.**
+The [powershift section](#the-powershift) shows how four speed steps and four ranges
+produce sixteen forward gears in a tractor. Heavy truck gearboxes often combine
+both a range section and a splitter.
 <span class="sources">[Volvo on I-Shift architecture](https://www.volvogroup.com/en/news-and-media/news/2010/nov/news-91020.html) · [ZF on TraXon prevalence](https://press.zf.com/press/en/releases/release_39297.html) · [ZF on TraXon architecture](https://press.zf.com/press/en/media/media_2109.html)</span>
 
 <details><summary>How truck and tractor drivers change gears</summary>
