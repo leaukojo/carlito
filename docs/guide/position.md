@@ -18,28 +18,15 @@ A navigation system needs to know where the vehicle is on a map. A speedometer n
 
 ## Where it is: satellite navigation (GNSS)
 
-The American Global Positioning System ([GPS](glossary.md#gps)) is the best-known example of a **global navigation satellite system (GNSS)**. Four independent systems provide worldwide coverage. Each uses a group of satellites arranged in carefully planned orbits, called a **satellite constellation**.
-
-| System | Operated by | Satellite orbits |
-|---|---|---|
-| GPS | United States | About 20,200 km above the Earth. |
-| GLONASS | Russia | About 19,100 km, with orbits inclined more steeply to the equator than GPS. |
-| Galileo | European Union | About 23,200 km. |
-| BeiDou | China | A mixture of medium-altitude orbits and higher orbits, including satellites that remain above the same region of the Earth. |
-
-Each system has its own ground stations and radio signals, allowing countries to provide navigation services without relying on another country's satellites. Japan's QZSS and India's NavIC provide regional services.
-
-A **multi-constellation GNSS receiver** can listen to several systems at once. This increases the chances of receiving enough signals when part of the sky is hidden by buildings.
-
-<span class="sources">[United Nations: global and regional navigation systems](https://www.unoosa.org/oosa/en/ourwork/psa/schedule/2024/united-nations-workshop-on-gnss-and-related-space-technologies-in-support-of-urban-sustainability-challenges.html) · [ESA: GPS orbits](https://gssc.esa.int/navipedia/index.php/GPS_Space_Segment) · [ESA: GLONASS orbits](https://gssc.esa.int/navipedia/index.php/GLONASS_Space_Segment) · [ESA: Galileo orbits](https://gssc.esa.int/navipedia/index.php/Galileo_Space_Segment) · [BeiDou: system architecture](https://en.beidou.gov.cn/SYSTEMS/System/)</span>
+The American Global Positioning System ([GPS](glossary.md#gps)) is one example of a **global navigation satellite system (GNSS)**. All such systems determine position using radio signals from satellites. For now, let's consider a receiver using just one system, such as GPS.
 
 ### How satellite navigation works
 
-A GNSS receiver works by listening to satellites; it does not transmit anything back. Each satellite broadcasts timing information and data from which the receiver can calculate where the satellite was when it sent the signal.
+The receiver listens to the satellites; it does not transmit anything back. Each satellite broadcasts timing information and data from which the receiver can calculate where the satellite was when it sent the signal.
 
 Radio signals travel at the speed of light. By measuring how long each signal took to arrive, the receiver can estimate its distance from the satellite. Finding a position from distances to known points is called **trilateration**.
 
-For now, assume that the receiver's clock is perfectly synchronised with the satellite clocks. In two dimensions, one distance measurement gives a circle of possible positions around a satellite. A second circle generally crosses the first at two points. A third measurement can identify which point is correct.
+To understand how the distances reveal a position, let's first assume that the receiver's clock is perfectly synchronised with the satellite clocks, and imagine that the receiver and satellites are all in the same flat plane. In this two-dimensional example, one distance measurement gives a circle of possible positions around a satellite. A second circle generally crosses the first at two points. A third measurement can identify which point is correct.
 
 <div class="widget" data-widget="trilateration"></div>
 
@@ -49,7 +36,7 @@ In three dimensions, each distance measurement gives a sphere rather than a circ
 
 ### Correcting the receiver's clock
 
-The satellites carry atomic clocks. A car's GNSS receiver uses a much cheaper quartz oscillator instead, so its clock is not perfectly synchronised with the satellites. To understand how it corrects this error, consider signals from a single constellation, such as GPS.
+The satellites carry atomic clocks. A car's GNSS receiver uses a much cheaper quartz oscillator instead, so we can no longer assume that its clock is perfectly synchronised with the satellites.
 
 Light travels about 300 metres in one microsecond (one millionth of a second). Since the receiver uses the same clock for all satellites, a clock error affects every distance measurement by the same amount. For example, if its clock is one microsecond ahead, every satellite appears 300 metres farther away than it really is. These apparent distances are called **pseudoranges** (in navigation and radar, *range* refers to the distance between a sensor and an object).
 
@@ -64,8 +51,6 @@ The receiver can add or subtract the same distance from all three pseudoranges u
 In the two-dimensional example, there are three unknowns: two position coordinates and the clock error. In three dimensions, there are four: three position coordinates and the clock error. A real receiver finds them by solving equations. This is why a receiver using a single constellation normally needs at least four satellites to obtain a **3D fix**, a position including height.
 
 <div class="widget" data-widget="gps-clock-3d"></div>
-
-Each constellation has its own reference clock. When combining signals from different constellations, the receiver must also account for differences between their time references. If these differences are not already known, they introduce additional unknowns, which require additional satellite measurements.
 
 <details><summary>How receivers deal with fewer satellites</summary>
 
@@ -88,6 +73,89 @@ If it already knows its position, it can calculate how long a satellite signal s
 </details>
 
 <span class="sources">[ESA: an intuitive approach to GNSS positioning](https://gssc.esa.int/navipedia/index.php/An_intuitive_approach_to_the_GNSS_positioning) · [ESA: code-based positioning](https://gssc.esa.int/navipedia/index.php/Code_Based_Positioning_%28SPS%29) · [ESA: clock modelling](https://gssc.esa.int/navipedia/index.php/Clock_Modelling) · [ESA: GNSS time references](https://gssc.esa.int/navipedia/index.php/Time_References_in_GNSS) · [IEICE: multi-GNSS positioning](https://globals.ieice.org/en_transactions/communications/10.23919/transcom.2024EBI0001/_f) · [ESA: receiver operations and 2D/3D positioning](https://gssc.esa.int/navipedia/index.php/Receiver_Operations)</span>
+
+### Satellite constellations
+
+Four independent GNSS systems provide worldwide coverage. Each uses a group of satellites arranged in carefully planned orbits, called a **satellite constellation**.
+
+| System | Operated by | Satellite orbits |
+|---|---|---|
+| GPS | United States | About 20,200 km above the Earth. |
+| GLONASS | Russia | About 19,100 km, with orbits inclined more steeply to the equator than GPS. |
+| Galileo | European Union | About 23,200 km. |
+| BeiDou | China | A mixture of medium-altitude orbits and higher orbits, including satellites that remain above the same region of the Earth. |
+
+Each system has its own ground stations and radio signals, allowing countries to provide navigation services without relying on another country's satellites. Japan's QZSS and India's NavIC provide regional services.
+
+A **multi-constellation GNSS receiver** can listen to several systems at once. This increases the chances of receiving enough signals when part of the sky is hidden by buildings.
+
+Each constellation has its own reference clock. When combining signals from different constellations, the receiver must also account for differences between their time references. If these differences are not already known, they introduce additional unknowns, which require additional satellite measurements.
+
+<span class="sources">[United Nations: global and regional navigation systems](https://www.unoosa.org/oosa/en/ourwork/psa/schedule/2024/united-nations-workshop-on-gnss-and-related-space-technologies-in-support-of-urban-sustainability-challenges.html) · [ESA: GPS orbits](https://gssc.esa.int/navipedia/index.php/GPS_Space_Segment) · [ESA: GLONASS orbits](https://gssc.esa.int/navipedia/index.php/GLONASS_Space_Segment) · [ESA: Galileo orbits](https://gssc.esa.int/navipedia/index.php/Galileo_Space_Segment) · [BeiDou: system architecture](https://en.beidou.gov.cn/SYSTEMS/System/)</span>
+
+### Latitude and longitude
+
+A position on Earth is commonly expressed using two angles: **latitude** (north or south of the equator) and **longitude** (east or west of a chosen reference line). Lines of constant latitude are called **parallels**, while lines of constant longitude are called **meridians**. The prime meridian runs through Greenwich, London, and defines zero longitude.
+
+Latitude ranges from −90° to +90°. Longitude is normally expressed from −180° to +180°; adding or subtracting 360° describes the same meridian.
+
+GPS uses a geographical reference system called **WGS 84**. It models the Earth as a slightly flattened sphere, called an **ellipsoid**: the equatorial radius is about 6,378 km and the polar radius about 6,357 km. GLONASS, Galileo and BeiDou use their own closely aligned reference systems, whose coordinates can be converted to WGS 84.
+
+The same angles can be expressed in decimal degrees or in degrees, minutes and seconds: one degree contains 60 minutes, and one minute contains 60 seconds. A third coordinate, the height above the reference ellipsoid, specifies the vertical position.
+
+A degree of latitude corresponds to roughly 111 km on the Earth's surface. A degree of longitude corresponds to roughly the same distance at the equator, but a shorter distance nearer the poles, where the lines of longitude converge. Near Paris, a degree of longitude covers only about 73 km.
+
+Five decimal places of latitude allow positions about one metre apart to be written down. This does not mean that a receiver actually knows its position to within a metre. The precision with which a number is stored and the accuracy of the measurement are separate things.
+
+For engineering calculations, coordinates in metres are often easier to use than angles. A tractor's guidance computer, for example, can plan its next pass exactly three metres from its previous one.
+
+A **map projection** converts positions on the curved Earth into two coordinates on a flat surface. Different projections can assign different X and Y values to the same location. A three-dimensional **Cartesian coordinate system** instead describes a position using distances along three perpendicular axes.
+
+| Coordinate system | How the position is expressed |
+|---|---|
+| Geographical (WGS 84) | Latitude, longitude and height above the reference ellipsoid. |
+| Earth-centred Cartesian (ECEF) | Three coordinates (X, Y, Z) in metres, with the origin at the centre of the Earth. |
+| Universal Transverse Mercator (UTM) | Easting and northing in metres within a geographical zone. |
+| Local Cartesian (ENU: east, north, up) | Three coordinates in metres along axes pointing east, north and up at a chosen reference point. |
+
+Select a position on the map and change the coordinate system to see how the same location can be expressed in different ways. The conversions use WGS 84, although the interactive globe is drawn as a sphere.
+
+<div class="widget" data-widget="latlon-globe"></div>
+
+<details><summary>Geodetic and geocentric latitude</summary>
+
+Because the Earth is slightly flattened, there are two ways to define latitude:
+
+- **Geocentric latitude:** the angle between the equatorial plane and a line from the centre of the Earth to the point.
+- **Geodetic latitude:** the angle between the equatorial plane and a line perpendicular to the reference ellipsoid at that point.
+
+![Cross-section of the reference ellipsoid, showing the angle of the line from the Earth's centre and the angle of the perpendicular to the surface at the same point. Flattening is exaggerated.](img/geodetic-latitude.svg)
+
+For a point on the WGS 84 ellipsoid, the two angles can differ by up to approximately 0.19°. GNSS position coordinates expressed in latitude and longitude normally use geodetic latitude. Longitude is unaffected by this distinction.
+
+<span class="sources">[NGA: WGS 84](https://earth-info.nga.mil/?action=wgs84&amp;dir=wgs84) · [ESA: GNSS reference frames](https://gssc.esa.int/navipedia/index.php/Reference_Frames_in_GNSS) · [ESA: Cartesian and ellipsoidal coordinates](https://gssc.esa.int/navipedia/index.php/Cartesian_and_ellipsoidal_coordinates)</span>
+
+</details>
+
+<details><summary>Different ways to measure height</summary>
+
+- **Ellipsoidal height:** height above the mathematical reference ellipsoid. This is the height that GNSS positioning directly calculates.
+- **Altitude above mean sea level:** height above a reference surface called the geoid, which approximates mean sea level even beneath the continents. A geoid model allows a receiver to convert ellipsoidal height to this kind of altitude.
+- **Height above ground:** the vertical distance above the local terrain. A drone can estimate this using a terrain elevation model or measure it directly using a downward-facing distance sensor.
+
+A drone flying over a mountain can therefore have a large altitude above sea level while being only a few metres above the ground.
+
+</details>
+
+<details><summary>Other ways to express a position</summary>
+
+In ENU, the east and north axes form a flat plane touching the reference ellipsoid at the reference point (or parallel to that plane if the point is above the ellipsoid). The up axis is perpendicular to it. This plane is a coordinate reference, not a model of the terrain. Changing the reference point changes the target's coordinates even if the target does not move.
+
+UTM divides most of the Earth's surface into numbered zones, normally six degrees of longitude wide. The zone and hemisphere are needed to identify a location from its easting and northing. A separate height is needed to describe its position in three dimensions.
+
+<span class="sources">[ESA: Cartesian and ellipsoidal coordinates](https://gssc.esa.int/navipedia/index.php/Cartesian_and_ellipsoidal_coordinates) · [ESA: local east, north and up coordinates](https://gssc.esa.int/navipedia/index.php/Transformations_between_ECEF_and_ENU_coordinates) · [ESA: map projections](https://gssc.esa.int/navipedia/index.php?title=Regional_Datums_and_Map_Projections)</span>
+
+</details>
 
 ### Satellite geometry and positioning accuracy
 
@@ -121,70 +189,6 @@ For finer distance measurements, the receiver can also examine the radio wave it
 <span class="sources">[ESA: GNSS basic observables](https://gssc.esa.int/navipedia/index.php/GNSS_Basic_Observables) · [ESA: signal correlation and tracking](https://gssc.esa.int/navipedia/index.php/Baseband_Processing) · [ESA: multipath](https://gssc.esa.int/navipedia/index.php/Multipath) · [ESA: RTK fundamentals](https://gssc.esa.int/navipedia/index.php/RTK_Fundamentals)</span>
 
 </details>
-
-### Latitude and longitude
-
-A position on Earth is commonly expressed using two angles: **latitude** (north or south of the equator) and **longitude** (east or west of a chosen reference line). Lines of constant latitude are called **parallels**, while lines of constant longitude are called **meridians**. The prime meridian runs through Greenwich, London, and defines zero longitude.
-
-Latitude ranges from −90° to +90°. Longitude is normally expressed from −180° to +180°; adding or subtracting 360° describes the same meridian.
-
-GPS uses a geographical reference system called **WGS 84**. It models the Earth as a slightly flattened sphere, called an **ellipsoid**: the equatorial radius is about 6,378 km and the polar radius about 6,357 km. GLONASS, Galileo and BeiDou use their own closely aligned reference systems, whose coordinates can be converted to WGS 84. The interactive globe below uses a sphere for simplicity.
-
-The same angles can be expressed in decimal degrees or in degrees, minutes and seconds: one degree contains 60 minutes, and one minute contains 60 seconds. A third coordinate, the height above the reference ellipsoid, specifies the vertical position.
-
-<details><summary>Geodetic and geocentric latitude</summary>
-
-Because the Earth is slightly flattened, there are two ways to define latitude:
-
-- **Geocentric latitude:** the angle between the equatorial plane and a line from the centre of the Earth to the point.
-- **Geodetic latitude:** the angle between the equatorial plane and a line perpendicular to the reference ellipsoid at that point.
-
-![Cross-section of the reference ellipsoid, showing the angle of the line from the Earth's centre and the angle of the perpendicular to the surface at the same point. Flattening is exaggerated.](img/geodetic-latitude.svg)
-
-For a point on the WGS 84 ellipsoid, the two angles can differ by up to approximately 0.19°. GNSS position coordinates expressed in latitude and longitude normally use geodetic latitude. Longitude is unaffected by this distinction.
-
-<span class="sources">[NGA: WGS 84](https://earth-info.nga.mil/?action=wgs84&amp;dir=wgs84) · [ESA: GNSS reference frames](https://gssc.esa.int/navipedia/index.php/Reference_Frames_in_GNSS) · [ESA: Cartesian and ellipsoidal coordinates](https://gssc.esa.int/navipedia/index.php/Cartesian_and_ellipsoidal_coordinates)</span>
-
-</details>
-
-<details><summary>Different ways to measure height</summary>
-
-- **Ellipsoidal height:** height above the mathematical reference ellipsoid. This is the height that GNSS positioning directly calculates.
-- **Altitude above mean sea level:** height above a reference surface called the geoid, which approximates mean sea level even beneath the continents. A geoid model allows a receiver to convert ellipsoidal height to this kind of altitude.
-- **Height above ground:** the vertical distance above the local terrain. A drone can estimate this using a terrain elevation model or measure it directly using a downward-facing distance sensor.
-
-A drone flying over a mountain can therefore have a large altitude above sea level while being only a few metres above the ground.
-
-</details>
-
-A degree of latitude corresponds to roughly 111 km on the Earth's surface. A degree of longitude corresponds to roughly the same distance at the equator, but a shorter distance nearer the poles, where the lines of longitude converge. Near Paris, a degree of longitude covers only about 73 km.
-
-Five decimal places of latitude allow positions about one metre apart to be written down. This does not mean that a receiver actually knows its position to within a metre. The precision with which a number is stored and the accuracy of the measurement are separate things.
-
-<details><summary>Other ways to express a position</summary>
-
-For engineering calculations, coordinates in metres are often easier to use than angles. A tractor's guidance computer, for example, can plan its next pass exactly three metres from its previous one.
-
-A **map projection** converts positions on the curved Earth into two coordinates on a flat surface. Different projections can assign different X and Y values to the same location. Other coordinate systems use three axes in space instead.
-
-| Coordinate system | How the position is expressed |
-|---|---|
-| Geographical (WGS 84) | Latitude, longitude and height above the reference ellipsoid. |
-| Earth-centred Cartesian (ECEF) | Three coordinates (X, Y, Z) in metres, with the origin at the centre of the Earth. |
-| Universal Transverse Mercator (UTM) | Easting and northing in metres within a geographical zone. |
-| Local Cartesian (ENU: east, north, up) | Three coordinates in metres along axes pointing east, north and up at a chosen reference point. |
-
-In ENU, the east and north axes form a flat plane touching the reference ellipsoid at the reference point (or parallel to that plane if the point is above the ellipsoid). The up axis is perpendicular to it. This plane is a coordinate reference, not a model of the terrain. Changing the reference point changes the target's coordinates even if the target does not move.
-
-UTM divides most of the Earth's surface into numbered zones, normally six degrees of longitude wide. The zone and hemisphere are needed to identify a location from its easting and northing. A separate height is needed to describe its position in three dimensions.
-
-<span class="sources">[ESA: Cartesian and ellipsoidal coordinates](https://gssc.esa.int/navipedia/index.php/Cartesian_and_ellipsoidal_coordinates) · [ESA: local east, north and up coordinates](https://gssc.esa.int/navipedia/index.php/Transformations_between_ECEF_and_ENU_coordinates) · [ESA: map projections](https://gssc.esa.int/navipedia/index.php?title=Regional_Datums_and_Map_Projections)</span>
-
-</details>
-
-Select a position on the map and change the coordinate system to see how the same location can be expressed in different ways. The conversions use WGS 84.
-
-<div class="widget" data-widget="latlon-globe"></div>
 
 ### Accuracy and agricultural guidance
 
@@ -226,6 +230,14 @@ Rather than simply subtracting successive positions, a GNSS receiver can measure
 
 <span class="sources">[ESA: GNSS position and velocity measurements](https://gssc.esa.int/navipedia/index.php/GNSS_Receivers_General_Introduction)</span>
 
+Tyre size also affects wheel-based speed measurements. A larger tyre needs fewer revolutions to cover the same road. If the computer still uses the original, smaller circumference, it underestimates the speed. Smaller or worn tyres have the opposite effect. The same error affects the calculated [distance travelled](#distance-and-time).
+
+### Why a speedometer can read high
+
+Many road vehicle speedometers intentionally indicate a slightly higher speed than the vehicle's actual speed. UN Regulation No. 39 requires the indicated speed not to be lower than actual speed under its specified approval test conditions, and limits how much higher it may be. Manufacturers therefore allow a margin for differences in tyre rolling circumference and other measurement errors. The rule does not guarantee an accurate reading under every possible condition or after fitting tyres of a different size.
+
+<span class="sources">[UN Regulation No. 39: speedometer and odometer equipment](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A42025X1902)</span>
+
 ### Why tractors measure two speeds
 
 A tractor pulling a plough needs its tyres to exert a large force on the soil. As the tyres and soil deform or slide, the driven wheels turn faster than the tractor advances. Some slip is normal, but excessive slip wastes energy, slows the work and can damage the soil. To measure it, tractors compare two speeds:
@@ -249,17 +261,11 @@ Ground speed also matters to the implement. A seed drill or fertiliser spreader 
 
 <span class="sources">[DICKEY-john: Radar III ground-speed sensor](https://dickey-john.com/products/sensors/speed-sensors/radar-iii-speed-sensor/) · [John Deere: wheel and ground speed sources](https://displaysimulator.deere.com/onscreen_help/4640/current/en/seedstar/diagnostics_machine_speeds.htm) · [John Deere: selecting the speed source](https://displaysimulator.deere.com/onscreen_help/4640/current/en/seedstar/advanced_settings_information_and_settings_speed.htm)</span>
 
-### Why a speedometer can read high
-
-Many road vehicle speedometers intentionally indicate a slightly higher speed than the vehicle's actual speed. UN Regulation No. 39 requires the indicated speed not to be lower than actual speed under its specified approval test conditions, and limits how much higher it may be. Manufacturers therefore allow a margin for differences in tyre rolling circumference and other measurement errors. The rule does not guarantee an accurate reading under every possible condition or after fitting tyres of a different size.
-
-<span class="sources">[UN Regulation No. 39: speedometer and odometer equipment](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A42025X1902)</span>
-
 ## Distance and time
 
 An [odometer](glossary.md#odometer) records the total distance travelled. A wheel-based odometer uses the same principle as a wheel-based speedometer: it adds a predetermined distance for every revolution.
 
-A larger tyre needs fewer revolutions to cover the same road. If the computer still uses the original, smaller circumference, it underestimates both speed and distance. Smaller or worn tyres have the opposite effect, while wheelspin can add revolutions without adding distance. In the widget, 30% wheelspin means that the wheel speed is 30% higher than the ground speed.
+The tyre-size errors described above affect the distance reading too. Wheelspin adds revolutions without a corresponding increase in distance. In the widget, 30% wheelspin means that the wheel speed is 30% higher than the ground speed.
 
 <div class="widget" data-widget="odometer"></div>
 
@@ -277,8 +283,6 @@ Many working vehicles also have an [hour meter](glossary.md#hour-meter), which r
 
 Wheel sensors measure the rotation of the wheels, but a stability control system needs to know how the vehicle's body is moving. Two types of sensors provide this information: accelerometers measure acceleration, and gyroscopes measure rotation rate. They are often combined in an **inertial measurement unit (IMU)**. A six-axis IMU measures acceleration along three axes and rotation about those same three axes.
 
-![Two simplified inertial sensor mechanisms. The accelerometer housing accelerates to the right while a suspended mass deflects to the left relative to the housing. In the gyroscope, a mass vibrating horizontally is deflected sideways when the sensor rotates.](img/imu-sensors.svg)
-
 ### Acceleration
 
 An [accelerometer](glossary.md#accelerometer) contains a tiny suspended mass that moves relative to its housing when the housing accelerates. Electronics measure that displacement (see [Accelerometers](electronics-basics.md#accelerometers)).
@@ -289,7 +293,7 @@ In a vehicle, acceleration can be measured along three directions:
 - **Lateral:** sideways, for example when cornering at steady speed.
 - **Vertical:** upwards and downwards relative to the vehicle, for example when driving over a bump.
 
-Braking from 100 km/h to a standstill in four seconds produces an average longitudinal acceleration of about −7 m/s², or −0.7 g. The minus sign indicates acceleration opposite to the vehicle's forward direction. One g corresponds to about 9.81 m/s² (see [Speed and acceleration](mechanical-basics.md#speed-and-acceleration)).
+One g corresponds to about 9.81 m/s² (see [Speed and acceleration](mechanical-basics.md#speed-and-acceleration)). Braking from 100 km/h to a standstill in four seconds produces an average longitudinal acceleration of about −7 m/s², or −0.7 g. The minus sign indicates acceleration opposite to the vehicle's forward direction.
 
 <details><summary>Why an accelerometer reads 1 g while standing still</summary>
 
@@ -301,7 +305,7 @@ If the whole sensor is dropped, gravity accelerates both the housing and the sus
 
 On a slope, part of the 1 g reading lies along the vehicle's longitudinal axis. A stationary car pointing up a 10° slope would report about +1.7 m/s² along its forward axis, as though it were accelerating forwards on level ground.
 
-To calculate the actual change in velocity, the computer must remove the contribution of gravity along each axis. This contribution changes as the vehicle tilts. A gyroscope can help track that tilt, while wheel speed and GNSS measurements help distinguish tilt from acceleration. When the vehicle is stationary, the accelerometer itself provides a gravity reference. This is an application of [sensor fusion](#combining-sensors).
+To calculate the actual change in velocity, the computer must remove the contribution of gravity along each axis. This contribution changes as the vehicle tilts. A gyroscope can help track that tilt, while wheel speed and GNSS measurements help distinguish tilt from acceleration. When the vehicle is stationary, the accelerometer itself provides a gravity reference. The computer combines these measurements, as explained in [Combining sensors](#combining-sensors).
 
 <span class="sources">[VectorNav: attitude and accelerometer measurements](https://www.vectornav.com/resources/inertial-navigation-primer/theory-of-operation/theory-ahrs)</span>
 
@@ -317,21 +321,9 @@ In a miniature electronic gyroscope, rotation deflects a continuously vibrating 
 | [Pitch](glossary.md#pitch) | The nose rises or dips, for example under acceleration or braking. |
 | [Roll](glossary.md#roll) | One side of the vehicle rises relative to the other, for example during cornering. |
 
+![Two simplified inertial sensor mechanisms. The accelerometer housing accelerates to the right while a suspended mass deflects to the left relative to the housing. In the gyroscope, a mass vibrating horizontally is deflected sideways when the sensor rotates.](img/imu-sensors.svg)
+
 Yaw rate is a rate of rotation, not a compass direction. A car travelling straight east has zero yaw rate, while a car spinning on ice can have a large yaw rate even at nearly zero forward speed. [Electronic stability control](driver-aids.md#stability-control) uses yaw rate and lateral acceleration to detect when the car is not responding to the driver's steering as expected.
-
-### Combining sensors
-
-Each of these sensors has its own strengths and limitations. Combining their measurements to obtain a more reliable estimate is called **sensor fusion**.
-
-![A navigation computer combines wheel rotation and inertial measurements to predict movement, then corrects the estimate using satellite measurements when available.](img/navigation-sensor-fusion.svg)
-
-A navigation computer starts from its last estimate of position and heading. Wheel rotation estimates how far the vehicle has moved, gyroscopes track turns, and accelerometers help track changes in motion. When new GNSS measurements arrive, the computer corrects its prediction according to the uncertainty of each measurement.
-
-In a tunnel, a car can continue estimating its position from its own sensors. This is called [dead reckoning](glossary.md#dead-reckoning). Errors accumulate without an external reference, so the estimate becomes less reliable until satellite reception returns. Conversely, the computer can treat a sudden satellite position jump with suspicion if its other sensors show no corresponding movement.
-
-Many systems use a mathematical technique called a **Kalman filter** or a related method to make these predictions and corrections. The navigation application may also use the road map to identify the most likely road, a technique called **map matching**.
-
-<span class="sources">[u-blox: automotive GNSS and dead reckoning](https://www.u-blox.com/en/car-navigation-gnss) · [VectorNav: satellite and inertial navigation](https://www.vectornav.com/resources/inertial-navigation-primer/theory-of-operation/theory-gpsins)</span>
 
 ## Impacts
 
@@ -352,6 +344,20 @@ These are examples of **functional safety**: designing the complete system so th
 <span class="sources">[HELLA: airbag system design and diagnostics](https://www.hella.com/techworld/sg/technical/car-electronics-and-electrics/car-airbag-system/) · [NXP: airbag reference platform](https://community.nxp.com/t5/NXP-Designs-Knowledge-Base/RDAIRBAGPSI5-Airbag-Reference-Platform/ta-p/1119765) · [NXP: airbag power supply and safing](https://www.nxp.com/products/power-management/pmics-and-sbcs/12-v-24-v-and-48-v-sbc-solutions/airbag-power-supply-and-psi5-sensor-interface%3AMC33789)</span>
 
 </details>
+
+## Combining sensors
+
+Satellite navigation, wheel sensors, accelerometers and gyroscopes all provide different clues about the vehicle's motion. Combining their measurements to obtain a more reliable estimate is called **sensor fusion**.
+
+![A navigation computer combines wheel rotation and inertial measurements to predict movement, then corrects the estimate using satellite measurements when available.](img/navigation-sensor-fusion.svg)
+
+A navigation computer starts from its last estimate of position and heading. Wheel rotation estimates how far the vehicle has moved, gyroscopes track turns, and accelerometers help track changes in motion. When new GNSS measurements arrive, the computer corrects its prediction according to the uncertainty of each measurement.
+
+In a tunnel, a car can continue estimating its position from its own sensors. This is called [dead reckoning](glossary.md#dead-reckoning). Errors accumulate without an external reference, so the estimate becomes less reliable until satellite reception returns. Conversely, the computer can treat a sudden satellite position jump with suspicion if its other sensors show no corresponding movement.
+
+Many systems use a mathematical technique called a **Kalman filter** or a related method to make these predictions and corrections. The navigation application may also use the road map to identify the most likely road, a technique called **map matching**.
+
+<span class="sources">[u-blox: automotive GNSS and dead reckoning](https://www.u-blox.com/en/car-navigation-gnss) · [VectorNav: satellite and inertial navigation](https://www.vectornav.com/resources/inertial-navigation-primer/theory-of-operation/theory-gpsins)</span>
 
 ## What Carlito simulates
 
