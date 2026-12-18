@@ -33,6 +33,7 @@
       b.addEventListener('click',function(){update(n);});return b;
     });
     var svg=el('svg',{viewBox:'0 0 420 358',role:'img'},root);
+    svg.style.cssText='max-width:32rem;margin-inline:auto';
     var readout=document.createElement('div');readout.className='w-readout';readout.setAttribute('aria-live','polite');root.appendChild(readout);
     var messages=[
       'One measured distance: the receiver could be anywhere on the blue circle.',
@@ -42,6 +43,8 @@
     function update(step){
       buttons.forEach(function(b,i){b.setAttribute('aria-pressed',String(i+1===step));});
       svg.innerHTML='';
+      // Keep a constant horizontal scale while removing unused space below the active circles.
+      svg.setAttribute('viewBox',step===1?'-80 15 420 250':step===2?'0 15 420 250':'0 15 420 340');
       svg.setAttribute('aria-label','Simplified two-dimensional trilateration with an accurate clock. '+messages[step-1]);
       // Draw full circles before centres and annotations so nothing obscures the candidate markers.
       for(var i=0;i<step;i++){

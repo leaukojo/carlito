@@ -31,7 +31,7 @@
     root.innerHTML='';
     var mode=0,values=[1.2,0],prefix='gps-clock-'+Math.random().toString(36).slice(2,9);
     var style=document.createElement('style');
-    style.textContent='.widget[data-widget="gps-clock"] .gps-tabs{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin-bottom:.5rem}.widget[data-widget="gps-clock"] .gps-tabs button{font:inherit;color:var(--muted);background:var(--bg);border:1px solid var(--rule);border-radius:5px;padding:.35rem .65rem;cursor:pointer}.widget[data-widget="gps-clock"] .gps-tabs button[aria-selected="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:650}.widget[data-widget="gps-clock"] .gps-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.widget[data-widget="gps-clock"] .gps-key{display:flex;justify-content:center;flex-wrap:wrap;gap:.3rem 1rem;font-size:.85rem;color:var(--muted)}.widget[data-widget="gps-clock"] .gps-key span{display:inline-flex;gap:.35rem;align-items:center}.widget[data-widget="gps-clock"] .gps-key i{display:inline-block;width:1.5rem;border-top:2px solid var(--ink)}.widget[data-widget="gps-clock"] .gps-key i.dashed{border-top-style:dashed}.widget[data-widget="gps-clock"] .gps-key i.error{border-color:var(--fig-red);border-top-style:dashed}';
+    style.textContent='.widget[data-widget="gps-clock"] .gps-tabs{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin-bottom:.5rem}.widget[data-widget="gps-clock"] .gps-tabs button{font:inherit;color:var(--muted);background:var(--bg);border:1px solid var(--rule);border-radius:5px;padding:.35rem .65rem;cursor:pointer}.widget[data-widget="gps-clock"] .gps-tabs button[aria-selected="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:650}.widget[data-widget="gps-clock"] .gps-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}';
     root.appendChild(style);
     var tabs=document.createElement('div');tabs.className='gps-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Clock error demonstration');root.appendChild(tabs);
     var buttons=['Ignoring the clock error','Correcting the clock'].map(function(name,i){
@@ -41,8 +41,8 @@
       return b;
     });
     var panel=document.createElement('div');panel.id=prefix+'-panel';panel.setAttribute('role','tabpanel');root.appendChild(panel);
-    var key=document.createElement('div');key.className='gps-key';panel.appendChild(key);
     var svg=el('svg',{viewBox:'-45 -55 710 600',role:'img'},panel);
+    svg.style.cssText='max-width:38rem;margin-inline:auto';
     var controls=document.createElement('div');controls.className='w-controls';panel.appendChild(controls);
     var sliderLabel=document.createElement('label');sliderLabel.setAttribute('for',prefix+'-slider');controls.appendChild(sliderLabel);
     var input=document.createElement('input');input.type='range';input.id=prefix+'-slider';input.step=.1;controls.appendChild(input);
@@ -53,7 +53,6 @@
       panel.setAttribute('aria-labelledby',buttons[i].id);
       sliderLabel.textContent=i===0?'Actual clock error':'Assumed clock error';
       input.min=i===0?-1.2:0;input.max=i===0?1.2:2.4;input.value=values[i];
-      key.innerHTML=i===0?'<span><i class="dashed"></i>True distance</span><span><i></i>Measured distance</span><span><i class="error"></i>Position error</span>':'<span><i></i>Corrected distance</span><span><i class="error"></i>Distance disagreement</span>';
       draw();
     }
     function dot(p,fill,stroke,kind){
@@ -66,6 +65,8 @@
       var value=Number(input.value);values[mode]=value;
       var first=mode===0,q=solve(first?value:bias-value),agree=(first?q.error:q.mismatch)<.01;
       svg.innerHTML='';
+      // Fixed bounds within each tab include the full range of clock offsets.
+      svg.setAttribute('viewBox',first?'-32 -45 678 450':'-32 -45 678 575');
       svg.setAttribute('aria-label',first?'Two distance circles still intersect when the clock error is ignored, producing an incorrect position.':'Three distance circles. Adjust the assumed clock error until the third circle passes through the calculated position.');
       var count=first?2:3;
       for(var i=0;i<count;i++){
@@ -102,7 +103,6 @@
 
         readout.textContent=agree?'All three circles meet: the position and clock error have been found.':'The satellites disagree: there is no point where all three circles meet.';
       }
-      key.innerHTML=(first?'<span><i class="dashed"></i>True distance</span><span><i></i>Measured distance</span><span><i class="error"></i>Position error</span>':'<span><i></i>Corrected distance</span><span><i class="error"></i>Distance disagreement</span>')+(agree?'<span>● Position found</span>':(first?'<span>○ Actual position</span>':'')+'<span style="color:var(--fig-red)">● Calculated position</span>')+'<span>× Other intersection</span>';
       output.textContent=value.toFixed(1)+' µs';
     }
     input.addEventListener('input',draw);select(0);

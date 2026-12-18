@@ -76,7 +76,8 @@
     earthKey.appendChild(earthSymbol);
     var earthKeyText=document.createElement('span');earthKeyText.textContent='Intersection with Earth';earthKey.appendChild(earthKeyText);
     panel.appendChild(earthKey);
-    var svg=el('svg',{viewBox:'0 0 600 540',role:'img'},panel);
+    var svg=el('svg',{viewBox:'30 0 540 540',role:'img'},panel);
+    svg.style.cssText='max-width:34rem;margin-inline:auto';
     var controls=document.createElement('div');controls.className='w-controls';panel.appendChild(controls);
     function slider(name,min,max,step,value,callback){
       var id=prefix+'-'+name.toLowerCase().replace(/ /g,'-');
@@ -158,6 +159,19 @@
       earthKey.style.display=showHits?'flex':'none';
       az.input.value=yaw;elev.input.value=pitch;az.output.textContent=yaw+'°';elev.output.textContent=pitch+'°';error.output.textContent=values[mode].toFixed(1)+' µs';
       svg.innerHTML='';
+      // Centre the currently visible range spheres. The frame size covers the
+      // largest ranges in this tab, so rotating or changing clock error does not zoom.
+      var bodies=sats.slice(0,count).map(function(s,i){return {centre:s,r:Math.max(q.r[i],first?trueR[i]:0),maxR:trueR[i]+1.2*c/metresPerUnit};});
+      if(earthInput.checked)bodies.push({centre:earthCentre,r:earthRadius,maxR:earthRadius});
+      var diameter=0,left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+      bodies.forEach(function(a){
+        bodies.forEach(function(b){diameter=Math.max(diameter,dist(a.centre,b.centre)+a.maxR+b.maxR);});
+        var p=project(a.centre),r=a.r*scale;
+        left=Math.min(left,p[0]-r);right=Math.max(right,p[0]+r);top=Math.min(top,p[1]-r);bottom=Math.max(bottom,p[1]+r);
+      });
+      var size=Math.ceil(diameter*scale+44),cx=(left+right)/2,cy=(top+bottom)/2;
+      svg.setAttribute('viewBox',[cx-size/2,cy-size/2,size,size].join(' '));
+      svg.style.maxWidth=(34*size/540)+'rem';
       if(earthInput.checked)drawEarth();
       var order=sats.map(function(s,i){return i;}).slice(0,count).sort(function(i,j){return project(sats[i])[2]-project(sats[j])[2];});
       if(first&&!agree)order.forEach(function(i){shell(i,trueR[i],true);});
@@ -166,10 +180,11 @@
         el('path',{d:path(locus),fill:'none',stroke:'var(--bg)','stroke-width':4.5,'stroke-linecap':'round','data-locus':'halo'},svg);
         el('path',{d:path(locus),fill:'none',stroke:'var(--fig-ink)','stroke-width':2,'stroke-linecap':'round','data-locus':'curve'},svg);
       }
-      // Displace badges only when satellite centres overlap in projection.
-      var badgePositions=[];
+      // Keep numbered satellite badges clear of the calculated and actual positions.
+      var badgePositions=[project(q.p)];
+      if(first&&!agree)badgePositions.push(project(receiver));
       order.forEach(function(i){
-        var p=project(sats[i]),q=[p[0],p[1]],r=10;
+        var p=project(sats[i]),q=[p[0],p[1]],r=11;
         if(badgePositions.some(function(v){return Math.hypot(v[0]-q[0],v[1]-q[1])<2*r+3;})){
           var found=false;
           for(var d=2*r+5;d<=4*r+10&&!found;d+=r)for(var k=0;k<8&&!found;k++){
@@ -181,7 +196,7 @@
         }
         badgePositions.push(q);
         el('circle',{cx:q[0],cy:q[1],r:r,fill:'var(--bg)',stroke:colors[i],'stroke-width':2},svg);
-        text(svg,q[0],q[1]+4,String(i+1),{'font-size':11,'font-weight':700,fill:colors[i],stroke:'none'});
+        text(svg,q[0],q[1]+4.5,String(i+1),{'font-size':13,'font-weight':700,fill:colors[i],stroke:'none'});
       });
       var p=project(q.p),actual=project(receiver);
       if(first&&!agree){

@@ -90,7 +90,8 @@
     var earthKeyText=document.createElement('span');earthKeyText.textContent='Intersection with Earth';earthKey.appendChild(earthKeyText);
     root.appendChild(earthKey);
     var pointKey=document.createElement('div');pointKey.style.cssText='text-align:center;font-size:.85rem;color:var(--muted);margin:.25rem 0';root.appendChild(pointKey);
-    var svg=el('svg',{viewBox:'0 0 460 340',role:'img'},root);
+    var svg=el('svg',{viewBox:'60 0 340 340',role:'img'},root);
+    svg.style.cssText='max-width:28rem;margin-inline:auto';
     var controls=document.createElement('div');controls.className='w-controls';root.appendChild(controls);
     function slider(name,min,max,value,callback){
       var id='tri3-'+name.toLowerCase()+'-'+Math.random().toString(36).slice(2,9);
@@ -140,6 +141,18 @@
       buttons.forEach(function(b,i){b.setAttribute('aria-pressed',String(i+1===step));});
       az.input.value=yaw;elev.input.value=pitch;az.output.textContent=yaw+'°';elev.output.textContent=pitch+'°';
       svg.innerHTML='';svg.setAttribute('aria-label','Rotatable three-dimensional trilateration, with a perfectly synchronised clock. '+messages[step-1]);
+      // Frame the active spheres, keeping a fixed scale for each step as the view rotates.
+      var bodies=sats.slice(0,step).map(function(s,i){return {centre:s,r:radii[i]};});
+      if(earthInput.checked)bodies.push({centre:earthCentre,r:earthRadius});
+      var diameter=0,left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+      bodies.forEach(function(a){
+        bodies.forEach(function(b){diameter=Math.max(diameter,norm(sub(a.centre,b.centre))+a.r+b.r);});
+        var q=project(a.centre),r=a.r*59;
+        left=Math.min(left,q[0]-r);right=Math.max(right,q[0]+r);top=Math.min(top,q[1]-r);bottom=Math.max(bottom,q[1]+r);
+      });
+      var size=Math.ceil(diameter*59+28),cx=(left+right)/2,cy=(top+bottom)/2;
+      svg.setAttribute('viewBox',[cx-size/2,cy-size/2,size,size].join(' '));
+      svg.style.maxWidth=(28*size/340)+'rem';
       var order=sats.map(function(s,i){return i;}).slice(0,step).sort(function(i,j){return project(sats[i])[2]-project(sats[j])[2];});
       if(earthInput.checked)drawEarth();
       // Orthographic projection: a sphere has a circular silhouette at every view angle.
@@ -154,12 +167,11 @@
       if(step===1){
         var s=sats[0],q=project(s),end=[q[0]-59*radii[0],q[1]];
         el('line',{x1:q[0],y1:q[1],x2:end[0],y2:end[1],stroke:colors[0],'stroke-width':1.8,'stroke-dasharray':'4 3'},svg);
-        label(svg,(q[0]+end[0])/2,q[1]-8,'Distance',{fill:colors[0],'font-size':12});
       }
       pointKey.textContent=step===3?'○ Possible positions':step===4?'● Receiver    × Rejected position':'';
       pointKey.style.display=step>=3?'block':'none';
-      // Displace badges only when satellite centres overlap in projection.
-      var badgePositions=[];
+      // Keep numbered satellite badges clear of each other and the candidate positions.
+      var badgePositions=step>=3?candidates.map(project):[];
       order.forEach(function(i){
         var p=project(sats[i]),q=[p[0],p[1]],r=9;
         if(badgePositions.some(function(v){return Math.hypot(v[0]-q[0],v[1]-q[1])<2*r+3;})){
@@ -200,6 +212,10 @@
               (step===3||Math.abs(norm(sub(p,sats[3]))-radii[3])<1e-7);
           }).forEach(markEarth);
         }
+      }
+      if(step===1){
+        var p=project(sats[0]);
+        label(svg,p[0]-59*radii[0]/2,p[1]-10,'Distance',{fill:colors[0],'font-size':12,stroke:'var(--bg)','stroke-width':3});
       }
       var message=messages[step-1];
       if(earthInput.checked)message+=[' On Earth, only the highlighted circle is possible.',' On Earth, only the two highlighted points remain.',' Only one of these positions lies on Earth.',' The remaining position lies on Earth.'][step-1];

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 174" width="680" height="174" class="latlon-diagram" role="img" aria-labelledby="latlon-diagram-title latlon-diagram-desc">
+<title id="latlon-diagram-title">Latitude, longitude and the distance between meridians</title>
+<desc id="latlon-diagram-desc">A spherical Earth viewed from its equatorial plane. Meridians meet at both poles; the highlighted meridians at zero and thirty degrees east are closer together at 49 degrees north than at the equator. The scale compares distances per degree of longitude.</desc>
+<style>
+.latlon-diagram{--ink:var(--fig-ink,#202124);--muted:var(--fig-muted,#60636a);--paper:var(--fig-fill,#f1eee7);--blue:var(--fig-blue,#2463a8);--orange:var(--fig-orange,#c45a12)}
+.latlon-diagram text{font:14px system-ui,sans-serif;fill:var(--ink)}.latlon-diagram .ll-heading{font-weight:600;font-size:16px}.latlon-diagram .ll-grid{fill:none;stroke:var(--muted);stroke-opacity:.48;stroke-width:1}.latlon-diagram .ll-equator{stroke:var(--ink);stroke-width:1.3}.latlon-diagram .ll-meridian{fill:none;stroke:var(--blue);stroke-width:1.8}.latlon-diagram .ll-distance{fill:none;stroke:var(--orange);stroke-width:3.5;stroke-linecap:round}.latlon-diagram .ll-leader{fill:none;stroke:var(--muted);stroke-width:1}.latlon-diagram .ll-blue{fill:var(--blue)}.latlon-diagram .ll-orange{fill:var(--orange)}.latlon-diagram .ll-divider{stroke:var(--muted);stroke-opacity:.25}
+@media(prefers-color-scheme:dark){.latlon-diagram{--ink:var(--fig-ink,#eee);--muted:var(--fig-muted,#b9bac1);--paper:var(--fig-fill,#30323a);--blue:var(--fig-blue,#82b5ff);--orange:var(--fig-orange,#f0a060)}}
+</style>
+<!-- Orthographic equatorial view, centred on longitude 15 degrees E. -->
+<circle cx="170" cy="85" r="65" fill="var(--paper)" stroke="var(--muted)" stroke-width="1.3"/>
+<path d="M170 20A56.29 65 0 0 0 170 150M170 20A56.29 65 0 0 1 170 150" class="ll-grid"/>
+<path d="M113.71 52.5H226.29M113.71 117.5H226.29M127.36 35.94H212.64" class="ll-grid"/>
+<path d="M105 85H235" class="ll-equator"/>
+<path d="M170 20A16.82 65 0 0 0 170 150M170 20A16.82 65 0 0 1 170 150" class="ll-meridian"/>
+<path d="M153.18 85H186.82M158.96 35.94H181.04" class="ll-distance"/>
+<circle cx="170" cy="20" r="2.7" fill="var(--ink)"/><circle cx="170" cy="150" r="2.7" fill="var(--ink)"/>
+<text x="170" y="15" text-anchor="middle">North pole</text>
+<text x="170" y="166" text-anchor="middle">South pole</text>
+<path class="ll-leader" d="M68 45H90L113.71 52.5M77 65H116.44M74 87L105 85M109 126H156.95M181.04 35.94H240M182.62 128H240"/>
+<text x="8" y="49">Parallel</text><text x="8" y="69">Meridian</text><text x="8" y="91">Equator</text>
+<text x="8" y="121" class="ll-blue">Prime</text><text x="8" y="138" class="ll-blue">meridian (0°)</text>
+<text x="247" y="40" class="ll-orange">49° N</text><text x="247" y="133" class="ll-blue">30° E</text>
+<path class="ll-divider" d="M307 10V164"/>
+<text x="325" y="24" class="ll-heading">Distance per 1° of longitude</text>
+<text x="325" y="60">North pole (90° N)</text>
+<circle cx="476" cy="55" r="2.7" fill="var(--orange)"/><text x="607" y="60" class="ll-orange">0 km</text>
+<text x="325" y="100">Near Paris (49° N)</text>
+<path class="ll-distance" d="M476 95H552.29"/><text x="607" y="100" class="ll-orange">≈ 73 km</text>
+<text x="325" y="140">Equator (0°)</text>
+<path class="ll-distance" d="M476 135H592"/><text x="607" y="140" class="ll-orange">≈ 111 km</text>
+</svg>
