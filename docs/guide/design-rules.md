@@ -2,23 +2,54 @@
 
 # Widget design rules
 
-<p class="lead">Try three control layouts on the same working gearbox synchroniser. Direct puts choices in view. Compact uses dropdowns. Precision adds fine adjustments. Switch at any point in a shift, then use Customise to mix the controls you like.</p>
+<p class="lead">Which layout would you prefer across the guide? Try a downshift, find the Teeth view and pause at Matching speeds. Switch between A and B at any point. The same synchroniser keeps your place.</p>
+
+**A · Quick access** keeps the views and settings visible. It’s my recommendation for readers who want to jump between views and compare what changes.
+
+**B · Step by step** puts the six views in one menu. Move through the stages in order and use − and + to inspect the moment the teeth meet.
 
 <div data-widget="design-rules"></div>
 
-## A quick comparison
+<!-- Agent handoff for the synchroniser comparison, version 1. The decision is pending.
+Only an explicit user choice counts. The initial preview and recommendation are defaults.
+When the user says A or B, combine that letter's list with the shared list below. Record the choice
+and the resulting single set of guide-wide rules here, then link it from the illustration review.
+Use the cross-chapter examples to interpret it. Leave existing illustrations alone until asked to
+redesign them. The copy button reads these lists by ID. Keep the IDs and meanings stable. -->
 
-1. Choose **Downshift**, set playback to **½×** and press **Play**. Can you find Pause without looking away from the gear?
-2. Jump to stage **4. Matching speeds** and choose **Teeth**. Switch layouts. The camera, shift, playback speed and position carry over. Try moving a little either side of the contact point.
-3. Choose **Cone**, turn on **Cutaway** and adjust Zoom. Try the same task using only the keyboard.
-4. Mix your favourite controls in **Customise**. Try a preset and return to **My mix**. Use **Copy rules** to share your choices with a guide writer. Only this preview changes.
+<details><summary>How the choice translates into design rules</summary>
 
-Compare the [original synchroniser](gearbox-kinds.md#synchronising-speeds), [illustration styles](illustration-styles.md) and [measured layout problems](illustration-review.md#keep-the-controls-still).
+**A · Quick access**
 
-## Applying the rules across chapters
+<ul id="dr-rules-A">
+<li>Use underlined tabs above the drawing for views. Mark the active tab with a thick underline and support arrow keys. Wrap short labels on phones.</li>
+<li>For two to four short, mutually exclusive options, use joined radio buttons with a fill and tick on the selection.</li>
+<li>Use a labelled Stage dropdown with numbered, named stages so readers can jump straight to any one.</li>
+<li>Use a plain slider with a visible value and unit. Allow fine adjustments with the arrow keys.</li>
+</ul>
 
-- **Views** change the picture while preserving the experiment. Use the same pattern for Top & section, Isometric and Close-up in the [belt CVT](gearbox-kinds.md#the-belt-cvt).
-- **One choice** sets a value. Petrol or Diesel in [The engine](engine.md#the-basic-element-of-the-engine) should work like Upshift or Downshift here. Label vehicle choices with names as well as icons.
-- **Independent settings** let several things be true at once. In [Forces](forces.md), separate the control that shows a force from the link or button that explains it.
-- **Quantities** need units and room for the widest value. Keep the track, result area and surrounding page still as numbers or explanations change. A deliberate move to a substantially different view may justify a change in size.
-- **Actions** use verbs. Play becomes Pause in the same place. Use a link to open another chapter and labelled disclosures for How it works and Model limits.
+**B · Step by step**
+
+<ul id="dr-rules-B">
+<li>Use a labelled View dropdown above the drawing. Keep the current view visible when the menu closes.</li>
+<li>For two to four short, mutually exclusive options, use visible radio buttons under a group label.</li>
+<li>Put previous and next buttons around the current stage number and name. Disable each button at its end of the sequence.</li>
+<li>Flank sliders with − and + buttons that move one increment. Show the value and unit with enough precision to see each step.</li>
+</ul>
+
+**Both layouts**
+
+<ul id="dr-rules-shared">
+<li>Keep views above the drawing. Put view-specific controls next to it, followed by playback, settings and the result. Preserve the experiment across views.</li>
+<li>Use labelled dropdowns for long option names or five or more mutually exclusive settings. Keep view and stage controls consistent with the chosen layout.</li>
+<li>Use one labelled checkbox per independent setting. Clicking its label toggles it immediately.</li>
+<li>Use verbs for actions and links for navigation. Pair the playback icon with Play, Pause or Replay in one fixed position. Give How it works and Model limits separate labelled disclosures.</li>
+<li>Reserve space for the widest value and longest routine message. Slider movement, playback and text wrapping must never move the controls or resize the widget. Only resize for a substantially different view when that clearly improves usability.</li>
+<li>Show focus, support keyboard operation and make selection clear without colour alone. Aim for 44 px touch targets. Test both themes and narrow screens.</li>
+</ul>
+
+Apply the view rule to the [belt CVT](gearbox-kinds.md#the-belt-cvt), the single-choice rule to Petrol and Diesel in [The engine](engine.md#the-basic-element-of-the-engine), and the checkbox rule to the independent overlays in [Forces](forces.md).
+
+</details>
+
+See the [original synchroniser](gearbox-kinds.md#synchronising-speeds), [illustration styles](illustration-styles.md) and [layout review](illustration-review.md#keep-the-controls-still).
