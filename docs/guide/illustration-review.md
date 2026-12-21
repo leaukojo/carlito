@@ -1,0 +1,611 @@
+[AI-GENERATED CONTENT AWAITING HUMAN REVIEW]
+
+# Illustration review
+
+<p class="lead">This page explains where readers lose track of a part, a value or a control, and what to change first. The inventory below pairs each chapter with its figures and a redesign suggestion.</p>
+
+Start with [Forces](forces.md), [Weight transfer](weight-transfer.md) and [valve timing](engine.md#the-timing-drive). They expose two problems that affect the whole guide. Explanations push controls away from the reader, and long labels can squeeze a slider until it looks like a dot. Fix the shared layout before redrawing individual vehicles.
+
+## Keep the controls still
+
+**Moving a slider should change the demonstration without moving the slider, resizing the widget or pushing the next paragraph down.** Readers need to be able to go back and forth across a threshold and compare the two sides.
+
+These are CSS pixels measured in Chromium at a 390 px viewport, starting from each widget's default settings.
+
+- **[Forces](forces.md)** — In the default car at 60 km/h, press the right arrow four times on Steering to go from straight to 20% right. The explanation above the controls grows. The widget goes from 1,552 to 1,698 px high. Steering drops **146 px** and its track shrinks from 116 to 103 px. The control also moves at desktop width.
+- **[Ackermann](steering.md#two-wheels-two-circles-ackermann-steering)** — In the sedan with full Ackermann, steer from 0° to 2°. The turn centre leaves the drawing and a longer explanation appears. The panel grows from 499 to 573 px. At 30° it is 548 px high.
+- **[Grip](slip.md#the-grip-curve)** — On dry asphalt, move Slip from 0 to 1. The control stays put. The panel grows from 437 to 485 px as the result wraps.
+- **[Fuel](fuel.md#speed-and-fuel-consumption)** — Change Wind from still air to a 50 km/h headwind. Height stays constant, but the longer value shortens the track from 215 to 143 px. The other rows share that column.
+- **[ABS](driver-aids.md#how-abs-works)** — Switch from Hold to Reduce. The same circuit gains a line of explanation. Height changes from 345 to 369 px.
+
+**How to fix it**
+
+1. In `guide.css`, give each narrow `.w-controls` row a label and a right-aligned value, then a full-width control underneath. The [torque curve](engine.md#the-torque-curve) already does this. Use tabular digits and reserve room for the longest signed value and unit. Keep the same track endpoints throughout the range.
+2. Give the drawing a stable frame. Put a short result in a predictable place and longer reasoning below the controls. In Forces, keep the net force and direction visible and put the multi-line explanation of grip in an expandable section. Keep the arrow explanation separate from the live result.
+3. Size the result for the longest common message at each width. For a few known states, stack the alternatives in one grid cell with inactive copies hidden from readers and assistive technology. For calculated results, use short labelled fields and reserve lines in the readout. Allow text to grow at larger font sizes. Avoid clipping, scrolling inside a sentence or leaving a large empty box for a rare explanation.
+4. Allow a deliberate view change to resize the frame when it buys a clearer explanation. In the [belt CVT](gearbox-kinds.md#the-belt-cvt), changing from the complete pulleys to a close-up of belt contact earns the space. Keep the view buttons anchored and retain the ratio. Moving **Ratio** within either view should leave the frame alone.
+
+Also check the fan and oil stages (up to 52 px change), diaphragm spring, bicycle gears, belt ratio, hydrostatic pedal, drawbar angle, implement mass and odometer wheelspin. The Forces brake control moved 122 px over its range. The 3D clock control in [Position](position.md#from-three-spheres-to-four) also moved 27 px at desktop width. Small changes add up when several widgets share a chapter.
+
+## Make the drawings legible
+
+- **Restore usable controls.** At 390 px the four rollover ranges and the valve timing adjustment measure just 4 px wide. The weight transfer selector and ranges measure 12 px. The selector hides the manoeuvre and the equation needs horizontal scrolling. Stack the controls and break the equation into rule, substitution and result. At 320 px the swinging axle has the same problem.
+- **Spend space on the mechanism.** The rollover car is about 60 px wide inside a 358 px panel. Keep a fixed scale that fits the tilted truck, move the force key to a compact row and enlarge the axle and load arrows. In weight transfer, trim the space above the roof. Check the tallest vehicle and the largest arrows before cropping.
+- **Check type at its displayed size.** At phone width the engine compartment's “Engine” is set at about 5 CSS px and the planetary output labels start around 6 px. The dual-clutch shafts get only half the column even here. Give them the full mobile width. Split dense multi-panel drawings, or place numbered keys in HTML. Aim for at least 12 px for essential labels and 14–16 px for instructions. Offer an enlarged view with the same labels.
+- **Fix theme contrast.** In [Parking](holding.md#parking), the white wheels and P nearly disappear against the pale car in dark mode. The SVG uses an undefined `--fig-paper` with a pale fallback. Use a theme surface for the body and contrasting ink for the pawl. In [powershift](gearbox-kinds.md#partial-and-full-powershift), select gear 5. The active step and range have dark text on dark blue in light mode and white on pale blue in dark mode. Match the legible selected gear button below.
+- **Keep one experiment in view.** On a 390 × 844 screen the hydrostatic widget is about 1,475 px tall. The reader has to leave the pedal to see the shaft-end response. Keep a compact pump-to-motor view beside the result and let the reader choose a detail view. In Forces show one large view at a time on phones, with an option to compare both. Keep the force list as a keyboard and touch alternative to the tiny arrows.
+
+## Carry meaning across chapters
+
+**[Towing paths](towing.md#cornering-and-off-tracking) and the widget immediately below**
+
+The drawing uses orange for the truck front axle and blue for the trailer rear axle. The widget reverses them. Use the same colours and line patterns, label both curves directly and mark the distance between them.
+
+**[Slip](slip.md#the-grip-curve), [Brakes](brakes.md#the-tyre-grip-limit) and [ABS](driver-aids.md#abs)**
+
+The signed slip ratio has lock at −1. The grip plot uses positive magnitudes and ABS uses percentages. Put “braking slip magnitude” on the braking plot and mark the same landmarks, 0, 0.12 (12%) and 1 (100%, locked). Explain the sign change where the plots meet.
+
+**[Understeer](understeer.md) and [corrective braking](driver-aids.md#corrective-braking)**
+
+Keep the same bend, viewing direction, panel order and dashed intended path. Show the sliding axle and label the braked wheel separately. Red marks locked wheels in one illustration and a corrective action in another. Give lock and intervention distinct symbols.
+
+**[Engine](engine.md), [gear speeds](gearbox.md#speed-and-torque-by-gear) and [brake heat](brakes.md#what-fade-changes)**
+
+Similar vehicle icons select different examples. Print the current vehicle and variant beside the picker, including whether the truck has a trailer. Use one spelling for rpm, unit placement and thousands separators. Retain meaningful differences in the available vehicles.
+
+**[Cooling](cooling.md), [air supply](truck-air.md) and [hydraulics](implements.md#the-hydraulic-remote)**
+
+Colour means temperature, flow or pressure depending on the circuit. Give each circuit a short local key. Put arrows on moving fluid and use a separate convention for a control signal or inactive path. The solid and dashed lines in the two brake actuation paths are a useful model.
+
+### A common interaction pattern
+
+- Start with the question the illustration answers. Use the same order for scenario or view, drawing, labelled controls and result. Keep a single primary action easy to find. Put secondary settings behind a labelled button.
+- Use the existing `widget-kit.js` controls. Distinguish **How it works** from **Model limits** with visible labels in consistent positions. The torque plot's warning sits at the top, the grip plot's at the bottom and the coupling uses a question mark. A warning triangle alone gives little reason to open an explanation.
+- For a sequence, offer Play, Pause, Step and Restart in a stable row. Keep phase names visible. Let readers pause the looping clutch drawings and inspect a useful still with reduced motion enabled. Keep the synchroniser's jump-to-stage choice and the differential's single-step control.
+- Keep the guide's existing theme colours, line weights and type hierarchy across views of the same part. Use a flat section for flow, a cutaway for contact and a photograph for recognition. Preserve the part's colour and name across all three. Mark changes of viewpoint explicitly.
+- Use the photograph's width for its caption. A lone portrait often sits against the left edge with most of the row empty. Pair detail and context as in the tractor gearbox. Preserve credits and licence links, with the observation first. Use a consistent credit treatment across the gallery and the truck air reservoir.
+
+## Inventory and chapter notes
+
+The audit covers the 31 pages without a review warning in the sidebar manifest at `2311813`. It excludes 17 marked pages from design review. For cleanup, references on those pages and in their widgets still count. The unpublished guide drafts are outside this inventory.
+
+The review includes expandable sections. It covers **215 figure groups and widgets** rendered in Chromium at 1440 × 900 in light mode and 390 × 844 in dark mode. The 153 figures use **100 SVG, 42 JPEG and 7 PNG files** across the guide, plus inline artwork. Another **62 placements use 52 widget scripts**. A composite counts once, a reused image counts once per placement, and the file totals count distinct files. These are snapshots of the starting views. Slider checks sampled 21 positions per visible range at 320, 390 and 1440 px, with other settings at their defaults. Additional keyboard and button checks covered the examples above.
+
+Find each image under `img/` and each named widget in `widgets/` with a .js extension. Repeated stages are listed separately. The [introduction](index.md), [reading guide](reading-guide.md) and [signal reference](signals.md) need no figures for their current tasks. [Electrical supply](auxiliary.md) also has none and would benefit from one.
+
+## Engine and driveline
+
+### Overview
+
+[Open Overview](driveline.md)
+
+Use the labelled power path as the orientation map for the next four chapters. The dark perspective view gives way to flat sections with no locator. Repeat a small highlighted path at each change of scale. On phones some part buttons are only 16 px tall and the turn arrows rendered as empty squares in Chromium. Use SVG arrows and a selectable part list below the drawing.
+
+<details><summary>Inventory · 1 item</summary>
+
+- Widget `driveline`
+
+</details>
+
+### The engine
+
+[Open The engine](engine.md)
+
+The cycle explains one cylinder and then four, while the timing belt asks the reader to infer the same relationship from tooth counts. Carry a common crank-angle marker across cycle, cam and timing views. Label the two turns of the crank against one turn of the cam. Pair the turbo cutaway with its flow diagram where the compressor is first introduced.
+
+<details><summary>Inventory · 24 items</summary>
+
+- `img/engine-overview.svg`
+- Widget `engine-cycle`
+- `img/idle-screw.svg`
+- `img/mechanical-governor.svg`
+- `img/carburettor.svg`
+- Widget `torque-curve`
+- `img/turbocharger.svg`
+- `img/pedal-map.svg`
+- `img/governor-droop.svg`
+- Widget `camshaft`
+- `img/engine-gallery/cylinder-head-valves.jpg`
+- `img/engine-camshaft-arrangements.svg`
+- Widget `timing-drive`
+- Widget `variable-valve-timing`
+- `img/engine-accessory-drive.svg`
+- `img/engine-cutaway-systems.svg`
+- `img/engine-air-path.svg`
+- `img/engine-gallery/bmw-inline-six-block.jpg`
+- `img/engine-gallery/porsche-carburettor.jpg`
+- `img/engine-gallery/garrett-turbocharger.jpg`
+- `img/engine-gallery/gaz-21-engine.jpg`
+- `img/engine-gallery/subaru-flat-four.jpg`
+- `img/anatomy/tractor-engine.jpg`
+- `img/engine-gallery/man-v8-diesel.jpg`
+
+</details>
+
+### Clutch and torque converter
+
+[Open Clutch and torque converter](coupling.md)
+
+Keep the progression from fan to lock-up. The impeller is orange on the left until the lock-up view puts it on the right. Mark the changed viewpoint or keep the engine side fixed. The photo has seven numbered parts. The cutaway carries over 2, 3 and 4. Keep those useful matches and mark the pressure plate inside assembly 1 so readers can find it behind the cover.
+
+<details><summary>Inventory · 15 items</summary>
+
+- `img/coupling-overview.svg`
+- `img/friction-clutch.svg`
+- `img/clutch-kit-pressure-plate-disc.jpg` with inline numbered overlay
+- Widget `diaphragm-spring`
+- Widget `coupling-fans` (air)
+- Widget `coupling-fans` (oil)
+- Widget `coupling-fans` (housing)
+- `img/fluid-coupling-wheels.svg`
+- Widget `coupling-fans` (shaped wheels)
+- `img/stator.svg`
+- Widget `coupling-fans` (stator)
+- `img/stator-freewheel.svg`
+- Widget `coupling-fans` (lock-up)
+- `img/dual-clutch-paths.svg`
+- `img/converter.svg`
+
+</details>
+
+### Other couplings
+
+[Open Other couplings](other-couplings.md)
+
+The centrifugal clutch lets readers compare both speeds at once. Give the two looping designs equivalent labelled end states so readers can inspect plate contact and grain alignment without waiting through a cycle.
+
+<details><summary>Inventory · 3 items</summary>
+
+- `img/wet-multiplate-clutch.svg`
+- `img/centrifugal-clutch.svg`
+- `img/magnetic-powder-clutch.svg`
+
+</details>
+
+### Gearbox and shifting
+
+[Open Gearbox and shifting](gearbox.md)
+
+The tiny gears and distant lever in the obstacle demo make the load hard to follow. Enlarge the point of contact, mark the output and show which side stalls. Link the selected gear and road speed to the shift graph with the same marker and example.
+
+<details><summary>Inventory · 7 items</summary>
+
+- `img/gearbox-overview.svg`
+- `img/tractor-cutaway.jpg` shown as a crop and a full view
+- Widget `gear-pair`
+- Widget `bicycle-gears`
+- `img/transfer-case.svg`
+- Widget `gear-speed`
+- Widget `rev-match`
+
+</details>
+
+### Kinds of gearbox
+
+[Open Kinds of gearbox](gearbox-kinds.md)
+
+The collar, lever and synchroniser use a slider, gear buttons and playback for related steps. Keep a common selected-gear label and highlight the same collar. Caption the two end views “Blocked” and “Aligned” on screen. Mark the white and black teeth with leaders. Split the three planetary output rows into selectable states at phone width.
+
+<details><summary>Inventory · 32 items</summary>
+
+- `img/gearbox-pairs.png`
+- `img/dog-clutch-free.png` with inline callouts
+- `img/dog-clutch-locked.png` with inline callouts
+- Widget `manual-gearbox` (two pairs)
+- Widget `manual-gearbox` (six gears)
+- Widget `manual-gearbox` (reverse)
+- Widget `shift-linkage`
+- `img/reverse-lockout.svg`
+- Widget `synchroniser`
+- `img/synchroniser-exploded.png`
+- `img/synchroniser-section.png`
+- `img/synchro-sleeve.png` and `img/synchro-blocker.png` layered in the blocked and aligned views
+- `img/synchroniser-teeth.svg`
+- `img/double-clutch-downshift.svg` and `img/double-clutch-upshift.svg`
+- Inline SVG of the truck gear knob
+- `img/anatomy/truck-gearbox-amt.jpg`
+- `img/dual-clutch-shafts.svg`
+- `img/sequential-four-speed.svg`
+- `img/gearbox-sequential-aprilia.jpg`
+- Widget `planetary-drive` (automatic)
+- `img/planetary-output-clutches.svg`
+- `img/planetary-series.svg`
+- `img/parking-pawl.svg`
+- Widget `powershift-ranges`
+- Widget `belt-cvt`
+- `img/cvt-pulley.jpg`
+- `img/cvt-van-doorne.jpg`
+- `img/cvt-scooter.jpg`
+- `img/cvt-toyota-cutaway.jpg`
+- Widget `hydrostatic`
+- Widget `planetary-drive` (power split)
+- `img/gearbox-cutaway-manual.jpg`
+
+</details>
+
+### Differentials and four-wheel drive
+
+[Open Differentials and four-wheel drive](differentials.md)
+
+The rack and 3D gear views are a strong pair. Preserve left and right wheel order and a common speed strip when moving to the clutch and lock comparisons. Label the ice and dry bars in newtons so readers can compare the 2.5× example without estimating lengths.
+
+<details><summary>Inventory · 12 items</summary>
+
+- `img/differential-overview.svg`
+- Widget `final-drive`
+- Widget `diff-turn`
+- Widget `diff-racks`
+- Widget `diff-open`
+- `img/differential-cutaway.jpg`
+- Widget `diff-clutch`
+- Widget `diff-open` (Torsen)
+- Widget `diff-torsen`
+- Widget `diff-clutch` (lock)
+- `img/differential.svg`
+- Widget `diff-centre`
+
+</details>
+
+### Fuel
+
+[Open Fuel](fuel.md)
+
+The first two drawings explain the tank. A long middle section on combustion has no visual counterpart. Add side-by-side cylinder timelines showing spark, unwanted knock and intended diesel ignition. On the consumption plot, identify the gear changes behind the sawtooth and key the green minimum and orange current point directly.
+
+<details><summary>Inventory · 3 items</summary>
+
+- `img/fuel-tank-gauge.svg`
+- `img/fuel-tank-baffles.svg`
+- Widget `fuel-burn`
+
+</details>
+
+### Engine cooling
+
+[Open Engine cooling](cooling.md)
+
+The circuit, radiator and thermostat form a useful sequence. Highlight the component in a miniature circuit beside each close-up. Stack cold and warm sections on a phone. In the side view use the empty space over the roof for a numbered grille-to-radiator key.
+
+<details><summary>Inventory · 4 items</summary>
+
+- `img/cooling-circuit.svg`
+- `img/radiator-cutaway.svg`
+- `img/wax-thermostat.svg`
+- `img/engine-compartment-airflow.svg`
+
+</details>
+
+## Tyres and handling
+
+### Tyres and grip
+
+[Open Tyres and grip](tyres.md)
+
+The pressure footprint is a small plot with a tiny scale. Crop unused margins and explain the colours beside it. Pair it with the contact-patch callout. Keep the molecular inset large enough to read separately from the road texture.
+
+<details><summary>Inventory · 8 items</summary>
+
+- `img/tyre-parts.svg`
+- `img/tyre-footprint-pressure.jpg`
+- `img/tyre-grip-sources.svg`
+- `img/tyre-mu-limit.svg`
+- `img/tyre-racing-slicks.jpg`
+- `img/tyre-road-tread.jpg`
+- `img/tyre-winter-sipes.jpg`
+- `img/tyre-tractor-lugs.jpg`
+
+</details>
+
+### Slip and the grip curve
+
+[Open Slip and the grip curve](slip.md)
+
+Use the curve and the live marker together. Keep the peak and locked endpoint labelled as the reader changes ground. Show the eraser analogy as a patch stretching before it slides. The source also requests photos of a cornering tyre deforming and a flat spot after a skid.
+
+<details><summary>Inventory · 6 items</summary>
+
+- `img/slip-ratio.svg`
+- `img/slip-angle.svg`
+- `img/grip-curve.svg`
+- Widget `slip-grip`
+- `img/friction-ellipse.svg`
+- `img/load-sensitivity.svg`
+
+</details>
+
+### Ground and tyre types
+
+[Open Ground and tyre types](surfaces.md)
+
+The eight tread drawings and six photos use different orders. Match their order and cropping so a reader can find the real version of each pattern. The two pending photos are all-season and truck M+S drive. Add pattern or direct labels to the red and green bars.
+
+<details><summary>Inventory · 9 items</summary>
+
+- `img/tractor-tracks-mud.jpg`
+- `img/tyre-treads.svg`
+- `img/tyre-road-tread.jpg`
+- `img/tyre-winter-sipes.jpg`
+- `img/tyre-studded.jpg`
+- `img/tyre-mud-terrain.jpg`
+- `img/tyre-tractor-lugs.jpg`
+- `img/tyre-racing-slicks.jpg`
+- `img/surface-grip.svg`
+
+</details>
+
+### Steering and Ackermann
+
+[Open Steering and Ackermann](steering.md)
+
+At 2° both construction lines leave the panel before meeting. Show a small overview of the distant centre or an off-screen direction with radius. The source requests a real track rod and angled arms, and a long vehicle cutting inside a turn. Reuse the latter in Towing.
+
+<details><summary>Inventory · 7 items</summary>
+
+- `img/speed-squared.svg`
+- `img/bicycle-model.svg`
+- `img/speed-wider-circle.svg`
+- Widget `ackermann`
+- `img/ackermann-linkage.svg`
+- `img/compliance-steer.svg`
+- `img/steer-taper.svg`
+
+</details>
+
+### Suspension
+
+[Open Suspension](suspension.md)
+
+Carry the orange anti-roll bar from diagram to widget and mark it in the underside photo. Show a one-wheel bump beside a two-wheel bump at the same scale. The pending front-on tractor photo needs a clearly marked central pivot to match the swinging axle.
+
+<details><summary>Inventory · 7 items</summary>
+
+- `img/suspension.svg`
+- `img/suspension-spring-damper-cutaway.jpg`
+- `img/damper-valves.svg`
+- `img/suspension-sway-bar.jpg`
+- Widget `anti-roll-bar`
+- Widget `anti-dive`
+- Widget `swing-axle`
+
+</details>
+
+### Weight transfer and rollover
+
+[Open Weight transfer and rollover](weight-transfer.md)
+
+Keep the axle load changes visible next to the tyres. Pair the side and rear views with explicit direction labels and distinguish transferred load in newtons from share of total load in percent. Mark the pivot line on the coach photo to connect it to the tipping threshold.
+
+<details><summary>Inventory · 3 items</summary>
+
+- Widget `weight-transfer`
+- Widget `rollover`
+- `img/coach-tilt-table.jpg`
+
+</details>
+
+### Understeer and oversteer
+
+[Open Understeer and oversteer](understeer.md)
+
+The path drawing answers where the car goes. The widget switches to angle arithmetic. Add a small matching path trace with the requested turn dashed so a change in balance has a visible consequence. The wet-track photo also appears in Brakes. Point out the rear slide in both captions.
+
+<details><summary>Inventory · 3 items</summary>
+
+- `img/understeer.svg`
+- `img/car-oversteer-wet.jpg`
+- Widget `steer-balance`
+
+</details>
+
+### Air and rolling resistance
+
+[Open Air and rolling resistance](resistance.md)
+
+Label the intersection where drag overtakes rolling resistance. Reuse the chapter's 100 km/h example with a 20 km/h headwind and tailwind. Add a force arrow to the wing detail so the photograph explains downforce as well as identifying the car.
+
+<details><summary>Inventory · 2 items</summary>
+
+- `img/resistance.svg`
+- `img/racing-car-wings-side.jpg`
+
+</details>
+
+### Wind and conditions
+
+[Open Wind and conditions](conditions.md)
+
+The compass resolves “from” and “towards” clearly. Put the car on that same compass and add a crosswind case. Keep the direction wording in the Forces wind selector consistent with the forecast.
+
+<details><summary>Inventory · 2 items</summary>
+
+- `img/windsock-motorway.jpg`
+- `img/wind-from.svg`
+
+</details>
+
+## Brakes and control
+
+### Brakes
+
+[Open Brakes](brakes.md)
+
+The hardware comparison is clear. Connect the pedal to it with a master-cylinder inset and a matching callout on the caliper photo. The static fade plot uses a fraction and the live plot uses percent. Give them matching scales and keep the selected material identifiable. Connect the spring chamber's two states to the air supply.
+
+<details><summary>Inventory · 14 items</summary>
+
+- `img/brake-hardware.svg`
+- `img/brake-disc-caliper.jpg`
+- `img/drum-brake-shoes-backplate.jpg`
+- Widget `brake-energy-split`
+- `img/brake-axle-lock.svg`
+- `img/brake-two-ways.svg`
+- `img/brake-drum-in-hat.svg`
+- `img/car-oversteer-wet.jpg`
+- `img/brake-fade.svg`
+- Widget `brake-energy`
+- `img/air-brake-chamber.svg`
+- `img/oil-retarder.svg`
+- `img/exhaust-brake.svg`
+- `img/compression-release-brake.svg`
+
+</details>
+
+### ABS, traction and stability control
+
+[Open ABS, traction and stability control](driver-aids.md)
+
+The red hydraulic circuit becomes blue in the enlarged valve view. Mark which branch is enlarged and keep the pressure and return paths keyed. Let readers follow one Increase → Hold → Reduce cycle beside a slip trace. Add a short split-grip comparison showing what traction control does to a spinning drive wheel.
+
+<details><summary>Inventory · 8 items</summary>
+
+- `img/abs-grip-curve.svg`
+- `img/abs-steering.svg`
+- `img/abs-hydraulic-layout.svg`
+- Widget `abs-modulator`
+- `img/abs-split-grip.svg`
+- `img/esc.svg`
+- `img/truck-roll-stability.svg`
+- `img/esc-off.svg`
+
+</details>
+
+### Holding still
+
+[Open Holding still](holding.md)
+
+The slope bars make it easy to compare three forces. Keep the limiting bar labelled when grip drops. Give Auto hold a pedal-release timeline alongside hill-start assist. The standalone button only shows what to look for on the dashboard.
+
+<details><summary>Inventory · 3 items</summary>
+
+- Widget `holding-slope`
+- `img/auto-hold.svg`
+- `img/park-on-ice.svg`
+
+</details>
+
+## Trucks and Tractors
+
+### Towing
+
+[Open Towing](towing.md)
+
+Keep yaw, pitch and roll in the order established by the opening triptych. Label the camera direction in each fifth-wheel view. After matching the path colours, mark the inside kerb so the risk of cutting the corner is visible at a glance.
+
+<details><summary>Inventory · 8 items</summary>
+
+- `img/hitch-motion.svg`
+- `img/fifth-wheel-plate.jpg`
+- Widget `fifth-wheel`
+- `img/semi-coupling.svg`
+- `img/rig-corner-paths.svg`
+- Widget `off-tracking`
+- `img/jackknife.svg`
+- `img/trailer-brakes.svg`
+
+</details>
+
+### Implements and the PTO
+
+[Open Implements and the PTO](implements.md)
+
+The five-connection overview is a good index. Carry its names and callouts into the rear photographs. The drawbar and hitch both use “Requested angle”. Name the motion being requested and show which joint prevents it. Add matching front and rear load arrows to the draft sketch and load calculator.
+
+<details><summary>Inventory · 17 items</summary>
+
+- `img/five-connections.svg`
+- `img/anatomy/tractor-drawbar.jpg`
+- `img/drawbar-eye.svg`
+- Widget `drawbar`
+- `img/anatomy/tractor-hitch.jpg`
+- Widget `hitch-points`
+- `img/hitch-lift-chain.svg`
+- Widget `mower-joints`
+- Widget `implement-load`
+- `img/tractor-plough-hitch.jpg`
+- `img/draft-weight-transfer.svg`
+- `img/position-draft-control.svg`
+- `img/anatomy/tractor-pto.jpg`
+- `img/pto-shaft-guard-topper.jpg`
+- `img/pto-driveshaft.svg`
+- `img/hydraulic-remote.svg`
+- `img/anatomy/tractor-isobus.jpg`
+
+</details>
+
+### Compressed-air supply
+
+[Open Compressed-air supply](truck-air.md)
+
+The overview ends at “Pneumatic equipment”. Extend the outlet to the two service circuits and the spring brake, with a link to the trailer lines. Mark the closed non-return valve in the purge view so it is obvious why the reservoir stays full.
+
+<details><summary>Inventory · 3 items</summary>
+
+- `img/truck-air-overview.svg`
+- `img/anatomy/truck-air-tanks.jpg`
+- `img/truck-air-purge.svg`
+
+</details>
+
+## Instruments and auxiliary systems
+
+### Electrical supply and instruments
+
+[Open Electrical supply and instruments](auxiliary.md)
+
+This is the largest gap in coverage. Add a three-state diagram beside the voltage table. Show the battery feeding the starter, the alternator feeding loads and charging the battery, then the battery helping when demand is high. Label current direction and tie the charging lamp to loss of alternator output. Keep real cranking voltage separate from Carlito's simplified model.
+
+### Climate control
+
+[Open Climate control](climate-control.md)
+
+Demisting shows the order of the cabin components but leaves the refrigerant circuit unexplained. Add a loop with compressor, condenser, expansion valve and evaporator. Align the evaporator with the existing drawing and mark where heat leaves the car.
+
+<details><summary>Inventory · 1 item</summary>
+
+- `img/demisting-airflow.svg`
+
+</details>
+
+### Position, heading and distance
+
+[Open Position, heading and distance](position.md)
+
+Pair the 2D and 3D examples at the same satellite count and clock error. Keep Rotate and Tilt as alternatives to dragging. On phones the map ticks are tiny and coordinate values break mid-number. Put each value below its label and fold away secondary coordinate systems. Add the chapter's reversing example with the nose pointing north and travel pointing south.
+
+<details><summary>Inventory · 12 items</summary>
+
+- Widget `trilateration`
+- Widget `trilateration-3d`
+- Widget `gps-clock`
+- Widget `gps-clock-3d`
+- `img/latitude-longitude.svg`
+- Widget `latlon-globe`
+- `img/geodetic-latitude.svg`
+- `img/satellite-geometry.svg`
+- `img/ground-speed-radar.svg`
+- Widget `odometer`
+- `img/imu-sensors.svg`
+- `img/navigation-sensor-fusion.svg`
+
+</details>
+
+## Reference
+
+### Forces on a vehicle
+
+[Open Forces on a vehicle](forces.md)
+
+Keep the named force list. Very short resistance arrows are hard to pick. Show the selected force in both views and label the scale prominently on each. The default top and side keys represent 500 N and 5 kN respectively. A reader comparing lengths needs to see that tenfold difference before drawing a conclusion.
+
+<details><summary>Inventory · 1 item</summary>
+
+- Widget `forces`
+
+</details>
+
+## Checks for a redesign
+
+1. Open the chapter through the guide, including any illustrations behind disclosure buttons. Compare light and dark at 1440, 390 and 320 px, then enlarge text. Check the printed units, leaders, focus rings and selected states.
+2. At a fixed width, sweep each slider both ways with a pointer and arrow keys. Include zero, thresholds, extremes and the longest values. Compare the widget height, the control's position and width, and the next paragraph's position. Aim for no change beyond one pixel of rounding while the view stays the same.
+3. Try switching views, stopping the motion, returning to the starting condition and reading the result without colour. Confirm the reader can still tell which part moved, what caused it and what changed.
+4. Check related figures together. Follow one axle, shaft or flow from overview to detail to worked example. Correct any unexplained reversal of direction, colour, units or part names.

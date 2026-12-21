@@ -50,6 +50,7 @@
     { "file": "electric-and-hybrid.md", "title": "Electric and hybrid vehicles", "group": "In Progress" },
     { "file": "template.md", "title": "The page template", "group": "For guide writers" },
     { "file": "inventory.md", "title": "Inventory of systems", "group": "For guide writers" },
-    { "file": "open_questions.md", "title": "Open questions and ideas", "group": "For guide writers" }
+    { "file": "open_questions.md", "title": "Open questions and ideas", "group": "For guide writers" },
+    { "file": "illustration-review.md", "title": "Illustration review", "group": "For guide writers" }
   ]
 }
