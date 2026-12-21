@@ -3,7 +3,7 @@
 	"chunk_size": 64.0,
 	"input_hash": "aa9b5a7f67522d68c90b3fce88071e698e13df6978e39eb6fb2964aabb8f075a",
 	"level": "res://src/levels/island/level_1/level_1.tscn",
-	"output_hash": "ccbb127af5980d577ced98e7a328ca7a55bb088dfa7d1e640486e0db2a1f5a69",
+	"output_hash": "1d578c951fd2df29d1af55de6ca64b42a4c8b2d00ca2280bf0d658267267d256",
 	"stats": {
 		"bodies": 34,
 		"chunks": 41,
