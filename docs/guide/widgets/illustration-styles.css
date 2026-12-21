@@ -90,3 +90,30 @@ figure [data-study] { margin-bottom: 0; }
   [data-study="disc"] .is-plate { display: grid; grid-template-columns: 1fr 1fr; }
   [data-study="disc"] .is-art { grid-column: 1 / -1; }
 }
+
+/* Use the guide theme for controls and keep the artwork on its own paper. */
+.is-reference .is-plate {
+  display: block;
+  border-radius: .5rem;
+  background: var(--surface);
+}
+.is-reference .is-control {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) 3rem;
+  gap: .5rem;
+  color: var(--ink);
+  padding: .1rem .75rem;
+  border-color: var(--rule);
+}
+.is-reference .is-control input {
+  width: 100%;
+  grid-area: 1 / 2;
+  height: 2.75rem;
+  accent-color: var(--accent);
+  outline-color: var(--accent);
+  outline-offset: -2px;
+}
+.is-reference .is-caption button { min-height: 2.75rem; }
+@container (max-width: 26rem) {
+  .is-reference .is-control { grid-template-columns: 6rem minmax(0, 1fr) 2.6rem; padding-inline: .5rem; gap: .25rem; }
+}

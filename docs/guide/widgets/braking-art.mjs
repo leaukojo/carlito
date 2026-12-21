@@ -3,10 +3,10 @@
 // Colours, in order: paper, ink, face, edge, accent. Weights at 640 units wide.
 export const styles = [
   {
-    id: 'line', name: 'Fine line', colours: 'fcfcf9 193337 f4f7f4 c5d5d1 e34a23', weight: 2,
+    id: 'line', name: 'Fine Line', colours: 'fcfcf9 193337 f4f7f4 c5d5d1 e34a23', weight: 2.4,
     idea: 'Quiet contours, one vermilion gesture.',
     rule: 'Round the ends of thin lines. Leave broad faces almost bare and put a pale wash on the narrow returns. Mark centres with a fine ring. On a model, draw only the silhouette and changes of plane.',
-    cost: 'A strong default for crowded diagrams. Check the thinnest edges when two views share a phone screen.'
+    cost: 'The guide standard. Keep outer edges stronger than interior lines and check contact gaps on a phone.'
   },
   {
     id: 'signal', name: 'Signal', colours: 'f6f3e9 18191b 202124 a6a79f e63814', weight: 0,

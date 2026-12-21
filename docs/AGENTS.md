@@ -1,2 +1,2 @@
-For docs/guide-rework share https://leaukojo.github.io/carlito/guide-preview/live/#illustration-review (change slug, keep /live/ to avoid snapshot).
-Widget rules → guide/design-rules.md.
+For docs/guide-rework use https://leaukojo.github.io/carlito/guide-preview/live/#illustration-review (keep /live/, change slug).
+Fine Line migration → guide/illustration-review.md.

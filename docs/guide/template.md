@@ -35,6 +35,8 @@
 
 ## Illustrations and widgets
 
+Use [Fine Line](illustration-styles.md) for drawings and [Quick access](design-rules.md) for controls. For existing illustrations, follow the [migration queue](illustration-review.md#fine-line-migration).
+
 - SVGs: unique CSS class and marker/gradient ID prefixes; shared `--fig-*` colours with standalone light/dark fallbacks.
 - Widgets: `widgets/name.js`, register `window.GuideWidgets[name]`; reuse `widget-kit.js`, `w-controls` and `w-readout`.
 - Plain JavaScript and SVG; labelled controls, keyboard access and appropriate `aria-live="polite"` readouts.

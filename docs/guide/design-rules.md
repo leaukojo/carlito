@@ -2,7 +2,7 @@
 
 # Widget design rules
 
-<p class="lead"><strong>Quick access (A)</strong> is the chosen layout for guide illustrations. Keep the controls compact, visible and in the same place as the drawing changes.</p>
+<p class="lead"><strong>Quick access (A)</strong> is the control layout for <a href="illustration-styles.md">Fine Line illustrations</a>. Keep the controls compact, visible and in the same place as the drawing changes.</p>
 
 The synchroniser shows one gear change. Compare **Blocked** and **Matching speeds** in the **Teeth** view. In **Cone**, the progress and zoom sliders share the same track width.
 

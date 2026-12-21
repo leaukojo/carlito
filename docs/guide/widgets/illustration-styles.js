@@ -1,6 +1,6 @@
 // A comparison page and a single shared sample chapter, both loaded on demand.
 // #braking-study/<style> opens a particular edition. Keep the reader, live
-// widgets and the vehicle models independent of these temporary proposals.
+// widgets and the vehicle models independent of the archived comparisons.
 (function () {
   'use strict';
   const sheet = document.createElement('link');
@@ -57,8 +57,8 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
-  function sample(root, { styles, views, drawing, locator, force }) {
-    const article = root.closest('article');
+  // Use the same drawing, controls and SVG export in the reference and the study.
+  function mountPanels(panels, current, { views, drawing, locator, force }) {
     const values = { ...defaults };
     const captions = {
       car: 'The longer arrow shows the larger load on the front axle.',
@@ -68,20 +68,6 @@
       curve: 'Read braking slip along the bottom and force as a share of its peak up the side.',
       turn: 'The dashed line follows the intended bend. With the front wheels locked, the car runs straight on.'
     };
-    root.className = 'is-bar';
-    root.innerHTML = `<a href="#illustration-styles">All ten</a>
-      <button type="button" aria-label="Previous style">‹</button>
-      <select aria-label="Illustration style">${styles.map(s =>
-        `<option value="${s.id}">${s.number} · ${s.name}</option>`).join('')}</select>
-      <button type="button" aria-label="Next style">›</button>`;
-    const rules = document.createElement('details');
-    rules.className = 'is-rules';
-    root.after(rules);
-    const select = root.querySelector('select');
-    const [prev, next] = root.querySelectorAll('button');
-    const panels = Array.from(article.querySelectorAll('[data-study]'));
-    const current = () => styles[select.selectedIndex];
-
     function draw(panel) {
       const key = panel.dataset.study, s = current();
       const canvas = panel.querySelector('.is-art');
@@ -128,6 +114,36 @@
       }));
     }
 
+    return () => panels.forEach(draw);
+  }
+
+  function reference(root, art) {
+    const style = art.styles.find(s => s.id === 'line');
+    root.className = 'is-reference';
+    root.innerHTML = '<div data-study="disc"></div>';
+    const render = mountPanels([root.firstElementChild], () => style, art);
+    render();
+  }
+
+  function sample(root, art) {
+    const { styles } = art;
+    const article = root.closest('article');
+    root.className = 'is-bar';
+    root.innerHTML = `<a href="#illustration-styles">Styles</a>
+      <button type="button" aria-label="Previous style">‹</button>
+      <select aria-label="Illustration style">${styles.map(s =>
+        `<option value="${s.id}">${s.number} · ${s.name}</option>`).join('')}</select>
+      <button type="button" aria-label="Next style">›</button>`;
+    const rules = document.createElement('details');
+    rules.className = 'is-rules';
+    root.after(rules);
+    const select = root.querySelector('select');
+    const [prev, next] = root.querySelectorAll('button');
+    const panels = Array.from(article.querySelectorAll('[data-study]'));
+    const current = () => styles[select.selectedIndex];
+
+    const render = mountPanels(panels, current, art);
+
     // The guide scrolls to the top on a new, unknown anchor. A toolbar change
     // should keep the drawing under inspection and its controls in place.
     let restoreY;
@@ -156,7 +172,7 @@
         <p>${s.rule}</p><p>${s.cost}</p>
         <small>${s.weight ? `${s.weight} unit outline at 640 units wide` : 'Solid shapes without outlines'} · paper, ink, face, side, accent</small>
         <div>${[s.bg,s.ink,s.face,s.edge,s.hot].map(c => `<code>${c}</code>`).join(' ')}</div>`;
-      panels.forEach(draw);
+      render();
       if (restoreY !== undefined) {
         window.scrollTo(0, restoreY);
         restoreY = undefined;
@@ -169,7 +185,10 @@
   window.GuideWidgets = window.GuideWidgets || {};
   window.GuideWidgets['illustration-styles'] = root => {
     art.then(module => {
-      if (root.isConnected) (root.hasAttribute('data-gallery') ? gallery : sample)(root, module);
+      if (!root.isConnected) return;
+      if (root.hasAttribute('data-reference')) reference(root, module);
+      else if (root.hasAttribute('data-gallery')) gallery(root, module);
+      else sample(root, module);
     }).catch(error => {
       root.textContent = 'The illustration samples could not load. ' + error.message;
     });

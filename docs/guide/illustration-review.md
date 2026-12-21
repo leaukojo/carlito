@@ -4,7 +4,33 @@
 
 <p class="lead">This page explains where readers lose track of a part, a value or a control, and what to change first. The inventory below pairs each chapter with its figures and a redesign suggestion.</p>
 
-Start with [Forces](forces.md), [Weight transfer](weight-transfer.md) and [valve timing](engine.md#the-timing-drive). They expose two problems that affect the whole guide. Explanations push controls away from the reader, and long labels can squeeze a slider until it looks like a dot. Fix the shared layout before redrawing individual vehicles.
+## Fine Line migration
+
+**Next up — [Weight transfer](weight-transfer.md), starting with the `weight-transfer` widget.** The migration is ready to start. The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) are the two parts of the agreed standard.
+
+Render the existing example first. In braking, acceleration and cornering, keep the vehicle facing the same way within each view and preserve the force scale. Keep the load arrows readable at phone size, align the sliders and reserve the space needed by the longest result. Check the worked example against the original values.
+
+### Work remaining
+
+Each row describes a group of related illustrations. Take only as much as you can finish and test. A single complex widget is a useful batch. Start with the first unfinished item and make the changes in the chapter itself.
+
+| Area | Remaining work |
+| --- | --- |
+| Vehicle loads | [Weight transfer](weight-transfer.md), rollover and the coach photo, then [Forces](forces.md). Check the two force scales. |
+| Engine and driveline | [Valve timing](engine.md#the-timing-drive) first, then the [engine and driveline inventory](#engine-and-driveline), including cutaways, torque plots and working gearboxes. |
+| Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
+| Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
+| Trucks and tractors | [Trucks](truck.md), [tractors](tractor.md), [towing, implements and air supply](#trucks-and-tractors). Check shared vehicle views in every chapter that uses them. |
+| Instruments and auxiliary systems | [Climate control, position and distance](#instruments-and-auxiliary-systems). Include the 3D views. |
+| Basics and other pages | [Driving](driving-basics.md), [mechanics](mechanical-basics.md), [electronics](electronics-basics.md), [cars](car.md) and [controls](controls.md). Check shared cockpit and anatomy views. |
+| Final pass | Reconcile the current page manifest with completed work. Include new or previously unreviewed pages and the [writer’s synchroniser](design-rules.md). Keep the alternative style studies available as comparisons. |
+
+### Passing work on
+
+- Cover every guide illustration, including inline drawings, external images, hidden examples and live widgets. Preserve review warnings. Keep source photos and their credits intact and apply the style to frames and overlays.
+- Use the inventory below for specific problems. It records an earlier audit and omits some pages. Check the current chapter and every use of a shared asset before marking it complete.
+- Render the changes and run the [redesign checks](#checks-for-a-redesign). Verify the mechanics, labels and units against the original. Run the documentation checker.
+- Update this table and **Next up** in the same commit as each batch. Record the finished page and figure or widget, checks performed, any blockers and the exact item to resume with. Leave untested items in the queue for the next agent.
 
 ## Keep the controls still
 
