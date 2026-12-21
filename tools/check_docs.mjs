@@ -107,11 +107,15 @@ function checkSpan(span, where, fromDir) {
 }
 
 function scanText(text, where, fromDir) {
-  for (const m of text.matchAll(/`([^`\n]+)`/g)) checkSpan(m[1], where, fromDir);
-  for (const m of text.matchAll(/\]\(([^)#\s]+)(#[^)]*)?\)/g)) {
+  // Check code spans as references, but don't interpret example markup inside them as live links.
+  const prose = text.replace(/`([^`\n]+)`/g, (_, span) => {
+    checkSpan(span, where, fromDir);
+    return ' ';
+  });
+  for (const m of prose.matchAll(/\]\(([^)#\s]+)(#[^)]*)?\)/g)) {
     if (!/^https?:/.test(m[1]) && !pathExists(m[1], fromDir)) report(where, 'missing link', m[1]);
   }
-  for (const m of text.replace(/`[^`\n]+`|\]\([^)]*\)/g, '').matchAll(/docs\/plans\/[\w.-]+\.md/g)) {
+  for (const m of prose.replace(/\]\([^)]*\)/g, '').matchAll(/docs\/plans\/[\w.-]+\.md/g)) {
     if (!fileSet.has(m[0])) report(where, 'dangling plan', m[0]);
   }
 }
