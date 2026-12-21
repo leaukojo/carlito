@@ -1,0 +1,92 @@
+/* Only the two study routes load this sheet. */
+[data-widget="illustration-styles"], [data-study], .is-rules {
+  font: 0.92rem/1.45 var(--font-ui);
+}
+.is-bar {
+  position: sticky;
+  top: var(--top-h);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .55rem 0;
+  background: var(--bg);
+  border-block: 1px solid var(--rule);
+}
+.is-bar span { margin-left: auto; color: var(--muted); }
+.is-bar a { margin-right: auto; }
+.is-bar select, .is-bar button, .is-control button {
+  min-width: 0;
+  padding: .3rem .7rem;
+  min-height: 2.75rem;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+.is-bar button { font: 1.6rem/1 var(--font-ui); min-width: 2.75rem; }
+.is-bar :is(button,select):hover { border-color: var(--accent); }
+.is-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.9rem 1.25rem;
+  margin: 1.25rem 0;
+}
+.is-card { color: var(--ink); text-decoration: none; }
+.is-card > :first-child, .is-plate { box-shadow: 0 0 0 1px var(--rule); }
+.is-card > div:not(.is-photo) { display: flex; align-items: center; justify-content: space-between; margin: .65rem 0 .15rem; }
+.is-card strong { letter-spacing: -.025em; font-size: 1.06rem; }
+.is-card strong span { margin-right: .45rem; font: .8rem ui-monospace,monospace; color: var(--muted); }
+.is-card small { font-size: .86rem; color: var(--muted); }
+.is-card:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.is-card:hover > :first-child { box-shadow: 0 0 0 2px var(--accent); }
+.is-card svg, .is-art svg { display: block; width: 100%; height: auto; }
+.is-inks { display: inline-flex; gap: 3px; vertical-align: middle; }
+.is-inks i { display: block; width: 14px; height: 14px; border: 1px solid #80808040; border-radius: 50%; }
+.is-rules .is-inks { margin-left: .6rem; }
+.page .is-rules { border: 0; padding: 0; margin: .65rem 0 1.8rem; }
+.is-rules small { display: block; margin-bottom: .4rem; }
+.is-rules code { display: inline-block; margin-bottom: .2rem; }
+.page-braking-study :is(h1,h2,h3), .is-card, [data-study] { scroll-margin-top: calc(var(--top-h) + 5rem); }
+[data-study] { margin: 1.5rem 0; }
+.is-plate { border-radius: var(--is-radius); overflow: hidden; background: var(--is-paper); }
+.is-control {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .6rem;
+  align-items: center;
+  padding: .6rem 5%;
+  color: var(--is-ink);
+  font-size: .9rem;
+  font-weight: 600;
+  border-top: 1px solid color-mix(in srgb, var(--is-ink) 20%, transparent);
+}
+.is-control output { margin-left: auto; font-variant-numeric: tabular-nums; }
+.is-control input { margin: 0; flex: 1 0 100%; min-width: 0; height: 2.6rem; cursor: pointer; accent-color: var(--is-hot); }
+.is-control button { border-color: var(--is-ink); border-radius: var(--is-radius); background: var(--is-paper); color: var(--is-ink); }
+.is-control button[aria-pressed="true"] { background: var(--is-ink); color: var(--is-paper); }
+.is-control :focus-visible { outline-color: var(--is-ink); }
+.is-caption { color: var(--muted); display: flex; gap: 1rem; margin-top: .55rem; align-items: baseline; font-size: .9rem; }
+.is-caption button {
+  padding: .3rem 0; margin-left: auto; white-space: nowrap; color: var(--accent); cursor: pointer;
+  font: 600 .8rem var(--font-ui); text-decoration: underline; border: 0; background: transparent;
+}
+.is-photo { padding: 4%; }
+.is-photo > div { max-width: 31rem; position: relative; border: 3px solid; margin: auto; }
+.page .is-photo img { display: block; width: 100%; height: auto; max-height: none; border-radius: 0; }
+.is-photo svg { position: absolute; inset: 0; }
+figure [data-study] { margin-bottom: 0; }
+@container (max-width: 34rem) {
+  .is-grid { grid-template-columns: 1fr; gap: 1.6rem; }
+  .is-bar, .is-control { font-size: .83rem; gap: .3rem; }
+  .is-bar select { padding-inline: .25rem; }
+  .is-control button { padding-inline: .5rem; }
+  .is-rules .is-inks, .is-bar span { display: none; }
+}
+@container (min-width: 34rem) {
+  [data-study="disc"] .is-plate { display: grid; grid-template-columns: 1fr 1fr; }
+  [data-study="disc"] .is-art { grid-column: 1 / -1; }
+}
