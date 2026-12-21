@@ -59,11 +59,11 @@ Colour means temperature, flow or pressure depending on the circuit. Give each c
 
 ### A common interaction pattern
 
-[Try the controls and choose widget design rules](design-rules.md) before applying these recommendations.
+Use the chosen [Quick access widget rules](design-rules.md) for all redesigns. The synchroniser on that page is the working reference.
 
 - Start with the question the illustration answers. Use the same order for scenario or view, drawing, labelled controls and result. Keep a single primary action easy to find. Put secondary settings behind a labelled button.
 - Use the existing `widget-kit.js` controls. Distinguish **How it works** from **Model limits** with visible labels in consistent positions. The torque plot's warning sits at the top, the grip plot's at the bottom and the coupling uses a question mark. A warning triangle alone gives little reason to open an explanation.
-- For a sequence, offer Play, Pause, Step and Restart in a stable row. Keep phase names visible. Let readers pause the looping clutch drawings and inspect a useful still with reduced motion enabled. Keep the synchroniser's jump-to-stage choice and the differential's single-step control.
+- Use named stage buttons and a progress slider for sequences. Offer Play only when timing matters. Autoplay the looping clutch drawings with pause and resume controls. Start from a useful still with reduced motion enabled. Keep the differential’s single-step control.
 - Keep the guide's existing theme colours, line weights and type hierarchy across views of the same part. Use a flat section for flow, a cutaway for contact and a photograph for recognition. Preserve the part's colour and name across all three. Mark changes of viewpoint explicitly.
 - Use the photograph's width for its caption. A lone portrait often sits against the left edge with most of the row empty. Pair detail and context as in the tractor gearbox. Preserve credits and licence links, with the observation first. Use a consistent credit treatment across the gallery and the truck air reservoir.
 

@@ -1,4 +1,4 @@
-// Writer-only control study. Keep one synchroniser mounted while its controls change.
+// Quick access reference for guide writers. Reuse the working synchroniser.
 (function () {
   'use strict';
   const sheet = document.createElement('link');
@@ -6,59 +6,29 @@
   sheet.href = 'widgets/design-rules.css';
   document.head.append(sheet);
 
-  function editor(root) {
+  function example(root) {
     root.innerHTML = `
-      <div class="dr-toolbar">
-        <div class="dr-presets" role="group" aria-label="Preview a layout">
-          <button type="button" value="A">A · Quick access</button>
-          <button type="button" value="B">B · Step by step</button>
-        </div>
-      </div>
       <div class="widget syn dr-demo"></div>
       <div class="dr-result">
-        <span>When you’ve decided, tell the next agent <strong></strong> or paste the copied rules.</span>
-        <button type="button" class="dr-copy" aria-live="polite"></button>
+        <button type="button" class="dr-copy" aria-live="polite">Copy rules</button>
         <textarea hidden readonly aria-label="Select and copy these rules"></textarea>
       </div>`;
-
     const demo = root.querySelector('.dr-demo');
-    const presets = root.querySelectorAll('.dr-presets button');
+    window.GuideWidgets.synchroniser(demo, controls => quickAccess(demo, controls));
+
     const copy = root.querySelector('.dr-copy');
     const manual = root.querySelector('textarea');
-    const answer = root.querySelector('.dr-result strong');
-    let feedbackTimer;
-    let panel;
-    window.GuideWidgets.synchroniser(demo, controls => {
-      panel = comparison(demo, controls);
-      return panel.sync;
-    });
-
-    function preview(id) {
-      clearTimeout(feedbackTimer);
-      manual.hidden = true;
-      for (const b of presets) b.setAttribute('aria-pressed', b.value === id);
-      panel.apply(id);
-      answer.textContent = '“I choose widget layout ' + id + '”';
-      copy.textContent = 'Copy ' + id + ' rules';
-    }
-    for (const b of presets) b.onclick = () => preview(b.value);
-    preview('A');
-
-    // The checked-in lists also let a future writer resolve a one-letter reply.
+    let timer;
     copy.onclick = async () => {
-      const id = demo.dataset.layout;
-      const rules = ['dr-rules-' + id, 'dr-rules-shared'].flatMap(key =>
-        Array.from(document.getElementById(key).children, item => '- ' + item.textContent));
-      manual.value = 'I choose Carlito widget layout ' + id + ' (synchroniser v1).\n\n' + rules.join('\n');
+      const rules = Array.from(document.querySelectorAll('#dr-rules li'), item => '- ' + item.textContent);
+      manual.value = 'Carlito widget rules · Quick access (A)\n\n' + rules.join('\n');
       try {
         await navigator.clipboard.writeText(manual.value);
-        if (id !== demo.dataset.layout) return;
         manual.hidden = true;
-        clearTimeout(feedbackTimer);
-        copy.textContent = 'Copied ' + id + '!';
-        feedbackTimer = setTimeout(() => { copy.textContent = 'Copy ' + id + ' rules'; }, 2400);
+        clearTimeout(timer);
+        copy.textContent = 'Copied!';
+        timer = setTimeout(() => { copy.textContent = 'Copy rules'; }, 2400);
       } catch (_) {
-        if (id !== demo.dataset.layout) return;
         manual.hidden = false;
         manual.focus();
         manual.select();
@@ -66,175 +36,97 @@
     };
   }
 
-  function comparison(root, controls) {
-    const {direction, camera, speed, jump, follow, zoom, slider, play} = controls;
-    const find = selector => root.querySelector(selector);
-    const scene = find('.syn-scene');
-    const tools = find('.syn-tools');
-    const hint = find('.syn-hint');
-    const readout = find('.syn-speed');
-    const note = find('.syn-note');
-    const followLabel = follow.parentElement;
+  function quickAccess(root, {direction, camera, jump, follow, section, zoom, slider}) {
+    const scene = root.querySelector('.syn-scene');
+    const tools = root.querySelector('.syn-tools');
+    const readout = root.querySelector('.syn-speed');
+    const note = root.querySelector('.syn-note');
+    const cutaway = section.parentElement;
+    scene.id = 'dr-scene';
+    scene.setAttribute('role','tabpanel');
 
-    // Keep the original form elements and handlers as the single source of
-    // truth, including programmatic stage changes during playback and seeking.
-    function choose(select, i) {
-      if (select === camera && select.selectedIndex === i) return;
-      select.selectedIndex = i;
-      select.dispatchEvent(new Event('change'));
-    }
-    function group(cls, title) {
-      const box = document.createElement('div');
-      box.className = cls;
-      if (title) {
-        box.setAttribute('role','group');
-        box.setAttribute('aria-label',title);
+    // The model keeps its original controls and change handlers off the page.
+    function buttons(select, title, className) {
+      const views = select === camera;
+      const group = document.createElement('div');
+      group.className = className;
+      group.setAttribute('role', views ? 'tablist' : 'group');
+      group.setAttribute('aria-label', title);
+      for (const [i, option] of Array.from(select.options).entries()) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = option.text.replace(/^\d+\. /, '');
+        if (views) {
+          button.id = 'dr-camera-' + i;
+          button.setAttribute('role', 'tab');
+          button.setAttribute('aria-controls', scene.id);
+        }
+        button.onclick = () => {
+          if (select !== jump && select.selectedIndex === i) return;
+          select.selectedIndex = i;
+          select.dispatchEvent(new Event('change'));
+        };
+        group.append(button);
       }
-      return box;
+      group.onkeydown = event => {
+        const n = group.children.length;
+        const i = select.selectedIndex;
+        const to = {ArrowLeft:(i+n-1)%n, ArrowRight:(i+1)%n, Home:0, End:n-1}[event.key];
+        if (to === undefined) return;
+        event.preventDefault();
+        group.children[to].click();
+        group.children[to].focus();
+      };
+      return group;
     }
-    function button(label, text, click) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label',label);
-      b.textContent = text;
-      b.onclick = click;
-      return b;
-    }
-    function alternatives(select, title, type) {
-      const box = group('dr-field dr-' + type);
+
+    const tabs = buttons(camera, 'Camera view', 'dr-tabs');
+    const shifts = buttons(direction, 'Shift direction', 'dr-buttons dr-direction');
+    const stages = buttons(jump, 'Jump to stage', 'dr-buttons dr-stages');
+    const meta = document.createElement('div');
+    meta.className = 'dr-meta';
+    meta.append(shifts, follow.parentElement, cutaway, readout);
+
+    function track(row, title, input, output) {
+      row.className = 'dr-track';
       const label = document.createElement('label');
       label.textContent = title;
-      select.id = 'dr-' + type;
-      label.htmlFor = select.id;
-      box.append(label, select);
-      return box;
+      input.id = input === zoom ? 'dr-zoom' : 'dr-progress';
+      label.htmlFor = input.id;
+      output.htmlFor.add(input.id);
+      output.setAttribute('aria-live', 'off');
+      row.replaceChildren(label, input, output);
     }
-    const cameraBox = alternatives(camera, 'View', 'view');
-    const tabs = group('dr-tabs');
-    tabs.setAttribute('role','tablist');
-    tabs.setAttribute('aria-label','Camera view');
-    cameraBox.append(tabs);
-    scene.id = 'dr-scene';
-    for (const [i, option] of Array.from(camera.options).entries()) {
-      const tab = button(option.text, option.text, () => choose(camera,i));
-      tab.id = 'dr-camera-' + i;
-      tab.setAttribute('role','tab');
-      tab.setAttribute('aria-controls',scene.id);
-      tabs.append(tab);
-    }
-    tabs.onkeydown = e => {
-      const n = tabs.children.length;
-      const i = camera.selectedIndex;
-      const to = {ArrowLeft:(i+n-1)%n, ArrowRight:(i+1)%n, Home:0, End:n-1}[e.key];
-      if (to === undefined) return;
-      e.preventDefault();
-      choose(camera,to);
-      tabs.children[to].focus();
-    };
-
-    function single(select, title, id) {
-      const field = group('dr-field dr-' + id);
-      const caption = document.createElement('span');
-      caption.textContent = title;
-      select.hidden = true;
-      field.append(caption, select);
-      const radios = group('dr-radios',title);
-      for (const [i,option] of Array.from(select.options).entries()) {
-        const lab = document.createElement('label');
-        const input = document.createElement('input');
-        input.type = 'radio';
-        input.name = 'dr-' + id;
-        input.checked = i === select.selectedIndex;
-        input.onchange = () => choose(select,i);
-        const text = document.createElement('span');
-        text.textContent = option.text;
-        lab.append(input, text);
-        radios.append(lab);
-      }
-      field.append(radios);
-      return field;
-    }
-    const settings = group('dr-values');
-    settings.append(single(direction,'Shift','direction'), single(speed,'Playback speed','rate'));
-
-    const stages = alternatives(jump, 'Stage', 'stage');
-    const stepName = document.createElement('strong');
-    const prev = button('Previous stage','‹',() => choose(jump,jump.selectedIndex-1));
-    const next = button('Next stage','›',() => choose(jump,jump.selectedIndex+1));
-    stages.append(prev, stepName, next);
-
-    function track(input) {
-      const row = group('dr-track');
-      function adjust(up) {
-        if (up) input.stepUp();
-        else input.stepDown();
-        input.dispatchEvent(new Event('input'));
-      }
-      const name = input === zoom ? 'zoom' : 'shift progress';
-      row.append(button('Decrease '+name,'−',() => adjust(false)), input,
-        button('Increase '+name,'+',() => adjust(true)));
-      return row;
-    }
-    const playback = group('dr-playback');
     const progress = document.createElement('output');
-    slider.id = 'dr-progress';
-    progress.htmlFor.add(slider.id);
-    progress.setAttribute('aria-live','off');
-    playback.append(play,track(slider),progress);
-    const zoomLabel = zoom.parentElement;
-    zoom.id = 'dr-zoom';
-    zoomLabel.htmlFor = zoom.id;
-    zoomLabel.after(track(zoom));
-    const meta = group('dr-meta');
-    meta.append(readout,followLabel,tools);
-    root.replaceChildren(cameraBox, scene, meta, playback, stages, settings, note, hint);
+    const timeline = document.createElement('div');
+    track(timeline, 'Progress', slider, progress);
+    track(tools, 'Zoom', zoom, tools.querySelector('output'));
+    root.replaceChildren(tabs, scene, meta, timeline, tools, stages, note);
 
-    function apply(id) {
-      root.dataset.layout = id;
-      const direct = id === 'A';
-      tabs.hidden = !direct;
-      cameraBox.firstElementChild.hidden = camera.hidden = direct;
-      if (direct) scene.setAttribute('role','tabpanel');
-      else {
-        scene.removeAttribute('role');
-        scene.removeAttribute('aria-labelledby');
-      }
-      for (const b of root.querySelectorAll('.dr-track button')) b.hidden = direct;
-      jump.hidden = stages.firstElementChild.hidden = !direct;
-      prev.hidden = next.hidden = stepName.hidden = direct;
-      sync();
+    function mark(group, select, attr) {
+      Array.from(group.children).forEach((button, i) => {
+        const selected = select.selectedIndex === i;
+        button.setAttribute(attr, selected);
+        button.tabIndex = selected ? 0 : -1;
+      });
     }
-    function sync() {
-      if (!tabs.hidden && scene.getAttribute('aria-labelledby') !== tabs.children[camera.selectedIndex].id) {
-        for (const [i,tab] of Array.from(tabs.children).entries()) {
-          const selected = camera.selectedIndex === i;
-          tab.tabIndex = selected ? 0 : -1;
-          tab.setAttribute('aria-selected',selected);
-          if (selected) scene.setAttribute('aria-labelledby', tab.id);
-        }
-      }
-      const index = jump.selectedIndex;
-      const name = jump.options[index].text;
-      if (stepName.textContent !== name) {
-        stepName.textContent = name;
-        prev.disabled = index === 0;
-        next.disabled = index === jump.options.length-1;
-      }
-      if (play.dataset.state !== play.textContent) play.dataset.state = play.textContent;
-      const percent = slider.valueAsNumber / Number(slider.max) * 100;
-      const value = percent.toFixed(root.dataset.layout === 'B' ? 1 : 0) + '%';
-      if (progress.value !== value) progress.value = value;
-    }
-    return {apply, sync};
+    return function sync() {
+      mark(tabs, camera, 'aria-selected');
+      scene.setAttribute('aria-labelledby', tabs.children[camera.selectedIndex].id);
+      mark(shifts, direction, 'aria-pressed');
+      mark(stages, jump, 'aria-pressed');
+      cutaway.hidden = tools.hidden;
+      progress.value = Math.round(slider.valueAsNumber / Number(slider.max) * 100) + '%';
+    };
   }
 
   window.GuideWidgets = window.GuideWidgets || {};
   window.GuideWidgets['design-rules'] = async root => {
     try {
       if (!window.GuideWidgets.synchroniser) await import('./synchroniser.js');
-      if (root.isConnected) editor(root);
+      if (root.isConnected) example(root);
     } catch (error) {
-      root.textContent = 'The control comparison could not load. ' + error.message;
+      root.textContent = 'The synchroniser could not load. ' + error.message;
     }
   };
 })();

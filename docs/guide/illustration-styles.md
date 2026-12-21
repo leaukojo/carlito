@@ -6,7 +6,7 @@
 
 <div data-widget="illustration-styles" data-gallery></div>
 
-To compare tabs, buttons and sliders on a working gearbox synchroniser, try [Widget design rules](design-rules.md).
+See the chosen [Quick access controls](design-rules.md) on a working gearbox synchroniser.
 
 ## What should stay the same?
 
