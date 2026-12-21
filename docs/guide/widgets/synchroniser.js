@@ -289,7 +289,7 @@
     };
   }
 
-  function make(root) {
+  function make(root, configureControls) {
     const views = ['Transparent', 'Parts', 'Section', 'End', 'Teeth', 'Cone'];
     const hints = [
       'The blue sleeve surrounds the hub. Drag sideways to turn the assembly.',
@@ -369,6 +369,7 @@
       slider.value = Math.round(t * 100);
       slider.setAttribute('aria-valuetext', stages[m.stage] + ', ' + Math.round(t/end*100) + '%');
       play.textContent = running ? 'Pause' : t === end ? 'Replay' : 'Play';
+      if (syncControls) syncControls();
       draw(m, camera.value, follow.checked, orbit, section.checked, zoom.valueAsNumber);
     }
     function pause() {
@@ -430,6 +431,8 @@
       render();
     };
     canvas.onlostpointercapture = () => { drag = undefined; };
+    // The guide writers’ comparison can present the same controls in different layouts.
+    const syncControls = configureControls?.({ direction, camera, speed, jump, follow, section, zoom, slider, play });
     render();
   }
 

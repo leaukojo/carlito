@@ -59,6 +59,8 @@ Colour means temperature, flow or pressure depending on the circuit. Give each c
 
 ### A common interaction pattern
 
+[Try the controls and choose widget design rules](design-rules.md) before applying these recommendations.
+
 - Start with the question the illustration answers. Use the same order for scenario or view, drawing, labelled controls and result. Keep a single primary action easy to find. Put secondary settings behind a labelled button.
 - Use the existing `widget-kit.js` controls. Distinguish **How it works** from **Model limits** with visible labels in consistent positions. The torque plot's warning sits at the top, the grip plot's at the bottom and the coupling uses a question mark. A warning triangle alone gives little reason to open an explanation.
 - For a sequence, offer Play, Pause, Step and Restart in a stable row. Keep phase names visible. Let readers pause the looping clutch drawings and inspect a useful still with reduced motion enabled. Keep the synchroniser's jump-to-stage choice and the differential's single-step control.

@@ -53,6 +53,7 @@
     { "file": "open_questions.md", "title": "Open questions and ideas", "group": "For guide writers" },
     { "file": "illustration-review.md", "title": "Illustration review", "group": "For guide writers" },
     { "file": "illustration-styles.md", "title": "Illustration styles", "group": "For guide writers" },
+    { "file": "design-rules.md", "title": "Widget design rules", "group": "For guide writers" },
     { "file": "braking-study.md", "title": "A stop in slow motion", "group": "For guide writers", "hidden": true }
   ]
 }

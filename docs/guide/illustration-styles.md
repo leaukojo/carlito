@@ -6,6 +6,8 @@
 
 <div data-widget="illustration-styles" data-gallery></div>
 
+To compare tabs, buttons and sliders on a working gearbox synchroniser, try [Widget design rules](design-rules.md).
+
 ## What should stay the same?
 
 I'd try **Fine line** first. Can you follow the pads from the exploded disc to the section without a label? Then try **Paper model** for a stronger sense of depth and **Signal** for the smallest screen. Check each against the pipes and the graph, where extra detail can get in the way.
