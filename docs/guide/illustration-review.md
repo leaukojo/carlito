@@ -6,7 +6,13 @@
 
 ## Fine Line migration
 
-**Next up — [Weight transfer](weight-transfer.md), starting with the `weight-transfer` widget.** The migration is ready to start. The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) are the two parts of the agreed standard.
+**Next up — prepare the migration infrastructure.** Complete the three tasks below before migrating Weight transfer. The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+
+- [ ] Centralise Fine Line design tokens (palette, outline weights and related drawing conventions) in reusable code. Reuse existing shared CSS and widget helpers where practical; avoid parallel styling systems. Preserve standalone SVG fallbacks and meaningful semantic colours.
+- [ ] Establish a per-illustration completion checklist from the current page manifest and existing inventory. Track individual placements, shared assets, hidden examples and widgets, with status and verification results. Reconcile missing or new items rather than treating chapter completion as proof of coverage.
+- [ ] Establish a reproducible before/after screenshot procedure for complex widgets at desktop and phone widths, including representative interactive states and both themes where relevant. Record evidence and checks without unnecessarily bloating the repository.
+
+Keep this preparation lean; do not reopen the style selection or undertake a broad refactor. Once the infrastructure is verified, update **Next up** to [Weight transfer](weight-transfer.md), starting with the `weight-transfer` widget.
 
 Render the existing example first. In braking, acceleration and cornering, keep the vehicle facing the same way within each view and preserve the force scale. Keep the load arrows readable at phone size, align the sliders and reserve the space needed by the longest result. Check the worked example against the original values.
 
@@ -16,6 +22,7 @@ Each row describes a group of related illustrations. Take only as much as you ca
 
 | Area | Remaining work |
 | --- | --- |
+| Migration preparation | Shared design tokens, per-illustration checklist and screenshot procedure (see above). |
 | Vehicle loads | [Weight transfer](weight-transfer.md), rollover and the coach photo, then [Forces](forces.md). Check the two force scales. |
 | Engine and driveline | [Valve timing](engine.md#the-timing-drive) first, then the [engine and driveline inventory](#engine-and-driveline), including cutaways, torque plots and working gearboxes. |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
