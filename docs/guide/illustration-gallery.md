@@ -167,9 +167,48 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (65967c5)](https://github.co
   <a href="img/review/timing-1d229ab-720.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="501" src="img/review/timing-1d229ab-720.webp" alt="Stroke buttons and slider below the drawing. Both pulley marks point up at the end of exhaust. Open full size."></a>
 </div>
 
+## Variable valve timing
+
+<!-- Compared: engine.md Widget `variable-valve-timing` (expand) -->
+
+**Variable valve timing · Ready for human review** · [Open the live disclosure](engine.md#variable-valve-timing) · [See the checks](illustration-review.md#the-engine)
+
+The outer mark stays put. Turn the inner rotor 20° clockwise and both ends of the curve move 40° earlier. The inlet valve opens before the intake stroke begins at 0°. The peak stays the same height and the dots stay 230 crankshaft degrees apart.
+
+At both phone widths the original slider measured just 4 px wide. The new track takes a full row below the chart, making the panel taller.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (af1bdc8)](https://github.com/leaukojo/carlito/commit/af1bdc813fb02df2107bbdb10d78878ad3d3325f) · [After (5d3fab5)](https://github.com/leaukojo/carlito/commit/5d3fab591665843c822948b899ef9e00c4bcc734)
+
+### Reference timing
+
+1440 × 900 · Light · The two curves coincide.
+
+<div class="review-pair">
+  <a href="img/review/vvt-af1bdc8-reference.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="739" height="520" src="img/review/vvt-af1bdc8-reference.webp" alt="Slider beside the label. The two curves coincide. Open full size."></a>
+  <a href="img/review/vvt-5d3fab5-reference.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="739" height="525" src="img/review/vvt-5d3fab5-reference.webp" alt="Phaser above the chart and slider. The two curves coincide. Open full size."></a>
+</div>
+
+### Retarded by 40°
+
+390 × 844 · Light · The inlet opens at 30° and closes at 260°.
+
+<div class="review-pair">
+  <a href="img/review/vvt-af1bdc8-retard.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="328" height="371" src="img/review/vvt-af1bdc8-retard.webp" alt="Slider beside the label. The inlet opens at 30° and closes at 260°. Open full size."></a>
+  <a href="img/review/vvt-5d3fab5-retard.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="328" height="533" src="img/review/vvt-5d3fab5-retard.webp" alt="Phaser above the chart and slider. The inlet opens at 30° and closes at 260°. Open full size."></a>
+</div>
+
+### Advanced by 40°
+
+320 × 844 · Dark · The inlet opens at −50° and closes at 180°.
+
+<div class="review-pair">
+  <a href="img/review/vvt-af1bdc8-advance.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="400" src="img/review/vvt-af1bdc8-advance.webp" alt="Slider beside the label. The inlet opens at −50° and closes at 180°. Open full size."></a>
+  <a href="img/review/vvt-5d3fab5-advance.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="522" src="img/review/vvt-5d3fab5-advance.webp" alt="Phaser above the chart and slider. The inlet opens at −50° and closes at 180°. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-248 placements still need review. Shared illustrations appear under each chapter that uses them.
+247 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -281,7 +320,7 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (65967c5)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>The engine · 23</summary>
+<details class="review-list"><summary>The engine · 22</summary>
 
 [Open The engine](engine.md)
 
@@ -297,7 +336,6 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (65967c5)](https://github.co
 - Widget `camshaft`
 - `img/engine-gallery/cylinder-head-valves.jpg` (expand)
 - `img/engine-camshaft-arrangements.svg` (expand)
-- Widget `variable-valve-timing` (expand)
 - `img/engine-accessory-drive.svg`
 - `img/engine-cutaway-systems.svg`
 - `img/engine-air-path.svg`

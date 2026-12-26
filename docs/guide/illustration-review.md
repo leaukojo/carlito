@@ -6,11 +6,11 @@
 
 ## Fine Line migration
 
-**Next up — migrate [Variable valve timing](engine.md#variable-valve-timing) (`variable-valve-timing`, expand).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — migrate [the accessory belt](engine.md#accessory-belt) (`img/engine-accessory-drive.svg`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces and the timing drive. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive and variable valve timing. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -21,7 +21,7 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 
 ### Next illustration
 
-Expand Variable valve timing in The engine. Capture the original 4 px adjustment track at 390 and 320 px. Compare −40°, 0° and +40° with the timing drive. Check the direction of the shift and the opening duration across the cycle boundary.
+Capture the original accessory belt. Trace the belt from the crankshaft around the alternator and air-conditioning compressor. Check which side touches the tensioner and compare the pulley labels with the timing drive.
 
 ### Preparation checks
 
@@ -44,7 +44,7 @@ Each row describes a group of related illustrations. Take only as much as you ca
 | --- | --- |
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
-| Engine and driveline | [Timing drive](illustration-gallery.md#the-timing-drive) complete. [Variable valve timing](engine.md#variable-valve-timing) next, then the [engine and driveline inventory](#engine-and-driveline), including cutaways, torque plots and working gearboxes. |
+| Engine and driveline | [Timing drive](illustration-gallery.md#the-timing-drive) and [variable valve timing](illustration-gallery.md#variable-valve-timing) complete. [Accessory belt](engine.md#accessory-belt) next, then the [engine and driveline inventory](#engine-and-driveline), including cutaways, torque plots and working gearboxes. |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
 | Trucks and tractors | [Trucks](truck.md), [tractors](tractor.md), [towing, implements and air supply](#trucks-and-tractors). Check shared vehicle views in every chapter that uses them. |
@@ -100,7 +100,7 @@ Also check the fan and oil stages (up to 52 px change), diaphragm spring, bicycl
 
 ## Make the drawings legible
 
-- **Restore usable controls.** At 390 px the valve timing adjustment measures just 4 px wide. Follow Weight transfer’s stacked controls and split equation. At 320 px the swinging axle has the same problem.
+- **Restore usable controls.** The [valve timing adjustment](illustration-gallery.md#variable-valve-timing) grew from 4 to 304 px at a 390 px viewport. Follow Weight transfer’s stacked controls and split equation. At 320 px the swinging axle has the same problem.
 - **Spend space on the mechanism.** The rollover car grew from about 60 to 118 px inside a 358 px panel. Its fixed scale also fits the tilted truck. Check the tallest vehicle and the largest arrows before cropping.
 - **Check type at its displayed size.** At phone width the engine compartment's “Engine” is set at about 5 CSS px and the planetary output labels start around 6 px. The dual-clutch shafts get only half the column even here. Give them the full mobile width. Split dense multi-panel drawings, or place numbered keys in HTML. Aim for at least 12 px for essential labels and 14–16 px for instructions. Offer an enlarged view with the same labels.
 - **Fix theme contrast.** In [Parking](holding.md#parking), the white wheels and P nearly disappear against the pale car in dark mode. The SVG uses an undefined `--fig-paper` with a pale fallback. Use a theme surface for the body and contrasting ink for the pawl. In [powershift](gearbox-kinds.md#partial-and-full-powershift), select gear 5. The active step and range have dark text on dark blue in light mode and white on pale blue in dark mode. Match the legible selected gear button below.
@@ -255,7 +255,9 @@ The cycle explains one cylinder and then four, while the timing belt asks the re
 - [x] Widget `timing-drive` — [Fine Line comparison](illustration-gallery.md#the-timing-drive), `65967c5` to `1d229ab`. All 721 crank angles matched the original pulley, belt marker, cam, valve, spring, piston, rod and pin positions. Stroke boundaries agree with the engine cycle. That view shows intake open throughout the first stroke and holds the 719° drawing at 720°. Here the valve starts seated, opens at 1–179° and the cam completes 360° at the endpoint.
   - Chromium 156.0.8078.79 with reduced motion. Captured 0°, 90°, 180°, 360°, 540° and 720° in both themes at 1440, 390 and 320 px. Tracks span 532, 335 and 265 px. At 390 px the panel grew from 388 to 555 px.
   - Checked pointer drags, arrow keys, focus, stroke selection and reset to Intake. At normal and 125% text size, the track, result height, widget height and following paragraph stayed fixed throughout the sweep. Gallery and docs checks passed.
-- [ ] Widget `variable-valve-timing` (expand)
+- [x] Widget `variable-valve-timing` (expand) — [Fine Line comparison](illustration-gallery.md#variable-valve-timing), `af1bdc8` to `5d3fab5`. All 41 settings matched the original rotor angles, lift curves, endpoints and readings. A 40° advance moves the cam 20° ahead and the inlet event from −10°…220° to −50°…180°. Retarding by 40° gives 30°…260°. Duration stays at 230° across the cycle boundary.
+  - Chromium 156.0.8078.79 with reduced motion. Captured −40°, 0° and +40° at 1440, 390 and 320 px in both themes. Tracks span 290, 304 and 234 px respectively, up from 4 px on both phones. At 390 px the panel grew from 370 to 532 px.
+  - Checked keyboard focus, pointer and arrow sweeps both ways and return to reference. At normal and 125% text size the track, widget height, result height and following paragraph stayed fixed. Gallery and docs checks passed.
 - [ ] `img/engine-accessory-drive.svg`
 - [ ] `img/engine-cutaway-systems.svg`
 - [ ] `img/engine-air-path.svg`
