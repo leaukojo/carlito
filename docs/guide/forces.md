@@ -65,50 +65,70 @@ No signal sends a force itself. These show what the forces do:
 - [Glossary](glossary.md): every term on this page.
 
 <style>
-  /* Forces page only, here because guide.css stays shared. The widget draws with the guide's
-     --fig-* tokens plus two of its own, set for light and dark. */
-  :root { --fx-purple: #7b3fb0; }
-  :root[data-theme="dark"] { --fx-purple: #c39bf0; }
-  .page:has(.fx-widget) { max-width: 72rem; }
-  .page .widget.fx-widget { max-width: 72rem; }
-  .fx-pick { margin-bottom: 0.6rem; }
-  .fx-pick label { color: var(--muted); margin-right: 0.3rem; }
-  .fx-views { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
-  .fx-view { border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); }
-  .fx-view-title { margin: 0.35rem 0.6rem 0; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-  .fx-info { margin-top: 0.75rem; padding: 0.55rem 0.75rem; min-height: 3.2em; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 6px 6px 0; }
-  .fx-this { color: var(--muted); }
-  .fx-panels { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 0.75rem; align-items: start; }
-  .fx-panels .w-controls { margin-top: 0; }
-  .fx-legend { margin: 0; padding: 0.3rem 0.7rem 0.5rem; border: 1px solid var(--rule); border-radius: 6px; min-width: 0; }
-  .fx-legend legend { color: var(--muted); padding: 0 0.3rem; }
-  .fx-row { display: grid; grid-template-columns: auto 28px 1fr auto; gap: 0.5rem; align-items: center; padding: 0.22rem 0; }
-  .fx-name { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 0.2em; }
-  .fx-name:hover { color: var(--accent); }
-  .fx-swatch { width: 28px; height: 10px; }
-  .fx-val { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
-  .fx-off { opacity: 0.45; }
-  .fx-check { justify-self: start; }
-  .fx-body { fill: var(--fig-fill); stroke: var(--fig-muted); stroke-width: 1.2; }
-  .fx-glass { fill: var(--fig-grid); stroke: var(--fig-muted); stroke-width: 1; }
-  .fx-load { fill: var(--fig-grid); stroke: var(--fig-ink); stroke-width: 1; }
-  .fx-wheel { fill: var(--fig-grid); stroke: var(--fig-ink); stroke-width: 1.5; fill-opacity: 0.6; }
-  .fx-lifted { stroke-dasharray: 3 2; fill-opacity: 0; }
-  .fx-grip { opacity: 0.75; pointer-events: none; }
-  .fx-strut { stroke: var(--fig-muted); stroke-width: 2; }
-  .fx-ground { stroke: var(--fig-ink); stroke-width: 1.5; }
+  .page:has(.fx-widget), .page .widget.fx-widget { max-width: 72rem; }
+  .page .widget.fx-widget { container-type: inline-size; padding: .65rem; line-height: 1.4; }
+  .fx-pick { display: flex; align-items: center; gap: .4rem; margin-bottom: .6rem; flex-wrap: wrap; }
+  .fx-pick details { flex: 1 1 60%; margin: 0; }
+  .fx-pick summary { cursor: pointer; padding: .6rem; }
+  .fx-pick .wt-modes button { flex: 1 1 17em; }
+  .fx-controls .wt-modes { grid-column: 1 / -1; }
+  .fx-controls strong { width: 100%; margin-bottom: .3rem; }
+  .fx-widget .w-help { width: auto; height: auto; min-width: 44px; min-height: 44px; border-radius: .4rem; padding: .3rem .6rem; }
+  .fx-widget .w-foot .w-help::after { content: " Model limits"; }
+  .fx-widget .w-help-pop.w-pop-up { width: min(36rem, 100cqi); }
+  .fx-motion { margin-top: .75rem; }
+  .fx-views, .fx-panels { display: grid; gap: .75rem; grid-template-columns: minmax(0, 1fr); }
+  .fx-view {
+    background: var(--fine-paper); border: 1px solid var(--rule); border-radius: 6px;
+    --fig-ink: var(--fine-ink); --fig-muted: #48575e; --fig-blue: #205b99;
+    --fig-green: #236e31; --fig-orange: #bc500a; --fig-red: #b3261e; --fx-purple: #7b3fb0;
+  }
+  .fx-view svg { max-width: 32rem; margin: auto; }
+  .fx-view-title { margin: .45rem 0 0; text-align: center; font-weight: 650; color: var(--fine-ink); }
+  .fx-info { padding: .45rem .6rem; min-height: 4.5lh; border-left: 3px solid var(--accent); background: var(--accent-soft); }
+  .fx-changed { text-decoration: line-through; }
+  .fx-widget .w-readout { display: grid; margin: .5rem 0; padding: .35rem .5rem; }
+  .fx-widget .w-readout b { grid-column: 2; text-align: right; }
+  .fx-widget .w-readout span { grid-column: 1 / -1; min-height: 2lh; }
+  @container (max-width: 15rem) {
+    .fx-widget .w-readout b { grid-column: 1; min-height: 1lh; text-align: left; }
+  }
+  .fx-panels { align-items: start; }
+
+  .fx-controls { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: .25rem; }
+
+  .fx-controls .w-controls { grid-column: 1 / -1; margin: 0; gap: 0; grid-template-columns: 1fr 9em; }
+  .fx-controls input[type="range"] { grid-row: 2; grid-column: 1 / -1; margin: 0; height: 44px; }
+  .fx-legend { margin: 0; padding: .3rem .5rem; border: 1px solid var(--rule); border-radius: 6px; min-width: 0; }
+  .fx-legend legend { color: var(--muted); padding: 0 .3rem; }
+  .fx-row { display: grid; grid-template-columns: auto 24px 1fr; gap: 0 .4rem; align-items: center; padding: .25rem 0; }
+  .fx-name { min-height: 44px; font: inherit; color: var(--ink); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline dotted; text-underline-offset: .2em; }
+  .fx-name:hover, .fx-name[aria-pressed="true"] { color: var(--accent); text-decoration: underline solid 2px; }
+  .fx-row:has([aria-pressed="true"]) { background: var(--accent-soft); }
+  .fx-val { grid-column: 3; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .fx-off { opacity: .6; }
+  .fx-widget input[type="checkbox"] { width: 24px; height: 24px; margin: 0; }
+  .fx-glass, .fx-load { fill: var(--fine-edge); }
+  .fx-lamp { fill: var(--fine-accent); }
+  .fx-wheel { fill: var(--fine-paper); }
+  .fx-lifted { stroke-dasharray: 3 2; }
+  .fx-grip { opacity: .65; pointer-events: none; stroke: none; }
+  .fx-ground { stroke: var(--fine-ink); stroke-width: 1.5; }
   .fx-guide { stroke: var(--fig-muted); stroke-width: 1; stroke-dasharray: 4 4; }
-  .fx-arrow { cursor: pointer; outline: none; }
-  .fx-arrow:focus-visible line:first-of-type, .fx-arrow:hover line:first-of-type { stroke-width: 4; }
-  .fx-far { opacity: 0.45; }
-  .fx-hit { stroke: transparent; stroke-width: 14; fill: transparent; pointer-events: all; }
-  @media (min-width: 1180px) {
-    .fx-views, .fx-panels { grid-template-columns: 1fr 1fr; }
-    /* Wide: the force explanation moves up beside the vehicle and example rows. */
-    .page .widget.fx-widget { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.75rem; align-items: start; }
-    .fx-widget > * { grid-column: 1 / -1; }
-    .fx-widget > .w-vehicles { grid-column: 1; grid-row: 1; }
-    .fx-widget > .fx-pick { grid-column: 1; grid-row: 2; }
-    .fx-widget > .fx-info { grid-column: 2; grid-row: 1 / span 2; margin: 0 0 0.6rem; align-self: stretch; }
+  .fx-arrow { cursor: pointer; }
+  .fx-arrow:focus-visible { outline: 3px solid var(--fine-ink); }
+  .fx-marker { fill: none; pointer-events: none; }
+  .fx-arrow:is([aria-pressed="true"], :hover, :focus-visible) .fx-marker { stroke: var(--fine-ink); stroke-width: 2; stroke-dasharray: 4 2; }
+  .fx-far { opacity: .5; }
+  .fx-hit { stroke: transparent; stroke-width: 14; pointer-events: all; }
+  @container (min-width: 28rem) {
+    .fx-row { grid-template-columns: auto 24px 1fr 7.6em; min-height: 44px; }
+    .fx-val { grid-column: 4; text-align: right; }
+    .fx-widget .w-readout span { min-height: 1lh; }
+    .fx-info { min-height: 3lh; }
+  }
+  @container (min-width: 43rem) {
+    .fx-views:not(:has([hidden])), .fx-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fx-info { min-height: 2.5lh; }
   }
 </style>

@@ -1,5 +1,5 @@
 // Forces on a vehicle: a top and a side view of one of the three bodies, with each force drawn as
-// an arrow on one shared scale. AN ILLUSTRATION, NOT THE PHYSICS: a simplified, steady-instant
+// an arrow on a scale per view. AN ILLUSTRATION, NOT THE PHYSICS: a simplified, steady-instant
 // copy of the game's formulas (forces.md lists what it leaves out). Plain JS and SVG, no
 // libraries. Every game figure is cited where it is set below, as file and code name; the
 // physics-wide ones:
@@ -442,10 +442,28 @@
     if (V.kind === 'wheeled') {
       var b = V.body, xF = V.xf + b.front, xR = V.xr - b.rear;
       if (view === 'top') {
-        out.push({ poly: rect(xR, -b.width / 2, xF, b.width / 2), cls: 'body' });
-        if (b.kind === 'car') out.push({ poly: rect(V.xr + 0.1, -b.width / 2 + 0.15, V.xf - 0.35, b.width / 2 - 0.15), cls: 'glass' });
-        if (b.kind === 'truck') out.push({ poly: rect(V.xf - 0.5, -b.width / 2, xF, b.width / 2), cls: 'glass' });
-        if (b.kind === 'tractor') out.push({ poly: rect(V.xr - 0.3, -0.7, V.xr + 0.9, 0.7), cls: 'glass' });
+        var half = b.width / 2;
+        var nose = xF - 0.22;
+        if (key === 'tractor') {
+          out.push({ poly: rect(xR, -0.67, V.xr + 0.9, 0.67) });
+          out.push({ poly: rect(V.xr + 0.9, -0.44, xF, 0.44) });
+          out.push({ poly: rect(V.xr + 0.68, -0.6, V.xr + 0.9, 0.6), cls: 'glass' });
+        } else {
+          out.push({ poly: [[xR, -half + 0.18], [xR + 0.28, -half], [nose, -half],
+            [xF, -half + 0.25], [xF, half - 0.25], [nose, half], [xR + 0.28, half], [xR, half - 0.18]] });
+          var cab = key === 'truck' ? V.xf - 0.5 : V.xr - 0.32;
+          var end = key === 'truck' ? nose : V.xf + 0.24;
+          var edge = half - 0.14;
+          [-1, 1].forEach(function (side) {
+            out.push({ poly: rect(nose, side * (half - 0.42), xF - 0.04, side * (half - 0.23)), cls: 'lamp' });
+          });
+          out.push({ poly: rect(cab, -edge, end, edge), cls: 'glass' });
+          out.push({ poly: rect(cab + 0.35, -edge + 0.13, end - 0.48, edge - 0.13) });
+          if (key === 'truck') {
+            for (var rib = xR + 0.4; rib < cab; rib += 0.56)
+              out.push({ line: [[rib, -edge], [rib, edge]] });
+          }
+        }
         V.wheels.forEach(function (w, i) {
           out.push({ wheel: true, x: w.x, y: w.y, len: w.r * 2, wid: w.hw * 2, angle: r.steerAngles ? r.steerAngles[i] : 0,
             grip: r.grip ? r.grip[i] : null });
@@ -453,13 +471,22 @@
       } else {
         var ground = Math.max(V.rF, V.rR) * 0.55;
         if (b.kind === 'car') {
-          out.push({ poly: [[xR, 0.3], [xF, 0.3], [xF, 0.85], [V.xf - 0.4, 0.95], [V.xf - 1.0, b.height], [V.xr + 0.2, b.height], [xR + 0.15, 0.95], [xR, 0.9]], cls: 'body' });
+          out.push({ poly: [[xR, 0.3], [xF, 0.3], [xF, 0.68], [xF - 0.2, 0.84], [0.83, 0.97],
+            [0.16, b.height], [-0.78, b.height], [-1.35, 1], [xR, 0.91]] });
+          out.push({ poly: [[-1.17, 1], [-0.73, 1.35], [-0.44, 1.35], [-0.44, 1]], cls: 'glass' });
+          out.push({ poly: [[-0.36, 1], [-0.36, 1.35], [0.13, 1.35], [0.61, 1]], cls: 'glass' });
+          out.push({ line: [[-0.4, 1], [-0.4, 0.36]] });
         } else if (b.kind === 'truck') {
-          out.push({ poly: rect(xR, 0.45, V.xf - 0.55, b.height), cls: 'body' });
-          out.push({ poly: [[V.xf - 0.5, 0.45], [xF, 0.45], [xF, 2.4], [V.xf - 0.5, 2.6]], cls: 'body' });
+          out.push({ poly: [[xR, 1], [xR + 0.38, 0.45], [0.75, 0.45], [0.75, b.height], [xR + 0.45, b.height]] });
+          for (var x = -2.35; x < 0.6; x += 0.56) out.push({ line: [[x, 1], [x, 2.88]] });
+          out.push({ poly: [[0.8, 0.45], [xF, 0.45], [xF, 1.42], [xF - 0.24, 2.54], [0.8, 2.6]] });
+          out.push({ poly: [[1, 1.4], [2.39, 1.4], [2.2, 2.38], [1, 2.38]], cls: 'glass' });
         } else {
-          out.push({ poly: [[xR + 0.3, ground], [xF, ground], [xF, 1.4], [V.xr + 0.9, 1.45], [V.xr + 0.9, b.height], [V.xr - 0.4, b.height], [V.xr - 0.4, 1.6], [xR + 0.3, 1.6]], cls: 'body' });
+          out.push({ poly: [[xR, ground], [xF, ground], [xF, 1.3], [-0.36, 1.46], [-0.53, b.height], [xR, b.height]] });
+          out.push({ poly: [[-1.69, 1.65], [-0.53, 1.65], [-0.66, 2.51], [-1.69, 2.51]], cls: 'glass' });
+          out.push({ line: [[0.31, 1.42], [0.31, 2.21]] });
         }
+        out.push({ poly: rect(xF - 0.23, ground + 0.24, xF, ground + 0.36), cls: 'lamp' });
         V.wheels.forEach(function (w) {
           if (w.y < 0) out.push({ circle: true, x: w.x, y: w.r, r: w.r });
         });
@@ -556,37 +583,60 @@
       return { id: k, icon: ICON[k], name: VEHICLES[k].label };
     }), 'car', function (k) { setVehicle(k); });
     var pick = addEl('div', 'fx-pick');
-    pick.innerHTML = '<label for="' + uid + '-pre">Example</label> <select id="' + uid + '-pre"></select> ';
-    var presetSelect = pick.querySelector('#' + uid + '-pre');
+    var examples = addEl('details', '', pick);
+    var summary = addEl('summary', '', examples, 'Examples');
+    var choices = addEl('div', 'wt-modes', examples);
     var help = GuideKit.helpButton(pick);
     var presetHelp = help.panel;
-    // The example the sliders started from, or null. The ? explains it, and shows only while there
-    // is one. Moving a control keeps it as the starting point: the list's blank entry then reads
-    // "<example> (changed)", so choosing the example again puts its settings back.
     var example = null;
-    var blank = null;
-    // The examples of the vehicle on show; an example belongs to one vehicle.
+
     function fillPresets(k) {
-      presetSelect.innerHTML = '';
-      blank = document.createElement('option');
-      blank.value = ''; blank.textContent = 'choose an example';
-      presetSelect.appendChild(blank);
+      choices.replaceChildren();
       PRESETS.forEach(function (p, i) {
         if (p.veh !== k) return;
-        var o = document.createElement('option');
-        o.value = String(i); o.textContent = p.name;
-        presetSelect.appendChild(o);
+        var button = addEl('button', '', choices, p.name);
+        button.type = 'button';
+        button.value = i;
+        button.onclick = function () {
+          applyPreset(i);
+          summary.focus();
+          help.open(true);
+        };
       });
+      summary.classList.remove('fx-changed');
+      examples.open = false;
+      summary.textContent = VEHICLES[k].label + ' · Examples';
       example = null;
       help.open(false);
       help.button.hidden = true;
+      help.button.textContent = '?';
+      help.button.title = 'Explain';
     }
     function leaveExample() {
-      if (!example || presetSelect.value === '') return;
-      blank.textContent = example.name + ' (changed)';
-      presetSelect.value = '';
+      if (!example) return;
+      summary.classList.add('fx-changed');
+      presetHelp.insertAdjacentHTML('afterbegin', '<strong>Settings changed.</strong> ');
+      help.button.title = 'Explain original example (settings changed)';
+      choices.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', false);
+      example = null;
     }
 
+    function arrowKeys(group) {
+      group.addEventListener('keydown', function (event) {
+        var step = {ArrowLeft: -1, ArrowRight: 1, ArrowDown: 1, ArrowUp: -1}[event.key];
+        if (!step) return;
+        event.preventDefault();
+        var buttons = Array.from(group.querySelectorAll('button'));
+        var next = buttons[(buttons.indexOf(event.target) + step + buttons.length) % buttons.length];
+        next.focus();
+        next.click();
+      });
+    }
+
+    var fine = GuideKit.fineLine();
+    var modes = addEl('div', 'wt-modes');
+    modes.setAttribute('role', 'group');
+    modes.setAttribute('aria-label', 'Vehicle view');
     var views = addEl('div', 'fx-views');
     function makeView(title) {
       var fig = addEl('div', 'fx-view', views);
@@ -596,14 +646,35 @@
     var topSvg = makeView('From above');
     var sideSvg = makeView('From the side');
 
+    function setView(mode) {
+      Array.from(modes.children).forEach(function (button) {
+        button.setAttribute('aria-pressed', button.value === mode);
+      });
+      topSvg.parentNode.hidden = mode === 'Side';
+      sideSvg.parentNode.hidden = mode === 'Top';
+    }
+    ['Top', 'Side', 'Both'].forEach(function (mode) {
+      var button = addEl('button', '', modes, mode);
+      button.type = 'button';
+      button.value = mode;
+      button.onclick = function () { setView(mode); };
+    });
+    arrowKeys(modes);
+    setView(root.clientWidth < 680 ? 'Top' : 'Both');
+
     var info = addEl('div', 'fx-info');
     info.setAttribute('aria-live', 'polite');
     var readout = addEl('div', 'w-readout');
     readout.setAttribute('aria-live', 'polite');
 
     var panels = addEl('div', 'fx-panels');
-    var controls = addEl('div', 'w-controls', panels);
+    var controls = addEl('div', 'fx-controls', panels);
     var legend = addEl('fieldset', 'fx-legend', panels);
+    var motion = GuideKit.helpButton(addEl('div', 'fx-motion'));
+    motion.button.textContent = 'How it works · Motion, gears and grip';
+    motion.button.removeAttribute('aria-label');
+    var explanation = motion.panel;
+    explanation.classList.add('w-pop-up');
 
     // sliders: [key, label, min, max, step, default]
     var SL = [
@@ -618,53 +689,69 @@
     var inputs = {}, outputs = {}, labels = {};
     SL.forEach(function (d) {
       var id = uid + '-' + d[0];
-      var lab = addEl('label', '', controls, d[1]);
+      var track = addEl('div', 'w-controls', controls);
+      var lab = addEl('label', '', track, d[1]);
       lab.setAttribute('for', id);
-      var inp = addEl('input', '', controls);
+      var inp = addEl('input', '', track);
       inp.type = 'range'; inp.id = id; inp.min = d[2]; inp.max = d[3]; inp.step = d[4]; inp.value = d[5];
-      var out = addEl('output', '', controls);
+      var out = addEl('output', '', track);
       out.setAttribute('for', id);
       inputs[d[0]] = inp; outputs[d[0]] = out; labels[d[0]] = lab;
       inp.addEventListener('input', update);
     });
-    var wl = addEl('label', '', controls, 'Wind from');
-    wl.setAttribute('for', uid + '-wdir');
-    var windDir = addEl('select', '', controls);
-    windDir.id = uid + '-wdir';
-    [['ahead', 'ahead'], ['behind', 'behind'], ['left', 'the left'], ['right', 'the right']].forEach(function (o) {
-      var op = document.createElement('option');
-      op.value = o[0]; op.textContent = o[1];
-      windDir.appendChild(op);
-    });
-    addEl('span', '', controls);
-    windDir.addEventListener('change', update);
-    var gl = addEl('label', '', controls, 'Ground');
-    gl.setAttribute('for', uid + '-ground');
-    var ground = addEl('select', '', controls);
-    ground.id = uid + '-ground';
-    Object.keys(GROUNDS).forEach(function (k) {
-      var op = document.createElement('option');
-      op.value = k; op.textContent = GROUNDS[k].name;
-      ground.appendChild(op);
-    });
-    addEl('span', '', controls);
-    ground.addEventListener('change', update);
+    function options(title, entries) {
+      var group = addEl('div', 'wt-modes', controls);
+      group.setAttribute('role', 'group');
+      group.setAttribute('aria-label', title);
+      addEl('strong', '', group, title);
+      function select(value) {
+        Array.from(group.querySelectorAll('button')).forEach(function (b) {
+          b.setAttribute('aria-pressed', b.value === value);
+        });
+        group.value = value;
+      }
+      entries.forEach(function (entry) {
+        var button = addEl('button', '', group, entry[1]);
+        button.type = 'button';
+        button.value = entry[0];
+        button.onclick = function () { select(button.value); leaveExample(); update(); };
+      });
+      arrowKeys(group);
+      group.select = select;
+      return group;
+    }
+    var windDir = options('Wind from', [['ahead', 'Ahead'], ['behind', 'Behind'], ['left', 'Left'], ['right', 'Right']]);
+    var ground = options('Ground', Object.keys(GROUNDS).map(function (k) { return [k, GROUNDS[k].name]; }));
     var al = addEl('label', '', controls, 'ABS, traction control');
     al.setAttribute('for', uid + '-aids');
     var aids = addEl('input', 'fx-check', controls);
     aids.type = 'checkbox'; aids.id = uid + '-aids';
-    addEl('span', '', controls);
     aids.addEventListener('change', update);
 
     // Kept short on purpose: the name, one plain sentence, and where to read more.
-    function showInfo(id, sliding) {
+    var selected = null;
+    function highlight() {
+      root.querySelectorAll('.fx-arrow, .fx-name').forEach(function (item) {
+        var match = item.dataset.force === selected;
+        item.setAttribute('aria-pressed', match);
+        if (match && item.classList.contains('fx-arrow')) {
+          var focused = document.activeElement === item;
+          item.parentNode.appendChild(item);
+          if (focused) item.focus({ preventScroll: true });
+        }
+      });
+    }
+    function showInfo(id) {
+      selected = selected === id ? null : id;
+      highlight();
+      if (!selected) { info.textContent = hint; return; }
       var F = FORCES[id];
       var html = '<strong>' + F.name + '.</strong> ' + F.text;
-      if (sliding) html += ' <span class="fx-this">This tyre is sliding.</span>';
       if (F.page) html += ' <a href="#' + F.page + '">More: ' + F.pageTitle + '</a>';
       info.innerHTML = html;
     }
-    info.innerHTML = 'Click an arrow or a force\'s name to read what it is.';
+    var hint = 'Each view has its own scale. Dots mark tiny forces. Tyre fill shows grip used. A ring marks sliding.';
+    info.textContent = hint;
     // An arrow is a button: a click, Enter or Space explains it.
     function onActivate(g, fn) {
       g.addEventListener('click', fn);
@@ -703,14 +790,12 @@
         labels[k].classList.toggle('fx-off', !!reason);
         labels[k].title = inputs[k].title = reason || '';
       });
-      ground.value = 'dry';
-      windDir.value = 'ahead';
+      ground.select('dry');
+      windDir.select('ahead');
       aids.disabled = !(V.abs || V.tcs);
       aids.checked = !aids.disabled;
       al.classList.toggle('fx-off', aids.disabled);
       al.title = aids.title = aids.disabled ? 'This vehicle has neither.' : '';
-      windDir.disabled = inputs.wind.disabled;
-      wl.classList.toggle('fx-off', windDir.disabled);
       buildLegend();
       update();
     }
@@ -730,6 +815,7 @@
         el('line', { x1: 2, y1: 5, x2: 26, y2: 5, stroke: F.colour, 'stroke-width': 3, 'stroke-dasharray': F.dash || 'none' }, sw);
         var name = addEl('button', 'fx-name', row, F.name);
         name.type = 'button';
+        name.dataset.force = id;
         var val = addEl('span', 'fx-val', row);
         cb.addEventListener('change', function () { shown[id] = cb.checked; update(); });
         name.addEventListener('click', function () { showInfo(id); });
@@ -783,6 +869,7 @@
         var bar = maxF > 0 ? niceFloor(maxF / 2) : 0;
         drawView(view === 'top' ? topSvg : sideSvg, view, V, r, s, k, bar);
       });
+      highlight();
       writeReadout(V, r, s);
     }
 
@@ -802,7 +889,12 @@
           (t.ay / G).toFixed(1) + ' g. The tyres manage ' + (t.held / G).toFixed(2) + ' g, a circle of about ' + Math.round(t.heldRadius) + ' m.');
       }
       r.notes.forEach(function (n) { lines.push(n); });
-      readout.innerHTML = lines.join('<br>');
+      var direction = acc > 0 ? 'forward' : 'backwards';
+      var status = r.grip.some(function (wheel) { return wheel.lifted; }) ? 'Wheel lift'
+        : r.grip.some(function (wheel) { return wheel.use >= 0.999; }) ? 'Grip limit' : '';
+      readout.innerHTML = '<strong>Net along road</strong><b>' + status + '</b><span>' + (Math.abs(acc) < 0.005
+        ? 'Balanced · speed holds' : fmtN(Math.abs(along)) + ' ' + direction + ' · ' + Math.abs(acc).toFixed(2) + ' m/s²') + '</span>';
+      explanation.innerHTML = lines.join('<br>');
     }
 
     // ---- drawing ----
@@ -822,7 +914,7 @@
       var rp = pts.map(function (q) { return rotate(q[0], q[1], rot); });
       var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
       rp.forEach(function (q) { minX = Math.min(minX, q[0]); maxX = Math.max(maxX, q[0]); minY = Math.min(minY, q[1]); maxY = Math.max(maxY, q[1]); });
-      var mx = MAX_ARROW + 6, my = view === 'side' ? 88 : 70;
+      var mx = MAX_ARROW + 6, my = view === 'side' ? 88 : 92;
       var km = Math.min((VIEW_W - 2 * mx) / (maxX - minX), (VIEW_H - 2 * my) / Math.max(maxY - minY, 0.1), 260);
       var cx = VIEW_W / 2 - (minX + maxX) / 2 * km, cy = VIEW_H / 2 + (minY + maxY) / 2 * km;
       function P(x, y) { var q = rotate(x, y, rot); return [cx + q[0] * km, cy - q[1] * km]; }
@@ -847,32 +939,36 @@
           el('path', { d: 'M' + c1[0] + ',' + tip + ' L' + (c1[0] - 4) + ',' + c1[1] + ' L' + (c1[0] + 4) + ',' + c1[1] + ' Z',
             fill: 'var(--fig-muted)' }, svg);
         }
-        svgText(svg, c1[0] + 6, c1[1] + 4, 'turn centre' + (fits ? '' : ', ' + Math.round(Rr) + ' m away'));
+
       }
 
       // the vehicle
+      var body = el('g', { 'stroke-linecap': fine.cap, 'stroke-linejoin': fine.join,
+        stroke: fine.ink, 'stroke-width': fine.outline * VIEW_W / 640, fill: fine.face }, svg);
       shp.forEach(function (p) {
         if (p.poly) {
           var pp = p.poly.map(function (q) { return P(q[0], q[1]); });
-          el('polygon', { points: pp.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '), class: 'fx-' + (p.cls || 'body') }, svg);
+          el('polygon', { points: pp.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '), class: 'fx-' + (p.cls || 'body') }, body);
         } else if (p.circle) {
           var c = P(p.x, p.y);
-          el('circle', { cx: c[0], cy: c[1], r: p.r * km, class: 'fx-wheel' }, svg);
+          el('circle', { cx: c[0], cy: c[1], r: p.r * km, class: 'fx-wheel' }, body);
+          el('circle', { cx: c[0], cy: c[1], r: p.r * km * 0.62, fill: fine.edge }, body);
+          el('circle', { cx: c[0], cy: c[1], r: p.r * km * 0.21, fill: fine.paper }, body);
         } else if (p.wheel) {
           var wc = P(p.x, p.y);
           var rot = 'rotate(' + (-p.angle * 180 / Math.PI).toFixed(2) + ' ' + wc[0].toFixed(1) + ' ' + wc[1].toFixed(1) + ')';
           el('rect', { x: wc[0] - p.len / 2 * km, y: wc[1] - p.wid / 2 * km, width: p.len * km, height: p.wid * km, rx: 2,
-            class: 'fx-wheel' + (p.grip && p.grip.lifted ? ' fx-lifted' : ''), transform: rot }, svg);
+            class: 'fx-wheel' + (p.grip && p.grip.lifted ? ' fx-lifted' : ''), transform: rot }, body);
           // The share of its grip the tyre uses: a fill from the back of the tyre, full at the limit.
           if (p.grip && p.grip.use > 0.005) {
             el('rect', { x: wc[0] - p.len / 2 * km, y: wc[1] - p.wid / 2 * km, width: p.len * km * p.grip.use, height: p.wid * km, rx: 2,
               class: 'fx-grip', fill: p.grip.use >= 0.999 ? 'var(--fig-red)' : p.grip.use >= 0.7 ? 'var(--fig-orange)' : 'var(--fig-green)',
-              transform: rot }, svg);
+              transform: rot }, body);
           }
         } else if (p.line) {
           var l0 = P(p.line[0][0], p.line[0][1]);
           var l1 = P(p.line[1][0], p.line[1][1]);
-          el('line', { x1: l0[0], y1: l0[1], x2: l1[0], y2: l1[1], class: 'fx-strut' }, svg);
+          el('line', { x1: l0[0], y1: l0[1], x2: l1[0], y2: l1[1], 'stroke-width': fine.seam * VIEW_W / 640 }, body);
         }
       });
 
@@ -881,19 +977,21 @@
       list.sort(function (a, b) { return (b.far ? 1 : 0) - (a.far ? 1 : 0); });
       list.forEach(function (a) { drawArrow(svg, a, P, rot, kN); });
 
-      // scale bar and context labels
+      // Extend the frame for the key so the bar uses exactly the arrows' coordinate system.
+      svg.setAttribute('viewBox', '0 -36 ' + VIEW_W + ' ' + (VIEW_H + 82));
+      var label = { 'font-size': 21, fill: fine.ink, 'font-weight': 600 };
       if (bar > 0) {
-        var bl = bar * kN, bx = 12, by = VIEW_H - 14;
-        el('line', { x1: bx, y1: by, x2: bx + bl, y2: by, stroke: 'var(--fig-ink)', 'stroke-width': 2 }, svg);
-        el('line', { x1: bx, y1: by - 4, x2: bx, y2: by + 4, stroke: 'var(--fig-ink)', 'stroke-width': 1.5 }, svg);
-        el('line', { x1: bx + bl, y1: by - 4, x2: bx + bl, y2: by + 4, stroke: 'var(--fig-ink)', 'stroke-width': 1.5 }, svg);
-        svgText(svg, bx + bl + 6, by + 4, '= ' + fmtN(bar));
-      } else {
-        svgText(svg, 12, VIEW_H - 10, 'No force ticked.');
-      }
+        var key = bar < 1 ? Number(bar.toPrecision(1)) + ' N' : fmtN(bar).replace('.0 ', ' ');
+        var end = 16 + bar * kN;
+        el('path', { d: 'M16 -25v14m0 -7H' + end + 'm0 -7v14', stroke: fine.ink, 'stroke-width': 3 }, svg);
+        svgText(svg, end + 10, -10, '= ' + key, label);
+      } else svgText(svg, 16, -10, 'No visible force', label);
       if (view === 'top') {
-        svgText(svg, 12, 18, 'moving ' + Math.round(s.speed) + ' km/h →', { fill: 'var(--fig-ink)' });
+        svgText(svg, 402, -10, s.speed + ' km/h →', Object.assign({ 'text-anchor': 'end' }, label));
         if (s.wind > 0) drawWind(svg, s);
+        if (r.turn) svgText(svg, 14, 310, 'Centre ' + (s.steer > 0 ? '↓ ' : '↑ ') + Math.round(r.turn.radius) + ' m', label);
+      } else {
+        svgText(svg, 14, 310, 'Faint arrows · left wheels', label);
       }
     }
 
@@ -908,10 +1006,13 @@
       var dx = d[0] * kN, dy = -d[1] * kN;
       var g = el('g', { class: 'fx-arrow' + (a.far ? ' fx-far' : ''), tabindex: a.far ? -1 : 0, role: 'button',
         'aria-label': F.name + ', ' + fmtN(mag) + ', at ' + a.where }, svg);
+      g.dataset.force = a.id;
+      el('circle', { cx: p0[0], cy: p0[1], r: 10, class: 'fx-marker' }, g);
       if (a.far) g.setAttribute('transform', 'translate(5,-4)');
       el('title', {}, g).textContent = F.name + ': ' + fmtN(mag) + ' at ' + a.where;
       var colour = F.colour;
       // A tyre past its grip: a red ring where it touches the ground.
+      if (a.sliding) g.setAttribute('aria-label', g.getAttribute('aria-label') + ', sliding');
       if (a.sliding) el('circle', { cx: p0[0], cy: p0[1], r: 7, fill: 'none', stroke: 'var(--fig-red)', 'stroke-width': 2 }, g);
       if (len < TINY) {
         el('circle', { cx: p0[0], cy: p0[1], r: 2.5, fill: colour }, g);
@@ -923,26 +1024,27 @@
         el('path', { d: 'M' + (p0[0] + dx) + ',' + (p0[1] + dy) + ' L' + (bx - uy * hw) + ',' + (by + ux * hw) + ' L' + (bx + uy * hw) + ',' + (by - ux * hw) + ' Z', fill: colour }, g);
       }
       el('line', { x1: p0[0], y1: p0[1], x2: p0[0] + dx, y2: p0[1] + dy, class: 'fx-hit' }, g);
-      onActivate(g, function () { showInfo(a.id, a.sliding); });
+      onActivate(g, function () { showInfo(a.id); });
     }
 
     function drawWind(svg, s) {
       var w = windVector(s), m = Math.hypot(w.x, w.y);
-      var x = VIEW_W - 34, y = 34, L = 18;
+      var x = VIEW_W - 30, y = 301, L = 17;
       var ux = w.x / m, uy = -w.y / m;
       el('line', { x1: x - ux * L, y1: y - uy * L, x2: x + ux * L, y2: y + uy * L, stroke: 'var(--fig-muted)', 'stroke-width': 1.5 }, svg);
       el('path', { d: 'M' + (x + ux * L) + ',' + (y + uy * L) + ' l' + (-ux * 7 - uy * 4) + ',' + (-uy * 7 + ux * 4) + ' l' + (uy * 8) + ',' + (-ux * 8) + ' Z', fill: 'var(--fig-muted)' }, svg);
-      svgText(svg, x, y + 34, 'wind ' + s.wind + ' m/s', { 'text-anchor': 'middle' });
+      svgText(svg, x - 26, y + 8, 'Wind ' + s.wind + ' m/s', { 'font-size': 21, 'text-anchor': 'end' });
     }
 
     // An example puts every slider back to its vehicle's default, then sets its own.
     function applyPreset(i) {
       var p = PRESETS[i];
       setVehicle(p.veh);
-      presetSelect.value = String(i);
+      summary.textContent = p.name;
+      choices.querySelector('[value="' + i + '"]').setAttribute('aria-pressed', true);
       Object.keys(p.set).forEach(function (k) {
-        if (k === 'windFrom') windDir.value = p.set[k];
-        else if (k === 'ground') ground.value = p.set[k];
+        if (k === 'windFrom') windDir.select(p.set[k]);
+        else if (k === 'ground') ground.select(p.set[k]);
         else if (k === 'aids') aids.checked = p.set[k];
         else inputs[k].value = p.set[k];
       });
@@ -951,13 +1053,7 @@
       presetHelp.innerHTML = '<strong>' + p.name + '.</strong> ' + p.look;
       help.button.hidden = false;
     }
-    presetSelect.addEventListener('change', function () {
-      if (presetSelect.value !== '') applyPreset(parseInt(presetSelect.value, 10));
-    });
     controls.addEventListener('input', leaveExample);
-    windDir.addEventListener('change', leaveExample);
-    ground.addEventListener('change', leaveExample);
-    aids.addEventListener('change', leaveExample);
     setVehicle('car');
 
     // A link from another page, forces.md#example-<id> (the address #forces/example-<id>), opens
