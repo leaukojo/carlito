@@ -21,7 +21,11 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 
 ### Next illustration
 
-Capture the diesel engine cutaway. Trace the oil from the sump through the pump and filter to the crankshaft bearing. Check the head gasket, glow plug and engine mount leaders on a phone.
+**Diesel cutaway baseline only · [original SVG at 7c40b9d](https://github.com/leaukojo/carlito/blob/7c40b9df81a74d4a04d946a95eec7348f8908495/docs/guide/img/engine-cutaway-systems.svg).** Captured the unchanged [engine figure](engine.md#other-parts-in-and-around-the-engine) in Chromium 156.0.8078.79 with reduced motion. All eight labels fit in light and dark at 1440, 390 and 320 px. They measured 18.1, 11.9 and 9.6 px respectively. At 125% text they measured 22.7, 11.7 and 9.3 px. The phone drawing shrinks as the margins grow.
+
+- The pickup sits below the oil level in the sump. Follow the right-hand line up to the round pump, then up to the rectangular filter. The outlet runs left, down and left to the main bearing beside the shaft centre, below the offset crankpin. The bearing has no direct label.
+- The gasket leader points to the joint between head and block. The glow plug enters the chamber from the upper right. The mount leader ends on the left rubber pad, with a second pad on the right.
+- Next, redraw this same figure in Fine Line. Keep the oil direction clear at the bearing and enlarge the phone labels. Compare with the baseline before adding the gallery pair and ticking the placement.
 
 ### Preparation checks
 
