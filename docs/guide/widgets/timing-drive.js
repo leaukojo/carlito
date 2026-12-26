@@ -25,90 +25,108 @@
       + ' ' + ((nose ? noseY : 0) + (nose ? noseR : baseR) * ny).toFixed(3));
   }
   var camPath = outline.join(' ') + 'Z';
-  function pulley(radius, teeth, name, cx, cy) {
+  function pulley(fine, radius, teeth, name, cy) {
     var pitch = 2 * Math.PI * radius / teeth;
-    return '<g data-' + name + ' transform="translate(' + cx + ' ' + cy + ')">'
-      + '<circle r="' + (radius - 2) + '" fill="var(--fig-grid)" stroke="var(--fig-ink)" stroke-width="1.5"/>'
-      + '<circle r="' + radius + '" fill="none" stroke="var(--fig-blue)" stroke-width="4" stroke-dasharray="' + (pitch * .55) + ' ' + (pitch * .45) + '"/>'
-      + '<circle r="6" fill="var(--fig-ink)"/>'
-      + '<path d="M0 -8V-' + (radius - 6) + '" stroke="var(--fig-orange)" stroke-width="4" stroke-linecap="round"/>'
-      + '</g>';
+    return `<g data-${name} transform="translate(${x} ${cy})">
+      <circle r="${radius - 5}" fill="${fine.edge}"/>
+      <circle r="${radius - 5}" fill="none" stroke-width="6" stroke-linecap="butt"
+        stroke-dasharray="${pitch * .5} ${pitch * .5}" pathLength="${pitch * teeth}"/>
+      <circle r="${radius - 10}" fill="${fine.face}" stroke-width="${fine.seam}"/>
+      <path d="M0 0V-${radius - 9}" stroke="${fine.accent}" stroke-width="6"/>
+      <circle r="6" fill="${fine.paper}"/>
+    </g>`;
   }
+
   function make(root) {
     var id = 'timing-drive-' + ++count;
+    var fine = GuideKit.fineLine();
+    var strokes = ['Intake', 'Compression', 'Power', 'Exhaust'];
     root.innerHTML = `
-      <div class="w-controls">
+      <div class="wt-plate td-plate">
+        <div class="td-head"><b>Timing belt</b><b>Inside the engine</b></div>
+        <svg viewBox="60 24 410 324" role="img" aria-label="The belt drives the large camshaft pulley from the small crankshaft pulley. The cam pushes the inlet valve down."
+          stroke="${fine.ink}" stroke-linecap="${fine.cap}" stroke-linejoin="${fine.join}" stroke-width="${fine.outline}" fill="${fine.face}">
+          <rect x="60" y="24" width="410" height="324" stroke="none" fill="${fine.paper}"/>
+          ${pulley(fine, camR, 48, 'cam-pulley', top)}
+          ${pulley(fine, crankR, 24, 'crank-pulley', bottom)}
+          <path data-belt d="${belt}" fill="none" stroke-width="6"/>
+          <circle data-belt-mark r="5" fill="${fine.accent}" stroke="${fine.paper}" stroke-width="${fine.seam}"/>
+          <g fill="${fine.edge}">
+            <path d="M342 174V283M450 174V283" fill="none" stroke-width="3"/>
+            <path d="M335 159H386V166L378 174H335Z M457 159H406V166L414 174H457Z" fill="${fine.face}"/>
+            <rect x="391" y="140" width="10" height="25" fill="${fine.face}"/>
+            <path d="M378 174L386 166M414 174L406 166" stroke="${fine.ink}" stroke-width="3"/>
+            <g data-cam transform="translate(396 86)">
+              <path d="${camPath}" fill="${fine.edge}"/>
+              <circle r="7" fill="${fine.face}"/>
+            </g>
+            <g data-valve>
+              <rect x="373" y="112" width="46" height="7" rx="2" fill="${fine.face}"/>
+              <path d="M393 119H399V165L413 174H379L393 165Z" fill="${fine.accent}"/>
+              <path d="M383 122H409" stroke-width="3"/>
+            </g>
+            <path data-spring fill="none" stroke="${fine.ink}" stroke-width="2.5"/>
+            <g data-crank transform="translate(396 302)">
+              <circle r="33" fill="${fine.face}"/>
+              <path d="M0 0V-27" stroke="${fine.edge}" stroke-width="9" stroke-linecap="round"/>
+              <circle r="5" fill="${fine.ink}"/>
+            </g>
+            <path data-rod fill="none" stroke="${fine.ink}" stroke-width="8" stroke-linecap="round"/>
+            <path data-rod-inner fill="none" stroke="${fine.face}" stroke-width="5" stroke-linecap="round"/>
+            <g data-piston>
+              <rect x="345" y="-12" width="102" height="29" rx="3" fill="${fine.face}"/>
+              <path d="M345 -6H447M345 -1H447" stroke="${fine.ink}" stroke-width="${fine.seam}"/>
+              <circle cx="396" cy="0" r="5" fill="${fine.ink}"/>
+            </g>
+            <circle data-pin r="5" fill="${fine.accent}"/>
+          </g>
+          <g fill="none" stroke-width="${fine.seam}">
+            <path d="M184 86H194M316 86H356M164 302H187M323 302H358"/>
+            <path data-valve-line/>
+            <path data-piston-line/>
+          </g>
+          <g fill="${fine.ink}" stroke="none" font-size="20" text-anchor="middle">
+            <text x="255" y="92" font-weight="650">Camshaft</text>
+            <text x="255" y="117">48 teeth</text>
+            <text x="255" y="164">Inlet valve</text>
+            <text x="255" y="228">Piston</text>
+            <text x="255" y="308" font-weight="650">Crankshaft</text>
+            <text x="255" y="333">24 teeth</text>
+          </g>
+        </svg>
+      <div class="wt-facing">2 crankshaft turns = 1 camshaft turn</div>
+      </div>
+      <div class="wt-modes td-stages" role="group" aria-label="Start of stroke">
+        ${strokes.map((name, i) => `<button type="button" value="${i * 180}">${name}</button>`).join('')}
+      </div>
+      <div class="w-controls td-angle">
         <label for="${id}">Crankshaft angle</label>
         <input id="${id}" type="range" min="0" max="720" step="1" value="0">
         <output for="${id}" data-angle></output>
       </div>
-      <svg viewBox="0 0 540 378" aria-hidden="true" focusable="false" style="display:block;max-width:40rem;margin:.65rem auto 0">
-        <rect width="540" height="378" rx="8" fill="var(--fig-fill)"/>
-        <path d="M270 12V366" stroke="var(--fig-grid)" stroke-width="2"/>
-        <g font-family="system-ui,sans-serif" fill="var(--fig-ink)" text-anchor="middle" font-size="15" font-weight="650">
-          <text x="128" y="24" style="text-anchor:middle">Timing belt</text>
-          <text x="400" y="24" style="text-anchor:middle">Inside the engine</text>
-        </g>
-        <g>
-          ${pulley(camR, 48, 'cam-pulley', x, top)}
-          ${pulley(crankR, 24, 'crank-pulley', x, bottom)}
-          <path data-belt d="${belt}" fill="none" stroke="var(--fig-ink)" stroke-width="6" stroke-linejoin="round"/>
-          <circle data-belt-mark r="3" fill="var(--fig-orange)"/>
-        </g>
-        <g font-family="system-ui,sans-serif" font-size="14" text-anchor="middle" fill="var(--fig-ink)">
-          <text x="128" y="155" style="text-anchor:middle">Camshaft</text>
-          <text x="128" y="173" style="text-anchor:middle">48 teeth</text>
-          <text x="128" y="347" style="text-anchor:middle">Crankshaft</text>
-          <text x="128" y="365" style="text-anchor:middle">24 teeth</text>
-        </g>
-        <g stroke="var(--fig-ink)" stroke-width="1.5" stroke-linejoin="round">
-          <path d="M342 174V283M450 174V283" fill="none" stroke-width="3"/>
-          <path d="M335 159H386V166L378 174H335Z M457 159H406V166L414 174H457Z" fill="var(--fig-grid)"/>
-          <rect x="391" y="140" width="10" height="25" fill="var(--fig-grid)"/>
-          <path d="M378 174L386 166M414 174L406 166" stroke="var(--fig-muted)" stroke-width="3"/>
-          <g data-cam transform="translate(396 86)">
-            <path d="${camPath}" fill="var(--fig-blue)"/>
-            <circle r="7" fill="var(--fig-grid)"/>
-          </g>
-          <g data-valve>
-            <rect x="373" y="112" width="46" height="7" rx="2" fill="var(--fig-grid)"/>
-            <path d="M393 119H399V165L413 174H379L393 165Z" fill="var(--fig-orange)"/>
-            <path d="M383 122H409" stroke-width="3"/>
-          </g>
-          <path data-spring fill="none" stroke="var(--fig-muted)" stroke-width="2.5"/>
-          <g data-crank transform="translate(396 302)">
-            <circle r="33" fill="var(--fig-grid)"/>
-            <path d="M0 0V-27" stroke="var(--fig-blue)" stroke-width="9" stroke-linecap="round"/>
-            <circle r="5" fill="var(--fig-ink)"/>
-          </g>
-          <path data-rod fill="none" stroke="var(--fig-ink)" stroke-width="8" stroke-linecap="round"/>
-          <path data-rod-inner fill="none" stroke="var(--fig-grid)" stroke-width="5" stroke-linecap="round"/>
-          <g data-piston>
-            <rect x="345" y="-12" width="102" height="29" rx="3" fill="var(--fig-grid)"/>
-            <path d="M345 -6H447M345 -1H447" stroke="var(--fig-muted)" stroke-width="1"/>
-            <circle cx="396" cy="0" r="5" fill="var(--fig-ink)"/>
-          </g>
-          <circle data-pin r="5" fill="var(--fig-orange)"/>
-        </g>
-        <g font-family="system-ui,sans-serif" fill="var(--fig-ink)" font-size="13">
-          <text x="455" y="91" style="text-anchor:start">Cam</text>
-          <text x="455" y="143" style="text-anchor:start">Inlet valve</text>
-          <text x="455" y="222" style="text-anchor:start">Piston</text>
-          <text x="396" y="355" style="text-anchor:middle">Crankshaft</text>
-        </g>
-        <g fill="none" stroke="var(--fig-muted)" stroke-width="1.2">
-          <path d="M450 86H404"/>
-          <path data-valve-line d="M450 139H426L399 151"/>
-          <path data-piston-line d="M450 218H447"/>
-        </g>
-      </svg>
-      <div class="w-readout" role="status"><strong data-stroke></strong> <span data-readout></span></div>
+      <div class="td-result" role="status">
+        <span>Camshaft <b data-cam-angle></b></span>
+        <span>Inlet valve <b data-inlet></b></span>
+      </div>
     `;
     function find(s) { return root.querySelector(s); }
     var slider = find('input');
     var beltPath = find('[data-belt]');
     var beltLength = beltPath.getTotalLength();
-    var strokes = ['Intake', 'Compression', 'Power', 'Exhaust'];
+    var buttons = root.querySelectorAll('button');
+    buttons.forEach(function (button, i) {
+      button.addEventListener('click', function () {
+        slider.value = button.value;
+        update();
+      });
+      button.addEventListener('keydown', function (event) {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        var next = buttons[(i + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length];
+        next.focus();
+        next.click();
+      });
+    });
     function update() {
       var deg = slider.valueAsNumber;
       var a = deg * RAD, camAngle = deg / 2;
@@ -136,12 +154,15 @@
       find('[data-rod-inner]').setAttribute('d', rod);
       find('[data-pin]').setAttribute('cx', pinX);
       find('[data-pin]').setAttribute('cy', pinY);
-      find('[data-valve-line]').setAttribute('d', 'M450 139H426L399 ' + (151 + lift));
-      find('[data-piston-line]').setAttribute('d', 'M450 218L446 ' + pistonY);
+      find('[data-valve-line]').setAttribute('d', 'M315 158H320L334 180H373L391 ' + (174 + lift));
+      find('[data-piston-line]').setAttribute('d', 'M295 222H310L345 ' + pistonY);
       var stroke = strokes[Math.floor(Math.min(deg, 719) / 180)];
       find('[data-angle]').textContent = deg + '°';
-      find('[data-stroke]').textContent = stroke + '.';
-      find('[data-readout]').textContent = 'Crankshaft: ' + deg + '° · Camshaft: ' + camAngle + '° · Inlet valve ' + (lift > .001 ? 'open' : 'closed') + '.';
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-pressed', button.textContent === stroke);
+      });
+      find('[data-cam-angle]').textContent = camAngle + '°';
+      find('[data-inlet]').textContent = lift > .001 ? 'open' : 'closed';
       slider.setAttribute('aria-valuetext', deg + ' degrees, ' + stroke);
     }
     slider.addEventListener('input', update);
