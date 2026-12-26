@@ -829,3 +829,14 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .pager a:hover { text-decoration: underline; }
 .pager a span { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .pager .next { text-align: right; margin-left: auto; }
+
+/* Keep matched captures at the same scale, even when the widget height changes. */
+.review-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.review-pair a { text-align: center; cursor: zoom-in; }
+.review-pair img { display: block; margin: .5rem auto 0; border-radius: .5rem; }
+.review-list { overflow-wrap: anywhere; }

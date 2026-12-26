@@ -1,0 +1,557 @@
+[AI-GENERATED CONTENT AWAITING HUMAN REVIEW]
+
+# Illustration gallery
+
+Each pair shows the same settings, screen size and theme. Open either image at full size to inspect the labels and controls. These screenshots show layout changes. See the [illustration review](illustration-review.md#weight-transfer-and-rollover) for the Weight transfer checks and [pending illustrations](#pending-illustrations) for the rest of the guide.
+
+## Weight transfer and rollover
+
+<!-- Compared: weight-transfer.md Widget `weight-transfer` -->
+
+**Weight transfer · Ready for human review** · [Try the live example](weight-transfer.md#why-weight-moves)
+
+The new labels name the axle or side that gains load. On a phone, the sliders now span the panel and the equation fits on three lines. The taller panel takes more scrolling.
+
+Captured in Chromium 156.0.8078.79 from [before (b33f007)](https://github.com/leaukojo/carlito/commit/b33f007a460686b6338e760e040155684dba9638) and [after (9a0ded5)](https://github.com/leaukojo/carlito/commit/9a0ded58834ff7366989c4b5f35135067add11d6). Each crop ends at the widget border.
+
+### Braking
+
+1440 × 900 · Light · 8 m/s²
+
+<div class="review-pair">
+  <a href="img/review/weight-b33f007-brake.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="891" src="img/review/weight-b33f007-brake.webp" alt="Braking shifts 1,600 N to the front. Open full size."></a>
+  <a href="img/review/weight-9a0ded5-brake.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="837" src="img/review/weight-9a0ded5-brake.webp" alt="Braking shifts 1,600 N to the front. Open full size."></a>
+</div>
+
+### Acceleration
+
+390 × 844 · Light · 8 m/s²
+
+<div class="review-pair">
+  <a href="img/review/weight-b33f007-drive.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="358" height="666" src="img/review/weight-b33f007-drive.webp" alt="Acceleration shifts 1,600 N to the rear. Open full size."></a>
+  <a href="img/review/weight-9a0ded5-drive.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="358" height="991" src="img/review/weight-9a0ded5-drive.webp" alt="Acceleration shifts 1,600 N to the rear. Open full size."></a>
+</div>
+
+### Cornering
+
+390 × 844 · Dark · 12 m/s²
+
+<div class="review-pair">
+  <a href="img/review/weight-b33f007-corner.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="358" height="666" src="img/review/weight-b33f007-corner.webp" alt="Turning left shifts 3,750 N to the outside. Open full size."></a>
+  <a href="img/review/weight-9a0ded5-corner.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="358" height="991" src="img/review/weight-9a0ded5-corner.webp" alt="Turning left shifts 3,750 N to the outside. Open full size."></a>
+</div>
+
+## Pending illustrations
+
+252 placements still need review. Shared illustrations appear under each chapter that uses them.
+
+<details class="review-list"><summary>Driving basics · 1</summary>
+
+[Open Driving basics](driving-basics.md)
+
+- Widget `cockpit`
+
+</details>
+
+<details class="review-list"><summary>Mechanical engineering basics · 7</summary>
+
+[Open Mechanical engineering basics](mechanical-basics.md)
+
+- `img/spanner-torque.svg`
+- `img/seesaw-balance.svg`
+- `img/gear-pair.svg`
+- `img/planetary-parts.svg`
+- `img/planetary-shafts.svg`
+- Widget `planetary-drive` (basics)
+- `img/sprag-clutch.svg`
+
+</details>
+
+<details class="review-list"><summary>Electrical and electronic engineering basics · 3</summary>
+
+[Open Electrical and electronic engineering basics](electronics-basics.md)
+
+- `img/alternator-regulation.svg`
+- `img/rotation-sensors.svg`
+- `img/rotation-reference.svg`
+
+</details>
+
+<details class="review-list"><summary>The trucks · 5</summary>
+
+[Open The trucks](truck.md)
+
+- `img/tanker-baffles.svg` (expand)
+- Widget `cockpit`
+- `img/cockpit/truck-clutch-pedal.jpg`
+- `img/cockpit/truck-gear-lever-manual.jpg`
+- Widget `anatomy`
+
+</details>
+
+<details class="review-list"><summary>The tractors · 3</summary>
+
+[Open The tractors](tractor.md)
+
+- Widget `cockpit`
+- `img/cockpit/white-tractor-cab.jpg`
+- Widget `anatomy`
+
+</details>
+
+<details class="review-list"><summary>The cars · 1</summary>
+
+[Open The cars](car.md)
+
+- Widget `anatomy`
+
+</details>
+
+<details class="review-list"><summary>Controls and who drives · 1</summary>
+
+[Open Controls and who drives](controls.md)
+
+- `img/input-pipeline.svg`
+
+</details>
+
+<details class="review-list"><summary>Illustration styles · 2</summary>
+
+[Open Illustration styles](illustration-styles.md)
+
+- Widget `illustration-styles` — Fine Line disc reference
+- Widget `illustration-styles` — comparison gallery, seven choices across ten styles, including `img/brake-disc-caliper.jpg` (expand)
+
+</details>
+
+<details class="review-list"><summary>Widget design rules · 1</summary>
+
+[Open Widget design rules](design-rules.md)
+
+- Widget `design-rules` — Quick access synchroniser (also in Kinds of gearbox)
+
+</details>
+
+<details class="review-list"><summary>A stop in slow motion (hidden) · 8</summary>
+
+[Open A stop in slow motion](braking-study.md)
+
+- Widget `illustration-styles` — hidden study selector, all ten editions
+- Panel `car`
+- Panel `pipes`
+- Panel `disc`
+- Panel `section`
+- Panel `photo` — locator on `img/brake-disc-caliper.jpg`
+- Panel `curve`
+- Panel `turn`
+
+</details>
+
+<details class="review-list"><summary>Overview · 1</summary>
+
+[Open Overview](driveline.md)
+
+- Widget `driveline`
+
+</details>
+
+<details class="review-list"><summary>The engine · 24</summary>
+
+[Open The engine](engine.md)
+
+- `img/engine-overview.svg`
+- Widget `engine-cycle`
+- `img/idle-screw.svg` (expand)
+- `img/mechanical-governor.svg` (expand)
+- `img/carburettor.svg` (expand)
+- Widget `torque-curve`
+- `img/turbocharger.svg` (expand)
+- `img/pedal-map.svg`
+- `img/governor-droop.svg`
+- Widget `camshaft`
+- `img/engine-gallery/cylinder-head-valves.jpg` (expand)
+- `img/engine-camshaft-arrangements.svg` (expand)
+- Widget `timing-drive`
+- Widget `variable-valve-timing` (expand)
+- `img/engine-accessory-drive.svg`
+- `img/engine-cutaway-systems.svg`
+- `img/engine-air-path.svg`
+- `img/engine-gallery/bmw-inline-six-block.jpg`
+- `img/engine-gallery/porsche-carburettor.jpg`
+- `img/engine-gallery/garrett-turbocharger.jpg`
+- `img/engine-gallery/gaz-21-engine.jpg`
+- `img/engine-gallery/subaru-flat-four.jpg`
+- `img/anatomy/tractor-engine.jpg`
+- `img/engine-gallery/man-v8-diesel.jpg`
+
+</details>
+
+<details class="review-list"><summary>Clutch and torque converter · 18</summary>
+
+[Open Clutch and torque converter](coupling.md)
+
+- `img/coupling-overview.svg`
+- `img/friction-clutch.svg`
+- `img/clutch-kit-pressure-plate-disc.jpg` with inline numbered overlay (expand)
+- Widget `diaphragm-spring`
+- Widget `coupling-fans` (air)
+- Widget `coupling-fans` (oil)
+- Widget `coupling-fans` (housing)
+- `img/fluid-coupling-wheels.svg`
+- Widget `coupling-fans` (shaped wheels)
+- Shaped wheels help — `img/fluid-coupling-wheels.svg` (#fc-force)
+- `img/stator.svg`
+- Widget `coupling-fans` (stator)
+- Stator help — `img/fluid-coupling-wheels.svg` (#fc-cut)
+- `img/stator-freewheel.svg`
+- Widget `coupling-fans` (lock-up)
+- Lock-up help — `img/fluid-coupling-wheels.svg` (#fc-lockup)
+- `img/dual-clutch-paths.svg`
+- `img/converter.svg` (expand)
+
+</details>
+
+<details class="review-list"><summary>Other couplings · 3</summary>
+
+[Open Other couplings](other-couplings.md)
+
+- `img/wet-multiplate-clutch.svg`
+- `img/centrifugal-clutch.svg`
+- `img/magnetic-powder-clutch.svg`
+
+</details>
+
+<details class="review-list"><summary>Gearbox and shifting · 8</summary>
+
+[Open Gearbox and shifting](gearbox.md)
+
+- `img/gearbox-overview.svg`
+- `img/tractor-cutaway.jpg` (crop)
+- `img/tractor-cutaway.jpg` (full)
+- Widget `gear-pair`
+- Widget `bicycle-gears` (expand)
+- `img/transfer-case.svg` (expand)
+- Widget `gear-speed`
+- Widget `rev-match`
+
+</details>
+
+<details class="review-list"><summary>Kinds of gearbox · 34</summary>
+
+[Open Kinds of gearbox](gearbox-kinds.md)
+
+- `img/gearbox-pairs.png`
+- `img/dog-clutch-free.png` with inline callouts
+- `img/dog-clutch-locked.png` with inline callouts
+- Widget `manual-gearbox` (two pairs)
+- Widget `manual-gearbox` (six gears)
+- Widget `manual-gearbox` (reverse)
+- Widget `shift-linkage`
+- `img/reverse-lockout.svg` (expand)
+- Widget `synchroniser`
+- `img/synchroniser-exploded.png` (expand)
+- `img/synchroniser-section.png` (expand)
+- `img/synchro-sleeve.png` and `img/synchro-blocker.png` (blocked, expand)
+- Same layers (aligned, expand)
+- `img/synchroniser-teeth.svg` (expand)
+- `img/double-clutch-downshift.svg` (expand)
+- `img/double-clutch-upshift.svg` (expand)
+- Inline SVG of the truck gear knob (expand)
+- `img/anatomy/truck-gearbox-amt.jpg`
+- `img/dual-clutch-shafts.svg`
+- `img/sequential-four-speed.svg`
+- `img/gearbox-sequential-aprilia.jpg`
+- Widget `planetary-drive` (automatic)
+- `img/planetary-output-clutches.svg` (expand)
+- `img/planetary-series.svg` (expand)
+- `img/parking-pawl.svg`
+- Widget `powershift-ranges` (expand)
+- Widget `belt-cvt`
+- `img/cvt-pulley.jpg`
+- `img/cvt-van-doorne.jpg`
+- `img/cvt-scooter.jpg`
+- `img/cvt-toyota-cutaway.jpg`
+- Widget `hydrostatic`
+- Widget `planetary-drive` (power split)
+- `img/gearbox-cutaway-manual.jpg`
+
+</details>
+
+<details class="review-list"><summary>Differentials and four-wheel drive · 12</summary>
+
+[Open Differentials and four-wheel drive](differentials.md)
+
+- `img/differential-overview.svg`
+- Widget `final-drive`
+- Widget `diff-turn`
+- Widget `diff-racks`
+- Widget `diff-open`
+- `img/differential-cutaway.jpg`
+- Widget `diff-clutch` (expand)
+- Widget `diff-open` (Torsen) (expand)
+- Widget `diff-torsen` (expand)
+- Widget `diff-clutch` (lock) (expand)
+- `img/differential.svg`
+- Widget `diff-centre`
+
+</details>
+
+<details class="review-list"><summary>Fuel · 3</summary>
+
+[Open Fuel](fuel.md)
+
+- `img/fuel-tank-gauge.svg`
+- `img/fuel-tank-baffles.svg` (expand)
+- Widget `fuel-burn`
+
+</details>
+
+<details class="review-list"><summary>Engine cooling · 4</summary>
+
+[Open Engine cooling](cooling.md)
+
+- `img/cooling-circuit.svg`
+- `img/radiator-cutaway.svg`
+- `img/wax-thermostat.svg`
+- `img/engine-compartment-airflow.svg` (expand)
+
+</details>
+
+<details class="review-list"><summary>Tyres and grip · 8</summary>
+
+[Open Tyres and grip](tyres.md)
+
+- `img/tyre-parts.svg`
+- `img/tyre-footprint-pressure.jpg`
+- `img/tyre-grip-sources.svg`
+- `img/tyre-mu-limit.svg`
+- `img/tyre-racing-slicks.jpg`
+- `img/tyre-road-tread.jpg`
+- `img/tyre-winter-sipes.jpg`
+- `img/tyre-tractor-lugs.jpg`
+
+</details>
+
+<details class="review-list"><summary>Slip and the grip curve · 6</summary>
+
+[Open Slip and the grip curve](slip.md)
+
+- `img/slip-ratio.svg`
+- `img/slip-angle.svg`
+- `img/grip-curve.svg`
+- Widget `slip-grip`
+- `img/friction-ellipse.svg`
+- `img/load-sensitivity.svg`
+
+</details>
+
+<details class="review-list"><summary>Ground and tyre types · 9</summary>
+
+[Open Ground and tyre types](surfaces.md)
+
+- `img/tractor-tracks-mud.jpg`
+- `img/tyre-treads.svg`
+- `img/tyre-road-tread.jpg`
+- `img/tyre-winter-sipes.jpg`
+- `img/tyre-studded.jpg`
+- `img/tyre-mud-terrain.jpg`
+- `img/tyre-tractor-lugs.jpg`
+- `img/tyre-racing-slicks.jpg`
+- `img/surface-grip.svg`
+
+</details>
+
+<details class="review-list"><summary>Steering and Ackermann · 7</summary>
+
+[Open Steering and Ackermann](steering.md)
+
+- `img/speed-squared.svg`
+- `img/bicycle-model.svg`
+- `img/speed-wider-circle.svg`
+- Widget `ackermann`
+- `img/ackermann-linkage.svg`
+- `img/compliance-steer.svg`
+- `img/steer-taper.svg` (expand)
+
+</details>
+
+<details class="review-list"><summary>Suspension · 7</summary>
+
+[Open Suspension](suspension.md)
+
+- `img/suspension.svg`
+- `img/suspension-spring-damper-cutaway.jpg`
+- `img/damper-valves.svg` (expand)
+- `img/suspension-sway-bar.jpg`
+- Widget `anti-roll-bar`
+- Widget `anti-dive`
+- Widget `swing-axle`
+
+</details>
+
+<details class="review-list"><summary>Weight transfer and rollover · 2</summary>
+
+[Open Weight transfer and rollover](weight-transfer.md)
+
+- Widget `rollover`
+- `img/coach-tilt-table.jpg`
+
+</details>
+
+<details class="review-list"><summary>Understeer and oversteer · 3</summary>
+
+[Open Understeer and oversteer](understeer.md)
+
+- `img/understeer.svg`
+- `img/car-oversteer-wet.jpg`
+- Widget `steer-balance` (expand)
+
+</details>
+
+<details class="review-list"><summary>Air and rolling resistance · 2</summary>
+
+[Open Air and rolling resistance](resistance.md)
+
+- `img/resistance.svg`
+- `img/racing-car-wings-side.jpg`
+
+</details>
+
+<details class="review-list"><summary>Wind and conditions · 2</summary>
+
+[Open Wind and conditions](conditions.md)
+
+- `img/windsock-motorway.jpg`
+- `img/wind-from.svg`
+
+</details>
+
+<details class="review-list"><summary>Brakes · 14</summary>
+
+[Open Brakes](brakes.md)
+
+- `img/brake-hardware.svg`
+- `img/brake-disc-caliper.jpg` (expand)
+- `img/drum-brake-shoes-backplate.jpg` (expand)
+- Widget `brake-energy-split` (expand)
+- `img/brake-axle-lock.svg`
+- `img/brake-two-ways.svg`
+- `img/brake-drum-in-hat.svg` (expand)
+- `img/car-oversteer-wet.jpg` (expand)
+- `img/brake-fade.svg`
+- Widget `brake-energy`
+- `img/air-brake-chamber.svg`
+- `img/oil-retarder.svg`
+- `img/exhaust-brake.svg`
+- `img/compression-release-brake.svg`
+
+</details>
+
+<details class="review-list"><summary>ABS, traction and stability control · 8</summary>
+
+[Open ABS, traction and stability control](driver-aids.md)
+
+- `img/abs-grip-curve.svg`
+- `img/abs-steering.svg`
+- `img/abs-hydraulic-layout.svg`
+- Widget `abs-modulator` (expand)
+- `img/abs-split-grip.svg` (expand)
+- `img/esc.svg`
+- `img/truck-roll-stability.svg`
+- `img/esc-off.svg`
+
+</details>
+
+<details class="review-list"><summary>Holding still · 3</summary>
+
+[Open Holding still](holding.md)
+
+- Widget `holding-slope`
+- `img/auto-hold.svg`
+- `img/park-on-ice.svg` (expand)
+
+</details>
+
+<details class="review-list"><summary>Towing · 8</summary>
+
+[Open Towing](towing.md)
+
+- `img/hitch-motion.svg`
+- `img/fifth-wheel-plate.jpg`
+- Widget `fifth-wheel`
+- `img/semi-coupling.svg` (expand)
+- `img/rig-corner-paths.svg`
+- Widget `off-tracking`
+- `img/jackknife.svg`
+- `img/trailer-brakes.svg`
+
+</details>
+
+<details class="review-list"><summary>Implements and the PTO · 17</summary>
+
+[Open Implements and the PTO](implements.md)
+
+- `img/five-connections.svg`
+- `img/anatomy/tractor-drawbar.jpg`
+- `img/drawbar-eye.svg`
+- Widget `drawbar`
+- `img/anatomy/tractor-hitch.jpg`
+- Widget `hitch-points`
+- `img/hitch-lift-chain.svg`
+- Widget `mower-joints`
+- Widget `implement-load`
+- `img/tractor-plough-hitch.jpg`
+- `img/draft-weight-transfer.svg`
+- `img/position-draft-control.svg`
+- `img/anatomy/tractor-pto.jpg`
+- `img/pto-shaft-guard-topper.jpg`
+- `img/pto-driveshaft.svg`
+- `img/hydraulic-remote.svg`
+- `img/anatomy/tractor-isobus.jpg`
+
+</details>
+
+<details class="review-list"><summary>Compressed-air supply · 3</summary>
+
+[Open Compressed-air supply](truck-air.md)
+
+- `img/truck-air-overview.svg`
+- `img/anatomy/truck-air-tanks.jpg`
+- `img/truck-air-purge.svg`
+
+</details>
+
+<details class="review-list"><summary>Climate control · 1</summary>
+
+[Open Climate control](climate-control.md)
+
+- `img/demisting-airflow.svg`
+
+</details>
+
+<details class="review-list"><summary>Position, heading and distance · 12</summary>
+
+[Open Position, heading and distance](position.md)
+
+- Widget `trilateration`
+- Widget `trilateration-3d`
+- Widget `gps-clock`
+- Widget `gps-clock-3d`
+- `img/latitude-longitude.svg`
+- Widget `latlon-globe`
+- `img/geodetic-latitude.svg` (expand)
+- `img/satellite-geometry.svg`
+- `img/ground-speed-radar.svg`
+- Widget `odometer`
+- `img/imu-sensors.svg`
+- `img/navigation-sensor-fusion.svg`
+
+</details>
+
+<details class="review-list"><summary>Forces on a vehicle · 1</summary>
+
+[Open Forces on a vehicle](forces.md)
+
+- Widget `forces`
+
+</details>

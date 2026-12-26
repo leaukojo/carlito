@@ -6,13 +6,18 @@
 
 ## Fine Line migration
 
-**Next up — build a before/after illustration review gallery, then migrate the [rollover widget](weight-transfer.md#wheel-lift-and-rollover) (`rollover`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — capture the original and migrate the [rollover widget](weight-transfer.md#wheel-lift-and-rollover) (`rollover`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 ### Visual review gallery
 
-- [ ] Create a guide page linked from this review, grouped by chapter and generated from or reconciled against the placement checklist. Show each migrated illustration side by side (stacked on phones), labelled **Before** and **After**, with a link to its live chapter/figure and review status. List pending illustrations without pretending they have an after image.
-- [ ] Start with Weight transfer: recover the genuine pre-migration rendering from `b33f007` and the tested redesign from `9a0ded5`. Match viewport, theme and interactive state; include representative alternate states where they matter, and allow full-size inspection. Retain the original image or immutable revision reference so subsequent changes cannot alter the baseline.
-- [ ] Keep the gallery lightweight: use compact, lazy-loaded review images or fixed-revision renders, avoid committing large raw screenshot sets or duplicating shared assets, and preserve photo credits. Update the gallery entry as part of every verified illustration batch; include hidden and shared placements. Render on desktop and phone and run the docs checker. The gallery is a human review aid, not proof of mechanical correctness.
+[Open the before/after gallery](illustration-gallery.md). The first comparison covers Weight transfer. The pending list includes the hidden study and repeated uses of shared assets.
+
+- [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
+- [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
+
+For each verified placement, add a labelled comparison to the relevant chapter above the pending list. Copy the Weight transfer comment with the chapter filename and checklist label, link the live section, give the review status and pin both revisions. Match viewport, theme and state. Use compact lazy-loaded captures with full-size links, reuse assets and preserve photo credits. Exclude gallery captures from the migration inventory.
+
+Run `python3 tools/review_gallery.py` to refresh the pending list from this checklist. Run it with `--check` to verify the list and comparison labels. Render on desktop and phone and run the docs checker before committing.
 
 ### Next illustration
 
@@ -37,7 +42,7 @@ Each row describes a group of related illustrations. Take only as much as you ca
 
 | Area | Remaining work |
 | --- | --- |
-| Review gallery | Build the mobile-friendly before/after page; seed Weight transfer and keep it current with each batch. |
+| Review gallery | Add [rollover](illustration-gallery.md#weight-transfer-and-rollover) after verification. Update the gallery with each batch. |
 | Vehicle loads | [Rollover](weight-transfer.md#wheel-lift-and-rollover) and the coach photo, then [Forces](forces.md). Check the two force scales. |
 | Engine and driveline | [Valve timing](engine.md#the-timing-drive) first, then the [engine and driveline inventory](#engine-and-driveline), including cutaways, torque plots and working gearboxes. |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
