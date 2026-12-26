@@ -47,6 +47,16 @@ Each row describes a group of related illustrations. Take only as much as you ca
 | Basics and other pages | [Driving](driving-basics.md), [mechanics](mechanical-basics.md), [electronics](electronics-basics.md), [cars](car.md) and [controls](controls.md). Check shared cockpit and anatomy views. |
 | Final pass | Reconcile the current page manifest with completed work. Include new or previously unreviewed pages and the [writer’s synchroniser](design-rules.md). Keep the alternative style studies available as comparisons. |
 | After migration | [Independent page-by-page factual review](factual-review.md) of human-approved pages. Preserve approved prose and correct only verified illustration issues; propose text corrections separately. |
+| After factual review | [Real-world photo gallery pass](#real-world-photo-gallery-pass). Unify the mechanism and add useful, reusable examples to relevant pages. |
+
+### Real-world photo gallery pass
+
+After the current migration and factual-review work, revisit the existing [engine gallery](engine.md#gallery) and propose a lean shared mechanism suitable for all relevant chapters. Prefer an optional group near the end of a page for real-world examples and recognition; keep essential explanatory photos adjacent to their teaching point. Group longer galleries by concept, use compact or collapsible presentation where helpful, and avoid interrupting reading with arbitrary mini-galleries. Revisit engine gallery organisation as part of unification.
+
+- Audit the current galleries and photos, then identify chapters where real components, comparisons or cutaways add genuine educational value (e.g. gearbox kinds, differentials, brakes, suspension, towing, implements and compressed air). No requirement to add photos to abstract topics or every page.
+- Use actual photographs with verified reusable licences (e.g. public domain, CC BY, compatible CC BY-SA). Check the original source, rights, licence terms and attribution for each image; preserve credits, alt text and image provenance. Do not copy non-reusable manufacturer images or fabricate a photograph/caption. Avoid redundant assets and excessive file sizes.
+- Keep the approved article prose unchanged. Add only optional gallery material, including concise accurate captions that highlight something visible and fit the chapter; fact-check each new caption and comparison. Preserve source photos and credits; don't move a teaching photo into a gallery unless it stays accessible where the explanation needs it.
+- Reuse a consistent, accessible and mobile-friendly mechanism, including full-size inspection and lazy loading. Review each page and shared asset, test the rendering and documentation checker, update the plan/checklist per batch. Do not force a gallery where the existing content is sufficient.
 
 ### Passing work on
 
