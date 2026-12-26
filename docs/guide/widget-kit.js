@@ -189,5 +189,18 @@
     info.innerHTML = html;
   }
 
-  window.GuideKit = { vehiclePicker: vehiclePicker, helpButton: helpButton, limitsButton: limitsButton, icon: svgIcon, card: card };
+  // Resolve once per drawing setup so exported SVGs keep literal attributes.
+  // For authored SVGs use var(--fine-ink, #193337) etc. for standalone viewing.
+  function fineLine() {
+    var style = getComputedStyle(document.documentElement);
+    function token(name) { return style.getPropertyValue('--fine-' + name).trim(); }
+    return {
+      paper: token('paper'), ink: token('ink'), face: token('face'),
+      edge: token('edge'), accent: token('accent'),
+      outline: Number(token('outline')), seam: Number(token('seam')),
+      cap: token('cap'), join: token('join')
+    };
+  }
+
+  window.GuideKit = { fineLine: fineLine, vehiclePicker: vehiclePicker, helpButton: helpButton, limitsButton: limitsButton, icon: svgIcon, card: card };
 })();

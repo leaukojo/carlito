@@ -6,15 +6,22 @@
 
 ## Fine Line migration
 
-**Next up — prepare the migration infrastructure.** Complete the three tasks below before migrating Weight transfer. The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
-
-- [ ] Centralise Fine Line design tokens (palette, outline weights and related drawing conventions) in reusable code. Reuse existing shared CSS and widget helpers where practical; avoid parallel styling systems. Preserve standalone SVG fallbacks and meaningful semantic colours.
-- [ ] Establish a per-illustration completion checklist from the current page manifest and existing inventory. Track individual placements, shared assets, hidden examples and widgets, with status and verification results. Reconcile missing or new items rather than treating chapter completion as proof of coverage.
-- [ ] Establish a reproducible before/after screenshot procedure for complex widgets at desktop and phone widths, including representative interactive states and both themes where relevant. Record evidence and checks without unnecessarily bloating the repository.
-
-Keep this preparation lean; do not reopen the style selection or undertake a broad refactor. Once the infrastructure is verified, update **Next up** to [Weight transfer](weight-transfer.md), starting with the `weight-transfer` widget.
+**Next up — [Weight transfer](weight-transfer.md), starting with the `weight-transfer` widget.** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 Render the existing example first. In braking, acceleration and cornering, keep the vehicle facing the same way within each view and preserve the force scale. Keep the load arrows readable at phone size, align the sliders and reserve the space needed by the longest result. Check the worked example against the original values.
+
+### Preparation checks
+
+- [x] The reference uses the fixed `--fine-*` palette, outline, seam and rounded ends and joins from `guide.css`. Use `GuideKit.fineLine()` for literal SVG or canvas values at 640 units wide. In static SVGs include a fallback such as `var(--fine-ink, #193337)`. Keep controls and semantic colours separate.
+- [x] Matched the [placement checklist](#placement-checklist) to all 52 entries in `pages.json` at `b33f007`, including the hidden study. The original audit counts below remain historical.
+- [x] Compared the reference and Weight transfer against `b33f007` in Chromium 156.0.8078.79. All 42 PNG pairs were byte-identical. The SVG export retained literal colours. The default braking result was 1,600 N. The 390 px selector and sliders are still narrow and the equation still overflows. This baseline leaves the redesign checks open.
+
+### Repeat the comparison
+
+1. From the repository root, serve the unchanged guide with `python3 -m http.server 8743 --bind 127.0.0.1 --directory docs/guide`. Use Python Playwright and Chromium on PATH (or Playwright’s installed Chromium). Keep browser version, fonts and zoom fixed.
+2. In a second terminal run `python3 tools/capture_guide.py http://127.0.0.1:8743/ ../before`. Use fresh output directories outside the checkout. Repeat after editing with `../after`. Compare matching files side by side and use `diff -qr ../before ../after` to find changes.
+3. Each run uses light and dark at 1440 × 900, 390 × 844 and 320 × 844 with reduced motion. It captures Spread at 100% and 0%, then default braking, acceleration and cornering, followed by cornering at 0 and 12 m/s². For another widget adapt the target and state sequence in both runs. Expand disclosures, wait for the drawing and pause motion at a named stage.
+4. Run the [redesign checks](#checks-for-a-redesign) separately. Record the base revision, browser, states, visible differences, measurements and outstanding issues beside each placement. Keep PNGs out of Git.
 
 ### Work remaining
 
@@ -22,7 +29,6 @@ Each row describes a group of related illustrations. Take only as much as you ca
 
 | Area | Remaining work |
 | --- | --- |
-| Migration preparation | Shared design tokens, per-illustration checklist and screenshot procedure (see above). |
 | Vehicle loads | [Weight transfer](weight-transfer.md), rollover and the coach photo, then [Forces](forces.md). Check the two force scales. |
 | Engine and driveline | [Valve timing](engine.md#the-timing-drive) first, then the [engine and driveline inventory](#engine-and-driveline), including cutaways, torque plots and working gearboxes. |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
@@ -100,6 +106,78 @@ Use the chosen [Quick access widget rules](design-rules.md) for all redesigns. T
 - Keep the guide's existing theme colours, line weights and type hierarchy across views of the same part. Use a flat section for flow, a cutaway for contact and a photograph for recognition. Preserve the part's colour and name across all three. Mark changes of viewpoint explicitly.
 - Use the photograph's width for its caption. A lone portrait often sits against the left edge with most of the row empty. Pair detail and context as in the tractor gearbox. Preserve credits and licence links, with the observation first. Use a consistent credit treatment across the gallery and the truck air reservoir.
 
+## Placement checklist
+
+At the preparation checkpoint, 165 images, six inline SVGs, 73 widget mounts and seven study panels yielded 253 entries after counting the clutch overlay with its photo and adding three coupling help views. The chapter inventories double as checklists. “Expand” marks a disclosure. Check each placement only after verification, including overlays, alternate views, help and photo cards in that widget. Append the result to its row. Search by filename and widget name across chapters before signing off a shared asset. For cockpit and anatomy, open each part card in each vehicle family and check the image, credit and licence against the widget’s photo table.
+
+Reconcile new manifest entries, Markdown images, HTML images, inline SVGs, widget mounts and study panels on each pass. At the preparation checkpoint these pages had no placements — index, reading-guide, auxiliary, glossary, signals, simplifications, how-its-built, simulation, chassis-view, making-a-level, electric-and-hybrid, template (code examples only), inventory, open_questions and illustration-review.
+
+<details><summary>Additional placements · 32 items</summary>
+
+[Driving basics](driving-basics.md)
+
+- [ ] Widget `cockpit`
+
+[Mechanical engineering basics](mechanical-basics.md)
+
+- [ ] `img/spanner-torque.svg`
+- [ ] `img/seesaw-balance.svg`
+- [ ] `img/gear-pair.svg`
+- [ ] `img/planetary-parts.svg`
+- [ ] `img/planetary-shafts.svg`
+- [ ] Widget `planetary-drive` (basics)
+- [ ] `img/sprag-clutch.svg`
+
+[Electrical and electronic engineering basics](electronics-basics.md)
+
+- [ ] `img/alternator-regulation.svg`
+- [ ] `img/rotation-sensors.svg`
+- [ ] `img/rotation-reference.svg`
+
+[The trucks](truck.md)
+
+- [ ] `img/tanker-baffles.svg` (expand)
+- [ ] Widget `cockpit`
+- [ ] `img/cockpit/truck-clutch-pedal.jpg`
+- [ ] `img/cockpit/truck-gear-lever-manual.jpg`
+- [ ] Widget `anatomy`
+
+[The tractors](tractor.md)
+
+- [ ] Widget `cockpit`
+- [ ] `img/cockpit/white-tractor-cab.jpg`
+- [ ] Widget `anatomy`
+
+[The cars](car.md)
+
+- [ ] Widget `anatomy`
+
+[Controls and who drives](controls.md)
+
+- [ ] `img/input-pipeline.svg`
+
+[Illustration styles](illustration-styles.md)
+
+- [ ] Widget `illustration-styles` — Fine Line disc reference
+- [ ] Widget `illustration-styles` — comparison gallery, seven choices across ten styles, including `img/brake-disc-caliper.jpg` (expand)
+
+[Widget design rules](design-rules.md)
+
+- [ ] Widget `design-rules` — Quick access synchroniser (also in Kinds of gearbox)
+
+[A stop in slow motion](braking-study.md)
+
+- [ ] Widget `illustration-styles` — hidden study selector, all ten editions
+- [ ] Panel `car`
+- [ ] Panel `pipes`
+- [ ] Panel `disc`
+- [ ] Panel `section`
+- [ ] Panel `photo` — locator on `img/brake-disc-caliper.jpg`
+- [ ] Panel `curve`
+- [ ] Panel `turn`
+
+</details>
+
 ## Inventory and chapter notes
 
 The audit covers the 31 pages without a review warning in the sidebar manifest at `2311813`. It excludes 17 marked pages from design review. For cleanup, references on those pages and in their widgets still count. The unpublished guide drafts are outside this inventory.
@@ -118,7 +196,7 @@ Use the labelled power path as the orientation map for the next four chapters. T
 
 <details><summary>Inventory · 1 item</summary>
 
-- Widget `driveline`
+- [ ] Widget `driveline`
 
 </details>
 
@@ -130,30 +208,30 @@ The cycle explains one cylinder and then four, while the timing belt asks the re
 
 <details><summary>Inventory · 24 items</summary>
 
-- `img/engine-overview.svg`
-- Widget `engine-cycle`
-- `img/idle-screw.svg`
-- `img/mechanical-governor.svg`
-- `img/carburettor.svg`
-- Widget `torque-curve`
-- `img/turbocharger.svg`
-- `img/pedal-map.svg`
-- `img/governor-droop.svg`
-- Widget `camshaft`
-- `img/engine-gallery/cylinder-head-valves.jpg`
-- `img/engine-camshaft-arrangements.svg`
-- Widget `timing-drive`
-- Widget `variable-valve-timing`
-- `img/engine-accessory-drive.svg`
-- `img/engine-cutaway-systems.svg`
-- `img/engine-air-path.svg`
-- `img/engine-gallery/bmw-inline-six-block.jpg`
-- `img/engine-gallery/porsche-carburettor.jpg`
-- `img/engine-gallery/garrett-turbocharger.jpg`
-- `img/engine-gallery/gaz-21-engine.jpg`
-- `img/engine-gallery/subaru-flat-four.jpg`
-- `img/anatomy/tractor-engine.jpg`
-- `img/engine-gallery/man-v8-diesel.jpg`
+- [ ] `img/engine-overview.svg`
+- [ ] Widget `engine-cycle`
+- [ ] `img/idle-screw.svg` (expand)
+- [ ] `img/mechanical-governor.svg` (expand)
+- [ ] `img/carburettor.svg` (expand)
+- [ ] Widget `torque-curve`
+- [ ] `img/turbocharger.svg` (expand)
+- [ ] `img/pedal-map.svg`
+- [ ] `img/governor-droop.svg`
+- [ ] Widget `camshaft`
+- [ ] `img/engine-gallery/cylinder-head-valves.jpg` (expand)
+- [ ] `img/engine-camshaft-arrangements.svg` (expand)
+- [ ] Widget `timing-drive`
+- [ ] Widget `variable-valve-timing` (expand)
+- [ ] `img/engine-accessory-drive.svg`
+- [ ] `img/engine-cutaway-systems.svg`
+- [ ] `img/engine-air-path.svg`
+- [ ] `img/engine-gallery/bmw-inline-six-block.jpg`
+- [ ] `img/engine-gallery/porsche-carburettor.jpg`
+- [ ] `img/engine-gallery/garrett-turbocharger.jpg`
+- [ ] `img/engine-gallery/gaz-21-engine.jpg`
+- [ ] `img/engine-gallery/subaru-flat-four.jpg`
+- [ ] `img/anatomy/tractor-engine.jpg`
+- [ ] `img/engine-gallery/man-v8-diesel.jpg`
 
 </details>
 
@@ -163,23 +241,26 @@ The cycle explains one cylinder and then four, while the timing belt asks the re
 
 Keep the progression from fan to lock-up. The impeller is orange on the left until the lock-up view puts it on the right. Mark the changed viewpoint or keep the engine side fixed. The photo has seven numbered parts. The cutaway carries over 2, 3 and 4. Keep those useful matches and mark the pressure plate inside assembly 1 so readers can find it behind the cover.
 
-<details><summary>Inventory · 15 items</summary>
+<details><summary>Inventory · 18 items</summary>
 
-- `img/coupling-overview.svg`
-- `img/friction-clutch.svg`
-- `img/clutch-kit-pressure-plate-disc.jpg` with inline numbered overlay
-- Widget `diaphragm-spring`
-- Widget `coupling-fans` (air)
-- Widget `coupling-fans` (oil)
-- Widget `coupling-fans` (housing)
-- `img/fluid-coupling-wheels.svg`
-- Widget `coupling-fans` (shaped wheels)
-- `img/stator.svg`
-- Widget `coupling-fans` (stator)
-- `img/stator-freewheel.svg`
-- Widget `coupling-fans` (lock-up)
-- `img/dual-clutch-paths.svg`
-- `img/converter.svg`
+- [ ] `img/coupling-overview.svg`
+- [ ] `img/friction-clutch.svg`
+- [ ] `img/clutch-kit-pressure-plate-disc.jpg` with inline numbered overlay (expand)
+- [ ] Widget `diaphragm-spring`
+- [ ] Widget `coupling-fans` (air)
+- [ ] Widget `coupling-fans` (oil)
+- [ ] Widget `coupling-fans` (housing)
+- [ ] `img/fluid-coupling-wheels.svg`
+- [ ] Widget `coupling-fans` (shaped wheels)
+- [ ] Shaped wheels help — `img/fluid-coupling-wheels.svg` (#fc-force)
+- [ ] `img/stator.svg`
+- [ ] Widget `coupling-fans` (stator)
+- [ ] Stator help — `img/fluid-coupling-wheels.svg` (#fc-cut)
+- [ ] `img/stator-freewheel.svg`
+- [ ] Widget `coupling-fans` (lock-up)
+- [ ] Lock-up help — `img/fluid-coupling-wheels.svg` (#fc-lockup)
+- [ ] `img/dual-clutch-paths.svg`
+- [ ] `img/converter.svg` (expand)
 
 </details>
 
@@ -191,9 +272,9 @@ The centrifugal clutch lets readers compare both speeds at once. Give the two lo
 
 <details><summary>Inventory · 3 items</summary>
 
-- `img/wet-multiplate-clutch.svg`
-- `img/centrifugal-clutch.svg`
-- `img/magnetic-powder-clutch.svg`
+- [ ] `img/wet-multiplate-clutch.svg`
+- [ ] `img/centrifugal-clutch.svg`
+- [ ] `img/magnetic-powder-clutch.svg`
 
 </details>
 
@@ -203,15 +284,16 @@ The centrifugal clutch lets readers compare both speeds at once. Give the two lo
 
 The tiny gears and distant lever in the obstacle demo make the load hard to follow. Enlarge the point of contact, mark the output and show which side stalls. Link the selected gear and road speed to the shift graph with the same marker and example.
 
-<details><summary>Inventory · 7 items</summary>
+<details><summary>Inventory · 8 items</summary>
 
-- `img/gearbox-overview.svg`
-- `img/tractor-cutaway.jpg` shown as a crop and a full view
-- Widget `gear-pair`
-- Widget `bicycle-gears`
-- `img/transfer-case.svg`
-- Widget `gear-speed`
-- Widget `rev-match`
+- [ ] `img/gearbox-overview.svg`
+- [ ] `img/tractor-cutaway.jpg` (crop)
+- [ ] `img/tractor-cutaway.jpg` (full)
+- [ ] Widget `gear-pair`
+- [ ] Widget `bicycle-gears` (expand)
+- [ ] `img/transfer-case.svg` (expand)
+- [ ] Widget `gear-speed`
+- [ ] Widget `rev-match`
 
 </details>
 
@@ -221,40 +303,42 @@ The tiny gears and distant lever in the obstacle demo make the load hard to foll
 
 The collar, lever and synchroniser use a slider, gear buttons and playback for related steps. Keep a common selected-gear label and highlight the same collar. Caption the two end views “Blocked” and “Aligned” on screen. Mark the white and black teeth with leaders. Split the three planetary output rows into selectable states at phone width.
 
-<details><summary>Inventory · 32 items</summary>
+<details><summary>Inventory · 34 items</summary>
 
-- `img/gearbox-pairs.png`
-- `img/dog-clutch-free.png` with inline callouts
-- `img/dog-clutch-locked.png` with inline callouts
-- Widget `manual-gearbox` (two pairs)
-- Widget `manual-gearbox` (six gears)
-- Widget `manual-gearbox` (reverse)
-- Widget `shift-linkage`
-- `img/reverse-lockout.svg`
-- Widget `synchroniser`
-- `img/synchroniser-exploded.png`
-- `img/synchroniser-section.png`
-- `img/synchro-sleeve.png` and `img/synchro-blocker.png` layered in the blocked and aligned views
-- `img/synchroniser-teeth.svg`
-- `img/double-clutch-downshift.svg` and `img/double-clutch-upshift.svg`
-- Inline SVG of the truck gear knob
-- `img/anatomy/truck-gearbox-amt.jpg`
-- `img/dual-clutch-shafts.svg`
-- `img/sequential-four-speed.svg`
-- `img/gearbox-sequential-aprilia.jpg`
-- Widget `planetary-drive` (automatic)
-- `img/planetary-output-clutches.svg`
-- `img/planetary-series.svg`
-- `img/parking-pawl.svg`
-- Widget `powershift-ranges`
-- Widget `belt-cvt`
-- `img/cvt-pulley.jpg`
-- `img/cvt-van-doorne.jpg`
-- `img/cvt-scooter.jpg`
-- `img/cvt-toyota-cutaway.jpg`
-- Widget `hydrostatic`
-- Widget `planetary-drive` (power split)
-- `img/gearbox-cutaway-manual.jpg`
+- [ ] `img/gearbox-pairs.png`
+- [ ] `img/dog-clutch-free.png` with inline callouts
+- [ ] `img/dog-clutch-locked.png` with inline callouts
+- [ ] Widget `manual-gearbox` (two pairs)
+- [ ] Widget `manual-gearbox` (six gears)
+- [ ] Widget `manual-gearbox` (reverse)
+- [ ] Widget `shift-linkage`
+- [ ] `img/reverse-lockout.svg` (expand)
+- [ ] Widget `synchroniser`
+- [ ] `img/synchroniser-exploded.png` (expand)
+- [ ] `img/synchroniser-section.png` (expand)
+- [ ] `img/synchro-sleeve.png` and `img/synchro-blocker.png` (blocked, expand)
+- [ ] Same layers (aligned, expand)
+- [ ] `img/synchroniser-teeth.svg` (expand)
+- [ ] `img/double-clutch-downshift.svg` (expand)
+- [ ] `img/double-clutch-upshift.svg` (expand)
+- [ ] Inline SVG of the truck gear knob (expand)
+- [ ] `img/anatomy/truck-gearbox-amt.jpg`
+- [ ] `img/dual-clutch-shafts.svg`
+- [ ] `img/sequential-four-speed.svg`
+- [ ] `img/gearbox-sequential-aprilia.jpg`
+- [ ] Widget `planetary-drive` (automatic)
+- [ ] `img/planetary-output-clutches.svg` (expand)
+- [ ] `img/planetary-series.svg` (expand)
+- [ ] `img/parking-pawl.svg`
+- [ ] Widget `powershift-ranges` (expand)
+- [ ] Widget `belt-cvt`
+- [ ] `img/cvt-pulley.jpg`
+- [ ] `img/cvt-van-doorne.jpg`
+- [ ] `img/cvt-scooter.jpg`
+- [ ] `img/cvt-toyota-cutaway.jpg`
+- [ ] Widget `hydrostatic`
+- [ ] Widget `planetary-drive` (power split)
+- [ ] `img/gearbox-cutaway-manual.jpg`
 
 </details>
 
@@ -266,18 +350,18 @@ The rack and 3D gear views are a strong pair. Preserve left and right wheel orde
 
 <details><summary>Inventory · 12 items</summary>
 
-- `img/differential-overview.svg`
-- Widget `final-drive`
-- Widget `diff-turn`
-- Widget `diff-racks`
-- Widget `diff-open`
-- `img/differential-cutaway.jpg`
-- Widget `diff-clutch`
-- Widget `diff-open` (Torsen)
-- Widget `diff-torsen`
-- Widget `diff-clutch` (lock)
-- `img/differential.svg`
-- Widget `diff-centre`
+- [ ] `img/differential-overview.svg`
+- [ ] Widget `final-drive`
+- [ ] Widget `diff-turn`
+- [ ] Widget `diff-racks`
+- [ ] Widget `diff-open`
+- [ ] `img/differential-cutaway.jpg`
+- [ ] Widget `diff-clutch` (expand)
+- [ ] Widget `diff-open` (Torsen) (expand)
+- [ ] Widget `diff-torsen` (expand)
+- [ ] Widget `diff-clutch` (lock) (expand)
+- [ ] `img/differential.svg`
+- [ ] Widget `diff-centre`
 
 </details>
 
@@ -289,9 +373,9 @@ The first two drawings explain the tank. A long middle section on combustion has
 
 <details><summary>Inventory · 3 items</summary>
 
-- `img/fuel-tank-gauge.svg`
-- `img/fuel-tank-baffles.svg`
-- Widget `fuel-burn`
+- [ ] `img/fuel-tank-gauge.svg`
+- [ ] `img/fuel-tank-baffles.svg` (expand)
+- [ ] Widget `fuel-burn`
 
 </details>
 
@@ -303,10 +387,10 @@ The circuit, radiator and thermostat form a useful sequence. Highlight the compo
 
 <details><summary>Inventory · 4 items</summary>
 
-- `img/cooling-circuit.svg`
-- `img/radiator-cutaway.svg`
-- `img/wax-thermostat.svg`
-- `img/engine-compartment-airflow.svg`
+- [ ] `img/cooling-circuit.svg`
+- [ ] `img/radiator-cutaway.svg`
+- [ ] `img/wax-thermostat.svg`
+- [ ] `img/engine-compartment-airflow.svg` (expand)
 
 </details>
 
@@ -320,14 +404,14 @@ The pressure footprint is a small plot with a tiny scale. Crop unused margins an
 
 <details><summary>Inventory · 8 items</summary>
 
-- `img/tyre-parts.svg`
-- `img/tyre-footprint-pressure.jpg`
-- `img/tyre-grip-sources.svg`
-- `img/tyre-mu-limit.svg`
-- `img/tyre-racing-slicks.jpg`
-- `img/tyre-road-tread.jpg`
-- `img/tyre-winter-sipes.jpg`
-- `img/tyre-tractor-lugs.jpg`
+- [ ] `img/tyre-parts.svg`
+- [ ] `img/tyre-footprint-pressure.jpg`
+- [ ] `img/tyre-grip-sources.svg`
+- [ ] `img/tyre-mu-limit.svg`
+- [ ] `img/tyre-racing-slicks.jpg`
+- [ ] `img/tyre-road-tread.jpg`
+- [ ] `img/tyre-winter-sipes.jpg`
+- [ ] `img/tyre-tractor-lugs.jpg`
 
 </details>
 
@@ -339,12 +423,12 @@ Use the curve and the live marker together. Keep the peak and locked endpoint la
 
 <details><summary>Inventory · 6 items</summary>
 
-- `img/slip-ratio.svg`
-- `img/slip-angle.svg`
-- `img/grip-curve.svg`
-- Widget `slip-grip`
-- `img/friction-ellipse.svg`
-- `img/load-sensitivity.svg`
+- [ ] `img/slip-ratio.svg`
+- [ ] `img/slip-angle.svg`
+- [ ] `img/grip-curve.svg`
+- [ ] Widget `slip-grip`
+- [ ] `img/friction-ellipse.svg`
+- [ ] `img/load-sensitivity.svg`
 
 </details>
 
@@ -356,15 +440,15 @@ The eight tread drawings and six photos use different orders. Match their order 
 
 <details><summary>Inventory · 9 items</summary>
 
-- `img/tractor-tracks-mud.jpg`
-- `img/tyre-treads.svg`
-- `img/tyre-road-tread.jpg`
-- `img/tyre-winter-sipes.jpg`
-- `img/tyre-studded.jpg`
-- `img/tyre-mud-terrain.jpg`
-- `img/tyre-tractor-lugs.jpg`
-- `img/tyre-racing-slicks.jpg`
-- `img/surface-grip.svg`
+- [ ] `img/tractor-tracks-mud.jpg`
+- [ ] `img/tyre-treads.svg`
+- [ ] `img/tyre-road-tread.jpg`
+- [ ] `img/tyre-winter-sipes.jpg`
+- [ ] `img/tyre-studded.jpg`
+- [ ] `img/tyre-mud-terrain.jpg`
+- [ ] `img/tyre-tractor-lugs.jpg`
+- [ ] `img/tyre-racing-slicks.jpg`
+- [ ] `img/surface-grip.svg`
 
 </details>
 
@@ -376,13 +460,13 @@ At 2° both construction lines leave the panel before meeting. Show a small over
 
 <details><summary>Inventory · 7 items</summary>
 
-- `img/speed-squared.svg`
-- `img/bicycle-model.svg`
-- `img/speed-wider-circle.svg`
-- Widget `ackermann`
-- `img/ackermann-linkage.svg`
-- `img/compliance-steer.svg`
-- `img/steer-taper.svg`
+- [ ] `img/speed-squared.svg`
+- [ ] `img/bicycle-model.svg`
+- [ ] `img/speed-wider-circle.svg`
+- [ ] Widget `ackermann`
+- [ ] `img/ackermann-linkage.svg`
+- [ ] `img/compliance-steer.svg`
+- [ ] `img/steer-taper.svg` (expand)
 
 </details>
 
@@ -394,13 +478,13 @@ Carry the orange anti-roll bar from diagram to widget and mark it in the undersi
 
 <details><summary>Inventory · 7 items</summary>
 
-- `img/suspension.svg`
-- `img/suspension-spring-damper-cutaway.jpg`
-- `img/damper-valves.svg`
-- `img/suspension-sway-bar.jpg`
-- Widget `anti-roll-bar`
-- Widget `anti-dive`
-- Widget `swing-axle`
+- [ ] `img/suspension.svg`
+- [ ] `img/suspension-spring-damper-cutaway.jpg`
+- [ ] `img/damper-valves.svg` (expand)
+- [ ] `img/suspension-sway-bar.jpg`
+- [ ] Widget `anti-roll-bar`
+- [ ] Widget `anti-dive`
+- [ ] Widget `swing-axle`
 
 </details>
 
@@ -412,9 +496,9 @@ Keep the axle load changes visible next to the tyres. Pair the side and rear vie
 
 <details><summary>Inventory · 3 items</summary>
 
-- Widget `weight-transfer`
-- Widget `rollover`
-- `img/coach-tilt-table.jpg`
+- [ ] Widget `weight-transfer` — baseline only (see [preparation checks](#preparation-checks))
+- [ ] Widget `rollover`
+- [ ] `img/coach-tilt-table.jpg`
 
 </details>
 
@@ -426,9 +510,9 @@ The path drawing answers where the car goes. The widget switches to angle arithm
 
 <details><summary>Inventory · 3 items</summary>
 
-- `img/understeer.svg`
-- `img/car-oversteer-wet.jpg`
-- Widget `steer-balance`
+- [ ] `img/understeer.svg`
+- [ ] `img/car-oversteer-wet.jpg`
+- [ ] Widget `steer-balance` (expand)
 
 </details>
 
@@ -440,8 +524,8 @@ Label the intersection where drag overtakes rolling resistance. Reuse the chapte
 
 <details><summary>Inventory · 2 items</summary>
 
-- `img/resistance.svg`
-- `img/racing-car-wings-side.jpg`
+- [ ] `img/resistance.svg`
+- [ ] `img/racing-car-wings-side.jpg`
 
 </details>
 
@@ -453,8 +537,8 @@ The compass resolves “from” and “towards” clearly. Put the car on that s
 
 <details><summary>Inventory · 2 items</summary>
 
-- `img/windsock-motorway.jpg`
-- `img/wind-from.svg`
+- [ ] `img/windsock-motorway.jpg`
+- [ ] `img/wind-from.svg`
 
 </details>
 
@@ -468,20 +552,20 @@ The hardware comparison is clear. Connect the pedal to it with a master-cylinder
 
 <details><summary>Inventory · 14 items</summary>
 
-- `img/brake-hardware.svg`
-- `img/brake-disc-caliper.jpg`
-- `img/drum-brake-shoes-backplate.jpg`
-- Widget `brake-energy-split`
-- `img/brake-axle-lock.svg`
-- `img/brake-two-ways.svg`
-- `img/brake-drum-in-hat.svg`
-- `img/car-oversteer-wet.jpg`
-- `img/brake-fade.svg`
-- Widget `brake-energy`
-- `img/air-brake-chamber.svg`
-- `img/oil-retarder.svg`
-- `img/exhaust-brake.svg`
-- `img/compression-release-brake.svg`
+- [ ] `img/brake-hardware.svg`
+- [ ] `img/brake-disc-caliper.jpg` (expand)
+- [ ] `img/drum-brake-shoes-backplate.jpg` (expand)
+- [ ] Widget `brake-energy-split` (expand)
+- [ ] `img/brake-axle-lock.svg`
+- [ ] `img/brake-two-ways.svg`
+- [ ] `img/brake-drum-in-hat.svg` (expand)
+- [ ] `img/car-oversteer-wet.jpg` (expand)
+- [ ] `img/brake-fade.svg`
+- [ ] Widget `brake-energy`
+- [ ] `img/air-brake-chamber.svg`
+- [ ] `img/oil-retarder.svg`
+- [ ] `img/exhaust-brake.svg`
+- [ ] `img/compression-release-brake.svg`
 
 </details>
 
@@ -493,14 +577,14 @@ The red hydraulic circuit becomes blue in the enlarged valve view. Mark which br
 
 <details><summary>Inventory · 8 items</summary>
 
-- `img/abs-grip-curve.svg`
-- `img/abs-steering.svg`
-- `img/abs-hydraulic-layout.svg`
-- Widget `abs-modulator`
-- `img/abs-split-grip.svg`
-- `img/esc.svg`
-- `img/truck-roll-stability.svg`
-- `img/esc-off.svg`
+- [ ] `img/abs-grip-curve.svg`
+- [ ] `img/abs-steering.svg`
+- [ ] `img/abs-hydraulic-layout.svg`
+- [ ] Widget `abs-modulator` (expand)
+- [ ] `img/abs-split-grip.svg` (expand)
+- [ ] `img/esc.svg`
+- [ ] `img/truck-roll-stability.svg`
+- [ ] `img/esc-off.svg`
 
 </details>
 
@@ -512,9 +596,9 @@ The slope bars make it easy to compare three forces. Keep the limiting bar label
 
 <details><summary>Inventory · 3 items</summary>
 
-- Widget `holding-slope`
-- `img/auto-hold.svg`
-- `img/park-on-ice.svg`
+- [ ] Widget `holding-slope`
+- [ ] `img/auto-hold.svg`
+- [ ] `img/park-on-ice.svg` (expand)
 
 </details>
 
@@ -528,14 +612,14 @@ Keep yaw, pitch and roll in the order established by the opening triptych. Label
 
 <details><summary>Inventory · 8 items</summary>
 
-- `img/hitch-motion.svg`
-- `img/fifth-wheel-plate.jpg`
-- Widget `fifth-wheel`
-- `img/semi-coupling.svg`
-- `img/rig-corner-paths.svg`
-- Widget `off-tracking`
-- `img/jackknife.svg`
-- `img/trailer-brakes.svg`
+- [ ] `img/hitch-motion.svg`
+- [ ] `img/fifth-wheel-plate.jpg`
+- [ ] Widget `fifth-wheel`
+- [ ] `img/semi-coupling.svg` (expand)
+- [ ] `img/rig-corner-paths.svg`
+- [ ] Widget `off-tracking`
+- [ ] `img/jackknife.svg`
+- [ ] `img/trailer-brakes.svg`
 
 </details>
 
@@ -547,23 +631,23 @@ The five-connection overview is a good index. Carry its names and callouts into 
 
 <details><summary>Inventory · 17 items</summary>
 
-- `img/five-connections.svg`
-- `img/anatomy/tractor-drawbar.jpg`
-- `img/drawbar-eye.svg`
-- Widget `drawbar`
-- `img/anatomy/tractor-hitch.jpg`
-- Widget `hitch-points`
-- `img/hitch-lift-chain.svg`
-- Widget `mower-joints`
-- Widget `implement-load`
-- `img/tractor-plough-hitch.jpg`
-- `img/draft-weight-transfer.svg`
-- `img/position-draft-control.svg`
-- `img/anatomy/tractor-pto.jpg`
-- `img/pto-shaft-guard-topper.jpg`
-- `img/pto-driveshaft.svg`
-- `img/hydraulic-remote.svg`
-- `img/anatomy/tractor-isobus.jpg`
+- [ ] `img/five-connections.svg`
+- [ ] `img/anatomy/tractor-drawbar.jpg`
+- [ ] `img/drawbar-eye.svg`
+- [ ] Widget `drawbar`
+- [ ] `img/anatomy/tractor-hitch.jpg`
+- [ ] Widget `hitch-points`
+- [ ] `img/hitch-lift-chain.svg`
+- [ ] Widget `mower-joints`
+- [ ] Widget `implement-load`
+- [ ] `img/tractor-plough-hitch.jpg`
+- [ ] `img/draft-weight-transfer.svg`
+- [ ] `img/position-draft-control.svg`
+- [ ] `img/anatomy/tractor-pto.jpg`
+- [ ] `img/pto-shaft-guard-topper.jpg`
+- [ ] `img/pto-driveshaft.svg`
+- [ ] `img/hydraulic-remote.svg`
+- [ ] `img/anatomy/tractor-isobus.jpg`
 
 </details>
 
@@ -575,9 +659,9 @@ The overview ends at “Pneumatic equipment”. Extend the outlet to the two ser
 
 <details><summary>Inventory · 3 items</summary>
 
-- `img/truck-air-overview.svg`
-- `img/anatomy/truck-air-tanks.jpg`
-- `img/truck-air-purge.svg`
+- [ ] `img/truck-air-overview.svg`
+- [ ] `img/anatomy/truck-air-tanks.jpg`
+- [ ] `img/truck-air-purge.svg`
 
 </details>
 
@@ -597,7 +681,7 @@ Demisting shows the order of the cabin components but leaves the refrigerant cir
 
 <details><summary>Inventory · 1 item</summary>
 
-- `img/demisting-airflow.svg`
+- [ ] `img/demisting-airflow.svg`
 
 </details>
 
@@ -609,18 +693,18 @@ Pair the 2D and 3D examples at the same satellite count and clock error. Keep Ro
 
 <details><summary>Inventory · 12 items</summary>
 
-- Widget `trilateration`
-- Widget `trilateration-3d`
-- Widget `gps-clock`
-- Widget `gps-clock-3d`
-- `img/latitude-longitude.svg`
-- Widget `latlon-globe`
-- `img/geodetic-latitude.svg`
-- `img/satellite-geometry.svg`
-- `img/ground-speed-radar.svg`
-- Widget `odometer`
-- `img/imu-sensors.svg`
-- `img/navigation-sensor-fusion.svg`
+- [ ] Widget `trilateration`
+- [ ] Widget `trilateration-3d`
+- [ ] Widget `gps-clock`
+- [ ] Widget `gps-clock-3d`
+- [ ] `img/latitude-longitude.svg`
+- [ ] Widget `latlon-globe`
+- [ ] `img/geodetic-latitude.svg` (expand)
+- [ ] `img/satellite-geometry.svg`
+- [ ] `img/ground-speed-radar.svg`
+- [ ] Widget `odometer`
+- [ ] `img/imu-sensors.svg`
+- [ ] `img/navigation-sensor-fusion.svg`
 
 </details>
 
@@ -634,7 +718,7 @@ Keep the named force list. Very short resistance arrows are hard to pick. Show t
 
 <details><summary>Inventory · 1 item</summary>
 
-- Widget `forces`
+- [ ] Widget `forces`
 
 </details>
 

@@ -22,6 +22,17 @@
   --fig-orange: #c45a12;
   --fig-green: #2e7d32;
   --fig-red: #b3261e;
+  /* Fine Line artwork has its own paper in both themes. Keep controls and
+     semantic colours on the theme tokens above. Widths assume a 640-unit view. */
+  --fine-paper: #fcfcf9;
+  --fine-ink: #193337;
+  --fine-face: #f4f7f4;
+  --fine-edge: #c5d5d1;
+  --fine-accent: #e34a23;
+  --fine-outline: 2.4;
+  --fine-seam: 1.3;
+  --fine-cap: round;
+  --fine-join: round;
   --font-ui: system-ui, sans-serif;
   --side-w: 15.5rem;
   --outline-w: 13rem;

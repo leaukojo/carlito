@@ -1,9 +1,12 @@
 // Study plates only. Every drawing has its own paint servers and explicit SVG
 // attributes, so it can be saved at any slider position without the reader CSS.
 // Colours, in order: paper, ink, face, edge, accent. Weights at 640 units wide.
+const fine = GuideKit.fineLine();
 export const styles = [
   {
-    id: 'line', name: 'Fine Line', colours: 'fcfcf9 193337 f4f7f4 c5d5d1 e34a23', weight: 2.4,
+    id: 'line', name: 'Fine Line', weight: fine.outline,
+    bg: fine.paper, ink: fine.ink, face: fine.face, edge: fine.edge, hot: fine.accent,
+    seam: fine.seam, cap: fine.cap, join: fine.join,
     idea: 'Quiet contours, one vermilion gesture.',
     rule: 'Round the ends of thin lines. Leave broad faces almost bare and put a pale wash on the narrow returns. Mark centres with a fine ring. On a model, draw only the silhouette and changes of plane.',
     cost: 'The guide standard. Keep outer edges stronger than interior lines and check contact gaps on a phone.'
@@ -63,8 +66,10 @@ export const styles = [
     cost: 'Holds up during motion. Open up small gaps before using the heavy outlines on a detailed gear train.'
   }
 ].map((s, i) => {
+  const number = String(i + 1).padStart(2, '0');
+  if (!s.colours) return { ...s, number };
   const [bg, ink, face, edge, hot] = s.colours.split(' ').map(v => '#' + v);
-  return { ...s, bg, ink, face, edge, hot, number: String(i + 1).padStart(2, '0') };
+  return { ...s, bg, ink, face, edge, hot, number };
 });
 
 export const views = {
@@ -132,7 +137,7 @@ function pens(s, uid) {
   if (id === 'cel') {
     face = gradient('cel', [[0,'white'],[45,'white'],[45,'#bdd8f3'],[80,'#bdd8f3'],[80,edge]]);
   }
-  const detail = (d, colour = ink) => line(d, colour, Math.max(1.3, w * .53));
+  const detail = (d, colour = ink) => line(d, colour, s.seam ?? Math.max(1.3, w * .53));
   const axis = d => line(d, ink, blueprint ? 1.7 : 1.4, 'opacity=".55" stroke-dasharray="12 6 2 6"');
   function layer(body) {
     if (id === 'paper') return move(6, 7, body, 'opacity=".23" style="filter:brightness(.3)"') + body;
@@ -320,8 +325,9 @@ export function drawing(s, key, value, uid, angle = 36) {
   const body = plates[key](p, value, angle);
   const h = heights[key];
   const paper = key === 'curve' ? s.bg : p.ground;
+  const { cap = s.id === 'signal' ? 'butt' : 'round', join = 'round' } = s;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 ${h}" role="img"
-    aria-label="${views[key][1]}" stroke-linecap="${s.id === 'signal' ? 'butt' : 'round'}" stroke-linejoin="round">
+    aria-label="${views[key][1]}" stroke-linecap="${cap}" stroke-linejoin="${join}">
     <title>${views[key][1]}</title><defs>${p.definitions()}</defs>
     <rect width="640" height="${h}" fill="${paper}"/>${body}</svg>`;
 }
