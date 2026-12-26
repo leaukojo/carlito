@@ -206,9 +206,40 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (af1bdc8)](https://github.co
   <a href="img/review/vvt-5d3fab5-advance.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="522" src="img/review/vvt-5d3fab5-advance.webp" alt="Phaser above the chart and slider. The inlet opens at −50° and closes at 180°. Open full size."></a>
 </div>
 
+## Accessory belt
+
+<!-- Compared: engine.md `img/engine-accessory-drive.svg` -->
+
+**Accessory belt · Ready for human review** · [See the engine figure](engine.md#accessory-belt) · [See the checks](illustration-review.md#the-engine)
+
+Trace the belt from the crankshaft pulley up to the alternator. Between the alternator and the air-conditioning compressor, the tensioner presses down on the back of the belt. The new outline follows the same path. All five labels are larger.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (3bd831f)](https://github.com/leaukojo/carlito/commit/3bd831fad0360805bbd386c8688b8702265c1a35) · [After (495d940)](https://github.com/leaukojo/carlito/commit/495d94056c7f67f60545cb2189739fa89d3df8df)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/belt-3bd831f-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="420" src="img/review/belt-3bd831f-1440.webp" alt="The belt dips under the tensioner between the two accessories. Open full size."></a>
+  <a href="img/review/belt-495d940-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="448" src="img/review/belt-495d940-1440.webp" alt="The outlined belt bends under the tensioner. Larger labels identify each pulley. Open full size."></a>
+</div>
+
+**390 × 844 · Light**
+
+<div class="review-pair">
+  <a href="img/review/belt-3bd831f-390.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="358" height="287" src="img/review/belt-3bd831f-390.webp" alt="The belt dips under the tensioner between the two accessories. Open full size."></a>
+  <a href="img/review/belt-495d940-390.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="358" height="305" src="img/review/belt-495d940-390.webp" alt="The outlined belt bends under the tensioner. Larger labels identify each pulley. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/belt-3bd831f-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="237" src="img/review/belt-3bd831f-320.webp" alt="The belt dips under the tensioner between the two accessories. Open full size."></a>
+  <a href="img/review/belt-495d940-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="251" src="img/review/belt-495d940-320.webp" alt="The outlined belt bends under the tensioner. Larger labels identify each pulley. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-247 placements still need review. Shared illustrations appear under each chapter that uses them.
+246 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -320,7 +351,7 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (af1bdc8)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>The engine · 22</summary>
+<details class="review-list"><summary>The engine · 21</summary>
 
 [Open The engine](engine.md)
 
@@ -336,7 +367,6 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (af1bdc8)](https://github.co
 - Widget `camshaft`
 - `img/engine-gallery/cylinder-head-valves.jpg` (expand)
 - `img/engine-camshaft-arrangements.svg` (expand)
-- `img/engine-accessory-drive.svg`
 - `img/engine-cutaway-systems.svg`
 - `img/engine-air-path.svg`
 - `img/engine-gallery/bmw-inline-six-block.jpg`

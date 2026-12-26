@@ -6,11 +6,11 @@
 
 ## Fine Line migration
 
-**Next up — migrate [the accessory belt](engine.md#accessory-belt) (`img/engine-accessory-drive.svg`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — migrate [the diesel engine cutaway](engine.md#other-parts-in-and-around-the-engine) (`img/engine-cutaway-systems.svg`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive and variable valve timing. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing and the accessory belt. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -21,7 +21,7 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 
 ### Next illustration
 
-Capture the original accessory belt. Trace the belt from the crankshaft around the alternator and air-conditioning compressor. Check which side touches the tensioner and compare the pulley labels with the timing drive.
+Capture the diesel engine cutaway. Trace the oil from the sump through the pump and filter to the crankshaft bearing. Check the head gasket, glow plug and engine mount leaders on a phone.
 
 ### Preparation checks
 
@@ -44,7 +44,7 @@ Each row describes a group of related illustrations. Take only as much as you ca
 | --- | --- |
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
-| Engine and driveline | [Timing drive](illustration-gallery.md#the-timing-drive) and [variable valve timing](illustration-gallery.md#variable-valve-timing) complete. [Accessory belt](engine.md#accessory-belt) next, then the [engine and driveline inventory](#engine-and-driveline), including cutaways, torque plots and working gearboxes. |
+| Engine and driveline | [Timing drive](illustration-gallery.md#the-timing-drive), [variable valve timing](illustration-gallery.md#variable-valve-timing) and [accessory belt](illustration-gallery.md#accessory-belt) complete. [Diesel cutaway](engine.md#other-parts-in-and-around-the-engine) next, then the [engine and driveline inventory](#engine-and-driveline), including cutaways, torque plots and working gearboxes. |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
 | Trucks and tractors | [Trucks](truck.md), [tractors](tractor.md), [towing, implements and air supply](#trucks-and-tractors). Check shared vehicle views in every chapter that uses them. |
@@ -258,7 +258,8 @@ The cycle explains one cylinder and then four, while the timing belt asks the re
 - [x] Widget `variable-valve-timing` (expand) — [Fine Line comparison](illustration-gallery.md#variable-valve-timing), `af1bdc8` to `5d3fab5`. All 41 settings matched the original rotor angles, lift curves, endpoints and readings. A 40° advance moves the cam 20° ahead and the inlet event from −10°…220° to −50°…180°. Retarding by 40° gives 30°…260°. Duration stays at 230° across the cycle boundary.
   - Chromium 156.0.8078.79 with reduced motion. Captured −40°, 0° and +40° at 1440, 390 and 320 px in both themes. Tracks span 290, 304 and 234 px respectively, up from 4 px on both phones. At 390 px the panel grew from 370 to 532 px.
   - Checked keyboard focus, pointer and arrow sweeps both ways and return to reference. At normal and 125% text size the track, widget height, result height and following paragraph stayed fixed. Gallery and docs checks passed.
-- [ ] `img/engine-accessory-drive.svg`
+- [x] `img/engine-accessory-drive.svg` — [Accessory belt](illustration-gallery.md#accessory-belt), `3bd831f` to `495d940`. Kept all four pitch circles and the original belt path under one uniform scale. All eight contact points matched the radii and tangents within 0.01 original drawing units. Only the tensioner contacts the back of the belt.
+  - Chromium 156.0.8078.79 with reduced motion. Checked the five labels and leaders at 1440, 390 and 320 px in both themes at normal and 125% text size. At 320 px the labels grew from 8.8 to 12.6 px and the drawing from 206 to 221 px tall. Kept the caption and alt text. Gallery and docs checks passed.
 - [ ] `img/engine-cutaway-systems.svg`
 - [ ] `img/engine-air-path.svg`
 - [ ] `img/engine-gallery/bmw-inline-six-block.jpg`
