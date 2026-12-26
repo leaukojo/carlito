@@ -46,6 +46,7 @@ Each row describes a group of related illustrations. Take only as much as you ca
 | Instruments and auxiliary systems | [Climate control, position and distance](#instruments-and-auxiliary-systems). Include the 3D views. |
 | Basics and other pages | [Driving](driving-basics.md), [mechanics](mechanical-basics.md), [electronics](electronics-basics.md), [cars](car.md) and [controls](controls.md). Check shared cockpit and anatomy views. |
 | Final pass | Reconcile the current page manifest with completed work. Include new or previously unreviewed pages and the [writer’s synchroniser](design-rules.md). Keep the alternative style studies available as comparisons. |
+| After migration | [Independent page-by-page factual review](factual-review.md) of human-approved pages. Preserve approved prose and correct only verified illustration issues; propose text corrections separately. |
 
 ### Passing work on
 
