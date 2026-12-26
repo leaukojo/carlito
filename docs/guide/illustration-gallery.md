@@ -237,9 +237,42 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (3bd831f)](https://github.co
   <a href="img/review/belt-495d940-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="251" src="img/review/belt-495d940-320.webp" alt="The outlined belt bends under the tensioner. Larger labels identify each pulley. Open full size."></a>
 </div>
 
+## Diesel engine cutaway
+
+<!-- Compared: engine.md `img/engine-cutaway-systems.svg` -->
+
+**Diesel engine cutaway · Ready for human review** · [See the engine figure](engine.md#other-parts-in-and-around-the-engine) · [See the checks](illustration-review.md#the-engine)
+
+Start at the pickup under the oil level in the sump. Follow the arrows up to the round pump, then to the rectangular filter. The line turns left and drops to the main bearing. Its new label points to the ring around the shaft, just below the pin where the connecting rod attaches.
+
+The drawing keeps the same footprint. Longer labels split across two lines on the left, leaving room for larger type.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (7c40b9d)](https://github.com/leaukojo/carlito/commit/7c40b9df81a74d4a04d946a95eec7348f8908495) · [After (e63c316)](https://github.com/leaukojo/carlito/commit/e63c3169eb77faf44870761ae2fb730ed8bf6666)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/diesel-7c40b9d-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="511" src="img/review/diesel-7c40b9d-1440.webp" alt="The oil line ends at an unlabelled bearing beneath the piston. Open full size."></a>
+  <a href="img/review/diesel-e63c316-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="511" src="img/review/diesel-e63c316-1440.webp" alt="Filled arrows trace the oil route to the labelled main bearing. Open full size."></a>
+</div>
+
+**390 × 844 · Light**
+
+<div class="review-pair">
+  <a href="img/review/diesel-7c40b9d-390.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="358" height="379" src="img/review/diesel-7c40b9d-390.webp" alt="The oil line ends at an unlabelled bearing beneath the piston. Open full size."></a>
+  <a href="img/review/diesel-e63c316-390.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="358" height="379" src="img/review/diesel-e63c316-390.webp" alt="Filled arrows trace the oil route to the labelled main bearing. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/diesel-7c40b9d-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="344" src="img/review/diesel-7c40b9d-320.webp" alt="The oil line ends at an unlabelled bearing beneath the piston. Open full size."></a>
+  <a href="img/review/diesel-e63c316-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="344" src="img/review/diesel-e63c316-320.webp" alt="Filled arrows trace the oil route to the labelled main bearing. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-246 placements still need review. Shared illustrations appear under each chapter that uses them.
+245 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -351,7 +384,7 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (3bd831f)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>The engine · 21</summary>
+<details class="review-list"><summary>The engine · 20</summary>
 
 [Open The engine](engine.md)
 
@@ -367,7 +400,6 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (3bd831f)](https://github.co
 - Widget `camshaft`
 - `img/engine-gallery/cylinder-head-valves.jpg` (expand)
 - `img/engine-camshaft-arrangements.svg` (expand)
-- `img/engine-cutaway-systems.svg`
 - `img/engine-air-path.svg`
 - `img/engine-gallery/bmw-inline-six-block.jpg`
 - `img/engine-gallery/porsche-carburettor.jpg`

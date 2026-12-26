@@ -6,11 +6,11 @@
 
 ## Fine Line migration
 
-**Next up — migrate [the diesel engine cutaway](engine.md#other-parts-in-and-around-the-engine) (`img/engine-cutaway-systems.svg`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — migrate [the air and exhaust paths](engine.md#other-parts-in-and-around-the-engine) (`img/engine-air-path.svg`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing and the accessory belt. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt and the diesel cutaway. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -21,11 +21,7 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 
 ### Next illustration
 
-**Diesel cutaway baseline only · [original SVG at 7c40b9d](https://github.com/leaukojo/carlito/blob/7c40b9df81a74d4a04d946a95eec7348f8908495/docs/guide/img/engine-cutaway-systems.svg).** Captured the unchanged [engine figure](engine.md#other-parts-in-and-around-the-engine) in Chromium 156.0.8078.79 with reduced motion. All eight labels fit in light and dark at 1440, 390 and 320 px. They measured 18.1, 11.9 and 9.6 px respectively. At 125% text they measured 22.7, 11.7 and 9.3 px. The phone drawing shrinks as the margins grow.
-
-- The pickup sits below the oil level in the sump. Follow the right-hand line up to the round pump, then up to the rectangular filter. The outlet runs left, down and left to the main bearing beside the shaft centre, below the offset crankpin. The bearing has no direct label.
-- The gasket leader points to the joint between head and block. The glow plug enters the chamber from the upper right. The mount leader ends on the left rubber pad, with a second pad on the right.
-- Next, redraw this same figure in Fine Line. Keep the oil direction clear at the bearing and enlarge the phone labels. Compare with the baseline before adding the gallery pair and ticking the placement.
+Capture the original air and exhaust diagram. Trace the intake from filter to cylinders and the exhaust from manifold to tailpipe. Check where the EGR branch leaves and rejoins the flow, the turbocharger connections and the two oxygen sensors.
 
 ### Preparation checks
 
@@ -48,7 +44,7 @@ Each row describes a group of related illustrations. Take only as much as you ca
 | --- | --- |
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
-| Engine and driveline | [Timing drive](illustration-gallery.md#the-timing-drive), [variable valve timing](illustration-gallery.md#variable-valve-timing) and [accessory belt](illustration-gallery.md#accessory-belt) complete. [Diesel cutaway](engine.md#other-parts-in-and-around-the-engine) next, then the [engine and driveline inventory](#engine-and-driveline), including cutaways, torque plots and working gearboxes. |
+| Engine and driveline | [Timing drive](illustration-gallery.md#the-timing-drive), [variable valve timing](illustration-gallery.md#variable-valve-timing), [accessory belt](illustration-gallery.md#accessory-belt) and [diesel cutaway](illustration-gallery.md#diesel-engine-cutaway) complete. [Air and exhaust paths](engine.md#other-parts-in-and-around-the-engine) next, then the [engine and driveline inventory](#engine-and-driveline), including cutaways, torque plots and working gearboxes. |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
 | Trucks and tractors | [Trucks](truck.md), [tractors](tractor.md), [towing, implements and air supply](#trucks-and-tractors). Check shared vehicle views in every chapter that uses them. |
@@ -264,7 +260,8 @@ The cycle explains one cylinder and then four, while the timing belt asks the re
   - Checked keyboard focus, pointer and arrow sweeps both ways and return to reference. At normal and 125% text size the track, widget height, result height and following paragraph stayed fixed. Gallery and docs checks passed.
 - [x] `img/engine-accessory-drive.svg` — [Accessory belt](illustration-gallery.md#accessory-belt), `3bd831f` to `495d940`. Kept all four pitch circles and the original belt path under one uniform scale. All eight contact points matched the radii and tangents within 0.01 original drawing units. Only the tensioner contacts the back of the belt.
   - Chromium 156.0.8078.79 with reduced motion. Checked the five labels and leaders at 1440, 390 and 320 px in both themes at normal and 125% text size. At 320 px the labels grew from 8.8 to 12.6 px and the drawing from 206 to 221 px tall. Kept the caption and alt text. Gallery and docs checks passed.
-- [ ] `img/engine-cutaway-systems.svg`
+- [x] `img/engine-cutaway-systems.svg` — [Diesel engine cutaway](illustration-gallery.md#diesel-engine-cutaway), `7c40b9d` to `e63c316`. Verified the submerged pickup, right-hand feed to the pump, upward flow to the filter and outlet to the main bearing below the offset crankpin. Kept the engine geometry and oil route. Added a bearing label and checked the gasket, glow plug and left mount leaders against the original. Caption and alt text unchanged.
+  - Chromium 156.0.8078.79 with reduced motion, both themes at 1440, 390 and 320 px. The eight original labels measured 18.1, 11.9 and 9.6 px. All nine now fit at 24.0, 15.8 and 12.7 px without changing the drawing height. At 125% text the phone margins still narrow the drawing. The smallest labels grew from 9.3 to 12.3 px. Gallery and docs checks passed.
 - [ ] `img/engine-air-path.svg`
 - [ ] `img/engine-gallery/bmw-inline-six-block.jpg`
 - [ ] `img/engine-gallery/porsche-carburettor.jpg`
