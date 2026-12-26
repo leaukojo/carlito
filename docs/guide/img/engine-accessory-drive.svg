@@ -1,34 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 350" width="490" height="350" style="max-width: 34rem">
-<title>A serpentine accessory belt</title>
-<style>
-.ad { --ink: var(--fig-ink, #1c1c1f); --fill: var(--fig-fill, #f3f1ec); --metal: var(--fig-grid, #e3e0d8); --muted: var(--fig-muted, #60636a); --belt: var(--fig-orange, #a4490e); }
-@media (prefers-color-scheme: dark) { .ad { --ink: var(--fig-ink, #e9e7e2); --fill: var(--fig-fill, #22242a); --metal: var(--fig-grid, #30323a); --muted: var(--fig-muted, #afb1ba); --belt: var(--fig-orange, #f0a060); } }
-</style>
-<g class="ad" font-family="system-ui, sans-serif" font-size="15" stroke-linecap="round" stroke-linejoin="round">
-  <rect width="490" height="350" rx="12" fill="var(--fill)"/>
-  <g fill="var(--metal)" stroke="var(--ink)" stroke-width="1.5">
-    <circle cx="120" cy="105" r="30"/><circle cx="235" cy="76" r="25"/>
-    <circle cx="350" cy="128" r="38"/><circle cx="235" cy="242" r="44"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 490" width="640" height="490" style="max-width: 34rem">
+  <title>A serpentine accessory belt</title>
+  <desc>The crankshaft drives the alternator and air-conditioning compressor. The tensioner contacts the back of the belt between them.</desc>
+  <style>
+    .accessory-drive {
+      --ad-ink: var(--fine-ink, #193337);
+      --ad-face: var(--fine-face, #f4f7f4);
+      --ad-edge: var(--fine-edge, #c5d5d1);
+      --ad-paper: var(--fine-paper, #fcfcf9);
+      --ad-seam: var(--fine-seam, 1.3);
+      stroke: var(--ad-ink);
+      stroke-width: var(--fine-outline, 2.4);
+      stroke-linecap: var(--fine-cap, round);
+      stroke-linejoin: var(--fine-join, round);
+    }
+  </style>
+  <g class="accessory-drive">
+    <rect width="640" height="490" rx="14" fill="var(--ad-paper)" stroke="none"/>
+    <!-- Keep the pulley centres and belt pitch line in the same coordinate system. -->
+    <g transform="translate(0 21) scale(1.35)" fill="var(--ad-edge)">
+      <circle cx="120" cy="105" r="30"/>
+      <circle cx="235" cy="76" r="25"/>
+      <circle cx="350" cy="128" r="38"/>
+      <circle cx="235" cy="242" r="44"/>
+      <g fill="var(--ad-face)" stroke-width="var(--ad-seam)">
+        <circle cx="120" cy="105" r="22"/>
+        <circle cx="235" cy="76" r="17"/>
+        <circle cx="350" cy="128" r="30"/>
+        <circle cx="235" cy="242" r="35"/>
+        <circle cx="235" cy="242" r="17" fill="var(--ad-edge)"/>
+      </g>
+      <g fill="var(--ad-paper)">
+        <circle cx="120" cy="105" r="7"/>
+        <circle cx="235" cy="76" r="7"/>
+        <circle cx="350" cy="128" r="12"/>
+        <circle cx="235" cy="242" r="8"/>
+      </g>
+      <g fill="var(--ad-ink)" stroke="none">
+        <circle cx="350" cy="128" r="5"/>
+        <circle cx="350" cy="107" r="3"/>
+        <circle cx="332" cy="138.5" r="3"/>
+        <circle cx="368" cy="138.5" r="3"/>
+        <circle cx="211" cy="242" r="3"/>
+        <circle cx="259" cy="242" r="3"/>
+        <circle cx="235" cy="218" r="3"/>
+        <circle cx="235" cy="266" r="3"/>
+      </g>
+      <!-- Only the tensioner arc sweeps the other way, against the back of the belt. -->
+      <defs>
+        <path id="accessory-belt-path" d="M126.99 75.83L229.17 100.31A25 25 0 0 0 237.45 100.88L346.28 90.18A38 38 0 0 1 377.73 153.98L267.11 272.08A44 44 0 0 1 199.19 267.56L95.58 122.43A30 30 0 0 1 126.99 75.83Z" fill="none"/>
+      </defs>
+      <use href="#accessory-belt-path" stroke-width="9"/>
+      <use href="#accessory-belt-path" stroke-width="5" stroke="var(--fine-accent, #e34a23)"/>
+    </g>
+    <g fill="none" stroke-width="var(--ad-seam)">
+      <path d="M115 91L140 124 M317.25 49V88 M526 116L499 143 M317.25 414V438 M176 282H193"/>
+    </g>
+    <g fill="var(--ad-ink)" stroke="none" font-family="system-ui, sans-serif" font-size="28" font-weight="550">
+      <text x="22" y="80">Alternator</text>
+      <text x="317" y="36" text-anchor="middle">Tensioner pulley</text>
+      <text x="617" y="100" text-anchor="end">A/C compressor</text>
+      <text x="317" y="469" text-anchor="middle">Crankshaft pulley</text>
+      <text x="20" y="287">Accessory<tspan x="20" dy="31">belt</tspan></text>
+    </g>
   </g>
-  <g fill="none" stroke="var(--muted)" stroke-width="1.5">
-    <circle cx="120" cy="105" r="23"/><circle cx="235" cy="76" r="17"/>
-    <circle cx="350" cy="128" r="30"/><circle cx="235" cy="242" r="35"/>
-  </g>
-  <g fill="var(--ink)">
-    <circle cx="120" cy="105" r="5"/><circle cx="235" cy="76" r="5"/>
-    <circle cx="350" cy="128" r="5"/><circle cx="235" cy="242" r="7"/>
-  </g>
-  <!-- Tangents between pitch circles; the tensioner runs on the back of the belt. -->
-  <path d="M126.99 75.83L229.17 100.31A25 25 0 0 0 237.45 100.88L346.28 90.18A38 38 0 0 1 377.73 153.98L267.11 272.08A44 44 0 0 1 199.19 267.56L95.58 122.43A30 30 0 0 1 126.99 75.83Z" fill="none" stroke="var(--belt)" stroke-width="6"/>
-  <g fill="none" stroke="var(--muted)" stroke-width="1.3">
-    <path d="M85 58L105 80 M235 35V51 M406 73L374 100 M235 305V287 M129 202H152"/>
-  </g>
-  <g fill="var(--ink)">
-    <text x="25" y="50">Alternator</text>
-    <text x="235" y="28" text-anchor="middle">Tensioner pulley</text>
-    <text x="465" y="65" text-anchor="end">A/C compressor</text>
-    <text x="235" y="326" text-anchor="middle">Crankshaft pulley</text>
-    <text x="19" y="207" fill="var(--belt)" font-weight="650">Accessory belt</text>
-  </g>
-</g>
 </svg>
