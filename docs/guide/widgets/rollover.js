@@ -12,14 +12,12 @@
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
   var G = 9.81;
-  var S = 40;                         // px per metre
-  var CX = 230, GROUND = 196;
-  var FORCE_PX = 50;                  // the weight, as an arrow in the force diagram
-  var IX = 70, IY = 40;               // the force diagram's corner
-  var LOAD_PX = 44;                   // the whole weight, as a load arrow under the wheels
-  var HEAD = 9, HEAD_W = 5;
-  var LOAD_TIP = GROUND + 18;
-  var BAR_Y = LOAD_TIP + LOAD_PX + 26, BAR_X0 = 40, BAR_X1 = 420, BAR_MAX = 20; // m/s2
+  // Fixed scale includes the tilted roof and the landing point at maximum grip and height.
+  var S = 116, CX = 248, GROUND = 423;
+  var FORCE_PX = 94, IX = 504, IY = 36;
+  var LOAD_PX = 100, LOAD_TIP = GROUND + 14;
+  var HEAD = 16, HEAD_W = 9;
+  var BAR_Y = 26, BAR_X0 = 32, BAR_X1 = 608, BAR_MAX = 20;
   var TIP_DEG = 8;
   var VEHICLES = {
     car: { name: 'Car', icon: 'car', track: 1.6, h: 0.5, wheel: 0.3 },
@@ -31,9 +29,6 @@
     for (var k in attrs) e.setAttribute(k, attrs[k]);
     if (parent) parent.appendChild(e);
     return e;
-  }
-  function text(parent, x, y, extra) {
-    return el('text', Object.assign({ x: x, y: y, 'font-size': 12, fill: 'var(--fig-muted)' }, extra || {}), parent);
   }
   // An arrow whose tip lands exactly on its end point (see widgets/weight-transfer.js).
   function makeArrow(parent, width, colour, dashed) {
@@ -55,6 +50,12 @@
   function fmt(n, digits) {
     return n.toLocaleString('en-GB', { minimumFractionDigits: digits || 0, maximumFractionDigits: digits || 0 });
   }
+  // A small positive load still holds the wheel down, even if it rounds to zero.
+  function share(percent) {
+    if (percent > 0 && percent < 0.5) return '<1 %';
+    if (percent >= 99.5 && percent < 100) return '>99 %';
+    return fmt(percent) + ' %';
+  }
   function barX(a) { return BAR_X0 + (BAR_X1 - BAR_X0) * Math.min(a, BAR_MAX) / BAR_MAX; }
 
   function make(root) {
@@ -69,56 +70,70 @@
       inH.value = VEHICLES[id].h;
       update();
     });
-    var svg = el('svg', { viewBox: '0 0 440 ' + (BAR_Y + 30), role: 'img' }, root);
+    root.querySelectorAll('.w-veh').forEach(function (button) {
+      button.append(button.title);
+    });
+    var fine = GuideKit.fineLine();
+    var blue = '#205b99', red = '#ae3024', green = '#196843';
+    var plate = document.createElement('div');
+    plate.className = 'wt-plate ro-plate';
+    plate.innerHTML = '<div class="wt-facing">Rear view · turning left ←</div>';
+    root.appendChild(plate);
+    var svg = el('svg', { viewBox: '0 0 640 548', role: 'img',
+      'stroke-linecap': fine.cap, 'stroke-linejoin': fine.join }, plate);
+    el('line', { x1: 16, y1: GROUND, x2: 628, y2: GROUND, stroke: fine.ink, 'stroke-width': fine.outline }, svg);
+    var veh = el('g', { stroke: fine.ink, 'stroke-width': fine.outline }, svg);
+    var wheels = [0, 1].map(function () { return el('rect', { rx: 6, fill: fine.edge }, veh); });
+    var body = el('path', { fill: fine.face }, veh);
+    var detail = el('path', { fill: fine.edge, 'stroke-width': fine.seam }, veh);
+    var lamps = el('path', { fill: fine.accent, 'stroke-width': fine.seam }, veh);
 
-    el('line', { x1: 10, y1: GROUND, x2: 430, y2: GROUND, stroke: 'var(--fig-grid)', 'stroke-width': 4 }, svg);
-    // The vehicle, turned about its outside contact point when it tips.
-    var veh = el('g', {}, svg);
-    var body = el('rect', { rx: 8, fill: 'var(--fig-fill)', stroke: 'var(--fig-ink)', 'stroke-width': 2 }, veh);
-    var wheels = [0, 1].map(function () { return el('rect', { rx: 3, fill: 'var(--fig-ink)' }, veh); });
-    var facing = text(svg, 430, 16, { 'text-anchor': 'end' });
-    facing.textContent = '← turning left';
-    // The line of the combined push, from the centre of mass to the road, and where it lands.
-    var reach = el('line', { stroke: 'var(--fig-ink)', 'stroke-width': 2, 'stroke-dasharray': '4 3' }, svg);
-    var land = el('circle', { r: 4.5 }, svg);
-    // The force diagram: the weight, the carrying on, and the two added up.
-    var weight = makeArrow(svg, 3, 'var(--fig-muted)', false);
-    var carry = makeArrow(svg, 3, 'var(--fig-blue)', true);
-    var both = makeArrow(svg, 3.5, 'var(--fig-ink)', false);
-    text(svg, IX - 6, IY + FORCE_PX / 2 + 4, { 'text-anchor': 'end' }).textContent = 'weight';
-    text(svg, IX, IY - 9, { fill: 'var(--fig-blue)' }).textContent = 'carrying on';
+    var reach = el('line', { stroke: fine.ink, 'stroke-width': 4, 'stroke-dasharray': '10 7' }, svg);
+    var land = el('circle', { r: 8 }, svg);
+    var weight = makeArrow(svg, 5, fine.accent, false);
+    var carry = makeArrow(svg, 5, blue, true);
+    var both = makeArrow(svg, 4, fine.ink, false);
     var com = el('g', {}, svg);
-    el('circle', { r: 6, fill: 'var(--surface)', stroke: 'var(--fig-ink)', 'stroke-width': 1.5 }, com);
-    el('path', { d: 'M0,-6 A6,6 0 0 1 6,0 L0,0 Z M0,6 A6,6 0 0 1 -6,0 L0,0 Z', fill: 'var(--fig-ink)' }, com);
-    // The road pushing up on the inside (left) and outside (right) wheels, as shares of the weight.
-    var loads = ['red', 'green'].map(function (c) {
+    el('circle', { r: 12, fill: fine.paper, stroke: fine.ink, 'stroke-width': fine.outline }, com);
+    el('path', { d: 'M0,-12 A12,12 0 0 1 12,0 H0 Z M0,12 A12,12 0 0 1 -12,0 H0 Z', fill: fine.ink }, com);
+
+    plate.insertAdjacentHTML('beforeend',
+      '<div class="wt-changes"><div>Inside <b></b></div><div>Outside <b></b></div></div>' +
+      '<div class="wt-key"><span>Weight</span><span>Body motion</span><span>Combined push</span><span>Load at rest</span></div>');
+    var loads = [red, green].map(function (colour, i) {
+      var label = plate.querySelectorAll('b')[i];
+      label.style.color = colour;
       return {
-        arrow: makeArrow(svg, 4, 'var(--fig-' + c + ')', false),
-        rest: el('line', { stroke: 'var(--fig-muted)', 'stroke-width': 1.5, 'stroke-dasharray': '3 2' }, svg),
-        label: text(svg, 0, LOAD_TIP + LOAD_PX / 4 + 4, { 'font-weight': 600, fill: 'var(--fig-' + c + ')' })
+        arrow: makeArrow(svg, 7, colour, false),
+        rest: el('line', { stroke: fine.ink, 'stroke-width': 3, 'stroke-dasharray': '3 6' }, svg),
+        label: label
       };
     });
-    // The scale of sideways acceleration: where the tyres give up, where the wheels lift, and now.
-    el('line', { x1: BAR_X0, y1: BAR_Y, x2: BAR_X1, y2: BAR_Y, stroke: 'var(--fig-grid)', 'stroke-width': 4 }, svg);
+
+    // Opposite sides of the scale keep the two thresholds distinct even at equal grip and lift.
+    var scale = el('svg', { viewBox: '0 0 640 52', 'aria-hidden': 'true' }, plate);
+    el('line', { x1: BAR_X0, y1: BAR_Y, x2: BAR_X1, y2: BAR_Y, stroke: fine.edge, 'stroke-width': 7 }, scale);
     for (var t = 0; t <= BAR_MAX; t += 5) {
-      text(svg, barX(t), BAR_Y + 17, { 'text-anchor': 'middle', 'font-size': 10 }).textContent = t + (t === BAR_MAX ? ' m/s²' : '');
+      el('line', { x1: barX(t), x2: barX(t), y1: 19, y2: 33, stroke: fine.ink, 'stroke-width': 2 }, scale);
     }
-    var slideMark = el('path', { fill: 'var(--fig-orange)' }, svg);
-    var slideText = text(svg, 0, BAR_Y - 9, { fill: 'var(--fig-orange)', 'text-anchor': 'middle' });
-    var tipMark = el('path', { fill: 'var(--fig-red)' }, svg);
-    var tipText = text(svg, 0, BAR_Y - 9, { fill: 'var(--fig-red)', 'text-anchor': 'middle' });
-    var nowMark = el('circle', { r: 5, cy: BAR_Y, fill: 'var(--fig-blue)', stroke: 'var(--surface)', 'stroke-width': 1.5 }, svg);
+    var slideMark = el('path', { fill: '#924300', d: 'M0 17 l-12 -15 h24 Z' }, scale);
+    var tipMark = el('path', { fill: red }, scale);
+    var nowMark = el('circle', { r: 9, cy: BAR_Y, fill: blue, stroke: fine.paper, 'stroke-width': 2 }, scale);
+    plate.insertAdjacentHTML('beforeend',
+      '<div class="ro-ticks"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div>' +
+      '<div class="ro-values"><span>● Now <b></b></span><span>▼ Grip <b></b></span><span>▲ Lift <b></b></span> m/s²</div>');
+    var values = plate.querySelectorAll('.ro-values b');
 
     var controls = document.createElement('div');
-    controls.className = 'w-controls';
+    controls.className = 'wt-controls';
     function row(id, label, min, max, step, value) {
-      return '<label for="' + uid + '-' + id + '">' + label + '</label>' +
+      return '<div class="w-controls"><label for="' + uid + '-' + id + '">' + label + '</label>' +
         '<input id="' + uid + '-' + id + '" type="range" min="' + min + '" max="' + max + '" step="' + step +
-        '" value="' + value + '"><output for="' + uid + '-' + id + '"></output>';
+        '" value="' + value + '"><output for="' + uid + '-' + id + '"></output></div>';
     }
     controls.innerHTML =
       row('a', 'Cornering (<i>a</i>)', 0, 15, 0.1, 8) +
-      row('h', 'Height of the centre of mass (<i>h</i>)', 0.3, 2.2, 0.05, 0.5) +
+      row('h', 'Centre height (<i>h</i>)', 0.3, 2.2, 0.05, 0.5) +
       row('t', 'Track (<i>L</i>)', 1, 2.6, 0.05, 1.6) +
       row('mu', 'Tyre grip (<i>μ</i>)', 0.1, 1.2, 0.05, 1);
     root.appendChild(controls);
@@ -147,9 +162,21 @@
 
       // The vehicle, upright or tipped about its outside contact point.
       var wR = VEHICLES[current].wheel * S, wW = 0.26 * S, half = track / 2 * S;
-      var top = GROUND - (h + Math.max(h, 0.9)) * S, floor = GROUND - Math.min(0.3, h - 0.12) * S;
-      body.setAttribute('x', CX - half - 0.2 * S); body.setAttribute('width', 2 * half + 0.4 * S);
-      body.setAttribute('y', top); body.setAttribute('height', floor - top);
+      // A fixed roof allowance leaves the centre marker inside even at the lowest setting.
+      var top = GROUND - (h + 0.95) * S, floor = GROUND - Math.min(0.3, h - 0.15) * S;
+      var left = CX - half - 20, right = CX + half + 20;
+      if (current === 'truck') {
+        body.setAttribute('d', 'M' + left + ' ' + floor + ' V' + top + ' H' + right + ' V' + floor + ' Z');
+        detail.setAttribute('d', 'M' + (left + 10) + ' ' + (floor - 28) + ' V' + (top + 10) +
+          ' H' + (right - 10) + ' V' + (floor - 28) + ' Z M' + CX + ' ' + (top + 10) + ' V' + (floor - 28));
+      } else {
+        body.setAttribute('d', 'M' + left + ' ' + floor + ' v-54 L' + (left + 32) + ' ' + top +
+          ' H' + (right - 32) + ' L' + right + ' ' + (floor - 54) + ' V' + floor + ' Z');
+        detail.setAttribute('d', 'M' + (left + 15) + ' ' + (floor - 54) + ' L' + (left + 40) + ' ' +
+          (top + 10) + ' H' + (right - 40) + ' L' + (right - 15) + ' ' + (floor - 54) + ' Z');
+      }
+      lamps.setAttribute('d', 'M' + (left + 8) + ' ' + (floor - 20) + ' h25 v11 h-25 Z M' +
+        (right - 8) + ' ' + (floor - 20) + ' h-25 v11 h25 Z');
       [CX - half, CX + half].forEach(function (x, i) {
         wheels[i].setAttribute('x', x - wW / 2); wheels[i].setAttribute('width', wW);
         wheels[i].setAttribute('y', GROUND - 2 * wR); wheels[i].setAttribute('height', 2 * wR);
@@ -171,40 +198,32 @@
       reach.setAttribute('x1', comX); reach.setAttribute('y1', comY);
       reach.setAttribute('x2', hitX); reach.setAttribute('y2', GROUND);
       land.setAttribute('cx', hitX); land.setAttribute('cy', GROUND);
-      land.setAttribute('fill', tips ? 'var(--fig-red)' : 'var(--fig-ink)');
+      land.setAttribute('fill', tips ? red : fine.ink);
 
       [[CX - half, 1 - shift], [CX + half, 1 + shift]].forEach(function (d, i) {
         var o = loads[i], len = LOAD_PX * d[1] / 2, x = d[0];
         o.arrow(x, LOAD_TIP + len, x, LOAD_TIP);
-        o.rest.setAttribute('x1', x - 9); o.rest.setAttribute('x2', x + 9);
+        o.rest.setAttribute('x1', x - 20); o.rest.setAttribute('x2', x + 20);
         o.rest.setAttribute('y1', LOAD_TIP + LOAD_PX / 2); o.rest.setAttribute('y2', LOAD_TIP + LOAD_PX / 2);
-        o.label.setAttribute('x', x + (i ? 12 : -12));
-        o.label.setAttribute('text-anchor', i ? 'start' : 'end');
-        o.label.textContent = i === 0 && shift >= 1 ? 'lifts' : fmt(d[1] * 50) + ' %';
+        o.label.textContent = i === 0 && tips ? 'lifts' : share(d[1] * 50);
       });
 
-      // The scale: the lower of the two marks is what happens first.
-      var tri = function (x) { return 'M' + x + ',' + (BAR_Y - 2) + ' l-5,-6 h10 Z'; };
-      slideMark.setAttribute('d', tri(barX(aGrip)));
-      slideText.setAttribute('x', barX(aGrip)); slideText.textContent = 'slides';
-      tipMark.setAttribute('d', tri(barX(aLift)));
-      tipText.setAttribute('x', barX(aLift)); tipText.textContent = aLift > BAR_MAX ? 'tips ›' : 'tips';
-      // Two labels too close to read: the one further along moves above the other.
-      var close = Math.abs(barX(aGrip) - barX(aLift)) < 40;
-      slideText.setAttribute('y', close && aGrip > aLift ? BAR_Y - 22 : BAR_Y - 9);
-      tipText.setAttribute('y', close && aLift >= aGrip ? BAR_Y - 22 : BAR_Y - 9);
+      slideMark.setAttribute('transform', 'translate(' + barX(aGrip) + ' 0)');
+      tipMark.setAttribute('transform', 'translate(' + barX(aLift) + ' 0)');
+      tipMark.setAttribute('d', aLift > BAR_MAX ? 'M0 34 l18 8 -18 8 Z' : 'M0 35 l-12 15 h24 Z');
       nowMark.setAttribute('cx', barX(aNow));
+      [aNow, aGrip, aLift].forEach(function (value, i) { values[i].textContent = fmt(value, 1); });
 
       var said = 'The tyres can give up to ' + fmt(aGrip, 1) + ' m/s² sideways, and the inside wheels lift at ' +
         fmt(aLift, 1) + ' m/s². ';
       said += tips ? '<strong>It tips:</strong> the combined push lands outside the outside wheels.'
         : slides ? '<strong>It slides:</strong> the tyres give up before the vehicle can tip.'
-        : '<strong>It holds:</strong> the inside wheels still carry ' + fmt((1 - shift) * 50) + ' % of the weight.';
+        : '<strong>It holds:</strong> the inside wheels still carry ' + share((1 - shift) * 50) + ' of the weight.';
       // The point of no return: the lean that puts the centre of mass right above the outside wheels.
       said += ' Past a lean of <strong>' + fmt(Math.atan((track / 2) / h) * 180 / Math.PI) + '°</strong>, ' +
         'its centre of mass is above the outside wheels and it falls over even without the push.';
       readout.innerHTML = said;
-      svg.setAttribute('aria-label', 'A vehicle from behind, turning left. ' + said.replace(/<[^>]+>/g, ''));
+      svg.setAttribute('aria-label', 'A vehicle from behind, turning left. ' + readout.textContent);
     }
     [inA, inH, inT, inMu].forEach(function (i) { i.addEventListener('input', update); });
     update();
