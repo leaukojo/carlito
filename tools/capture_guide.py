@@ -16,11 +16,16 @@ def capture(page, url, folder):
 
     page.goto(url + '#weight-transfer')
     widget = page.locator('[data-widget="weight-transfer"]')
-    mode = widget.locator('select')
+    # Keep the sticky guide header out of captures taller than the viewport.
+    page.add_style_tag(content='.topbar { visibility: hidden }')
+    mode = widget.locator('.wt-modes, select')
     mode.wait_for()
     page.evaluate('document.fonts.ready')
     for state in ('brake', 'drive', 'corner'):
-        mode.select_option(state)
+        if widget.locator('select').count():  # pre-migration baseline
+            mode.select_option(state)
+        else:
+            mode.locator(f'button[value="{state}"]').click()
         widget.screenshot(path=folder / (state + '.png'))
     acceleration = widget.locator('input[type=range]').nth(1)
     for value in ('0', '12'):

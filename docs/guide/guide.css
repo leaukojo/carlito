@@ -453,6 +453,55 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .widget .w-controls { display: grid; grid-template-columns: auto 1fr auto; gap: 0.5rem 0.75rem; align-items: center; margin-top: 0.75rem; }
 .widget .w-controls label { color: var(--muted); }
 .widget .w-controls output { font-variant-numeric: tabular-nums; min-width: 4.5rem; text-align: right; white-space: nowrap; }
+/* The paper stays light in both themes. Keep numerical labels out of the scaled SVG. */
+.widget[data-widget="weight-transfer"] { container-type: inline-size; padding: .65rem; line-height: 1.4; }
+.wt-modes { display: flex; flex-wrap: wrap; margin-bottom: .6rem; }
+.wt-modes button {
+  flex: 1 0 auto; font: inherit; font-size: .89em; min-height: 44px; padding: .2rem .3rem;
+  color: var(--ink); background: var(--bg); border: 1px solid var(--rule); cursor: pointer;
+}
+.wt-modes button[aria-pressed="true"] {
+  background: var(--accent); color: var(--bg); text-decoration: underline 3px; text-underline-offset: .3em;
+}
+.wt-modes button:focus-visible { z-index: 1; outline: 2px solid var(--ink); outline-offset: 2px; }
+.wt-plate { background: var(--fine-paper); color: var(--fine-ink); padding: .4rem 0; border-radius: .4rem; }
+.wt-facing { text-align: center; font-size: .9em; }
+.wt-plate svg { max-width: 26rem; margin: auto; }
+.wt-changes { display: grid; grid-template-columns: 1fr 1fr; max-width: 26rem; margin: auto; text-align: center;
+  font-weight: 650; font-size: .93em; font-variant-numeric: tabular-nums; }
+.wt-changes b { text-transform: capitalize; font-weight: inherit; }
+.wt-key { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem .8rem; font-size: .85em; margin-top: .4rem; }
+.wt-key span::before { content: ""; display: inline-block; width: 1.3em; margin-right: .3em; vertical-align: middle; border-top: 3px solid var(--fine-accent); }
+.wt-key span:nth-child(2)::before { border-top: 3px dashed #205b99; }
+.wt-key span:last-child::before { border-top: 2px dotted var(--fine-ink); }
+.wt-controls .w-controls { grid-template-columns: 11em 1fr 10em; gap: 0 .5em; margin-top: .2rem; }
+.wt-controls input { margin: 0; height: 44px; }
+.wt-equation { display: flex; align-items: center; justify-content: center; gap: .4em; margin-bottom: .5em; }
+.wt-equation math { math-style: normal; font-size: 1.1em; }
+.wt-summary { min-height: 3lh; }
+[data-widget="weight-transfer"] .w-help { width: auto; border-radius: .4rem; padding: 0 .6rem; min-height: 44px; }
+[data-widget="weight-transfer"] .w-help::after { content: " Model limits"; }
+@container (max-width: 34rem) {
+  .widget .wt-controls .w-controls { grid-template-columns: 1fr auto; gap: 0; }
+  .wt-controls input { grid-row: 2; grid-column: 1 / -1; }
+  .wt-summary { min-height: 5lh; }
+}
+@container (max-width: 27rem) {
+  /* A comma changes the MathML descent. Keep each line in its own stable row. */
+  .wt-equation { display: grid; grid-template-rows: minmax(2.6em, auto) minmax(2.6em, auto) minmax(1.6em, auto); justify-items: center; gap: .1em; }
+  .wt-summary { min-height: 6lh; }
+}
+@container (max-width: 18rem) {
+  .wt-summary { min-height: 7lh; }
+}
+@container (max-width: 16rem) {
+  .wt-changes b { display: block; }
+  .widget .wt-controls .w-controls { grid-template-columns: minmax(0, 1fr); }
+  .wt-controls input { grid-row: 3; }
+  .wt-controls output { grid-row: 2; }
+  .wt-controls label { overflow-wrap: anywhere; }
+  .wt-summary { min-height: 8lh; }
+}
 .widget .bicycle-gears-controls { margin-top: 0; }
 .widget input[type="range"] { width: 100%; accent-color: var(--accent); }
 .widget select { min-width: 0; max-width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 5px; padding: 0.2rem 0.3rem; }
