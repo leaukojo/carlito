@@ -72,9 +72,26 @@ Captured in Chromium 156.0.8078.79 from [before (19505bf)](https://github.com/le
   <a href="img/review/rollover-3caa347-truck.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="358" height="1012" src="img/review/rollover-3caa347-truck.webp" alt="The inside wheels lift and the outside wheels carry the full load. Open full size."></a>
 </div>
 
+### Coach tilt table
+
+<!-- Compared: weight-transfer.md `img/coach-tilt-table.jpg` -->
+
+**Coach photo · Ready for human review** · [Open the coach figure](weight-transfer.md#coach-tilt-table)
+
+The photo hides the tyre contact points. The separate plan shows the pivot line through the downhill tyres, with the front of the coach at the bottom.
+
+Photo by Rich Webb, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Wahl_Coaches_coach_(MAN_SR_280)_on_the_MoD_Hurn_tilt_table%2C_31_March_1982.jpg">Wikimedia Commons</a>.
+
+Chromium 156.0.8078.79 · 1440 × 900 · Light · [Before (5857e0f)](https://github.com/leaukojo/carlito/commit/5857e0f0d4dc4b7001edbb787b39294f2ea7de33) · [After (f03e958)](https://github.com/leaukojo/carlito/commit/f03e958a16891a72636a6659e9dd4f7a747cdf41)
+
+<div class="review-pair">
+  <a href="img/review/coach-5857e0f.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="320" src="img/review/coach-5857e0f.webp" alt="Coach leaning on the tilt table with the credit underneath. Open full size."></a>
+  <a href="img/review/coach-f03e958.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="356" src="img/review/coach-f03e958.webp" alt="The same coach beside a diagram of the downhill pivot line. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-251 placements still need review. Shared illustrations appear under each chapter that uses them.
+250 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -417,14 +434,6 @@ Captured in Chromium 156.0.8078.79 from [before (19505bf)](https://github.com/le
 - Widget `anti-roll-bar`
 - Widget `anti-dive`
 - Widget `swing-axle`
-
-</details>
-
-<details class="review-list"><summary>Weight transfer and rollover · 1</summary>
-
-[Open Weight transfer and rollover](weight-transfer.md)
-
-- `img/coach-tilt-table.jpg`
 
 </details>
 

@@ -6,11 +6,11 @@
 
 ## Fine Line migration
 
-**Next up — review the [coach tilt-table photo](weight-transfer.md#wheel-lift-and-rollover).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — migrate [Forces on a vehicle](forces.md) (`forces`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer and rollover. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover and the coach tilt table. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -21,7 +21,7 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 
 ### Next illustration
 
-Capture the original coach photo and caption. Check the visible tyre contacts before adding a Fine Line pivot marker. Preserve the source image, credit, licence and full-size link. Then check Forces.
+Capture the original Forces widget first. With the car at 60 km/h, steer from straight to 20% right and sweep the brake. Keep the controls still and verify the 500 N top-view and 5 kN side-view scales against the named force list.
 
 ### Preparation checks
 
@@ -42,8 +42,8 @@ Each row describes a group of related illustrations. Take only as much as you ca
 
 | Area | Remaining work |
 | --- | --- |
-| Review gallery | Add the coach photo after verification. Update the gallery with each batch. |
-| Vehicle loads | [Coach tilt-table photo](weight-transfer.md#wheel-lift-and-rollover), then [Forces](forces.md). Check the two force scales. |
+| Review gallery | Add Forces after verification. Update the gallery with each batch. |
+| Vehicle loads | [Forces](forces.md). Check the two force scales. |
 | Engine and driveline | [Valve timing](engine.md#the-timing-drive) first, then the [engine and driveline inventory](#engine-and-driveline), including cutaways, torque plots and working gearboxes. |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
@@ -524,7 +524,7 @@ Carry the orange anti-roll bar from diagram to widget and mark it in the undersi
 
 [Open Weight transfer and rollover](weight-transfer.md)
 
-Keep the axle load changes visible next to the tyres. Pair the side and rear views with explicit direction labels and distinguish transferred load in newtons from share of total load in percent. Mark the pivot line on the coach photo to connect it to the tipping threshold.
+Keep the axle load changes visible next to the tyres. Pair the side and rear views with explicit direction labels and distinguish transferred load in newtons from share of total load in percent. The plan beside the coach shows the pivot line because the tyre contacts are obscured.
 
 <details><summary>Inventory · 3 items</summary>
 
@@ -534,7 +534,7 @@ Keep the axle load changes visible next to the tyres. Pair the side and rear vie
 - [x] Widget `rollover` — [Fine Line comparison](illustration-gallery.md#wheel-lift-and-rollover) from `19505bf` to `3caa347`. The original and revised widgets agreed on tilt, control values and explanations in 1,600 cases in Chromium 156.0.8078.79, allowing for the new rounding labels. Near lift, positive loads now show <1% and the other side >99% instead of zero and 100%. With 2 m track and height both widgets hold at 4.9 and lift at 5.0 m/s² (threshold 4.905).
   - Checked the tallest tilted truck at both track limits and maximum grip. Captured holding, sliding and tipping. At 1440, 390 and 320 px the four tracks span 421, 335 and 265 px. Both themes passed range sweeps at normal and 125% text size with no movement of the controls, result or following paragraph. Checked pointer drags, arrow keys, vehicle selection, Model limits and Escape. The phone panel is taller.
   - Gallery and docs checks passed. Moving the guide instructions to the guide directory with a docs-wide pointer resolved the earlier budget overrun.
-- [ ] `img/coach-tilt-table.jpg`
+- [x] `img/coach-tilt-table.jpg` — [Coach tilt table](illustration-gallery.md#coach-tilt-table), `5857e0f` to `f03e958`. The Fine Line plan marks the downhill contacts schematically. Preserved the original JPEG, alt text, caption, Rich Webb credit, CC BY 2.0 and source link. Verified the full-size link and compared the figure at 1440, 390 and 320 px in both themes in Chromium 156.0.8078.79, including 125% text. The plan stacks below the credit on phones. Gallery and docs checks passed.
 
 </details>
 
