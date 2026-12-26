@@ -41,9 +41,40 @@ Captured in Chromium 156.0.8078.79 from [before (b33f007)](https://github.com/le
   <a href="img/review/weight-9a0ded5-corner.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="358" height="991" src="img/review/weight-9a0ded5-corner.webp" alt="Turning left shifts 3,750 N to the outside. Open full size."></a>
 </div>
 
+### Wheel lift and rollover
+
+<!-- Compared: weight-transfer.md Widget `rollover` -->
+
+**Rollover · Ready for human review** · [Try the rollover widget](weight-transfer.md#wheel-lift-and-rollover)
+
+Watch the dot where the dashed line meets the road. In the sliding car it stays between the wheels. In the tipping truck it moves beyond the outside wheel. The scale below the loads shows how much of the requested acceleration the tyres can deliver.
+
+Captured in Chromium 156.0.8078.79 from [before (19505bf)](https://github.com/leaukojo/carlito/commit/19505bfa99c8a4ce819191d78afe928155c81ddc) and [after (3caa347)](https://github.com/leaukojo/carlito/commit/3caa3477c437c26ae6434f28e78e969897ac3f54). The wider phone sliders and separate labels make the panel taller.
+
+**Car holds** · 1440 × 900 · Light · 8 m/s²
+
+<div class="review-pair">
+  <a href="img/review/rollover-19505bf-car.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="884" src="img/review/rollover-19505bf-car.webp" alt="The inside wheels carry 25% of the weight. Open full size."></a>
+  <a href="img/review/rollover-3caa347-car.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="923" src="img/review/rollover-3caa347-car.webp" alt="The inside wheels carry 25% of the weight. Open full size."></a>
+</div>
+
+**Car slides** · 390 × 844 · Light · 12 m/s² requested
+
+<div class="review-pair">
+  <a href="img/review/rollover-19505bf-slide.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="358" height="683" src="img/review/rollover-19505bf-slide.webp" alt="Grip limits the car to 9.8 m/s². Open full size."></a>
+  <a href="img/review/rollover-3caa347-slide.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="358" height="1012" src="img/review/rollover-3caa347-slide.webp" alt="Grip limits the car to 9.8 m/s². Open full size."></a>
+</div>
+
+**Loaded truck tips** · 390 × 844 · Dark · 8 m/s²
+
+<div class="review-pair">
+  <a href="img/review/rollover-19505bf-truck.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="358" height="683" src="img/review/rollover-19505bf-truck.webp" alt="The inside wheels lift and the outside wheels carry the full load. Open full size."></a>
+  <a href="img/review/rollover-3caa347-truck.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="358" height="1012" src="img/review/rollover-3caa347-truck.webp" alt="The inside wheels lift and the outside wheels carry the full load. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-252 placements still need review. Shared illustrations appear under each chapter that uses them.
+251 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -389,11 +420,10 @@ Captured in Chromium 156.0.8078.79 from [before (b33f007)](https://github.com/le
 
 </details>
 
-<details class="review-list"><summary>Weight transfer and rollover · 2</summary>
+<details class="review-list"><summary>Weight transfer and rollover · 1</summary>
 
 [Open Weight transfer and rollover](weight-transfer.md)
 
-- Widget `rollover`
 - `img/coach-tilt-table.jpg`
 
 </details>

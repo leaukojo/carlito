@@ -6,11 +6,11 @@
 
 ## Fine Line migration
 
-**Next up — capture the original and migrate the [rollover widget](weight-transfer.md#wheel-lift-and-rollover) (`rollover`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — review the [coach tilt-table photo](weight-transfer.md#wheel-lift-and-rollover).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). The first comparison covers Weight transfer. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer and rollover. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -21,7 +21,7 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 
 ### Next illustration
 
-Capture the original rollover example first. Check the tilted truck at both limits before enlarging the vehicle and its load arrows. Keep the four tracks aligned and compare the lift threshold with Weight transfer. Leave the coach photo and its credit intact.
+Capture the original coach photo and caption. Check the visible tyre contacts before adding a Fine Line pivot marker. Preserve the source image, credit, licence and full-size link. Then check Forces.
 
 ### Preparation checks
 
@@ -42,8 +42,8 @@ Each row describes a group of related illustrations. Take only as much as you ca
 
 | Area | Remaining work |
 | --- | --- |
-| Review gallery | Add [rollover](illustration-gallery.md#weight-transfer-and-rollover) after verification. Update the gallery with each batch. |
-| Vehicle loads | [Rollover](weight-transfer.md#wheel-lift-and-rollover) and the coach photo, then [Forces](forces.md). Check the two force scales. |
+| Review gallery | Add the coach photo after verification. Update the gallery with each batch. |
+| Vehicle loads | [Coach tilt-table photo](weight-transfer.md#wheel-lift-and-rollover), then [Forces](forces.md). Check the two force scales. |
 | Engine and driveline | [Valve timing](engine.md#the-timing-drive) first, then the [engine and driveline inventory](#engine-and-driveline), including cutaways, torque plots and working gearboxes. |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
@@ -100,8 +100,8 @@ Also check the fan and oil stages (up to 52 px change), diaphragm spring, bicycl
 
 ## Make the drawings legible
 
-- **Restore usable controls.** At 390 px the four rollover ranges and the valve timing adjustment measure just 4 px wide. Follow Weight transfer’s stacked controls and split equation. At 320 px the swinging axle has the same problem.
-- **Spend space on the mechanism.** The rollover car is about 60 px wide inside a 358 px panel. Keep a fixed scale that fits the tilted truck, move the force key to a compact row and enlarge the axle and load arrows. Check the tallest vehicle and the largest arrows before cropping.
+- **Restore usable controls.** At 390 px the valve timing adjustment measures just 4 px wide. Follow Weight transfer’s stacked controls and split equation. At 320 px the swinging axle has the same problem.
+- **Spend space on the mechanism.** The rollover car grew from about 60 to 118 px inside a 358 px panel. Its fixed scale also fits the tilted truck. Check the tallest vehicle and the largest arrows before cropping.
 - **Check type at its displayed size.** At phone width the engine compartment's “Engine” is set at about 5 CSS px and the planetary output labels start around 6 px. The dual-clutch shafts get only half the column even here. Give them the full mobile width. Split dense multi-panel drawings, or place numbered keys in HTML. Aim for at least 12 px for essential labels and 14–16 px for instructions. Offer an enlarged view with the same labels.
 - **Fix theme contrast.** In [Parking](holding.md#parking), the white wheels and P nearly disappear against the pale car in dark mode. The SVG uses an undefined `--fig-paper` with a pale fallback. Use a theme surface for the body and contrasting ink for the pawl. In [powershift](gearbox-kinds.md#partial-and-full-powershift), select gear 5. The active step and range have dark text on dark blue in light mode and white on pale blue in dark mode. Match the legible selected gear button below.
 - **Keep one experiment in view.** On a 390 × 844 screen the hydrostatic widget is about 1,475 px tall. The reader has to leave the pedal to see the shaft-end response. Keep a compact pump-to-motor view beside the result and let the reader choose a detail view. In Forces show one large view at a time on phones, with an option to compare both. Keep the force list as a keyboard and touch alternative to the tiny arrows.
@@ -531,7 +531,9 @@ Keep the axle load changes visible next to the tyres. Pair the side and rear vie
 - [x] Widget `weight-transfer` — Fine Line side and rear views, signed load changes, joined manoeuvre buttons and a three-line phone equation. Compared with `86694e1` in Chromium 156.0.8078.79. All 1,103 comparisons matched the original numbers, explanations and force-arrow coordinates, including 1,600 N braking and wheel lift. Wheelbase and track retained their separate settings.
   - Captured braking, acceleration, cornering, zero, 12 m/s² and lift in both themes. At 1440, 390 and 320 px the four tracks measured 421, 335 and 265 px respectively. Phone equation overflow fell from 56 and 126 px to zero.
   - Pointer sweeps and arrow keys in all three modes moved the controls, result and next paragraph by 0 px. Checked mode keys, focus, Model limits and Escape. Repeated layout sweeps at 125% text size. The fixed drawing leaves room above the roof for the highest centre of mass.
-- [ ] Widget `rollover`
+- [x] Widget `rollover` — [Fine Line comparison](illustration-gallery.md#wheel-lift-and-rollover) from `19505bf` to `3caa347`. The original and revised widgets agreed on tilt, control values and explanations in 1,600 cases in Chromium 156.0.8078.79, allowing for the new rounding labels. Near lift, positive loads now show <1% and the other side >99% instead of zero and 100%. With 2 m track and height both widgets hold at 4.9 and lift at 5.0 m/s² (threshold 4.905).
+  - Checked the tallest tilted truck at both track limits and maximum grip. Captured holding, sliding and tipping. At 1440, 390 and 320 px the four tracks span 421, 335 and 265 px. Both themes passed range sweeps at normal and 125% text size with no movement of the controls, result or following paragraph. Checked pointer drags, arrow keys, vehicle selection, Model limits and Escape. The phone panel is taller.
+  - Gallery and docs checks passed. Moving the guide instructions to the guide directory with a docs-wide pointer resolved the earlier budget overrun.
 - [ ] `img/coach-tilt-table.jpg`
 
 </details>
