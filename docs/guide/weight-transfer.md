@@ -185,8 +185,35 @@ A liquid load makes it worse. In a corner the liquid in a tank sloshes towards t
 turn, which moves the load's weight outwards, so a tanker rolls more easily than a truck with a
 solid load of the same weight.
 
-<figure>
+<figure class="coach-test" id="coach-tilt-table">
 <img src="img/coach-tilt-table.jpg" alt="A coach standing on a steel platform that has been tilted steeply to one side, its body leaning over on its wheels">
+<div class="coach-pivot">
+<strong>Tyre contacts from above</strong>
+<svg viewBox="0 0 640 446" role="img" aria-label="Plan of the coach with its front at the bottom. The pivot line joins the two downhill tyre contacts on the right." fill="var(--fine-face, #f4f7f4)" stroke="var(--fine-ink, #193337)" stroke-width="var(--fine-outline, 2.4)" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="124" y="22" width="180" height="360" rx="18"/>
+  <g fill="var(--fine-edge, #c5d5d1)" stroke-width="var(--fine-seam, 1.3)">
+    <path d="M140 340 Q214 324 288 340 V362 Q214 374 140 362 Z"/>
+    <path d="M144 112 H284 M144 282 H284"/>
+  </g>
+  <g fill="var(--fine-edge, #c5d5d1)">
+    <rect x="129" y="80" width="30" height="64" rx="7"/>
+    <rect x="129" y="250" width="30" height="64" rx="7"/>
+    <rect x="269" y="80" width="30" height="64" rx="7"/>
+    <rect x="269" y="250" width="30" height="64" rx="7"/>
+  </g>
+  <path d="M284 8 V396" stroke="var(--fine-accent, #e34a23)" stroke-width="7" stroke-dasharray="15 12"/>
+  <g fill="var(--fine-accent, #e34a23)">
+    <circle cx="284" cy="112" r="10"/>
+    <circle cx="284" cy="282" r="10"/>
+  </g>
+  <path d="M284 196 H374" fill="none"/>
+  <g font-size="34" font-family="system-ui, sans-serif" fill="var(--fine-ink, #193337)" stroke="none">
+    <text x="214" y="426" text-anchor="middle">Front</text>
+    <text x="390" y="208">Pivot line</text>
+  </g>
+</svg>
+<span>If the uphill wheels lift, the coach can tip about the dashed line through the downhill tyres.</span>
+</div>
 <figcaption>A coach on a tilt table, a rollover test. Photo: Rich Webb, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Wahl_Coaches_coach_(MAN_SR_280)_on_the_MoD_Hurn_tilt_table%2C_31_March_1982.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
 
