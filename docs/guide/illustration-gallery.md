@@ -128,9 +128,48 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (7b1cddb)](https://github.co
   <a href="img/review/forces-c82bdf1-brake.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="2119" src="img/review/forces-c82bdf1-brake.webp" alt="Top view and full-width sliders. 20% right and 50% brake. Open full size."></a>
 </div>
 
+## The timing drive
+
+<!-- Compared: engine.md Widget `timing-drive` -->
+
+**Timing drive · Ready for human review** · [Try the live widget](engine.md#the-timing-drive) · [See the checks](illustration-review.md#the-engine)
+
+Follow the marks on the two pulleys. When the crankshaft mark returns to the top after one turn, the camshaft mark points down. After two turns both marks point up again. The dot travels with the belt.
+
+The four buttons jump to the start of each stroke. The wider phone slider sits below the drawing and the panel takes more vertical space.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (65967c5)](https://github.com/leaukojo/carlito/commit/65967c507cc847eea1d8259e9ee3f52b3aa73a29) · [After (1d229ab)](https://github.com/leaukojo/carlito/commit/1d229abb3c35915aa652a098350ac3fc100e9bcb)
+
+### Intake
+
+1440 × 900 · Light · Crankshaft 90° · Camshaft 45°
+
+<div class="review-pair">
+  <a href="img/review/timing-65967c5-90.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="586" src="img/review/timing-65967c5-90.webp" alt="Slider above the drawing. The cam pushes the inlet valve open. Open full size."></a>
+  <a href="img/review/timing-1d229ab-90.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="613" src="img/review/timing-1d229ab-90.webp" alt="Stroke buttons and slider below the drawing. The cam pushes the inlet valve open. Open full size."></a>
+</div>
+
+### One crankshaft turn
+
+390 × 844 · Light · Crankshaft 360° · Camshaft 180°
+
+<div class="review-pair">
+  <a href="img/review/timing-65967c5-360.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="358" height="388" src="img/review/timing-65967c5-360.webp" alt="Slider above the drawing. The piston is at the top and the camshaft mark points down. Open full size."></a>
+  <a href="img/review/timing-1d229ab-360.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="358" height="556" src="img/review/timing-1d229ab-360.webp" alt="Stroke buttons and slider below the drawing. The piston is at the top and the camshaft mark points down. Open full size."></a>
+</div>
+
+### Two crankshaft turns
+
+320 × 844 · Dark · Crankshaft 720° · Camshaft 360°
+
+<div class="review-pair">
+  <a href="img/review/timing-65967c5-720.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="364" src="img/review/timing-65967c5-720.webp" alt="Slider above the drawing. Both pulley marks point up at the end of exhaust. Open full size."></a>
+  <a href="img/review/timing-1d229ab-720.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="501" src="img/review/timing-1d229ab-720.webp" alt="Stroke buttons and slider below the drawing. Both pulley marks point up at the end of exhaust. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-249 placements still need review. Shared illustrations appear under each chapter that uses them.
+248 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -242,7 +281,7 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (7b1cddb)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>The engine · 24</summary>
+<details class="review-list"><summary>The engine · 23</summary>
 
 [Open The engine](engine.md)
 
@@ -258,7 +297,6 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (7b1cddb)](https://github.co
 - Widget `camshaft`
 - `img/engine-gallery/cylinder-head-valves.jpg` (expand)
 - `img/engine-camshaft-arrangements.svg` (expand)
-- Widget `timing-drive`
 - Widget `variable-valve-timing` (expand)
 - `img/engine-accessory-drive.svg`
 - `img/engine-cutaway-systems.svg`
