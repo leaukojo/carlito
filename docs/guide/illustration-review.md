@@ -6,11 +6,11 @@
 
 ## Fine Line migration
 
-**Next up — migrate [Forces on a vehicle](forces.md) (`forces`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — migrate [The timing drive](engine.md#the-timing-drive) (`timing-drive`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover and the coach tilt table. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table and Forces. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -21,7 +21,7 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 
 ### Next illustration
 
-Capture the original Forces widget first. With the car at 60 km/h, steer from straight to 20% right and sweep the brake. Keep the controls still and verify the 500 N top-view and 5 kN side-view scales against the named force list.
+Capture the original timing drive first. Follow the crankshaft through two turns and the camshaft through one. Compare the crank angle and valve events with the engine cycle. Then check the adjustment track in the variable valve timing disclosure.
 
 ### Preparation checks
 
@@ -42,8 +42,8 @@ Each row describes a group of related illustrations. Take only as much as you ca
 
 | Area | Remaining work |
 | --- | --- |
-| Review gallery | Add Forces after verification. Update the gallery with each batch. |
-| Vehicle loads | [Forces](forces.md). Check the two force scales. |
+| Review gallery | Update the gallery with each verified batch. |
+| Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
 | Engine and driveline | [Valve timing](engine.md#the-timing-drive) first, then the [engine and driveline inventory](#engine-and-driveline), including cutaways, torque plots and working gearboxes. |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
@@ -754,7 +754,9 @@ Keep the named force list. Very short resistance arrows are hard to pick. Show t
 
 <details><summary>Inventory · 1 item</summary>
 
-- [ ] Widget `forces`
+- [x] Widget `forces` — [Fine Line comparison](illustration-gallery.md#forces-on-a-vehicle), `7b1cddb` to `c82bdf1`. All 3,003 model results matched across the car, truck and tractor. At 60 km/h straight ahead the two drive arrows total 1,571 N by the 500 N top key (list 1.6 kN). The weight arrow measures 11,270 N by the 5 kN side key (list 11 kN).
+  - Chromium 156.0.8078.79, reduced motion, both themes at 1440, 390 and 320 px. Captured straight, 20% right, then 50% and full brake. Tracks span 367, 335 and 265 px. At 390 px the panel stays at 2,153 px through the sweep, up from 1,552 px straight ahead. Phones open on Top with Side and Both available.
+  - Checked range sweeps at normal and 125% text size across all three vehicles. No movement beyond 1 px in the controls, widget height or following heading. Checked pointer drags, arrow keys, example selection, rolling resistance in both views, focus, motion details, Model limits and Escape. Gallery and docs checks passed.
 
 </details>
 

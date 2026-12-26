@@ -89,9 +89,48 @@ Chromium 156.0.8078.79 · 1440 × 900 · Light · [Before (5857e0f)](https://git
   <a href="img/review/coach-f03e958.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="356" src="img/review/coach-f03e958.webp" alt="The same coach beside a diagram of the downhill pivot line. Open full size."></a>
 </div>
 
+## Forces on a vehicle
+
+<!-- Compared: forces.md Widget `forces` -->
+
+**Forces · Ready for human review** · [Try the live widget](forces.md) · [See the checks](illustration-review.md#forces-on-a-vehicle)
+
+The car travels at 60 km/h with 30% throttle on dry asphalt. Each view sets its own scale from the longest visible arrow. With the wheels straight, the top bar represents 500 N and the side bar 5 kN. Look again after steering. The top bar now represents 5 kN too.
+
+On phones the top view opens first. Choose **Both** to compare. The sliders stay in place while the car turns and brakes. Larger controls and the force list make the panel taller.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (7b1cddb)](https://github.com/leaukojo/carlito/commit/7b1cddb01bdd250d0f5f57607753fa5d7e9243d9) · [After (c82bdf1)](https://github.com/leaukojo/carlito/commit/c82bdf1591379b7df47d71ced58c8da4b77bfbbc)
+
+### Straight ahead
+
+1440 × 900 · Light · Straight steering and no brake
+
+<div class="review-pair">
+  <a href="img/review/forces-7b1cddb-straight.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="866" src="img/review/forces-7b1cddb-straight.webp" alt="Both views and the original controls. Straight steering and no brake. Open full size."></a>
+  <a href="img/review/forces-c82bdf1-straight.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="1423" src="img/review/forces-c82bdf1-straight.webp" alt="Two labelled scales above the car. Straight steering and no brake. Open full size."></a>
+</div>
+
+### Steering right
+
+390 × 844 · Light · 20% right and no brake
+
+<div class="review-pair">
+  <a href="img/review/forces-7b1cddb-turn.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="358" height="1700" src="img/review/forces-7b1cddb-turn.webp" alt="Both views and the original controls. 20% right and no brake. Open full size."></a>
+  <a href="img/review/forces-c82bdf1-turn.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="358" height="2155" src="img/review/forces-c82bdf1-turn.webp" alt="Top view and full-width sliders. 20% right and no brake. Open full size."></a>
+</div>
+
+### Braking in the bend
+
+320 × 844 · Dark · 20% right and 50% brake
+
+<div class="review-pair">
+  <a href="img/review/forces-7b1cddb-brake.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="1825" src="img/review/forces-7b1cddb-brake.webp" alt="Both views and the original controls. 20% right and 50% brake. Open full size."></a>
+  <a href="img/review/forces-c82bdf1-brake.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="2119" src="img/review/forces-c82bdf1-brake.webp" alt="Top view and full-width sliders. 20% right and 50% brake. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-250 placements still need review. Shared illustrations appear under each chapter that uses them.
+249 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -584,13 +623,5 @@ Chromium 156.0.8078.79 · 1440 × 900 · Light · [Before (5857e0f)](https://git
 - Widget `odometer`
 - `img/imu-sensors.svg`
 - `img/navigation-sensor-fusion.svg`
-
-</details>
-
-<details class="review-list"><summary>Forces on a vehicle · 1</summary>
-
-[Open Forces on a vehicle](forces.md)
-
-- Widget `forces`
 
 </details>
