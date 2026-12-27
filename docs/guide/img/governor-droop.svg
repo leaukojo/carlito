@@ -1,28 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 234" width="440" height="234" style="max-width: 34rem">
-<title>Engine RPM after a load increase, with and without droop</title>
-<style>
-.governor-droop { --droop-ink: var(--fig-ink, #1c1c1f); --droop-muted: var(--fig-muted, #6b6b75); --droop-grid: var(--fig-grid, #e3e0d8); --droop-blue: var(--fig-blue, #1d5ca8); --droop-orange: var(--fig-orange, #c45a12); }
-@media (prefers-color-scheme: dark) {
-  .governor-droop { --droop-ink: var(--fig-ink, #e9e7e2); --droop-muted: var(--fig-muted, #a6a6b0); --droop-grid: var(--fig-grid, #30323a); --droop-blue: var(--fig-blue, #8ab6ff); --droop-orange: var(--fig-orange, #f0a060); }
-}
-</style>
-<g class="governor-droop" font-family="system-ui, sans-serif" font-size="16">
-  <path d="M49 70h367 M49 129h367" fill="none" stroke="var(--droop-grid)"/>
-  <path d="M132 38v154" stroke="var(--droop-muted)" stroke-dasharray="4 5"/>
-  <path d="M49 43v149h371" fill="none" stroke="var(--droop-ink)" stroke-width="1.5"/>
-
-  <g fill="none" stroke-width="3.5" stroke-linecap="round">
-    <path d="M49 70h83" stroke="var(--droop-ink)"/>
-    <path d="M132 70C151 70 160 158 190 158S232 70 311 70H416" stroke="var(--droop-blue)"/>
-    <path d="M132 70C149 70 157 169 190 169S240 129 311 129H416" stroke="var(--droop-orange)" stroke-dasharray="6 4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 402" width="640" height="402" style="max-width: 34rem">
+  <title>Engine RPM after a load increase, with and without droop</title>
+  <desc>The load stays high after the step. Both speeds dip. Only the solid curve returns to the starting speed. The bracket marks the remaining drop.</desc>
+  <g style="--ink: var(--fine-ink, #193337); --edge: var(--fine-edge, #c5d5d1);
+            stroke-linecap: var(--fine-cap, round); stroke-linejoin: var(--fine-join, round)">
+    <rect width="640" height="402" rx="14" fill="var(--fine-paper, #fcfcf9)"/>
+    <rect x="174" y="17" width="435" height="316" fill="var(--fine-face, #f4f7f4)"/>
+    <g fill="none" stroke="var(--ink)" stroke-width="var(--fine-outline, 2.4)">
+      <!-- The load step and both speed traces use the same time axis. -->
+      <path d="M72 67H174V27H606" stroke-width="5"/>
+      <path d="M174 69V333" stroke-dasharray="5 7"/>
+      <path d="M72 103V333H607"/>
+      <path d="M174 143H606 M345 241H606" stroke="var(--edge)"/>
+      <path d="M72 143H174" stroke-width="6"/>
+      <path d="M174 143C197 143 204 276 257 276S302 143 424 143H563" stroke="#205b99" stroke-width="6"/>
+      <path d="M174 143C195 143 201 304 257 304S326 241 424 241H563" stroke="#ae4020" stroke-width="6" stroke-dasharray="12 10"/>
+      <path d="M580 143H604M592 143V241M580 241H604"/>
+      <path d="M596 325l12 8-12 8"/>
+    </g>
+    <g fill="var(--ink)" font-family="system-ui, sans-serif" font-size="30" font-weight="600">
+      <text x="70" y="47">Load</text>
+      <text x="199" y="65">Heavier load</text>
+      <text x="43" y="221" text-anchor="middle" transform="rotate(-90 43 221)">Engine RPM</text>
+      <text x="337" y="381" text-anchor="middle">Time</text>
+      <text x="566" y="122" text-anchor="end" fill="#205b99">Without droop</text>
+      <text x="566" y="222" text-anchor="end" fill="#ae4020">With droop</text>
+    </g>
   </g>
-
-  <g fill="var(--droop-ink)" text-anchor="middle">
-    <text x="132" y="29">Load increases</text>
-    <text x="234" y="219" font-weight="600">Time</text>
-    <text x="19" y="117" transform="rotate(-90 19 117)" font-weight="600">Engine RPM</text>
-  </g>
-  <text x="415" y="58" text-anchor="end" fill="var(--droop-blue)" font-weight="600">Without droop</text>
-  <text x="415" y="117" text-anchor="end" fill="var(--droop-orange)" font-weight="600">With droop</text>
-</g>
 </svg>

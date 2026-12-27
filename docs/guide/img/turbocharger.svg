@@ -1,37 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 210" width="480" height="210" style="max-width: 34rem">
-<title>How exhaust gas drives a turbocharger</title>
-<style>
-.turbocharger { --fill: var(--fig-fill, #f3f1ec); --metal: var(--fig-grid, #e3e0d8); --ink: var(--fig-ink, #1c1c1f); --air: var(--fig-blue, #1d5ca8); --exhaust: var(--fig-orange, #c45a12); }
-@media (prefers-color-scheme: dark) {
-  .turbocharger { --fill: var(--fig-fill, #22242a); --metal: var(--fig-grid, #30323a); --ink: var(--fig-ink, #e9e7e2); --air: var(--fig-blue, #8ab6ff); --exhaust: var(--fig-orange, #f0a060); }
-}
-</style>
-<g class="turbocharger" stroke-linecap="round" stroke-linejoin="round" font-family="system-ui, sans-serif" font-size="16">
-  <rect width="480" height="210" rx="16" fill="var(--fill)"/>
-  <rect x="342" y="43" width="112" height="124" rx="12" fill="var(--metal)" stroke="var(--ink)" stroke-width="2"/>
-
-  <path d="M150 69v75m15-37h14" fill="none" stroke="var(--ink)" stroke-width="3"/>
-  <g fill="none" stroke-width="3">
-    <path d="M27 65h89m-7-6 7 6-7 6 M172 65h157m-7-6 7 6-7 6" stroke="var(--air)"/>
-    <path d="M341 145H183m7-6-7 6 7 6 M127 145H27m7-6-7 6 7 6" stroke="var(--exhaust)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 462" width="640" height="462" style="max-width: 34rem">
+  <title>How exhaust gas drives a turbocharger</title>
+  <desc>As in the Garrett cutaway, the turbine is on the left and the compressor on the right. Exhaust turns the turbine. The shaft carries rotation across the sealed centre while fresh air flows separately to the engine.</desc>
+  <g style="--ink: var(--fine-ink, #193337); --edge: var(--fine-edge, #c5d5d1);
+            --face: var(--fine-face, #f4f7f4); --seam: var(--fine-seam, 1.3);
+            stroke-linecap: var(--fine-cap, round); stroke-linejoin: var(--fine-join, round)">
+    <rect width="640" height="462" rx="14" fill="var(--fine-paper, #fcfcf9)"/>
+    <g fill="var(--face)" stroke="var(--ink)" stroke-width="var(--fine-outline, 2.4)">
+      <rect x="224" y="15" width="192" height="74" rx="12"/>
+      <path d="M235 26H405M235 78H405" stroke-width="var(--seam)"/>
+      <!-- Two separate housings, sectioned along the shaft. -->
+      <g id="turbo-half">
+        <path fill="var(--edge)" d="M25 224H107Q139 224 139 192V147H151V192Q151 236 107 236H25Z
+          M25 324H107Q139 324 139 356V371H238V147H226V359H151V356Q151 312 107 312H25Z"/>
+        <path d="M226 196H213C205 242 171 255 132 260V288C171 293 205 306 213 352H226Z"/>
+        <path fill="none" stroke-width="var(--seam)" d="M132 269Q197 263 219 215 M132 279Q197 285 219 333"/>
+        <rect x="122" y="260" width="13" height="28" rx="4" fill="var(--edge)"/>
+      </g>
+      <use href="#turbo-half" transform="translate(640 0) scale(-1 1)"/>
+      <rect x="226" y="262" width="188" height="24" rx="3" fill="var(--edge)"/>
+      <path d="M245 270H395 M320 262V220 M212 311L183 387 M428 311L457 387" fill="none" stroke-width="var(--seam)"/>
+      <path d="M268 254V294H282V254Z M358 254V294H372V254Z"/>
+    </g>
+    <g fill="none" stroke-width="6">
+      <path d="M224 52H211Q186 52 186 77V191Q186 214 163 230 M110 274H48" stroke="#ae4020"/>
+      <path d="M610 274H554 M480 230Q454 214 454 191V160C454 138 430 138 430 114V66Q430 52 416 52" stroke="#205b99"/>
+    </g>
+    <path fill="#ae4020" d="M147 242l12-24 13 18Z M25 274l25-12v24Z"/>
+    <path fill="#205b99" d="M530 274l25-12v24Z M430 86l-12 24h24Z"/>
+    <g fill="var(--ink)" font-family="system-ui, sans-serif" font-size="30" text-anchor="middle" font-weight="600">
+      <text x="320" y="63">Engine</text>
+      <text x="89" y="64" fill="#ae4020">Hot</text>
+      <text x="89" y="99" fill="#ae4020">exhaust</text>
+      <text x="536" y="96" fill="#205b99">Compressed</text>
+      <text x="536" y="131" fill="#205b99">air</text>
+      <text x="73" y="196" fill="#ae4020">Out</text>
+      <text x="563" y="196" fill="#205b99">Air in</text>
+      <text x="320" y="168">Shared<tspan x="320" dy="35">shaft</tspan></text>
+      <text x="176" y="427">Turbine</text>
+      <text x="465" y="427">Compressor</text>
+    </g>
   </g>
-
-  <g stroke-width="2.5">
-    <circle cx="150" cy="65" r="22" fill="var(--fill)" stroke="var(--air)"/>
-    <path d="M150 65q-10-8 0-15m0 15q8-10 15 0m-15 0q10 8 0 15m0-15q-8 10-15 0" fill="none" stroke="var(--air)"/>
-    <circle cx="150" cy="145" r="22" fill="var(--fill)" stroke="var(--exhaust)"/>
-    <path d="M150 145q-10-8 0-15m0 15q8-10 15 0m-15 0q10 8 0 15m0-15q-8 10-15 0" fill="none" stroke="var(--exhaust)"/>
-  </g>
-
-  <g fill="var(--ink)">
-    <text x="27" y="49">Air in</text>
-    <text x="150" y="33" text-anchor="middle" font-weight="600">Compressor</text>
-    <text x="251" y="49" text-anchor="middle">Compressed air</text>
-    <text x="188" y="113">Shared shaft</text>
-    <text x="398" y="111" text-anchor="middle" font-weight="600">Engine</text>
-    <text x="27" y="173">Exhaust out</text>
-    <text x="150" y="190" text-anchor="middle" font-weight="600">Turbine</text>
-    <text x="251" y="173" text-anchor="middle">Hot exhaust</text>
-  </g>
-</g>
 </svg>

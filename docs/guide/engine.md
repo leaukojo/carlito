@@ -369,7 +369,10 @@ A turbocharger sits near the engine, with one side connected to the exhaust and 
 other to the air intake. Turbochargers are common on diesel trucks and tractors, and
 many petrol cars use them too.
 
-![Hot exhaust from the engine spins the turbine. A shared shaft turns the compressor, which takes in fresh air and sends compressed air to the engine.](img/turbocharger.svg "Exhaust gas turns the turbine, which drives the compressor.")
+<figure>
+<img src="img/turbocharger.svg" alt="Hot exhaust from the engine spins the turbine. A shared shaft turns the compressor, which takes in fresh air and sends compressed air to the engine.">
+<figcaption>Exhaust gas turns the <a href="#garrett-turbocharger">turbine</a>, which drives the compressor.</figcaption>
+</figure>
 
 At low engine RPM, there are fewer exhaust pulses each second. The exhaust flow
 often has less energy to spin the turbine, so the compressor raises the air pressure
@@ -843,7 +846,7 @@ Select a photo to open it in a new tab.
 <figcaption>Porsche <a href="#how-did-older-engines-control-fuel">triple carburettor</a>. The brass float sits in the bowl between the air passages. The throttle flap is at the bottom of the left passage. Photo by BerndB, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Porsche-carburetor-cutaway.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
 
-<figure>
+<figure id="garrett-turbocharger">
 <a class="image-link" href="img/engine-gallery/garrett-turbocharger.jpg" target="_blank" rel="noopener" aria-label="Open the Garrett turbocharger photo"><img src="img/engine-gallery/garrett-turbocharger.jpg" width="960" height="720" loading="lazy" alt="Two yellow wheels joined by a horizontal shaft inside a turbocharger housing cut open and painted red along the cut."></a>
 <figcaption>Garrett AiResearch <a href="#what-is-a-turbocharger">turbocharger</a> from a Valmet diesel. The exhaust turbine on the left and the compressor on the right share a shaft. Photo by Tommi Nummelin, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Sectioned_Garrett_AiResearch_turbocharger.JPG">Wikimedia Commons</a>.</figcaption>
 </figure>

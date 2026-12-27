@@ -26,8 +26,8 @@
     { id: 'tractor', icon: 'tractor', name: 'Farm tractor (diesel)', idle: 800, red: 2350,
       curve: [[800, 550], [1200, 680], [1600, 700], [2000, 640], [2200, 560], [2350, 0]] }
   ];
-  // Plot frame (viewBox units): torque scale on the left, power on the right.
-  var X0 = 54, X1 = 386, Y0 = 188, Y1 = 46;
+  // Aligned plots share the usable speed range, but each starts at zero vertically.
+  var X0 = 112, X1 = 576, Y0 = 205, Y1 = 76, OFFSET = 210;
 
   function torqueAt(curve, rpm) {
     if (rpm <= curve[0][0]) return curve[0][1];
@@ -47,7 +47,7 @@
     return e;
   }
   function text(parent, x, y, str, extra) {
-    var t = el('text', Object.assign({ x: x, y: y, 'font-size': 13, fill: 'var(--fig-muted)' }, extra || {}), parent);
+    var t = el('text', Object.assign({ x: x, y: y, 'font-size': 30, fill: 'var(--fine-ink)' }, extra || {}), parent);
     t.textContent = str;
     return t;
   }
@@ -81,7 +81,15 @@
       for (var i = 0; i < VEHICLES.length; i++) if (VEHICLES[i].id === id) setVehicle(VEHICLES[i]);
     });
 
-    var svg = el('svg', { class: 'tq-chart', viewBox: '0 0 440 236', role: 'img',
+    var fine = GuideKit.fineLine();
+    root.querySelectorAll('.w-veh').forEach(function (button, i) {
+      button.appendChild(document.createTextNode(['Car', 'Truck', 'Semi', 'Tractor'][i]));
+    });
+    var vehicleName = document.createElement('div');
+    vehicleName.className = 'tq-vehicle';
+    root.appendChild(vehicleName);
+    var svg = el('svg', { class: 'tq-chart', viewBox: '0 0 640 518', role: 'img',
+      'stroke-linecap': fine.cap, 'stroke-linejoin': fine.join,
       'aria-label': 'The engine\'s full-throttle torque and its power against engine speed, with a marker at the chosen speed' }, root);
 
     var uid = 'tq' + Math.random().toString(36).slice(2, 8);
@@ -99,55 +107,49 @@
     readout.setAttribute('aria-live', 'polite');
     root.appendChild(readout);
 
-    var v, pk, xMax, tMaxAxis, pMaxAxis, guide, tDot, pDot;
-    function px(rpm) { return X0 + (X1 - X0) * rpm / xMax; }
+    var v, pk, tMaxAxis, pMaxAxis, guide, tDot, pDot, tValue, pValue;
+    function px(rpm) { return X0 + (X1 - X0) * (rpm - v.idle) / (v.red - v.idle); }
     function pyT(nm) { return Y0 - (Y0 - Y1) * nm / tMaxAxis; }
-    function pyP(kw) { return Y0 - (Y0 - Y1) * kw / pMaxAxis; }
+    function pyP(kw) { return Y0 + OFFSET - (Y0 - Y1) * kw / pMaxAxis; }
 
-    // The chart for one vehicle is built once; a speed change only moves the marker.
+    function frame(top, maximum, label, colour) {
+      var bottom = top + Y0 - Y1;
+      text(svg, 20, top - 31, label, { fill: colour, 'font-weight': 650, 'font-size': 34 });
+      el('rect', { x: X0, y: top, width: X1 - X0, height: bottom - top, fill: fine.face }, svg);
+      [0, 0.5, 1].forEach(function (fraction) {
+        var y = bottom - (bottom - top) * fraction;
+        el('line', { x1: X0, y1: y, x2: X1, y2: y, stroke: fine.edge, 'stroke-width': fine.outline }, svg);
+        text(svg, X0 - 12, y + 10, fmt(maximum * fraction), { 'text-anchor': 'end' });
+      });
+      el('path', { d: 'M' + X0 + ' ' + top + 'V' + bottom + 'H' + X1,
+        fill: 'none', stroke: fine.ink, 'stroke-width': fine.outline }, svg);
+      el('line', { x1: X1, x2: X1, y1: top, y2: bottom, stroke: '#ae4020',
+        'stroke-width': fine.outline, 'stroke-dasharray': '6 6' }, svg);
+      return text(svg, 620, top - 31, '', { 'text-anchor': 'end', 'font-weight': 700, 'font-size': 34 });
+    }
+
     function build() {
-      while (svg.firstChild) svg.removeChild(svg.firstChild);
-      xMax = v.red > 4000 ? Math.ceil(v.red / 1000) * 1000 : Math.ceil(v.red / 500) * 500;
+      svg.replaceChildren();
       tMaxAxis = niceMax(pk.torque * 1.08);
       pMaxAxis = niceMax(pk.kw * 1.08);
-      var xStep = xMax > 4000 ? 2000 : xMax > 2500 ? 1000 : 500;
-
-      el('rect', { x: X0, y: Y1, width: X1 - X0, height: Y0 - Y1, fill: 'var(--bg)' }, svg);
-      el('rect', { x: X0, y: Y1, width: px(v.idle) - X0, height: Y0 - Y1, fill: 'var(--fig-fill)' }, svg);
-      [0, 0.25, 0.5, 0.75, 1].forEach(function (fraction) {
-        var y = Y0 - (Y0 - Y1) * fraction;
-        el('line', { x1: X0, y1: y, x2: X1, y2: y, stroke: 'var(--fig-grid)' }, svg);
+      tValue = frame(Y1, tMaxAxis, 'Torque (N·m)', '#205b99');
+      pValue = frame(Y1 + OFFSET, pMaxAxis, 'Power (kW)', '#ae4020');
+      [v.idle, (v.idle + v.red) / 2, v.red].forEach(function (rpm, i) {
+        text(svg, px(rpm), 455, fmt(rpm), { 'text-anchor': 'middle' });
+        text(svg, px(rpm), 496, ['Idle', 'rpm', 'Redline'][i],
+          { 'text-anchor': 'middle', fill: i === 2 ? '#ae4020' : fine.ink });
       });
-      [0, 0.5, 1].forEach(function (fraction) {
-        var y = Y0 - (Y0 - Y1) * fraction + 4;
-        text(svg, X0 - 8, y, fmt(tMaxAxis * fraction), { 'text-anchor': 'end', fill: 'var(--fig-blue)' });
-        text(svg, X1 + 8, y, fmt(pMaxAxis * fraction), { fill: 'var(--fig-orange)' });
-      });
-      for (var r = 0; r <= xMax; r += xStep) {
-        text(svg, px(r), Y0 + 19, fmt(r), { 'text-anchor': 'middle' });
-      }
-      el('line', { x1: px(v.red), y1: Y1, x2: px(v.red), y2: Y0, stroke: 'var(--fig-red)', 'stroke-dasharray': '3 3' }, svg);
-      text(svg, px(v.idle) - 5, Y0 - 8, 'Idle', { 'text-anchor': 'end' });
-      text(svg, px(v.red), Y1 - 7, 'Redline', { 'text-anchor': 'end', fill: 'var(--fig-red)' });
-      text(svg, (X0 + X1) / 2, Y0 + 41, 'Engine speed (rpm)', { 'text-anchor': 'middle', fill: 'var(--fig-ink)', 'font-weight': 600 });
 
-      el('line', { x1: X0, y1: 16, x2: X0 + 20, y2: 16, stroke: 'var(--fig-blue)', 'stroke-width': 2.75, 'stroke-linecap': 'round' }, svg);
-      text(svg, X0 + 28, 20, 'Torque (N·m)', { fill: 'var(--fig-blue)', 'font-weight': 650 });
-      text(svg, X1 - 28, 20, 'Power (kW)', { 'text-anchor': 'end', fill: 'var(--fig-orange)', 'font-weight': 650 });
-      el('line', { x1: X1 - 20, y1: 16, x2: X1, y2: 16, stroke: 'var(--fig-orange)', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }, svg);
-
-      var tPts = v.curve.map(function (p) { return px(p[0]) + ',' + pyT(p[1]); }).join(' ');
+      // Break the cursor across the power heading so it never crosses its text.
+      guide = el('path', { d: 'M0 ' + Y1 + 'V' + Y0 + 'M0 ' + (Y1 + OFFSET) + 'V' + (Y0 + OFFSET),
+        stroke: fine.ink, 'stroke-width': 3, 'stroke-dasharray': '5 6' }, svg);
+      var tPts = v.curve.map(function (p) { return px(p[0]) + ',' + pyT(p[1]); });
       var pPts = [];
       for (var q = v.idle; q <= v.red; q += 10) pPts.push(px(q) + ',' + pyP(powerW(torqueAt(v.curve, q), q) / 1000));
-      el('polygon', { points: tPts + ' ' + px(v.red) + ',' + Y0 + ' ' + px(v.idle) + ',' + Y0,
-        fill: 'var(--fig-blue)', 'fill-opacity': 0.07 }, svg);
-      guide = el('line', { y1: Y1, y2: Y0, stroke: 'var(--fig-muted)', 'stroke-width': 1, 'stroke-dasharray': '2 3' }, svg);
-      el('polyline', { points: pPts.join(' '), fill: 'none', stroke: 'var(--fig-orange)', 'stroke-width': 2.5,
-        'stroke-dasharray': '5 4', 'stroke-linejoin': 'round' }, svg);
-      el('polyline', { points: tPts, fill: 'none', stroke: 'var(--fig-blue)', 'stroke-width': 2.75,
-        'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
-      pDot = el('circle', { r: 5, fill: 'var(--fig-orange)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
-      tDot = el('circle', { r: 5, fill: 'var(--fig-blue)', stroke: 'var(--bg)', 'stroke-width': 2 }, svg);
+      el('polyline', { points: tPts.join(' '), fill: 'none', stroke: '#205b99', 'stroke-width': 6 }, svg);
+      el('polyline', { points: pPts.join(' '), fill: 'none', stroke: '#ae4020', 'stroke-width': 6 }, svg);
+      pDot = el('circle', { r: 11, fill: '#ae4020', stroke: fine.paper, 'stroke-width': 4 }, svg);
+      tDot = el('circle', { r: 11, fill: '#205b99', stroke: fine.paper, 'stroke-width': 4 }, svg);
     }
 
     function draw() {
@@ -155,19 +157,26 @@
       var torque = torqueAt(v.curve, rpm);
       var w = powerW(torque, rpm);
       var kw = w / 1000;
-      guide.setAttribute('x1', px(rpm)); guide.setAttribute('x2', px(rpm));
+      guide.setAttribute('transform', 'translate(' + px(rpm) + ' 0)');
       tDot.setAttribute('cx', px(rpm)); tDot.setAttribute('cy', pyT(torque));
       pDot.setAttribute('cx', px(rpm)); pDot.setAttribute('cy', pyP(kw));
       out.textContent = fmt(rpm) + ' rpm';
-      var span = pk.from === pk.to ? 'at ' + fmt(pk.from) + ' rpm' : 'from ' + fmt(pk.from) + ' to ' + fmt(pk.to) + ' rpm';
-      readout.innerHTML = '<strong>At ' + fmt(rpm) + ' rpm: ' + fmt(torque) + ' N·m and ' + fmt(kw) + ' kW.</strong><br>' +
-        'Power = ' + fmt(torque) + ' N·m × ' + fmt(rpm) + ' rpm × 2π ÷ 60 = about ' + fmt(Math.round(w / 100) * 100) + ' W.<br>' +
-        'That is ' + pct(torque, pk.torque) + ' % of the most torque (' + fmt(pk.torque) + ' N·m, ' + span + ') and ' +
-        pct(kw, pk.kw) + ' % of the most power (' + fmt(pk.kw) + ' kW, at ' + fmt(pk.kwRpm) + ' rpm).';
+      tValue.textContent = fmt(torque) + ' N·m';
+      pValue.textContent = fmt(kw) + ' kW';
+      rIn.setAttribute('aria-valuetext', out.textContent + ', ' + tValue.textContent + ' and ' + pValue.textContent);
+      var span = fmt(pk.from) + (pk.from === pk.to ? '' : '–' + fmt(pk.to));
+      readout.innerHTML =
+        '<div><strong>Torque · ' + pct(torque, pk.torque) + '% of peak</strong>' +
+        '<span>' + fmt(pk.torque) + ' N·m at ' + span + ' rpm</span></div>' +
+        '<div><strong>Power · ' + pct(kw, pk.kw) + '% of peak</strong>' +
+        '<span>' + fmt(pk.kw) + ' kW at ' + fmt(pk.kwRpm) + ' rpm</span></div>' +
+        '<div class="tq-equation"><span>' + tValue.textContent + ' × ' + out.textContent + '</span> ' +
+        '<span>× 2π ÷ 60 ≈ ' + fmt(Math.round(w / 100) * 100) + ' W</span></div>';
     }
 
     function setVehicle(chosen) {
       v = chosen;
+      vehicleName.textContent = v.name;
       pk = peaks(v);
       rIn.min = String(v.idle);
       rIn.max = String(v.red);
