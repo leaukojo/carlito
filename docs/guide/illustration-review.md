@@ -6,7 +6,7 @@
 
 ## Fine Line migration
 
-**Next up — review the [carburettor](engine.md#how-did-older-engines-control-fuel) (`img/carburettor.svg`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — [independent visual-direction checkpoint](#independent-visual-direction-checkpoint) before further migration.** Resume with the [carburettor](engine.md#how-did-older-engines-control-fuel) (`img/carburettor.svg`) once this checkpoint is resolved. The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 ### Visual review gallery
 
@@ -19,7 +19,13 @@ For each verified placement, add a labelled comparison to the relevant chapter a
 
 Run `python3 tools/review_gallery.py` to refresh the pending list from this checklist. Run it with `--check` to verify the list and comparison labels. Render on desktop and phone and run the docs checker before committing.
 
-### Next illustration
+### Independent visual-direction checkpoint
+
+Before migrating any more illustrations, ask a fresh agent who did not implement the changes to review the current [before/after gallery](illustration-gallery.md) and the actual rendered guide as a whole. Camille's goal is a more polished, unified reading experience, not merely individually compliant drawings. Compare completed figures across different pages, widgets, static SVGs and photographs, at desktop and phone widths in both themes. Evaluate visual hierarchy, consistency of linework, typography, labels, palettes, spacing and controls, readability, mechanics and whether the redesign genuinely improves the original. Identify examples that work, examples that are weaker or inconsistent, and any systemic issue likely to multiply across the remaining migration. Recommend concrete adjustments or keeping the current direction where justified, with visual evidence. Record a concise judgement and recommendations here before resuming. Do not redesign the remaining figures during this review, rewrite approved prose, or silently change the agreed style; bring any material direction change to Camille for approval.
+
+**Status:** Not started. Carburettor and subsequent migrations are paused until the independent checkpoint is complete and any necessary direction decisions are resolved.
+
+### Next illustration (after the checkpoint)
 
 Expand “How did older engines control fuel?” and review the carburettor. Trace air through the narrow passage, fuel up the jet and the mixture past the throttle flap. Compare the flap with the idle screw figure.
 
@@ -42,6 +48,7 @@ Each row describes a group of related illustrations. Start with the first unfini
 
 | Area | Remaining work |
 | --- | --- |
+| Visual-direction checkpoint | Independent review of completed before/after results before resuming. |
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
 | Engine and driveline | Timing drive through [Mechanical governor](illustration-gallery.md#mechanical-governor) complete. [Carburettor](engine.md#how-did-older-engines-control-fuel) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
