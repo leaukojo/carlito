@@ -564,9 +564,33 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (9817f49)](https://github.co
   <a href="img/review/idle-928734c-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="175" src="img/review/idle-928734c-320.webp" alt="Idle screw with a marked contact point and airflow labels inside the passage. Open full size."></a>
 </div>
 
+## Mechanical governor
+
+<!-- Compared: engine.md `img/mechanical-governor.svg` (expand) -->
+
+**Mechanical governor · Ready for human review** · [Open How did older cars idle?](engine.md#how-did-older-cars-idle) · [See the checks](illustration-review.md#the-engine)
+
+Compare the distance from each weight to the central shaft. When RPM falls, the spring pushes the collar down and the weights move in. The injection pump supplies more fuel. When RPM rises, the weights swing out, lifting the collar and reducing the fuel supply.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (7a2e5df)](https://github.com/leaukojo/carlito/commit/7a2e5dfd44797e42eef8db161fbbd13d0c4aff7f) · [After (377018e)](https://github.com/leaukojo/carlito/commit/377018e2d01c33aa632955925c45a58736939d17)
+
+**1440 × 900 · Light · Diesel section expanded**
+
+<div class="review-pair">
+  <a href="img/review/gov-7a2e5df-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="739" height="251" src="img/review/gov-7a2e5df-1440.webp" alt="Mechanical governor with small open arrows beside the weights. Open full size."></a>
+  <a href="img/review/gov-377018e-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="739" height="308" src="img/review/gov-377018e-1440.webp" alt="Mechanical governor with solid arrows and marked pivots. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Diesel section expanded**
+
+<div class="review-pair">
+  <a href="img/review/gov-7a2e5df-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="160" src="img/review/gov-7a2e5df-320.webp" alt="Mechanical governor with small open arrows beside the weights. Open full size."></a>
+  <a href="img/review/gov-377018e-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="186" src="img/review/gov-377018e-320.webp" alt="Mechanical governor with solid arrows and marked pivots. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-234 placements still need review. Shared illustrations appear under each chapter that uses them.
+233 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -678,11 +702,10 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (9817f49)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>The engine · 9</summary>
+<details class="review-list"><summary>The engine · 8</summary>
 
 [Open The engine](engine.md)
 
-- `img/mechanical-governor.svg` (expand)
 - `img/carburettor.svg` (expand)
 - Widget `torque-curve`
 - `img/turbocharger.svg` (expand)
