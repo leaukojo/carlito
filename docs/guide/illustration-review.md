@@ -38,7 +38,7 @@ Expand “How did older engines control fuel?” and review the carburettor. Tra
 
 ### Work remaining
 
-Each row describes a group of related illustrations. Take only as much as you can finish and test. A single complex widget is a useful batch. Start with the first unfinished item and make the changes in the chapter itself.
+Each row describes a group of related illustrations. Start with the first unfinished item and work in coherent, tested batches. Camille explicitly prefers grouping several related simple static SVGs and photographs per turn (within one chapter or shared asset family) instead of a separate turn for each. Reuse the same baseline checkout, browser setup, captures and docs/gallery checks across the batch; verify mechanical accuracy, responsive legibility, credits and the review entry for every placement. Do not force a batch size or skip checks to finish faster. A complex interactive widget remains a suitable individual task; refresh context when the work type changes or quality suffers. Preserve approved prose and all original photo credits, and checkpoint early when quota is tight.
 
 | Area | Remaining work |
 | --- | --- |
