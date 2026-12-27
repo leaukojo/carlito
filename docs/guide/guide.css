@@ -679,7 +679,7 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .shift-gate button:nth-child(4) { grid-area: 2 / 2; }
 .shift-gate button:nth-child(5) { grid-area: 3 / 1; }
 .widget[data-mode="reverse"] {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(14rem, 40%)), 1fr));
   gap: 1rem; text-align: center;
 }
 .widget[data-mode="reverse"] svg { max-width: 19rem; margin: auto; touch-action: auto; }
