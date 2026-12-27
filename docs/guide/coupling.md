@@ -70,15 +70,15 @@ to a cover bolted to the flywheel, so the plate can move in and out as it spins.
 <img src="img/clutch-kit-pressure-plate-disc.jpg" width="1200" height="900" alt="Clutch kit with the pressure plate assembly on the left, the friction disc on the right, and the release bearing between them. The numbered key identifies the parts.">
 <svg viewBox="0 0 1200 900" aria-hidden="true" focusable="false">
   <path id="clutch-photo-leaders" d="M147 305 219 422 M107 663 241 606 M468 164 473 263 M1030 145 971 246 M970 666 962 428 M711 470 894 477 M681 673 572 598" fill="none" stroke-linecap="round"/>
-  <use href="#clutch-photo-leaders" stroke="#172434" stroke-width="12"/>
-  <use href="#clutch-photo-leaders" stroke="#fff" stroke-width="5"/>
-  <g fill="#172434" stroke="#fff" stroke-width="5">
-    <circle cx="147" cy="305" r="33"/><circle cx="107" cy="663" r="33"/>
-    <circle cx="468" cy="164" r="33"/><circle cx="1030" cy="145" r="33"/>
-    <circle cx="970" cy="666" r="33"/><circle cx="711" cy="470" r="33"/>
-    <circle cx="681" cy="673" r="33"/>
+  <use href="#clutch-photo-leaders" stroke="var(--fine-ink, #193337)" stroke-width="14"/>
+  <use href="#clutch-photo-leaders" stroke="var(--fine-paper, #fcfcf9)" stroke-width="6"/>
+  <g fill="var(--fine-ink, #193337)" stroke="var(--fine-paper, #fcfcf9)" stroke-width="6">
+    <circle cx="147" cy="305" r="44"/><circle cx="107" cy="663" r="44"/>
+    <circle cx="468" cy="164" r="44"/><circle cx="1030" cy="145" r="44"/>
+    <circle cx="970" cy="666" r="44"/><circle cx="711" cy="470" r="44"/>
+    <circle cx="681" cy="673" r="44"/>
   </g>
-  <g fill="#fff" font-family="system-ui, sans-serif" font-size="44" font-weight="700" text-anchor="middle" dominant-baseline="central">
+  <g fill="var(--fine-paper, #fcfcf9)" font-family="system-ui, sans-serif" font-size="58" font-weight="700" text-anchor="middle" dominant-baseline="central">
     <text x="147" y="305">1</text><text x="107" y="663">2</text>
     <text x="468" y="164">3</text><text x="1030" y="145">4</text>
     <text x="970" y="666">5</text><text x="711" y="470">6</text>
