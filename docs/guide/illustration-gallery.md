@@ -1463,9 +1463,130 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (6388102)](https://github.co
   <a href="img/review/gb-rev-match-932ca06-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="440" src="img/review/gb-rev-match-932ca06-320.webp" alt="The starting and target speeds sit below the graph with the road speed. Open full size."></a>
 </div>
 
+## Constant mesh
+
+<!-- Compared: gearbox-kinds.md `img/gearbox-pairs.svg` -->
+
+**Constant mesh · Ready for human review** · [Open the chapter](gearbox-kinds.md#manual-gearbox) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Start at the orange contacts. Both pairs span the same shaft spacing. The 16-tooth driver turns its partner half as fast. The 20-tooth driver turns its partner faster than that.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (f85d076)](https://github.com/leaukojo/carlito/commit/f85d07617e1a43b26d67bddd59a4ddb2452e4309) · [After (a48110f)](https://github.com/leaukojo/carlito/commit/a48110f199f5558662fc318dc677ae0cedd69588)
+
+**1440 × 900 · Light · Both pairs**
+
+<div class="review-pair">
+  <a href="img/review/mg-pairs-f85d076-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="337" src="img/review/mg-pairs-f85d076-1440.webp" alt="Oblique view of two helical pairs. Open full size."></a>
+  <a href="img/review/mg-pairs-a48110f-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="683" src="img/review/mg-pairs-a48110f-1440.webp" alt="Opposite tooth slopes and tooth counts on parallel shafts. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Both pairs**
+
+<div class="review-pair">
+  <a href="img/review/mg-pairs-f85d076-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="197" src="img/review/mg-pairs-f85d076-320.webp" alt="Oblique view of two helical pairs. Open full size."></a>
+  <a href="img/review/mg-pairs-a48110f-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="257" src="img/review/mg-pairs-a48110f-320.webp" alt="Opposite tooth slopes and tooth counts on parallel shafts. Open full size."></a>
+</div>
+
+## Dog clutch in section
+
+<!-- Compared: gearbox-kinds.md `img/dog-clutch-free.svg` -->
+<!-- Compared: gearbox-kinds.md `img/dog-clutch-locked.svg` -->
+
+**Dog clutch in section · Ready for human review** · [Open the chapter](gearbox-kinds.md#manual-gearbox) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Hold the shaft and gear still in both pictures. The blue collar slides right until its dogs fill the pockets. The bearing stays under the gear.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (f85d076)](https://github.com/leaukojo/carlito/commit/f85d07617e1a43b26d67bddd59a4ddb2452e4309) · [After (a48110f)](https://github.com/leaukojo/carlito/commit/a48110f199f5558662fc318dc677ae0cedd69588)
+
+**1440 × 900 · Light · Disengaged and engaged**
+
+<div class="review-pair">
+  <a href="img/review/mg-dogs-f85d076-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="313" src="img/review/mg-dogs-f85d076-1440.webp" alt="Two perspective views with callouts. Open full size."></a>
+  <a href="img/review/mg-dogs-a48110f-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="317" src="img/review/mg-dogs-a48110f-1440.webp" alt="Matching sections show the gap closing. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Disengaged and engaged**
+
+<div class="review-pair">
+  <a href="img/review/mg-dogs-f85d076-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="557" src="img/review/mg-dogs-f85d076-320.webp" alt="Two perspective views with callouts. Open full size."></a>
+  <a href="img/review/mg-dogs-a48110f-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="562" src="img/review/mg-dogs-a48110f-320.webp" alt="Matching sections show the gap closing. Open full size."></a>
+</div>
+
+## Selecting a pair
+
+<!-- Compared: gearbox-kinds.md Widget `manual-gearbox` (two pairs) -->
+
+**Selecting a pair · Ready for human review** · [Open the chapter](gearbox-kinds.md#selecting-a-gear) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+The two loose gears turn at 7 and 10 rpm. Follow the line through second gear. In neutral the line disappears and the unloaded output shaft is shown at rest.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (f85d076)](https://github.com/leaukojo/carlito/commit/f85d07617e1a43b26d67bddd59a4ddb2452e4309) · [After (a48110f)](https://github.com/leaukojo/carlito/commit/a48110f199f5558662fc318dc677ae0cedd69588)
+
+**1440 × 900 · Light · Second**
+
+<div class="review-pair">
+  <a href="img/review/mg-two-f85d076-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="620" src="img/review/mg-two-f85d076-1440.webp" alt="Speeds labelled beside each wheel. Open full size."></a>
+  <a href="img/review/mg-two-a48110f-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="657" src="img/review/mg-two-a48110f-1440.webp" alt="Shaft speeds above the gears and a full-width collar control. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Neutral**
+
+<div class="review-pair">
+  <a href="img/review/mg-two-f85d076-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="262" src="img/review/mg-two-f85d076-320.webp" alt="Speeds labelled beside each wheel. Open full size."></a>
+  <a href="img/review/mg-two-a48110f-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="416" src="img/review/mg-two-a48110f-320.webp" alt="Shaft speeds above the gears and a full-width collar control. Open full size."></a>
+</div>
+
+## Six forward gears
+
+<!-- Compared: gearbox-kinds.md Widget `manual-gearbox` (six gears) -->
+
+**Six forward gears · Ready for human review** · [Open the chapter](gearbox-kinds.md#more-than-two-gear-pairs) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Find the underlined gear number and the collar beside it. On the phone the shafts run down the page so the teeth and collars stay large enough to compare.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (f85d076)](https://github.com/leaukojo/carlito/commit/f85d07617e1a43b26d67bddd59a4ddb2452e4309) · [After (a48110f)](https://github.com/leaukojo/carlito/commit/a48110f199f5558662fc318dc677ae0cedd69588)
+
+**1440 × 900 · Light · Second**
+
+<div class="review-pair">
+  <a href="img/review/mg-six-f85d076-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="336" src="img/review/mg-six-f85d076-1440.webp" alt="Six pairs on horizontal shafts. Open full size."></a>
+  <a href="img/review/mg-six-a48110f-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="491" src="img/review/mg-six-a48110f-1440.webp" alt="Numbered pairs with selected output speed. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Sixth**
+
+<div class="review-pair">
+  <a href="img/review/mg-six-f85d076-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="168" src="img/review/mg-six-f85d076-320.webp" alt="Six pairs on horizontal shafts. Open full size."></a>
+  <a href="img/review/mg-six-a48110f-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="813" src="img/review/mg-six-a48110f-320.webp" alt="Numbered pairs with selected output speed. Open full size."></a>
+</div>
+
+## Reverse idler
+
+<!-- Compared: gearbox-kinds.md Widget `manual-gearbox` (reverse) -->
+
+**Reverse idler · Ready for human review** · [Open the chapter](gearbox-kinds.md#reverse-gear) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Count the contacts from input to output. The idler adds a second reversal while the two examples keep the same 2 to 1 reduction.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (f85d076)](https://github.com/leaukojo/carlito/commit/f85d07617e1a43b26d67bddd59a4ddb2452e4309) · [After (a48110f)](https://github.com/leaukojo/carlito/commit/a48110f199f5558662fc318dc677ae0cedd69588)
+
+**1440 × 900 · Light · Forward and reverse**
+
+<div class="review-pair">
+  <a href="img/review/mg-reverse-f85d076-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="329" src="img/review/mg-reverse-f85d076-1440.webp" alt="Direction arrows on the two trains. Open full size."></a>
+  <a href="img/review/mg-reverse-a48110f-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="401" src="img/review/mg-reverse-a48110f-1440.webp" alt="Both trains with direction summaries and shared playback. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Forward and reverse**
+
+<div class="review-pair">
+  <a href="img/review/mg-reverse-f85d076-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="550" src="img/review/mg-reverse-f85d076-320.webp" alt="Direction arrows on the two trains. Open full size."></a>
+  <a href="img/review/mg-reverse-a48110f-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="667" src="img/review/mg-reverse-a48110f-320.webp" alt="Both trains with direction summaries and shared playback. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-196 placements still need review. Shared illustrations appear under each chapter that uses them.
+190 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -1577,16 +1698,10 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (6388102)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>Kinds of gearbox · 34</summary>
+<details class="review-list"><summary>Kinds of gearbox · 28</summary>
 
 [Open Kinds of gearbox](gearbox-kinds.md)
 
-- `img/gearbox-pairs.png`
-- `img/dog-clutch-free.png` with inline callouts
-- `img/dog-clutch-locked.png` with inline callouts
-- Widget `manual-gearbox` (two pairs)
-- Widget `manual-gearbox` (six gears)
-- Widget `manual-gearbox` (reverse)
 - Widget `shift-linkage`
 - `img/reverse-lockout.svg` (expand)
 - Widget `synchroniser`

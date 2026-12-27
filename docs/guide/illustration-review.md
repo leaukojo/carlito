@@ -6,13 +6,13 @@
 
 ## Fine Line migration
 
-**Next up — [manual gearbox](gearbox-kinds.md#manual-gearbox)** (`img/gearbox-pairs.png`). Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — [gear lever and selector rails](gearbox-kinds.md#from-the-gear-lever-to-the-collar)**. Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 **Redesign, not conversion:** preserve the teaching objective, mechanical meaning and required interactive behaviour, not the original composition or geometry. Use Fine Line as the primary design language; freely rethink layout, viewpoint, shapes, labels and visual hierarchy when a clearer, more polished and consistent result is possible. Prefer a coherent new illustration to a close tracing of the old one.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map, governor droop, the camshaft, the cylinder head cutaway, camshaft arrangements and the [coupling sequence](illustration-gallery.md#coupling-overview) through the converter torque ratio. Compare the three [other couplings](illustration-gallery.md#wet-multi-plate-starting-clutch) with both states visible. Compare the [gearbox overview](illustration-gallery.md#gearbox-overview), tractor cutaway, gear pair, [bicycle gears](illustration-gallery.md#bicycle-gears), transfer case, [speed and torque by gear](illustration-gallery.md#speed-and-torque-by-gear) and rev matching. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map, governor droop, the camshaft, the cylinder head cutaway, camshaft arrangements and the [coupling sequence](illustration-gallery.md#coupling-overview) through the converter torque ratio. Compare the three [other couplings](illustration-gallery.md#wet-multi-plate-starting-clutch) with both states visible. Compare the [gearbox overview](illustration-gallery.md#gearbox-overview), tractor cutaway, gear pair, [bicycle gears](illustration-gallery.md#bicycle-gears), transfer case, [speed and torque by gear](illustration-gallery.md#speed-and-torque-by-gear) and rev matching. Follow the [manual gearbox](illustration-gallery.md#constant-mesh) from the helical pairs to reverse. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -39,6 +39,10 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 
 - [x] Speed and torque by gear and rev matching, `6388102` to `932ca06`. Checked 40 forward gears against the vehicle specifications and all ten shift directions at 1,500, 5,900 and 6,800 rpm. Followed both links and tested a D4 to D5 shift at 5,370 rpm in the local guide. Both widgets and the gallery fit at 320, 390 and 1440 px, light and dark, normal and 125% text. All eight new images decoded and matched their full-size links. Gallery and docs checks passed.
 
+- [x] Manual gearbox through reverse, `f85d076` to `a48110f`. In the local reader, Chromium 156.0.8078.79 with reduced motion, checked 1440, 390 and 320 px in both themes at normal and 125% text size. All 20 gallery captures decoded at the listed dimensions and matched their links. The original gears ran even with reduced motion, so the captures match gear selection but not rotation angle.
+  - Swept the collar both ways with arrow keys and a pointer. Tracks measured 745, 335 and 265 px. The slider and following heading stayed put during keyboard sweeps. Tried neutral and all six gears. Checked play and pause in all three views. The six-speed shafts run vertically on phones.
+  - The gallery and these six placements fit. At 320 px with enlarged text the later hydrostatic readout still extends the chapter by 39 px, also present before this batch. Recheck with the hydrostatic redesign.
+
 ### Independent visual-direction checkpoint
 
 **Independent review complete. Keep Fine Line and Quick access.** No change of direction needs approval. I compared all 20 [gallery entries](illustration-gallery.md) with the reference and sampled the rendered Engine, Weight transfer and Forces chapters at `dcd595b` in Chromium 156.0.8078.79 with reduced motion, light and dark, at 1440 × 900, 390 × 844 and 320 × 844.
@@ -53,7 +57,7 @@ For the next comparison, identify the relationship a reader should spot first, t
 
 ### Next illustration (after the checkpoint)
 
-Start with the [manual gearbox](gearbox-kinds.md#manual-gearbox). Compare the helical gear pairs, then follow the collar through the free and locked views.
+Follow the [gear lever](gearbox-kinds.md#from-the-gear-lever-to-the-collar) through the rails and fork to the blue collar. Compare the reverse lockout and synchroniser with that same movement.
 
 ### Preparation checks
 
@@ -390,12 +394,12 @@ The collar, lever and synchroniser use a slider, gear buttons and playback for r
 
 <details><summary>Inventory · 34 items</summary>
 
-- [ ] `img/gearbox-pairs.png`
-- [ ] `img/dog-clutch-free.png` with inline callouts
-- [ ] `img/dog-clutch-locked.png` with inline callouts
-- [ ] Widget `manual-gearbox` (two pairs)
-- [ ] Widget `manual-gearbox` (six gears)
-- [ ] Widget `manual-gearbox` (reverse)
+- [x] `img/gearbox-pairs.svg` — [Constant mesh](illustration-gallery.md#constant-mesh).
+- [x] `img/dog-clutch-free.svg` — [Dog clutch in section](illustration-gallery.md#dog-clutch-in-section).
+- [x] `img/dog-clutch-locked.svg` — [Dog clutch in section](illustration-gallery.md#dog-clutch-in-section).
+- [x] Widget `manual-gearbox` (two pairs) — [Selecting a pair](illustration-gallery.md#selecting-a-pair).
+- [x] Widget `manual-gearbox` (six gears) — [Six forward gears](illustration-gallery.md#six-forward-gears).
+- [x] Widget `manual-gearbox` (reverse) — [Reverse idler](illustration-gallery.md#reverse-idler).
 - [ ] Widget `shift-linkage`
 - [ ] `img/reverse-lockout.svg` (expand)
 - [ ] Widget `synchroniser`
