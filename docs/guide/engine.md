@@ -835,12 +835,12 @@ Select a photo to open it in a new tab.
 
 <figure>
 <a class="image-link" href="img/engine-gallery/bmw-inline-six-block.jpg" target="_blank" rel="noopener" aria-label="Open the BMW cylinder block photo"><img src="img/engine-gallery/bmw-inline-six-block.jpg" width="960" height="680" loading="lazy" alt="Six circular bores in a straight row across the top of a bare engine block."></a>
-<figcaption>BMW N52 engine block. Each piston slides inside one of the six bores. Photo by 160SX, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:BMW_6-cylinder_block_Al-Mg.jpg">Wikimedia Commons</a>.</figcaption>
+<figcaption>BMW N52 engine block. Each <a href="#the-basic-element-of-the-engine">piston</a> slides inside one of the six bores. Photo by 160SX, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:BMW_6-cylinder_block_Al-Mg.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
 
 <figure>
 <a class="image-link" href="img/engine-gallery/porsche-carburettor.jpg" target="_blank" rel="noopener" aria-label="Open the Porsche carburettor photo"><img src="img/engine-gallery/porsche-carburettor.jpg" width="960" height="638" loading="lazy" alt="A cutaway carburettor with blue intake passages beside a brass float."></a>
-<figcaption>Porsche triple carburettor. The brass float sits in the bowl between the air passages. The throttle flap is at the bottom of the left passage. Photo by BerndB, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Porsche-carburetor-cutaway.jpg">Wikimedia Commons</a>.</figcaption>
+<figcaption>Porsche <a href="#how-did-older-engines-control-fuel">triple carburettor</a>. The brass float sits in the bowl between the air passages. The throttle flap is at the bottom of the left passage. Photo by BerndB, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Porsche-carburetor-cutaway.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
 
 <figure>
