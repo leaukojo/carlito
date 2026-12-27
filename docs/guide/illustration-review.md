@@ -6,13 +6,13 @@
 
 ## Fine Line migration
 
-**Next up — [gear lever and selector rails](gearbox-kinds.md#from-the-gear-lever-to-the-collar)**. Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — [double-clutching and truck ranges](gearbox-kinds.md#double-clutching)**. Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 **Redesign, not conversion:** preserve the teaching objective, mechanical meaning and required interactive behaviour, not the original composition or geometry. Use Fine Line as the primary design language; freely rethink layout, viewpoint, shapes, labels and visual hierarchy when a clearer, more polished and consistent result is possible. Prefer a coherent new illustration to a close tracing of the old one.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map, governor droop, the camshaft, the cylinder head cutaway, camshaft arrangements and the [coupling sequence](illustration-gallery.md#coupling-overview) through the converter torque ratio. Compare the three [other couplings](illustration-gallery.md#wet-multi-plate-starting-clutch) with both states visible. Compare the [gearbox overview](illustration-gallery.md#gearbox-overview), tractor cutaway, gear pair, [bicycle gears](illustration-gallery.md#bicycle-gears), transfer case, [speed and torque by gear](illustration-gallery.md#speed-and-torque-by-gear) and rev matching. Follow the [manual gearbox](illustration-gallery.md#constant-mesh) from the helical pairs to reverse. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map, governor droop, the camshaft, the cylinder head cutaway, camshaft arrangements and the [coupling sequence](illustration-gallery.md#coupling-overview) through the converter torque ratio. Compare the three [other couplings](illustration-gallery.md#wet-multi-plate-starting-clutch) with both states visible. Compare the [gearbox overview](illustration-gallery.md#gearbox-overview), tractor cutaway, gear pair, [bicycle gears](illustration-gallery.md#bicycle-gears), transfer case, [speed and torque by gear](illustration-gallery.md#speed-and-torque-by-gear) and rev matching. Follow the [manual gearbox](illustration-gallery.md#constant-mesh) from the helical pairs to reverse. Compare the [selector rails](illustration-gallery.md#selector-rails), lockout and [synchroniser](illustration-gallery.md#synchroniser-contact) through engagement. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -43,6 +43,10 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
   - Swept the collar both ways with arrow keys and a pointer. Tracks measured 745, 335 and 265 px. The slider and following heading stayed put during keyboard sweeps. Tried neutral and all six gears. Checked play and pause in all three views. The six-speed shafts run vertically on phones.
   - The gallery and these six placements fit. At 320 px with enlarged text the later hydrostatic readout still extends the chapter by 39 px, also present before this batch. Recheck with the hydrostatic redesign.
 
+- [x] Selector rails through synchroniser tooth contact, including the shared writer’s example, `1df3001` to `aef1fa6`. In Chromium 156.0.8078.79 with reduced motion, checked the local reader at 1440, 390 and 320 px in both themes with normal and 125% text. Opened both disclosures. All 36 gallery captures decoded at the listed dimensions and matched the full-size links.
+  - Checked all seven lever positions. Swept progress in both shift directions in all six views and zoom from 1× to 4×. No movement beyond 1 px in the tracks, panel height or following content at a fixed view. Tried pointer drags, arrow keys, cutaway, turn buttons, hub tracking, quarter speed, pause and replay. All 1,202 synchroniser model states matched the previous calculations.
+  - The synchroniser models an upshift or downshift without assigning a gear number. The rotating views use schematic pitch marks. Use Teeth for bevel contact and End for angular alignment. The phone controls take more space, particularly in Cone. The earlier hydrostatic overflow remains outside this batch.
+
 ### Independent visual-direction checkpoint
 
 **Independent review complete. Keep Fine Line and Quick access.** No change of direction needs approval. I compared all 20 [gallery entries](illustration-gallery.md) with the reference and sampled the rendered Engine, Weight transfer and Forces chapters at `dcd595b` in Chromium 156.0.8078.79 with reduced motion, light and dark, at 1440 × 900, 390 × 844 and 320 × 844.
@@ -57,7 +61,7 @@ For the next comparison, identify the relationship a reader should spot first, t
 
 ### Next illustration (after the checkpoint)
 
-Follow the [gear lever](gearbox-kinds.md#from-the-gear-lever-to-the-collar) through the rails and fork to the blue collar. Compare the reverse lockout and synchroniser with that same movement.
+Compare [double-clutching](gearbox-kinds.md#double-clutching) in both directions. Show which shafts speed up or slow down with the clutch engaged in neutral. Follow the range and splitter switches on the truck gear knob.
 
 ### Preparation checks
 
@@ -232,7 +236,7 @@ Reconcile new manifest entries, Markdown images, HTML images, inline SVGs, widge
 
 [Widget design rules](design-rules.md)
 
-- [ ] Widget `design-rules` — Quick access synchroniser (also in Kinds of gearbox)
+- [x] Widget `design-rules` — [Quick access reference](illustration-gallery.md#quick-access-reference).
 
 [A stop in slow motion](braking-study.md)
 
@@ -400,14 +404,14 @@ The collar, lever and synchroniser use a slider, gear buttons and playback for r
 - [x] Widget `manual-gearbox` (two pairs) — [Selecting a pair](illustration-gallery.md#selecting-a-pair).
 - [x] Widget `manual-gearbox` (six gears) — [Six forward gears](illustration-gallery.md#six-forward-gears).
 - [x] Widget `manual-gearbox` (reverse) — [Reverse idler](illustration-gallery.md#reverse-idler).
-- [ ] Widget `shift-linkage`
-- [ ] `img/reverse-lockout.svg` (expand)
-- [ ] Widget `synchroniser`
-- [ ] `img/synchroniser-exploded.png` (expand)
-- [ ] `img/synchroniser-section.png` (expand)
-- [ ] `img/synchro-sleeve.png` and `img/synchro-blocker.png` (blocked, expand)
-- [ ] Same layers (aligned, expand)
-- [ ] `img/synchroniser-teeth.svg` (expand)
+- [x] Widget `shift-linkage` — [Selector rails](illustration-gallery.md#selector-rails).
+- [x] `img/reverse-lockout.svg` (expand) — [Lift-up reverse lockout](illustration-gallery.md#lift-up-reverse-lockout).
+- [x] Widget `synchroniser` — [Synchroniser contact](illustration-gallery.md#synchroniser-contact).
+- [x] `img/synchroniser-exploded.svg` (expand) — [Synchroniser parts](illustration-gallery.md#synchroniser-parts).
+- [x] `img/synchroniser-section.svg` (expand) — [Synchroniser section](illustration-gallery.md#synchroniser-section).
+- [x] Inline SVG of sleeve and ring (blocked, expand) — [Blocked and aligned](illustration-gallery.md#blocked-and-aligned).
+- [x] Inline SVG of sleeve and ring (aligned, expand) — [Blocked and aligned](illustration-gallery.md#blocked-and-aligned).
+- [x] `img/synchroniser-teeth.svg` (expand) — [Sleeve tooth travel](illustration-gallery.md#sleeve-tooth-travel).
 - [ ] `img/double-clutch-downshift.svg` (expand)
 - [ ] `img/double-clutch-upshift.svg` (expand)
 - [ ] Inline SVG of the truck gear knob (expand)

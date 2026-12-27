@@ -1584,9 +1584,225 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (f85d076)](https://github.co
   <a href="img/review/mg-reverse-a48110f-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="667" src="img/review/mg-reverse-a48110f-320.webp" alt="Both trains with direction summaries and shared playback. Open full size."></a>
 </div>
 
+## Selector rails
+
+<!-- Compared: gearbox-kinds.md Widget `shift-linkage` -->
+
+**Selector rails · Ready for human review** · [Open the chapter](gearbox-kinds.md#from-the-gear-lever-to-the-collar) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Select fifth, neutral and reverse. The same fork moves the blue collar to opposite sides of its centre position. The other two collars stay put.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (1df3001)](https://github.com/leaukojo/carlito/commit/1df30011c4d0e21efee8e0959c555b773ffdd532) · [After (aef1fa6)](https://github.com/leaukojo/carlito/commit/aef1fa6c9029070391f4c6c5d24c54aa7fada6dd)
+
+**1440 × 900 · Light · Fifth**
+
+<div class="review-pair">
+  <a href="img/review/sy-fork-1df3001-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="438" src="img/review/sy-fork-1df3001-1440.webp" alt="Three rails above a sloping shaft. Open full size."></a>
+  <a href="img/review/sy-fork-aef1fa6-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="484" src="img/review/sy-fork-aef1fa6-1440.webp" alt="A moving fork label and an underlined gear identify the selected rail. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Reverse**
+
+<div class="review-pair">
+  <a href="img/review/sy-fork-1df3001-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="378" src="img/review/sy-fork-1df3001-320.webp" alt="Three rails above a sloping shaft. Open full size."></a>
+  <a href="img/review/sy-fork-aef1fa6-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="421" src="img/review/sy-fork-aef1fa6-320.webp" alt="A moving fork label and an underlined gear identify the selected rail. Open full size."></a>
+</div>
+
+## Lift-up reverse lockout
+
+<!-- Compared: gearbox-kinds.md `img/reverse-lockout.svg` (expand) -->
+
+**Lift-up reverse lockout · Ready for human review** · [Open the chapter](gearbox-kinds.md#from-the-gear-lever-to-the-collar) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Follow the tab on the blue ring. It meets the side of the stop on the left. On the right it clears the top before the lever moves towards reverse.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (1df3001)](https://github.com/leaukojo/carlito/commit/1df30011c4d0e21efee8e0959c555b773ffdd532) · [After (aef1fa6)](https://github.com/leaukojo/carlito/commit/aef1fa6c9029070391f4c6c5d24c54aa7fada6dd)
+
+**1440 × 900 · Light · Ring down and raised**
+
+<div class="review-pair">
+  <a href="img/review/sy-lock-1df3001-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="739" height="429" src="img/review/sy-lock-1df3001-1440.webp" alt="Two small views of the ring and stop. Open full size."></a>
+  <a href="img/review/sy-lock-aef1fa6-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="739" height="421" src="img/review/sy-lock-aef1fa6-1440.webp" alt="A fixed baseline and separate arrows for lifting and moving across. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Ring down and raised**
+
+<div class="review-pair">
+  <a href="img/review/sy-lock-1df3001-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="194" src="img/review/sy-lock-1df3001-320.webp" alt="Two small views of the ring and stop. Open full size."></a>
+  <a href="img/review/sy-lock-aef1fa6-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="251" src="img/review/sy-lock-aef1fa6-320.webp" alt="A fixed baseline and separate arrows for lifting and moving across. Open full size."></a>
+</div>
+
+## Synchroniser contact
+
+<!-- Compared: gearbox-kinds.md Widget `synchroniser` -->
+
+**Synchroniser contact · Ready for human review** · [Open the chapter](gearbox-kinds.md#synchronising-speeds) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Look where the two bevels meet. The fork pushes right, but cone friction keeps a ring tooth in the way. At Blocked the gear is still turning 352 rpm faster than the sleeve.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (1df3001)](https://github.com/leaukojo/carlito/commit/1df30011c4d0e21efee8e0959c555b773ffdd532) · [After (aef1fa6)](https://github.com/leaukojo/carlito/commit/aef1fa6c9029070391f4c6c5d24c54aa7fada6dd)
+
+**1440 × 900 · Light · Upshift · Teeth · Blocked**
+
+<div class="review-pair">
+  <a href="img/review/sy-sync-1df3001-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="740" src="img/review/sy-sync-1df3001-1440.webp" alt="Shaded teeth with camera and stage menus. Open full size."></a>
+  <a href="img/review/sy-sync-aef1fa6-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="674" src="img/review/sy-sync-aef1fa6-1440.webp" alt="The sleeve tip rests against the ring while the gear slows. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Upshift · Teeth · Blocked**
+
+<div class="review-pair">
+  <a href="img/review/sy-sync-1df3001-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="692" src="img/review/sy-sync-1df3001-320.webp" alt="Shaded teeth with camera and stage menus. Open full size."></a>
+  <a href="img/review/sy-sync-aef1fa6-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="865" src="img/review/sy-sync-aef1fa6-320.webp" alt="The sleeve tip rests against the ring while the gear slows. Open full size."></a>
+</div>
+
+## Cone and ring
+
+
+**Cone and ring · Ready for human review** · [Open the chapter](gearbox-kinds.md#synchronising-speeds) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Compare the two slopes at Contact. Move Progress back to Neutral to see the gap open. Raising Zoom keeps the upper wall in view.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (1df3001)](https://github.com/leaukojo/carlito/commit/1df30011c4d0e21efee8e0959c555b773ffdd532) · [After (aef1fa6)](https://github.com/leaukojo/carlito/commit/aef1fa6c9029070391f4c6c5d24c54aa7fada6dd)
+
+**1440 × 900 · Light · Upshift · Cone · Contact · 1× zoom**
+
+<div class="review-pair">
+  <a href="img/review/sy-cone-1df3001-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="773" src="img/review/sy-cone-1df3001-1440.webp" alt="Two coloured lines trace the tapered surfaces. Open full size."></a>
+  <a href="img/review/sy-cone-aef1fa6-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="766" src="img/review/sy-cone-aef1fa6-1440.webp" alt="The ring bore and the outside of the cone meet along a slope. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Upshift · Cone · Contact · 1× zoom**
+
+<div class="review-pair">
+  <a href="img/review/sy-cone-1df3001-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="694" src="img/review/sy-cone-1df3001-320.webp" alt="Two coloured lines trace the tapered surfaces. Open full size."></a>
+  <a href="img/review/sy-cone-aef1fa6-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="981" src="img/review/sy-cone-aef1fa6-320.webp" alt="The ring bore and the outside of the cone meet along a slope. Open full size."></a>
+</div>
+
+## Synchroniser parts
+
+<!-- Compared: gearbox-kinds.md `img/synchroniser-exploded.svg` (expand) -->
+
+**Synchroniser parts · Ready for human review** · [Open the chapter](gearbox-kinds.md#synchronising-speeds) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Follow the common axis from the sleeve to the hub, ring and gear. Find the taper on the same side of the gear as the dogs.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (1df3001)](https://github.com/leaukojo/carlito/commit/1df30011c4d0e21efee8e0959c555b773ffdd532) · [After (aef1fa6)](https://github.com/leaukojo/carlito/commit/aef1fa6c9029070391f4c6c5d24c54aa7fada6dd)
+
+**1440 × 900 · Light · Parts separated**
+
+<div class="review-pair">
+  <a href="img/review/sy-parts-1df3001-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="362" height="225" src="img/review/sy-parts-1df3001-1440.webp" alt="Oblique exploded assembly. Open full size."></a>
+  <a href="img/review/sy-parts-aef1fa6-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="739" height="358" src="img/review/sy-parts-aef1fa6-1440.webp" alt="Separate sections label the cone and the dogs. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Parts separated**
+
+<div class="review-pair">
+  <a href="img/review/sy-parts-1df3001-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="129" src="img/review/sy-parts-1df3001-320.webp" alt="Oblique exploded assembly. Open full size."></a>
+  <a href="img/review/sy-parts-aef1fa6-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="169" src="img/review/sy-parts-aef1fa6-320.webp" alt="Separate sections label the cone and the dogs. Open full size."></a>
+</div>
+
+## Synchroniser section
+
+<!-- Compared: gearbox-kinds.md `img/synchroniser-section.svg` (expand) -->
+
+**Synchroniser section · Ready for human review** · [Open the chapter](gearbox-kinds.md#synchronising-speeds) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Find the ring inside the sleeve’s path. Its tapered bore sits against the steel cone along the highlighted edges.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (1df3001)](https://github.com/leaukojo/carlito/commit/1df30011c4d0e21efee8e0959c555b773ffdd532) · [After (aef1fa6)](https://github.com/leaukojo/carlito/commit/aef1fa6c9029070391f4c6c5d24c54aa7fada6dd)
+
+**1440 × 900 · Light · Assembled**
+
+<div class="review-pair">
+  <a href="img/review/sy-section-1df3001-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="362" height="225" src="img/review/sy-section-1df3001-1440.webp" alt="Perspective cutaway of the assembly. Open full size."></a>
+  <a href="img/review/sy-section-aef1fa6-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="739" height="418" src="img/review/sy-section-aef1fa6-1440.webp" alt="Axial section showing both cone contacts. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Assembled**
+
+<div class="review-pair">
+  <a href="img/review/sy-section-1df3001-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="189" src="img/review/sy-section-1df3001-320.webp" alt="Perspective cutaway of the assembly. Open full size."></a>
+  <a href="img/review/sy-section-aef1fa6-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="198" src="img/review/sy-section-aef1fa6-320.webp" alt="Axial section showing both cone contacts. Open full size."></a>
+</div>
+
+## Blocked and aligned
+
+<!-- Compared: gearbox-kinds.md Inline SVG of sleeve and ring (blocked, expand) -->
+<!-- Compared: gearbox-kinds.md Inline SVG of sleeve and ring (aligned, expand) -->
+
+**Blocked and aligned · Ready for human review** · [Open the chapter](gearbox-kinds.md#synchronising-speeds) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Keep the white mark at twelve o’clock. The ring turns through six degrees, moving the black mark to the left until a gap faces the sleeve tooth.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (1df3001)](https://github.com/leaukojo/carlito/commit/1df30011c4d0e21efee8e0959c555b773ffdd532) · [After (aef1fa6)](https://github.com/leaukojo/carlito/commit/aef1fa6c9029070391f4c6c5d24c54aa7fada6dd)
+
+**1440 × 900 · Light · Blocked and aligned**
+
+<div class="review-pair">
+  <a href="img/review/sy-ends-1df3001-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="739" height="369" src="img/review/sy-ends-1df3001-1440.webp" alt="Two layered end views with tooth marks. Open full size."></a>
+  <a href="img/review/sy-ends-aef1fa6-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="739" height="287" src="img/review/sy-ends-aef1fa6-1440.webp" alt="Leaders identify the marks in the two labelled states. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Blocked and aligned**
+
+<div class="review-pair">
+  <a href="img/review/sy-ends-1df3001-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="130" src="img/review/sy-ends-1df3001-320.webp" alt="Two layered end views with tooth marks. Open full size."></a>
+  <a href="img/review/sy-ends-aef1fa6-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="413" src="img/review/sy-ends-aef1fa6-320.webp" alt="Leaders identify the marks in the two labelled states. Open full size."></a>
+</div>
+
+## Sleeve tooth travel
+
+<!-- Compared: gearbox-kinds.md `img/synchroniser-teeth.svg` (expand) -->
+
+**Sleeve tooth travel · Ready for human review** · [Open the chapter](gearbox-kinds.md#synchronising-speeds) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Follow one sleeve tooth from the first sloping contact through the ring and into the gap between the dogs. The dogs start in line in this simplified view.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (1df3001)](https://github.com/leaukojo/carlito/commit/1df30011c4d0e21efee8e0959c555b773ffdd532) · [After (aef1fa6)](https://github.com/leaukojo/carlito/commit/aef1fa6c9029070391f4c6c5d24c54aa7fada6dd)
+
+**1440 × 900 · Light · Contact to engagement**
+
+<div class="review-pair">
+  <a href="img/review/sy-teeth-1df3001-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="739" height="1005" src="img/review/sy-teeth-1df3001-1440.webp" alt="Three shaded close-ups of tooth passage. Open full size."></a>
+  <a href="img/review/sy-teeth-aef1fa6-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="739" height="630" src="img/review/sy-teeth-aef1fa6-1440.webp" alt="The blue tooth extends across the same three columns. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Contact to engagement**
+
+<div class="review-pair">
+  <a href="img/review/sy-teeth-1df3001-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="351" src="img/review/sy-teeth-1df3001-320.webp" alt="Three shaded close-ups of tooth passage. Open full size."></a>
+  <a href="img/review/sy-teeth-aef1fa6-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="298" src="img/review/sy-teeth-aef1fa6-320.webp" alt="The blue tooth extends across the same three columns. Open full size."></a>
+</div>
+
+## Quick access reference
+
+<!-- Compared: design-rules.md Widget `design-rules` -->
+
+**Quick access reference · Ready for human review** · [Open the chapter](design-rules.md) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+The writer’s example shares the chapter drawing and controls. Compare the green struts with the still section, which leaves them out. The chapter also has timed playback.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (1df3001)](https://github.com/leaukojo/carlito/commit/1df30011c4d0e21efee8e0959c555b773ffdd532) · [After (aef1fa6)](https://github.com/leaukojo/carlito/commit/aef1fa6c9029070391f4c6c5d24c54aa7fada6dd)
+
+**1440 × 900 · Light · Upshift · Section · Matching speeds**
+
+<div class="review-pair">
+  <a href="img/review/sy-demo-1df3001-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="624" src="img/review/sy-demo-1df3001-1440.webp" alt="Shaded section at matching speeds. Open full size."></a>
+  <a href="img/review/sy-demo-aef1fa6-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="624" src="img/review/sy-demo-aef1fa6-1440.webp" alt="The same stage with the ring pressed onto the cone. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Upshift · Section · Matching speeds**
+
+<div class="review-pair">
+  <a href="img/review/sy-demo-1df3001-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="601" src="img/review/sy-demo-1df3001-320.webp" alt="Shaded section at matching speeds. Open full size."></a>
+  <a href="img/review/sy-demo-aef1fa6-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="814" src="img/review/sy-demo-aef1fa6-320.webp" alt="The same stage with the ring pressed onto the cone. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-190 placements still need review. Shared illustrations appear under each chapter that uses them.
+181 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -1667,14 +1883,6 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (f85d076)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>Widget design rules · 1</summary>
-
-[Open Widget design rules](design-rules.md)
-
-- Widget `design-rules` — Quick access synchroniser (also in Kinds of gearbox)
-
-</details>
-
 <details class="review-list"><summary>A stop in slow motion (hidden) · 8</summary>
 
 [Open A stop in slow motion](braking-study.md)
@@ -1698,18 +1906,10 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (f85d076)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>Kinds of gearbox · 28</summary>
+<details class="review-list"><summary>Kinds of gearbox · 20</summary>
 
 [Open Kinds of gearbox](gearbox-kinds.md)
 
-- Widget `shift-linkage`
-- `img/reverse-lockout.svg` (expand)
-- Widget `synchroniser`
-- `img/synchroniser-exploded.png` (expand)
-- `img/synchroniser-section.png` (expand)
-- `img/synchro-sleeve.png` and `img/synchro-blocker.png` (blocked, expand)
-- Same layers (aligned, expand)
-- `img/synchroniser-teeth.svg` (expand)
 - `img/double-clutch-downshift.svg` (expand)
 - `img/double-clutch-upshift.svg` (expand)
 - Inline SVG of the truck gear knob (expand)
