@@ -64,7 +64,7 @@
   function make(root) {
     root.innerHTML = `
       <div class="gear-pair-board">
-        <p>Input shaft at start · 30 rpm · 10 N·m</p>
+        <p>Starting input <span>30&nbsp;rpm · 10&nbsp;N·m</span></p>
         <div class="gear-pair-panels" aria-live="polite">
           ${diagram(3, 'Low gear')}
           ${diagram(1, 'High gear')}

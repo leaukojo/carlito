@@ -713,6 +713,7 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .gear-pair-panel svg { display: block; width: 100%; max-width: 21rem; margin: auto; }
 .gear-pair-panel [data-result] { display: block; font-weight: 700; }
 .gear-pair-board > p { margin: 0; padding: .4rem; text-align: center; }
+.gear-pair-board > p span { display: inline-block; font-weight: 700; }
 .gear-pair-controls {
   justify-content: center; padding: 0.35rem; border-top: 1px solid var(--rule); font-size: 0.85rem;
 }
