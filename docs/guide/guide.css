@@ -556,7 +556,7 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
   border-radius: 2px; background: var(--fig-blue);
 }
 .widget .fan-energy-labels > span:last-child::before { background: var(--fig-orange); }
-.engine-mode-picker, .coupling-controls { display: flex; gap: 0.4rem; }
+.coupling-controls { display: flex; gap: 0.4rem; }
 .coupling-controls { flex-wrap: wrap; }
 .widget .gear-selector button { flex: 1; min-height: 2.75rem; padding-inline: 0; }
 .widget[data-widget="shift-linkage"] { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: center; }
@@ -581,12 +581,12 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 @keyframes gearbox-turn { to { transform: rotate(1turn); } }
 .coupling-stator-choice { margin: 0.65rem 0; }
 .coupling-stator-choice button { flex: 1 1 8rem; min-height: 2.75rem; }
-.engine-mode-picker button, .coupling-controls button {
+.coupling-controls button {
   padding: 0.35rem 0.8rem; font: inherit; border: 1px solid var(--rule);
   border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer;
 }
-.engine-mode-picker button:hover, .coupling-controls button:hover { border-color: var(--accent); }
-.engine-mode-picker button[aria-pressed="true"], .coupling-controls button[aria-pressed="true"] {
+.coupling-controls button:hover { border-color: var(--accent); }
+.coupling-controls button[aria-pressed="true"] {
   border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 650;
 }
 .planetary-options { display: grid; grid-template-columns: repeat(4, 1fr); }
@@ -653,7 +653,23 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
   text-align: center; color: var(--muted); font-size: 0.95rem; line-height: 1.4;
 }
 .gear-pair-label strong { color: var(--ink); font-size: 1.05rem; }
-.widget .engine-readout { display: grid; grid-template-columns: minmax(0, 1fr) 4ch; gap: 0.6rem; }
+.widget[data-widget="engine-cycle"] { container-type: inline-size; padding: .65rem; line-height: 1.4; }
+.engine-mode-picker button { flex-basis: 0; }
+.widget .engine-readout { margin-top: 0; }
+.engine-plate .wt-facing { margin-top: .6rem; }
+.engine-phases {
+  display: grid; grid-template-columns: repeat(4, 1fr); max-width: 34rem;
+  margin: auto; font-size: .9em; text-align: center;
+}
+@container (max-width: 34rem) {
+  .engine-phases { grid-template-columns: repeat(2, 1fr); text-align: left; padding-inline: .3em; }
+  .engine-timing dl > div { display: grid; grid-template-columns: 1fr 8ch; gap: .5em; }
+  .widget .engine-timing dl { grid-template-columns: 1fr; }
+}
+@container (max-width: 15rem) {
+  .engine-phases { grid-template-columns: 1fr; }
+  .widget[data-widget="engine-cycle"] .td-stages { grid-template-columns: 1fr; }
+}
 .engine-angle { text-align: end; font-weight: 650; }
 /* Overlap the captions so the tallest one reserves space at every width. */
 .engine-stroke { display: grid; }
@@ -662,22 +678,22 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .widget .engine-diagram { max-width: 34rem; margin: 0.6rem auto 0; }
 .engine-diagram [data-engine-part] { cursor: pointer; }
 .engine-part-labels text { text-decoration: underline dotted; text-underline-offset: 0.18em; }
-.engine-part-labels .engine-part-active { fill: var(--fig-blue); }
+.engine-part-labels .engine-part-active { fill: #205b99; text-decoration-style: solid; }
+.engine-part-labels text:focus-visible { outline: 2px solid #205b99; outline-offset: 2px; }
 .engine-cutaway { position: relative; }
 .engine-part-tooltip {
   position: absolute; z-index: 5; width: min(18rem, calc(100vw - 1rem));
   padding: 0.55rem 0.7rem; color: var(--ink); background: var(--surface);
   border: 1px solid var(--accent); border-radius: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
 }
-.widget .engine-bank { margin-top: 1rem; }
-.engine-timing { padding: 0.75rem; margin-top: 1rem; border-radius: 6px; background: var(--code-bg); }
-.engine-timing .w-controls { margin-top: 0; }
+.widget .engine-bank { margin-top: 0; }
+.engine-timing { padding: .6rem; border-radius: 6px; background: var(--code-bg); }
 .engine-timing dl {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem;
-  margin: 0.65rem 0 0; padding-top: 0.65rem; border-top: 1px solid var(--rule);
+  margin: 0;
 }
 .engine-timing dt { color: var(--muted); }
-.engine-timing dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.engine-timing dd { white-space: nowrap; margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
 
 /* ---- the driveline overview ---- */
 .driveline-header {
