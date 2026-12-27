@@ -1,77 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 198" width="376" height="198">
-  <title>Upshift from 2 to 3</title>
-  <desc>Wait in neutral with the clutch pedal up. The engine and gearbox input go from 2,000 to 1,500 RPM between the two clutch presses.</desc>
-  <!-- Shift sequence from Eaton Fuller TRDR-0300. Speeds are illustrative. -->
-  <style>
-    .dc-chart{font:14px system-ui,sans-serif;font-variant-numeric:tabular-nums;fill:var(--fig-ink,#1c1c1f);text-anchor:middle}
-    .dbl-label{text-anchor:start}
-    .dc-title{font-size:16px;font-weight:700}
-    .dc-band{fill:var(--fig-blue,#1d5ca8);fill-opacity:.1}
-    .dbl-path{fill:none;stroke:var(--fig-muted,#6b6b75);stroke-width:1.5}
-    .dc-knobs{fill:var(--fig-blue,#1d5ca8)}
-    .dc-gears{fill:var(--fig-fill,#f3f1ec);font-weight:700}
-    .dc-focus{fill:var(--fig-blue,#1d5ca8);font-weight:650}
-    .dc-press{fill:var(--fig-orange,#c45a12);font-weight:650}
-    @media(prefers-color-scheme:dark){
-      svg:root{background:#18191d}
-      .dc-chart{fill:var(--fig-ink,#e9e7e2)}
-      .dbl-path{stroke:var(--fig-muted,#a6a6b0)}
-      .dc-band,.dc-knobs,.dc-focus{fill:var(--fig-blue,#8ab6ff)}
-      .dc-gears{fill:var(--fig-fill,#22242a)}
-      .dc-press{fill:var(--fig-orange,#f0a060)}
-    }
-  </style>
-  <g class="dc-chart">
-    <text class="dc-title dbl-label" x="4" y="20">Upshift · 2 → 3</text>
-    <text class="dc-focus" x="370" y="20" style="text-anchor:end">Wait in neutral</text>
-    <rect class="dc-band" x="214" y="29" width="52" height="166" rx="8"/>
-    <path class="dbl-path" d="M136 51H344M165 47l4 4-4 4M217 47l4 4-4 4M269 47l4 4-4 4M321 47l4 4-4 4"/>
-    <g class="dc-knobs">
-      <circle cx="136" cy="51" r="14"/><circle cx="188" cy="51" r="14"/>
-      <circle cx="240" cy="51" r="14"/><circle cx="292" cy="51" r="14"/><circle cx="344" cy="51" r="14"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 660">
+<title>Upshift from 2 to 3</title>
+<desc>Press the clutch twice. Between presses, release it in neutral so the engine and gearbox input change speed together.</desc>
+<style>
+.dc-upshift text { font:600 30px system-ui,sans-serif; fill:var(--fine-ink,#193337); stroke:none; text-anchor:middle }
+.dc-upshift .dc-result { font-size:36px; font-weight:750 }
+</style>
+<rect width="640" height="660" rx="12" fill="var(--fine-paper,#fcfcf9)"/>
+<g class="dc-upshift" stroke="var(--fine-ink,#193337)" stroke-width="var(--fine-outline,2.4)" stroke-linejoin="round" stroke-linecap="round" fill="var(--fine-face,#f4f7f4)">
+  <text class="dc-result" x="320" y="54">Upshift · 2 → 3</text>
+  <path d="M20 78H620M20 339H620" stroke="var(--fine-edge,#c5d5d1)"/>
+  <text x="320" y="119">Gear</text>
+  <text x="320" y="230">Clutch pedal</text>
+  <defs>
+    <g id="dc-upshift-half">
+      <rect x="-44" y="-6" width="37" height="12" fill="var(--fine-edge,#c5d5d1)"/>
+      <rect x="-10" y="-27" width="10" height="54" rx="2" fill="#80c3e2"/>
     </g>
-    <g class="dbl-label">
-      <text x="4" y="56">Gear</text>
-      <text x="4" y="88">Clutch pedal</text>
-      <text x="4" y="113">Accelerator</text>
-      <text x="4" y="151">Engine RPM</text>
-      <text x="4" y="178">Gearbox RPM</text>
-    </g>
-    <path class="dbl-path" opacity=".35" d="M4 128H372"/>
-    <g class="dc-gears" transform="translate(0 56)">
-      <text x="136">2</text>
-      <text x="188">N</text>
-      <text x="240">N</text>
-      <text x="292">3</text>
-      <text x="344">3</text>
-    </g>
-    <g transform="translate(0 88)">
-      <text x="136">Up</text>
-      <text x="188" class="dc-press">Down</text>
-      <text x="240">Up</text>
-      <text x="292" class="dc-press">Down</text>
-      <text x="344">Up</text>
-    </g>
-    <g transform="translate(0 113)">
-      <text x="136">Off</text>
-      <text x="188">Off</text>
-      <text x="240" class="dc-focus">Off</text>
-      <text x="292">Off</text>
-      <text x="344">Off</text>
-    </g>
-    <g transform="translate(0 151)">
-      <text x="136">2,000</text>
-      <text x="188">2,000</text>
-      <text x="240" class="dc-focus">1,500</text>
-      <text x="292">1,500</text>
-      <text x="344">1,500</text>
-    </g>
-    <g transform="translate(0 178)">
-      <text x="136">2,000</text>
-      <text x="188">2,000</text>
-      <text x="240" class="dc-focus">1,500</text>
-      <text x="292">1,500</text>
-      <text x="344">1,500</text>
-    </g>
+  </defs>
+  <g transform="translate(72 0)">
+    <text class="dc-result" y="171">2</text>
+    <use href="#dc-upshift-half" transform="translate(0 277)"/>
+    <use href="#dc-upshift-half" transform="translate(0 277) scale(-1 1)"/>
+    <text y="331">Up</text>
   </g>
+  <g transform="translate(196 0)">
+    <text class="dc-result" y="171">N</text>
+    <use href="#dc-upshift-half" transform="translate(-11 277)"/>
+    <use href="#dc-upshift-half" transform="translate(11 277) scale(-1 1)"/>
+    <text y="331">Down</text>
+  </g>
+  <g transform="translate(320 0)">
+    <text class="dc-result" y="171">N</text>
+    <use href="#dc-upshift-half" transform="translate(0 277)"/>
+    <use href="#dc-upshift-half" transform="translate(0 277) scale(-1 1)"/>
+    <text y="331">Up</text>
+  </g>
+  <g transform="translate(444 0)">
+    <text class="dc-result" y="171">3</text>
+    <use href="#dc-upshift-half" transform="translate(-11 277)"/>
+    <use href="#dc-upshift-half" transform="translate(11 277) scale(-1 1)"/>
+    <text y="331">Down</text>
+  </g>
+  <g transform="translate(568 0)">
+    <text class="dc-result" y="171">3</text>
+    <use href="#dc-upshift-half" transform="translate(0 277)"/>
+    <use href="#dc-upshift-half" transform="translate(0 277) scale(-1 1)"/>
+    <text y="331">Up</text>
+  </g>
+  <rect x="112" y="356" width="416" height="59" rx="12" fill="#e1eff4"/>
+  <text class="dc-result" x="320" y="397">Wait · accelerator off</text>
+  <text x="320" y="462">Engine and gearbox input · rpm</text>
+  <path d="M150 508H593M150 602H593" stroke="var(--fine-edge,#c5d5d1)" stroke-width="1.3"/>
+  <text x="77" y="519">2,000</text>
+  <text x="77" y="613">1,500</text>
+  <path d="M160 508H213L375 602H584" fill="none" stroke-width="6"/>
+  <path d="M213 508L375 602l-26 -1M375 602l-13 -23" fill="none" stroke="var(--fine-accent,#e34a23)" stroke-width="7"/>
+  <circle cx="160" cy="508" r="9"/><circle cx="584" cy="602" r="9" fill="var(--fine-ink,#193337)"/>
+</g>
 </svg>
