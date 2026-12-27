@@ -6,13 +6,13 @@
 
 ## Fine Line migration
 
-**Next up — [camshaft](engine.md#the-camshaft)** (widget `camshaft`). Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — [clutch and torque converter overview](coupling.md)** (`img/coupling-overview.svg`). Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 **Redesign, not conversion:** preserve the teaching objective, mechanical meaning and required interactive behaviour, not the original composition or geometry. Use Fine Line as the primary design language; freely rethink layout, viewpoint, shapes, labels and visual hierarchy when a clearer, more polished and consistent result is possible. Prefer a coherent new illustration to a close tracing of the old one.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map and governor droop. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map, governor droop, the camshaft, the cylinder head cutaway and camshaft arrangements. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -24,6 +24,8 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 - [x] Rechecked the idle screw, mechanical governor and carburettor after the checkpoint. Compared `507fd83` with `b9cb649` in Chromium 156.0.8078.79. All 12 full-size targets matched their captures. Gallery and chapter passed at 1440, 390 and 320 px in light and dark with reduced motion and 100% and 125% text. Gallery inventory and docs checks passed. No blockers.
 
 - [x] Torque curve through governor droop, `9bf223c` to `f18c96d`. Checked the chapter and gallery at 1440, 390 and 320 px in light and dark, normal and 125% text, Chromium 156.0.8078.79 with reduced motion. All four figures are taller on phones. No overflow. Gallery inventory and docs checks passed.
+
+- [x] Camshaft, cylinder head and arrangements, `60841b0` to `31d6764`. Compared chapter and gallery in Chromium 156.0.8078.79 with reduced motion at 1440, 390 and 320 px in light and dark at normal and 125% text size. Both disclosures expanded. No overflow. Gallery and docs checks passed.
 
 ### Independent visual-direction checkpoint
 
@@ -39,7 +41,7 @@ For the next comparison, identify the relationship a reader should spot first, t
 
 ### Next illustration (after the checkpoint)
 
-Follow the [camshaft](engine.md#the-camshaft) lobe through one turn. Check how the valve follows it and compare the real cylinder head and the three camshaft arrangements.
+Start with the [clutch and torque converter overview](coupling.md). Follow the engine shaft and gearbox input shaft through the stopped and moving examples, then compare the friction clutch and its numbered photograph.
 
 ### Preparation checks
 
@@ -63,7 +65,7 @@ Each row describes a group of related illustrations. Start with the first unfini
 | Visual-direction checkpoint | [Complete](#independent-visual-direction-checkpoint). Keep Fine Line and Quick access. |
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
-| Engine and driveline | Timing drive through [Governor droop](illustration-gallery.md#governor-droop) complete. [Camshaft](engine.md#the-camshaft) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
+| Engine and driveline | All 24 engine placements complete through [Camshaft arrangements](illustration-gallery.md#camshaft-arrangements). [Clutch and torque converter overview](coupling.md) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
 | Trucks and tractors | [Trucks](truck.md), [tractors](tractor.md), [towing, implements and air supply](#trucks-and-tractors). Check shared vehicle views in every chapter that uses them. |
@@ -268,9 +270,9 @@ The cycle explains one cylinder and then four, while the timing belt asks the re
 - [x] `img/turbocharger.svg` (expand) — [Turbocharger](illustration-gallery.md#turbocharger), `9bf223c` to `f18c96d`. Expanded the disclosure and traced both flows and the horizontal shaft. Enter on “turbine” reaches the Garrett photo and its caption links back. Preserved the caption wording, alt text, JPEG, Tommi Nummelin credit, CC BY-SA 3.0 and source.
 - [x] `img/pedal-map.svg` — [Pedal map](illustration-gallery.md#pedal-map), `9bf223c` to `f18c96d`. Verified both quadratic curves at 0%, 50% and 100% pedal. Half pedal gives 25% and 75% torque. Direct labels replace the key. Axis text at 320 px grew from 8.8 to 12.1 px.
 - [x] `img/governor-droop.svg` — [Governor droop](illustration-gallery.md#governor-droop), `9bf223c` to `f18c96d`. Both dips start at the same load step. Only the solid line returns to the initial RPM. The dashed trace settles lower. Preserved the qualitative axes, caption and alt text.
-- [ ] Widget `camshaft`
-- [ ] `img/engine-gallery/cylinder-head-valves.jpg` (expand)
-- [ ] `img/engine-camshaft-arrangements.svg` (expand)
+- [x] Widget `camshaft` — [Camshaft](illustration-gallery.md#camshaft), `60841b0` to `31d6764`. All 361 angles matched the original rotation, lift, spring path, valve state and explanation. The valve reads open from 99° to 261°. Checked 0°, 135°, 180°, 225° and 360°, stage selection, keyboard focus, Home, End, arrows and pointer drags both ways. Tracks span 541, 335 and 265 px. At 320 px the panel grew from 323 to 511 px when closed. The original 24 px shift in the next paragraph fell to zero. The slider, result and panel stayed fixed throughout each sweep.
+- [x] `img/engine-gallery/cylinder-head-valves.jpg` (expand) — [Cylinder head cutaway](illustration-gallery.md#cylinder-head-cutaway), `60841b0` to `31d6764`. The seven numbers match the drawing. The key sits alongside the photo on desktop and below it on phones. Verified unchanged JPEG, alt text, caption wording, Stahlkocher and AntoniusJ credits, CC BY-SA 3.0 and Commons source. Enter opens the 596 px image in a new tab. The cam link returns to the widget section.
+- [x] `img/engine-camshaft-arrangements.svg` (expand) — [Camshaft arrangements](illustration-gallery.md#camshaft-arrangements), `60841b0` to `31d6764`. Traced the pushrod from the block to the rocker, the two followers on one overhead shaft and the direct tappets under two overhead shafts. All five valves are seated. At 320 px part labels grew from 5.1 to 12.5 px. The stacked drawing is taller. Caption and alt text unchanged.
 - [x] Widget `timing-drive` — [Fine Line comparison](illustration-gallery.md#the-timing-drive), `65967c5` to `1d229ab`. All 721 crank angles matched the original pulley, belt marker, cam, valve, spring, piston, rod and pin positions. Stroke boundaries agree with the engine cycle. That view shows intake open throughout the first stroke and holds the 719° drawing at 720°. Here the valve starts seated, opens at 1–179° and the cam completes 360° at the endpoint.
   - Chromium 156.0.8078.79 with reduced motion. Captured 0°, 90°, 180°, 360°, 540° and 720° in both themes at 1440, 390 and 320 px. Tracks span 532, 335 and 265 px. At 390 px the panel grew from 388 to 555 px.
   - Checked pointer drags, arrow keys, focus, stroke selection and reset to Intake. At normal and 125% text size, the track, result height, widget height and following paragraph stayed fixed throughout the sweep. Gallery and docs checks passed.

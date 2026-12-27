@@ -712,9 +712,83 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (9bf223c)](https://github.co
   <a href="img/review/droop-f18c96d-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="236" src="img/review/droop-f18c96d-320.webp" alt="A sustained load step and a bracket distinguish the dip from the final speed difference. Open full size."></a>
 </div>
 
+## Camshaft
+
+<!-- Compared: engine.md Widget `camshaft` -->
+
+**Camshaft · Ready for human review** · [Open the engine section](engine.md#the-camshaft) · [See the checks](illustration-review.md#the-engine)
+
+Compare Closed and Full lift. The orange mark turns with the lobe. At 180° the tappet is lowest, the spring is shortest and the valve head has moved away from the seat. Opening and Closing show the same lift on opposite sides of the turn.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (60841b0)](https://github.com/leaukojo/carlito/commit/60841b07b9c990a8d554e2005d9ab10a01002d6c) · [After (31d6764)](https://github.com/leaukojo/carlito/commit/31d6764bf17066d96b25f2646fea8081f2bb79f1)
+
+**1440 × 900 · Light · 0° · Closed**
+
+<div class="review-pair">
+  <a href="img/review/cam-60841b0-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="486" src="img/review/cam-60841b0-1440.webp" alt="Slider above a cam with unnumbered labels. Open full size."></a>
+  <a href="img/review/cam-31d6764-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="613" src="img/review/cam-31d6764-1440.webp" alt="Numbered parts above four positions and the angle slider. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · 180° · Full lift**
+
+<div class="review-pair">
+  <a href="img/review/cam-60841b0-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="349" src="img/review/cam-60841b0-320.webp" alt="Slider above a cam with unnumbered labels. Open full size."></a>
+  <a href="img/review/cam-31d6764-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="512" src="img/review/cam-31d6764-320.webp" alt="Numbered parts above four positions and the angle slider. Open full size."></a>
+</div>
+
+## Cylinder head cutaway
+
+<!-- Compared: engine.md `img/engine-gallery/cylinder-head-valves.jpg` (expand) -->
+
+**Cylinder head cutaway · Ready for human review** · [Open the engine section](engine.md#cylinder-head-cutaway) · [See the checks](illustration-review.md#the-engine)
+
+Follow the left cam (5) down through the tappet (4) to the spring (3). The [camshaft drawing](engine.md#the-camshaft) uses the same numbers with the valve upright. Select “cam (5)” in the photo caption to return to it.
+
+Photo by Stahlkocher, annotated by AntoniusJ, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cabe%C3%A7a_de_motor_vista_em_corte_V%C3%A1lvulas.JPG).
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (60841b0)](https://github.com/leaukojo/carlito/commit/60841b07b9c990a8d554e2005d9ab10a01002d6c) · [After (31d6764)](https://github.com/leaukojo/carlito/commit/31d6764bf17066d96b25f2646fea8081f2bb79f1)
+
+**1440 × 900 · Light · Cylinder head cutaway expanded**
+
+<div class="review-pair">
+  <a href="img/review/head-60841b0-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="739" height="367" src="img/review/head-60841b0-1440.webp" alt="Cylinder head photo above a continuous caption. Open full size."></a>
+  <a href="img/review/head-31d6764-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="739" height="325" src="img/review/head-31d6764-1440.webp" alt="The numbered key stays with the cutaway and links back to the camshaft. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Cylinder head cutaway expanded**
+
+<div class="review-pair">
+  <a href="img/review/head-60841b0-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="367" src="img/review/head-60841b0-320.webp" alt="Cylinder head photo above a continuous caption. Open full size."></a>
+  <a href="img/review/head-31d6764-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="393" src="img/review/head-31d6764-320.webp" alt="The numbered key stays with the cutaway and links back to the camshaft. Open full size."></a>
+</div>
+
+## Camshaft arrangements
+
+<!-- Compared: engine.md `img/engine-camshaft-arrangements.svg` (expand) -->
+
+**Camshaft arrangements · Ready for human review** · [Open the engine section](engine.md#camshaft-arrangements) · [See the checks](illustration-review.md#the-engine)
+
+Find the orange mark on each cam. In OHV the cam sits beside the cylinder and lifts a pushrod. In SOHC one shaft works through two rocker arms. In DOHC each of the two shafts presses on a tappet, as in the [cylinder head photo](engine.md#cylinder-head-cutaway).
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (60841b0)](https://github.com/leaukojo/carlito/commit/60841b07b9c990a8d554e2005d9ab10a01002d6c) · [After (31d6764)](https://github.com/leaukojo/carlito/commit/31d6764bf17066d96b25f2646fea8081f2bb79f1)
+
+**1440 × 900 · Light · Camshaft arrangements expanded**
+
+<div class="review-pair">
+  <a href="img/review/arr-60841b0-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="739" height="415" src="img/review/arr-60841b0-1440.webp" alt="Three narrow sections side by side. Open full size."></a>
+  <a href="img/review/arr-31d6764-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="739" height="834" src="img/review/arr-31d6764-1440.webp" alt="Stacked sections align the bores and show the change in cam position. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Camshaft arrangements expanded**
+
+<div class="review-pair">
+  <a href="img/review/arr-60841b0-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="219" src="img/review/arr-60841b0-320.webp" alt="Three narrow sections side by side. Open full size."></a>
+  <a href="img/review/arr-31d6764-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="459" src="img/review/arr-31d6764-320.webp" alt="Stacked sections align the bores and show the change in cam position. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-228 placements still need review. Shared illustrations appear under each chapter that uses them.
+225 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -823,16 +897,6 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (9bf223c)](https://github.co
 [Open Overview](driveline.md)
 
 - Widget `driveline`
-
-</details>
-
-<details class="review-list"><summary>The engine · 3</summary>
-
-[Open The engine](engine.md)
-
-- Widget `camshaft`
-- `img/engine-gallery/cylinder-head-valves.jpg` (expand)
-- `img/engine-camshaft-arrangements.svg` (expand)
 
 </details>
 
