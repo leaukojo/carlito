@@ -6,13 +6,13 @@
 
 ## Fine Line migration
 
-**Next up — [clutch and torque converter overview](coupling.md)** (`img/coupling-overview.svg`). Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — [shaped wheels](coupling.md#shape-the-two-wheels)** (`img/fluid-coupling-wheels.svg` and its help views). Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 **Redesign, not conversion:** preserve the teaching objective, mechanical meaning and required interactive behaviour, not the original composition or geometry. Use Fine Line as the primary design language; freely rethink layout, viewpoint, shapes, labels and visual hierarchy when a clearer, more polished and consistent result is possible. Prefer a coherent new illustration to a close tracing of the old one.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map, governor droop, the camshaft, the cylinder head cutaway and camshaft arrangements. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map, governor droop, the camshaft, the cylinder head cutaway, camshaft arrangements and the [coupling sequence](illustration-gallery.md#coupling-overview) through the oil return passage. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -26,6 +26,8 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 - [x] Torque curve through governor droop, `9bf223c` to `f18c96d`. Checked the chapter and gallery at 1440, 390 and 320 px in light and dark, normal and 125% text, Chromium 156.0.8078.79 with reduced motion. All four figures are taller on phones. No overflow. Gallery inventory and docs checks passed.
 
 - [x] Camshaft, cylinder head and arrangements, `60841b0` to `31d6764`. Compared chapter and gallery in Chromium 156.0.8078.79 with reduced motion at 1440, 390 and 320 px in light and dark at normal and 125% text size. Both disclosures expanded. No overflow. Gallery and docs checks passed.
+
+- [x] Coupling overview through oil return passage, `a264722` to `ca581d7`. All 28 gallery images decoded at the listed dimensions and matched their full-size links. No horizontal overflow in the chapter or gallery at 1440, 390 and 320 px in light and dark with normal and 125% text. Gallery inventory and docs checks passed.
 
 ### Independent visual-direction checkpoint
 
@@ -41,7 +43,7 @@ For the next comparison, identify the relationship a reader should spot first, t
 
 ### Next illustration (after the checkpoint)
 
-Start with the [clutch and torque converter overview](coupling.md). Follow the engine shaft and gearbox input shaft through the stopped and moving examples, then compare the friction clutch and its numbered photograph.
+Continue from the [oil return passage](illustration-gallery.md#oil-return-passage) to [shaped wheels](coupling.md#shape-the-two-wheels). Check that the oil crosses to the turbine at the rim and returns to the impeller near the shaft. Distinguish circulation from the tangential force that turns the turbine.
 
 ### Preparation checks
 
@@ -65,7 +67,7 @@ Each row describes a group of related illustrations. Start with the first unfini
 | Visual-direction checkpoint | [Complete](#independent-visual-direction-checkpoint). Keep Fine Line and Quick access. |
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
-| Engine and driveline | All 24 engine placements complete through [Camshaft arrangements](illustration-gallery.md#camshaft-arrangements). [Clutch and torque converter overview](coupling.md) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
+| Engine and driveline | All 24 engine placements complete through [Camshaft arrangements](illustration-gallery.md#camshaft-arrangements). Seven coupling placements complete through the housing. [Shaped wheels](coupling.md#shape-the-two-wheels) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
 | Trucks and tractors | [Trucks](truck.md), [tractors](tractor.md), [towing, implements and air supply](#trucks-and-tractors). Check shared vehicle views in every chapter that uses them. |
@@ -306,17 +308,19 @@ The cycle explains one cylinder and then four, while the timing belt asks the re
 
 [Open Clutch and torque converter](coupling.md)
 
+Compared `a264722` and `ca581d7` through the housing experiment in Chromium 156.0.8078.79 with reduced motion. Checked light and dark at 1440, 390 and 320 px with normal and 125% text. The overview now uses two rows. At 320 px the fan tracks span 265 px. The taller controls keep their positions, as does the next paragraph, across the speed and resistance ranges and with the housing removed. Checked pointer and arrow keys, zero flow, held turbine and the return to rest. The pedal takes up clearance through 20%, then tips the spring. Checked both limits and the first step past contact. The kit JPEG, link, caption and dave_7 credit are unchanged.
+
 Keep the progression from fan to lock-up. The impeller is orange on the left until the lock-up view puts it on the right. Mark the changed viewpoint or keep the engine side fixed. The photo has seven numbered parts. The cutaway carries over 2, 3 and 4. Keep those useful matches and mark the pressure plate inside assembly 1 so readers can find it behind the cover.
 
 <details><summary>Inventory · 18 items</summary>
 
-- [ ] `img/coupling-overview.svg`
-- [ ] `img/friction-clutch.svg`
-- [ ] `img/clutch-kit-pressure-plate-disc.jpg` with inline numbered overlay (expand)
-- [ ] Widget `diaphragm-spring`
-- [ ] Widget `coupling-fans` (air)
-- [ ] Widget `coupling-fans` (oil)
-- [ ] Widget `coupling-fans` (housing)
+- [x] `img/coupling-overview.svg` — [Coupling overview](illustration-gallery.md#coupling-overview). Compare the right shaft in the two rows. The engine keeps running in both, while the gearbox input can stop or turn.
+- [x] `img/friction-clutch.svg` — [Friction clutch](illustration-gallery.md#friction-clutch). Follow disc 4 along the splines of hub 5. The two dark strips show where the disc touches the flywheel and pressure plate when the gaps close.
+- [x] `img/clutch-kit-pressure-plate-disc.jpg` with inline numbered overlay (expand) — [Clutch kit](illustration-gallery.md#clutch-kit). Find disc 4 and its toothed centre, 5. The larger numbers leave the spring fingers and hub visible. The cover of assembly 1 hides the pressure plate.
+- [x] Widget `diaphragm-spring` — [Diaphragm spring](illustration-gallery.md#diaphragm-spring). Look for the orange plate in assembly 1 in both views. As bearing 3 pushes left, spring 2 pivots and the plate moves right, freeing disc 4.
+- [x] Widget `coupling-fans` (air) — [Fan and pinwheel](illustration-gallery.md#fan-and-pinwheel). Trace the three jets to the folded blades. Hold the pinwheel still with the resistance control. The air keeps moving even as the share turning the pinwheel falls to zero.
+- [x] Widget `coupling-fans` (oil) — [Open oil bath](illustration-gallery.md#open-oil-bath). The oil surface and tank walls frame the same two wheels. Follow the arrows past the turbine into the open bath.
+- [x] Widget `coupling-fans` (housing) — [Oil return passage](illustration-gallery.md#oil-return-passage). Follow the upper arrow from the impeller to the turbine. The oil turns down at the right, returns below the divider and rises on the left. Remove the housing to see the oil disperse.
 - [ ] `img/fluid-coupling-wheels.svg`
 - [ ] Widget `coupling-fans` (shaped wheels)
 - [ ] Shaped wheels help — `img/fluid-coupling-wheels.svg` (#fc-force)

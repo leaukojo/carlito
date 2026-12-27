@@ -786,9 +786,179 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (60841b0)](https://github.co
   <a href="img/review/arr-31d6764-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="459" src="img/review/arr-31d6764-320.webp" alt="Stacked sections align the bores and show the change in cam position. Open full size."></a>
 </div>
 
+## Coupling overview
+
+<!-- Compared: coupling.md `img/coupling-overview.svg` -->
+
+**Coupling overview · Ready for human review** · [Open the chapter](coupling.md) · [See the checks](illustration-review.md#clutch-and-torque-converter)
+
+Compare the right shaft in the two rows. The engine keeps running in both, while the gearbox input can stop or turn.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (a264722)](https://github.com/leaukojo/carlito/commit/a26472225eb40e9d68fc1450ab8c6b8fe7061531) · [After (ca581d7)](https://github.com/leaukojo/carlito/commit/ca581d7ef054364edf05a8e5c06c0e94e9b33173)
+
+**1440 × 900 · Light · Start of cycle**
+
+<div class="review-pair">
+  <a href="img/review/cl-overview-a264722-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="545" height="165" src="img/review/cl-overview-a264722-1440.webp" alt="One row shows both shafts. Open full size."></a>
+  <a href="img/review/cl-overview-ca581d7-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="577" height="361" src="img/review/cl-overview-ca581d7-1440.webp" alt="Compare the right shaft in the two rows. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Start of cycle**
+
+<div class="review-pair">
+  <a href="img/review/cl-overview-a264722-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="87" src="img/review/cl-overview-a264722-320.webp" alt="One row shows both shafts. Open full size."></a>
+  <a href="img/review/cl-overview-ca581d7-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="181" src="img/review/cl-overview-ca581d7-320.webp" alt="Compare the right shaft in the two rows. Open full size."></a>
+</div>
+
+## Friction clutch
+
+<!-- Compared: coupling.md `img/friction-clutch.svg` -->
+
+**Friction clutch · Ready for human review** · [Open the chapter](coupling.md#the-friction-clutch) · [See the checks](illustration-review.md#clutch-and-torque-converter)
+
+Follow disc 4 along the splines of hub 5. The two dark strips show where the disc touches the flywheel and pressure plate when the gaps close.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (a264722)](https://github.com/leaukojo/carlito/commit/a26472225eb40e9d68fc1450ab8c6b8fe7061531) · [After (ca581d7)](https://github.com/leaukojo/carlito/commit/ca581d7ef054364edf05a8e5c06c0e94e9b33173)
+
+**1440 × 900 · Light · Clutch open**
+
+<div class="review-pair">
+  <a href="img/review/cl-friction-a264722-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="545" height="293" src="img/review/cl-friction-a264722-1440.webp" alt="The three faces have solid fills. Open full size."></a>
+  <a href="img/review/cl-friction-ca581d7-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="577" height="379" src="img/review/cl-friction-ca581d7-1440.webp" alt="Follow disc 4 along the splines of hub 5. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Clutch open**
+
+<div class="review-pair">
+  <a href="img/review/cl-friction-a264722-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="155" src="img/review/cl-friction-a264722-320.webp" alt="The three faces have solid fills. Open full size."></a>
+  <a href="img/review/cl-friction-ca581d7-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="190" src="img/review/cl-friction-ca581d7-320.webp" alt="Follow disc 4 along the splines of hub 5. Open full size."></a>
+</div>
+
+## Clutch kit
+
+<!-- Compared: coupling.md `img/clutch-kit-pressure-plate-disc.jpg` with inline numbered overlay (expand) -->
+
+**Clutch kit · Ready for human review** · [Open the chapter](coupling.md#the-friction-clutch) · [See the checks](illustration-review.md#clutch-and-torque-converter)
+
+Find disc 4 and its toothed centre, 5. The larger numbers leave the spring fingers and hub visible. The cover of assembly 1 hides the pressure plate.
+
+Photo by dave_7 from Lethbridge, Canada, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Clutch_Kit_(553673775).jpg). Numbered overlays added.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (a264722)](https://github.com/leaukojo/carlito/commit/a26472225eb40e9d68fc1450ab8c6b8fe7061531) · [After (ca581d7)](https://github.com/leaukojo/carlito/commit/ca581d7ef054364edf05a8e5c06c0e94e9b33173)
+
+**1440 × 900 · Light · Kit expanded**
+
+<div class="review-pair">
+  <a href="img/review/cl-kit-a264722-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="641" height="481" src="img/review/cl-kit-a264722-1440.webp" alt="Small numbers mark seven parts. Open full size."></a>
+  <a href="img/review/cl-kit-ca581d7-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="641" height="481" src="img/review/cl-kit-ca581d7-1440.webp" alt="Find disc 4 and its toothed centre, 5. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Kit expanded**
+
+<div class="review-pair">
+  <a href="img/review/cl-kit-a264722-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="194" src="img/review/cl-kit-a264722-320.webp" alt="Small numbers mark seven parts. Open full size."></a>
+  <a href="img/review/cl-kit-ca581d7-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="194" src="img/review/cl-kit-ca581d7-320.webp" alt="Find disc 4 and its toothed centre, 5. Open full size."></a>
+</div>
+
+## Diaphragm spring
+
+<!-- Compared: coupling.md Widget `diaphragm-spring` -->
+
+**Diaphragm spring · Ready for human review** · [Open the chapter](coupling.md#the-friction-clutch) · [See the checks](illustration-review.md#clutch-and-torque-converter)
+
+Look for the orange plate in assembly 1 in both views. As bearing 3 pushes left, spring 2 pivots and the plate moves right, freeing disc 4.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (a264722)](https://github.com/leaukojo/carlito/commit/a26472225eb40e9d68fc1450ab8c6b8fe7061531) · [After (ca581d7)](https://github.com/leaukojo/carlito/commit/ca581d7ef054364edf05a8e5c06c0e94e9b33173)
+
+**1440 × 900 · Light · Pedal fully pressed**
+
+<div class="review-pair">
+  <a href="img/review/cl-spring-a264722-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="1003" src="img/review/cl-spring-a264722-1440.webp" alt="The plate in the upper view is grey. Open full size."></a>
+  <a href="img/review/cl-spring-ca581d7-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="1004" src="img/review/cl-spring-ca581d7-1440.webp" alt="Look for the orange plate in assembly 1 in both views. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Pedal fully pressed**
+
+<div class="review-pair">
+  <a href="img/review/cl-spring-a264722-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="471" src="img/review/cl-spring-a264722-320.webp" alt="The plate in the upper view is grey. Open full size."></a>
+  <a href="img/review/cl-spring-ca581d7-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="486" src="img/review/cl-spring-ca581d7-320.webp" alt="Look for the orange plate in assembly 1 in both views. Open full size."></a>
+</div>
+
+## Fan and pinwheel
+
+<!-- Compared: coupling.md Widget `coupling-fans` (air) -->
+
+**Fan and pinwheel · Ready for human review** · [Open the chapter](coupling.md#a-fan-and-a-pinwheel) · [See the checks](illustration-review.md#clutch-and-torque-converter)
+
+Trace the three jets to the folded blades. Hold the pinwheel still with the resistance control. The air keeps moving even as the share turning the pinwheel falls to zero.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (a264722)](https://github.com/leaukojo/carlito/commit/a26472225eb40e9d68fc1450ab8c6b8fe7061531) · [After (ca581d7)](https://github.com/leaukojo/carlito/commit/ca581d7ef054364edf05a8e5c06c0e94e9b33173)
+
+**1440 × 900 · Light · 800 rpm · No resistance**
+
+<div class="review-pair">
+  <a href="img/review/cl-air-a264722-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="592" src="img/review/cl-air-a264722-1440.webp" alt="The air passes between two small rotors. Open full size."></a>
+  <a href="img/review/cl-air-ca581d7-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="695" src="img/review/cl-air-ca581d7-1440.webp" alt="Trace the three jets to the folded blades. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · 800 rpm · No resistance**
+
+<div class="review-pair">
+  <a href="img/review/cl-air-a264722-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="476" src="img/review/cl-air-a264722-320.webp" alt="The air passes between two small rotors. Open full size."></a>
+  <a href="img/review/cl-air-ca581d7-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="527" src="img/review/cl-air-ca581d7-320.webp" alt="Trace the three jets to the folded blades. Open full size."></a>
+</div>
+
+## Open oil bath
+
+<!-- Compared: coupling.md Widget `coupling-fans` (oil) -->
+
+**Open oil bath · Ready for human review** · [Open the chapter](coupling.md#replace-air-with-oil) · [See the checks](illustration-review.md#clutch-and-torque-converter)
+
+The oil surface and tank walls frame the same two wheels. Follow the arrows past the turbine into the open bath.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (a264722)](https://github.com/leaukojo/carlito/commit/a26472225eb40e9d68fc1450ab8c6b8fe7061531) · [After (ca581d7)](https://github.com/leaukojo/carlito/commit/ca581d7ef054364edf05a8e5c06c0e94e9b33173)
+
+**1440 × 900 · Light · 800 rpm · No resistance**
+
+<div class="review-pair">
+  <a href="img/review/cl-oil-a264722-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="593" src="img/review/cl-oil-a264722-1440.webp" alt="A tinted background represents oil. Open full size."></a>
+  <a href="img/review/cl-oil-ca581d7-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="694" src="img/review/cl-oil-ca581d7-1440.webp" alt="The oil surface and tank walls frame the same two wheels. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · 800 rpm · No resistance**
+
+<div class="review-pair">
+  <a href="img/review/cl-oil-a264722-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="452" src="img/review/cl-oil-a264722-320.webp" alt="A tinted background represents oil. Open full size."></a>
+  <a href="img/review/cl-oil-ca581d7-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="527" src="img/review/cl-oil-ca581d7-320.webp" alt="The oil surface and tank walls frame the same two wheels. Open full size."></a>
+</div>
+
+## Oil return passage
+
+<!-- Compared: coupling.md Widget `coupling-fans` (housing) -->
+
+**Oil return passage · Ready for human review** · [Open the chapter](coupling.md#add-a-housing) · [See the checks](illustration-review.md#clutch-and-torque-converter)
+
+Follow the upper arrow from the impeller to the turbine. The oil turns down at the right, returns below the divider and rises on the left. Remove the housing to see the oil disperse.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (a264722)](https://github.com/leaukojo/carlito/commit/a26472225eb40e9d68fc1450ab8c6b8fe7061531) · [After (ca581d7)](https://github.com/leaukojo/carlito/commit/ca581d7ef054364edf05a8e5c06c0e94e9b33173)
+
+**1440 × 900 · Light · Housing fitted · 800 rpm · No resistance**
+
+<div class="review-pair">
+  <a href="img/review/cl-housing-a264722-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="666" src="img/review/cl-housing-a264722-1440.webp" alt="Two paths meet at the ends of the passage. Open full size."></a>
+  <a href="img/review/cl-housing-ca581d7-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="739" src="img/review/cl-housing-ca581d7-1440.webp" alt="Follow the upper arrow from the impeller to the turbine. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Housing fitted · 800 rpm · No resistance**
+
+<div class="review-pair">
+  <a href="img/review/cl-housing-a264722-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="493" src="img/review/cl-housing-a264722-320.webp" alt="Two paths meet at the ends of the passage. Open full size."></a>
+  <a href="img/review/cl-housing-ca581d7-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="571" src="img/review/cl-housing-ca581d7-320.webp" alt="Follow the upper arrow from the impeller to the turbine. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-225 placements still need review. Shared illustrations appear under each chapter that uses them.
+218 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -900,17 +1070,10 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (60841b0)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>Clutch and torque converter · 18</summary>
+<details class="review-list"><summary>Clutch and torque converter · 11</summary>
 
 [Open Clutch and torque converter](coupling.md)
 
-- `img/coupling-overview.svg`
-- `img/friction-clutch.svg`
-- `img/clutch-kit-pressure-plate-disc.jpg` with inline numbered overlay (expand)
-- Widget `diaphragm-spring`
-- Widget `coupling-fans` (air)
-- Widget `coupling-fans` (oil)
-- Widget `coupling-fans` (housing)
 - `img/fluid-coupling-wheels.svg`
 - Widget `coupling-fans` (shaped wheels)
 - Shaped wheels help — `img/fluid-coupling-wheels.svg` (#fc-force)
