@@ -6,13 +6,13 @@
 
 ## Fine Line migration
 
-**Next up — [shaped wheels](coupling.md#shape-the-two-wheels)** (`img/fluid-coupling-wheels.svg` and its help views). Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — [wet multi-plate starting clutch](other-couplings.md#wet-multi-plate-starting-clutch)** (`img/wet-multiplate-clutch.svg`). Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 **Redesign, not conversion:** preserve the teaching objective, mechanical meaning and required interactive behaviour, not the original composition or geometry. Use Fine Line as the primary design language; freely rethink layout, viewpoint, shapes, labels and visual hierarchy when a clearer, more polished and consistent result is possible. Prefer a coherent new illustration to a close tracing of the old one.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map, governor droop, the camshaft, the cylinder head cutaway, camshaft arrangements and the [coupling sequence](illustration-gallery.md#coupling-overview) through the oil return passage. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map, governor droop, the camshaft, the cylinder head cutaway, camshaft arrangements and the [coupling sequence](illustration-gallery.md#coupling-overview) through the converter torque ratio. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -29,6 +29,8 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 
 - [x] Coupling overview through oil return passage, `a264722` to `ca581d7`. All 28 gallery images decoded at the listed dimensions and matched their full-size links. No horizontal overflow in the chapter or gallery at 1440, 390 and 320 px in light and dark with normal and 125% text. Gallery inventory and docs checks passed.
 
+- [x] Shaped wheels through converter torque ratio, `76d13e2` to `9194474`. All 44 images decoded at the listed dimensions and matched their full-size links. Chapter and gallery fit at 320, 390 and 1440 px in light and dark at 100% and 125% text. Gallery inventory and docs checks passed. No blockers.
+
 ### Independent visual-direction checkpoint
 
 **Independent review complete. Keep Fine Line and Quick access.** No change of direction needs approval. I compared all 20 [gallery entries](illustration-gallery.md) with the reference and sampled the rendered Engine, Weight transfer and Forces chapters at `dcd595b` in Chromium 156.0.8078.79 with reduced motion, light and dark, at 1440 × 900, 390 × 844 and 320 × 844.
@@ -43,7 +45,7 @@ For the next comparison, identify the relationship a reader should spot first, t
 
 ### Next illustration (after the checkpoint)
 
-Continue from the [oil return passage](illustration-gallery.md#oil-return-passage) to [shaped wheels](coupling.md#shape-the-two-wheels). Check that the oil crosses to the turbine at the rim and returns to the impeller near the shaft. Distinguish circulation from the tangential force that turns the turbine.
+Start with [Other couplings](other-couplings.md). Match the drum and hub to the engine and gearbox sides of the [friction clutch](illustration-gallery.md#friction-clutch). Let readers compare open and gripping states without waiting for the animation.
 
 ### Preparation checks
 
@@ -67,7 +69,7 @@ Each row describes a group of related illustrations. Start with the first unfini
 | Visual-direction checkpoint | [Complete](#independent-visual-direction-checkpoint). Keep Fine Line and Quick access. |
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
-| Engine and driveline | All 24 engine placements complete through [Camshaft arrangements](illustration-gallery.md#camshaft-arrangements). Seven coupling placements complete through the housing. [Shaped wheels](coupling.md#shape-the-two-wheels) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
+| Engine and driveline | All 24 engine placements complete through [Camshaft arrangements](illustration-gallery.md#camshaft-arrangements). All 18 coupling placements complete through [Converter torque ratio](illustration-gallery.md#converter-torque-ratio). [Other couplings](other-couplings.md) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
 | Trucks and tractors | [Trucks](truck.md), [tractors](tractor.md), [towing, implements and air supply](#trucks-and-tractors). Check shared vehicle views in every chapter that uses them. |
@@ -310,7 +312,9 @@ The cycle explains one cylinder and then four, while the timing belt asks the re
 
 Compared `a264722` and `ca581d7` through the housing experiment in Chromium 156.0.8078.79 with reduced motion. Checked light and dark at 1440, 390 and 320 px with normal and 125% text. The overview now uses two rows. At 320 px the fan tracks span 265 px. The taller controls keep their positions, as does the next paragraph, across the speed and resistance ranges and with the housing removed. Checked pointer and arrow keys, zero flow, held turbine and the return to rest. The pedal takes up clearance through 20%, then tips the spring. Checked both limits and the first step past contact. The kit JPEG, link, caption and dave_7 credit are unchanged.
 
-Keep the progression from fan to lock-up. The impeller is orange on the left until the lock-up view puts it on the right. Mark the changed viewpoint or keep the engine side fixed. The photo has seven numbered parts. The cutaway carries over 2, 3 and 4. Keep those useful matches and mark the pressure plate inside assembly 1 so readers can find it behind the cover.
+Compared `76d13e2` and `9194474` from shaped wheels through the torque ratio plot. Chromium 156.0.8078.79 with reduced motion, light and dark at 1440, 390 and 320 px, normal and 125% text. Opened each help panel and expanded the simulation details. The stacked sections are taller on phones. Full-width tracks leave the figures above the controls. Pause motion holds the current blade positions for inspection.
+
+Checked pointer and keyboard travel from zero to 1200 rpm and zero to full resistance. At 1200 rpm the unloaded turbine reads 1128 rpm. Holding it still leaves oil circulating. At zero input the arrows disappear. Switching blade views, fitting the stator and locking the clutch kept the widget height and following paragraph stable. Checked the 14-unit plate travel to the cover, 95% to 100% output share and the mirrored circulation in lock-up. Checked the curve against `TorqueConverter.torque_ratio` and the speed threshold in `drivetrain.gd`.
 
 <details><summary>Inventory · 18 items</summary>
 
@@ -321,17 +325,17 @@ Keep the progression from fan to lock-up. The impeller is orange on the left unt
 - [x] Widget `coupling-fans` (air) — [Fan and pinwheel](illustration-gallery.md#fan-and-pinwheel). Trace the three jets to the folded blades. Hold the pinwheel still with the resistance control. The air keeps moving even as the share turning the pinwheel falls to zero.
 - [x] Widget `coupling-fans` (oil) — [Open oil bath](illustration-gallery.md#open-oil-bath). The oil surface and tank walls frame the same two wheels. Follow the arrows past the turbine into the open bath.
 - [x] Widget `coupling-fans` (housing) — [Oil return passage](illustration-gallery.md#oil-return-passage). Follow the upper arrow from the impeller to the turbine. The oil turns down at the right, returns below the divider and rises on the left. Remove the housing to see the oil disperse.
-- [ ] `img/fluid-coupling-wheels.svg`
-- [ ] Widget `coupling-fans` (shaped wheels)
-- [ ] Shaped wheels help — `img/fluid-coupling-wheels.svg` (#fc-force)
-- [ ] `img/stator.svg`
-- [ ] Widget `coupling-fans` (stator)
-- [ ] Stator help — `img/fluid-coupling-wheels.svg` (#fc-cut)
-- [ ] `img/stator-freewheel.svg`
-- [ ] Widget `coupling-fans` (lock-up)
-- [ ] Lock-up help — `img/fluid-coupling-wheels.svg` (#fc-lockup)
-- [ ] `img/dual-clutch-paths.svg`
-- [ ] `img/converter.svg` (expand)
+- [x] `img/fluid-coupling-wheels.svg` — [Shaped wheels](illustration-gallery.md#shaped-wheels). Find the smaller guide ring crossing the sixteen blades inside each bowl. The orange impeller faces the blue turbine when assembled.
+- [x] Widget `coupling-fans` (shaped wheels) — [Fluid coupling section](illustration-gallery.md#fluid-coupling-section). Pause as the blades cross the green planes. Follow the oil out through the impeller, across at the rim, in through the turbine and back near the shaft. The lower loop mirrors the upper one.
+- [x] Shaped wheels help — `img/fluid-coupling-wheels.svg` (#fc-force) — [Tangential force](illustration-gallery.md#tangential-force). The green arrow points right along the tangent to the far blade. Follow the clockwise rotation around the hub. The blue arrows in the section show a different direction of motion.
+- [x] `img/stator.svg` — [Stator blades](illustration-gallery.md#stator-blades). Locate the green stator beside the shaft. In the enlarged passage below, follow the oil from the turbine on the right between two curved blades.
+- [x] Widget `coupling-fans` (stator) — [Stator reaction](illustration-gallery.md#stator-reaction). Watch the two blade rows rise at different speeds. Adding the stator turns the return flow upward and reverses the force arrow. With 100 N·m at the impeller, the example turbine torque rises from 100 to 160 N·m.
+- [x] Stator help — `img/fluid-coupling-wheels.svg` (#fc-cut) — [Stator cutting plane](illustration-gallery.md#stator-cutting-plane). Each green plane crosses a hub and two sides of its trough. Match the impeller on the left and turbine on the right to the section.
+- [x] `img/stator-freewheel.svg` — [Stator freewheel](illustration-gallery.md#stator-freewheel). Read from right to left. Compare the last two rows at the same turbine speed. The oil strikes the stuck blade but passes between the moving blades when the stator freewheels.
+- [x] Widget `coupling-fans` (lock-up) — [Lock-up clutch](illustration-gallery.md#lock-up-clutch). The engine still drives from the left. Trace the cover around the turbine to the impeller on the right. Closing the clutch brings the plate against the cover and reduces slip from 100 rpm to zero.
+- [x] Lock-up help — `img/fluid-coupling-wheels.svg` (#fc-lockup) — [Lock-up cutting plane](illustration-gallery.md#lock-up-cutting-plane). The labels put the turbine on the left and the impeller on the right, matching the lock-up view. The cutting planes still pass through both hubs.
+- [x] `img/dual-clutch-paths.svg` — [Dual clutch paths](illustration-gallery.md#dual-clutch-paths). Follow the two routes from the engine. First and third share clutch 1. Second and fourth share clutch 2. The diagram shows gear choices, not simultaneous engagement.
+- [x] `img/converter.svg` (expand) — [Converter torque ratio](illustration-gallery.md#converter-torque-ratio). Read the speed ratio along the bottom. The multiplier drops from 2 at stall to 1 at 0.9 and stays there. The shaded band marks only the speed condition for lock-up.
 
 </details>
 

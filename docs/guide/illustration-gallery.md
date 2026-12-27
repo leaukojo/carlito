@@ -956,9 +956,273 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (a264722)](https://github.co
   <a href="img/review/cl-housing-ca581d7-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="571" src="img/review/cl-housing-ca581d7-320.webp" alt="Follow the upper arrow from the impeller to the turbine. Open full size."></a>
 </div>
 
+## Shaped wheels
+
+<!-- Compared: coupling.md `img/fluid-coupling-wheels.svg` -->
+
+**Shaped wheels · Ready for human review** · [Open the chapter](coupling.md#shape-the-two-wheels) · [See the checks](illustration-review.md#clutch-and-torque-converter)
+
+Find the smaller guide ring crossing the sixteen blades inside each bowl. The orange impeller faces the blue turbine when assembled.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (76d13e2)](https://github.com/leaukojo/carlito/commit/76d13e25d49f3b6de3a7edff70f4b686b6193558) · [After (9194474)](https://github.com/leaukojo/carlito/commit/9194474eac2a72d0b9ed89ee593f6ea54280e7dd)
+
+**1440 × 900 · Light · Open faces**
+
+<div class="review-pair">
+  <a href="img/review/cl-wheels-76d13e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="361" src="img/review/cl-wheels-76d13e2-1440.webp" alt="The calls point to the shell and blades. Open full size."></a>
+  <a href="img/review/cl-wheels-9194474-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="464" src="img/review/cl-wheels-9194474-1440.webp" alt="Find the smaller guide ring crossing the sixteen blades inside each bowl. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Open faces**
+
+<div class="review-pair">
+  <a href="img/review/cl-wheels-76d13e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="136" src="img/review/cl-wheels-76d13e2-320.webp" alt="The calls point to the shell and blades. Open full size."></a>
+  <a href="img/review/cl-wheels-9194474-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="175" src="img/review/cl-wheels-9194474-320.webp" alt="Find the smaller guide ring crossing the sixteen blades inside each bowl. Open full size."></a>
+</div>
+
+## Fluid coupling section
+
+<!-- Compared: coupling.md Widget `coupling-fans` (shaped wheels) -->
+
+**Fluid coupling section · Ready for human review** · [Open the chapter](coupling.md#shape-the-two-wheels) · [See the checks](illustration-review.md#clutch-and-torque-converter)
+
+Pause as the blades cross the green planes. Follow the oil out through the impeller, across at the rim, in through the turbine and back near the shaft. The lower loop mirrors the upper one.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (76d13e2)](https://github.com/leaukojo/carlito/commit/76d13e25d49f3b6de3a7edff70f4b686b6193558) · [After (9194474)](https://github.com/leaukojo/carlito/commit/9194474eac2a72d0b9ed89ee593f6ea54280e7dd)
+
+**1440 × 900 · Light · Show blades · 800 rpm · No resistance**
+
+<div class="review-pair">
+  <a href="img/review/cl-section-76d13e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="580" src="img/review/cl-section-76d13e2-1440.webp" alt="Two arrows mark each circuit. Open full size."></a>
+  <a href="img/review/cl-section-9194474-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="716" src="img/review/cl-section-9194474-1440.webp" alt="Pause as the blades cross the green planes. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Show blades · 800 rpm · No resistance**
+
+<div class="review-pair">
+  <a href="img/review/cl-section-76d13e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="860" src="img/review/cl-section-76d13e2-320.webp" alt="Two arrows mark each circuit. Open full size."></a>
+  <a href="img/review/cl-section-9194474-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="1005" src="img/review/cl-section-9194474-320.webp" alt="Pause as the blades cross the green planes. Open full size."></a>
+</div>
+
+## Tangential force
+
+<!-- Compared: coupling.md Shaped wheels help -->
+
+**Tangential force · Ready for human review** · [Open the chapter](coupling.md#shape-the-two-wheels) · [See the checks](illustration-review.md#clutch-and-torque-converter)
+
+The green arrow points right along the tangent to the far blade. Follow the clockwise rotation around the hub. The blue arrows in the section show a different direction of motion.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (76d13e2)](https://github.com/leaukojo/carlito/commit/76d13e25d49f3b6de3a7edff70f4b686b6193558) · [After (9194474)](https://github.com/leaukojo/carlito/commit/9194474eac2a72d0b9ed89ee593f6ea54280e7dd)
+
+**1440 × 900 · Light · What turns the turbine?**
+
+<div class="review-pair">
+  <a href="img/review/cl-force-76d13e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="465" height="395" src="img/review/cl-force-76d13e2-1440.webp" alt="A thin line picks out the far blade. Open full size."></a>
+  <a href="img/review/cl-force-9194474-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="465" height="434" src="img/review/cl-force-9194474-1440.webp" alt="The green arrow points right along the tangent to the far blade. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · What turns the turbine?**
+
+<div class="review-pair">
+  <a href="img/review/cl-force-76d13e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="254" height="451" src="img/review/cl-force-76d13e2-320.webp" alt="A thin line picks out the far blade. Open full size."></a>
+  <a href="img/review/cl-force-9194474-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="266" height="413" src="img/review/cl-force-9194474-320.webp" alt="The green arrow points right along the tangent to the far blade. Open full size."></a>
+</div>
+
+## Stator blades
+
+<!-- Compared: coupling.md `img/stator.svg` -->
+
+**Stator blades · Ready for human review** · [Open the chapter](coupling.md#add-a-stator) · [See the checks](illustration-review.md#clutch-and-torque-converter)
+
+Locate the green stator beside the shaft. In the enlarged passage below, follow the oil from the turbine on the right between two curved blades.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (76d13e2)](https://github.com/leaukojo/carlito/commit/76d13e25d49f3b6de3a7edff70f4b686b6193558) · [After (9194474)](https://github.com/leaukojo/carlito/commit/9194474eac2a72d0b9ed89ee593f6ea54280e7dd)
+
+**1440 × 900 · Light · Stator and two sections**
+
+<div class="review-pair">
+  <a href="img/review/cl-stator-76d13e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="638" src="img/review/cl-stator-76d13e2-1440.webp" alt="Two small sections share a row. Open full size."></a>
+  <a href="img/review/cl-stator-9194474-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="513" height="628" src="img/review/cl-stator-9194474-1440.webp" alt="Locate the green stator beside the shaft. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Stator and two sections**
+
+<div class="review-pair">
+  <a href="img/review/cl-stator-76d13e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="239" src="img/review/cl-stator-76d13e2-320.webp" alt="Two small sections share a row. Open full size."></a>
+  <a href="img/review/cl-stator-9194474-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="354" src="img/review/cl-stator-9194474-320.webp" alt="Locate the green stator beside the shaft. Open full size."></a>
+</div>
+
+## Stator reaction
+
+<!-- Compared: coupling.md Widget `coupling-fans` (stator) -->
+
+**Stator reaction · Ready for human review** · [Open the chapter](coupling.md#add-a-stator) · [See the checks](illustration-review.md#clutch-and-torque-converter)
+
+Watch the two blade rows rise at different speeds. Adding the stator turns the return flow upward and reverses the force arrow. With 100 N·m at the impeller, the example turbine torque rises from 100 to 160 N·m.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (76d13e2)](https://github.com/leaukojo/carlito/commit/76d13e25d49f3b6de3a7edff70f4b686b6193558) · [After (9194474)](https://github.com/leaukojo/carlito/commit/9194474eac2a72d0b9ed89ee593f6ea54280e7dd)
+
+**1440 × 900 · Light · With stator · 1000 rpm input**
+
+<div class="review-pair">
+  <a href="img/review/cl-return-76d13e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="1026" src="img/review/cl-return-76d13e2-1440.webp" alt="Only the impeller blades move in the close-up. Open full size."></a>
+  <a href="img/review/cl-return-9194474-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="919" src="img/review/cl-return-9194474-1440.webp" alt="Watch the two blade rows rise at different speeds. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · With stator · 1000 rpm input**
+
+<div class="review-pair">
+  <a href="img/review/cl-return-76d13e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="588" src="img/review/cl-return-76d13e2-320.webp" alt="Only the impeller blades move in the close-up. Open full size."></a>
+  <a href="img/review/cl-return-9194474-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="634" src="img/review/cl-return-9194474-320.webp" alt="Watch the two blade rows rise at different speeds. Open full size."></a>
+</div>
+
+## Stator cutting plane
+
+<!-- Compared: coupling.md Stator help -->
+
+**Stator cutting plane · Ready for human review** · [Open the chapter](coupling.md#add-a-stator) · [See the checks](illustration-review.md#clutch-and-torque-converter)
+
+Each green plane crosses a hub and two sides of its trough. Match the impeller on the left and turbine on the right to the section.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (76d13e2)](https://github.com/leaukojo/carlito/commit/76d13e25d49f3b6de3a7edff70f4b686b6193558) · [After (9194474)](https://github.com/leaukojo/carlito/commit/9194474eac2a72d0b9ed89ee593f6ea54280e7dd)
+
+**1440 × 900 · Light · Where is the cut?**
+
+<div class="review-pair">
+  <a href="img/review/cl-cut-76d13e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="545" height="331" src="img/review/cl-cut-76d13e2-1440.webp" alt="Two unlabelled wheels sit behind shaded planes. Open full size."></a>
+  <a href="img/review/cl-cut-9194474-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="545" height="427" src="img/review/cl-cut-9194474-1440.webp" alt="Each green plane crosses a hub and two sides of its trough. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Where is the cut?**
+
+<div class="review-pair">
+  <a href="img/review/cl-cut-76d13e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="254" height="362" src="img/review/cl-cut-76d13e2-320.webp" alt="Two unlabelled wheels sit behind shaded planes. Open full size."></a>
+  <a href="img/review/cl-cut-9194474-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="266" height="339" src="img/review/cl-cut-9194474-320.webp" alt="Each green plane crosses a hub and two sides of its trough. Open full size."></a>
+</div>
+
+## Stator freewheel
+
+<!-- Compared: coupling.md `img/stator-freewheel.svg` -->
+
+**Stator freewheel · Ready for human review** · [Open the chapter](coupling.md#let-the-stator-turn-one-way) · [See the checks](illustration-review.md#clutch-and-torque-converter)
+
+Read from right to left. Compare the last two rows at the same turbine speed. The oil strikes the stuck blade but passes between the moving blades when the stator freewheels.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (76d13e2)](https://github.com/leaukojo/carlito/commit/76d13e25d49f3b6de3a7edff70f4b686b6193558) · [After (9194474)](https://github.com/leaukojo/carlito/commit/9194474eac2a72d0b9ed89ee593f6ea54280e7dd)
+
+**1440 × 900 · Light · Three return paths · First frame**
+
+<div class="review-pair">
+  <a href="img/review/cl-free-76d13e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="716" src="img/review/cl-free-76d13e2-1440.webp" alt="Small headings carry the comparison. Open full size."></a>
+  <a href="img/review/cl-free-9194474-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="513" height="671" src="img/review/cl-free-9194474-1440.webp" alt="Read from right to left. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Three return paths · First frame**
+
+<div class="review-pair">
+  <a href="img/review/cl-free-76d13e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="269" src="img/review/cl-free-76d13e2-320.webp" alt="Small headings carry the comparison. Open full size."></a>
+  <a href="img/review/cl-free-9194474-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="379" src="img/review/cl-free-9194474-320.webp" alt="Read from right to left. Open full size."></a>
+</div>
+
+## Lock-up clutch
+
+<!-- Compared: coupling.md Widget `coupling-fans` (lock-up) -->
+
+**Lock-up clutch · Ready for human review** · [Open the chapter](coupling.md#add-the-lock-up-clutch) · [See the checks](illustration-review.md#clutch-and-torque-converter)
+
+The engine still drives from the left. Trace the cover around the turbine to the impeller on the right. Closing the clutch brings the plate against the cover and reduces slip from 100 rpm to zero.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (76d13e2)](https://github.com/leaukojo/carlito/commit/76d13e25d49f3b6de3a7edff70f4b686b6193558) · [After (9194474)](https://github.com/leaukojo/carlito/commit/9194474eac2a72d0b9ed89ee593f6ea54280e7dd)
+
+**1440 × 900 · Light · Clutch open · 2000 rpm input**
+
+<div class="review-pair">
+  <a href="img/review/cl-lock-76d13e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="724" src="img/review/cl-lock-76d13e2-1440.webp" alt="The wheel order changes without a heading. Open full size."></a>
+  <a href="img/review/cl-lock-9194474-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="692" src="img/review/cl-lock-9194474-1440.webp" alt="The engine still drives from the left. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Clutch open · 2000 rpm input**
+
+<div class="review-pair">
+  <a href="img/review/cl-lock-76d13e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="475" src="img/review/cl-lock-76d13e2-320.webp" alt="The wheel order changes without a heading. Open full size."></a>
+  <a href="img/review/cl-lock-9194474-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="649" src="img/review/cl-lock-9194474-320.webp" alt="The engine still drives from the left. Open full size."></a>
+</div>
+
+## Lock-up cutting plane
+
+<!-- Compared: coupling.md Lock-up help -->
+
+**Lock-up cutting plane · Ready for human review** · [Open the chapter](coupling.md#add-the-lock-up-clutch) · [See the checks](illustration-review.md#clutch-and-torque-converter)
+
+The labels put the turbine on the left and the impeller on the right, matching the lock-up view. The cutting planes still pass through both hubs.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (76d13e2)](https://github.com/leaukojo/carlito/commit/76d13e25d49f3b6de3a7edff70f4b686b6193558) · [After (9194474)](https://github.com/leaukojo/carlito/commit/9194474eac2a72d0b9ed89ee593f6ea54280e7dd)
+
+**1440 × 900 · Light · Where is the cut?**
+
+<div class="review-pair">
+  <a href="img/review/cl-reverse-76d13e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="545" height="331" src="img/review/cl-reverse-76d13e2-1440.webp" alt="The order is conveyed by colour alone. Open full size."></a>
+  <a href="img/review/cl-reverse-9194474-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="545" height="428" src="img/review/cl-reverse-9194474-1440.webp" alt="The labels put the turbine on the left and the impeller on the right, matching the lock-up view. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Where is the cut?**
+
+<div class="review-pair">
+  <a href="img/review/cl-reverse-76d13e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="254" height="363" src="img/review/cl-reverse-76d13e2-320.webp" alt="The order is conveyed by colour alone. Open full size."></a>
+  <a href="img/review/cl-reverse-9194474-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="266" height="339" src="img/review/cl-reverse-9194474-320.webp" alt="The labels put the turbine on the left and the impeller on the right, matching the lock-up view. Open full size."></a>
+</div>
+
+## Dual clutch paths
+
+<!-- Compared: coupling.md `img/dual-clutch-paths.svg` -->
+
+**Dual clutch paths · Ready for human review** · [Open the chapter](coupling.md#dual-clutch) · [See the checks](illustration-review.md#clutch-and-torque-converter)
+
+Follow the two routes from the engine. First and third share clutch 1. Second and fourth share clutch 2. The diagram shows gear choices, not simultaneous engagement.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (76d13e2)](https://github.com/leaukojo/carlito/commit/76d13e25d49f3b6de3a7edff70f4b686b6193558) · [After (9194474)](https://github.com/leaukojo/carlito/commit/9194474eac2a72d0b9ed89ee593f6ea54280e7dd)
+
+**1440 × 900 · Light · Two paths**
+
+<div class="review-pair">
+  <a href="img/review/cl-dual-76d13e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="545" height="179" src="img/review/cl-dual-76d13e2-1440.webp" alt="Boxes group the gears by parity. Open full size."></a>
+  <a href="img/review/cl-dual-9194474-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="561" height="294" src="img/review/cl-dual-9194474-1440.webp" alt="Follow the two routes from the engine. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Two paths**
+
+<div class="review-pair">
+  <a href="img/review/cl-dual-76d13e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="95" src="img/review/cl-dual-76d13e2-320.webp" alt="Boxes group the gears by parity. Open full size."></a>
+  <a href="img/review/cl-dual-9194474-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="152" src="img/review/cl-dual-9194474-320.webp" alt="Follow the two routes from the engine. Open full size."></a>
+</div>
+
+## Converter torque ratio
+
+<!-- Compared: coupling.md `img/converter.svg` (expand) -->
+
+**Converter torque ratio · Ready for human review** · [Open the chapter](coupling.md#what-carlito-simulates) · [See the checks](illustration-review.md#clutch-and-torque-converter)
+
+Read the speed ratio along the bottom. The multiplier drops from 2 at stall to 1 at 0.9 and stays there. The shaded band marks only the speed condition for lock-up.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (76d13e2)](https://github.com/leaukojo/carlito/commit/76d13e25d49f3b6de3a7edff70f4b686b6193558) · [After (9194474)](https://github.com/leaukojo/carlito/commit/9194474eac2a72d0b9ed89ee593f6ea54280e7dd)
+
+**1440 × 900 · Light · Simulation details expanded**
+
+<div class="review-pair">
+  <a href="img/review/cl-ratio-76d13e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="739" height="493" src="img/review/cl-ratio-76d13e2-1440.webp" alt="A note about stall sits inside the plot. Open full size."></a>
+  <a href="img/review/cl-ratio-9194474-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="561" height="432" src="img/review/cl-ratio-9194474-1440.webp" alt="Read the speed ratio along the bottom. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Simulation details expanded**
+
+<div class="review-pair">
+  <a href="img/review/cl-ratio-76d13e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="173" src="img/review/cl-ratio-76d13e2-320.webp" alt="A note about stall sits inside the plot. Open full size."></a>
+  <a href="img/review/cl-ratio-9194474-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="199" src="img/review/cl-ratio-9194474-320.webp" alt="Read the speed ratio along the bottom. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-218 placements still need review. Shared illustrations appear under each chapter that uses them.
+207 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -1067,24 +1331,6 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (a264722)](https://github.co
 [Open Overview](driveline.md)
 
 - Widget `driveline`
-
-</details>
-
-<details class="review-list"><summary>Clutch and torque converter · 11</summary>
-
-[Open Clutch and torque converter](coupling.md)
-
-- `img/fluid-coupling-wheels.svg`
-- Widget `coupling-fans` (shaped wheels)
-- Shaped wheels help — `img/fluid-coupling-wheels.svg` (#fc-force)
-- `img/stator.svg`
-- Widget `coupling-fans` (stator)
-- Stator help — `img/fluid-coupling-wheels.svg` (#fc-cut)
-- `img/stator-freewheel.svg`
-- Widget `coupling-fans` (lock-up)
-- Lock-up help — `img/fluid-coupling-wheels.svg` (#fc-lockup)
-- `img/dual-clutch-paths.svg`
-- `img/converter.svg` (expand)
 
 </details>
 
