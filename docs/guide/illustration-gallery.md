@@ -540,9 +540,33 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (91d97b7)](https://github.co
   <a href="img/review/cycle-233ffda-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="970" src="img/review/cycle-233ffda-320.webp" alt="Diesel power at 380° with numbered phase labels and direct stroke controls. Open full size."></a>
 </div>
 
+## Idle screw
+
+<!-- Compared: engine.md `img/idle-screw.svg` (expand) -->
+
+**Idle screw · Ready for human review** · [Open How did older cars idle?](engine.md#how-did-older-cars-idle) · [See the checks](illustration-review.md#the-engine)
+
+Look for the dot where the screw tip rests against the throttle arm. Follow the arm down to the shaft at the centre of the flap. The screw stops the flap from closing all the way. The blue line shows air slipping through the gap above the flap.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (9817f49)](https://github.com/leaukojo/carlito/commit/9817f49fcbdbc93e450ff68e5f551afd921f4f43) · [After (928734c)](https://github.com/leaukojo/carlito/commit/928734c7b211bcbe9b3399a8891c8804005dae24)
+
+**1440 × 900 · Light · Petrol section expanded**
+
+<div class="review-pair">
+  <a href="img/review/idle-9817f49-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="739" height="240" src="img/review/idle-9817f49-1440.webp" alt="Idle screw with air and arm labels stacked above the passage. Open full size."></a>
+  <a href="img/review/idle-928734c-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="739" height="285" src="img/review/idle-928734c-1440.webp" alt="Idle screw with a marked contact point and airflow labels inside the passage. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Petrol section expanded**
+
+<div class="review-pair">
+  <a href="img/review/idle-9817f49-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="154" src="img/review/idle-9817f49-320.webp" alt="Idle screw with air and arm labels stacked above the passage. Open full size."></a>
+  <a href="img/review/idle-928734c-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="175" src="img/review/idle-928734c-320.webp" alt="Idle screw with a marked contact point and airflow labels inside the passage. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-235 placements still need review. Shared illustrations appear under each chapter that uses them.
+234 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -654,11 +678,10 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (91d97b7)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>The engine · 10</summary>
+<details class="review-list"><summary>The engine · 9</summary>
 
 [Open The engine](engine.md)
 
-- `img/idle-screw.svg` (expand)
 - `img/mechanical-governor.svg` (expand)
 - `img/carburettor.svg` (expand)
 - Widget `torque-curve`
