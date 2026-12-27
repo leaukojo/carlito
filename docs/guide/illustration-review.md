@@ -6,13 +6,13 @@
 
 ## Fine Line migration
 
-**Next up — [wet multi-plate starting clutch](other-couplings.md#wet-multi-plate-starting-clutch)** (`img/wet-multiplate-clutch.svg`). Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — [gearbox overview](gearbox.md)** (`img/gearbox-overview.svg`). Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 **Redesign, not conversion:** preserve the teaching objective, mechanical meaning and required interactive behaviour, not the original composition or geometry. Use Fine Line as the primary design language; freely rethink layout, viewpoint, shapes, labels and visual hierarchy when a clearer, more polished and consistent result is possible. Prefer a coherent new illustration to a close tracing of the old one.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map, governor droop, the camshaft, the cylinder head cutaway, camshaft arrangements and the [coupling sequence](illustration-gallery.md#coupling-overview) through the converter torque ratio. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map, governor droop, the camshaft, the cylinder head cutaway, camshaft arrangements and the [coupling sequence](illustration-gallery.md#coupling-overview) through the converter torque ratio. Compare the three [other couplings](illustration-gallery.md#wet-multi-plate-starting-clutch) with both states visible. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -31,6 +31,8 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 
 - [x] Shaped wheels through converter torque ratio, `76d13e2` to `9194474`. All 44 images decoded at the listed dimensions and matched their full-size links. Chapter and gallery fit at 320, 390 and 1440 px in light and dark at 100% and 125% text. Gallery inventory and docs checks passed. No blockers.
 
+- [x] Other couplings, `5a13566` to `876f47a`. All 12 images decoded at the listed dimensions and matched their full-size links. Chapter and gallery fit at 320, 390 and 1440 px in both themes with normal and 125% text. Gallery inventory and docs checks passed. No blockers.
+
 ### Independent visual-direction checkpoint
 
 **Independent review complete. Keep Fine Line and Quick access.** No change of direction needs approval. I compared all 20 [gallery entries](illustration-gallery.md) with the reference and sampled the rendered Engine, Weight transfer and Forces chapters at `dcd595b` in Chromium 156.0.8078.79 with reduced motion, light and dark, at 1440 × 900, 390 × 844 and 320 × 844.
@@ -45,7 +47,7 @@ For the next comparison, identify the relationship a reader should spot first, t
 
 ### Next illustration (after the checkpoint)
 
-Start with [Other couplings](other-couplings.md). Match the drum and hub to the engine and gearbox sides of the [friction clutch](illustration-gallery.md#friction-clutch). Let readers compare open and gripping states without waiting for the animation.
+Start with the [gearbox overview](gearbox.md). Compare low and high gear at the same input speed and torque. Carry the shaft labels through to the tractor cutaway and gear pair.
 
 ### Preparation checks
 
@@ -69,7 +71,7 @@ Each row describes a group of related illustrations. Start with the first unfini
 | Visual-direction checkpoint | [Complete](#independent-visual-direction-checkpoint). Keep Fine Line and Quick access. |
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
-| Engine and driveline | All 24 engine placements complete through [Camshaft arrangements](illustration-gallery.md#camshaft-arrangements). All 18 coupling placements complete through [Converter torque ratio](illustration-gallery.md#converter-torque-ratio). [Other couplings](other-couplings.md) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
+| Engine and driveline | All 24 engine placements complete through [Camshaft arrangements](illustration-gallery.md#camshaft-arrangements). All 18 coupling placements complete through [Converter torque ratio](illustration-gallery.md#converter-torque-ratio). All three [other couplings](other-couplings.md) complete. [Gearbox overview](gearbox.md) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
 | Trucks and tractors | [Trucks](truck.md), [tractors](tractor.md), [towing, implements and air supply](#trucks-and-tractors). Check shared vehicle views in every chapter that uses them. |
@@ -343,13 +345,15 @@ Checked pointer and keyboard travel from zero to 1200 rpm and zero to full resis
 
 [Open Other couplings](other-couplings.md)
 
-The centrifugal clutch lets readers compare both speeds at once. Give the two looping designs equivalent labelled end states so readers can inspect plate contact and grain alignment without waiting through a cycle.
+Compared `5a13566` and `876f47a` in Chromium 156.0.8078.79 at 1440, 390 and 320 px in light and dark at 100% and 125% text. At 320 px with normal text, the wet, centrifugal and powder drawings are 455, 233 and 278 px high. The last two are taller to make room for the key and the second gap. No horizontal overflow.
+
+The wet clutch replaces the oblique cutaway with two aligned sections and retains the plate end views. Checked the fixed backing plate and the five 24-unit clearances against 120 units of piston travel. Both shoe linings keep the drum’s radius and travel 20 units outward. Each powder chain spans the 96-unit gap. Both states remain visible with reduced motion. With motion enabled, compared the first frame, half a cycle and a full cycle. Only the engine marks move in the open views. The engaged marks move together and both loops return to their starting frames.
 
 <details><summary>Inventory · 3 items</summary>
 
-- [ ] `img/wet-multiplate-clutch.svg`
-- [ ] `img/centrifugal-clutch.svg`
-- [ ] `img/magnetic-powder-clutch.svg`
+- [x] `img/wet-multiplate-clutch.svg` — [Wet multi-plate starting clutch](illustration-gallery.md#wet-multi-plate-starting-clutch). Find the five gaps in the top section. In the lower section the piston has moved left by their combined width. Follow the outer tabs to the engine drum and the inner teeth to the gearbox hub.
+- [x] `img/centrifugal-clutch.svg` — [Centrifugal clutch](illustration-gallery.md#centrifugal-clutch). The same two shoes slide outward on their guides. At idle there is a gap around both linings. At higher speed the springs stretch and the linings meet the drum.
+- [x] `img/magnetic-powder-clutch.svg` — [Magnetic powder clutch](illustration-gallery.md#magnetic-powder-clutch). Look across the same gap with the current off and on. The same 42 grains form seven chains in the lower view. With motion enabled, the stripes on both surfaces move with the chains.
 
 </details>
 

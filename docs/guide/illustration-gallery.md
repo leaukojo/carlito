@@ -1220,9 +1220,81 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (76d13e2)](https://github.co
   <a href="img/review/cl-ratio-9194474-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="199" src="img/review/cl-ratio-9194474-320.webp" alt="Read the speed ratio along the bottom. Open full size."></a>
 </div>
 
+## Wet multi-plate starting clutch
+
+<!-- Compared: other-couplings.md `img/wet-multiplate-clutch.svg` -->
+
+**Wet multi-plate starting clutch · Ready for human review** · [Open the chapter](other-couplings.md#wet-multi-plate-starting-clutch) · [See the checks](illustration-review.md#other-couplings)
+
+Find the five gaps in the top section. In the lower section the piston has moved left by their combined width. Follow the outer tabs to the engine drum and the inner teeth to the gearbox hub.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (5a13566)](https://github.com/leaukojo/carlito/commit/5a1356672cc13a3dcae6cb69a83fbe0e4d7bac66) · [After (876f47a)](https://github.com/leaukojo/carlito/commit/876f47ad0b11ac5554b8c2354684f83b94af7db3)
+
+**1440 × 900 · Light · Gripping at 5 s**
+
+<div class="review-pair">
+  <a href="img/review/oc-wet-5a13566-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="577" height="1100" src="img/review/oc-wet-5a13566-1440.webp" alt="The cutaway, side section and end views share a ten-second cycle. Open full size."></a>
+  <a href="img/review/oc-wet-876f47a-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="561" height="884" src="img/review/oc-wet-876f47a-1440.webp" alt="Find the five gaps in the top section. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Open at 0 s**
+
+<div class="review-pair">
+  <a href="img/review/oc-wet-5a13566-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="551" src="img/review/oc-wet-5a13566-320.webp" alt="The cutaway, side section and end views share a ten-second cycle. Open full size."></a>
+  <a href="img/review/oc-wet-876f47a-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="456" src="img/review/oc-wet-876f47a-320.webp" alt="Find the five gaps in the top section. Open full size."></a>
+</div>
+
+## Centrifugal clutch
+
+<!-- Compared: other-couplings.md `img/centrifugal-clutch.svg` -->
+
+**Centrifugal clutch · Ready for human review** · [Open the chapter](other-couplings.md#centrifugal-clutch) · [See the checks](illustration-review.md#other-couplings)
+
+The same two shoes slide outward on their guides. At idle there is a gap around both linings. At higher speed the springs stretch and the linings meet the drum.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (5a13566)](https://github.com/leaukojo/carlito/commit/5a1356672cc13a3dcae6cb69a83fbe0e4d7bac66) · [After (876f47a)](https://github.com/leaukojo/carlito/commit/876f47ad0b11ac5554b8c2354684f83b94af7db3)
+
+**1440 × 900 · Light · Idle and higher speed**
+
+<div class="review-pair">
+  <a href="img/review/oc-centrifugal-5a13566-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="545" height="263" src="img/review/oc-centrifugal-5a13566-1440.webp" alt="The shoe outlines grow as the speed increases. Open full size."></a>
+  <a href="img/review/oc-centrifugal-876f47a-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="561" height="455" src="img/review/oc-centrifugal-876f47a-1440.webp" alt="The same two shoes slide outward on their guides. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Idle and higher speed**
+
+<div class="review-pair">
+  <a href="img/review/oc-centrifugal-5a13566-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="140" src="img/review/oc-centrifugal-5a13566-320.webp" alt="The shoe outlines grow as the speed increases. Open full size."></a>
+  <a href="img/review/oc-centrifugal-876f47a-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="234" src="img/review/oc-centrifugal-876f47a-320.webp" alt="The same two shoes slide outward on their guides. Open full size."></a>
+</div>
+
+## Magnetic powder clutch
+
+<!-- Compared: other-couplings.md `img/magnetic-powder-clutch.svg` -->
+
+**Magnetic powder clutch · Ready for human review** · [Open the chapter](other-couplings.md#magnetic-powder-clutch) · [See the checks](illustration-review.md#other-couplings)
+
+Look across the same gap with the current off and on. The same 42 grains form seven chains in the lower view. With motion enabled, the stripes on both surfaces move with the chains.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (5a13566)](https://github.com/leaukojo/carlito/commit/5a1356672cc13a3dcae6cb69a83fbe0e4d7bac66) · [After (876f47a)](https://github.com/leaukojo/carlito/commit/876f47ad0b11ac5554b8c2354684f83b94af7db3)
+
+**1440 × 900 · Light · Current on at 4 s**
+
+<div class="review-pair">
+  <a href="img/review/oc-powder-5a13566-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="545" height="276" src="img/review/oc-powder-5a13566-1440.webp" alt="One window alternates between loose powder and chains. Open full size."></a>
+  <a href="img/review/oc-powder-876f47a-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="561" height="542" src="img/review/oc-powder-876f47a-1440.webp" alt="Look across the same gap with the current off and on. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Current off at 0 s**
+
+<div class="review-pair">
+  <a href="img/review/oc-powder-5a13566-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="146" src="img/review/oc-powder-5a13566-320.webp" alt="One window alternates between loose powder and chains. Open full size."></a>
+  <a href="img/review/oc-powder-876f47a-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="279" src="img/review/oc-powder-876f47a-320.webp" alt="Look across the same gap with the current off and on. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-207 placements still need review. Shared illustrations appear under each chapter that uses them.
+204 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -1331,16 +1403,6 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (76d13e2)](https://github.co
 [Open Overview](driveline.md)
 
 - Widget `driveline`
-
-</details>
-
-<details class="review-list"><summary>Other couplings · 3</summary>
-
-[Open Other couplings](other-couplings.md)
-
-- `img/wet-multiplate-clutch.svg`
-- `img/centrifugal-clutch.svg`
-- `img/magnetic-powder-clutch.svg`
 
 </details>
 
