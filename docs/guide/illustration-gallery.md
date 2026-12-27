@@ -1292,9 +1292,84 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (5a13566)](https://github.co
   <a href="img/review/oc-powder-876f47a-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="279" src="img/review/oc-powder-876f47a-320.webp" alt="Look across the same gap with the current off and on. Open full size."></a>
 </div>
 
+## Gearbox overview
+
+<!-- Compared: gearbox.md `img/gearbox-overview.svg` -->
+
+**Gearbox overview · Ready for human review** · [Open the chapter](gearbox.md) · [See the checks](illustration-review.md#gearbox-and-shifting)
+
+Read down the output column. Reducing speed to a third triples the torque before losses. Both rows start with 30 rpm and 10 N·m.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (204e23e)](https://github.com/leaukojo/carlito/commit/204e23e22ed2cd77a8308bb0cd8b4c74437d98db) · [After (89f4b9f)](https://github.com/leaukojo/carlito/commit/89f4b9f28a516756963a0e9a6e59e06a90306c1a)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/gb-overview-204e23e-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="545" height="179" src="img/review/gb-overview-204e23e-1440.webp" alt="The driving scenes share a small output box. Open full size."></a>
+  <a href="img/review/gb-overview-89f4b9f-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="577" height="469" src="img/review/gb-overview-89f4b9f-1440.webp" alt="The trailer climbs in low gear. The same car cruises in high gear. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/gb-overview-204e23e-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="95" src="img/review/gb-overview-204e23e-320.webp" alt="The driving scenes share a small output box. Open full size."></a>
+  <a href="img/review/gb-overview-89f4b9f-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="235" src="img/review/gb-overview-89f4b9f-320.webp" alt="The trailer climbs in low gear. The same car cruises in high gear. Open full size."></a>
+</div>
+
+## Tractor cutaway
+
+<!-- Compared: gearbox.md `img/tractor-cutaway.jpg` (crop) -->
+<!-- Compared: gearbox.md `img/tractor-cutaway.jpg` (full) -->
+
+**Tractor cutaway · Ready for human review** · [Open the chapter](gearbox.md#what-a-gearbox-looks-like) · [See the checks](illustration-review.md#gearbox-and-shifting)
+
+Find the frame beneath the seat, then follow the dashed shaft axes in the enlarged view. The photograph alone does not establish which shaft drives which.
+
+[Full photo](img/tractor-cutaway.jpg) by Kozuch, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:John_Deere_3350_tractor_cut_cabin.JPG). The guide adds a crop and markers.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (204e23e)](https://github.com/leaukojo/carlito/commit/204e23e22ed2cd77a8308bb0cd8b4c74437d98db) · [After (89f4b9f)](https://github.com/leaukojo/carlito/commit/89f4b9f28a516756963a0e9a6e59e06a90306c1a)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/gb-tractor-204e23e-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="308" src="img/review/gb-tractor-204e23e-1440.webp" alt="A gearbox detail beside the full tractor cutaway. Open full size."></a>
+  <a href="img/review/gb-tractor-89f4b9f-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="309" src="img/review/gb-tractor-89f4b9f-1440.webp" alt="The frame locates the detail and two dashed lines follow the shafts. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/gb-tractor-204e23e-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="116" src="img/review/gb-tractor-204e23e-320.webp" alt="A gearbox detail beside the full tractor cutaway. Open full size."></a>
+  <a href="img/review/gb-tractor-89f4b9f-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="116" src="img/review/gb-tractor-89f4b9f-320.webp" alt="The frame locates the detail and two dashed lines follow the shafts. Open full size."></a>
+</div>
+
+## Gear pair
+
+<!-- Compared: gearbox.md Widget `gear-pair` -->
+
+**Gear pair · Ready for human review** · [Open the chapter](gearbox.md#what-a-gear-does) · [See the checks](illustration-review.md#gearbox-and-shifting)
+
+The low gear moves from second to first in reading order. Its 30 N·m output can overcome the illustrated 20 N·m load. The 10 N·m output stalls. With reduced motion, press Play before adding the obstacle to see the approach.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (204e23e)](https://github.com/leaukojo/carlito/commit/204e23e22ed2cd77a8308bb0cd8b4c74437d98db) · [After (89f4b9f)](https://github.com/leaukojo/carlito/commit/89f4b9f28a516756963a0e9a6e59e06a90306c1a)
+
+**1440 × 900 · Light · 1 s after adding the obstacle**
+
+<div class="review-pair">
+  <a href="img/review/gb-pair-204e23e-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="265" src="img/review/gb-pair-204e23e-1440.webp" alt="Two detached arms approach identical obstacles. Open full size."></a>
+  <a href="img/review/gb-pair-89f4b9f-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="397" src="img/review/gb-pair-89f4b9f-1440.webp" alt="Each arm turns on its output shaft. High gear has stopped. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · 1 s after adding the obstacle**
+
+<div class="review-pair">
+  <a href="img/review/gb-pair-204e23e-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="367" src="img/review/gb-pair-204e23e-320.webp" alt="Two detached arms approach identical obstacles. Open full size."></a>
+  <a href="img/review/gb-pair-89f4b9f-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="593" src="img/review/gb-pair-89f4b9f-320.webp" alt="Each arm turns on its output shaft. High gear has stopped. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-204 placements still need review. Shared illustrations appear under each chapter that uses them.
+200 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -1406,14 +1481,10 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (5a13566)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>Gearbox and shifting · 8</summary>
+<details class="review-list"><summary>Gearbox and shifting · 4</summary>
 
 [Open Gearbox and shifting](gearbox.md)
 
-- `img/gearbox-overview.svg`
-- `img/tractor-cutaway.jpg` (crop)
-- `img/tractor-cutaway.jpg` (full)
-- Widget `gear-pair`
 - Widget `bicycle-gears` (expand)
 - `img/transfer-case.svg` (expand)
 - Widget `gear-speed`
