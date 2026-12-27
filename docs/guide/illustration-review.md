@@ -6,13 +6,13 @@
 
 ## Fine Line migration
 
-**Next up — [torque curve](engine.md#the-torque-curve)** (widget `torque-curve`). Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — [camshaft](engine.md#the-camshaft)** (widget `camshaft`). Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 **Redesign, not conversion:** preserve the teaching objective, mechanical meaning and required interactive behaviour, not the original composition or geometry. Use Fine Line as the primary design language; freely rethink layout, viewpoint, shapes, labels and visual hierarchy when a clearer, more polished and consistent result is possible. Prefer a coherent new illustration to a close tracing of the old one.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor and the carburettor. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map and governor droop. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -22,6 +22,8 @@ For each verified placement, add a labelled comparison to the relevant chapter a
 Run `python3 tools/review_gallery.py` to refresh the pending list from this checklist. Run it with `--check` to verify the list and comparison labels. Render on desktop and phone and run the docs checker before committing.
 
 - [x] Rechecked the idle screw, mechanical governor and carburettor after the checkpoint. Compared `507fd83` with `b9cb649` in Chromium 156.0.8078.79. All 12 full-size targets matched their captures. Gallery and chapter passed at 1440, 390 and 320 px in light and dark with reduced motion and 100% and 125% text. Gallery inventory and docs checks passed. No blockers.
+
+- [x] Torque curve through governor droop, `9bf223c` to `f18c96d`. Checked the chapter and gallery at 1440, 390 and 320 px in light and dark, normal and 125% text, Chromium 156.0.8078.79 with reduced motion. All four figures are taller on phones. No overflow. Gallery inventory and docs checks passed.
 
 ### Independent visual-direction checkpoint
 
@@ -37,7 +39,7 @@ For the next comparison, identify the relationship a reader should spot first, t
 
 ### Next illustration (after the checkpoint)
 
-Check the [torque curve](engine.md#the-torque-curve) across the RPM range. Compare the marked point with the torque reading and verify the controls stay still on a phone.
+Follow the [camshaft](engine.md#the-camshaft) lobe through one turn. Check how the valve follows it and compare the real cylinder head and the three camshaft arrangements.
 
 ### Preparation checks
 
@@ -61,7 +63,7 @@ Each row describes a group of related illustrations. Start with the first unfini
 | Visual-direction checkpoint | [Complete](#independent-visual-direction-checkpoint). Keep Fine Line and Quick access. |
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
-| Engine and driveline | Timing drive through [Carburettor](illustration-gallery.md#carburettor) complete. [Torque curve](engine.md#the-torque-curve) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
+| Engine and driveline | Timing drive through [Governor droop](illustration-gallery.md#governor-droop) complete. [Camshaft](engine.md#the-camshaft) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
 | Trucks and tractors | [Trucks](truck.md), [tractors](tractor.md), [towing, implements and air supply](#trucks-and-tractors). Check shared vehicle views in every chapter that uses them. |
@@ -262,10 +264,10 @@ The cycle explains one cylinder and then four, while the timing belt asks the re
 - [x] `img/idle-screw.svg` (expand) — [Idle screw](illustration-gallery.md#idle-screw), `507fd83` to `b9cb649`. At 320 px the gap above the flap spans about 8 px. The air path clears the wall and the tip. The opening is exaggerated for clarity. Expanded in Chromium 156.0.8078.79 with reduced motion at 1440, 390 and 320 px in both themes at normal and 125% text. Taller figure, no overflow. Caption and alt text unchanged.
 - [x] `img/mechanical-governor.svg` (expand) — [Mechanical governor](illustration-gallery.md#mechanical-governor), `507fd83` to `b9cb649`. Both arms turn 40° about fixed pins. At 320 px the sleeve rises about 12 px as the weights spread. The spring pushes it back down for more fuel. Expanded in Chromium 156.0.8078.79 with reduced motion at 1440, 390 and 320 px in both themes at normal and 125% text. Taller figure, no overflow. Caption and alt text unchanged.
 - [x] `img/carburettor.svg` (expand) — [Carburettor](illustration-gallery.md#carburettor), `507fd83` to `b9cb649`. At 320 px labels grew from 9.7 to 12.5 px. Traced the open fuel path through the jet and both streams past the blade towards the engine. The pivot matches the idle detail. Expanded in Chromium 156.0.8078.79 with reduced motion at 1440, 390 and 320 px in both themes at normal and 125% text. Taller figure, no overflow. Caption and alt text unchanged.
-- [ ] Widget `torque-curve`
-- [ ] `img/turbocharger.svg` (expand)
-- [ ] `img/pedal-map.svg`
-- [ ] `img/governor-droop.svg`
+- [x] Widget `torque-curve` — [Torque curve](illustration-gallery.md#torque-curve), `9bf223c` to `f18c96d`. All 1,117 speed settings across four vehicles matched the original readings, peaks, percentages, rounded watts and normalised marker heights. The 10 rpm step and defaults are unchanged. At 320 px the saloon panel now stays at 586 px instead of shifting by 24 px. Tracks span 525, 335 and 265 px. Checked drags, arrow keys, Home, End, vehicle selection, Model limits and Escape. No shift in the track or following text during sweeps.
+- [x] `img/turbocharger.svg` (expand) — [Turbocharger](illustration-gallery.md#turbocharger), `9bf223c` to `f18c96d`. Expanded the disclosure and traced both flows and the horizontal shaft. Enter on “turbine” reaches the Garrett photo and its caption links back. Preserved the caption wording, alt text, JPEG, Tommi Nummelin credit, CC BY-SA 3.0 and source.
+- [x] `img/pedal-map.svg` — [Pedal map](illustration-gallery.md#pedal-map), `9bf223c` to `f18c96d`. Verified both quadratic curves at 0%, 50% and 100% pedal. Half pedal gives 25% and 75% torque. Direct labels replace the key. Axis text at 320 px grew from 8.8 to 12.1 px.
+- [x] `img/governor-droop.svg` — [Governor droop](illustration-gallery.md#governor-droop), `9bf223c` to `f18c96d`. Both dips start at the same load step. Only the solid line returns to the initial RPM. The dashed trace settles lower. Preserved the qualitative axes, caption and alt text.
 - [ ] Widget `camshaft`
 - [ ] `img/engine-gallery/cylinder-head-valves.jpg` (expand)
 - [ ] `img/engine-camshaft-arrangements.svg` (expand)
@@ -285,7 +287,7 @@ The cycle explains one cylinder and then four, while the timing belt asks the re
   - Chromium 156.0.8078.79 with reduced motion in light and dark at 1440, 390 and 320 px. The BMW and Porsche figures share a row on desktop and stack in that order on phones. At 320 px the photo remains 288 px wide (280 px at 125% text). Caption links fit without changing figure height. Gallery and docs checks passed.
 - [x] `img/engine-gallery/porsche-carburettor.jpg` — [Porsche triple carburettor](illustration-gallery.md#porsche-triple-carburettor), `d288ace` to `a3ab6c8`. Find the brass float between the blue passages, then look for the throttle flap at the foot of the left passage. Verified the JPEG, alt text, caption, BerndB credit, CC BY-SA 3.0 and Commons source. Enter opens the 960 px photograph in a new tab. The “triple carburettor” link leads to the “How did older engines control fuel?” disclosure.
   - Chromium 156.0.8078.79 with reduced motion in light and dark at 1440, 390 and 320 px. The BMW and Porsche figures share a row on desktop and stack in that order on phones. At 320 px the photo remains 288 px wide (280 px at 125% text). Caption links fit without changing figure height. Gallery and docs checks passed.
-- [x] `img/engine-gallery/garrett-turbocharger.jpg` — [Garrett turbocharger](illustration-gallery.md#garrett-turbocharger), `cb5dc2a` to `a894cf2`. Trace the shaft from the turbine on the left to the compressor on the right. Both the turbocharger diagram and the air and exhaust diagram show the same shaft vertically, with the compressor above the turbine. Verified the JPEG, alt text, caption, Tommi Nummelin credit, CC BY-SA 3.0 and Commons source. Enter opens the 960 px photograph in a new tab. The “turbocharger” link leads to the “What is a turbocharger?” disclosure.
+- [x] `img/engine-gallery/garrett-turbocharger.jpg` — [Garrett turbocharger](illustration-gallery.md#garrett-turbocharger), `cb5dc2a` to `a894cf2`. Trace the shaft from the turbine on the left to the compressor on the right. The [turbocharger section](illustration-gallery.md#turbocharger) now matches this view. In the air and exhaust diagram the same shaft runs vertically, with the compressor above the turbine. Verified the JPEG, alt text, caption, Tommi Nummelin credit, CC BY-SA 3.0 and Commons source. Enter opens the 960 px photograph in a new tab. The “turbocharger” link leads to the “What is a turbocharger?” disclosure.
   - Chromium 156.0.8078.79 with reduced motion in light and dark at 1440, 390 and 320 px. At 1440 px the Garrett ends the first row and the GAZ starts the second. They share a row at 125% text and stack on phones. At 320 px the photo remains 288 px wide (280 px at 125% text). Caption links fit without changing figure height. Gallery and docs checks passed.
 - [x] `img/engine-gallery/gaz-21-engine.jpg` — [GAZ-21 petrol engine](illustration-gallery.md#gaz-21-petrol-engine), `cb5dc2a` to `a894cf2`. Follow the ignition leads to the distributor. The black starter motor sits below it, to the right of the fuel pump with the glass bowl. Verified the JPEG, alt text, caption, DL24 credit, CC0 1.0 and Commons source. Enter opens the 960 px photograph in a new tab. The “starter motor” link leads to the Starting section.
   - Chromium 156.0.8078.79 with reduced motion in light and dark at 1440, 390 and 320 px. At 1440 px the Garrett ends the first row and the GAZ starts the second. They share a row at 125% text and stack on phones. At 320 px the photo remains 288 px wide (280 px at 125% text). Caption links fit without changing figure height. Gallery and docs checks passed.

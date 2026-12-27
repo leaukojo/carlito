@@ -361,7 +361,7 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (d288ace)](https://github.co
 
 **Garrett turbocharger · Ready for human review** · [Open the engine gallery](engine.md#gallery) · [See the checks](illustration-review.md#the-engine)
 
-Trace the shaft from the turbine on the left to the compressor on the right. Both the turbocharger diagram and the air and exhaust diagram show the same shaft vertically, with the compressor above the turbine. Select “turbocharger” in the revised caption to reach the “What is a turbocharger?” disclosure. The photograph still opens full size.
+Trace the shaft from the turbine on the left to the compressor on the right. The [turbocharger section](illustration-gallery.md#turbocharger) now matches this view. In the air and exhaust diagram the same shaft runs vertically, with the compressor above the turbine. Select “turbocharger” in the revised caption to reach the “What is a turbocharger?” disclosure. The photograph still opens full size.
 
 Photo by [Tommi Nummelin](https://commons.wikimedia.org/wiki/File:Sectioned_Garrett_AiResearch_turbocharger.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
@@ -616,9 +616,105 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (507fd83)](https://github.co
   <a href="img/review/carb-b9cb649-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="229" src="img/review/carb-b9cb649-320.webp" alt="Drops follow two streams around the open flap. Open full size."></a>
 </div>
 
+## Torque curve
+
+<!-- Compared: engine.md Widget `torque-curve` -->
+
+**Torque curve · Ready for human review** · [Open the engine section](engine.md#the-torque-curve) · [See the checks](illustration-review.md#the-engine)
+
+Follow the two dots at the same engine speed. On the saloon, torque stays at 185 N·m from 4,800 to 6,000 rpm while power keeps climbing. Each plot has its own scale. The slider covers the range from idle to redline.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (9bf223c)](https://github.com/leaukojo/carlito/commit/9bf223c77f6aa7c3a498924994a68d73b840244d) · [After (f18c96d)](https://github.com/leaukojo/carlito/commit/f18c96dab0295cb72c98c9a26fbb53684dcbd78e)
+
+**1440 × 900 · Light · Saloon at 3,850 rpm**
+
+<div class="review-pair">
+  <a href="img/review/tq-9bf223c-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="644" src="img/review/tq-9bf223c-1440.webp" alt="Torque and power share one plot and two scales. Open full size."></a>
+  <a href="img/review/tq-f18c96d-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="689" src="img/review/tq-f18c96d-1440.webp" alt="Two aligned plots show the values at the selected speed. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Semi at 1,340 rpm**
+
+<div class="review-pair">
+  <a href="img/review/tq-9bf223c-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="508" src="img/review/tq-9bf223c-320.webp" alt="Torque and power share one plot and two scales. Open full size."></a>
+  <a href="img/review/tq-f18c96d-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="587" src="img/review/tq-f18c96d-320.webp" alt="Two aligned plots show the values at the selected speed. Open full size."></a>
+</div>
+
+## Turbocharger
+
+<!-- Compared: engine.md `img/turbocharger.svg` (expand) -->
+
+**Turbocharger · Ready for human review** · [Open the engine section](engine.md#what-is-a-turbocharger) · [See the checks](illustration-review.md#the-engine)
+
+Follow the exhaust down the left side, then follow the shaft across to the compressor. Only the shaft joins the wheels. Select “turbine” below the diagram to compare the [Garrett cutaway](engine.md#garrett-turbocharger) in the same orientation.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (9bf223c)](https://github.com/leaukojo/carlito/commit/9bf223c77f6aa7c3a498924994a68d73b840244d) · [After (f18c96d)](https://github.com/leaukojo/carlito/commit/f18c96dab0295cb72c98c9a26fbb53684dcbd78e)
+
+**1440 × 900 · Light · Turbocharger expanded**
+
+<div class="review-pair">
+  <a href="img/review/turbo-9bf223c-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="739" height="269" src="img/review/turbo-9bf223c-1440.webp" alt="The turbine sits below the compressor. Open full size."></a>
+  <a href="img/review/turbo-f18c96d-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="739" height="423" src="img/review/turbo-f18c96d-1440.webp" alt="The turbine on the left drives the compressor on the right. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Turbocharger expanded**
+
+<div class="review-pair">
+  <a href="img/review/turbo-9bf223c-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="168" src="img/review/turbo-9bf223c-320.webp" alt="The turbine sits below the compressor. Open full size."></a>
+  <a href="img/review/turbo-f18c96d-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="241" src="img/review/turbo-f18c96d-320.webp" alt="The turbine on the left drives the compressor on the right. Open full size."></a>
+</div>
+
+## Pedal map
+
+<!-- Compared: engine.md `img/pedal-map.svg` -->
+
+**Pedal map · Ready for human review** · [Open the engine section](engine.md#what-the-accelerator-asks-for) · [See the checks](illustration-review.md#the-engine)
+
+Start at 50% pedal. Follow the vertical line up to the circle and then the diamond. One map asks for three times as much torque as the other. Both reach full torque at full pedal.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (9bf223c)](https://github.com/leaukojo/carlito/commit/9bf223c77f6aa7c3a498924994a68d73b840244d) · [After (f18c96d)](https://github.com/leaukojo/carlito/commit/f18c96dab0295cb72c98c9a26fbb53684dcbd78e)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/pedal-9bf223c-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="365" src="img/review/pedal-9bf223c-1440.webp" alt="Two curves with a separate key above the axes. Open full size."></a>
+  <a href="img/review/pedal-f18c96d-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="421" src="img/review/pedal-f18c96d-1440.webp" alt="The circle marks 25% and the diamond marks 75% at half pedal. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/pedal-9bf223c-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="232" src="img/review/pedal-9bf223c-320.webp" alt="Two curves with a separate key above the axes. Open full size."></a>
+  <a href="img/review/pedal-f18c96d-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="262" src="img/review/pedal-f18c96d-320.webp" alt="The circle marks 25% and the diamond marks 75% at half pedal. Open full size."></a>
+</div>
+
+## Governor droop
+
+<!-- Compared: engine.md `img/governor-droop.svg` -->
+
+**Governor droop · Ready for human review** · [Open the engine section](engine.md#the-tractors-governor) · [See the checks](illustration-review.md#the-engine)
+
+The top line steps up and stays there. Both engine speeds dip. Compare the two settled speeds at the bracket on the right to see how much speed the governor gives up under load.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (9bf223c)](https://github.com/leaukojo/carlito/commit/9bf223c77f6aa7c3a498924994a68d73b840244d) · [After (f18c96d)](https://github.com/leaukojo/carlito/commit/f18c96dab0295cb72c98c9a26fbb53684dcbd78e)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/droop-9bf223c-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="320" src="img/review/droop-9bf223c-1440.webp" alt="A vertical line marks the load increase. Open full size."></a>
+  <a href="img/review/droop-f18c96d-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="373" src="img/review/droop-f18c96d-1440.webp" alt="A sustained load step and a bracket distinguish the dip from the final speed difference. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/droop-9bf223c-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="208" src="img/review/droop-9bf223c-320.webp" alt="A vertical line marks the load increase. Open full size."></a>
+  <a href="img/review/droop-f18c96d-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="236" src="img/review/droop-f18c96d-320.webp" alt="A sustained load step and a bracket distinguish the dip from the final speed difference. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-232 placements still need review. Shared illustrations appear under each chapter that uses them.
+228 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -730,14 +826,10 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (507fd83)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>The engine · 7</summary>
+<details class="review-list"><summary>The engine · 3</summary>
 
 [Open The engine](engine.md)
 
-- Widget `torque-curve`
-- `img/turbocharger.svg` (expand)
-- `img/pedal-map.svg`
-- `img/governor-droop.svg`
 - Widget `camshaft`
 - `img/engine-gallery/cylinder-head-valves.jpg` (expand)
 - `img/engine-camshaft-arrangements.svg` (expand)
