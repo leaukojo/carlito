@@ -1,73 +1,105 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="660" height="360" viewBox="0 0 660 360" style="max-width:44rem">
-<title>Pushrod, single overhead camshaft and double overhead camshaft layouts</title>
-<desc>Schematic cross-sections comparing the path from the camshaft to the valves, with the valves closed. Ports and detailed housings are omitted.</desc>
-<style>
-.va { --ink: var(--fig-ink,#1c1c1f); --fill: var(--fig-fill,#f3f1ec); --metal: var(--fig-grid,#e3e0d8); --muted: var(--fig-muted,#60636a); --cam: var(--fig-blue,#1d5ca8); --valve: var(--fig-orange,#a4490e); }
-@media (prefers-color-scheme:dark) { .va { --ink:var(--fig-ink,#e9e7e2); --fill:var(--fig-fill,#22242a); --metal:var(--fig-grid,#30323a); --muted:var(--fig-muted,#afb1ba); --cam:var(--fig-blue,#8ab6ff); --valve:var(--fig-orange,#f0a060); } }
-</style>
-<defs>
-  <g id="va-cam">
-    <path d="M0 -24 C7 -24 18 -7 18 0 A18 18 0 1 1 -18 0 C-18 -7 -7 -24 0 -24Z" fill="var(--cam)" stroke="var(--ink)" stroke-width="1.3"/>
-    <circle r="5" fill="var(--fill)" stroke="var(--ink)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="945" viewBox="0 0 640 945" style="max-width:34rem">
+  <title>Pushrod, single overhead camshaft and double overhead camshaft layouts</title>
+  <desc>All valves are seated. In OHV a cam in the block works through a tappet, pushrod and rocker. In SOHC two rockers follow separate lobes along one shaft, seen end on. In DOHC two shafts act through tappets.</desc>
+  <g style="--ink: var(--fine-ink, #193337); --face: var(--fine-face, #f4f7f4);
+            --edge: var(--fine-edge, #c5d5d1); --seam: var(--fine-seam, 1.3);
+            stroke-linecap: var(--fine-cap, round); stroke-linejoin: var(--fine-join, round)"
+     font-family="system-ui,sans-serif" font-weight="550" font-size="31">
+    <rect width="640" height="945" rx="14" fill="var(--fine-paper, #fcfcf9)"/>
+    <path d="M18 315H622M18 630H622" stroke="var(--edge)" stroke-width="var(--fine-outline, 2.4)"/>
+    <defs>
+      <g id="va-cam">
+        <path d="M0-46C14-46 27-16 27 0A27 27 0 1 1-27 0C-27-16-14-46 0-46Z" fill="var(--edge)"/>
+        <circle r="11"/>
+        <circle r="6" fill="var(--edge)"/>
+        <path d="M0-18V-37" stroke="var(--fine-accent, #e34a23)" stroke-width="5"/>
+      </g>
+      <g id="va-tappet" fill="var(--edge)">
+        <rect x="-33" y="-14" width="66" height="14" rx="3"/>
+        <path d="M-28-5H28" stroke-width="var(--seam)"/>
+      </g>
+      <g id="va-valve">
+        <path d="M-5 0H5V84Q5 90 10 90L26 104H-26L-10 90Q-5 90-5 84Z" fill="#f6c9ac"/>
+        <rect x="-26" y="14" width="52" height="8" rx="2" fill="var(--edge)"/>
+        <path d="M-22 22L22 28-22 34 22 40-22 46 22 52-22 58 22 64-22 70"
+              fill="none" stroke-width="3"/>
+        <path d="M-33 70H33 M-26 104L-10 90 M26 104L10 90" stroke-width="4"/>
+      </g>
+      <g id="va-block">
+        <path d="M-120 104H-105V186H-120Z M120 104H105V186H120Z" fill="var(--edge)"/>
+        <rect x="-105" y="146" width="210" height="38" rx="3"/>
+        <path d="M-105 155H105 M-105 162H105" stroke-width="var(--seam)"/>
+      </g>
+      <g id="va-pair">
+        <use href="#va-block"/>
+        <path d="M-145 71H-76V90L-92 104H-145Z M-56 71H56V90L40 104H-40L-56 90Z
+                 M145 71H76V90L92 104H145Z" fill="var(--edge)"/>
+        <use href="#va-valve" x="-66"/>
+        <use href="#va-valve" x="66"/>
+      </g>
+      <g id="va-finger">
+        <path d="M-121-19L-66-7L-14-9" fill="none" stroke-width="14"/>
+        <circle cx="-121" cy="-19" r="10"/>
+        <circle cx="-14" cy="-9" r="8" fill="var(--edge)"/>
+      </g>
+    </defs>
+
+    <!-- Each origin is the centre of the bore at the top of the valve stems. -->
+    <g transform="translate(470 104)" fill="var(--face)" stroke="var(--ink)" stroke-width="var(--fine-outline, 2.4)">
+      <use href="#va-block"/>
+      <path d="M-133 71H-10V90L-26 104H-133Z M10 71H145V104H26L10 90Z" fill="var(--edge)"/>
+      <use href="#va-valve"/>
+      <!-- The pushrod passes through the head to a cam beside the bore. -->
+      <path d="M-223 104H-120V186H-143Q-177 222-213 186H-223Z" stroke-width="var(--seam)"/>
+      <path d="M-223 71H-191V104H-223Z M-163 71H-133V104H-163Z" fill="var(--edge)"/>
+      <use href="#va-cam" transform="translate(-177 148) rotate(180)"/>
+      <use href="#va-tappet" transform="translate(-177 107) scale(1 -1)"/>
+      <rect x="-183" y="0" width="12" height="107" rx="3" fill="var(--edge)"/>
+      <path d="M-177-7L-88-24L0-7" fill="none" stroke-width="14"/>
+      <circle cx="-88" cy="-24" r="11"/>
+      <path d="M-250-24H-213L-164-10 M-288 51H-183 M-297 115H-210 M-236 164H-226L-202 156"
+            fill="none" stroke-width="var(--seam)"/>
+    </g>
+    <g fill="var(--ink)">
+      <text x="20" y="48" font-size="38" font-weight="700">OHV</text>
+      <text x="20" y="90">Rocker arm</text>
+      <text x="20" y="165">Pushrod</text>
+      <text x="20" y="229">Tappet</text>
+      <text x="20" y="278">Cam in block</text>
+    </g>
+
+    <!-- The two followers are at different depths along one shaft. -->
+    <g transform="translate(470 419)" fill="var(--face)" stroke="var(--ink)" stroke-width="var(--fine-outline, 2.4)">
+      <use href="#va-pair"/>
+      <use href="#va-cam" y="-41"/>
+      <use href="#va-finger"/>
+      <use href="#va-finger" transform="scale(-1 1)"/>
+      <path d="M-279-28H-207L-27-41 M-245 20H-158L-128-12 M-337 88H-145 M-323 162H-105"
+            fill="none" stroke-width="var(--seam)"/>
+    </g>
+    <g fill="var(--ink)">
+      <text x="20" y="363" font-size="38" font-weight="700">SOHC</text>
+      <text x="20" y="401">One shaft</text>
+      <text x="20" y="449">Rocker arms</text>
+      <text x="20" y="517">Head</text>
+      <text x="20" y="591">Piston</text>
+    </g>
+
+    <g transform="translate(470 734)" fill="var(--face)" stroke="var(--ink)" stroke-width="var(--fine-outline, 2.4)">
+      <use href="#va-pair"/>
+      <use href="#va-cam" x="-66" y="-41"/>
+      <use href="#va-cam" x="66" y="-41"/>
+      <use href="#va-tappet" x="-66"/>
+      <use href="#va-tappet" x="66"/>
+      <path d="M-259-28H-199L-93-41 M-284 12H-154L-99-7 M-330 51H-88 M-265 122H-152L-88 104"
+            fill="none" stroke-width="var(--seam)"/>
+    </g>
+    <g fill="var(--ink)">
+      <text x="20" y="678" font-size="38" font-weight="700">DOHC</text>
+      <text x="20" y="716">Two shafts</text>
+      <text x="20" y="756">Tappets</text>
+      <text x="20" y="795">Spring</text>
+      <text x="20" y="866">Valve head</text>
+    </g>
   </g>
-  <g id="va-valve">
-    <path d="M-3 0H3V59L15 67H-15L-3 59Z" fill="var(--valve)" stroke="var(--ink)" stroke-width="1.1"/>
-    <path d="M-10 12L10 17 -10 22 10 27 -10 32 10 37 -10 42 10 47 -10 52" stroke="var(--muted)" stroke-width="2" fill="none" stroke-linejoin="round"/>
-    <rect x="-13" y="7" width="26" height="5" rx="1" fill="var(--metal)" stroke="var(--ink)"/>
-    <path d="M-14 53H-4M4 53H14" stroke="var(--ink)" stroke-width="3"/>
-  </g>
-</defs>
-<g class="va" font-family="system-ui,sans-serif" font-size="14" stroke-linecap="round" stroke-linejoin="round">
-  <rect width="660" height="360" rx="12" fill="var(--fill)"/>
-  <path d="M220 16V330M440 16V330" stroke="var(--metal)" stroke-width="2"/>
-  <g fill="var(--ink)" text-anchor="middle">
-    <g font-weight="650" font-size="17"><text x="110" y="27">OHV</text><text x="330" y="27">SOHC</text><text x="550" y="27">DOHC</text></g>
-    <text x="110" y="46">Pushrod</text><text x="330" y="46">One overhead cam</text><text x="550" y="46">Two overhead cams</text>
-  </g>
-  <!-- Simplified sections: ports omitted. Valve springs rest on the head; all valves are seated. -->
-  <g fill="var(--metal)" stroke="var(--muted)" stroke-width="1.2">
-    <path d="M20 183H130V189L120 197H20Z M140 183H197V197H150L140 189Z"/>
-    <path d="M80 197H92V301H80Z M171 197H183V301H171Z"/>
-    <path d="M25 218V288H73V218" fill="none" stroke-dasharray="3 3"/>
-    <path d="M245 183H295V189L285 197H245Z M305 183H355V189L345 197H315L305 189Z M365 183H415V197H375L365 189Z"/>
-    <path d="M268 197H280V301H268Z M380 197H392V301H380Z"/>
-    <path d="M465 183H515V189L505 197H465Z M525 183H575V189L565 197H535L525 189Z M585 183H635V197H595L585 189Z"/>
-    <path d="M488 197H500V301H488Z M600 197H612V301H600Z"/>
-  </g>
-  <g fill="var(--metal)" stroke="var(--ink)" stroke-width="1.4">
-    <rect x="92" y="270" width="79" height="20" rx="2"/>
-    <rect x="280" y="270" width="100" height="20" rx="2"/>
-    <rect x="500" y="270" width="100" height="20" rx="2"/>
-  </g>
-  <!-- OHV: the pushrod lifts the left end of the rocker, which lowers the valve. -->
-  <use href="#va-cam" transform="translate(49 265) rotate(180)"/>
-  <rect x="42" y="237" width="14" height="10" rx="2" fill="var(--metal)" stroke="var(--ink)"/>
-  <path d="M49 237V133" stroke="var(--ink)" stroke-width="6"/>
-  <path d="M49 133L94 125L135 126" stroke="var(--ink)" stroke-width="8" fill="none"/>
-  <circle cx="94" cy="125" r="5" fill="var(--metal)" stroke="var(--ink)"/>
-  <use href="#va-valve" transform="translate(135 130)"/>
-  <g fill="var(--ink)" font-size="13">
-    <text x="20" y="93">Rocker arm</text><text x="61" y="173">Pushrod</text>
-    <text x="12" y="314">Camshaft</text>
-  </g>
-  <g stroke="var(--muted)" fill="none" stroke-width="1.1"><path d="M65 97L86 121M60 169H52M45 297L49 289"/></g>
-  <!-- SOHC: two finger followers touch separate lobes along the same shaft, seen in projection. -->
-  <use href="#va-cam" transform="translate(330 93)"/>
-  <path d="M270 121L300 126.5L322 112.5 M390 121L360 126.5L338 112.5" stroke="var(--ink)" stroke-width="7" fill="none"/>
-  <g fill="var(--metal)" stroke="var(--ink)"><circle cx="270" cy="121" r="5"/><circle cx="390" cy="121" r="5"/></g>
-  <use href="#va-valve" transform="translate(300 130)"/>
-  <use href="#va-valve" transform="translate(360 130)"/>
-  <g fill="var(--ink)" font-size="13"><text x="330" y="321" text-anchor="middle">Two rocker arms</text></g>
-  <!-- DOHC: individual shafts act on tappets immediately above the valves. -->
-  <use href="#va-cam" transform="translate(520 107)"/>
-  <use href="#va-cam" transform="translate(580 107)"/>
-  <g fill="var(--metal)" stroke="var(--ink)"><rect x="505" y="125" width="30" height="5" rx="1"/><rect x="565" y="125" width="30" height="5" rx="1"/></g>
-  <use href="#va-valve" transform="translate(520 130)"/>
-  <use href="#va-valve" transform="translate(580 130)"/>
-  <g fill="var(--ink)" font-size="13"><text x="550" y="321" text-anchor="middle">Direct-acting tappets</text></g>
-  <g font-size="13" fill="var(--ink)">
-    <circle cx="265" cy="345" r="5" fill="var(--cam)"/><text x="276" y="349">Camshaft</text>
-    <circle cx="370" cy="345" r="5" fill="var(--valve)"/><text x="381" y="349">Valve</text>
-  </g>
-</g>
 </svg>

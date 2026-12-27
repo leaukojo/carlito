@@ -20,52 +20,85 @@
 
   function make(root) {
     var id = 'camshaft-' + ++count;
+    var fine = GuideKit.fineLine();
+    var stages = [[0, 'Closed'], [135, 'Opening'], [180, 'Full lift'], [225, 'Closing']];
+    var messages = [
+      ['Valve closed.', 'The spring holds the valve against its seat.'],
+      ['Valve open.', 'The lobe displaces the tappet and compresses the spring.']
+    ];
+    // The photo uses these same seven numbers on its two inclined valves.
+    function label(number, name, y, right) {
+      var x = right ? 611 : 29;
+      return `<circle cx="${x}" cy="${y}" r="21" fill="${fine.edge}"/>
+        <text x="${x}" y="${y + 10}" text-anchor="middle" font-weight="700">${number}</text>
+        <text x="${right ? 578 : 62}" y="${y + 10}" text-anchor="${right ? 'end' : 'start'}">${name}</text>`;
+    }
     root.innerHTML = `
+      <svg viewBox="0 0 640 552" role="img" aria-label="A cam lobe pushes a tappet and valve down against a spring. Numbers match the cylinder head photo."
+           stroke-linecap="${fine.cap}" stroke-linejoin="${fine.join}">
+        <rect width="640" height="552" rx="14" fill="${fine.paper}"/>
+        <!-- Keep cam, follower and spring together in the original mechanism coordinates. -->
+        <g transform="translate(320 115) scale(1.85) translate(-210 -68)"
+           stroke="${fine.ink}" stroke-width="${fine.outline / 1.85}" fill="${fine.face}">
+          <path d="M133 191H197V231L182 245H133Z M287 191H223V231L238 245H287Z"/>
+          <path d="M133 191H197V197H133Z M223 191H287V197H223Z" fill="${fine.edge}"/>
+          <path d="M182 245L197 231M238 245L223 231" stroke-width="3"/>
+          <path d="M172 190H248" stroke-width="2"/>
+          <rect x="201" y="177" width="18" height="46" rx="2" fill="${fine.edge}"/>
+          <g data-cam>
+            <path d="${outline}" fill="${fine.edge}"/>
+            <circle r="12"/>
+            <circle r="7" fill="${fine.edge}"/>
+            <path d="M0 -18V-40" stroke="${fine.accent}" stroke-width="4"/>
+          </g>
+          <g data-valve>
+            <rect x="169" y="96" width="82" height="12" rx="3" fill="${fine.edge}"/>
+            <path d="M173 104H247" stroke-width="${fine.seam / 1.85}"/>
+            <path d="M206 108H214V224Q214 231 223 231L238 245H182L197 231Q206 231 206 224Z"
+                  fill="#f6c9ac"/>
+            <path d="M192 241H228" stroke-width="${fine.seam / 1.85}"/>
+            <rect x="182" y="121" width="56" height="7" rx="2" fill="${fine.edge}"/>
+          </g>
+          <path data-spring fill="none" stroke-width="2.3"/>
+          <g fill="none" stroke-width="${fine.seam / 1.85}">
+            <path data-lobe-line/>
+            <path d="M275 68H222"/>
+            <path data-tappet-line/>
+            <path data-spring-line/>
+            <path data-stem-line/>
+            <path d="M294 211H219"/>
+            <path d="M162 259H166L189 238"/>
+            <path data-valve-line/>
+          </g>
+        </g>
+        <g font-family="system-ui,sans-serif" font-size="31" font-weight="550" fill="${fine.ink}">
+          ${label(5, 'Cam lobe', 62)}
+          <text x="453" y="125">Camshaft</text>
+          ${label(4, 'Tappet', 197)}
+          ${label(2, 'Stem', 287)}
+          ${label(3, 'Spring', 285, true)}
+          ${label(7, 'Guide', 380, true)}
+          ${label(6, 'Valve seat', 468)}
+          ${label(1, 'Valve head', 493, true)}
+          <text x="320" y="535" text-anchor="middle">Cylinder</text>
+        </g>
+      </svg>
+      <div class="cam-stages" role="group" aria-label="Camshaft positions">
+        ${stages.map(function (stage) {
+          return `<button type="button" data-stage="${stage[0]}">${stage[1]}</button>`;
+        }).join('')}
+      </div>
       <div class="w-controls">
         <label for="${id}">Camshaft angle</label>
         <input id="${id}" type="range" min="0" max="360" step="1" value="0">
         <output for="${id}" data-angle></output>
       </div>
-      <svg viewBox="-40 0 500 320" aria-hidden="true" focusable="false" style="max-width:34rem;margin:0.65rem auto 0">
-        <rect x="-40" width="500" height="320" rx="8" fill="var(--fig-fill)"/>
-        <g stroke="var(--fig-ink)" stroke-width="1.5" stroke-linejoin="round">
-          <!-- Head and valve seat: the valve opens down into the cylinder. -->
-          <path d="M97 191H197V231L182 245H97Z M323 191H223V231L238 245H323Z"
-            fill="var(--fig-grid)"/>
-          <rect x="201" y="177" width="18" height="53" rx="2" fill="var(--fig-grid)"/>
-          <path d="M182 245L197 231M238 245L223 231" fill="none" stroke="var(--fig-muted)" stroke-width="4"/>
-          <path d="M172 190H248" fill="none" stroke-width="3"/>
-          <g data-cam transform="translate(210 68)">
-            <path d="${outline}" fill="var(--fig-blue)" stroke="var(--fig-ink)"/>
-            <circle r="10" fill="var(--fig-grid)"/>
-            <path d="M0 -13V-38" stroke="var(--fig-fill)" stroke-width="2.5" stroke-linecap="round"/>
-          </g>
-          <g data-valve>
-            <rect x="169" y="96" width="82" height="12" rx="3" fill="var(--fig-grid)"/>
-            <path d="M206 108H214V231L237 245H183L206 231Z" fill="var(--fig-orange)"/>
-            <rect x="184" y="121" width="52" height="7" rx="2" fill="var(--fig-grid)"/>
-          </g>
-          <path data-spring fill="none" stroke="var(--fig-muted)" stroke-width="3" stroke-linejoin="round"/>
-        </g>
-        <g fill="none" stroke="var(--fig-muted)" stroke-width="1.2">
-          <path d="M82 44H130L182 68" data-lobe-line/>
-          <path d="M328 68H220"/>
-          <path d="M82 122H143L169 102" data-tappet-line/>
-          <path d="M328 155H265L235 155" data-spring-line/>
-          <path d="M91 281H137L184 243"/>
-          <path d="M328 278H265L232 242" data-valve-line/>
-        </g>
-        <g font-family="system-ui,sans-serif" font-size="16" font-weight="550" fill="var(--fig-ink)">
-          <text x="74" y="49" text-anchor="end">Cam lobe</text>
-          <text x="336" y="73">Camshaft</text>
-          <text x="74" y="127" text-anchor="end">Tappet</text>
-          <text x="336" y="160">Spring</text>
-          <text x="-20" y="286" text-anchor="start" style="text-anchor:start">Valve seat</text>
-          <text x="336" y="283">Valve</text>
-          <text x="210" y="307" text-anchor="middle" fill="var(--fig-muted)">Cylinder</text>
-        </g>
-      </svg>
-      <div class="w-readout" role="status"><strong data-state></strong> <span data-explanation></span></div>
+      <div class="w-readout" role="status">
+        <div><strong data-state></strong> <span data-explanation></span></div>
+        ${messages.map(function (msg) {
+          return `<div aria-hidden="true"><strong>${msg[0]}</strong> ${msg[1]}</div>`;
+        }).join('')}
+      </div>
     `;
     var slider = root.querySelector('input');
     function find(s) { return root.querySelector(s); }
@@ -91,18 +124,29 @@
         var x = p[0] * cos - p[1] * sin;
         return x < best[0] ? [x, p[0] * sin + p[1] * cos] : best;
       }, [Infinity, 0]);
-      find('[data-lobe-line]').setAttribute('d', 'M82 44H130L' + (210 + edge[0]) + ' ' + (68 + edge[1]));
-      find('[data-tappet-line]').setAttribute('d', 'M82 122H143L169 ' + (102 + lift));
-      find('[data-spring-line]').setAttribute('d', 'M328 155H265L235 ' + (top + (190 - top) * 5 / 12));
-      find('[data-valve-line]').setAttribute('d', 'M328 278H265L232 ' + (242 + lift));
+      find('[data-lobe-line]').setAttribute('d', 'M155 39H161L' + (210 + edge[0]) + ' ' + (68 + edge[1]));
+      find('[data-tappet-line]').setAttribute('d', 'M133 112H150L169 ' + (102 + lift));
+      find('[data-spring-line]').setAttribute('d', 'M287 160H260L235 ' + (top + (190 - top) * 5 / 12));
+      // Keep the stem leader in the exposed gap above the spring retainer.
+      find('[data-stem-line]').setAttribute('d', 'M125 161H152L176 ' + (114 + lift) + 'H206');
+      find('[data-valve-line]').setAttribute('d', 'M250 272H245L226 ' + (242 + lift));
       find('[data-angle]').textContent = angle + '°';
       var closed = lift < 0.05;
-      find('[data-state]').textContent = closed ? 'Valve closed.' : 'Valve open.';
-      find('[data-explanation]').textContent = closed
-        ? 'The spring holds the valve against its seat.'
-        : 'The lobe displaces the tappet and compresses the spring.';
+      var message = messages[closed ? 0 : 1];
+      find('[data-state]').textContent = message[0];
+      find('[data-explanation]').textContent = message[1];
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-pressed', Number(button.dataset.stage) === angle % 360);
+      });
       slider.setAttribute('aria-valuetext', angle + ' degrees, valve ' + (closed ? 'closed' : 'open'));
     }
+    var buttons = root.querySelectorAll('[data-stage]');
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        slider.value = button.dataset.stage;
+        update();
+      });
+    });
     slider.addEventListener('input', update);
     update();
   }

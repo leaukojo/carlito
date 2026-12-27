@@ -587,7 +587,7 @@ open at different moments, even though the whole shaft turns together.
 <!-- Valve labels https://pt.wikipedia.org/wiki/V%C3%A1lvula_(motor)#Constitui%C3%A7%C3%A3o_e_funcionamento -->
 <figure>
 <a class="image-link" href="img/engine-gallery/cylinder-head-valves.jpg" target="_blank" rel="noopener" aria-label="Open the cylinder head photo"><img src="img/engine-gallery/cylinder-head-valves.jpg" width="596" height="447" loading="lazy" alt="Two angled valves in a cutaway cylinder head, with numbered arrows pointing to the valves, springs and cams."></a>
-<figcaption>Cylinder head cutaway: valve head (1), stem (2), spring (3), tappet (4), cam (5), valve seat (6) and valve guide (7). The guide keeps the valve stem aligned as it slides. Photo by Stahlkocher, annotated by AntoniusJ, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Cabe%C3%A7a_de_motor_vista_em_corte_V%C3%A1lvulas.JPG">Wikimedia Commons</a>.</figcaption>
+<figcaption>Cylinder head cutaway: <span>valve head <b>(1)</b></span>, <span>stem <b>(2)</b></span>, <span>spring <b>(3)</b></span>, <span>tappet <b>(4)</b></span>, <a href="#the-camshaft">cam <b>(5)</b></a>, <span>valve seat <b>(6)</b></span> and <span>valve guide <b>(7)</b></span>. The guide keeps the valve stem aligned as it slides. Photo by Stahlkocher, annotated by AntoniusJ, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Cabe%C3%A7a_de_motor_vista_em_corte_V%C3%A1lvulas.JPG">Wikimedia Commons</a>.</figcaption>
 </figure>
 
 </details>

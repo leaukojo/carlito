@@ -530,6 +530,29 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .widget[data-widget="rev-match"] svg { margin: 0.75rem auto; max-width: 36rem; cursor: pointer; }
 .widget[data-widget="rev-match"] input { margin: 0; height: 2rem; }
 .widget[data-widget="diaphragm-spring"] .w-readout { box-sizing: content-box; min-block-size: 2lh; }
+.widget[data-widget="camshaft"] { container-type: inline-size; padding: .65rem; line-height: 1.4; }
+[data-widget="camshaft"] svg { max-width: 32rem; margin: auto; }
+.cam-stages { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: .6rem; }
+.cam-stages button {
+  font: inherit; color: var(--ink); background: var(--bg); min-height: 44px;
+  border: 1px solid var(--rule); padding: .15em; cursor: pointer;
+}
+.cam-stages button[aria-pressed="true"] {
+  background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 -4px var(--accent);
+}
+[data-widget="camshaft"] :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; z-index: 1; }
+[data-widget="camshaft"] .w-controls { margin-top: .4rem; }
+[data-widget="camshaft"] .w-controls input { min-width: 0; height: 44px; margin: 0; }
+[data-widget="camshaft"] .w-readout { display: grid; margin-top: .2rem; }
+[data-widget="camshaft"] .w-readout > div { grid-area: 1 / 1; }
+[data-widget="camshaft"] .w-readout [aria-hidden] { visibility: hidden; }
+@container (max-width: 29rem) {
+  [data-widget="camshaft"] .w-controls { grid-template-columns: 1fr auto; row-gap: 0; }
+  [data-widget="camshaft"] .w-controls input { grid-column: 1 / -1; grid-row: 2; }
+}
+@container (max-width: 23rem) {
+  .cam-stages { grid-template-columns: 1fr 1fr; }
+}
 /* Keep both series on fixed paper and the controls in the page theme. */
 .widget[data-widget="torque-curve"] { container-type: inline-size; padding: .65rem; line-height: 1.4; }
 .widget[data-widget="torque-curve"] > .w-foot { top: .65rem; right: .65rem; }
@@ -975,3 +998,13 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 @container (max-width: 14rem) {
   .vvt-result strong { min-height: 2lh; }
 }
+
+/* Keep the original numbered photograph intact and line up its key alongside it. */
+#cylinder-head-cutaway figure { display: grid; grid-template-columns: minmax(0, 3fr) minmax(15rem, 2fr); gap: 1rem; align-items: center; }
+#cylinder-head-cutaway figure img { max-height: none; width: 100%; height: auto; }
+#cylinder-head-cutaway figcaption { margin: 0; }
+#cylinder-head-cutaway figcaption b { font-weight: 700; color: var(--ink); }
+@media (max-width: 60rem) {
+  #cylinder-head-cutaway figure { grid-template-columns: 1fr; gap: .5rem; }
+}
+#cylinder-head-cutaway figcaption :is(span, a:first-of-type) { white-space: nowrap; }
