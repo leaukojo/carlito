@@ -1,55 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 184" width="480" height="184" style="max-width: 34rem">
-<title>How the idle screw sets the throttle opening</title>
-<style>
-.idle-screw-figure {
-  --idle-bg: var(--fig-fill, #f3f1ec);
-  --idle-metal: var(--fig-grid, #e3e0d8);
-  --idle-ink: var(--fig-ink, #1c1c1f);
-  --idle-leader: var(--fig-muted, #6b6b75);
-  --idle-air: var(--fig-blue, #1d5ca8);
-}
-@media (prefers-color-scheme: dark) {
-  .idle-screw-figure {
-    --idle-bg: var(--fig-fill, #22242a);
-    --idle-metal: var(--fig-grid, #30323a);
-    --idle-ink: var(--fig-ink, #e9e7e2);
-    --idle-leader: var(--fig-muted, #a6a6b0);
-    --idle-air: var(--fig-blue, #8ab6ff);
-  }
-}
-</style>
-<g class="idle-screw-figure" stroke-linecap="round" stroke-linejoin="round">
-  <rect width="480" height="184" rx="16" fill="var(--idle-bg)"/>
-  <path d="M45 76h390 M45 149h390" fill="none" stroke="var(--idle-ink)" stroke-width="2.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 480 224" width="480" height="224" style="max-width: 34rem">
+  <title>How the idle screw sets the throttle opening</title>
+  <desc>The screw tip stops the arm. The flap on the same shaft stays tilted, leaving a narrow gap for air to reach the engine.</desc>
+  <style>
+    .idle-screw-figure {
+      --idle-ink: var(--fine-ink, #193337);
+      --idle-edge: var(--fine-edge, #c5d5d1);
+      --idle-face: var(--fine-face, #f4f7f4);
+      --idle-air: #205b99;
+      /* Scale the 640-unit pen widths to this 480-unit drawing. */
+      --idle-outline: calc(.75 * var(--fine-outline, 2.4));
+      --idle-seam: calc(.75 * var(--fine-seam, 1.3));
+      stroke-linecap: var(--fine-cap, round);
+      stroke-linejoin: var(--fine-join, round);
+    }
+  </style>
+  <g class="idle-screw-figure">
+    <rect y="-20" width="480" height="224" rx="12" fill="var(--fine-paper, #fcfcf9)"/>
 
-  <!-- The external arm turns the same shaft as the flap inside the passage. -->
-  <path d="M209 43l11 33" stroke="var(--idle-ink)" stroke-width="5"/>
-  <path d="M220 76l11 37" stroke="var(--idle-leader)" stroke-width="2" stroke-dasharray="3 4"/>
-  <path d="M222 87l18 52" stroke="var(--idle-ink)" stroke-width="5"/>
-  <circle cx="231" cy="113" r="4" fill="var(--idle-metal)" stroke="var(--idle-ink)" stroke-width="2"/>
+    <g fill="var(--idle-edge)" stroke="var(--idle-ink)" stroke-width="var(--idle-outline)">
+      <path d="M45 76h390v-7H45Z M45 149h390v7H45Z"/>
 
-  <!-- The screw tip blocks the arm before the flap can close completely. -->
-  <g fill="var(--idle-metal)" stroke="var(--idle-ink)" stroke-width="2">
-    <rect x="296" y="34" width="14" height="42" rx="2"/>
-    <path d="M209 43l10-5h100v10H219Z"/>
-    <rect x="318" y="33" width="10" height="20" rx="2"/>
+      <!-- The external arm and the flap share the pivot at (231, 113). -->
+      <path d="M220 76l11 37" stroke-dasharray="3 4"/>
+      <path d="M222 87l18 52" stroke-width="5"/>
+      <circle cx="231" cy="113" r="5" fill="var(--idle-face)"/>
+
+      <!-- The screw and the arm meet at (209, 43). -->
+      <rect x="296" y="34" width="14" height="35" rx="2"/>
+      <path d="M209 43l10-5h100v10H219Z" fill="var(--idle-face)"/>
+      <rect x="318" y="33" width="10" height="20" rx="2"/>
+      <path d="M240 38l-6 10 M251 38l-6 10 M262 38l-6 10 M273 38l-6 10 M284 38l-6 10 M323 43h5"
+            fill="none" stroke-width="var(--idle-seam)"/>
+      <path d="M209 43l11 33" stroke-width="5"/>
+      <circle cx="209" cy="43" r="4" fill="var(--fine-accent, #e34a23)"/>
+    </g>
+
+    <!-- Keep the airflow between the passage wall and the tip of the flap. -->
+    <path d="M52 113h91c39 0 49-32 74-32h10c25 0 35 29 75 29h112"
+          fill="none" stroke="var(--idle-air)" stroke-width="3"/>
+    <path d="M410 102l17 8-17 8Z" fill="var(--idle-air)"/>
+
+    <path d="M174 43h12l26 13 M323 17v16 M242 137l27 43h12"
+          fill="none" stroke="var(--idle-ink)" stroke-width="var(--idle-seam)"/>
+    <g fill="var(--idle-ink)" font-family="system-ui, sans-serif" font-size="24" font-weight="600">
+      <text x="167" y="50" text-anchor="end">Throttle arm</text>
+      <text x="323" y="11" text-anchor="middle">Idle screw</text>
+      <text x="287" y="188">Throttle flap</text>
+      <text x="45" y="140" fill="var(--idle-air)">Air at idle</text>
+      <text x="435" y="140" text-anchor="end">To engine</text>
+    </g>
   </g>
-  <path d="M240 38l-6 10 M251 38l-6 10 M262 38l-6 10 M273 38l-6 10 M284 38l-6 10"
-        fill="none" stroke="var(--idle-leader)" stroke-width="1.5"/>
-
-  <!-- Air passes through the small gap above the flap. -->
-  <path d="M52 113h91c39 0 49-30 74-30s38 27 78 27h132m-8-6 8 6-8 6"
-        fill="none" stroke="var(--idle-air)" stroke-width="3"/>
-
-  <g fill="none" stroke="var(--idle-leader)" stroke-width="1.4">
-    <path d="M167 45h23l22 11 M323 26v4 M242 137l15 23h11"/>
-  </g>
-  <g fill="var(--idle-ink)" font-family="system-ui, sans-serif" font-size="18" font-weight="600">
-    <text x="161" y="50" text-anchor="end">Throttle arm</text>
-    <text x="323" y="22" text-anchor="middle">Idle screw</text>
-    <text x="274" y="165">Throttle flap</text>
-    <text x="45" y="65" fill="var(--idle-air)">Air at idle</text>
-    <text x="435" y="65" text-anchor="end">To engine</text>
-  </g>
-</g>
 </svg>
