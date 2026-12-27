@@ -6,7 +6,7 @@
 
 ## Fine Line migration
 
-**Next up — [independent visual-direction checkpoint](#independent-visual-direction-checkpoint) before further migration.** Resume with the [carburettor](engine.md#how-did-older-engines-control-fuel) (`img/carburettor.svg`) once this checkpoint is resolved. The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — [carburettor](engine.md#how-did-older-engines-control-fuel)** (`img/carburettor.svg`). Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 **Redesign, not conversion:** preserve the teaching objective, mechanical meaning and required interactive behaviour, not the original composition or geometry. Use Fine Line as the primary design language; freely rethink layout, viewpoint, shapes, labels and visual hierarchy when a clearer, more polished and consistent result is possible. Prefer a coherent new illustration to a close tracing of the old one.
 
@@ -23,9 +23,15 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 
 ### Independent visual-direction checkpoint
 
-Before migrating any more illustrations, ask a fresh agent who did not implement the changes to review the current [before/after gallery](illustration-gallery.md) and the actual rendered guide as a whole. Camille's goal is a more polished, unified reading experience, not merely individually compliant drawings. Compare completed figures across different pages, widgets, static SVGs and photographs, at desktop and phone widths in both themes. Evaluate visual hierarchy, consistency of linework, typography, labels, palettes, spacing and controls, readability, mechanics and whether the redesign genuinely improves the original. Identify examples that work, examples that are weaker or inconsistent, and any systemic issue likely to multiply across the remaining migration. In particular, flag overly literal conversions and recommend creative redesigns that preserve the teaching objective while better expressing Fine Line. Recommend concrete adjustments or keeping the current direction where justified, with visual evidence. Record a concise judgement and recommendations here before resuming. Do not redesign the remaining figures during this review, rewrite approved prose, or silently change the agreed style; bring any material direction change to Camille for approval.
+**Independent review complete. Keep Fine Line and Quick access.** No change of direction needs approval. I compared all 20 [gallery entries](illustration-gallery.md) with the reference and sampled the rendered Engine, Weight transfer and Forces chapters at `dcd595b` in Chromium 156.0.8078.79 with reduced motion, light and dark, at 1440 × 900, 390 × 844 and 320 × 844.
 
-**Status:** Not started. Carburettor and subsequent migrations are paused until the independent checkpoint is complete and any necessary direction decisions are resolved.
+- **Keep the visual hierarchy of the [timing drive](illustration-gallery.md#the-timing-drive).** Shared labels now connect the two views. The 48 and 24 teeth explain the ratio, and the phase buttons, angle slider and valve state fit with the drawing on a phone. Thin leaders, darker outlines and pale faces also tie the piston to the [four-stroke cycle](illustration-gallery.md#four-stroke-cycle). The fixed paper stands out in dark mode, but keeps these details legible. Keep controls in the page theme.
+- **Revisit the [idle screw](illustration-gallery.md#idle-screw) first.** The contact dot helps, yet both versions spend most of their width on straight pipe. At 320 px the blue path nearly touches the wall and flap. Shorten the pipe and enlarge the pivot area. Separate the external arm from the passage in an aligned detail so the reader can see how the stop leaves a gap. Keep the shared shaft and show air passing above the tip.
+- **Test what the picture explains without its labels.** The [governor](illustration-gallery.md#mechanical-governor) retains the old pair of tiny linkages. Bold outcomes dominate the moving parts. Keep the paired states, align the fixed pivots and enlarge the linkage so the change in weight spread and sleeve height leads the eye to the fuel result. Reserve the strongest type for that result.
+- **Check the whole experiment on a phone.** [Weight transfer](illustration-gallery.md#acceleration) trades height for usable tracks and a readable equation. In [Forces](illustration-gallery.md#steering-right) the stable 2,153 px panel at 390 px still separates the drawing from the force list. At 60 km/h, steering from straight to 20% right changes the Top key from 500 N to 5 kN. Repeat the active scale beside the result and flag changes there so readers can compare arrows while adjusting the slider. Keep both views and their independent scales.
+- **Use photos to connect views.** The [coach](illustration-gallery.md#coach-tilt-table) gains a pivot line the photo alone cannot show. The [engine gallery](engine.md#gallery) gains useful caption links while retaining the photos and credits. Keep the uncluttered images. At the planned photo review, check whether a reader can find the Porsche throttle flap on a phone before adding any callout.
+
+For the next comparison, identify the relationship a reader should spot first, then try a different crop or viewpoint if that relationship is still small. Check it at phone size alongside its neighbouring figure. Bring any material style change to Camille for approval.
 
 ### Next illustration (after the checkpoint)
 
@@ -50,7 +56,7 @@ Each row describes a group of related illustrations. Start with the first unfini
 
 | Area | Remaining work |
 | --- | --- |
-| Visual-direction checkpoint | Independent review of completed before/after results before resuming. |
+| Visual-direction checkpoint | [Complete](#independent-visual-direction-checkpoint). Keep Fine Line and Quick access. |
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
 | Engine and driveline | Timing drive through [Mechanical governor](illustration-gallery.md#mechanical-governor) complete. [Carburettor](engine.md#how-did-older-engines-control-fuel) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
