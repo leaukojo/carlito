@@ -291,17 +291,12 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .page figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.4rem; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .page .image-link { cursor: zoom-in; }
 .page figure .image-link { display: block; width: fit-content; max-width: 100%; border-radius: 0.55rem; }
-.page .gearbox-pairs .image-link { margin-inline: auto; }
-.page .gearbox-pairs img { max-height: 21rem; }
+.page .gearbox-pairs .image-link { width: 100%; max-width: 31rem; margin-inline: auto; }
 .page .dog-views figure { flex-basis: 17rem; }
 .page figure.double-clutch { margin: 0.75rem 0; }
 .double-clutch-steps { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .double-clutch-steps :is(svg, img) { flex: 1 1 20rem; min-width: 0; max-width: 27rem; }
 .page .dog-views .image-link { width: 100%; }
-.dog-views text { font: 600 46px system-ui, sans-serif; text-anchor: middle; fill: var(--fig-ink); stroke: none; }
-.dog-views :is(path, use) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.dog-views svg { stroke: #172434; stroke-width: 12; }
-.dog-views use { stroke: white; stroke-width: 5; }
 .syn { scroll-margin-top: calc(var(--top-h) + .75rem); }
 .syn-stills { display: flex; }
 .syn-stills svg { width: 50%; }
@@ -1136,3 +1131,30 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .coupling-machine .fan-energy-labels:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; }
 .coupling-machine[data-coupling-stage="lockup"] .w-readout { display: flex; flex-direction: column; }
 .coupling-machine[data-coupling-stage="lockup"] .coupling-result { order: 1; margin: .55rem 0 0; }
+
+/* Constant mesh. Keep the gear numbers upright when the shafts turn down the page. */
+.widget[data-widget="manual-gearbox"] { container-type: inline-size; padding: .65rem; }
+[data-widget="manual-gearbox"] svg {
+  --fig-ink: var(--fine-ink); --fig-grid: var(--fine-edge); --fig-fill: var(--fine-face);
+  --fig-muted: #476360; --fig-green: #286555; --fig-orange: #a53818; --fig-blue: #b7dcec;
+  background: var(--fine-paper); border-radius: .45rem;
+  stroke-linecap: var(--fine-cap); stroke-linejoin: var(--fine-join);
+}
+[data-mode="reverse"] svg { --fig-blue: #256287; }
+.mg-paused .reverse-rotor { animation-play-state: paused; }
+.mg-readout { display: flex; justify-content: space-between; gap: .5em; font-variant-numeric: tabular-nums; }
+.mg-readout b { display: block; white-space: nowrap; }
+.mg-readout span:last-child { text-align: right; }
+.mg-play { grid-column: 1/-1; justify-content: center; }
+.mg-play button { min-height: 44px; }
+.widget[data-widget="manual-gearbox"] [data-diagram] { display: block; max-width: 36rem; margin: .5rem auto; }
+.widget[data-widget="manual-gearbox"] .w-controls { grid-template-columns: 1fr auto; }
+[data-widget="manual-gearbox"] .w-controls input { grid-column: 1/-1; grid-row: 2; width: 100%; min-width: 0; margin: 0; height: 44px; }
+.mg-selected { display: block; text-align: center; font-weight: 650; margin: .4em 0; }
+.widget .gear-selector button[aria-pressed="true"] { text-decoration: underline 3px; text-underline-offset: .2em; }
+@container (max-width: 30rem) {
+  .widget .gear-selector { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .gear-selector button:first-child { grid-row: span 2; }
+}
+[data-collar] { --mg-collar: #b7dcec; }
+[data-collar].mg-engaged { --mg-collar: #59adcf; }

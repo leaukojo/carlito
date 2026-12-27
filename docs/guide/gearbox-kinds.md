@@ -13,7 +13,7 @@
 A gearbox typically has two [shafts](mechanical-basics.md#rotational-speed) and many pairs of gears that stay meshed **all the time**.
 
 <figure class="gearbox-pairs">
-<img src="img/gearbox-pairs.png" width="1500" height="1020" alt="Two pairs of helical gears mesh across parallel shafts. On the left, a small gear drives a much larger one. On the right, the gears are closer in size.">
+<img src="img/gearbox-pairs.svg" alt="Two pairs of helical gears mesh across parallel shafts. On the left, a small gear drives a much larger one. On the right, the gears are closer in size.">
 </figure>
 
 <details><summary>Why are the gear teeth slanted?</summary>
@@ -43,30 +43,14 @@ the selected gear. The other gear keeps spinning at its own speed.
 
 <div class="figure-row dog-views">
 <figure>
-<a class="image-link" href="img/dog-clutch-free.png" target="_blank" rel="noopener">
-<svg class="figure-svg" viewBox="0 -80 1000 750" role="img" aria-label="The blue collar sits to the left on a splined hub. Its dogs face the pockets in the side of the helical gear across a gap.">
-  <image href="img/dog-clutch-free.png" width="1000" height="610"/>
-  <path id="dog-free-lines" d="M162 0V70L264 203 M439 0V75L462 240 M844 0V60L782 134 M532 588V540L663 398"/>
-  <use href="#dog-free-lines"/>
-  <text x="162" y="-24">Collar</text>
-  <text x="439" y="-24">Dogs</text>
-  <text x="844" y="-24">Gear</text>
-  <text x="532" y="640">Pocket</text>
-</svg>
+<a class="image-link" href="img/dog-clutch-free.svg" target="_blank" rel="noopener">
+<img src="img/dog-clutch-free.svg" alt="The blue collar sits to the left on a splined hub. Its dogs face the pockets in the side of the helical gear across a gap.">
 </a>
 <figcaption><strong>Disengaged.</strong> The gear spins freely on its bearing.</figcaption>
 </figure>
 <figure>
-<a class="image-link" href="img/dog-clutch-locked.png" target="_blank" rel="noopener">
-<svg class="figure-svg" viewBox="0 -80 1000 750" role="img" aria-label="The blue collar has slid right along the splined hub. Its dogs now fit into the gear's pockets, locking the gear to the output shaft.">
-  <image href="img/dog-clutch-locked.png" width="1000" height="610"/>
-  <path id="dog-locked-lines" d="M222 0V96L332 250 M746 0V62L664 214 M179 588V503L135 366 M623 588V540L557 412"/>
-  <use href="#dog-locked-lines"/>
-  <text x="222" y="-24">Splined hub</text>
-  <text x="746" y="-24">Dogs engaged</text>
-  <text x="179" y="640">Output shaft</text>
-  <text x="623" y="640">Collar</text>
-</svg>
+<a class="image-link" href="img/dog-clutch-locked.svg" target="_blank" rel="noopener">
+<img src="img/dog-clutch-locked.svg" alt="The blue collar has slid right along the splined hub. Its dogs now fit into the gear's pockets, locking the gear to the output shaft.">
 </a>
 <figcaption><strong>Engaged.</strong> The gear and shaft spin together.</figcaption>
 </figure>

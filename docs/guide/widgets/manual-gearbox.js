@@ -17,7 +17,7 @@
     { x: 447, input: 26, output: 22 },
     { x: 561, input: 28, output: 20 }
   ];
-  var GEARS = ['First', 'Neutral', 'Second'];
+  var GEARS = ['Neutral', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth'];
   var widgetCount = 0;
 
   // Work along the shafts, then rotate the whole assembly. In this projection
@@ -96,7 +96,7 @@
         <ellipse cx="${end}" rx="${rx}" ry="${ry}"/>
         <path d="M${start} ${-ry + 2}H${end}" stroke="white" stroke-opacity=".45" stroke-width="1.6"/>
         ${stripes ? `<path data-stripes="${stripes}" data-start="${start}" data-end="${end}"
-          data-radius="${radius}" stroke="${color === 'var(--fig-blue)' ? 'var(--bg)' : 'var(--fig-ink)'}"
+          data-radius="${radius}" stroke="var(--fine-ink)"
           stroke-width="2" fill="none"/>` : ''}
       </g>`;
   }
@@ -109,7 +109,7 @@
   }
 
   function collar(id) {
-    var blue = 'var(--fig-blue)';
+    var blue = 'var(--mg-collar)';
     return `<g data-collar>
       <clipPath id="${id}-sleeve"><path d="M-34 -25H33V-12H21A6.93 12 0 0 0 21 12H33V25H-34Z"/></clipPath>
       <g clip-path="url(#${id}-sleeve)">
@@ -119,14 +119,6 @@
       ${cylinder(6, 14, 17, blue, 'output')}
       ${cylinder(14, 21, 12, blue, 'output')}
       </g>
-    </g>`;
-  }
-
-  function speedLabel(x, y, rpm, name, shaft) {
-    return `<g data-speed="${name}" transform="translate(${x} ${y})" color="var(--fig-ink)">
-      ${shaft ? `<text y="-14" fill="var(--fig-ink)">${shaft}</text>` : ''}
-      <rect x="-30" y="-9" width="60" height="18" rx="4" fill="currentColor" fill-opacity=".08"/>
-      <text data-rpm y="4.5" fill="currentColor" font-weight="600">${rpm} RPM</text>
     </g>`;
   }
 
@@ -198,21 +190,42 @@
       var phase = ((input + idler) * first - 180) / idler;
       outputPhase = ((idler + output) * second - idler * phase - 180) / output;
       extra = wheel(x + dx, y - dy, idler, phase, false, 'green') +
-        '<text x="55" y="16" fill="var(--fig-green)">Idler</text>';
+        '<text x="55" y="15" fill="var(--fig-green)">Idler</text>';
     }
     return `<div><strong>${title}</strong>
-      <svg viewBox="0 0 165 146" role="img" aria-label="${description}" text-anchor="middle" font-size="10" fill="var(--fig-ink)">
+      <svg viewBox="0 0 165 146" role="img" aria-label="${description}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--fig-ink)">
         ${wheel(x, y, input, 0, true, 'blue')}
         ${extra}
         ${wheel(x + GAP, y, output, outputPhase, reverse, 'orange')}
         <text x="${x}" y="140">Input</text>
         <text x="${x + GAP}" y="140">Output</text>
-      </svg></div>`;
+      </svg>
+      <span>${reverse ? 'Two meshes · same direction' : 'One mesh · opposite directions'}</span></div>`;
   }
 
   function make(root) {
+    var playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function playback(update) {
+      var bar = document.createElement('div');
+      bar.className = 'coupling-controls mg-play';
+      var button = document.createElement('button');
+      button.type = 'button';
+      bar.appendChild(button);
+      root.appendChild(bar);
+      function sync() {
+        root.classList.toggle('mg-paused', !playing);
+        button.textContent = playing ? 'Pause gears' : 'Play gears';
+        if (update) update();
+      }
+      button.addEventListener('click', function () {
+        playing = !playing;
+        sync();
+      });
+      sync();
+    }
     if (root.dataset.mode === 'reverse') {
       root.innerHTML = reverseView(false) + reverseView(true);
+      playback();
       return;
     }
     var id = 'manual-gearbox-' + ++widgetCount;
@@ -231,32 +244,52 @@
         <output for="${id}-collar"></output>
       </div>`;
     root.innerHTML = `
-      <svg data-diagram viewBox="${six ? '-10 0 676 237' : '0 -14 401 300'}" aria-hidden="true" focusable="false">
-        <g transform="${six ? 'translate(53 34) rotate(9)' : 'translate(47 36) rotate(20)'}">
-          ${shaftAssembly(id, pairs, false, six ? 609 : 326)}
-          <g transform="translate(${DX} ${DY})">
-            ${shaftAssembly(id, pairs, true, end)}
+      <div class="mg-readout"><span>Input <b>${INPUT_RPM} rpm</b></span>
+        <span>Output <b data-result></b></span></div>
+      <svg data-diagram viewBox="${six ? '-10 -16 676 326' : '0 -13 401 309'}" aria-hidden="true" focusable="false">
+        <g data-assembly>
+          <g transform="${six ? 'translate(53 34) rotate(9)' : 'translate(47 36) rotate(20)'}">
+            ${shaftAssembly(id, pairs, false, six ? 609 : 326)}
+            <g transform="translate(${DX} ${DY})">
+              ${shaftAssembly(id, pairs, true, end)}
+              ${pairs.map(function (pair, i) {
+                // Project a vertical leader from the gear centre onto a common baseline.
+                var offset = six ? 151 - pair.x * Math.tan(Math.PI / 20) : 89;
+                var x = pair.x + offset * Math.tan((six ? 9 : 20) * Math.PI / 180);
+                return `<g transform="translate(${x} ${offset})">
+                  <text data-number text-anchor="middle" dominant-baseline="central"
+                    font-size="${six ? 33 : 20}" font-weight="650" fill="var(--fine-ink)">
+                    ${six ? i + 1 : gearRPM(pair) + ' rpm'}
+                  </text></g>`;
+              }).join('')}
+            </g>
+            <path data-drive fill="none" stroke="var(--fine-accent)" stroke-width="3.5"/>
           </g>
-          <path data-drive fill="none" stroke="var(--fig-orange)" stroke-width="2.6" stroke-linejoin="round"/>
         </g>
-        ${six ? '' : `
-        <g font-size="13" text-anchor="middle">
-          ${speedLabel(47, 13, INPUT_RPM, 'input', 'Input shaft')}
-          ${speedLabel(163, 26, INPUT_RPM, 'fixed0')}
-          ${speedLabel(309, 73, INPUT_RPM, 'fixed1')}
-          ${speedLabel(83, 211, gearRPM(GEAR_PAIRS[0]), 'loose0')}
-          ${speedLabel(229, 257, gearRPM(GEAR_PAIRS[1]), 'loose1')}
-          ${speedLabel(355, 273, 0, 'output', 'Output shaft')}
-        </g>`}
       </svg>
-      ${controls}`;
+      ${controls}
+      ${six ? '<output class="mg-selected"></output>' : ''}`;
 
     var svg = root.querySelector('[data-diagram]');
     var slider = root.querySelector('input');
     var buttons = root.querySelectorAll('[data-select]');
     var sleeves = svg.querySelectorAll('[data-collar]');
     var drive = svg.querySelector('[data-drive]');
-    var outputRPM = svg.querySelector('[data-speed="output"] [data-rpm]');
+    var outputRPM = root.querySelector('[data-result]');
+    var marks = svg.querySelectorAll('[data-number]');
+    function layout() {
+      var vertical = six && svg.clientWidth < 480;
+      if (six) {
+        svg.setAttribute('viewBox', vertical ? '0 0 326 676' : '-10 -16 676 326');
+        svg.querySelector('[data-assembly]').setAttribute('transform',
+          vertical ? 'translate(310 10) rotate(90)' : 'translate(0 0)');
+      }
+      marks.forEach(function (mark) {
+        mark.setAttribute('transform', 'rotate(' + (six ? (vertical ? -99 : -9) : -20) + ')');
+      });
+    }
+    layout();
+    if (six) new ResizeObserver(layout).observe(root);
     var rotors = Array.from(svg.querySelectorAll('[data-rotation]'));
     var sides = Array.from(svg.querySelectorAll('[data-sides]'), function (el) {
       return { el: el, points: gearOutline(Number(el.dataset.teeth)) };
@@ -277,12 +310,14 @@
     // Only the collar for the selected gear moves away from centre.
     function selectGear(number) {
       selected = pairs[number - 1] || null;
-      if (slider) {
-        var label = GEARS[slider.valueAsNumber];
-        root.querySelector('output').textContent = label;
-        slider.setAttribute('aria-valuetext', label);
-        outputRPM.textContent = (selected ? gearRPM(selected) : 0) + ' RPM';
-      }
+      var label = GEARS[number];
+      root.querySelector('output').textContent = label;
+      if (slider) slider.setAttribute('aria-valuetext', label);
+      var rpm = selected ? gearRPM(selected) : 0;
+      outputRPM.textContent = Number(rpm.toFixed(1)) + ' rpm';
+      marks.forEach(function (mark, i) {
+        mark.setAttribute('text-decoration', i + 1 === number ? 'underline' : 'none');
+      });
       buttons.forEach(function (button) {
         button.setAttribute('aria-pressed', Number(button.dataset.select) === number);
       });
@@ -292,6 +327,7 @@
         var center = (left.x + right.x) / 2;
         if (selected === left) center = left.x + 27;
         if (selected === right) center = right.x - 27;
+        sleeve.classList.toggle('mg-engaged', selected === left || selected === right);
         sleeve.setAttribute('transform', 'translate(' + center + ' 0)');
       });
       var pair = selected;
@@ -301,10 +337,6 @@
         var free = pair !== pairs[i];
         el.setAttribute('color', free ? 'var(--fig-green)' : 'var(--fig-orange)');
         el.style.setProperty('--tint', free ? '.32' : '.05');
-        if (six) return;
-        var speed = svg.querySelector('[data-speed="loose' + i + '"]');
-        speed.setAttribute('color', free ? 'var(--fig-green)' : 'var(--fig-ink)');
-        speed.querySelector('rect').setAttribute('stroke', free ? 'currentColor' : 'none');
       });
     }
 
@@ -355,20 +387,20 @@
       });
     });
     selectGear(2);
-    if ('IntersectionObserver' in window) {
-      var observer = new IntersectionObserver(function (entries) {
-        if (!root.isConnected) {
-          observer.disconnect();
-          return;
-        }
-        cancelAnimationFrame(frame);
-        previousTime = null;
-        if (entries[entries.length - 1].isIntersecting) frame = requestAnimationFrame(step);
-      });
-      observer.observe(svg);
-    } else {
-      frame = requestAnimationFrame(step);
+    var visible = true;
+    function schedule() {
+      cancelAnimationFrame(frame);
+      previousTime = null;
+      if (playing && visible) frame = requestAnimationFrame(step);
     }
+    step(0); // Initialise every rotor even with reduced motion.
+    playback(schedule);
+    var observer = new IntersectionObserver(function (entries) {
+      if (!root.isConnected) observer.disconnect();
+      visible = entries[entries.length - 1].isIntersecting;
+      schedule();
+    });
+    observer.observe(svg);
   }
 
   window.GuideWidgets = window.GuideWidgets || {};

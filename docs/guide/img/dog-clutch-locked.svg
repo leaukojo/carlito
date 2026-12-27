@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 485">
+<title>Dog clutch in section</title>
+<desc>The dogs enter the gear pockets.</desc>
+<rect width="640" height="485" rx="12" fill="var(--fine-paper,#fcfcf9)"/>
+<g stroke="var(--fine-ink,#193337)" stroke-width="var(--fine-outline,2.4)" stroke-linejoin="round" stroke-linecap="round" fill="var(--fine-face,#f4f7f4)">
+<rect x="18" y="208" width="604" height="64" rx="6" fill="var(--fine-edge,#c5d5d1)"/>
+<path d="M25 219H615" stroke="white" stroke-width="4"/>
+<path d="M6 240H634" stroke-dasharray="18 7 3 7" stroke-width="1.3"/>
+<g id="in-half">
+  <path d="M38 208V177H364V208Z"/>
+  <path d="M38 187H364M38 197H364" stroke-width="1.3"/>
+  <path d="M375 188V162H438V124H375V95H458V75H553V95H572V188Z"/>
+  <path d="M458 95H553M458 84H553M475 103V173H551" stroke-width="1.3" fill="none"/>
+  <rect x="396" y="188" width="164" height="20" rx="4" fill="var(--fine-edge,#c5d5d1)"/>
+  <rect x="405" y="192" width="146" height="12" rx="6"/>
+  <g transform="translate(155 0)">
+    <path d="M0 177V106H49V128H121V106H170V126H267L274 133V153L267 160H170V177Z" fill="#b7dcec"/>
+    <path d="M170 126V160M8 166H162M8 115H40M130 115H162" stroke-width="1.3"/>
+  </g>
+</g>
+<use href="#in-half" transform="translate(0 480) scale(1 -1)"/>
+<path d="M238 56V119M506 56V74M92 421V295M399 418V388L409 336" fill="none"/>
+<circle cx="409" cy="336" r="5" fill="var(--fine-accent,#e34a23)"/>
+<g fill="var(--fine-ink,#193337)" stroke="none" text-anchor="middle" style="font:600 34px system-ui,sans-serif">
+  <text style="fill:var(--fine-ink,#193337);font:inherit" x="238" y="43">Collar</text>
+  <text style="fill:var(--fine-ink,#193337);font:inherit" x="506" y="43">Gear</text>
+  <text style="fill:var(--fine-ink,#193337);font:inherit" x="118" y="462">Splined hub</text>
+  <text style="fill:var(--fine-ink,#193337);font:inherit" x="405" y="462">Dogs engaged</text>
+</g>
+</g>
+</svg>
