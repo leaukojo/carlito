@@ -355,9 +355,61 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (d288ace)](https://github.co
   <a href="img/review/porsche-a3ab6c8-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="318" src="img/review/porsche-a3ab6c8-320.webp" alt="Porsche triple carburettor with “triple carburettor” as a link. Open full size."></a>
 </div>
 
+## Garrett turbocharger
+
+<!-- Compared: engine.md `img/engine-gallery/garrett-turbocharger.jpg` -->
+
+**Garrett turbocharger · Ready for human review** · [Open the engine gallery](engine.md#gallery) · [See the checks](illustration-review.md#the-engine)
+
+Trace the shaft from the turbine on the left to the compressor on the right. Both the turbocharger diagram and the air and exhaust diagram show the same shaft vertically, with the compressor above the turbine. Select “turbocharger” in the revised caption to reach the “What is a turbocharger?” disclosure. The photograph still opens full size.
+
+Photo by [Tommi Nummelin](https://commons.wikimedia.org/wiki/File:Sectioned_Garrett_AiResearch_turbocharger.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (cb5dc2a)](https://github.com/leaukojo/carlito/commit/cb5dc2a4a42bfd62deb86df5edbf698c631401ed) · [After (a894cf2)](https://github.com/leaukojo/carlito/commit/a894cf280de754e34345eda7ce204df410dff1c1)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/garrett-cb5dc2a-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="246" height="335" src="img/review/garrett-cb5dc2a-1440.webp" alt="Garrett turbocharger with “turbocharger” as plain text. Open full size."></a>
+  <a href="img/review/garrett-a894cf2-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="246" height="335" src="img/review/garrett-a894cf2-1440.webp" alt="Garrett turbocharger with “turbocharger” as a link. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/garrett-cb5dc2a-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="343" src="img/review/garrett-cb5dc2a-320.webp" alt="Garrett turbocharger with “turbocharger” as plain text. Open full size."></a>
+  <a href="img/review/garrett-a894cf2-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="343" src="img/review/garrett-a894cf2-320.webp" alt="Garrett turbocharger with “turbocharger” as a link. Open full size."></a>
+</div>
+
+## GAZ-21 petrol engine
+
+<!-- Compared: engine.md `img/engine-gallery/gaz-21-engine.jpg` -->
+
+**GAZ-21 petrol engine · Ready for human review** · [Open the engine gallery](engine.md#gallery) · [See the checks](illustration-review.md#the-engine)
+
+Follow the ignition leads to the distributor. The black starter motor sits below it, to the right of the fuel pump with the glass bowl. Select “starter motor” in the revised caption to reach the Starting section. The photograph still opens full size.
+
+Photo by [DL24](https://commons.wikimedia.org/wiki/File:GAZ-21_engine_restored_left.jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (cb5dc2a)](https://github.com/leaukojo/carlito/commit/cb5dc2a4a42bfd62deb86df5edbf698c631401ed) · [After (a894cf2)](https://github.com/leaukojo/carlito/commit/a894cf280de754e34345eda7ce204df410dff1c1)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/gaz-cb5dc2a-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="246" height="335" src="img/review/gaz-cb5dc2a-1440.webp" alt="GAZ-21 petrol engine with “starter motor” as plain text. Open full size."></a>
+  <a href="img/review/gaz-a894cf2-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="246" height="335" src="img/review/gaz-a894cf2-1440.webp" alt="GAZ-21 petrol engine with “starter motor” as a link. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/gaz-cb5dc2a-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="337" src="img/review/gaz-cb5dc2a-320.webp" alt="GAZ-21 petrol engine with “starter motor” as plain text. Open full size."></a>
+  <a href="img/review/gaz-a894cf2-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="337" src="img/review/gaz-a894cf2-320.webp" alt="GAZ-21 petrol engine with “starter motor” as a link. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-242 placements still need review. Shared illustrations appear under each chapter that uses them.
+240 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -469,7 +521,7 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (d288ace)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>The engine · 17</summary>
+<details class="review-list"><summary>The engine · 15</summary>
 
 [Open The engine](engine.md)
 
@@ -485,8 +537,6 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (d288ace)](https://github.co
 - Widget `camshaft`
 - `img/engine-gallery/cylinder-head-valves.jpg` (expand)
 - `img/engine-camshaft-arrangements.svg` (expand)
-- `img/engine-gallery/garrett-turbocharger.jpg`
-- `img/engine-gallery/gaz-21-engine.jpg`
 - `img/engine-gallery/subaru-flat-four.jpg`
 - `img/anatomy/tractor-engine.jpg`
 - `img/engine-gallery/man-v8-diesel.jpg`
