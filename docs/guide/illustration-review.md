@@ -6,11 +6,11 @@
 
 ## Fine Line migration
 
-**Next up — review the [BMW N52 engine block photo](engine.md#gallery) (`img/engine-gallery/bmw-inline-six-block.jpg`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — review the [Garrett turbocharger photo](engine.md#gallery) (`img/engine-gallery/garrett-turbocharger.jpg`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway and the air and exhaust paths. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths and the first two engine photos. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -21,7 +21,7 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 
 ### Next illustration
 
-Capture the BMW N52 block in the engine gallery. Check the six bores, full-size link, alt text, caption, 160SX credit, CC BY-SA 3.0 and source link. Keep the original photograph intact. Check the neighbouring carburettor photo when the pair stacks on phones.
+Check the Garrett cutaway against the air and exhaust diagram. Trace the shaft between the turbine and compressor. Verify the full-size link, alt text, caption, Tommi Nummelin credit, CC BY-SA 3.0 and source. Keep the original photograph intact.
 
 ### Preparation checks
 
@@ -44,7 +44,7 @@ Each row describes a group of related illustrations. Take only as much as you ca
 | --- | --- |
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
-| Engine and driveline | Timing drive through [air and exhaust paths](illustration-gallery.md#air-and-exhaust-paths) complete. [BMW N52 engine block](engine.md#gallery) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
+| Engine and driveline | Timing drive through [Porsche triple carburettor](illustration-gallery.md#porsche-triple-carburettor) complete. [Garrett turbocharger](engine.md#gallery) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
 | Trucks and tractors | [Trucks](truck.md), [tractors](tractor.md), [towing, implements and air supply](#trucks-and-tractors). Check shared vehicle views in every chapter that uses them. |
@@ -264,8 +264,10 @@ The cycle explains one cylinder and then four, while the timing belt asks the re
   - Chromium 156.0.8078.79 with reduced motion, both themes at 1440, 390 and 320 px. The eight original labels measured 18.1, 11.9 and 9.6 px. All nine now fit at 24.0, 15.8 and 12.7 px without changing the drawing height. At 125% text the phone margins still narrow the drawing. The smallest labels grew from 9.3 to 12.3 px. Gallery and docs checks passed.
 - [x] `img/engine-air-path.svg` — [Air and exhaust paths](illustration-gallery.md#air-and-exhaust-paths), `44b4e0b` to `0be452d`. Traced both cylinder feeds and exhaust runners. The solid shaft connects the turbine and compressor. The dashed EGR route branches before the turbine and rejoins after the intercooler. The two oxygen sensors flank the catalytic converter upstream of the muffler and tailpipe. Preserved the caption and alt text.
   - Chromium 156.0.8078.79 with reduced motion at 1440, 390 and 320 px in both themes. Labels grew from 18.1, 11.9 and 9.6 px to 23.8, 15.7 and 12.6 px. At 320 px the figure grew from 267 to 297 px tall. All labels fit at 125% text size with a minimum of 12.25 px. Checked the EGR valve clearance, shaft and sensor leaders. Gallery and docs checks passed.
-- [ ] `img/engine-gallery/bmw-inline-six-block.jpg`
-- [ ] `img/engine-gallery/porsche-carburettor.jpg`
+- [x] `img/engine-gallery/bmw-inline-six-block.jpg` — [BMW N52 engine block](illustration-gallery.md#bmw-n52-engine-block), `d288ace` to `a3ab6c8`. Count the six bores from the far end of the block to the near end. Verified the JPEG, alt text, caption, 160SX credit, CC BY-SA 3.0 and Commons source. Enter opens the 960 px photograph in a new tab. The “piston” link leads to the cylinder and four-stroke illustration.
+  - Chromium 156.0.8078.79 with reduced motion in light and dark at 1440, 390 and 320 px. The BMW and Porsche figures share a row on desktop and stack in that order on phones. At 320 px the photo remains 288 px wide (280 px at 125% text). Caption links fit without changing figure height. Gallery and docs checks passed.
+- [x] `img/engine-gallery/porsche-carburettor.jpg` — [Porsche triple carburettor](illustration-gallery.md#porsche-triple-carburettor), `d288ace` to `a3ab6c8`. Find the brass float between the blue passages, then look for the throttle flap at the foot of the left passage. Verified the JPEG, alt text, caption, BerndB credit, CC BY-SA 3.0 and Commons source. Enter opens the 960 px photograph in a new tab. The “triple carburettor” link leads to the “How did older engines control fuel?” disclosure.
+  - Chromium 156.0.8078.79 with reduced motion in light and dark at 1440, 390 and 320 px. The BMW and Porsche figures share a row on desktop and stack in that order on phones. At 320 px the photo remains 288 px wide (280 px at 125% text). Caption links fit without changing figure height. Gallery and docs checks passed.
 - [ ] `img/engine-gallery/garrett-turbocharger.jpg`
 - [ ] `img/engine-gallery/gaz-21-engine.jpg`
 - [ ] `img/engine-gallery/subaru-flat-four.jpg`

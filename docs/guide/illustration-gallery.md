@@ -303,9 +303,61 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (44b4e0b)](https://github.co
   <a href="img/review/air-0be452d-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="400" src="img/review/air-0be452d-320.webp" alt="A solid shaft joins the turbo wheels. Arrows trace the dashed EGR return. Open full size."></a>
 </div>
 
+## BMW N52 engine block
+
+<!-- Compared: engine.md `img/engine-gallery/bmw-inline-six-block.jpg` -->
+
+**BMW N52 engine block · Ready for human review** · [Open the engine gallery](engine.md#gallery) · [See the checks](illustration-review.md#the-engine)
+
+Count the six bores from the far end of the block to the near end. Select “piston” in the revised caption to reach the cylinder and four-stroke illustration. The photograph still opens full size.
+
+Photo by [160SX](https://commons.wikimedia.org/wiki/File:BMW_6-cylinder_block_Al-Mg.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (d288ace)](https://github.com/leaukojo/carlito/commit/d288ace5e6caebbca50c35ba219f142298c22b28) · [After (a3ab6c8)](https://github.com/leaukojo/carlito/commit/a3ab6c84f4a21a9ba0704219931ca6ede3ea4441)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/bmw-d288ace-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="246" height="335" src="img/review/bmw-d288ace-1440.webp" alt="BMW N52 engine block with “piston” as plain text. Open full size."></a>
+  <a href="img/review/bmw-a3ab6c8-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="246" height="335" src="img/review/bmw-a3ab6c8-1440.webp" alt="BMW N52 engine block with “piston” as a link. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/bmw-d288ace-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="307" src="img/review/bmw-d288ace-320.webp" alt="BMW N52 engine block with “piston” as plain text. Open full size."></a>
+  <a href="img/review/bmw-a3ab6c8-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="307" src="img/review/bmw-a3ab6c8-320.webp" alt="BMW N52 engine block with “piston” as a link. Open full size."></a>
+</div>
+
+## Porsche triple carburettor
+
+<!-- Compared: engine.md `img/engine-gallery/porsche-carburettor.jpg` -->
+
+**Porsche triple carburettor · Ready for human review** · [Open the engine gallery](engine.md#gallery) · [See the checks](illustration-review.md#the-engine)
+
+Find the brass float between the blue passages, then look for the throttle flap at the foot of the left passage. Select “triple carburettor” in the revised caption to reach the “How did older engines control fuel?” disclosure. The photograph still opens full size.
+
+Photo by [BerndB](https://commons.wikimedia.org/wiki/File:Porsche-carburetor-cutaway.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (d288ace)](https://github.com/leaukojo/carlito/commit/d288ace5e6caebbca50c35ba219f142298c22b28) · [After (a3ab6c8)](https://github.com/leaukojo/carlito/commit/a3ab6c84f4a21a9ba0704219931ca6ede3ea4441)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/porsche-d288ace-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="247" height="335" src="img/review/porsche-d288ace-1440.webp" alt="Porsche triple carburettor with “triple carburettor” as plain text. Open full size."></a>
+  <a href="img/review/porsche-a3ab6c8-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="247" height="335" src="img/review/porsche-a3ab6c8-1440.webp" alt="Porsche triple carburettor with “triple carburettor” as a link. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/porsche-d288ace-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="318" src="img/review/porsche-d288ace-320.webp" alt="Porsche triple carburettor with “triple carburettor” as plain text. Open full size."></a>
+  <a href="img/review/porsche-a3ab6c8-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="318" src="img/review/porsche-a3ab6c8-320.webp" alt="Porsche triple carburettor with “triple carburettor” as a link. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-244 placements still need review. Shared illustrations appear under each chapter that uses them.
+242 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -417,7 +469,7 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (44b4e0b)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>The engine · 19</summary>
+<details class="review-list"><summary>The engine · 17</summary>
 
 [Open The engine](engine.md)
 
@@ -433,8 +485,6 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (44b4e0b)](https://github.co
 - Widget `camshaft`
 - `img/engine-gallery/cylinder-head-valves.jpg` (expand)
 - `img/engine-camshaft-arrangements.svg` (expand)
-- `img/engine-gallery/bmw-inline-six-block.jpg`
-- `img/engine-gallery/porsche-carburettor.jpg`
 - `img/engine-gallery/garrett-turbocharger.jpg`
 - `img/engine-gallery/gaz-21-engine.jpg`
 - `img/engine-gallery/subaru-flat-four.jpg`
