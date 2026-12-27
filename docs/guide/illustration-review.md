@@ -6,11 +6,11 @@
 
 ## Fine Line migration
 
-**Next up — review the [Subaru flat-four photo](engine.md#gallery) (`img/engine-gallery/subaru-flat-four.jpg`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — review the [engine overview](engine.md#whats-an-engine) (`img/engine-overview.svg`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths and the first four engine photos. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths and the seven engine gallery photos. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -21,7 +21,7 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 
 ### Next illustration
 
-Check the Subaru FA20F flat-four and transmission against the explanation of cylinder layouts. Verify the full-size link, alt text, caption, TTTNIS credit, CC0 1.0 and source. Keep the original photograph intact.
+Return to the first unchecked engine placement. Compare the engine overview with the four-stroke explanation. Check the fuel and air input, shaft rotation and heat output, including the labels and arrowheads on phones. Preserve the caption and alt text.
 
 ### Preparation checks
 
@@ -44,7 +44,7 @@ Each row describes a group of related illustrations. Take only as much as you ca
 | --- | --- |
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
-| Engine and driveline | Timing drive through [GAZ-21 petrol engine](illustration-gallery.md#gaz-21-petrol-engine) complete. [Subaru flat-four](engine.md#gallery) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
+| Engine and driveline | Timing drive through [MAN V8 diesel](illustration-gallery.md#man-v8-diesel) complete. [Engine overview](engine.md#whats-an-engine) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
 | Trucks and tractors | [Trucks](truck.md), [tractors](tractor.md), [towing, implements and air supply](#trucks-and-tractors). Check shared vehicle views in every chapter that uses them. |
@@ -272,9 +272,12 @@ The cycle explains one cylinder and then four, while the timing belt asks the re
   - Chromium 156.0.8078.79 with reduced motion in light and dark at 1440, 390 and 320 px. At 1440 px the Garrett ends the first row and the GAZ starts the second. They share a row at 125% text and stack on phones. At 320 px the photo remains 288 px wide (280 px at 125% text). Caption links fit without changing figure height. Gallery and docs checks passed.
 - [x] `img/engine-gallery/gaz-21-engine.jpg` — [GAZ-21 petrol engine](illustration-gallery.md#gaz-21-petrol-engine), `cb5dc2a` to `a894cf2`. Follow the ignition leads to the distributor. The black starter motor sits below it, to the right of the fuel pump with the glass bowl. Verified the JPEG, alt text, caption, DL24 credit, CC0 1.0 and Commons source. Enter opens the 960 px photograph in a new tab. The “starter motor” link leads to the Starting section.
   - Chromium 156.0.8078.79 with reduced motion in light and dark at 1440, 390 and 320 px. At 1440 px the Garrett ends the first row and the GAZ starts the second. They share a row at 125% text and stack on phones. At 320 px the photo remains 288 px wide (280 px at 125% text). Caption links fit without changing figure height. Gallery and docs checks passed.
-- [ ] `img/engine-gallery/subaru-flat-four.jpg`
-- [ ] `img/anatomy/tractor-engine.jpg`
-- [ ] `img/engine-gallery/man-v8-diesel.jpg`
+- [x] `img/engine-gallery/subaru-flat-four.jpg` — [Subaru flat-four](illustration-gallery.md#subaru-flat-four), `f4c8908` to `43f9b65`. Find the low engine on the left and follow the casing to the cutaway transmission on the right. This side view hides the opposite bank of cylinders. Verified the JPEG, alt text, caption, TTTNIS credit, CC0 1.0 and Commons source. Enter opens the 960 px photograph in a new tab. The “transmission” link leads to the explanation of continuously variable transmissions.
+  - Chromium 156.0.8078.79 with reduced motion in light and dark at 1440, 390 and 320 px. At 1440 px the photo measures 245 px wide. At 320 px the photo remains 288 px wide (280 px at 125% text). Caption links fit without changing figure height. Gallery and docs checks passed.
+- [x] `img/anatomy/tractor-engine.jpg` — [AGCO Sisu tractor diesel](illustration-gallery.md#agco-sisu-tractor-diesel), `f4c8908` to `43f9b65`. Look inside the yellow cut edge on the right. The silver piston sits above the connecting rod. Verified the JPEG, alt text, caption, Tommi Nummelin credit, CC BY-SA 3.0 and Commons source. Enter opens the 500 px photograph in a new tab. The “piston” link leads to the four-stroke illustration. Checked the same photo and credit in the tractor anatomy widget. The widget remains a separate review.
+  - Chromium 156.0.8078.79 with reduced motion in light and dark at 1440, 390 and 320 px. At 1440 px the photo measures 245 px wide. At 320 px the photo remains 288 px wide (280 px at 125% text). Caption links fit without changing figure height. Gallery and docs checks passed.
+- [x] `img/engine-gallery/man-v8-diesel.jpg` — [MAN V8 diesel](illustration-gallery.md#man-v8-diesel), `f4c8908` to `43f9b65`. Find the middle piston, higher than its neighbours. Follow the injector tip above it, then look for the matching tip above each outer piston. Verified the JPEG, alt text, caption, Olivier Cleynen credit, CC BY-SA 3.0 and Commons source. Enter opens the 960 px photograph in a new tab. The “fuel injector” link leads to the explanation of fuel injection under Changing speed.
+  - Chromium 156.0.8078.79 with reduced motion in light and dark at 1440, 390 and 320 px. At 1440 px the photo measures 343 px wide. At 320 px the photo remains 288 px wide (280 px at 125% text). Caption links fit without changing figure height. Gallery and docs checks passed.
 
 </details>
 

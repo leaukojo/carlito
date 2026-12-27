@@ -407,9 +407,87 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (cb5dc2a)](https://github.co
   <a href="img/review/gaz-a894cf2-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="337" src="img/review/gaz-a894cf2-320.webp" alt="GAZ-21 petrol engine with “starter motor” as a link. Open full size."></a>
 </div>
 
+## Subaru flat-four
+
+<!-- Compared: engine.md `img/engine-gallery/subaru-flat-four.jpg` -->
+
+**Subaru flat-four · Ready for human review** · [Open the engine gallery](engine.md#gallery) · [See the checks](illustration-review.md#the-engine)
+
+Find the low engine on the left and follow the casing to the cutaway transmission on the right. This side view hides the opposite bank of cylinders. Select “transmission” in the revised caption to reach the explanation of continuously variable transmissions. The photograph still opens full size.
+
+Photo by [TTTNIS](https://commons.wikimedia.org/wiki/File:Subaru_FA20F_cutaway_02.jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (f4c8908)](https://github.com/leaukojo/carlito/commit/f4c8908846f53f711a2a94c470f4f3018ae299dc) · [After (43f9b65)](https://github.com/leaukojo/carlito/commit/43f9b65ccc0d416f280f6cf35ca6acfefd8f9ac6)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/subaru-f4c8908-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="247" height="335" src="img/review/subaru-f4c8908-1440.webp" alt="Subaru flat-four with “transmission” as plain text. Open full size."></a>
+  <a href="img/review/subaru-43f9b65-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="247" height="335" src="img/review/subaru-43f9b65-1440.webp" alt="Subaru flat-four with “transmission” as a link. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/subaru-f4c8908-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="319" src="img/review/subaru-f4c8908-320.webp" alt="Subaru flat-four with “transmission” as plain text. Open full size."></a>
+  <a href="img/review/subaru-43f9b65-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="319" src="img/review/subaru-43f9b65-320.webp" alt="Subaru flat-four with “transmission” as a link. Open full size."></a>
+</div>
+
+## AGCO Sisu tractor diesel
+
+<!-- Compared: engine.md `img/anatomy/tractor-engine.jpg` -->
+
+**AGCO Sisu tractor diesel · Ready for human review** · [Open the engine gallery](engine.md#gallery) · [See the checks](illustration-review.md#the-engine)
+
+Look inside the yellow cut edge on the right. The silver piston sits above the connecting rod. Select “piston” in the revised caption to reach the four-stroke illustration. The photograph still opens full size.
+
+Photo by [Tommi Nummelin](https://commons.wikimedia.org/wiki/File:AGCO_Sisu_Power_49_AWI_diesel_engine_cutaway.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (f4c8908)](https://github.com/leaukojo/carlito/commit/f4c8908846f53f711a2a94c470f4f3018ae299dc) · [After (43f9b65)](https://github.com/leaukojo/carlito/commit/43f9b65ccc0d416f280f6cf35ca6acfefd8f9ac6)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/sisu-f4c8908-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="246" height="335" src="img/review/sisu-f4c8908-1440.webp" alt="AGCO Sisu tractor diesel with “piston” as plain text. Open full size."></a>
+  <a href="img/review/sisu-43f9b65-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="246" height="335" src="img/review/sisu-43f9b65-1440.webp" alt="AGCO Sisu tractor diesel with “piston” as a link. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/sisu-f4c8908-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="343" src="img/review/sisu-f4c8908-320.webp" alt="AGCO Sisu tractor diesel with “piston” as plain text. Open full size."></a>
+  <a href="img/review/sisu-43f9b65-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="343" src="img/review/sisu-43f9b65-320.webp" alt="AGCO Sisu tractor diesel with “piston” as a link. Open full size."></a>
+</div>
+
+## MAN V8 diesel
+
+<!-- Compared: engine.md `img/engine-gallery/man-v8-diesel.jpg` -->
+
+**MAN V8 diesel · Ready for human review** · [Open the engine gallery](engine.md#gallery) · [See the checks](illustration-review.md#the-engine)
+
+Find the middle piston, higher than its neighbours. Follow the injector tip above it, then look for the matching tip above each outer piston. Select “fuel injector” in the revised caption to reach the explanation of fuel injection under Changing speed. The photograph still opens full size.
+
+Photo by [Olivier Cleynen](https://commons.wikimedia.org/wiki/File:Cutaway_of_a_MAN_V8_Diesel_engine.jpg), resized, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (f4c8908)](https://github.com/leaukojo/carlito/commit/f4c8908846f53f711a2a94c470f4f3018ae299dc) · [After (43f9b65)](https://github.com/leaukojo/carlito/commit/43f9b65ccc0d416f280f6cf35ca6acfefd8f9ac6)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/man-f4c8908-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="279" src="img/review/man-f4c8908-1440.webp" alt="MAN V8 diesel with “fuel injector” as plain text. Open full size."></a>
+  <a href="img/review/man-43f9b65-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="279" src="img/review/man-43f9b65-1440.webp" alt="MAN V8 diesel with “fuel injector” as a link. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/man-f4c8908-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="315" src="img/review/man-f4c8908-320.webp" alt="MAN V8 diesel with “fuel injector” as plain text. Open full size."></a>
+  <a href="img/review/man-43f9b65-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="315" src="img/review/man-43f9b65-320.webp" alt="MAN V8 diesel with “fuel injector” as a link. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-240 placements still need review. Shared illustrations appear under each chapter that uses them.
+237 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -521,7 +599,7 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (cb5dc2a)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>The engine · 15</summary>
+<details class="review-list"><summary>The engine · 12</summary>
 
 [Open The engine](engine.md)
 
@@ -537,9 +615,6 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (cb5dc2a)](https://github.co
 - Widget `camshaft`
 - `img/engine-gallery/cylinder-head-valves.jpg` (expand)
 - `img/engine-camshaft-arrangements.svg` (expand)
-- `img/engine-gallery/subaru-flat-four.jpg`
-- `img/anatomy/tractor-engine.jpg`
-- `img/engine-gallery/man-v8-diesel.jpg`
 
 </details>
 
