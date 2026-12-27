@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" style="max-width:34rem;margin:auto">
+<title>Parts separated along the shaft axis</title>
+<rect width="640" height="420" rx="12" fill="var(--fine-paper,#fcfcf9)"/>
+<style>.sy-exploded text { font:600 30px system-ui; fill:var(--fine-ink,#193337); stroke:none; text-anchor:middle }</style>
+<g class="sy-exploded" stroke="var(--fine-ink,#193337)" fill="var(--fine-face,#f4f7f4)" stroke-width="var(--fine-outline,2.4)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 210H626" stroke-dasharray="22 7 4 7" stroke-width="1.3"/>
+<defs>
+  <g id="sy-parts-half">
+    <path fill="#80c3e2" d="M24 84H84V99H116V84H165V110L150 120H24Z"/>
+    <path d="M24 110H150L165 110M84 99V110M116 99V110" fill="none" stroke-width="1.3"/>
+    <path fill="var(--fine-edge,#c5d5d1)" d="M203 121H296V181H203Z"/>
+    <path d="M203 104H296V121H203Z"/>
+    <path fill="#f4c66c" d="M342 125L362 105H383V129H399V141L342 157Z"/>
+    <path d="M342 125H383M362 105V125" fill="none" stroke-width="1.3"/>
+    <path d="M442 158L514 138V124L535 104H561V67H616V181H442Z"/>
+    <path d="M514 138V124H561M561 82H616M561 104V181" fill="none" stroke-width="1.3"/>
+  </g>
+</defs>
+<use href="#sy-parts-half"/>
+<use href="#sy-parts-half" transform="translate(0 420) scale(1 -1)"/>
+<path d="M60 53V81M248 53V101M369 53V101M587 53V64M467 268V360M534 313V339H578V360" fill="none"/>
+<text x="67" y="39">Sleeve</text>
+<text x="248" y="39">Hub</text>
+<text x="369" y="39">Ring</text>
+<text x="580" y="39">Gear</text>
+<text x="459" y="393">Cone</text>
+<text x="574" y="393">Dogs</text>
+</g>
+</svg>

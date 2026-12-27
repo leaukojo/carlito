@@ -1,42 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="460" height="248" viewBox="0 0 460 248">
-  <title>How a lift-up ring unlocks reverse</title>
-  <defs>
-    <g id="lockout-lever" stroke="var(--fig-ink,#24252b)" stroke-width="1.5">
-      <rect x="-7" y="73" width="14" height="147" rx="3" fill="var(--fig-grid,#ddd)"/>
-      <path d="M-15 87 Q-29 72 -25 55 Q-22 41 0 41 Q22 41 25 55 Q29 72 15 87Z" fill="var(--fig-ink,#24252b)"/>
-      <path d="M-16 60 Q-14 49 0 50" fill="none" stroke="var(--fig-fill,#fff)" stroke-width="3" stroke-linecap="round"/>
-      <path d="M-94 213H80M-49 213V162H-23V213" fill="var(--fig-grid,#ddd)"/>
-    </g>
-    <g id="lockout-ring" fill="var(--fig-blue,#1d5ca8)">
-      <path d="M-12 0H12V52H-12V46H-23V32H-12Z"/>
-      <rect x="-30" y="-6" width="60" height="12" rx="5"/>
-    </g>
-  </defs>
-  <g font-family="system-ui,sans-serif" font-size="15" fill="var(--fig-ink,#24252b)">
-    <path d="M230 8V240" stroke="var(--fig-grid,#ddd)"/>
-    <g text-anchor="middle" font-weight="600" font-size="17">
-      <text x="115" y="23">Ring down</text>
-      <text x="345" y="23">Ring raised</text>
-    </g>
-    <g transform="translate(121 0)">
-      <use href="#lockout-lever"/>
-      <use href="#lockout-ring" y="138"/>
-      <path d="M-23 168V186" stroke="var(--fig-orange,#c45a12)" stroke-width="4"/>
-      <path d="M-58 135H-31M-50 184H-66" fill="none" stroke="var(--fig-ink,#24252b)"/>
-      <text x="-97" y="139">Ring</text>
-      <text x="-105" y="190">Stop</text>
-      <text x="-6" y="237" text-anchor="middle">Tab hits the stop</text>
-    </g>
-    <g transform="translate(351 0)">
-      <use href="#lockout-lever"/>
-      <use href="#lockout-ring" y="101"/>
-      <g fill="var(--fig-green,#387843)">
-        <path d="M38 140V111H32L40 99L48 111H42V140Z"/>
-        <path d="M-30 138H-76V132L-88 140L-76 148V142H-30Z"/>
-        <text x="-102" y="145" font-weight="bold">R</text>
-      </g>
-      <text x="50" y="127">Lift</text>
-      <text x="-6" y="237" text-anchor="middle">Tab clears the stop</text>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 488" style="max-width:32rem;margin:auto">
+<title>Lift the ring to clear the stop</title>
+<desc>In both views the stop stays at the same height. The ring and tab rise together before the lever can move right towards reverse.</desc>
+<rect width="640" height="488" rx="12" fill="var(--fine-paper,#fcfcf9)"/>
+<defs>
+  <g id="rl-fixed">
+    <rect x="123" y="133" width="28" height="276" rx="7" fill="var(--fine-edge,#c5d5d1)"/>
+    <path d="M104 162Q76 126 94 97Q104 76 137 76T180 97Q198 126 170 162Z"/>
+    <path d="M108 114Q109 94 137 94M131 162V393" fill="none" stroke-width="1.3"/>
+    <path d="M32 402H291M196 402V325H241V402" fill="var(--fine-edge,#c5d5d1)"/>
+    <path d="M196 339H241M196 354H241M196 369H241M196 384H241" stroke-width="1.3"/>
   </g>
+  <g id="rl-moving" fill="#b7dcec">
+    <path d="M111 0H163V69H196V101H111Z"/>
+    <rect x="79" y="-11" width="116" height="26" rx="8"/>
+    <path d="M121 16V100M163 69V100" stroke-width="1.3"/>
+  </g>
+</defs>
+<g stroke="var(--fine-ink,#193337)" stroke-width="var(--fine-outline,2.4)" fill="var(--fine-face,#f4f7f4)" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M320 24V460" stroke="var(--fine-edge,#c5d5d1)"/>
+  <use href="#rl-fixed"/><use href="#rl-fixed" x="320"/>
+  <use href="#rl-moving" y="264"/><use href="#rl-moving" x="320" y="189"/>
+  <path d="M205 264H228M181 331V305H228M219 406V425" fill="none"/>
+  <path d="M196 333V365M377 264V192M364 206L377 192L390 206M526 274H584M570 260L584 274L570 288" stroke="var(--fine-accent,#e34a23)" stroke-width="6" fill="none"/>
+</g>
+<g text-anchor="middle">
+  <style>.rl-label text {fill:var(--fine-ink,#193337);font:600 30px system-ui}</style>
+  <g class="rl-label">
+    <text x="160" y="46">Blocked</text><text x="480" y="46">Clear</text>
+    <text x="267" y="273">Ring</text><text x="262" y="314">Tab</text>
+    <text x="219" y="458">Stop</text><text x="608" y="284">R</text>
+    <text x="378" y="163">Lift</text><text x="480" y="458">Stop stays fixed</text>
+  </g>
+</g>
 </svg>

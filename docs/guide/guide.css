@@ -298,8 +298,9 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .double-clutch-steps :is(svg, img) { flex: 1 1 20rem; min-width: 0; max-width: 27rem; }
 .page .dog-views .image-link { width: 100%; }
 .syn { scroll-margin-top: calc(var(--top-h) + .75rem); }
-.syn-stills { display: flex; }
-.syn-stills svg { width: 50%; }
+.syn-stills { display: flex; flex-wrap: wrap; gap: .5rem; }
+.syn-stills svg { flex: 1 1 17rem; min-width: 0; stroke: var(--fine-ink); stroke-width: var(--fine-outline); stroke-linejoin: round; fill: none; background: var(--fine-paper); border-radius: .5rem; }
+.syn-stills text { fill: var(--fine-ink); stroke: none; text-anchor: middle; font: 650 34px system-ui; }
 .syn-bar, .syn-key { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; }
 .syn-bar button, .syn-bar select { min-height: 2.5rem; cursor: pointer; }
 .syn-bar button {
@@ -307,7 +308,7 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
   font: inherit; font-weight: 600; min-width: 5rem;
 }
 .syn-scene { background: #132436; border-radius: .5rem; margin: .7rem 0 .4rem; padding-bottom: .6rem; }
-.syn canvas { width: 100%; display: block; touch-action: pan-y; }
+
 .syn [hidden] { display: none; }
 .syn-surfaces { display: grid; grid-template-columns: 1fr 1fr; text-align: center; font-weight: 600; color: #ffdf7e; }
 .syn-surfaces span + span { color: #71efff; }
@@ -324,7 +325,6 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .syn-key span:nth-child(2)::before { background: #53e2b4; }
 .syn-key span:nth-child(3)::before { background: #ffbd49; }
 .syn-key span:nth-child(4)::before { background: #b4cada; }
-.syn-hint { color: var(--muted); font-size: .86rem; text-align: center; min-height: 3.2em; }
 .syn-speed { text-align: center; font-weight: 650; font-variant-numeric: tabular-nums; }
 .syn input[type="range"] { display: block; margin: .4rem 0 .7rem; height: 1.5rem; }
 .syn-note { margin-top: .8rem; min-height: 4.8em; }
@@ -1158,3 +1158,8 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 }
 [data-collar] { --mg-collar: #b7dcec; }
 [data-collar].mg-engaged { --mg-collar: #59adcf; }
+
+[data-widget="shift-linkage"] svg { background: var(--fine-paper); border-radius: .45rem; }
+[data-widget="shift-linkage"] text { fill: var(--fine-ink); stroke: none; font: 650 30px system-ui; }
+[data-widget="shift-linkage"] output { flex-basis: 100%; text-align: center; font-weight: 650; }
+.shift-gate button[aria-pressed=true] { text-decoration: underline 3px; text-underline-offset: .2em; }

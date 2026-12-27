@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 490" style="max-width:34rem;margin:auto">
+<title>The ring fits over the tapered cone</title>
+<rect width="640" height="490" rx="12" fill="var(--fine-paper,#fcfcf9)"/>
+<style>.sy-section text { font:600 30px system-ui; fill:var(--fine-ink,#193337); stroke:none; text-anchor:middle }</style>
+<g class="sy-section" stroke="var(--fine-ink,#193337)" fill="var(--fine-face,#f4f7f4)" stroke-width="var(--fine-outline,2.4)" stroke-linecap="round" stroke-linejoin="round">
+<rect x="15" y="216" width="610" height="58" rx="5" fill="var(--fine-edge,#c5d5d1)"/>
+<path d="M15 245H625" stroke-dasharray="22 7 4 7" stroke-width="1.3"/>
+<defs>
+  <g id="sy-section-half">
+    <rect x="100" y="126" width="163" height="90" fill="var(--fine-edge,#c5d5d1)"/>
+    <path d="M100 126V116H263V126ZM100 142H263M100 203H263"/>
+    <path d="M311 180L383 160V141L404 119H467V78H575V216H311Z"/>
+    <path d="M383 160V141H467M467 94H575M467 119V216" fill="none" stroke-width="1.3"/>
+    <path d="M317 146L337 119H353V146H377V162L317 178Z" fill="#f4c66c"/>
+    <path d="M317 146H353" stroke-width="1.3"/>
+    <path d="M81 116V82H207V96H252V82H317V108L297 116Z" fill="#80c3e2"/>
+    <path d="M81 108H317" stroke-width="1.3"/>
+    <path d="M317 178L377 162" stroke="var(--fine-accent,#e34a23)" stroke-width="5"/>
+  </g>
+</defs>
+<use href="#sy-section-half"/>
+<use href="#sy-section-half" transform="translate(0 490) scale(1 -1)"/>
+<path d="M144 56V80M345 56V117M517 56V76M175 324V430M344 320L383 394V430" fill="none"/>
+<text x="144" y="42">Sleeve</text>
+<text x="345" y="42">Ring</text>
+<text x="517" y="42">Gear</text>
+<text x="175" y="466">Hub</text>
+<text x="394" y="466">Cone contact</text>
+</g>
+</svg>

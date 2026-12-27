@@ -161,18 +161,74 @@ speeds for the driver.
 These simplified views omit the struts. The white mark follows a sleeve tooth
 and the black mark follows a ring tooth in the end views.
 
-![Sleeve, splined hub, brass blocker ring and gear with its cone and dogs, from left to right.](img/synchroniser-exploded.png)
+![Sleeve, splined hub, brass blocker ring and gear with its cone and dogs, from left to right.](img/synchroniser-exploded.svg)
 
-![Cutaway of the sleeve over the hub and the ring on the cone.](img/synchroniser-section.png)
+![Cutaway of the sleeve over the hub and the ring on the cone.](img/synchroniser-section.svg)
 
 <div class="syn-stills">
-<svg viewBox="0 0 680 680" role="img" aria-label="Blocked. A brass tooth obstructs the marked blue tooth.">
-  <g id="syn-sleeve"><image href="img/synchro-sleeve.png" width="680" height="680"/><path d="M340 38V118" stroke="white" stroke-width="9"/></g>
-  <g id="syn-brass" transform="rotate(2 340 340)"><image href="img/synchro-blocker.png" width="680" height="680"/><path d="M340 104V167" stroke="#40260c" stroke-width="10"/></g>
+<svg viewBox="0 0 640 502" role="img" aria-label="Blocked. A brass tooth obstructs the marked blue tooth.">
+  <defs>
+    <g id="sy-blue">
+      <circle r="165" fill="#80c3e2"/><circle r="142" fill="var(--fine-paper,#fcfcf9)"/>
+      <path id="sy-blue-tooth" d="M-10 -143L-8 -116H8L10 -143" fill="#80c3e2"/>
+      <use href="#sy-blue-tooth" transform="rotate(20)"/>
+      <use href="#sy-blue-tooth" transform="rotate(40)"/>
+      <use href="#sy-blue-tooth" transform="rotate(60)"/>
+      <use href="#sy-blue-tooth" transform="rotate(80)"/>
+      <use href="#sy-blue-tooth" transform="rotate(100)"/>
+      <use href="#sy-blue-tooth" transform="rotate(120)"/>
+      <use href="#sy-blue-tooth" transform="rotate(140)"/>
+      <use href="#sy-blue-tooth" transform="rotate(160)"/>
+      <use href="#sy-blue-tooth" transform="rotate(180)"/>
+      <use href="#sy-blue-tooth" transform="rotate(200)"/>
+      <use href="#sy-blue-tooth" transform="rotate(220)"/>
+      <use href="#sy-blue-tooth" transform="rotate(240)"/>
+      <use href="#sy-blue-tooth" transform="rotate(260)"/>
+      <use href="#sy-blue-tooth" transform="rotate(280)"/>
+      <use href="#sy-blue-tooth" transform="rotate(300)"/>
+      <use href="#sy-blue-tooth" transform="rotate(320)"/>
+      <use href="#sy-blue-tooth" transform="rotate(340)"/>
+      <path d="M0 -161V-129" stroke="white" stroke-width="7"/>
+    </g>
+    <g id="sy-gold">
+      <circle r="109" fill="#f4c66c"/><circle r="87" fill="var(--fine-paper,#fcfcf9)"/>
+      <path id="sy-gold-tooth" d="M-8 -110L-9 -137H9L8 -110" fill="#f4c66c"/>
+      <use href="#sy-gold-tooth" transform="rotate(20)"/>
+      <use href="#sy-gold-tooth" transform="rotate(40)"/>
+      <use href="#sy-gold-tooth" transform="rotate(60)"/>
+      <use href="#sy-gold-tooth" transform="rotate(80)"/>
+      <use href="#sy-gold-tooth" transform="rotate(100)"/>
+      <use href="#sy-gold-tooth" transform="rotate(120)"/>
+      <use href="#sy-gold-tooth" transform="rotate(140)"/>
+      <use href="#sy-gold-tooth" transform="rotate(160)"/>
+      <use href="#sy-gold-tooth" transform="rotate(180)"/>
+      <use href="#sy-gold-tooth" transform="rotate(200)"/>
+      <use href="#sy-gold-tooth" transform="rotate(220)"/>
+      <use href="#sy-gold-tooth" transform="rotate(240)"/>
+      <use href="#sy-gold-tooth" transform="rotate(260)"/>
+      <use href="#sy-gold-tooth" transform="rotate(280)"/>
+      <use href="#sy-gold-tooth" transform="rotate(300)"/>
+      <use href="#sy-gold-tooth" transform="rotate(320)"/>
+      <use href="#sy-gold-tooth" transform="rotate(340)"/>
+      <path d="M0 -99V-130" stroke="black" stroke-width="7"/>
+    </g>
+  </defs>
+  <g transform="translate(320 251)">
+    <use href="#sy-blue"/>
+    <use href="#sy-gold" transform="rotate(-4)"/>
+  </g>
+  <path d="M100 58V80H312L318 94M119 214L227 173L311 141"/>
+  <text x="100" y="42">Sleeve</text><text x="69" y="226">Ring</text>
+  <text x="320" y="471">Blocked</text>
 </svg>
-<svg viewBox="0 0 680 680" role="img" aria-label="Aligned. A gap now faces the marked blue tooth.">
-  <use href="#syn-sleeve"/>
-  <use href="#syn-brass" transform="rotate(7 340 340)"/>
+<svg viewBox="0 0 640 502" role="img" aria-label="Aligned. A gap now faces the marked blue tooth.">
+  <g transform="translate(320 251)">
+    <use href="#sy-blue"/>
+    <use href="#sy-gold" transform="rotate(-10)"/>
+  </g>
+  <path d="M100 58V80H312L318 94M119 214L227 173L300 141"/>
+  <text x="100" y="42">Sleeve</text><text x="69" y="226">Ring</text>
+  <text x="320" y="471">Aligned</text>
 </svg>
 </div>
 

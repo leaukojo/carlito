@@ -1,5 +1,5 @@
-/* The guide writers' reference is scoped separately from the gearbox chapter. */
-[data-widget="design-rules"] {
+/* Shared Quick access layout for the chapter and the writers’ reference. */
+[data-widget="design-rules"], .syn.dr-demo {
   font: .92rem/1.4 var(--font-ui);
   --dr-edge: color-mix(in srgb, var(--muted) 65%, var(--surface));
 }
@@ -33,7 +33,7 @@
   border-bottom-color: var(--accent);
 }
 .dr-demo .syn-scene { margin: .3rem 0; }
-.dr-demo canvas { width: auto; max-width: 100%; max-height: max(14rem, 34svh); margin: auto; }
+.dr-demo .syn-scene > svg { width: auto; max-width: 100%; max-height: max(14rem, 34svh); margin: auto; }
 .dr-meta {
   display: grid;
   grid-template-columns: auto auto 1fr;
@@ -108,3 +108,30 @@
   .dr-demo .syn-note { block-size: calc(5lh + 1rem); }
   .dr-stages { font-size: .78rem; }
 }
+.widget[data-widget="synchroniser"] { margin: 1.5rem 0; }
+.syn-play, .syn-orbit { display: flex; gap: .5rem; justify-content: center; margin-top: .4rem; }
+.syn-play > button { width: 5rem; border-radius: .4rem; }
+.syn-play .dr-buttons button { min-width: 2.75rem; }
+.syn-orbit button { flex: 0 1 8rem; border: 1px solid var(--dr-edge); border-radius: .4rem; }
+.syn-orbit button + button { border-left: 1px solid var(--dr-edge); }
+.syn-speed span { display: inline-block; white-space: nowrap; min-width: 8.6em; }
+.dr-demo .syn-scene { background: var(--fine-paper); }
+.syn-key { color: var(--fine-ink); }
+.syn-key span::before { background: #80c3e2; border: 1px solid var(--fine-ink); }
+.syn-key span:nth-child(2)::before { background: #77c8a9; }
+.syn-key span:nth-child(3)::before { background: #f4c66c; }
+.syn-key span:nth-child(4)::before { background: var(--fine-edge); }
+.syn-surfaces { color: #8e5707; }
+.syn-surfaces span + span { color: #216481; }
+@container (max-width: 23rem) {
+  .dr-tabs, .dr-stages { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .dr-meta { grid-template-columns: 1fr; justify-items: center; }
+  .dr-track { grid-template-columns: 1fr auto; }
+  .dr-track input { grid-row: 2; grid-column: 1/-1; }
+  .dr-demo .dr-stages button { border: 1px solid var(--dr-edge); border-radius: 0; }
+  .dr-demo .syn-note { block-size: calc(7lh + 1rem); }
+}
+.syn-orbit button:disabled { opacity: .55; cursor: default; }
+.dr-demo button { min-height: max(44px, 2.75rem); }
+.dr-demo .dr-direction button { padding-inline: .45rem; }
+.dr-demo .syn-scene svg svg { width: 640px; height: 266px; max-height: none; }

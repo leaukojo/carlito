@@ -3,6 +3,11 @@
 (function () {
   'use strict';
 
+  const sheet = document.createElement('link');
+  sheet.rel = 'stylesheet';
+  sheet.href = 'widgets/design-rules.css';
+  document.head.append(sheet);
+
   const stages = ['Neutral', 'Contact', 'Blocked', 'Matching speeds', 'Unlocking', 'Engagement'];
   const stops = [0, 1, 1.5, 2.6, 3.7, 4.7];
   const end = 6;
@@ -35,271 +40,279 @@
       rpm: 1200 + sign * (400 * slip + (nudge - returnSpeed) * 1200 / 90)};
   }
 
-  // Orthographic projection with a depth buffer so the same surfaces can be
-  // inspected from either end, through a section or through the sleeve.
-  function renderer(canvas) {
-    const ctx = canvas.getContext('2d');
-    const w = canvas.width, h = canvas.height;
-    const frame = ctx.createImageData(w, h);
-    const pixels = new Uint32Array(frame.data.buffer);
-    const depth = new Float32Array(w * h);
-    const under = new Uint32Array(w * h);
-    let scale, centre, yaw, elevation, rotation, height, offset;
+  // All views use the same angular positions and axial travel from motion().
+  function renderer(svg) {
+    const {ink, edge, face, accent, paper, outline, seam} = GuideKit.fineLine();
+    const blue = '#80c3e2', brass = '#f4c66c', green = '#77c8a9';
+    const path = (d, fill = 'none', stroke = ink, width = outline) =>
+      `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"/>`;
+    const rect = (x,y,w,h,fill) => path(`M${x} ${y}h${w}v${h}h${-w}Z`,fill);
+    const label = (x,y,text) => `<text x="${x}" y="${y}" text-anchor="middle" style="font:600 29px system-ui;fill:${ink};stroke:none">${text}</text>`;
+    const group = (transform, body) => `<g transform="${transform}">${body}</g>`;
+    const repeat = (n,fn) => Array.from({length:n},(_,i)=>fn(i)).join('');
 
-    function point(x, r, angle) {
-      const a = (angle + rotation) * rad;
-      const y = r * Math.cos(a), z = r * Math.sin(a);
-      const d = x * Math.sin(yaw) + z * Math.cos(yaw);
-      return [w / 2 + offset + scale * ((x - centre) * Math.cos(yaw) - z * Math.sin(yaw)),
-        h / 2 - scale * (y * Math.cos(elevation) - d * Math.sin(elevation) - height),
-        y * Math.sin(elevation) + d * Math.cos(elevation)];
+    // Unwrap the pitch circle. One 20° pitch spans 200 units. A 4° bevel
+    // occupies 40 units in both directions, so the two slopes meet exactly.
+    function teeth(m) {
+      const x = n => 250 + n * 40 / .14;
+      const row = (phase,start,end,fill) => {
+        const dir = Math.sign(end-start);
+        return repeat(4,i => {
+          const y = ((phase%20 + 20)%20)*10 + (i-2)*200;
+          return group(`translate(${x(start)} ${y}) scale(${dir} 1)`,
+            path(`M0 0L40 -40H${Math.abs(end-start)*40/.14}V40H40Z`,fill) +
+            path('M0 0H40V-40M40 0V40','none',ink,seam));
+        });
+      };
+      const arrow = (x,dir,len) => group(`translate(${x} 45) scale(1 ${dir})`,
+        path(`M0 ${-len}V${len}m-10 -12l10 12l10 -12`,'none',accent,5));
+      const blocking = m.stage >= 2 && m.unlock < 2/3;
+      return `<svg y="94" width="640" height="266" viewBox="0 -175 640 350" preserveAspectRatio="none" overflow="hidden">
+        ${row(m.ring-m.hub+10,m.shift,m.shift+.25,brass)}
+        ${row(m.gear-m.hub+10,.49,1.5,edge)}
+        ${row(0,m.tip,-1,blue)}
+        ${m.stage && m.tip < .88 ? path(`M${x(m.tip)-135} 0h85m-18 -14l18 14l-18 14`,'none',ink,6) : ''}
+      </svg>` + (blocking ? arrow(45,-m.sign,21)+label(165,55,'Bevel push')+
+        (m.stage<4 ? arrow(363,m.sign,34)+label(489,55,'Cone drag') : label(472,55,'No sliding')) :
+        label(110,55,'Sleeve')+label(290,55,'Ring')+label(490,55,'Gear dogs'));
     }
 
-    // Scan-convert a convex face. Shared edges use the same half-open pixel rule.
-    function face(points, colour, light) {
-      let top = h, bottom = 0;
-      for (const p of points) {
-        top = Math.min(top, p[1]);
-        bottom = Math.max(bottom, p[1]);
-      }
-      const rgb = 0xff000000 | Math.round((colour >> 16) * light)
-        | Math.round(((colour >> 8) & 255) * light) << 8 | Math.round((colour & 255) * light) << 16;
-      for (let y = Math.max(0, Math.ceil(top)); y < Math.min(h, bottom); y++) {
-        let left = Infinity, right = -Infinity, near, far;
-        for (let i = 0; i < points.length; i++) {
-          const a = points[i], b = points[(i + 1) % points.length];
-          if ((a[1] > y) === (b[1] > y)) continue;
-          const u = (y - a[1]) / (b[1] - a[1]);
-          const x = a[0] + (b[0] - a[0]) * u, z = a[2] + (b[2] - a[2]) * u;
-          if (x < left) { left = x; near = z; }
-          if (x > right) { right = x; far = z; }
-        }
-        const slope = (far - near) / (right - left);
-        for (let x = Math.max(0, Math.ceil(left)); x < Math.min(w, right); x++) {
-          const i = y * w + x, z = near + slope * (x - left);
-          if (z > depth[i]) { pixels[i] = rgb; depth[i] = z; }
-        }
-      }
+    function endView(m) {
+      const angle = m.ring-m.hub;
+      const circle = (r,c) => `<circle r="${r}" fill="${c}" stroke="${ink}"/>`;
+      const sleeve = circle(168,blue)+circle(143,paper)+repeat(18,i =>
+        group(`rotate(${20*i})`,path('M-10 -144L-8 -116H8L10 -144',blue)));
+      const ring = circle(110,brass)+circle(87,paper)+repeat(18,i =>
+        group(`rotate(${10+20*i})`,path('M-8 -110L-9 -137H9L8 -110',brass)));
+      const stops = repeat(3,i => group(`rotate(${120*i-90})`,
+        rect(-5,-133,10,44,green)+group(`rotate(${angle})`,repeat(2,j =>
+          group(`rotate(${j ? 11 : -11})`,rect(-4,-108,8,22,brass))))));
+      return group('translate(320 180)',sleeve+group(`rotate(${angle})`,ring)+stops+
+        path('M0 -161V-132','none','white',6)+group(`rotate(${angle-10})`,path('M0 -99V-130','none','#111',6)))+
+        label(76,190,'Strut')+path('M118 180H193')+label(560,108,'Sleeve')+path('M508 100H460');
     }
 
-    // A wedge between two axial stations. Vary the radii for cones and
-    // the angular width for chamfers. Both use the same projection.
-    function wedge(x, X, r, R, a, b, colour, A = a, B = b, taper = 0, inner = taper) {
-      const p = point(x,r,a), q = point(x,R,a), s = point(x,R,b), u = point(x,r,b);
-      const P = point(X,r+inner,A), Q = point(X,R+taper,A);
-      const S = point(X,R+taper,B), U = point(X,r+inner,B);
-      const angle = ((a+b)/2 + rotation) * rad;
-      const light = .76 + .22 * Math.cos(angle - .55);
-      face([p,q,s,u], colour, .86);
-      face([P,Q,S,U], colour, .98);
-      face([p,q,Q,P], colour, .92);
-      face([u,s,S,U], colour, .55);
-      face([q,s,S,Q], colour, light);
-      face([p,u,U,P], colour, .61);
+    function section(m) {
+      const x = n => 334 + 144*n;
+      const t = x(m.tip), s = x(m.shift);
+      const half = rect(125,-101,161,72,edge)+rect(125,-119,161,18,face)+
+        path('M328 -29V-65L400 -85V-29Z',face)+rect(400,-104,62,75,edge)+
+        path('M405 -104L425 -126H462V-104Z',face)+rect(462,-150,108,121,face)+
+        rect(462,-167,108,17,edge)+
+        path(`M${s} -66.67l60 -16.67V-99H${s}Z`,brass)+
+        path(`M${s} -99l20 -27h16v27Z`,brass)+
+        rect(s-147,-119,147,18,green)+
+        path(`M${t} -127l-20 8h-216v-34h126v14h45v-14h65Z`,blue)+
+        path(`M${t-236} -127H${t}`,'none',ink,seam);
+      return group('translate(0 180)',rect(14,-29,612,58,edge)+
+        path('M14 0H626','none',ink,seam)+half+group('scale(1 -1)',half));
     }
 
-    function line(from, to, colour, width) {
-      ctx.beginPath();
-      ctx.moveTo(from[0], from[1]);
-      ctx.lineTo(to[0], to[1]);
-      ctx.strokeStyle = colour;
-      ctx.lineWidth = width;
-      ctx.stroke();
-    }
-
-    function label(text, x, y, colour) {
-      ctx.font = '600 36px system-ui';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      const half = ctx.measureText(text).width / 2 + 16;
-      ctx.fillStyle = '#132436';
-      ctx.fillRect(x-half,y-28,2*half,56);
-      ctx.fillStyle = colour;
-      ctx.fillText(text,x,y);
-    }
-
-    // The teeth view looks along the radius. Increasing angle points down.
-    function torque(x, direction, length, text, colour) {
-      const y = 64 + direction * length / 2;
-      line([x,64-direction*length/2],[x,y],colour,10);
-      line([x-15,y-direction*18],[x,y],colour,9);
-      line([x+15,y-direction*18],[x,y],colour,9);
-      label(text,x+152,64,colour);
-    }
-
-    // Isolate the friction surfaces. The steel bore stays cylindrical while
-    // the steel outside and brass inside share the same exaggerated slope.
-    function coneView(m, orbit, section, zoom) {
-      const brass = 0xffbd49, steel = 0xb4cada;
-      const slope = .4, radius = x => .46 + slope*x;
-      const left = .1, right = .9;
-      centre = .5;
-      rotation = elevation = height = 0;
-      if (!section) {
-        scale = 207;
-        yaw = (orbit - 37) * rad;
-        for (let a = 0; a < 360; a += 3) {
-          offset = -w/4;
-          wedge(left,right,radius(left),.98,a,a+3,brass,a,a+3,0,slope*(right-left));
-          offset = w/4;
-          wedge(0,1,.31,radius(0),a,a+3,steel,a,a+3,slope,0);
-        }
-        ctx.putImageData(frame,0,0);
-        return;
+    // Project hollow bodies of revolution. Draw the far rim, outside,
+    // then near annulus. Reverse the order when looking along the other end.
+    function assembly(m, orbit, follow, view) {
+      const parts = view === 'Parts', cone = view === 'Cone';
+      const yaw = (orbit + 29) * rad;
+      const c = Math.cos(yaw), s = Math.sin(yaw);
+      const rot = follow ? 0 : m.hub;
+      const scale = parts ? 62 : 102;
+      const bodies = [];
+      // Keep the shaft behind the annuli except where it emerges at each end.
+      const shaft = (a,b,depth) => {
+        drum(a,b,33,33,0,edge);
+        bodies[bodies.length-1].depth = depth;
+      };
+      function drum(a,b,r,R,bore,fill,teeth=0,phase=0,opacity=1,inner=bore) {
+        const left = s>0;
+        const A = (left ? a : b)*c, B = (left ? b : a)*c;
+        const u = left ? r : R, v = left ? R : r;
+        const hole = left ? bore : inner;
+        const arc = (x,y) => `M${x} ${-y}a${Math.abs(s*y)} ${y} 0 1 1 0 ${2*y}a${Math.abs(s*y)} ${y} 0 1 1 0 ${-2*y}Z`;
+        const rim = (x,y,h) => `<g fill-rule="evenodd">${path(arc(x,y)+arc(x,h),fill)}</g>`;
+        let body = rim(B,v,left ? inner : bore);
+        const sweep = c*s>0 ? 1 : 0;
+        body += path(`M${A} ${-u}L${B} ${-v}A${Math.abs(s*v)} ${v} 0 0 ${sweep} ${B} ${v}L${A} ${u}A${Math.abs(s*u)} ${u} 0 0 ${1-sweep} ${A} ${-u}`,fill);
+        if (teeth) body += repeat(teeth,i => {
+          const angle = (phase+rot+360*i/teeth)*rad;
+          if (Math.sin(angle)*c<0) return '';
+          const pos = (x,r) => `${x+r*s*Math.sin(angle)} ${-r*Math.cos(angle)}`;
+          return path(`M${pos(A,u)}L${pos(B,v)}`,'none',i===0 ? accent : ink,i===0 ? 5 : seam);
+        });
+        body += rim(A,u,hole);
+        // Continue the pitch marks over the exposed face, including when
+        // the axis points straight at the reader and the flanks disappear.
+        if (teeth && Math.abs(s) > .08) body += repeat(teeth,i => {
+          const angle = (phase+rot+360*i/teeth)*rad;
+          const position = r => `${A+r*s*Math.sin(angle)} ${-r*Math.cos(angle)}`;
+          const innerRadius = fill === blue ? hole : u-12;
+          return path(`M${position(innerRadius)}L${position(u)}`, 'none',
+            i === 0 ? accent : ink, i === 0 ? 4 : seam);
+        });
+        bodies.push({depth:(a+b)*s,body:`<g opacity="${opacity}">${body}</g>`});
       }
-
-      yaw = 0;
-      scale = 210 * zoom;
-      const shift = m.shift * 3;
-      centre = .4;
-      height = radius(centre) * Math.min(1, (zoom-1)/2);
-      // A slice through the axis exposes both walls and the empty bore.
-      for (const side of [-1,1]) {
-        const p = (x,r) => point(x,side*r,0);
-        face([p(0,.31),p(0,radius(0)),p(1,radius(1)),p(1,.31)],steel,.74);
-        face([p(left+shift,radius(left)),p(left+shift,.98),
-          p(right+shift,.98),p(right+shift,radius(right))],brass,.72);
-      }
-      ctx.putImageData(frame,0,0);
-      const width = 3 * Math.sqrt(zoom);
-      const inset = width / (2 * scale);
-      for (const side of [-1,1]) {
-        const p = (x,r) => point(x,side*r,0);
-        line(p(left+shift,radius(left)+inset),p(right+shift,radius(right)+inset),'#ffdf7e',width);
-        line(p(0,radius(0)-inset),p(1,radius(1)-inset),'#71efff',width);
-      }
-    }
-
-    return function draw(m, view, follow, orbit, section = false, zoom = 1) {
-      pixels.fill(0);
-      depth.fill(-Infinity);
-      offset = 0;
-      if (view === 'Cone') return coneView(m, orbit, section, zoom);
-      const exploded = view === 'Parts', cut = view === 'Section', teeth = view === 'Teeth';
-      const front = view === 'End', ghost = view === 'Transparent';
-      const fixed = teeth || cut || front;
-      rotation = (fixed || follow ? -m.hub : 0) + (cut ? -90 : 0);
-      yaw = front ? Math.PI / 2 : fixed ? 0 : (orbit - 32) * rad;
-      elevation = teeth ? Math.PI / 2 : fixed ? 0 : .24;
-      scale = exploded ? w / 9.9 : teeth ? w / 2.05 : front ? h / 2.75 : h / 3.65;
-      centre = teeth ? .32 : exploded ? -.48 : 0;
-      height = 0;
-      const steel = 0xb4cada, dark = 0x7793ad, gold = 0xffbd49, blue = 0x38abff, green = 0x53e2b4;
-      const shift = m.shift + (exploded ? 1.02 : 0);
-      const gear = exploded ? 2.25 : 0, hub = exploded ? -.57 : 0;
-      const tip = m.tip - (exploded ? 3.15 : 0);
-      function band(x, X, r, R, colour, taper = 0) {
-        for (let a = 0; a < (cut ? 180 : 360); a += 5) {
-          wedge(x,X,r,R,a-rotation-180,a-rotation-175,colour,undefined,undefined,taper);
-        }
-      }
-      function tooth(x, X, r, R, a, colour) {
-        if (cut && Math.sin((a+rotation)*rad) > .001) return;
-        const shoulder = x + Math.sign(X-x) * .14;
-        wedge(x,shoulder,r,R,a,a,colour,a-4,a+4);
-        wedge(shoulder,X,r,R,a-4,a+4,colour);
-      }
-      if (!teeth && !front && !exploded) band(-1.98,1.98,0,.32,dark);
-      if (!teeth) {
-        if (!front) band(hub-1.46,hub-.33,.32,.82,dark);
-        for (let i = 0; i < 18; i++) {
-          const a = m.hub + 10 + i*20;
-          if (cut && Math.sin((a+rotation)*rad) > .001) continue;
-          if (i % 6 === 4) {
-            const nose = m.shift + (exploded ? .34 : 0);
-            wedge(nose-1.03,nose,.83,1.05,a-3,a+3,green);
-          } else if (!front) wedge(hub-1.46,hub-.33,.82,1.07,a-4,a+4,steel);
-        }
-      }
-      const coneStart = gear - .04;
-      const slope = .14 / .5;
-      const bore = .56 + .04 * slope;
-      if (!front) band(coneStart,gear+.46,.32,.56,steel,.14);
-      if (!front) {
-        band(gear+.46,gear+.89,.32,.88,dark);
-        band(gear+.89,gear+1.52,.32,1.35,steel);
-        for (let i = 0; i < 36; i++) {
-          const a = m.gear + i*10;
-          if (!cut || Math.sin((a+rotation)*rad) <= .001)
-            wedge(gear+.89,gear+1.52,1.34,1.55,a-2.8,a+2.8,i ? dark : 0xffffff);
-        }
-        for (let i = 0; i < 18; i++)
-          tooth(gear+.49,gear+.89,.87,1.08,m.gear+10+i*20,i ? steel : 0xffffff);
-      }
-      // The ring's tapered bore coincides with the cone only after initial travel.
-      if (!front) {
-        const base = teeth ? 0x90571e : gold;
-        band(shift,shift+.42,bore,.75,base,.42*slope);
-        band(shift,shift+.25,.73,.89,base);
+      if (cone) {
+        drum(-235,-120,136,136,72,brass,0,0,1,118);
+        drum(104,246,65,122,44,edge);
       } else {
-        // Keep a thin web joining the teeth behind the exposed stops.
-        band(shift-.21,shift-.19,.73,.9,0xa9752e);
-      }
-      for (let i = 0; i < 18; i++) {
-        const a = m.ring + 10 + i*20;
-        tooth(shift,shift+.25,.88,1.08,a,gold);
-        if (i % 6 === 4 && !teeth && (!cut || Math.sin((a+rotation)*rad) <= .001)) {
-          for (const side of [-1,1]) {
-            const lug = a + side*11;
-            wedge(shift-.18,shift,.77,.88,lug-2,lug+2,gold);
-          }
+        const g = parts ? 182 : 0, h = parts ? -52 : 0;
+        const t = parts ? -188 : m.tip*scale;
+        const ring = m.shift*scale+(parts ? 74 : 0);
+        const phase = m.gear-m.hub;
+        if (!parts) {
+          shaft(-149,155,1000);
+          shaft(-241,-149,-390*s);
+          shaft(155,241,396*s);
         }
-      }
-      if (ghost) under.set(pixels);
-      if (!teeth) {
-        band(tip-1.64,tip,1.1,1.19,blue);
-        band(tip-1.64,tip-.8,1.18,1.28,blue);
-        band(tip-.47,tip,1.18,1.28,blue);
-      }
-      for (let i = 0; i < 18; i++) {
-        if (teeth && i !== 0 && i !== 1 && i !== 17) continue;
-        tooth(tip,tip-1.64,.91,1.11,m.hub+i*20,blue);
-      }
-      if (ghost) {
-        for (let i = 0; i < pixels.length; i++) {
-          if (under[i] && pixels[i] !== under[i])
-            pixels[i] = under[i] - ((under[i] >>> 2) & 0x3f3f3f) + ((pixels[i] >>> 2) & 0x3f3f3f);
+        drum(h-1.46*scale,h-.33*scale,scale,scale,scale*.33,edge,18,10);
+        // Three struts sit 120° apart. In Parts they move out of the hub slots.
+        for (let i=0; i<3; i++) {
+          const angle = (rot+90+i*120)*rad;
+          const z = Math.sin(angle)*scale;
+          const y = -Math.cos(angle)*scale;
+          const nose = parts ? 32 : m.shift*scale;
+          const length = parts ? 64 : 105;
+          const x = nose*c+z*s;
+          bodies.push({ depth: (2*nose-length)*s-2*z*c,
+            body: path(`M${x} ${y-7}h${-length*c}v14H${x}Z`,green) });
         }
+        drum(g-.04*scale,g+.46*scale,.56*scale,.7*scale,.33*scale,face);
+        drum(g+.49*scale,g+.89*scale,scale,scale,.33*scale,edge,18,phase+10);
+        drum(g+.89*scale,g+1.52*scale,1.48*scale,1.48*scale,.33*scale,face,36,phase);
+        drum(ring,ring+.42*scale,scale,scale,.57*scale,brass,18,m.ring-m.hub+10,1,.69*scale);
+        const ghost = parts ? 1 : .33;
+        drum(t-1.64*scale,t,1.18*scale,1.18*scale,scale,blue,18,0,ghost);
+        drum(t-.47*scale,t,1.28*scale,1.28*scale,scale,blue,18,0,ghost);
+        drum(t-1.64*scale,t-.8*scale,1.28*scale,1.28*scale,scale,blue,0,0,ghost);
       }
-      ctx.putImageData(frame,0,0);
-      if (cut) {
-        line(point(shift,bore+.014,-rotation),point(shift+.42,bore+.42*slope+.014,-rotation),'#ffdf7e',3);
-        line(point(coneStart,.546,-rotation),point(gear+.46,.686,-rotation),'#71efff',3);
+      return group('translate(320 180)',bodies.sort((a,b)=>b.depth-a.depth).map(b=>b.body).join(''));
+    }
+
+    function cutCone(m, zoom) {
+      const shift = m.shift*420;
+      const half = path('M0 -44V-65L200 -145V-44Z',edge)+
+        group(`translate(${shift} 0)`,path('M20 -73V-164H180V-137Z',brass)+
+          path('M20 -75L180 -139','none','#8e5707',3))+
+        path('M0 -63L200 -143','none','#216481',3);
+      return group(`translate(320 ${180+105*(zoom-1)}) scale(${zoom}) translate(-100 0)`,
+        half+group('scale(1 -1)',half));
+    }
+    return (m,view,follow,orbit,cut,zoom) => {
+      const body = view==='Teeth' ? teeth(m) : view==='End' ? endView(m) :
+        view==='Section' ? section(m) : view==='Cone' && cut ? cutCone(m,zoom) : assembly(m,orbit,follow,view);
+      svg.innerHTML = `<g stroke-width="${outline}" stroke-linejoin="round" stroke-linecap="round">${body}</g>`;
+    };
+  }
+  function quickAccess(root, turn, {direction, camera, jump, follow, section, zoom, slider, play, speed}) {
+    const scene = root.querySelector('.syn-scene');
+    const tools = root.querySelector('.syn-tools');
+    const readout = root.querySelector('.syn-speed');
+    const note = root.querySelector('.syn-note');
+    const cutaway = section.parentElement;
+    scene.id = 'dr-scene';
+    scene.setAttribute('role','tabpanel');
+
+    // The model keeps its original controls and change handlers off the page.
+    function buttons(select, title, className) {
+      const views = select === camera;
+      const group = document.createElement('div');
+      group.className = className;
+      group.setAttribute('role', views ? 'tablist' : 'group');
+      group.setAttribute('aria-label', title);
+      for (const [i, option] of Array.from(select.options).entries()) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = option.text.replace(/^\d+\. /, '');
+        if (views) {
+          button.id = 'dr-camera-' + i;
+          button.setAttribute('role', 'tab');
+          button.setAttribute('aria-controls', scene.id);
+        }
+        button.onclick = () => {
+          if (select !== jump && select.selectedIndex === i) return;
+          select.selectedIndex = i;
+          select.dispatchEvent(new Event('change'));
+        };
+        group.append(button);
       }
-      if (teeth && m.stage >= 2 && m.unlock < 2/3) {
-        ctx.fillStyle = '#132436';
-        ctx.fillRect(0,0,w,127);
-        torque(94,-m.sign,64,'Bevel push','#81cfff');
-        if (m.stage < 4) torque(492,m.sign,100,'Cone drag','#ffdf7e');
-        else label('No sliding',648,64,'#ffdf7e');
-      }
-      if (teeth && m.stage > 0 && m.tip < .88) {
-        const x = point(tip,1,0)[0] - 48;
-        ctx.fillStyle = 'white';
-        ctx.beginPath();
-        ctx.moveTo(x,h/2);
-        ctx.lineTo(x-30,h/2-16);
-        ctx.lineTo(x-30,h/2-5);
-        ctx.lineTo(x-113,h/2-5);
-        ctx.lineTo(x-113,h/2+5);
-        ctx.lineTo(x-30,h/2+5);
-        ctx.lineTo(x-30,h/2+16);
-        ctx.fill();
-      }
+      group.onkeydown = event => {
+        const n = group.children.length;
+        const i = select.selectedIndex;
+        const to = {ArrowLeft:(i+n-1)%n, ArrowRight:(i+1)%n, Home:0, End:n-1}[event.key];
+        if (to === undefined) return;
+        event.preventDefault();
+        group.children[to].click();
+        group.children[to].focus();
+      };
+      return group;
+    }
+
+    const tabs = buttons(camera, 'Camera view', 'dr-tabs');
+    const shifts = buttons(direction, 'Shift direction', 'dr-buttons dr-direction');
+    const sheet = document.createElement('link');
+  sheet.rel = 'stylesheet';
+  sheet.href = 'widgets/design-rules.css';
+  document.head.append(sheet);
+
+  const stages = buttons(jump, 'Jump to stage', 'dr-buttons dr-stages');
+    const meta = document.createElement('div');
+    meta.className = 'dr-meta';
+    meta.append(shifts, follow.parentElement, cutaway, readout);
+
+    function track(row, title, input, output) {
+      row.className = 'dr-track';
+      const label = document.createElement('label');
+      label.textContent = title;
+      input.id = input === zoom ? 'dr-zoom' : 'dr-progress';
+      label.htmlFor = input.id;
+      output.htmlFor.add(input.id);
+      output.setAttribute('aria-live', 'off');
+      row.replaceChildren(label, input, output);
+    }
+    const progress = document.createElement('output');
+    const timeline = document.createElement('div');
+    track(timeline, 'Progress', slider, progress);
+    track(tools, 'Zoom', zoom, tools.querySelector('output'));
+    const rates = buttons(speed, 'Playback speed', 'dr-buttons');
+    const playback = document.createElement('div');
+    playback.className = 'syn-play';
+    playback.append(play, rates);
+    speed.onchange = () => mark(rates, speed, 'aria-pressed');
+    const orbit = document.createElement('div');
+    orbit.className = 'dr-buttons syn-orbit';
+    for (const step of [-15,15]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = step < 0 ? 'Turn left' : 'Turn right';
+      button.onclick = () => turn(step);
+      orbit.append(button);
+    }
+    root.replaceChildren(tabs, scene, orbit, meta, timeline, tools, stages);
+    if (root.dataset.widget === 'synchroniser') root.append(playback);
+    root.append(note);
+
+    function mark(group, select, attr) {
+      Array.from(group.children).forEach((button, i) => {
+        const selected = select.selectedIndex === i;
+        button.setAttribute(attr, selected);
+        button.tabIndex = selected ? 0 : -1;
+      });
+    }
+    return function sync() {
+      orbit.hidden = follow.disabled && tools.hidden;
+      for (const button of orbit.children) button.disabled = follow.disabled;
+      mark(rates, speed, 'aria-pressed');
+      mark(tabs, camera, 'aria-selected');
+      scene.setAttribute('aria-labelledby', tabs.children[camera.selectedIndex].id);
+      mark(shifts, direction, 'aria-pressed');
+      mark(stages, jump, 'aria-pressed');
+      cutaway.hidden = tools.hidden;
+      progress.value = Math.round(slider.valueAsNumber / Number(slider.max) * 100) + '%';
     };
   }
 
-  function make(root, configureControls) {
+  function make(root) {
     const views = ['Transparent', 'Parts', 'Section', 'End', 'Teeth', 'Cone'];
-    const hints = [
-      'The blue sleeve surrounds the hub. Drag sideways to turn the assembly.',
-      'From left to right, find the sleeve, hub, green struts, brass ring and gear. Drag to turn.',
-      'The front half is open. Look below the brass teeth for the cone, which widens to the right.',
-      'The gear and part of the ring are hidden. Look at the green strut between two brass stops at nine o’clock.',
-      'The white arrow shows the fork push. The coloured arrows show which way each contact tries to turn the ring.',
-      'Drag sideways to see the narrow end, wide end and central hole. The taper is exaggerated for clarity.'
-    ];
-    root.classList.add('syn');
+    root.classList.add('syn', 'dr-demo');
     root.innerHTML = `
       <div class="syn-bar">
         <select aria-label="Shift direction"><option>Upshift</option><option>Downshift</option></select>
@@ -307,16 +320,15 @@
         <label><input type="checkbox" checked> Follow hub</label>
       </div>
       <div class="syn-scene">
-        <canvas width="900" height="466" role="img"></canvas>
+        <svg viewBox="0 0 640 360" role="img"></svg>
         <div class="syn-key"><span>Sleeve</span><span>Struts</span><span>Ring</span><span>Gear</span></div>
         <div class="syn-surfaces" hidden><span>Brass ring</span><span>Steel cone</span></div>
       </div>
       <div class="syn-tools" hidden>
-        <label><input type="checkbox"> Cutaway</label>
+        <label><input type="checkbox" checked> Cutaway</label>
         <label>Zoom <input type="range" min="1" max="4" step=".1" value="1"> <output>1×</output></label>
       </div>
-      <div class="syn-hint"></div>
-      <div class="syn-speed"></div>
+      <div class="syn-speed"><span>Sleeve 1,200 rpm</span> <span></span></div>
       <input type="range" min="0" max="600" value="0" aria-label="Shift progress">
       <div class="syn-bar">
         <button type="button">Play</button>
@@ -328,10 +340,10 @@
     const [follow, section, zoom, slider] = root.querySelectorAll('input');
     const tools = root.querySelector('.syn-tools'), surfaces = root.querySelector('.syn-surfaces');
     const key = root.querySelector('.syn-key'), factor = tools.querySelector('output');
-    const canvas = root.querySelector('canvas'), play = root.querySelector('button');
-    const note = root.querySelector('.syn-note'), hint = root.querySelector('.syn-hint');
-    const readout = root.querySelector('.syn-speed');
-    const draw = renderer(canvas);
+    const svg = root.querySelector('svg'), play = root.querySelector('button');
+    const note = root.querySelector('.syn-note');
+    const gearSpeed = root.querySelector('.syn-speed span:last-child');
+    const draw = renderer(svg);
     let t = 0, orbit = 0, running = false, previous, frame, drag, trackHub = true;
     function render() {
       const sign = direction.selectedIndex ? -1 : 1;
@@ -340,15 +352,14 @@
       const fixed = cone ? section.checked : camera.selectedIndex >= 2;
       tools.hidden = surfaces.hidden = !cone;
       key.hidden = follow.parentElement.hidden = cone;
+      key.children[1].hidden = camera.value === 'Teeth';
+      key.children[3].hidden = camera.value === 'End';
       factor.textContent = zoom.value + '×';
       surfaces.firstElementChild.textContent = section.checked ? 'Ring inside' : 'Brass ring';
       surfaces.lastElementChild.textContent = section.checked ? 'Cone outside' : 'Steel cone';
       follow.disabled = fixed;
       follow.checked = fixed || trackHub;
-      canvas.style.cursor = fixed ? 'default' : 'ew-resize';
-      hint.textContent = cone && section.checked ?
-        'The yellow and cyan edges meet at Contact. Zoom in on the upper wall. The taper and initial gap are exaggerated.' :
-        hints[camera.selectedIndex] + (fixed ? ' The camera follows the hub.' : '');
+      svg.style.cursor = fixed ? 'default' : 'ew-resize';
       const message = [
         'The wheels turn the hub and sleeve together. The loose gear turns ' + (sign > 0 ? 'faster.' : 'more slowly.'),
         'The sleeve carries the green struts towards the gear. They press the brass ring onto the cone. Friction turns the ring to its stop.',
@@ -361,15 +372,15 @@
           'The sleeve overlaps both hub and gear teeth. They now turn together even without friction at the cone.'
       ][m.stage];
       if (note.textContent !== message) note.textContent = message;
-      canvas.setAttribute('aria-label', cone ? (section.checked ?
+      svg.setAttribute('aria-label', cone ? (section.checked ?
         'Axial cutaway of the ring and cone. ' + (m.shift < 0 ? 'The surfaces are apart.' : 'The surfaces touch.') :
         'Brass ring on the left. The hollow steel cone on the right widens towards the gear.') : camera.value + ' view. ' + message);
-      readout.textContent = 'Sleeve 1,200 rpm   ·   Gear ' + Math.round(m.rpm).toLocaleString('en') + ' rpm';
+      gearSpeed.textContent = 'Gear ' + Math.round(m.rpm).toLocaleString('en') + ' rpm';
       jump.selectedIndex = m.stage;
       slider.value = Math.round(t * 100);
       slider.setAttribute('aria-valuetext', stages[m.stage] + ', ' + Math.round(t/end*100) + '%');
       play.textContent = running ? 'Pause' : t === end ? 'Replay' : 'Play';
-      if (syncControls) syncControls();
+      syncControls();
       draw(m, camera.value, follow.checked, orbit, section.checked, zoom.valueAsNumber);
     }
     function pause() {
@@ -405,11 +416,7 @@
     jump.onchange = () => seek(stops[jump.selectedIndex]);
     camera.onchange = () => {
       orbit = 0;
-      if (camera.value === 'Cone') {
-        pause();
-        section.checked = false;
-        zoom.value = 1;
-      }
+      if (camera.value === 'Cone') pause();
       render();
     };
     section.onchange = () => {
@@ -419,20 +426,20 @@
     zoom.oninput = () => { section.checked = true; render(); };
     follow.onchange = () => { trackHub = follow.checked; render(); };
     direction.onchange = render;
-    canvas.onpointerdown = e => {
+    svg.onpointerdown = e => {
       if (follow.disabled) return;
-      canvas.setPointerCapture(e.pointerId);
+      svg.setPointerCapture(e.pointerId);
       drag = e.clientX;
     };
-    canvas.onpointermove = e => {
-      if (drag === undefined || !canvas.hasPointerCapture(e.pointerId)) return;
-      orbit += (e.clientX - drag) * 230 / canvas.clientWidth;
+    svg.onpointermove = e => {
+      if (drag === undefined || !svg.hasPointerCapture(e.pointerId)) return;
+      orbit += (e.clientX - drag) * 230 / svg.clientWidth;
       drag = e.clientX;
       render();
     };
-    canvas.onlostpointercapture = () => { drag = undefined; };
+    svg.onlostpointercapture = () => { drag = undefined; };
     // The guide writers’ comparison can present the same controls in different layouts.
-    const syncControls = configureControls?.({ direction, camera, speed, jump, follow, section, zoom, slider, play });
+    const syncControls = quickAccess(root, step => { orbit += step; render(); }, { direction, camera, speed, jump, follow, section, zoom, slider, play });
     render();
   }
 
