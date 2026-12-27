@@ -37,94 +37,70 @@
   }).join('');
 
   function fanDiagram(id, inOil, housed) {
-    var height = housed ? 216 : 188;
-    var labelY = housed ? 25 : (inOil ? 171 : 174);
-    var drawing = 'A desk fan blows air onto the folded blades of a paper pinwheel, making it spin.';
-    if (housed) {
-      drawing = 'With the housing, oil flows through the turbine and loops back to the impeller. In the open bath some oil misses the turbine.';
-    } else if (inOil) {
-      drawing = 'Oil flows from the impeller to the folded blades of the pinwheel-shaped turbine, then spreads into the bath.';
-    }
+    var drawing = inOil ? 'Oil passes from the impeller to the turbine. In an open bath it disperses. A housing guides it back below the wheels.' :
+      'A desk fan blows air onto the folded blades of a paper pinwheel, making it spin.';
+    // Both open views use the same streamlines. In the casing, follow one
+    // continuous circuit clockwise, including the return below the divider.
     return `
-      <svg viewBox="0 0 420 ${height}" role="img" aria-label="${drawing}">
-        <rect x="0" y="4" width="420" height="${height - 8}" rx="10" fill="var(--fig-fill)"/>
+      <svg class="fan-section" viewBox="0 0 420 244" role="img" aria-label="${drawing}">
         <defs>
-          <marker id="${id}-arrow" viewBox="0 0 8 8" refX="0" refY="4" markerWidth="5" markerHeight="5" orient="auto">
-            <path d="M0 0 L8 4 L0 8 Z" fill="var(--fig-blue)"/>
+          <marker id="${id}-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse"
+                  markerWidth="13" markerHeight="13" orient="auto">
+            <path d="M0 0L10 5L0 10L2 5Z" fill="var(--fig-blue)"/>
           </marker>
+          <path id="${id}-loop" d="M80 95H340 A42 42 0 0 1 340 179H80 A42 42 0 0 1 80 95Z"/>
+          <g id="${id}-jet"><path d="M130 95H288"/><path d="M130 115H288"/><path d="M130 135H288"/></g>
         </defs>
-
-        ${inOil ? `<rect data-bath y="4" width="420" height="${height - 8}" rx="10"
-                       fill="var(--fig-red)" fill-opacity=".14"/>` : ''}
-        ${housed ? `<g data-shell stroke="var(--fig-muted)" stroke-width="3">
-          <rect x="14" y="51" width="392" height="134" rx="58" fill="var(--fig-red)" fill-opacity=".14"/>
-          <rect x="67" y="143" width="286" height="13" rx="6.5" fill="var(--fig-fill)"/>
+        <g fill="var(--fine-ink)" font-size="20" text-anchor="middle" font-weight="600">
+          <text x="80" y="30">${inOil ? 'Impeller' : 'Desk fan'}</text>
+          <text x="340" y="30">${inOil ? 'Turbine' : 'Pinwheel'}</text>
         </g>
-        <g data-flow fill="none" stroke="var(--fig-blue)">
-          <g data-shell>
-            <g data-flow-motion stroke-width="3" stroke-dasharray="5 19" stroke-linecap="round">
-              <path d="M86 72 H334 C407 72 407 170 334 170 H86 C13 170 13 72 86 72 Z"/>
-              <path d="M48 157 Q38 121 86 121 H334 Q382 121 372 157"/>
-            </g>
-            <path d="M237 170 H178" stroke-width="2.5" marker-end="url(#${id}-arrow)"/>
-            <path d="M381 114 l7 12 6 -13 Z M26 126 l6 -13 7 12 Z" fill="var(--fig-blue)"/>
-          </g>
-          <g data-bath data-return-motion opacity=".45" stroke-width="2" stroke-dasharray="5 19" stroke-linecap="round">
-            <path d="M86 72 H334 Q369 72 382 56 M86 121 H334 Q369 121 382 137"/>
-            <path d="M106 64 C210 64 241 39 352 39 M106 129 C210 129 241 158 352 158"/>
-          </g>
-          <g data-shell stroke-width="2.5" marker-end="url(#${id}-arrow)">
-            <path d="M178 72 H237"/>
-            <path d="M178 121 H237"/>
-          </g>
-          <g fill="var(--fig-ink)" stroke="none" font-size="15" text-anchor="middle">
-            <text data-shell x="210" y="102">Through the turbine</text>
-          </g>
+        ${inOil ? `<g data-bath fill="#faefdd" stroke="var(--fine-ink)" stroke-width="1.6">
+          <path d="M10 48V196H410V48" />
+          <path d="M10 48H410" stroke-dasharray="9 5" stroke-width=".9"/>
+        </g>` : `<g fill="var(--fine-edge)" stroke="var(--fine-ink)" stroke-width="1.6">
+          <path d="M46 112H55V185H82Q89 185 89 193H24Q24 185 32 185H46Z"/>
+          <rect x="25" y="99" width="55" height="32" rx="6"/>
+          <path d="M34 106V123M40 106V123M46 106V123M337 115H343V194H337Z"/>
+          <ellipse cx="80" cy="115" rx="37" ry="58" fill="var(--fine-face)"/>
+          <ellipse cx="80" cy="115" rx="34" ry="54" fill="none" stroke-width=".85"/>
+        </g>`}
+        ${housed ? `<g data-shell fill="var(--fine-edge)" stroke="var(--fine-ink)" stroke-width="1.6">
+          <rect x="9" y="47" width="402" height="153" rx="66"/>
+          <rect x="15" y="53" width="390" height="141" rx="60" fill="#faefdd"/>
+          <rect x="115" y="151" width="190" height="10" rx="5"/>
         </g>` : ''}
-
-        ${inOil ? '' : `<g fill="none" stroke="var(--fig-muted)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M79 98 V151 M54 151 H104"/>
-          <path d="M334 97 V154" stroke-width="5"/>
-          <rect x="47" y="85" width="35" height="23" rx="5" fill="var(--fig-fill)"/>
-          <path d="M47 96 H38 Q29 96 29 87 V75"/>
-        </g>`}
-
-        <g transform="translate(86 97) scale(.62 1)">
-          ${inOil ? '' : '<circle r="49" fill="var(--fig-fill)" stroke="var(--fig-muted)" stroke-width="2.5"/>'}
-          <g data-powered-rotation fill="var(--fig-orange)">${blades}</g>
-          <circle r="7" fill="var(--fig-ink)"/>
-        </g>
-        <g transform="translate(334 97) scale(${inOil ? '.68 .85' : '.83 1'})">
-          <g data-driven-rotation fill="var(--fig-blue)" transform="rotate(24)">${pinwheel}</g>
-          <circle r="${inOil ? 7 : 5}" fill="var(--fig-ink)"/>
-        </g>
-
-        ${housed ? '' : `<g data-flow aria-hidden="true">
-          <text x="210" y="64" fill="var(--fig-ink)" font-size="14" text-anchor="middle">${inOil ? 'Oil flow' : 'Airflow'}</text>
-          <g fill="none" stroke="var(--fig-blue)" stroke-width="${inOil ? 3 : 2}" marker-end="url(#${id}-arrow)">
-            <path d="M126 78 H279"/>
-            <path d="M126 97 H279"/>
-            <path d="M126 116 H279"/>
-          </g>
-          <path data-flow-motion d="M126 78 H279 M126 97 H279 M126 116 H279" fill="none"
-                stroke="var(--fig-blue)" stroke-width="4" stroke-dasharray="6 18"/>
-          ${inOil ? `<g fill="none" stroke="var(--fig-blue)" stroke-width="1.5"
-             opacity=".6" marker-end="url(#${id}-arrow)">
-            <path d="M368 86 Q387 74 385 60"/>
-            <path d="M368 108 Q387 120 385 134"/>
+        <g data-flow fill="none" stroke="var(--fig-blue)" stroke-width="1.6">
+          ${housed ? `<g data-shell>
+            <use href="#${id}-loop"/>
+            <use href="#${id}-loop" data-flow-motion stroke-width="3" stroke-dasharray="6 18"/>
+            <g marker-end="url(#${id}-arrow)"><path d="M176 95H240"/><path d="M244 179H180"/><path d="M382 134V142"/><path d="M38 142V134"/></g>
           </g>` : ''}
-        </g>`}
-
-        <g fill="var(--fig-ink)" font-size="16" text-anchor="middle">
-          <text x="86" y="${labelY}">${inOil ? 'Impeller' : 'Desk fan'}</text>
-          <text x="334" y="${labelY}">${inOil ? 'Turbine' : 'Pinwheel'}</text>
-          ${housed ? '<text data-shell x="210" y="205">Back to the impeller</text><text data-bath x="210" y="205">Oil spreads into the bath</text>' : ''}
+          <g data-bath>
+            <use href="#${id}-jet" marker-end="url(#${id}-arrow)"/>
+            <use href="#${id}-jet" ${housed ? 'data-return-motion' : 'data-flow-motion'} stroke-width="3" stroke-dasharray="6 18"/>
+            ${inOil ? `<g marker-end="url(#${id}-arrow)"><path d="M370 90Q395 81 395 60"/><path d="M370 140Q395 149 395 176"/></g>` : ''}
+          </g>
+          <g stroke="none" fill="var(--fine-ink)" text-anchor="middle" font-size="19">
+            <text x="210" y="79">${inOil ? 'Oil flow' : 'Airflow'}</text>
+            ${housed ? '<text data-shell x="210" y="230">Back to the impeller</text>' : ''}
+            <text data-bath x="210" y="230">${inOil ? 'Oil spreads into the bath' : 'Air reaches the pinwheel'}</text>
+          </g>
+        </g>
+        <g stroke="var(--fine-ink)" stroke-width="1.6" stroke-linejoin="round">
+          <g transform="translate(80 115) scale(.75 1.18)">
+            <g data-powered-rotation fill="#ed9c58">${blades}</g>
+            <circle r="8" fill="var(--fine-face)"/><circle r="3" fill="var(--fine-ink)"/>
+          </g>
+          <g transform="translate(340 115) scale(.73 1.12)">
+            <g data-driven-rotation fill="#88bad3" transform="rotate(24)">${pinwheel}</g>
+            <circle r="6" fill="var(--fine-face)"/>
+          </g>
         </g>
       </svg>`;
   }
 
-  // One oblique projection, viewed from the engine end. The impeller's back
-  // faces us, while the turbine hides the near end of its shaft.
+  // Viewed from the engine end. The impeller back faces us.
   function rotatingWheels(id) {
     function shaft(start, end) {
       var outline = `M${start} -10 H${end} a5.5 10 0 0 1 0 20 H${start} Z`;
@@ -633,6 +609,7 @@
       return;
     }
     var cutaway = stage === 'shaped-wheels';
+    if (!cutaway) root.classList.add('fan-demo');
     var compareHousing = stage === 'housing';
     var housed = cutaway || compareHousing;
     var inOil = housed || stage === 'oil';
@@ -648,18 +625,24 @@
         <output for="${id}-resistance" data-resistance-value></output>
       </div>
       <div class="w-readout" aria-live="polite">
-        <div><span data-power-label></span> <strong data-fan-watts></strong> <span data-power-context></span></div>
-        <div data-fan-status></div>
+        <div class="fan-power"><div aria-hidden="true">${inOil ? 'Impeller needs 999.9 W to hold this speed.' : 'Fan draws less than 0.1 W from the socket.'}</div>
+        <div><span data-power-label></span> <strong data-fan-watts></strong> <span data-power-context></span></div></div>
+        <div class="fan-status">
+          <div data-fan-status></div>
+          <div aria-hidden="true">${inOil ? 'The moving oil still pushes on the stationary turbine.' : 'The fan keeps blowing while you hold the pinwheel still.'}</div>
+        </div>
         <div class="fan-energy">
           <strong data-energy-title></strong>
           <div class="fan-energy-bar" aria-hidden="true">
             <span data-fan-turning></span><span data-fan-air-heat></span>
           </div>
+          <div class="fan-shares">
+          ${compareHousing ? '<div class="fan-energy-labels" aria-hidden="true"><span></span><span><strong>100%</strong> oil motion and heat</span></div>' : ''}
           <div class="fan-energy-labels" data-fan-energy-labels>
             <span><strong data-fan-turning-share></strong> <span data-turning-label></span></span>
             <span><strong data-fan-air-heat-share></strong> <span data-heat-label></span></span>
           </div>
-          <div data-fan-no-airflow hidden>The fluid is still.</div>
+          <div data-fan-no-airflow hidden>The fluid is still.</div></div>
         </div>
       </div>`;
 
@@ -717,7 +700,7 @@
       var airHeatPercent = blowing ? 100 - turningPercent : 0;
       turningSegment.style.width = turningShare.textContent = turningPercent + '%';
       airHeatSegment.style.width = airHeatShare.textContent = airHeatPercent + '%';
-      energyLabels.hidden = !blowing;
+      energyLabels.style.visibility = blowing ? '' : 'hidden';
       noAirflow.hidden = blowing;
     }
 

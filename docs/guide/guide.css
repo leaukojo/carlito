@@ -1008,3 +1008,36 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
   #cylinder-head-cutaway figure { grid-template-columns: 1fr; gap: .5rem; }
 }
 #cylinder-head-cutaway figcaption :is(span, a:first-of-type) { white-space: nowrap; }
+
+/* The clutch and fan sections share a fixed paper and themed controls. */
+.widget:is(.fan-demo, [data-widget="diaphragm-spring"]) {
+  container-type: inline-size; padding: .65rem; line-height: 1.35;
+}
+.fan-section, [data-widget="diaphragm-spring"] svg {
+  --fig-fill: var(--fine-paper); --fig-muted: var(--fine-ink); --fig-ink: var(--fine-ink);
+  --fig-orange: #ac4818; --fig-blue: #195e84;
+  background: var(--fine-paper); border-radius: .4rem;
+  stroke-linecap: var(--fine-cap); stroke-linejoin: var(--fine-join);
+}
+.widget:is(.fan-demo, [data-widget="diaphragm-spring"]) .w-controls {
+  grid-template-columns: auto minmax(0,1fr) 7em; margin: 0;
+}
+.widget:is(.fan-demo, [data-widget="diaphragm-spring"]) input[type="range"] {
+  min-width: 0; height: 44px; margin: 0;
+}
+.fan-demo > label { display: flex; align-items: center; min-height: 44px; gap: .45em; }
+.fan-demo input[type="checkbox"] { width: 1.3em; height: 1.3em; accent-color: var(--accent); }
+.fan-status, .fan-power, .fan-shares, [data-widget="diaphragm-spring"] .w-readout { display: grid; }
+:is(.fan-status,.fan-power,.fan-shares,[data-widget="diaphragm-spring"] .w-readout) > div { grid-area: 1/1; }
+:is(.fan-status,.fan-power,[data-widget="diaphragm-spring"] .w-readout) > [aria-hidden] { visibility: hidden; }
+.widget .fan-shares .fan-energy-labels { display: grid; grid-template-columns: 1fr 1fr; }
+.fan-shares .fan-energy-labels strong { display: inline-block; min-width: 4ch; }
+@container (max-width: 31rem) {
+  .widget:is(.fan-demo, [data-widget="diaphragm-spring"]) .w-controls {
+    grid-template-columns: 1fr auto; gap: 0 .3rem;
+  }
+  .widget:is(.fan-demo, [data-widget="diaphragm-spring"]) .w-controls input { grid-column: 1/-1; grid-row: 2; }
+  .widget.fan-demo .w-controls input[data-resistance] { grid-row: 4; }
+}
+.fan-shares > [aria-hidden] { visibility: hidden; }
+.widget.fan-demo .w-controls output { min-width: 5.3em; }

@@ -85,10 +85,10 @@
 
   function make(root) {
     var id = 'diaphragm-pedal-' + ++widgetCount;
-    var steel = `url(#${id}-steel)`;
-    var side = 'color-mix(in srgb, var(--fig-grid), var(--fig-ink) 28%)';
-    var bearingSide = 'color-mix(in srgb, var(--fig-grid), var(--fig-blue) 37%)';
-    var sleeveSide = 'color-mix(in srgb, var(--fig-grid), var(--fig-ink) 48%)';
+    var steel = 'var(--fine-face)';
+    var side = 'var(--fine-edge)';
+    var bearingSide = '#b2d5e5';
+    var sleeveSide = '#91aaa6';
     root.innerHTML = `
       <div class="w-controls">
         <label for="${id}">Clutch pedal</label>
@@ -96,13 +96,6 @@
         <output for="${id}" aria-live="off"></output>
       </div>
       <svg viewBox="0 0 440 283" role="img" aria-label="Angled cutaway of a clutch viewed from the gearbox side. The crankshaft connects to the engine flywheel. The release bearing wraps around the guide sleeve and slides along it. The cut end of the sleeve shows the gearbox input shaft inside.">
-        <defs>
-          <linearGradient id="${id}-steel" x2="0%" y2="100%">
-            <stop stop-color="var(--fig-fill)"/>
-            <stop offset="37%" stop-color="var(--fig-grid)"/>
-            <stop offset="100%" stop-color="${side}"/>
-          </linearGradient>
-        </defs>
         <rect width="440" height="283" rx="10" fill="var(--fig-fill)"/>
         <g stroke="var(--fig-muted)" stroke-width="1.3" stroke-linejoin="round">
           <path d="M${point(14, 0, 0)}L${point(370, 0, 0)}" stroke-dasharray="5 4"/>
@@ -129,7 +122,7 @@
           <path d="${cylinderSide(SLEEVE_START, BEARING_FACE, SLEEVE_RADIUS)}" fill="${sleeveSide}"/>
           <g data-plate>
             <path d="${band(166, 73, PLATE_FACE, 73, 141, 270)}" fill="${side}"/>
-            <path d="${band(PLATE_FACE, 73, PLATE_FACE, 45, 141, 436)}" fill="${steel}"/>
+            <path d="${band(PLATE_FACE, 73, PLATE_FACE, 45, 141, 436)}" fill="#ed9c58"/>
           </g>
           <g fill="var(--fig-orange)" stroke="var(--fig-fill)" stroke-width=".9">
             <path data-rim/>
@@ -148,33 +141,33 @@
           <ellipse data-shaft cx="${SLEEVE_END}" cy="${axisY(SLEEVE_END)}" rx="${SHAFT_RADIUS * FACE_SCALE}" ry="${SHAFT_RADIUS}" fill="var(--fig-blue)"/>
         </g>
         <g fill="none" stroke="var(--fig-muted)" stroke-width="1.15" stroke-linejoin="round">
-          <path d="M63 57L${point(149, 89, 225)} M61 117L${point(51, CRANK_THROW, 270)}
+          <path d="M63 57L${point(149, 89, 225)} M55 99L${point(51, CRANK_THROW, 270)}
             M309 211L${point(PIVOT, 54, 35)} M349 106L${point(SLEEVE_END, SHAFT_RADIUS, 300)}
-            M320 142L${point(299, SLEEVE_RADIUS, 60)}"/>
+            M320 147L${point(290, SLEEVE_RADIUS, 90)}"/>
           <path data-disc-label/>
           <path data-plate-label/>
           <path data-spring-label/>
           <path data-bearing-label/>
         </g>
         <g fill="var(--fig-ink)" font-size="16" font-weight="600">
-          <text x="19" y="51">Engine Flywheel</text>
-          <text x="16" y="111">Crankshaft</text>
+          <text x="19" y="51">Flywheel</text>
+          <text x="6" y="93">Crankshaft</text>
           <text x="274" y="61">2 Diaphragm spring</text>
-          <text x="294" y="100">Gearbox input shaft</text>
-          <text x="326" y="149">Guide sleeve</text>
+          <text x="269" y="100">Gearbox input shaft</text>
+          <text x="321" y="159">Guide sleeve</text>
           <text x="282" y="189">3 Release bearing</text>
           <text x="314" y="218">Pivot ring</text>
           <text x="18" y="269">4 Friction disc</text>
-          <text x="267" y="252">Pressure plate</text>
+          <text x="268" y="251">Pressure plate<tspan x="268" dy="21">in assembly 1</tspan></text>
         </g>
       </svg>
       <svg viewBox="0 0 440 228" role="img" aria-label="Clutch in side section. The upper half of the release bearing shows a ball between the rotating contact ring and the sliding carrier. The ring pushes the spring fingers left and the pressure plate lifts off the disc.">
         <rect width="440" height="228" rx="10" fill="var(--fig-fill)"/>
         <g font-size="16" font-weight="600">
           <g fill="var(--fig-muted)">
-            <path d="M24 184H144V36H165V208H144V200H24Z"/>
+            <path fill="var(--fine-edge)" stroke="var(--fine-ink)" stroke-width="1.6" d="M24 184H144V36H165V208H144V200H24Z"/>
             <text x="59" y="66">Flywheel</text>
-            <rect data-section-plate x="185" y="41" width="22" height="38" fill="var(--fig-orange)"/>
+            <rect data-section-plate x="185" y="41" width="22" height="38" fill="#ed9c58" stroke="var(--fine-ink)" stroke-width="1.6"/>
             <path data-section-plate-label stroke="var(--fig-muted)"/>
             <text x="186" y="22" text-anchor="middle" fill="var(--fig-orange)">Pressure plate</text>
           </g>
@@ -217,7 +210,11 @@
           </g>
         </g>
       </svg>
-      <div class="w-readout" role="status"><strong data-state></strong> <span data-explanation></span></div>`;
+      <div class="w-readout" role="status">
+        <div><strong data-state></strong> <span data-explanation></span></div>
+        <div aria-hidden="true"><strong>Spring pivoting.</strong> The disc can slide along the shaft’s splines as the pressure plate moves.</div>
+        <div aria-hidden="true"><strong>Clutch released.</strong> The disc can float in the gap and still turns with the gearbox input shaft.</div>
+      </div>`;
 
     var pedal = root.querySelector('input');
     var output = root.querySelector('output');
@@ -260,7 +257,7 @@
 
       plate.setAttribute('transform', `translate(${plateLift} ${-plateLift * AXIS_SLOPE})`);
       disc.setAttribute('transform', `translate(${discTravel} ${-discTravel * AXIS_SLOPE})`);
-      discLabel.setAttribute('d', `M122 263L${point(166 + discTravel, 73, 103)}`);
+      discLabel.setAttribute('d', `M130 262L${point(166 + discTravel, 73, 103)}`);
       sectionDisc.setAttribute('transform', `translate(${discTravel * 5} 0)`);
       var rimX = profileX(outerRim);
       sectionPlate.setAttribute('transform', `translate(${rimX - 207} 0)`);
