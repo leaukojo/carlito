@@ -545,13 +545,54 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .ps-gears button:hover { border-color: var(--accent); }
 .ps-gears button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
 .ps-gears .ps-active { color: var(--accent); font-weight: 750; text-decoration: underline; }
-.rev-options { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
-.rev-options output { font-variant-numeric: tabular-nums; font-weight: 600; }
-.rev-options button { font: inherit; color: var(--accent); background: var(--bg); border: 1px solid var(--accent); border-radius: 5px; padding: 0.25rem 0.5rem; cursor: pointer; }
-.rev-options button:hover { background: var(--accent-soft); }
-.rev-caption { color: var(--shift-color); font-size: 0.875rem; font-weight: 600; text-align: center; margin-bottom: 1rem; }
-.widget[data-widget="rev-match"] svg { margin: 0.75rem auto; max-width: 36rem; cursor: pointer; }
-.widget[data-widget="rev-match"] input { margin: 0; height: 2rem; }
+.widget:is([data-widget="gear-speed"], [data-widget="rev-match"]) {
+  container-type: inline-size; padding: .65rem; line-height: 1.4; font-variant-numeric: tabular-nums;
+}
+.widget .shift-plot { margin: .5rem auto; max-width: 34rem; background: var(--fine-paper); border-radius: .45rem; }
+[data-widget="rev-match"] .shift-plot { cursor: pointer; }
+[data-widget="gear-speed"] .w-veh { min-width: 44px; min-height: 44px; justify-content: center; }
+.shift-vehicle { margin-inline: auto; }
+.widget .speed-controls { grid-template-columns: 1fr 1fr; margin: 0; gap: .2rem 1.5rem; }
+.speed-controls > div { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.speed-controls input { grid-row: 2; grid-column: 1 / -1; min-width: 0; }
+.speed-controls input, [data-widget="rev-match"] input { height: 44px; margin: 0; }
+.speed-controls output { font-weight: 650; }
+.rev-options { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4em; }
+.rev-options output { font-weight: 650; }
+.rev-options select { min-height: 44px; }
+.rev-options button, .shift-compare {
+  font: inherit; color: var(--accent); background: var(--bg); border: 1px solid var(--accent);
+  border-radius: .4rem; padding: .25rem .6rem; min-height: 44px; cursor: pointer;
+}
+.rev-options button:hover, .shift-compare:hover { background: var(--accent-soft); }
+.rev-caption { text-align: center; margin-bottom: .6rem; }
+.rev-caption span { white-space: nowrap; }
+.rev-caption strong { display: block; font-size: 1.1em; }
+.shift-compare:disabled { color: var(--muted); border-color: var(--rule); background: transparent; cursor: default; }
+.shift-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.shift-compare { width: 100%; margin-top: .5rem; }
+.gear-speed-results :is(td, th) { text-align: center; padding: .27em .15em; font-size: inherit; }
+.gear-speed-results th:first-child { text-align: left; padding-inline-start: .5em; }
+.gear-speed-results td:last-child { min-width: 0; }
+.gear-speed-results tr > :nth-child(3) { background: var(--accent-soft); font-weight: 750; color: var(--ink); }
+.widget .gear-speed-note { margin: .4rem 0 0; color: var(--muted); font-size: .85rem; }
+@container (max-width: 31rem) {
+  .widget .speed-controls { grid-template-columns: 1fr; }
+  [data-widget="gear-speed"] .w-vehicles { justify-content: center; }
+  .shift-vehicle { flex-basis: 100%; text-align: center; }
+  .gear-speed-results table, .gear-speed-results :is(thead,tbody) { display: block; }
+  .gear-speed-results tr { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .gear-speed-results thead th:first-child { display: none; }
+  .gear-speed-results tbody th { grid-column: 1 / -1; background: none; text-align: center; }
+  .gear-speed-results :is(th,td) { border: none; padding: .2em 0; font-size: .85rem; }
+  .gear-speed-results tbody tr { border-bottom: 1px solid var(--rule); }
+  .gear-speed-results tbody th:first-child { text-align: center; padding-inline-start: 0; }
+}
+@container (max-width: 19rem) {
+  .rev-options button { width: 100%; }
+  .rev-options label { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+  .rev-options select { width: 65%; }
+}
 .widget[data-widget="diaphragm-spring"] .w-readout { box-sizing: content-box; min-block-size: 2lh; }
 .widget[data-widget="camshaft"] { container-type: inline-size; padding: .65rem; line-height: 1.4; }
 [data-widget="camshaft"] svg { max-width: 32rem; margin: auto; }
@@ -613,12 +654,6 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 @container (max-width: 18rem) {
   [data-widget="torque-curve"] .w-veh svg { display: none; }
 }
-.widget .gear-speed-results { margin-top: 0.75rem; overflow-x: auto; font-variant-numeric: tabular-nums; }
-.widget .gear-speed-results :is(th, td) { padding: 0.35rem clamp(0.24rem, 1vw, 0.65rem); }
-.widget .gear-speed-results td:last-child { min-width: 0; }
-.widget .gear-speed-results small { display: block; color: var(--muted); font-size: 0.85em; font-weight: 400; }
-.widget .gear-speed-selected td { background: var(--code-bg); }
-.widget .gear-speed-note { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.85rem; }
 .widget .fan-energy { margin-top: 0.65rem; }
 .widget .fan-energy-bar {
   display: flex; overflow: hidden; height: 0.7rem; margin: 0.3rem 0;
@@ -1101,3 +1136,4 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .coupling-machine .fan-energy-labels:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; }
 .coupling-machine[data-coupling-stage="lockup"] .w-readout { display: flex; flex-direction: column; }
 .coupling-machine[data-coupling-stage="lockup"] .coupling-result { order: 1; margin: .55rem 0 0; }
+

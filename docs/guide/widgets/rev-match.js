@@ -15,10 +15,10 @@
         <label>Shift <select></select></label>
         <button type="button"></button>
       </div>
-      <svg viewBox="0 0 420 268" role="img" font-size="14" fill="var(--muted)"></svg>
+      <svg class="shift-plot" viewBox="0 0 640 445" role="img" font-size="26" fill="var(--fine-ink)" stroke-linejoin="round" stroke-linecap="round"></svg>
       <div class="rev-caption" role="status"></div>
-      <div class="rev-options">Lower gear RPM <output></output></div>
-      <input type="range" aria-label="Lower gear RPM" min="1500" max="6800" step="50" value="5900">`;
+      <div class="rev-options">Lower gear speed <output></output></div>
+      <input type="range" aria-label="Lower gear speed" min="1500" max="6800" step="10" value="5900">`;
     var shift = root.querySelector('select');
     var swap = root.querySelector('button');
     var caption = root.querySelector('.rev-caption');
@@ -34,68 +34,74 @@
     function draw() {
       var rpm = Number(slider.value);
       var up = shift.value > 0;
-      root.style.setProperty('--shift-color', up ? 'var(--fig-green)' : 'var(--fig-red)');
       swap.textContent = up ? 'Switch to downshift' : 'Switch to upshift';
       var selected = Math.abs(shift.value) - 1;
       var speeds = ratios.map(function (ratio) { return rpm * kmhPerRpm / ratio; });
-      var step = Math.ceil(speeds[5] / 5 / 10) * 10;
-      function x(speed) { return 54 + 348 * speed / (5 * step); }
+      // Scale to the chosen lower-gear speed so even a small 5–6 gap stays visible.
+      var step = Math.ceil(speeds[5] / 40) * 10;
+      function x(speed) { return 100 + 505 * speed / (4 * step); }
+      function y(value) { return 358 - value * 249 / rpm; }
       shiftPositions = speeds.slice(0, -1).map(x);
-      function y(value) { return 218 - value * 190 / 7000; }
-      var chart = '<text x="54" y="16">Engine speed (RPM)</text>' +
-        '<text x="228" y="263" text-anchor="middle">Road speed (km/h)</text>';
-      for (var tick = 0; tick <= 6000; tick += 2000) {
-        chart += `<path d="M54 ${y(tick)}h348" stroke="var(--rule)"/>
-          <text x="47" y="${y(tick) + 5}" text-anchor="end">${number(tick)}</text>`;
+      var road = speeds[selected].toFixed(1) + ' km/h';
+      var chart = `<text x="20" y="40" font-weight="600" font-size="28">Saloon car</text>
+        <text x="615" y="41" text-anchor="end" font-size="34" font-weight="750">${road}</text>
+        <text x="87" y="80" text-anchor="end">rpm</text>`;
+      [0, rpm / 2, rpm].forEach(function (tick) {
+        chart += `<path d="M100 ${y(tick)}H605" stroke="var(--fine-edge)" stroke-width="2"/>
+          <text x="87" y="${y(tick) + 9}" text-anchor="end">${tick.toLocaleString('en-GB')}</text>`;
+      });
+      for (var j = 0; j <= 4; j++) {
+        chart += `<text x="${x(j * step)}" y="394" text-anchor="middle">${j * step}</text>`;
       }
-      for (var j = 0; j <= 5; j++) {
-        chart += `<text x="${x(j * step)}" y="238" text-anchor="middle">${j * step}</text>`;
-      }
-      chart += '<path d="M54 28V218H402" stroke="currentColor" fill="none"/>';
+      chart += '<text x="350" y="432" text-anchor="middle">Road speed · km/h</text>';
+      chart += '<path d="M100 109V358H605" stroke="var(--fine-ink)" stroke-width="2" fill="none"/>';
       var previousX = x(900 * kmhPerRpm / ratios[0]);
       var previousY = y(900);
       var top = y(rpm);
       speeds.forEach(function (speed, gear) {
         var end = x(speed);
-        chart += `<path d="M${previousX} ${previousY}L${end} ${top}" stroke="var(--accent)" stroke-width="3"/>
-          <text x="${end}" y="${top - 9}" text-anchor="middle" fill="var(--accent)" font-weight="600">${gear + 1}</text>`;
-        if (gear === 5) return;
+        var active = gear === selected || gear === selected + 1;
+        chart += `<path d="M${previousX} ${previousY}L${end} ${top}" stroke="var(--fine-ink)" stroke-width="${active ? 6 : 3}"/>
+          <text x="${end}" y="86" text-anchor="middle" font-weight="${active ? 800 : 450}">${gear + 1}</text>`;
+        if (gear === ratios.length - 1) return;
         previousX = end;
         previousY = y(rpm * ratios[gear + 1] / ratios[gear]);
         if (gear !== selected) {
-          chart += `<path d="M${end} ${top}V${previousY}" stroke="var(--shift-color)" stroke-width="2" opacity=".55"/>`;
+          chart += `<path d="M${end} ${top}V${previousY}" stroke="var(--fine-ink)" stroke-width="2" stroke-dasharray="4 6"/>`;
         }
       });
 
       var target = rpm * ratios[selected + 1] / ratios[selected];
       var sx = shiftPositions[selected];
       var bottom = y(target);
-      var difference = number(rpm - target) + ' RPM';
-      var gap = (up ? '−' : '+') + difference;
-      var labelY = Math.min(205, bottom + 32);
-      // Keep the callout clear of the long first-gear line.
-      var firstLineX = 54 + (shiftPositions[0] - 54) * (218 - labelY + 13) / (218 - top);
-      var labelX = Math.max(firstLineX + 57, sx);
-      chart += `<g stroke="var(--shift-color)" fill="var(--shift-color)">
-        <path d="M${sx} ${bottom}V218" stroke-dasharray="4 4"/>
-        <path d="M${sx} ${top}V${bottom}" stroke-width="4"/>
-        <circle cx="${sx}" cy="${up ? top : bottom}" r="4"/>
-        <path transform="translate(${sx} ${up ? bottom : top}) scale(1 ${up ? 1 : -1})" d="M0 2L-6 -7H6Z"/>
-        <rect x="${labelX - 52}" y="${labelY - 13}" width="104" height="26" rx="5" stroke="none"/>
-        </g>
-        <text x="${labelX}" y="${labelY + 5}" fill="var(--bg)" font-weight="600" text-anchor="middle">${gap}</text>`;
+      var gap = (up ? '−' : '+') + number(rpm - target) + ' rpm';
+      chart += `<g fill="var(--fine-accent)">
+        <path d="M${sx} ${bottom}V358" stroke="var(--fine-ink)" stroke-width="2" stroke-dasharray="6 5"/>
+        <path d="M${sx} ${top}V${bottom}" stroke="var(--fine-accent)" stroke-width="6"/>
+        <circle cx="${sx}" cy="${up ? top : bottom}" r="11" stroke="var(--fine-paper)" stroke-width="3"/>
+        <path transform="translate(${sx} ${up ? bottom : top}) scale(1 ${up ? 1 : -1})" d="M0 3L-12 -15H12Z"/>
+      </g>`;
       var values = up ? [rpm, target] : [target, rpm];
-      rpmOutput.value = number(rpm);
-      caption.textContent = 'At the same road speed, the engine needs to ' +
-        (up ? 'slow down' : 'speed up') + ' by ' + difference + '.';
-      svg.setAttribute('aria-label', 'Engine RPM against road speed through six gears. At ' +
-        speeds[selected].toFixed(1) + ' km/h, ' + values.map(number).join(' to ') + ' RPM, ' + gap);
+      var gears = up ? [selected + 1, selected + 2] : [selected + 2, selected + 1];
+      rpmOutput.value = number(rpm) + ' rpm';
+      slider.setAttribute('aria-valuetext', rpmOutput.value);
+      caption.innerHTML = `<span>D${gears[0]} · ${number(values[0])}</span> →
+        <span>D${gears[1]} · ${number(values[1])} rpm</span>
+        <strong>${gap} at ${road}</strong>`;
+      svg.setAttribute('aria-label', 'Saloon car engine speed against road speed through six gears. At ' +
+        road + ', ' + values.map(number).join(' to ') + ' rpm, ' + gap);
       svg.innerHTML = chart;
     }
 
+    root.addEventListener('saloon-upshift', function (event) {
+      shift.value = event.detail.lowerGear;
+      slider.value = event.detail.rpm;
+      draw();
+      shift.focus({ preventScroll: true });
+    });
     svg.addEventListener('click', function (event) {
       var bounds = svg.getBoundingClientRect();
-      var px = (event.clientX - bounds.left) * 420 / bounds.width;
+      var px = (event.clientX - bounds.left) * 640 / bounds.width;
       var nearest = 0;
       for (var i = 1; i < shiftPositions.length; i++) {
         if (Math.abs(shiftPositions[i] - px) < Math.abs(shiftPositions[nearest] - px)) nearest = i;

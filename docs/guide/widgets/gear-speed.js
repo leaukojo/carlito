@@ -32,7 +32,7 @@
       curve: [[800, 550], [1200, 680], [1600, 700], [2000, 640], [2200, 560], [2350, 0]] }
   ];
   var EFF = 0.9;
-  var X0 = 70, X1 = 404;
+  var X0 = 85, X1 = 603;
 
   function torqueAt(curve, rpm) {
     if (rpm <= curve[0][0]) return curve[0][1];
@@ -54,7 +54,7 @@
     return e;
   }
   function text(parent, x, y, str, extra) {
-    var t = el('text', Object.assign({ x: x, y: y, 'font-size': 13, fill: 'var(--fig-muted)' }, extra || {}), parent);
+    var t = el('text', Object.assign({ x: x, y: y, 'font-size': 28, fill: 'var(--fine-ink)' }, extra || {}), parent);
     t.textContent = str;
     return t;
   }
@@ -70,16 +70,20 @@
       return { id: String(i), icon: x.icon, name: x.name };
     }), '0', function (id) { setVehicle(VEHICLES[parseInt(id, 10)]); });
 
+    var vehicle = document.createElement('strong');
+    vehicle.className = 'shift-vehicle';
+    root.querySelector('.w-vehicles').appendChild(vehicle);
     var svg = el('svg', { role: 'img', 'aria-label': 'Each gear\'s road-speed range, from idle to the redline, with a marker at the chosen gear and engine speed' }, root);
 
+    svg.classList.add('shift-plot');
     var uid = 'gs' + Math.random().toString(36).slice(2, 8);
     var controls = document.createElement('div');
-    controls.className = 'w-controls';
+    controls.className = 'w-controls speed-controls';
     controls.innerHTML =
-      '<label for="' + uid + '-g">Gear</label><input id="' + uid + '-g" type="range" min="1" step="1">' +
-      '<output for="' + uid + '-g"></output>' +
-      '<label for="' + uid + '-r">Engine speed</label><input id="' + uid + '-r" type="range" step="10">' +
-      '<output for="' + uid + '-r"></output>';
+      '<div><label for="' + uid + '-g">Gear</label><input id="' + uid + '-g" type="range" min="1" step="1">' +
+      '<output for="' + uid + '-g"></output></div>' +
+      '<div><label for="' + uid + '-r">Engine speed</label><input id="' + uid + '-r" type="range" step="10">' +
+      '<output for="' + uid + '-r"></output></div>';
     root.appendChild(controls);
     var gIn = controls.querySelectorAll('input')[0];
     var rIn = controls.querySelectorAll('input')[1];
@@ -87,24 +91,35 @@
 
     var results = document.createElement('div');
     results.className = 'gear-speed-results';
+    // Compare the same three engine speeds across every measurement, even on a phone.
+    var metrics = ['Engine speed · rpm', 'Road speed · km/h', 'Wheel torque · N·m',
+      'Ideal acceleration · m/s²', 'Ideal acceleration · km/h per s'];
     results.innerHTML = `
-      <table aria-label="Speed, wheel torque and acceleration in the selected gear">
-        <thead><tr>
-          <th scope="col">Engine speed</th>
-          <th scope="col">Road speed<small>km/h</small></th>
-          <th scope="col">Wheel torque<small>N·m</small></th>
-          <th scope="col">Theoretical acceleration</th>
-        </tr></thead>
-        <tbody>
-          <tr><th scope="row">Idle (minimum)<small></small></th><td></td><td></td><td><span></span><small></small></td></tr>
-          <tr class="gear-speed-selected" aria-live="polite" aria-atomic="true">
-            <th scope="row">Selected RPM<small></small></th><td></td><td></td><td><span></span><small></small></td>
-          </tr>
-          <tr><th scope="row">Redline (maximum)<small></small></th><td></td><td></td><td><span></span><small></small></td></tr>
-        </tbody>
+      <table aria-label="Full throttle in the selected gear">
+        <thead><tr><th scope="col">Measure</th><th scope="col">Idle</th>
+          <th scope="col">Chosen</th><th scope="col">Redline</th></tr></thead>
+        <tbody>${metrics.map(function (metric) {
+          return `<tr><th scope="row">${metric}</th><td></td><td></td><td></td></tr>`;
+        }).join('')}</tbody>
       </table>`;
     root.appendChild(results);
     var rows = results.querySelectorAll('tbody tr');
+    var status = document.createElement('span');
+    status.className = 'shift-status';
+    status.setAttribute('role', 'status');
+    results.appendChild(status);
+    var compare = document.createElement('button');
+    compare.className = 'shift-compare';
+    compare.type = 'button';
+    compare.addEventListener('click', function () {
+      var graph = root.closest('.page').querySelector('[data-widget="rev-match"]');
+      if (!graph) return;
+      graph.dispatchEvent(new CustomEvent('saloon-upshift', {
+        detail: { lowerGear: gIn.valueAsNumber, rpm: rIn.valueAsNumber }
+      }));
+      graph.scrollIntoView({ block: 'center' });
+    });
+    root.appendChild(compare);
     var note = document.createElement('p');
     note.className = 'gear-speed-note';
     note.textContent = 'Full throttle with the coupling locked, before limiters act. Maximum speed is the gearing limit.';
@@ -113,41 +128,37 @@
     var v = VEHICLES[0];
     // The chart for one vehicle is built once (`build`); a gear or rpm change only restyles two
     // bars and moves the marker (`draw`).
-    var TOP = 14;
-    var bars = [], labels = [], row = 22, px = null, marker = null, guide = null, shown = -1;
+    var TOP = 65, row = 36;
+    var bars = [], labels = [], px, marker, guide, speedLabel, shown;
     function build() {
-      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      svg.replaceChildren();
       var n = v.ratios.length;
-      row = n > 8 ? 12 : 22;
-      var h = TOP + n * row + 44;
-      svg.setAttribute('viewBox', '0 0 420 ' + h);
+      var y0 = TOP + n * row;
+      svg.setAttribute('viewBox', '0 0 640 ' + (y0 + 54));
       var vmax = niceMax(kmh(v, n - 1, v.red));
       px = function (s) { return X0 + (X1 - X0) * s / vmax; };
-      var y0 = TOP + n * row;
+      text(svg, 20, 40, 'Idle to redline', { 'font-weight': 600 });
+      speedLabel = text(svg, 615, 41, '', { 'font-weight': 750, 'font-size': 34, 'text-anchor': 'end' });
       for (var t = 0; t <= 4; t++) {
-        var s = vmax * t / 4;
-        el('line', { x1: px(s), y1: TOP - 4, x2: px(s), y2: y0, stroke: 'var(--fig-grid)' }, svg);
-        text(svg, px(s), y0 + 16, String(Math.round(s)), { 'text-anchor': t === 4 ? 'end' : 'middle' });
+        var speed = vmax * t / 4;
+        el('line', { x1: px(speed), y1: TOP, x2: px(speed), y2: y0, stroke: 'var(--fine-edge)', 'stroke-width': 2 }, svg);
+        text(svg, px(speed), y0 + 36, String(speed), { 'text-anchor': 'middle' });
       }
-      text(svg, (X0 + X1) / 2, y0 + 34, 'road speed, km/h', { 'text-anchor': 'middle', fill: 'var(--fig-ink)', 'font-weight': 600 });
       bars = []; labels = []; shown = -1;
       for (var g = 0; g < n; g++) {
         var y = TOP + g * row;
         var a = kmh(v, g, v.idle), b = kmh(v, g, v.red);
-        bars.push(el('rect', { x: px(a), y: y + 2, width: Math.max(1, px(b) - px(a)), height: row - 4, rx: 2 }, svg));
-        labels.push(text(svg, X0 - 8, y + row / 2 + 4, 'D' + (g + 1), { 'text-anchor': 'end', 'font-size': n > 8 ? 11 : 13 }));
+        bars.push(el('rect', { x: px(a), y: y + 9, width: px(b) - px(a), height: 18, rx: 9,
+          stroke: 'var(--fine-ink)', 'stroke-width': 'var(--fine-seam)' }, svg));
+        labels.push(text(svg, X0 - 14, y + row / 2 + 9, 'D' + (g + 1), { 'text-anchor': 'end', 'font-size': 26 }));
         style(g, false);
       }
-      guide = el('line', { y1: TOP - 4, y2: y0, stroke: 'var(--fig-orange)', 'stroke-width': 1.5, 'stroke-dasharray': '3 3' }, svg);
-      marker = el('circle', { r: 6, fill: 'var(--fig-orange)', stroke: 'var(--surface)', 'stroke-width': 2 }, svg);
+      guide = el('line', { y1: TOP, y2: y0, stroke: 'var(--fine-ink)', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, svg);
+      marker = el('circle', { r: 11, fill: 'var(--fine-accent)', stroke: 'var(--fine-paper)', 'stroke-width': 3 }, svg);
     }
     function style(g, on) {
-      var n = v.ratios.length;
-      bars[g].setAttribute('fill', on ? 'var(--fig-blue)' : 'var(--fig-fill)');
-      bars[g].setAttribute('stroke', on ? 'none' : 'var(--fig-grid)');
-      labels[g].setAttribute('fill', on ? 'var(--fig-ink)' : 'var(--fig-muted)');
-      labels[g].setAttribute('font-weight', on ? 600 : 400);
-      labels[g].setAttribute('visibility', n <= 8 || on || g === 0 || g === n - 1 ? 'visible' : 'hidden');
+      bars[g].setAttribute('fill', on ? 'var(--fine-ink)' : 'var(--fine-edge)');
+      labels[g].setAttribute('font-weight', on ? 800 : 450);
     }
     function draw() {
       var gear = parseInt(gIn.value, 10) - 1;
@@ -164,24 +175,35 @@
       outs[0].textContent = 'D' + (gear + 1);
       outs[1].textContent = rpm.toLocaleString('en-GB') + ' rpm';
       var reduction = v.ratios[gear] * v.fd;
+      speedLabel.textContent = outs[0].textContent + ' · ' + sp.toFixed(1) + ' km/h';
+      svg.setAttribute('aria-label', v.name + ', ' + speedLabel.textContent + ' at ' + outs[1].textContent +
+        '. Each bar spans idle to redline.');
+      gIn.setAttribute('aria-valuetext', outs[0].textContent);
+      rIn.setAttribute('aria-valuetext', outs[1].textContent);
+      compare.hidden = v.id !== 'sedan';
+      var topGear = gear === v.ratios.length - 1;
+      compare.disabled = topGear || rpm < 1500;
+      compare.textContent = topGear ? 'Top gear · no upshift' : rpm < 1500 ? 'Shift graph starts at 1,500 rpm' :
+        'See D' + (gear + 1) + ' → D' + (gear + 2) + ' at ' + sp.toFixed(1) + ' km/h';
       [v.idle, rpm, v.red].forEach(function (atRpm, i) {
-        var cells = rows[i].cells;
         var torque = torqueAt(v.curve, atRpm) * reduction * EFF;
         var accel = torque / (v.r * v.mass);
-        cells[0].querySelector('small').textContent = atRpm.toLocaleString('en-GB') + ' rpm';
-        cells[1].textContent = kmh(v, gear, atRpm).toFixed(1);
-        cells[2].textContent = Math.round(torque).toLocaleString('en-GB');
-        cells[3].querySelector('span').textContent = (accel * 3.6).toFixed(1) + ' km/h per s';
-        cells[3].querySelector('small').textContent = accel.toFixed(1) + ' m/s²';
+        var values = [atRpm.toLocaleString('en-GB'), kmh(v, gear, atRpm).toFixed(1),
+          Math.round(torque).toLocaleString('en-GB'), accel.toFixed(1), (accel * 3.6).toFixed(1)];
+        if (i === 1) {
+          status.textContent = v.name + ', ' + speedLabel.textContent + ', ' + values[2] + ' N·m, ' + values[3] + ' m/s²';
+        }
+        values.forEach(function (value, j) { rows[j].cells[i + 1].textContent = value; });
       });
     }
     function setVehicle(chosen) {
       v = chosen;
+      vehicle.textContent = v.name;
       gIn.max = String(v.ratios.length);
       gIn.value = '1';
       rIn.min = String(v.idle);
       rIn.max = String(v.red);
-      rIn.value = String(Math.round((v.idle + v.red) / 2 / 10) * 10);
+      rIn.value = v.id === 'sedan' ? '5900' : String(Math.round((v.idle + v.red) / 2 / 10) * 10);
       build();
       draw();
     }
