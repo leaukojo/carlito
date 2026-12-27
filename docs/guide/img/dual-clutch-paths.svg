@@ -1,20 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 144" width="440" height="144" style="max-width:34rem">
-<title>Two paths through a dual-clutch gearbox</title>
-<rect width="440" height="144" rx="16" fill="var(--fig-fill,#f3f1ec)"/>
-<g fill="none" stroke="var(--fig-muted,#59616b)" stroke-width="2">
-  <path d="M100 72H122V39H145M122 72V105H145M245 39H284M245 105H284"/>
-  <path d="M139 33l6 6-6 6m0 54l6 6-6 6M278 33l6 6-6 6m0 54l6 6-6 6"/>
-  <rect x="16" y="50" width="84" height="44" rx="8" stroke="var(--fig-orange,#a4490e)"/>
-  <g stroke="var(--fig-blue,#1d5ca8)">
-    <rect x="147" y="17" width="98" height="44" rx="8"/>
-    <rect x="147" y="83" width="98" height="44" rx="8"/>
-    <rect x="286" y="17" width="138" height="44" rx="8"/>
-    <rect x="286" y="83" width="138" height="44" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 335" style="max-width:35rem">
+  <title>Alternative routes from the engine through the odd and even clutches</title>
+  <g style="--ink:var(--fine-ink,#193337);--paper:var(--fine-paper,#fcfcf9);--edge:var(--fine-edge,#c5d5d1);font:600 27px system-ui,sans-serif"
+     fill="var(--ink)" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+    <rect width="640" height="335" rx="12" fill="var(--paper)"/>
+    <defs>
+      <!-- A split in the torque path, not the physical shaft positions. -->
+      <g id="dc-path" stroke="var(--ink)" stroke-width="var(--fine-outline,2.4)">
+        <path d="M182 0H268" stroke="#ac4818" stroke-width="6"/>
+        <path d="M268 -37H284V37H268Z M309 -32H321V-10H309Z M309 10H321V32H309Z" fill="#ed9c58"/>
+        <path d="M292 -32H302V-6H405V6H302V32H292Z" fill="#88bad3"/>
+        <path d="M399 -12L419 0L399 12Z" fill="var(--ink)"/>
+        <g fill="var(--fine-face,#f4f7f4)">
+          <circle cx="456" r="25"/><circle cx="522" r="25"/><circle cx="588" r="25"/>
+        </g>
+      </g>
+    </defs>
+    <g stroke="var(--ink)" stroke-width="var(--fine-outline,2.4)">
+      <path d="M22 144H36L45 127H116L128 144H139V192H128L116 209H45L36 192H22Z" fill="var(--edge)"/>
+      <path d="M55 147V188M80 147V188M105 147V188" stroke-width="var(--fine-seam,1.3)"/>
+      <path d="M139 168H182M182 96V240" stroke="#ac4818" stroke-width="6"/>
+    </g>
+    <use href="#dc-path" y="96"/><use href="#dc-path" y="240"/>
+    <text x="80" y="246">Engine</text>
+    <text x="294" y="39">Clutch 1</text><text x="522" y="39">Odd gears</text>
+    <text x="294" y="313">Clutch 2</text><text x="522" y="313">Even gears</text>
+    <text x="456" y="105">1</text><text x="522" y="105">3</text><text x="588" y="105">5</text>
+    <text x="456" y="249">2</text><text x="522" y="249">4</text><text x="588" y="249">6</text>
   </g>
-</g>
-<g fill="var(--fig-ink,#1c1c1f)" font-family="system-ui,sans-serif" font-size="17" font-weight="600" text-anchor="middle">
-  <text x="58" y="78">Engine</text>
-  <text x="196" y="45">Clutch 1</text><text x="355" y="45">Odd gears</text>
-  <text x="196" y="111">Clutch 2</text><text x="355" y="111">Even gears</text>
-</g>
 </svg>

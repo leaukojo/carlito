@@ -21,7 +21,7 @@
   // End the flow and its moving dashes at the base of the 10-unit arrowhead.
   var PULL_AWAY_RETURN = 'M348 71 C275 71 245 96 176 98 C144 99 128 102 111 112';
   var REDIRECTED_RETURN = 'M348 71 C318 71 285 89 257 102 C228 119 195 126 167 118 S128 98 111 84';
-  var IMPELLER_BLADE_PITCH = 28;
+  var PASSAGE_BLADE_PITCH = 28;
   var widgetCount = 0;
   var WHEEL_BLADE_COUNT = 16;
   var blade = '<path d="M-5 -4 C-20 -13 -23 -29 -11 -38 Q0 -45 12 -37 C18 -28 8 -15 5 -5 Z"/>';
@@ -108,7 +108,7 @@
         <g stroke="currentColor" stroke-width="1.5">
           <path d="${outline}" fill="var(--fig-fill)"/>
           <path d="${outline}" fill="currentColor" fill-opacity=".4"/>
-          <path d="${outline}" fill="url(#${id}-shaft-shade)"/>
+          <path d="M${start} -5 H${end}" stroke="var(--fine-paper)"/>
           <path data-stripe d="M${start} 0 H${end}" stroke-width="3"/>
         </g>`;
     }
@@ -125,14 +125,6 @@
     }).join('');
     return `
       <svg viewBox="0 0 360 268" role="img" aria-label="From the engine end, the impeller and turbine are shown apart. The green planes indicate the longitudinal section. In Show blades mode the planes remain fixed while the wheels turn.">
-        <defs>
-          <linearGradient id="${id}-shaft-shade" x2="0" y2="100%">
-            <stop offset="0" stop-color="white" stop-opacity=".15"/>
-            <stop offset=".25" stop-color="white" stop-opacity=".56"/>
-            <stop offset=".55" stop-color="white" stop-opacity="0"/>
-            <stop offset="1" stop-color="black" stop-opacity=".28"/>
-          </linearGradient>
-        </defs>
         <rect y="4" width="360" height="260" rx="10" fill="var(--fig-fill)"/>
         <g data-powered-rotation data-wheel-view transform="translate(120 118)" color="var(--fig-orange)">
           <g stroke="currentColor" stroke-width="1.6" fill="currentColor">
@@ -169,7 +161,7 @@
           </g>
           ${plane(-8)}
         </g>
-        <g fill="var(--fig-ink)" text-anchor="middle" font-size="16">
+        <g fill="var(--fig-ink)" text-anchor="middle" font-size="19" font-weight="600">
           <text x="111" y="229">Impeller</text><text x="249" y="229">Turbine</text>
           <text x="111" y="251" data-input-rpm/><text x="249" y="251" data-output-rpm/>
         </g>
@@ -192,21 +184,24 @@
         <path d="${channel}" fill-opacity=".12"/>
         <path d="${channel}" fill-opacity=".12" transform="${acrossCentre}"/>
       </g>
-      <g fill="currentColor" fill-opacity=".32" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+      <g fill="currentColor" fill-opacity=".46" stroke="var(--fine-ink)" stroke-width="1.45" stroke-linejoin="round">
         <path d="${shell}"/>
         <path d="${innerRing}"/>
         <path d="${innerRing}" transform="${acrossCentre}"/>
       </g>`;
     var loop = 'M210 33 C238 33 256 45 256 60 C256 75 235 87 210 87 ' +
       'C185 87 164 75 164 60 C164 45 182 33 210 33 Z';
-    var arrows = 'M209 29 L219 33 L209 37 Z M211 83 L201 87 L211 91 Z';
+    // Follow the tangent at all four quadrants. Reflect heads and dashes
+    // together below the shaft and again when the cover drives the right wheel.
+    var arrows = 'M205 28L217 33L205 38Z M215 82L203 87L215 92Z ' +
+      'M160 65L164 53L168 65Z M252 55L256 67L260 55Z';
     // These blade edges frame the return channel. The oil crosses between them.
     var statorBlades = 'M197 73 C205 76 214 73 223 71 L222 78 C213 81 204 83 197 80 Z ' +
       'M197 95 C205 96 214 92 223 93 L220 99 C212 98 206 103 197 102 Z';
     var mirror = 'translate(420 0) scale(-1 1)';
     var leftWheel = showLockup ? 'blue' : 'orange';
     var rightWheel = showLockup ? 'orange' : 'blue';
-    var height = showLockup ? 284 : 268;
+    var height = showLockup ? 291 : 268;
     var drawing = 'A section through the two curved wheels of a fluid coupling, with a short rotating shaft on each side. Blue arrows show oil flowing outward through the orange impeller, crossing the gap into the blue turbine at the rim, and flowing inward through the turbine before crossing back near the centre.';
     if (compareStator) drawing = 'A cutaway of the fluid coupling with an optional stator. A dashed box marks the oil return passage shown in the close-up below.';
     if (showLockup) drawing = 'A torque converter cutaway. The orange cover turns with the engine and drives the impeller at the right. The blue clutch plate sits between the cover and turbine and is connected to the gearbox shaft.';
@@ -227,8 +222,8 @@
           <path d="M3 15 H32 M21 4 L32 15 L21 26" fill="none" stroke="currentColor"
                 stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <div><div class="coupling-force-help">Longitudinal section (green planes)</div>` : '<div class="coupling-section-help"></div>'}
-      <svg viewBox="${split ? '30 0 360' : '0 0 420'} ${height}" role="img" aria-label="${drawing}">
+        <div><div class="coupling-force-help">Longitudinal section (green planes)</div>` : `<div class="coupling-section-help">${showLockup ? 'Cover drives the right wheel' : 'Return near the shaft'}</div>`}
+      <svg viewBox="${split ? '64 0 292' : compareStator ? '32 0 356' : '0 0 420'} ${height}" role="img" aria-label="${drawing}">
         <rect x="0" y="4" width="420" height="${height - 8}" rx="10" fill="var(--fig-fill)"/>
         ${showLockup ? `
           <path d="M86 40 Q86 7 119 7 H217 V14 H119 Q93 14 93 40 V196 Q93 222 119 222 H217 V229 H119 Q86 229 86 196 V129 H37 V107 H86 Z"
@@ -289,29 +284,31 @@
             <path d="M110 40 H116 V111 H132 V125 H116 V196 H110 Z" fill="var(--fig-blue)"/>
             <path d="M107 40 H110 V83 H107 Z M107 153 H110 V196 H107 Z" fill="var(--fig-ink)"/>
           </g>
-          <g fill="var(--fig-ink)" font-size="14" text-anchor="middle">
+          <g fill="var(--fig-ink)" font-size="17" text-anchor="middle">
             <text x="40" y="35">Cover</text>
-            <path d="M63 33 L86 41" fill="none" stroke="var(--fig-muted)"/>
+            <path d="M69 33 L86 41" fill="none" stroke="var(--fig-muted)"/>
             <text x="40" y="70">Lock-up</text>
             <text x="40" y="88">clutch</text>
             <path data-lockup-leader d="M66 80 H106" fill="none" stroke="var(--fig-muted)" stroke-dasharray="2 2"/>
-            <text x="41" y="147">Engine</text>
-            <text x="347" y="147">Gearbox</text>
-            <text x="143" y="250">Turbine</text>
-            <text x="278" y="250">Impeller</text>
+            <text x="44" y="153">Engine</text>
+            <text x="357" y="153">Gearbox</text>
+            <text x="143" y="251">Turbine</text>
+            <text x="278" y="251">Impeller</text>
           </g>` : `<g fill="var(--fig-ink)" font-size="16" text-anchor="middle">
-          <text x="${split ? 93 : 73}" y="${split ? 123 : 157}">Impeller</text>
-          <text x="${split ? 327 : 347}" y="${split ? 123 : 157}">Turbine</text>
+          <text x="${split ? 100 : 83}" y="${split ? 124 : 154}">Impeller</text>
+          <text x="${split ? 320 : 336}" y="${split ? 124 : 154}">Turbine</text>
         </g>`}
-        <g transform="translate(${compareStator ? 112 : 172} ${showLockup ? 267 : 246})" aria-hidden="true">
-          <path d="M0 0 H19" stroke="var(--fig-blue)" stroke-width="2"/>
-          <path d="M17 -4 L26 0 L17 4 Z" fill="var(--fig-blue)"/>
-          <text x="33" y="5" font-size="14" fill="var(--fig-ink)">Oil flow</text>
+        <g data-flow-key transform="translate(${compareStator ? 112 : 162} ${showLockup ? 274 : 246})" aria-hidden="true">
+          <g ${showLockup ? 'transform="translate(26 0) scale(-1 1)"' : ''}>
+            <path d="M0 0 H19" stroke="var(--fig-blue)" stroke-width="2"/>
+            <path d="M17 -4 L26 0 L17 4 Z" fill="var(--fig-blue)"/>
+          </g>
+          <text x="33" y="5" font-size="17" fill="var(--fig-ink)">Oil flow</text>
         </g>
         ${compareStator ? `
           <g data-stator-key style="display:none" aria-hidden="true">
             <path d="M234 241 H247 V251 H234 Z" fill="var(--fig-green)"/>
-            <text x="254" y="251" font-size="14" fill="var(--fig-ink)">Stator</text>
+            <text x="254" y="251" font-size="17" fill="var(--fig-ink)">Stator</text>
           </g>` : ''}
       </svg>
       ${split ? `</div>
@@ -325,43 +322,50 @@
   function returnPassage(id) {
     var impellerBlade = 'M53 75 Q71 84 96 92 L96 99 Q70 91 53 83 Z';
     var statorBlade = 'M252 91 C224 110 193 117 167 107 L160 102 C191 108 220 100 247 84 Z';
-    var turbineBlades = 'M348 57 Q366 50 381 54 V61 Q364 57 348 64 Z M348 80 Q369 75 381 79 V86 Q365 81 348 87 Z';
+    var turbineBlade = 'M348 57 Q366 50 381 54 V61 Q364 57 348 64 Z';
     return `
       <svg viewBox="0 0 420 202" role="img" aria-label="Close-up of the boxed passage. Oil returns from the turbine on the right toward the rising orange impeller blades on the left.">
         <defs>
           <clipPath id="${id}-impeller-window"><rect x="50" y="46" width="49" height="94"/></clipPath>
+          <clipPath id="${id}-turbine-window"><rect x="345" y="46" width="40" height="94"/></clipPath>
           <marker id="${id}-passage-arrow" viewBox="0 0 9 9" markerWidth="10" markerHeight="10"
                   markerUnits="userSpaceOnUse" refX="0" refY="4.5" orient="auto">
             <path d="M0 0 L9 4.5 L0 9 Z" fill="var(--fig-blue)"/>
           </marker>
         </defs>
         <rect x="0" y="4" width="420" height="194" rx="10" fill="var(--fig-fill)"/>
-        <g font-size="14" fill="var(--fig-ink)" text-anchor="middle">
+        <g font-size="17" fill="var(--fig-ink)" text-anchor="middle">
           <text x="210" y="27" font-weight="600">Close-up of the return passage</text>
           <text x="74" y="52">Impeller</text>
           <text x="360" y="52">Turbine</text>
         </g>
         <g transform="translate(0 19)">
         <g clip-path="url(#${id}-impeller-window)">
-          <g data-impeller-travel fill="var(--fig-orange)">
+          <g data-impeller-travel fill="#ed9c58" stroke="var(--fine-ink)" stroke-width="1.2">
             ${[-1, 0, 1, 2, 3].map(function (i) {
-              return `<path d="${impellerBlade}" transform="translate(0 ${i * IMPELLER_BLADE_PITCH})"/>`;
+              return `<path d="${impellerBlade}" transform="translate(0 ${i * PASSAGE_BLADE_PITCH})"/>`;
             }).join('')}
           </g>
         </g>
-        <path d="${turbineBlades}" fill="var(--fig-blue)" fill-opacity=".65"/>
+        <g clip-path="url(#${id}-turbine-window)">
+          <g data-turbine-travel fill="#88bad3" stroke="var(--fine-ink)" stroke-width="1.2">
+            ${[0, 1, 2, 3, 4].map(function (i) {
+              return `<path d="${turbineBlade}" transform="translate(0 ${i * PASSAGE_BLADE_PITCH})"/>`;
+            }).join('')}
+          </g>
+        </g>
         <g data-passage-stator style="display:none">
           <g fill="var(--fig-green)">
             <path d="${statorBlade}"/>
-            <path d="${statorBlade}" transform="translate(0 25)"/>
+            <path d="${statorBlade}" transform="translate(0 29)"/>
           </g>
-          <text x="207" y="33" fill="var(--fig-green)" font-size="14" text-anchor="middle">Fixed stator</text>
+          <text x="207" y="33" fill="var(--fig-green)" font-size="17" text-anchor="middle">Fixed stator</text>
         </g>
         <path data-return-path fill="none" stroke="var(--fig-blue)" stroke-width="1.8"
               marker-end="url(#${id}-passage-arrow)"/>
         <path data-return-motion fill="none" stroke="var(--fig-blue)" stroke-width="3.5" stroke-dasharray="6 18"/>
         </g>
-        <g data-oil-force font-size="15" font-weight="600">
+        <g data-oil-force font-size="17" font-weight="600">
           <path data-force-vector d="M38 137 V88 H34 L40 76 L46 88 H42 V137 Z"/>
           <path data-force-key d="M118.5 186 V174 H115 L120 166 L125 174 H121.5 V186 Z"/>
           <text x="132" y="182">Oil force on the blade</text>
@@ -401,6 +405,22 @@
   function animateMotion(root) {
     var poweredRotation = rotationRenderer(root.querySelector('[data-powered-rotation]'));
     var drivenRotation = rotationRenderer(root.querySelector('[data-driven-rotation]'));
+    var paused = false;
+    if (root.querySelector('.coupling-views, .coupling-section-help')) {
+      var pause = document.createElement('button');
+      pause.type = 'button';
+      pause.className = 'coupling-pause';
+      pause.textContent = 'Pause motion';
+      root.insertBefore(pause, root.querySelector('.w-controls, .coupling-controls'));
+      pause.addEventListener('click', function () {
+        paused = !paused;
+        pause.textContent = paused ? 'Resume motion' : 'Pause motion';
+        if (!paused && poweredRpm > 0 && frame === null) {
+          previousTime = null;
+          frame = requestAnimationFrame(animate);
+        }
+      });
+    }
     var impellerTravel = root.querySelector('[data-impeller-travel]');
     var flowMotion = root.querySelector('[data-flow-motion]');
     var returnMotion = root.querySelector('[data-return-motion]');
@@ -409,6 +429,8 @@
     var poweredAngle = 0;
     var drivenAngle = 24;
     var impellerOffset = 0;
+    var turbineOffset = 0;
+    var turbineTravel = root.querySelector('[data-turbine-travel]');
     var freewheeling = false;
     var flowOffset = 0;
     var frame = null;
@@ -445,7 +467,7 @@
 
     function animate(now) {
       frame = null;
-      if (!root.isConnected || poweredRpm === 0) return;
+      if (paused || !root.isConnected || poweredRpm === 0) return;
 
       // Cap the step when returning from a background tab, and slow rotation for visibility.
       var elapsed = previousTime === null ? 0 : Math.min((now - previousTime) / 1000, 0.05);
@@ -466,7 +488,9 @@
       if (returnMotion) returnMotion.setAttribute('stroke-dashoffset', -flowOffset);
       if (impellerTravel) {
         // One blade leaves the window as the next enters at the bottom.
-        impellerOffset = (impellerOffset + elapsed * poweredRpm * 0.035) % IMPELLER_BLADE_PITCH;
+        impellerOffset = (impellerOffset + elapsed * poweredRpm * 0.035) % PASSAGE_BLADE_PITCH;
+        turbineOffset = (turbineOffset + elapsed * drivenRpm * 0.035) % PASSAGE_BLADE_PITCH;
+        turbineTravel.setAttribute('transform', `translate(0 ${-turbineOffset})`);
         impellerTravel.setAttribute('transform', `translate(0 ${-impellerOffset})`);
       }
       frame = requestAnimationFrame(animate);
@@ -497,6 +521,7 @@
   }
 
   function makeStatorComparison(root, id) {
+    var statorText = 'The stator turns the oil upward so it pushes the impeller blades in the direction they move.';
     root.innerHTML = `
       ${couplingCutaway(id, { compareStator: true })}
       <div class="coupling-controls coupling-stator-choice" role="group" aria-label="Compare the return flow">
@@ -505,7 +530,8 @@
       </div>
       ${returnPassage(id)}
       <div class="w-readout" aria-live="polite">
-        <div data-return-status></div>
+        <div class="coupling-result"><div data-return-status></div>
+          <div aria-hidden="true">${statorText}</div></div>
         <div>Impeller at ${PULL_AWAY_INPUT_RPM} rpm · <strong>${EXAMPLE_INPUT_TORQUE} N·m</strong></div>
         <div>Turbine at ${PULL_AWAY_OUTPUT_RPM} rpm · <strong data-output-torque></strong></div>
       </div>`;
@@ -528,7 +554,7 @@
       key.setAttribute('transform', installed ? '' : 'rotate(180 120 176)');
       drawPassage(installed ? REDIRECTED_RETURN : PULL_AWAY_RETURN, installed);
       outputTorque.textContent = (EXAMPLE_INPUT_TORQUE + (installed ? EXAMPLE_STATOR_REACTION : 0)) + ' N·m';
-      status.textContent = installed ? 'The stator turns the oil upward so it pushes the impeller blades in the direction they move.' :
+      status.textContent = installed ? statorText :
         'The returning oil pushes down against the rising impeller blades.';
     }
 
@@ -540,6 +566,7 @@
   }
 
   function makeLockupComparison(root, id) {
+    var lockedText = 'The clutch drives the gearbox shaft directly. The impeller and turbine now turn at the same speed, so the oil spins with them and very little circulates between them.';
     root.innerHTML = `
       ${couplingCutaway(id, { showLockup: true })}
       <div class="coupling-controls" role="group" aria-label="Compare lock-up clutch positions">
@@ -547,7 +574,8 @@
         <button type="button" data-lockup-closed>Clutch locked</button>
       </div>
       <div class="w-readout" aria-live="polite">
-        <div data-lockup-status></div>
+        <div class="coupling-result"><div data-lockup-status></div>
+          <div aria-hidden="true">${lockedText}</div></div>
         <div>Impeller at ${CRUISE_INPUT_RPM} rpm · Turbine at <span data-turbine-speed></span> rpm</div>
         <div><strong data-lockup-slip></strong> rpm of slip</div>
         <div class="fan-energy">
@@ -582,8 +610,8 @@
       closed.setAttribute('aria-pressed', String(locked));
       disc.style.transform = locked ? 'translateX(-14px)' : 'translateX(0px)';
       leader.setAttribute('d', locked ? 'M66 80 H92' : 'M66 80 H106');
-      flow.style.display = locked ? 'none' : '';
-      status.textContent = locked ? 'The clutch drives the gearbox shaft directly. The impeller and turbine now turn at the same speed, so the oil spins with them and very little circulates between them.' :
+      flow.style.display = root.querySelector('[data-flow-key]').style.display = locked ? 'none' : '';
+      status.textContent = locked ? lockedText :
         'The clutch is clear of the cover. Moving oil drives the turbine.';
       turbineSpeed.textContent = outputRpm;
       slip.textContent = CRUISE_INPUT_RPM - outputRpm;
@@ -609,7 +637,7 @@
       return;
     }
     var cutaway = stage === 'shaped-wheels';
-    if (!cutaway) root.classList.add('fan-demo');
+    root.classList.add('fan-demo');
     var compareHousing = stage === 'housing';
     var housed = cutaway || compareHousing;
     var inOil = housed || stage === 'oil';
@@ -740,6 +768,7 @@
     make(root);
     var host = root.querySelector('.coupling-section-help, .coupling-force-help');
     if (!host) return;
+    root.classList.add('coupling-machine');
     var help = GuideKit.helpButton(host);
     var force = host.classList.contains('coupling-force-help');
     help.button.title = force ? 'What turns the turbine?' : 'Where is the cut?';

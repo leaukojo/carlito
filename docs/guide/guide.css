@@ -1041,3 +1041,40 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 }
 .fan-shares > [aria-hidden] { visibility: hidden; }
 .widget.fan-demo .w-controls output { min-width: 5.3em; }
+
+/* Cutaways retain the same paper when the page theme changes. */
+.widget.coupling-machine { padding: .65rem; line-height: 1.35; }
+.coupling-machine svg[role="img"] {
+  --fig-fill: var(--fine-paper); --fig-muted: var(--fine-ink); --fig-ink: var(--fine-ink);
+  --fig-orange: #ac4818; --fig-blue: #195e84; --fig-green: #006c55; --fig-red: #b7381a;
+  background: var(--fine-paper); border-radius: .4rem;
+  stroke-linejoin: var(--fine-join); stroke-linecap: var(--fine-cap);
+}
+.coupling-machine > svg { max-width: 33rem; margin: auto; }
+.coupling-machine .coupling-section-help {
+  display: flex; align-items: center; justify-content: space-between; gap: .4rem;
+  font-weight: 600; margin-bottom: .35rem;
+}
+.coupling-machine .w-help { position: static; flex: none; }
+.coupling-machine .w-help-pop { font-weight: 400; top: 100%; }
+.coupling-machine .w-help-pop img { width: 100%; height: auto; }
+.coupling-machine .coupling-controls {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .4rem;
+}
+.coupling-machine .coupling-controls button { min-height: 44px; padding: .3rem; }
+.coupling-machine .coupling-controls button[aria-pressed="true"] {
+  box-shadow: inset 0 -3px var(--accent); font-weight: inherit;
+}
+.coupling-machine .coupling-blade-choice { grid-column: 1/-1; flex-wrap: wrap; gap: 0 .65em; }
+.coupling-blade-choice label { display: flex; align-items: center; min-height: 44px; gap: .25em; }
+.coupling-pause {
+  display: block; margin: .35rem auto; font: inherit; background: var(--bg); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: .35rem; min-height: 44px; width: min(100%,12em); cursor: pointer;
+}
+.coupling-result { display: grid; margin-bottom: .4em; }
+.coupling-result > div { grid-area: 1/1; }
+.coupling-result > [aria-hidden] { visibility: hidden; }
+.coupling-machine .fan-energy-labels strong { display: inline-block; min-width: 5ch; }
+.coupling-machine .fan-energy-labels:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; }
+.coupling-machine[data-coupling-stage="lockup"] .w-readout { display: flex; flex-direction: column; }
+.coupling-machine[data-coupling-stage="lockup"] .coupling-result { order: 1; margin: .55rem 0 0; }
