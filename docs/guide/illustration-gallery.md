@@ -270,9 +270,42 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (7c40b9d)](https://github.co
   <a href="img/review/diesel-e63c316-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="344" src="img/review/diesel-e63c316-320.webp" alt="Filled arrows trace the oil route to the labelled main bearing. Open full size."></a>
 </div>
 
+## Air and exhaust paths
+
+<!-- Compared: engine.md `img/engine-air-path.svg` -->
+
+**Air and exhaust paths · Ready for human review** · [See the engine figure](engine.md#other-parts-in-and-around-the-engine) · [See the checks](illustration-review.md#the-engine)
+
+Follow the air from the filter through the compressor and intercooler to both cylinders. The solid shaft links the turbine below to the compressor above. On the right, the dashed line carries some exhaust through the EGR valve back to the intake.
+
+The rest of the exhaust flows left through the turbine, then turns right along the bottom. Look for one oxygen sensor on each side of the catalytic converter. The taller drawing makes room for larger labels.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (44b4e0b)](https://github.com/leaukojo/carlito/commit/44b4e0bad86199b75dbd34c7374c9d7b85168c13) · [After (0be452d)](https://github.com/leaukojo/carlito/commit/0be452d1f8b5f0221a0641fa159c0902acb8b143)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/air-44b4e0b-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="560" src="img/review/air-44b4e0b-1440.webp" alt="Dashed lines show both the turbo shaft and the EGR return. Open full size."></a>
+  <a href="img/review/air-0be452d-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="616" src="img/review/air-0be452d-1440.webp" alt="A solid shaft joins the turbo wheels. Arrows trace the dashed EGR return. Open full size."></a>
+</div>
+
+**390 × 844 · Light**
+
+<div class="review-pair">
+  <a href="img/review/air-44b4e0b-390.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="358" height="436" src="img/review/air-44b4e0b-390.webp" alt="Dashed lines show both the turbo shaft and the EGR return. Open full size."></a>
+  <a href="img/review/air-0be452d-390.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="358" height="472" src="img/review/air-0be452d-390.webp" alt="A solid shaft joins the turbo wheels. Arrows trace the dashed EGR return. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/air-44b4e0b-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="370" src="img/review/air-44b4e0b-320.webp" alt="Dashed lines show both the turbo shaft and the EGR return. Open full size."></a>
+  <a href="img/review/air-0be452d-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="400" src="img/review/air-0be452d-320.webp" alt="A solid shaft joins the turbo wheels. Arrows trace the dashed EGR return. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-245 placements still need review. Shared illustrations appear under each chapter that uses them.
+244 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -384,7 +417,7 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (7c40b9d)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>The engine · 20</summary>
+<details class="review-list"><summary>The engine · 19</summary>
 
 [Open The engine](engine.md)
 
@@ -400,7 +433,6 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (7c40b9d)](https://github.co
 - Widget `camshaft`
 - `img/engine-gallery/cylinder-head-valves.jpg` (expand)
 - `img/engine-camshaft-arrangements.svg` (expand)
-- `img/engine-air-path.svg`
 - `img/engine-gallery/bmw-inline-six-block.jpg`
 - `img/engine-gallery/porsche-carburettor.jpg`
 - `img/engine-gallery/garrett-turbocharger.jpg`

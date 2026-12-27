@@ -6,11 +6,11 @@
 
 ## Fine Line migration
 
-**Next up — migrate [the air and exhaust paths](engine.md#other-parts-in-and-around-the-engine) (`img/engine-air-path.svg`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — review the [BMW N52 engine block photo](engine.md#gallery) (`img/engine-gallery/bmw-inline-six-block.jpg`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt and the diesel cutaway. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway and the air and exhaust paths. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -21,7 +21,7 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 
 ### Next illustration
 
-Capture the original air and exhaust diagram. Trace the intake from filter to cylinders and the exhaust from manifold to tailpipe. Check where the EGR branch leaves and rejoins the flow, the turbocharger connections and the two oxygen sensors.
+Capture the BMW N52 block in the engine gallery. Check the six bores, full-size link, alt text, caption, 160SX credit, CC BY-SA 3.0 and source link. Keep the original photograph intact. Check the neighbouring carburettor photo when the pair stacks on phones.
 
 ### Preparation checks
 
@@ -44,7 +44,7 @@ Each row describes a group of related illustrations. Take only as much as you ca
 | --- | --- |
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
-| Engine and driveline | [Timing drive](illustration-gallery.md#the-timing-drive), [variable valve timing](illustration-gallery.md#variable-valve-timing), [accessory belt](illustration-gallery.md#accessory-belt) and [diesel cutaway](illustration-gallery.md#diesel-engine-cutaway) complete. [Air and exhaust paths](engine.md#other-parts-in-and-around-the-engine) next, then the [engine and driveline inventory](#engine-and-driveline), including cutaways, torque plots and working gearboxes. |
+| Engine and driveline | Timing drive through [air and exhaust paths](illustration-gallery.md#air-and-exhaust-paths) complete. [BMW N52 engine block](engine.md#gallery) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
 | Trucks and tractors | [Trucks](truck.md), [tractors](tractor.md), [towing, implements and air supply](#trucks-and-tractors). Check shared vehicle views in every chapter that uses them. |
@@ -262,7 +262,8 @@ The cycle explains one cylinder and then four, while the timing belt asks the re
   - Chromium 156.0.8078.79 with reduced motion. Checked the five labels and leaders at 1440, 390 and 320 px in both themes at normal and 125% text size. At 320 px the labels grew from 8.8 to 12.6 px and the drawing from 206 to 221 px tall. Kept the caption and alt text. Gallery and docs checks passed.
 - [x] `img/engine-cutaway-systems.svg` — [Diesel engine cutaway](illustration-gallery.md#diesel-engine-cutaway), `7c40b9d` to `e63c316`. Verified the submerged pickup, right-hand feed to the pump, upward flow to the filter and outlet to the main bearing below the offset crankpin. Kept the engine geometry and oil route. Added a bearing label and checked the gasket, glow plug and left mount leaders against the original. Caption and alt text unchanged.
   - Chromium 156.0.8078.79 with reduced motion, both themes at 1440, 390 and 320 px. The eight original labels measured 18.1, 11.9 and 9.6 px. All nine now fit at 24.0, 15.8 and 12.7 px without changing the drawing height. At 125% text the phone margins still narrow the drawing. The smallest labels grew from 9.3 to 12.3 px. Gallery and docs checks passed.
-- [ ] `img/engine-air-path.svg`
+- [x] `img/engine-air-path.svg` — [Air and exhaust paths](illustration-gallery.md#air-and-exhaust-paths), `44b4e0b` to `0be452d`. Traced both cylinder feeds and exhaust runners. The solid shaft connects the turbine and compressor. The dashed EGR route branches before the turbine and rejoins after the intercooler. The two oxygen sensors flank the catalytic converter upstream of the muffler and tailpipe. Preserved the caption and alt text.
+  - Chromium 156.0.8078.79 with reduced motion at 1440, 390 and 320 px in both themes. Labels grew from 18.1, 11.9 and 9.6 px to 23.8, 15.7 and 12.6 px. At 320 px the figure grew from 267 to 297 px tall. All labels fit at 125% text size with a minimum of 12.25 px. Checked the EGR valve clearance, shaft and sensor leaders. Gallery and docs checks passed.
 - [ ] `img/engine-gallery/bmw-inline-six-block.jpg`
 - [ ] `img/engine-gallery/porsche-carburettor.jpg`
 - [ ] `img/engine-gallery/garrett-turbocharger.jpg`
