@@ -509,9 +509,40 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (16c3ce6)](https://github.co
   <a href="img/review/overview-c47a8b6-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="219" src="img/review/overview-c47a8b6-320.webp" alt="Engine overview with larger labels, solid arrowheads and a clockwise shaft arrow. Open full size."></a>
 </div>
 
+## Four-stroke cycle
+
+<!-- Compared: engine.md Widget `engine-cycle` -->
+
+**Four-stroke cycle · Ready for human review** · [Try the live widget](engine.md#the-four-stroke-cycle) · [See the checks](illustration-review.md#the-engine)
+
+Follow the orange pin around the dashed circle. The rim mark starts at the top, just like the mark on the [timing drive](engine.md#the-timing-drive). At 360° the piston is back at the top and the power stroke begins. Watch the downward arrow move from cylinder 1 to 3, then 4 and 2 as each takes its turn.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (91d97b7)](https://github.com/leaukojo/carlito/commit/91d97b750ae34e76848074c709196a0e7968df6e) · [After (233ffda)](https://github.com/leaukojo/carlito/commit/233ffda9384faf2f5b1d3603bd1fd1beaf5a2227)
+
+**1440 × 900 · Light · Petrol intake · 900 RPM · 0°**
+
+<div class="review-pair">
+  <a href="img/review/cycle-91d97b7-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="976" src="img/review/cycle-91d97b7-1440.webp" alt="Petrol intake at 0° with phase names inside the drawing. Open full size."></a>
+  <a href="img/review/cycle-233ffda-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="1036" src="img/review/cycle-233ffda-1440.webp" alt="Petrol intake at 0° with numbered phase labels and direct stroke controls. Open full size."></a>
+</div>
+
+**390 × 844 · Light · Petrol exhaust · 600 RPM · 625°**
+
+<div class="review-pair">
+  <a href="img/review/cycle-91d97b7-390.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="358" height="845" src="img/review/cycle-91d97b7-390.webp" alt="Petrol exhaust at 625° with phase names inside the drawing. Open full size."></a>
+  <a href="img/review/cycle-233ffda-390.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="358" height="987" src="img/review/cycle-233ffda-390.webp" alt="Petrol exhaust at 625° with numbered phase labels and direct stroke controls. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Diesel power · 6,000 RPM · 380°**
+
+<div class="review-pair">
+  <a href="img/review/cycle-91d97b7-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="812" src="img/review/cycle-91d97b7-320.webp" alt="Diesel power at 380° with phase names inside the drawing. Open full size."></a>
+  <a href="img/review/cycle-233ffda-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="970" src="img/review/cycle-233ffda-320.webp" alt="Diesel power at 380° with numbered phase labels and direct stroke controls. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-236 placements still need review. Shared illustrations appear under each chapter that uses them.
+235 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -623,11 +654,10 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (16c3ce6)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>The engine · 11</summary>
+<details class="review-list"><summary>The engine · 10</summary>
 
 [Open The engine](engine.md)
 
-- Widget `engine-cycle`
 - `img/idle-screw.svg` (expand)
 - `img/mechanical-governor.svg` (expand)
 - `img/carburettor.svg` (expand)

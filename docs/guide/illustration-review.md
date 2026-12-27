@@ -6,11 +6,11 @@
 
 ## Fine Line migration
 
-**Next up — review the [four-stroke cycle](engine.md#the-four-stroke-cycle) (widget `engine-cycle`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — review the [idle screw](engine.md#how-did-older-cars-idle) (`img/idle-screw.svg`).** The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos and the engine overview. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview and the four-stroke cycle. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -21,7 +21,7 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 
 ### Next illustration
 
-Review the engine-cycle widget in petrol and diesel modes. Follow the crank pin clockwise through 720° and compare the four cylinders with the timing drive. Check phase changes, valve positions and RPM controls on phones.
+Expand “How did older cars idle?” and review the petrol idle screw. Check where the screw meets the throttle arm and how the small gap lets air past the flap. Keep the caption and alt text intact.
 
 ### Preparation checks
 
@@ -44,7 +44,7 @@ Each row describes a group of related illustrations. Take only as much as you ca
 | --- | --- |
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
-| Engine and driveline | Timing drive through [Engine overview](illustration-gallery.md#engine-overview) complete. [Four-stroke cycle](engine.md#the-four-stroke-cycle) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
+| Engine and driveline | Timing drive through [Four-stroke cycle](illustration-gallery.md#four-stroke-cycle) complete. [Idle screw](engine.md#how-did-older-cars-idle) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
 | Trucks and tractors | [Trucks](truck.md), [tractors](tractor.md), [towing, implements and air supply](#trucks-and-tractors). Check shared vehicle views in every chapter that uses them. |
@@ -241,7 +241,7 @@ The cycle explains one cylinder and then four, while the timing belt asks the re
 <details><summary>Inventory · 24 items</summary>
 
 - [x] `img/engine-overview.svg` — [Engine overview](illustration-gallery.md#engine-overview), `16c3ce6` to `c47a8b6`. Checked the sole placement in Chromium 156.0.8078.79 with reduced motion at 1440, 390 and 320 px in both themes and at 125% text size. At 320 px the drawing grew from 118 to 140 px tall and labels from 12.3 to 14.4 px. No horizontal overflow. Solid input arrowheads, a clockwise shaft arrow matching the crank pin in the four-stroke view and three heat waves distinguish the paths by shape. Caption and alt text unchanged. No blockers.
-- [ ] Widget `engine-cycle`
+- [x] Widget `engine-cycle` — [Four-stroke cycle](illustration-gallery.md#four-stroke-cycle), `91d97b7` to `233ffda`. Chromium 156.0.8078.79, reduced motion, both themes at 1440, 390 and 320 px with normal and 125% text. Compared both engines at every degree from 0° to 720° and all 55 RPM settings. Valve motion, spark and spray, rod and crank geometry, firing order 1–3–4–2 and timing results match. The 720° endpoint still holds the final exhaust drawing. Checked the clockwise mark against the timing drive, stage buttons, mode keys and all eight part tips. Pointer and keyboard sweeps moved neither slider nor the following paragraph. At 320 px the tracks grew from 198 and 139 px to 265 px each. The panel grew from 812 to 970 px to fit the labels and stroke controls. No blockers.
 - [ ] `img/idle-screw.svg` (expand)
 - [ ] `img/mechanical-governor.svg` (expand)
 - [ ] `img/carburettor.svg` (expand)
