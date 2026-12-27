@@ -845,12 +845,12 @@ Select a photo to open it in a new tab.
 
 <figure>
 <a class="image-link" href="img/engine-gallery/garrett-turbocharger.jpg" target="_blank" rel="noopener" aria-label="Open the Garrett turbocharger photo"><img src="img/engine-gallery/garrett-turbocharger.jpg" width="960" height="720" loading="lazy" alt="Two yellow wheels joined by a horizontal shaft inside a turbocharger housing cut open and painted red along the cut."></a>
-<figcaption>Garrett AiResearch turbocharger from a Valmet diesel. The exhaust turbine on the left and the compressor on the right share a shaft. Photo by Tommi Nummelin, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Sectioned_Garrett_AiResearch_turbocharger.JPG">Wikimedia Commons</a>.</figcaption>
+<figcaption>Garrett AiResearch <a href="#what-is-a-turbocharger">turbocharger</a> from a Valmet diesel. The exhaust turbine on the left and the compressor on the right share a shaft. Photo by Tommi Nummelin, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Sectioned_Garrett_AiResearch_turbocharger.JPG">Wikimedia Commons</a>.</figcaption>
 </figure>
 
 <figure>
 <a class="image-link" href="img/engine-gallery/gaz-21-engine.jpg" target="_blank" rel="noopener" aria-label="Open the GAZ-21 engine photo"><img src="img/engine-gallery/gaz-21-engine.jpg" width="960" height="700" loading="lazy" alt="Side of a restored petrol engine, with a black starter motor below the ignition distributor and a glass-bowl fuel pump to its left."></a>
-<figcaption>GAZ-21 petrol engine. The black starter motor sits low on the side, below the distributor and beside the glass-bowl fuel pump. Photo by DL24, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, <a href="https://commons.wikimedia.org/wiki/File:GAZ-21_engine_restored_left.jpg">Wikimedia Commons</a>.</figcaption>
+<figcaption>GAZ-21 petrol engine. The black <a href="#starting">starter motor</a> sits low on the side, below the distributor and beside the glass-bowl fuel pump. Photo by DL24, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, <a href="https://commons.wikimedia.org/wiki/File:GAZ-21_engine_restored_left.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
 
 <figure>
