@@ -6,7 +6,7 @@
 
 ## Fine Line migration
 
-**Next up — [double-clutching and truck ranges](gearbox-kinds.md#double-clutching)**. Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — [truck gear knob](gearbox-kinds.md#ranges-and-splitters)**. Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 **Redesign, not conversion:** preserve the teaching objective, mechanical meaning and required interactive behaviour, not the original composition or geometry. Use Fine Line as the primary design language; freely rethink layout, viewpoint, shapes, labels and visual hierarchy when a clearer, more polished and consistent result is possible. Prefer a coherent new illustration to a close tracing of the old one.
 
@@ -47,6 +47,8 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
   - Checked all seven lever positions. Swept progress in both shift directions in all six views and zoom from 1× to 4×. No movement beyond 1 px in the tracks, panel height or following content at a fixed view. Tried pointer drags, arrow keys, cutaway, turn buttons, hub tracking, quarter speed, pause and replay. All 1,202 synchroniser model states matched the previous calculations.
   - The synchroniser models an upshift or downshift without assigning a gear number. The rotating views use schematic pitch marks. Use Teeth for bevel contact and End for angular alignment. The phone controls take more space, particularly in Cone. The earlier hydrostatic overflow remains outside this batch.
 
+- [x] Double-clutching in both directions, `e6e4c0f` to `74f703c`. Opened the disclosure in the local reader at 320, 390 and 1440 px, both themes, normal and 125% text. Both shifts fit. The phone pair grows from 283 to 543 px high. Checked the two pedal presses and the shared 1,500 and 2,000 rpm endpoints against the caption. No blockers for these figures.
+
 ### Independent visual-direction checkpoint
 
 **Independent review complete. Keep Fine Line and Quick access.** No change of direction needs approval. I compared all 20 [gallery entries](illustration-gallery.md) with the reference and sampled the rendered Engine, Weight transfer and Forces chapters at `dcd595b` in Chromium 156.0.8078.79 with reduced motion, light and dark, at 1440 × 900, 390 × 844 and 320 × 844.
@@ -61,7 +63,7 @@ For the next comparison, identify the relationship a reader should spot first, t
 
 ### Next illustration (after the checkpoint)
 
-Compare [double-clutching](gearbox-kinds.md#double-clutching) in both directions. Show which shafts speed up or slow down with the clutch engaged in neutral. Follow the range and splitter switches on the truck gear knob.
+Follow the range and splitter switches on the truck gear knob.
 
 ### Preparation checks
 
@@ -85,7 +87,7 @@ Each row describes a group of related illustrations. Start with the first unfini
 | Visual-direction checkpoint | [Complete](#independent-visual-direction-checkpoint). Keep Fine Line and Quick access. |
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
-| Engine and driveline | All 24 engine placements complete through [Camshaft arrangements](illustration-gallery.md#camshaft-arrangements). All 18 coupling placements complete through [Converter torque ratio](illustration-gallery.md#converter-torque-ratio). All three [other couplings](other-couplings.md) complete. All eight gearbox placements complete through [Rev matching](illustration-gallery.md#rev-matching). [Manual gearbox](gearbox-kinds.md#manual-gearbox) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
+| Engine and driveline | All 24 engine placements complete through [Camshaft arrangements](illustration-gallery.md#camshaft-arrangements). All 18 coupling placements complete through [Converter torque ratio](illustration-gallery.md#converter-torque-ratio). All three [other couplings](other-couplings.md) complete. All eight gearbox placements complete through [Rev matching](illustration-gallery.md#rev-matching). Manual gearbox complete through [double-clutching](illustration-gallery.md#double-clutching). [Truck gear knob](gearbox-kinds.md#ranges-and-splitters) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
 | Trucks and tractors | [Trucks](truck.md), [tractors](tractor.md), [towing, implements and air supply](#trucks-and-tractors). Check shared vehicle views in every chapter that uses them. |
@@ -412,8 +414,8 @@ The collar, lever and synchroniser use a slider, gear buttons and playback for r
 - [x] Inline SVG of sleeve and ring (blocked, expand) — [Blocked and aligned](illustration-gallery.md#blocked-and-aligned).
 - [x] Inline SVG of sleeve and ring (aligned, expand) — [Blocked and aligned](illustration-gallery.md#blocked-and-aligned).
 - [x] `img/synchroniser-teeth.svg` (expand) — [Sleeve tooth travel](illustration-gallery.md#sleeve-tooth-travel).
-- [ ] `img/double-clutch-downshift.svg` (expand)
-- [ ] `img/double-clutch-upshift.svg` (expand)
+- [x] `img/double-clutch-downshift.svg` (expand) — [Double-clutching](illustration-gallery.md#double-clutching).
+- [x] `img/double-clutch-upshift.svg` (expand) — [Double-clutching](illustration-gallery.md#double-clutching).
 - [ ] Inline SVG of the truck gear knob (expand)
 - [ ] `img/anatomy/truck-gearbox-amt.jpg`
 - [ ] `img/dual-clutch-shafts.svg`

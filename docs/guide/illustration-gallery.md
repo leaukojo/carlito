@@ -1800,9 +1800,34 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (1df3001)](https://github.co
   <a href="img/review/sy-demo-aef1fa6-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="814" src="img/review/sy-demo-aef1fa6-320.webp" alt="The same stage with the ring pressed onto the cone. Open full size."></a>
 </div>
 
+## Double-clutching
+
+<!-- Compared: gearbox-kinds.md `img/double-clutch-downshift.svg` (expand) -->
+<!-- Compared: gearbox-kinds.md `img/double-clutch-upshift.svg` (expand) -->
+
+**Double-clutching · Ready for human review** · [Open the chapter](gearbox-kinds.md#double-clutching) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Find the two gaps between the clutch faces. Between presses the pedal comes up in neutral. The engine and gearbox input then change speed together. Read the rising line for third to second and the falling line for second to third.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (e6e4c0f)](https://github.com/leaukojo/carlito/commit/e6e4c0f7a84cc113a5c5899b01045f18ae01c1e8) · [After (74f703c)](https://github.com/leaukojo/carlito/commit/74f703c0a07b065f5d7289eff1f14ab59355e134)
+
+**1440 × 900 · Light · Both shifts in neutral and in gear**
+
+<div class="review-pair">
+  <a href="img/review/dc-e6e4c0f-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="739" height="192" src="img/review/dc-e6e4c0f-1440.webp" alt="Tables list separate engine and input speeds. Open full size."></a>
+  <a href="img/review/dc-74f703c-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="739" height="375" src="img/review/dc-74f703c-1440.webp" alt="Clutch faces open twice around the shared speed change. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Both shifts in neutral and in gear**
+
+<div class="review-pair">
+  <a href="img/review/dc-e6e4c0f-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="283" src="img/review/dc-e6e4c0f-320.webp" alt="Tables list separate engine and input speeds. Open full size."></a>
+  <a href="img/review/dc-74f703c-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="543" src="img/review/dc-74f703c-320.webp" alt="Clutch faces open twice around the shared speed change. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-181 placements still need review. Shared illustrations appear under each chapter that uses them.
+179 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -1906,12 +1931,10 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (1df3001)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>Kinds of gearbox · 20</summary>
+<details class="review-list"><summary>Kinds of gearbox · 18</summary>
 
 [Open Kinds of gearbox](gearbox-kinds.md)
 
-- `img/double-clutch-downshift.svg` (expand)
-- `img/double-clutch-upshift.svg` (expand)
 - Inline SVG of the truck gear knob (expand)
 - `img/anatomy/truck-gearbox-amt.jpg`
 - `img/dual-clutch-shafts.svg`
