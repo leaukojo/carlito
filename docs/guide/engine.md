@@ -855,15 +855,15 @@ Select a photo to open it in a new tab.
 
 <figure>
 <a class="image-link" href="img/engine-gallery/subaru-flat-four.jpg" target="_blank" rel="noopener" aria-label="Open the Subaru flat-four photo"><img src="img/engine-gallery/subaru-flat-four.jpg" width="960" height="560" loading="lazy" alt="Side view of a low, wide Subaru engine on the left attached to a cutaway transmission on the right."></a>
-<figcaption>Subaru FA20F petrol engine and transmission. The engine on the left is a flat-four, with two cylinders lying horizontally on each side of the crankshaft. Photo by TTTNIS, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Subaru_FA20F_cutaway_02.jpg">Wikimedia Commons</a>.</figcaption>
+<figcaption>Subaru FA20F petrol engine and <a href="gearbox-kinds.md#the-cvt-no-steps-at-all">transmission</a>. The engine on the left is a flat-four, with two cylinders lying horizontally on each side of the crankshaft. Photo by TTTNIS, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Subaru_FA20F_cutaway_02.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
 
 <figure>
 <a class="image-link" href="img/anatomy/tractor-engine.jpg" target="_blank" rel="noopener" aria-label="Open the AGCO Sisu engine photo"><img src="img/anatomy/tractor-engine.jpg" width="500" height="375" loading="lazy" alt="A tractor diesel engine with a yellow cut surface exposing a silver piston and the parts below it."></a>
-<figcaption>AGCO Sisu Power 49 AWI four-cylinder tractor diesel. The yellow cut surface exposes a piston in its cylinder on the right. Photo by Tommi Nummelin, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:AGCO_Sisu_Power_49_AWI_diesel_engine_cutaway.JPG">Wikimedia Commons</a>.</figcaption>
+<figcaption>AGCO Sisu Power 49 AWI four-cylinder tractor diesel. The yellow cut surface exposes a <a href="#the-basic-element-of-the-engine">piston</a> in its cylinder on the right. Photo by Tommi Nummelin, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:AGCO_Sisu_Power_49_AWI_diesel_engine_cutaway.JPG">Wikimedia Commons</a>.</figcaption>
 </figure>
 
 <figure>
 <a class="image-link" href="img/engine-gallery/man-v8-diesel.jpg" target="_blank" rel="noopener" aria-label="Open the MAN V8 diesel photo"><img src="img/engine-gallery/man-v8-diesel.jpg" width="960" height="627" loading="lazy" alt="Three exposed diesel cylinders with the middle piston higher than its neighbours and a fuel injector pointing down above each one."></a>
-<figcaption>MAN TGX truck diesel V8 cutaway. The three exposed pistons sit at different heights, each below a fuel injector. Photo by Olivier Cleynen, resized, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Cutaway_of_a_MAN_V8_Diesel_engine.jpg">Wikimedia Commons</a>.</figcaption>
+<figcaption>MAN TGX truck diesel V8 cutaway. The three exposed pistons sit at different heights, each below a <a href="#changing-speed">fuel injector</a>. Photo by Olivier Cleynen, resized, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Cutaway_of_a_MAN_V8_Diesel_engine.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
