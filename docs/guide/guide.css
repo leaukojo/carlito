@@ -1136,4 +1136,3 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .coupling-machine .fan-energy-labels:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; }
 .coupling-machine[data-coupling-stage="lockup"] .w-readout { display: flex; flex-direction: column; }
 .coupling-machine[data-coupling-stage="lockup"] .coupling-result { order: 1; margin: .55rem 0 0; }
-

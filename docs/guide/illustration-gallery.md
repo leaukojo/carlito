@@ -1415,9 +1415,57 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (7c6c2b6)](https://github.co
   <a href="img/review/gb-case-d49762f-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="250" src="img/review/gb-case-d49762f-320.webp" alt="Two shafts leave the case. The rows count turns per output. Open full size."></a>
 </div>
 
+## Speed and torque by gear
+
+<!-- Compared: gearbox.md Widget `gear-speed` -->
+
+**Speed and torque by gear · Ready for human review** · [Open the chapter](gearbox.md#speed-and-torque-by-gear) · [See the checks](illustration-review.md#gearbox-and-shifting)
+
+Read the chosen column. At 5,900 rpm in first gear the saloon travels at 45.6 km/h. Use the button below the table to carry that speed to the shift graph. On the phone, find D12 among the 16 tractor gears and check all three acceleration values.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (6388102)](https://github.com/leaukojo/carlito/commit/6388102330a820912c2cd72e0af0697ce4220df1) · [After (932ca06)](https://github.com/leaukojo/carlito/commit/932ca06f724a5707c4bc64ea30737d142956962e)
+
+**1440 × 900 · Light · Saloon · D1 · 5,900 rpm**
+
+<div class="review-pair">
+  <a href="img/review/gb-gear-speed-6388102-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="756" src="img/review/gb-gear-speed-6388102-1440.webp" alt="The results run across four columns. Open full size."></a>
+  <a href="img/review/gb-gear-speed-932ca06-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="692" src="img/review/gb-gear-speed-932ca06-1440.webp" alt="Each measurement has a row for idle, chosen speed and redline. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Tractor · D12 · 1,600 rpm**
+
+<div class="review-pair">
+  <a href="img/review/gb-gear-speed-6388102-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="717" src="img/review/gb-gear-speed-6388102-320.webp" alt="The results run across four columns. Open full size."></a>
+  <a href="img/review/gb-gear-speed-932ca06-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="873" src="img/review/gb-gear-speed-932ca06-320.webp" alt="Each measurement has a row for idle, chosen speed and redline. Open full size."></a>
+</div>
+
+## Rev matching
+
+<!-- Compared: gearbox.md Widget `rev-match` -->
+
+**Rev matching · Ready for human review** · [Open the chapter](gearbox.md#what-happens-during-a-gear-change) · [See the checks](illustration-review.md#gearbox-and-shifting)
+
+The dot marks the starting rpm. Follow the arrow down from 5,900 to about 3,810 rpm in the desktop example. On the phone the arrow points up. The saloon needs about 980 more rpm to go from sixth to fifth at 185.1 km/h.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (6388102)](https://github.com/leaukojo/carlito/commit/6388102330a820912c2cd72e0af0697ce4220df1) · [After (932ca06)](https://github.com/leaukojo/carlito/commit/932ca06f724a5707c4bc64ea30737d142956962e)
+
+**1440 × 900 · Light · D1 → D2 · 5,900 rpm in D1**
+
+<div class="review-pair">
+  <a href="img/review/gb-rev-match-6388102-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="563" src="img/review/gb-rev-match-6388102-1440.webp" alt="A label on the plot gives the rpm change. Open full size."></a>
+  <a href="img/review/gb-rev-match-932ca06-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="584" src="img/review/gb-rev-match-932ca06-1440.webp" alt="The starting and target speeds sit below the graph with the road speed. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · D6 → D5 · 5,900 rpm in D5**
+
+<div class="review-pair">
+  <a href="img/review/gb-rev-match-6388102-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="381" src="img/review/gb-rev-match-6388102-320.webp" alt="A label on the plot gives the rpm change. Open full size."></a>
+  <a href="img/review/gb-rev-match-932ca06-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="440" src="img/review/gb-rev-match-932ca06-320.webp" alt="The starting and target speeds sit below the graph with the road speed. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-198 placements still need review. Shared illustrations appear under each chapter that uses them.
+196 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -1526,15 +1574,6 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (7c6c2b6)](https://github.co
 [Open Overview](driveline.md)
 
 - Widget `driveline`
-
-</details>
-
-<details class="review-list"><summary>Gearbox and shifting · 2</summary>
-
-[Open Gearbox and shifting](gearbox.md)
-
-- Widget `gear-speed`
-- Widget `rev-match`
 
 </details>
 
