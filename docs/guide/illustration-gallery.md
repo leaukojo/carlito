@@ -485,9 +485,33 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (f4c8908)](https://github.co
   <a href="img/review/man-43f9b65-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="315" src="img/review/man-43f9b65-320.webp" alt="MAN V8 diesel with “fuel injector” as a link. Open full size."></a>
 </div>
 
+## Engine overview
+
+<!-- Compared: engine.md `img/engine-overview.svg` -->
+
+**Engine overview · Ready for human review** · [Open What's an engine](engine.md#whats-an-engine) · [See the checks](illustration-review.md#the-engine)
+
+Follow the two straight arrows into the engine. The curved arrow now turns clockwise around the shaft end, matching the crankshaft in the [four-stroke cutaway](engine.md#the-four-stroke-cycle). The three wavy lines above the block show heat leaving.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (16c3ce6)](https://github.com/leaukojo/carlito/commit/16c3ce6342e6ca76f265c5e9d2f17a2cfe6790f8) · [After (c47a8b6)](https://github.com/leaukojo/carlito/commit/c47a8b6e1ca4722c0b1654b261c65baefd622506)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/overview-16c3ce6-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="255" src="img/review/overview-16c3ce6-1440.webp" alt="Engine overview with open input arrows and a counterclockwise shaft arrow. Open full size."></a>
+  <a href="img/review/overview-c47a8b6-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="295" src="img/review/overview-c47a8b6-1440.webp" alt="Engine overview with larger labels, solid arrowheads and a clockwise shaft arrow. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/overview-16c3ce6-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="197" src="img/review/overview-16c3ce6-320.webp" alt="Engine overview with open input arrows and a counterclockwise shaft arrow. Open full size."></a>
+  <a href="img/review/overview-c47a8b6-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="219" src="img/review/overview-c47a8b6-320.webp" alt="Engine overview with larger labels, solid arrowheads and a clockwise shaft arrow. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-237 placements still need review. Shared illustrations appear under each chapter that uses them.
+236 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -599,11 +623,10 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (f4c8908)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>The engine · 12</summary>
+<details class="review-list"><summary>The engine · 11</summary>
 
 [Open The engine](engine.md)
 
-- `img/engine-overview.svg`
 - Widget `engine-cycle`
 - `img/idle-screw.svg` (expand)
 - `img/mechanical-governor.svg` (expand)
