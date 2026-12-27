@@ -107,7 +107,7 @@ overall ratio of about 18 in first gear and 3.6 in sixth gear. A higher gear use
 smaller ratio, so at the same road speed the engine turns more slowly.
 <!-- sedan_spec.tres gear_ratios 4.5 ... 0.925; final_drive 3.9: 17.6 and 3.6 -->
 
-<details><summary>Transfer case</summary>
+<details id="transfer-case"><summary>Transfer case</summary>
 
 In a four-wheel drive, power from the gearbox needs to reach both the front and rear
 wheels. The **transfer case** splits that power between the front and rear axles.

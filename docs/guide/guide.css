@@ -514,7 +514,18 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
   .wt-controls label { overflow-wrap: anywhere; }
   .wt-summary { min-height: 8lh; }
 }
-.widget .bicycle-gears-controls { margin-top: 0; }
+[data-widget="bicycle-gears"] { container-type: inline-size; }
+.widget .bicycle-gears-controls { margin-top: 0; gap: 0 .5rem; }
+.bicycle-gears-controls input { min-width: 0; height: 44px; margin: 0; }
+.widget .bike-drive { display: block; background: var(--fine-paper); border-radius: .4rem; margin: .3rem auto; max-width: 32rem; }
+.bike-result { display: grid; text-align: center; line-height: 1.4; margin-top: .6rem; font-variant-numeric: tabular-nums; }
+.bike-result strong { display: block; }
+.bike-result > div { grid-area: 1 / 1; }
+.bike-result [aria-hidden="true"] { visibility: hidden; }
+@container (max-width: 26rem) {
+  .widget .bicycle-gears-controls { grid-template-columns: 1fr auto; }
+  .bicycle-gears-controls input { grid-column: 1 / -1; grid-row: 2; }
+}
 .widget input[type="range"] { width: 100%; accent-color: var(--accent); }
 .widget select { min-width: 0; max-width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 5px; padding: 0.2rem 0.3rem; }
 .widget .w-readout { margin-top: 0.75rem; padding: 0.6rem 0.75rem; background: var(--code-bg); border-radius: 6px; font-variant-numeric: tabular-nums; }
