@@ -1,66 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 236" width="480" height="236" style="max-width: 34rem">
-<title>How a carburettor adds fuel to the moving air</title>
-<style>
-.carburettor {
-  --carb-bg: var(--fig-fill, #f3f1ec);
-  --carb-metal: var(--fig-grid, #e3e0d8);
-  --carb-ink: var(--fig-ink, #1c1c1f);
-  --carb-leader: var(--fig-muted, #6b6b75);
-  --carb-air: var(--fig-blue, #1d5ca8);
-  --carb-fuel: var(--fig-orange, #c45a12);
-}
-@media (prefers-color-scheme: dark) {
-  .carburettor {
-    --carb-bg: var(--fig-fill, #22242a);
-    --carb-metal: var(--fig-grid, #30323a);
-    --carb-ink: var(--fig-ink, #e9e7e2);
-    --carb-leader: var(--fig-muted, #a6a6b0);
-    --carb-air: var(--fig-blue, #8ab6ff);
-    --carb-fuel: var(--fig-orange, #f0a060);
-  }
-}
-</style>
-<g class="carburettor" stroke-linecap="round" stroke-linejoin="round">
-  <rect width="480" height="236" rx="16" fill="var(--carb-bg)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 432" width="640" height="432" style="max-width: 34rem">
+  <title>How a carburettor adds fuel to the moving air</title>
+  <desc>Petrol rises through the jet into the narrow passage. The air carries drops around the open throttle flap to the engine.</desc>
+  <g style="--ink: var(--fine-ink, #193337); --edge: var(--fine-edge, #c5d5d1); --face: var(--fine-face, #f4f7f4);
+            --accent: var(--fine-accent, #e34a23); --seam: var(--fine-seam, 1.3);
+            stroke-linecap: var(--fine-cap, round); stroke-linejoin: var(--fine-join, round)">
+    <rect width="640" height="432" rx="14" fill="var(--fine-paper, #fcfcf9)"/>
+    <g fill="var(--face)" stroke="var(--ink)" stroke-width="var(--fine-outline, 2.4)">
+      <!-- Venturi section and open discharge tube -->
+      <path fill="var(--edge)" d="M20 72H95C164 72 175 114 240 114S329 72 400 72H620V86H400C329 86 305 128 240 128S164 86 95 86H20Z"/>
+      <path fill="var(--edge)" d="M20 244H95C164 244 175 202 224 202V216C175 216 164 258 95 258H20Z
+        M256 202C306 202 329 244 400 244H620V258H400C329 258 306 216 256 216Z"/>
+      <path fill="none" d="M25 284H135M153 284H190V352M190 384V389Q190 405 174 405H41Q25 405 25 389V284"/>
+      <path fill="#f9dfc6" stroke="none" d="M27 335H188V389Q188 403 174 403H41Q27 403 27 389Z"/>
+      <path stroke="#ae4020" d="M27 335H188"/>
+      <path fill="var(--edge)" d="M178 352H224V185H232V360H178Z M178 374H246V185H256V384H178Z"/>
+      <path fill="var(--edge)" d="M216 278H233L235 289L233 300H216Z M264 278H245L243 289L245 300H264Z"/>
+      <path fill="none" stroke="#ae4020" stroke-width="4" d="M109 367H239V180"/>
+      <path stroke="none" fill="#ae4020" d="M239 168l-10 19h20Z"/>
+      <rect x="450" y="87" width="12" height="156" rx="5" transform="rotate(-58 456 165)" fill="var(--edge)"/>
+      <circle cx="456" cy="165" r="18" fill="var(--edge)"/>
+      <circle cx="456" cy="165" r="10"/>
+      <path d="M451 160l10 10" stroke-width="3"/>
 
-  <!-- The air passage narrows where the fuel enters. -->
-  <g fill="none" stroke="var(--carb-ink)" stroke-width="2.5">
-    <path d="M45 53h75c45 0 56 24 93 24h20c35 0 48-24 90-24h112"/>
-    <path d="M45 125h75c45 0 56-24 93-24h7 M232 101h1c35 0 48 24 90 24h112"/>
+      <!-- Air splits around the blade. Droplets continue on both sides. -->
+      <path stroke="#205b99" stroke-width="5" fill="none" d="M32 125C114 125 150 151 204 151 M32 187C114 187 150 168 204 168
+        M260 150C325 150 336 106 401 106S524 143 589 143
+        M260 169C351 169 411 225 513 225Q555 225 589 193"/>
+      <path fill="#205b99" stroke="none" d="M220 151l-19-8v16Z M220 168l-19-8v16Z M611 143l-24-11v22Z M605 179l-25 7 15 16Z"/>
+      <g fill="#ae4020" stroke="none">
+        <circle cx="260" cy="160" r="4"/><circle cx="285" cy="154" r="5"/>
+        <circle cx="320" cy="137" r="4"/><circle cx="352" cy="110" r="5"/>
+        <circle cx="402" cy="95" r="4"/><circle cx="456" cy="126" r="5"/>
+        <circle cx="533" cy="147" r="5"/><circle cx="317" cy="188" r="4"/>
+        <circle cx="371" cy="186" r="5"/><circle cx="429" cy="218" r="4"/>
+        <circle cx="500" cy="236" r="4"/><circle cx="554" cy="204" r="5"/>
+      </g>
+      <path fill="none" stroke-width="var(--seam)" d="M240 57V114 M264 289H302 M518 210L534 254V287"/>
+    </g>
+    <g fill="var(--ink)" font-family="system-ui, sans-serif" font-size="31" font-weight="550" text-anchor="middle">
+      <text x="61" y="45" fill="#205b99">Air in</text>
+      <text x="250" y="45">Narrow passage</text>
+      <text x="526" y="45">To engine</text>
+      <text x="105" y="323" fill="#ae4020">Petrol</text>
+      <text x="315" y="299" text-anchor="start">Fuel jet</text>
+      <text x="495" y="329">Throttle flap</text>
+      <text x="430" y="399" fill="#205b99">Air + <tspan fill="#ae4020">petrol</tspan></text>
+    </g>
   </g>
-
-  <!-- Fuel leaves the bowl through a small jet and rises into the air passage. -->
-  <path d="M88 169h115v23a7 7 0 0 1-7 7H95a7 7 0 0 1-7-7Z" fill="var(--carb-fuel)" opacity=".22"/>
-  <path d="M161 147H88v45a7 7 0 0 0 7 7h101a7 7 0 0 0 7-7v-45h-32"
-        fill="none" stroke="var(--carb-ink)" stroke-width="2.5"/>
-  <path d="M88 169h115" stroke="var(--carb-fuel)" stroke-width="1.5"/>
-  <path d="M171 181h55v-80" fill="none" stroke="var(--carb-ink)" stroke-width="7"/>
-  <rect x="220" y="145" width="12" height="8" rx="1.5" fill="var(--carb-metal)" stroke="var(--carb-ink)" stroke-width="1.5"/>
-  <path d="M171 181h55V97m-5 7 5-7 5 7" fill="none" stroke="var(--carb-fuel)" stroke-width="2.5"/>
-
-  <!-- The throttle lets more or less of the mixture pass to the engine. -->
-  <path d="M337 65l35 48" stroke="var(--carb-ink)" stroke-width="5"/>
-  <circle cx="354.5" cy="89" r="4" fill="var(--carb-metal)" stroke="var(--carb-ink)" stroke-width="2"/>
-  <g fill="none" stroke="var(--carb-air)" stroke-width="3">
-    <path d="M58 89h126m-8-6 8 6-8 6 M192 89h129m-8-6 8 6-8 6 M378 89h49m-8-6 8 6-8 6"/>
-  </g>
-  <g fill="var(--carb-fuel)">
-    <circle cx="244" cy="94" r="2.5"/>
-    <circle cx="264" cy="85" r="2.5"/>
-    <circle cx="287" cy="96" r="2.5"/>
-    <circle cx="396" cy="96" r="2.5"/>
-  </g>
-
-  <g fill="none" stroke="var(--carb-leader)" stroke-width="1.5">
-    <path d="M223 35v37 M233 149h13 M368 110l10 24h8"/>
-  </g>
-  <g fill="var(--carb-ink)" font-family="system-ui, sans-serif" font-size="18" font-weight="600">
-    <text x="45" y="28" fill="var(--carb-air)">Air in</text>
-    <text x="223" y="28" text-anchor="middle">Narrow passage</text>
-    <text x="435" y="28" text-anchor="end">To engine</text>
-    <text x="145" y="221" text-anchor="middle">Fuel bowl</text>
-    <text x="253" y="155">Fuel jet</text>
-    <text x="391" y="140">Throttle</text>
-  </g>
-</g>
 </svg>
