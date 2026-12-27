@@ -1,131 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 197" width="420" height="197">
-  <title>The two wheels of a fluid coupling, seen from their open sides</title>
-  <!-- Simplified oblique views of the curved shells and radial blades, based on US2357295A and
-       J. Elderton, Fluid Couplings for Road Vehicle Transmissions, fig. 4.8. No simulator data. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 386" width="640" height="386">
+  <title>Open faces of a fluid coupling</title>
+  <!-- Schematic open bowls after US2357295A and Elderton fig. 4.8.
+       Use the same 16 radial passages as the rotating view. -->
   <style>
-    .fc-impeller { color: var(--fig-orange, #c45a12); }
-    .fc-turbine { color: var(--fig-blue, #1d5ca8); }
-    .fc-shell, .fc-hub { fill: color-mix(in srgb, currentColor 35%, var(--fig-fill, #f3f1ec)); }
-    .fc-bowl { fill: color-mix(in srgb, currentColor 23%, var(--fig-fill, #f3f1ec)); }
-    .fc-rim, .fc-blades { fill: color-mix(in srgb, currentColor 12%, var(--fig-fill, #f3f1ec)); }
-    .fc-shell, .fc-hub, .fc-rim, .fc-blades { stroke: currentColor; stroke-linejoin: round; }
-    .fc-hole { fill: var(--fig-ink, #1c1c1f); }
-    .fc-label { fill: var(--fig-ink, #1c1c1f); font: 13px system-ui, sans-serif; }
-    .fc-name { font-weight: 650; }
-    .fc-note { fill: var(--fig-muted, #6b6b75); }
-    .fc-leader { fill: none; stroke: var(--fig-muted, #6b6b75); stroke-width: 1.2; }
-    .fc-dot { fill: var(--fig-muted, #6b6b75); }
-    .fc-section { color: #00766a; stroke: currentColor; fill: currentColor; }
-    .fc-cut, .fc-overlay, #fc-force, .fc-cut:target ~ .fc-overview, #fc-force:target ~ .fc-overview { display: none; }
-    .fc-cut:target, .fc-cut:target ~ .fc-overlay, #fc-force:target { display: inline; }
-    @media (prefers-color-scheme: dark) {
-      .fc-impeller { color: var(--fig-orange, #f0a060); }
-      .fc-turbine { color: var(--fig-blue, #8ab6ff); }
-      .fc-shell, .fc-hub { fill: color-mix(in srgb, currentColor 35%, var(--fig-fill, #22242a)); }
-      .fc-bowl { fill: color-mix(in srgb, currentColor 23%, var(--fig-fill, #22242a)); }
-      .fc-rim, .fc-blades { fill: color-mix(in srgb, currentColor 12%, var(--fig-fill, #22242a)); }
-      .fc-hole, .fc-label { fill: var(--fig-ink, #e9e7e2); }
-      .fc-note, .fc-dot { fill: var(--fig-muted, #a6a6b0); }
-      .fc-leader { stroke: var(--fig-muted, #a6a6b0); }
-      .fc-section { color: #66e5ce; }
-    }
+    .fc-open { --ink:var(--fine-ink,#193337); --paper:var(--fine-paper,#fcfcf9); --edge:var(--fine-edge,#c5d5d1);
+      font:600 27px system-ui,sans-serif; fill:var(--ink); text-anchor:middle;
+      stroke-linecap:var(--fine-cap,round); stroke-linejoin:var(--fine-join,round) }
+    .fc-open .fc-pump {color:#ed9c58}
+    .fc-open .fc-runner {color:#88bad3}
+    .fc-open .fc-detail, .fc-open .fc-detail:target ~ .fc-overview {display:none}
+    .fc-open .fc-detail:target {display:inline}
   </style>
-  <defs>
-    <linearGradient id="fc-shell-shade" x2="0" y2="100%">
-      <stop offset="0" stop-color="white" stop-opacity=".45"/>
-      <stop offset=".57" stop-color="white" stop-opacity="0"/>
-      <stop offset="1" stop-color="black" stop-opacity=".28"/>
-    </linearGradient>
-    <linearGradient id="fc-bowl-shade" x2="0" y2="100%">
-      <stop offset="0" stop-color="black" stop-opacity=".20"/>
-      <stop offset=".62" stop-color="black" stop-opacity=".04"/>
-      <stop offset="1" stop-color="white" stop-opacity=".26"/>
-    </linearGradient>
-    <path id="fc-shell-profile" d="M-85 0 A85 51 0 0 1 85 0 C85 31 50 64 0 64 S-85 31 -85 0Z"/>
-    <clipPath id="fc-opening"><ellipse rx="79" ry="47.4"/></clipPath>
-    <g id="fc-wheel">
-      <use href="#fc-shell-profile" class="fc-shell" stroke-width="1.4"/>
-      <use href="#fc-shell-profile" fill="url(#fc-shell-shade)"/>
-      <ellipse class="fc-bowl" rx="80" ry="48"/>
-      <ellipse fill="url(#fc-bowl-shade)" rx="80" ry="48"/>
-      <!-- Each blade has a straight radial edge and a curved edge inside the bowl. -->
-      <g class="fc-blades" clip-path="url(#fc-opening)">
-        <path d="M9.9 -16.4 L26.7 -44 C24.6 -31.6 21.2 -11 18.1 -5.9 S11.6 -8.2 9.9 -16.4Z"/>
-        <path d="M-9.9 -16.4 L-26.7 -44 C-24.6 -31.6 -21.2 -11 -18.1 -5.9 S-11.6 -8.2 -9.9 -16.4Z"/>
-        <path d="M18.6 -13.3 L50.1 -35.9 C46.3 -24.1 39.9 -4.5 34.1 -0.4 S21.9 -4.6 18.6 -13.3Z"/>
-        <path d="M-18.6 -13.3 L-50.1 -35.9 C-46.3 -24.1 -39.9 -4.5 -34.1 -0.4 S-21.9 -4.6 -18.6 -13.3Z"/>
-        <path d="M25.1 -8.7 L67.5 -23.4 C62.4 -12.6 53.7 5.4 45.9 8.1 S29.4 0.8 25.1 -8.7Z"/>
-        <path d="M-25.1 -8.7 L-67.5 -23.4 C-62.4 -12.6 -53.7 5.4 -45.9 8.1 S-29.4 0.8 -25.1 -8.7Z"/>
-        <path d="M28.6 -3 L76.8 -8.1 C70.9 1.5 61.1 17.5 52.2 18.5 S33.5 7.5 28.6 -3Z"/>
-        <path d="M-28.6 -3 L-76.8 -8.1 C-70.9 1.5 -61.1 17.5 -52.2 18.5 S-33.5 7.5 -28.6 -3Z"/>
-        <path d="M-28.6 3 L-76.8 8.1 C-70.9 16.5 -61.1 30.5 -52.2 29.5 S-33.5 14.5 -28.6 3Z"/>
-        <path d="M28.6 3 L76.8 8.1 C70.9 16.5 61.1 30.5 52.2 29.5 S33.5 14.5 28.6 3Z"/>
-        <path d="M25.1 8.7 L67.5 23.4 C62.4 30.6 53.7 42.6 45.9 39.9 S29.4 21.2 25.1 8.7Z"/>
-        <path d="M-25.1 8.7 L-67.5 23.4 C-62.4 30.6 -53.7 42.6 -45.9 39.9 S-29.4 21.2 -25.1 8.7Z"/>
-        <path d="M18.6 13.3 L50.1 35.9 C46.3 42.1 39.9 52.5 34.1 48.4 S21.9 26.6 18.6 13.3Z"/>
-        <path d="M-18.6 13.3 L-50.1 35.9 C-46.3 42.1 -39.9 52.5 -34.1 48.4 S-21.9 26.6 -18.6 13.3Z"/>
-        <path d="M9.9 16.4 L26.7 44 C24.6 49.6 21.2 59 18.1 53.9 S11.6 30.2 9.9 16.4Z"/>
-        <path d="M-9.9 16.4 L-26.7 44 C-24.6 49.6 -21.2 59 -18.1 53.9 S-11.6 30.2 -9.9 16.4Z"/>
-        <path fill="none" d="M0 -17.4 V-47 M0 17.4 V47"/>
+  <g class="fc-open">
+    <rect width="640" height="386" rx="12" fill="var(--paper)"/>
+    <defs>
+      <g id="fc-vane">
+        <path d="M-3 -44V-124H3V-44Z" fill="var(--paper)"/>
+        <path d="M3 -44V-124L10 -109L8 -47Z" fill="currentColor"/>
       </g>
-      <path class="fc-rim" fill-rule="evenodd" d="M-85 0 A85 51 0 1 0 85 0 A85 51 0 1 0 -85 0Z
-        M-79 0 A79 47.4 0 1 0 79 0 A79 47.4 0 1 0 -79 0Z"/>
-      <!-- The inner guide ring runs around the trough and covers part of each blade. -->
-      <path class="fc-hub" fill-rule="evenodd" d="M-60 0 A60 36 0 1 0 60 0 A60 36 0 1 0 -60 0Z
-        M-47 0 A47 28.2 0 1 0 47 0 A47 28.2 0 1 0 -47 0Z"/>
-      <ellipse class="fc-hub" rx="29" ry="17.4" cy="4"/>
-      <ellipse class="fc-rim" rx="22" ry="13.2"/>
-      <ellipse class="fc-hole" rx="12" ry="7.2"/>
+      <g id="fc-quarter">
+        <use href="#fc-vane"/><use href="#fc-vane" transform="rotate(22.5)"/>
+        <use href="#fc-vane" transform="rotate(45)"/><use href="#fc-vane" transform="rotate(67.5)"/>
+      </g>
+      <g id="fc-wheel" stroke="var(--ink)" stroke-width="var(--fine-outline,2.4)" fill="currentColor">
+        <path d="M-135 0C-135 164 135 164 135 0Z"/>
+        <g transform="scale(1 .74)">
+          <circle r="135" fill="var(--paper)"/>
+          <circle r="124" fill-opacity=".38"/>
+          <g stroke-width="var(--fine-seam,1.3)">
+            <use href="#fc-quarter"/><use href="#fc-quarter" transform="rotate(90)"/>
+            <use href="#fc-quarter" transform="rotate(180)"/><use href="#fc-quarter" transform="rotate(270)"/>
+          </g>
+          <circle r="85" fill="none" stroke-width="22"/>
+          <circle r="85" fill="none" stroke="currentColor" stroke-width="17"/>
+          <circle r="44"/><circle r="32" fill="var(--paper)"/><circle r="20" fill="var(--ink)"/>
+        </g>
+      </g>
+      <g id="fc-plane" stroke="#006c55" stroke-width="3">
+        <path d="M-103 36L103 -80V-36L-103 80Z" fill="#009971" fill-opacity=".26"/>
+        <path d="M-103 58L103 -58" stroke="var(--paper)" stroke-width="8"/>
+        <path d="M-103 58L103 -58" stroke-dasharray="10 6"/>
+      </g>
+      <g id="fc-pair">
+        <use href="#fc-wheel" class="fc-pump" x="160" y="159"/>
+        <use href="#fc-wheel" class="fc-runner" x="480" y="159"/>
+      </g>
+      <g id="fc-slice">
+        <text x="320" y="37">Cut through both hubs</text>
+        <use href="#fc-plane" x="160" y="159"/><use href="#fc-plane" x="480" y="159"/>
+      </g>
+    </defs>
+    <g id="fc-cut" class="fc-detail">
+      <use href="#fc-pair"/><use href="#fc-slice"/>
+      <text x="160" y="332">Impeller</text><text x="480" y="332">Turbine</text>
     </g>
-    <!-- The diameter lies in the opening. The vertical edges follow the shaft axis. -->
-    <g id="fc-plane" class="fc-section">
-      <path d="M-60 10 L60 -62 V-6 L-60 66 Z" fill-opacity=".22" stroke-width="1.5"/>
-      <path d="M-60 36 L60 -36" stroke="var(--fig-fill, #f3f1ec)" stroke-width="4"/>
-      <path d="M-60 36 L60 -36" stroke-width="2.5" stroke-dasharray="6 3"/>
+    <g id="fc-lockup" class="fc-detail">
+      <use href="#fc-pair" transform="translate(640 0) scale(-1 1)"/><use href="#fc-slice"/>
+      <text x="160" y="332">Turbine</text><text x="480" y="332">Impeller</text>
     </g>
-    <g id="fc-pair">
-      <use href="#fc-wheel" class="fc-impeller" x="105" y="86"/>
-      <use href="#fc-wheel" class="fc-turbine" x="315" y="86"/>
+    <g id="fc-force" class="fc-detail">
+      <use href="#fc-wheel" class="fc-runner" transform="translate(219 198) scale(1.43)"/>
+      <path d="M219 85H548" stroke="var(--paper)" stroke-width="16"/>
+      <g fill="#006c55">
+        <circle cx="219" cy="85" r="9"/>
+        <path d="M219 81H534V71L565 85L534 99V89H219Z"/>
+      </g>
+      <text x="401" y="48">Tangential force</text>
+      <text x="83" y="46">Blade</text>
+      <path d="M128 42L206 78" stroke="var(--ink)" stroke-width="2"/>
+      <path d="M431 154Q471 211 429 264" stroke="#195e84" fill="none" stroke-width="6"/>
+      <path d="M418 279L425 249L446 264Z" fill="#195e84"/>
+      <text x="537" y="221">Rotation</text>
     </g>
-  </defs>
-  <!-- The help pop-ups select a view by fragment. Lock-up reverses the wheel order. -->
-  <use id="fc-cut" class="fc-cut" href="#fc-pair"/>
-  <use id="fc-lockup" class="fc-cut" href="#fc-pair" transform="translate(420 0) scale(-1 1)"/>
-  <g class="fc-overlay fc-label">
-    <use href="#fc-plane" x="105" y="86"/>
-    <use href="#fc-plane" x="315" y="86"/>
-    <text x="210" y="16" text-anchor="middle" class="fc-name">Cutting plane</text>
-    <path class="fc-section" fill-opacity="0" d="M210 21 V30 L165 40 M210 30 V120 L255 138"/>
-  </g>
-  <g id="fc-force" class="fc-label" style="font-size:16px">
-    <use href="#fc-wheel" class="fc-turbine" transform="translate(170 103) scale(1.35)"/>
-    <!-- At the far rim the tangent projects horizontally. The guide ring crosses the blade. -->
-    <g class="fc-section">
-      <path d="M170 40 V54 M170 66 V79" stroke-width="6"/>
-      <circle cx="170" cy="47" r="4"/>
-      <path d="M170 47 H301" stroke-width="4"/>
-      <path d="M300 40 L315 47 L300 54 Z"/>
-    </g>
-    <text x="230" y="28" class="fc-name">Tangential force</text>
-    <text x="48" y="25">Blade</text>
-    <path class="fc-leader" d="M94 20 H126 L163 43"/>
-    <path d="M298 72 Q325 106 292 144" fill="none" stroke="currentColor" class="fc-turbine" stroke-width="3"/>
-    <path class="fc-turbine" fill="currentColor" d="M287 151 L293 134 L301 142 Z"/>
-    <text x="321" y="111">Rotation</text>
-  </g>
-  <g class="fc-overview fc-label">
-    <use href="#fc-pair"/>
-    <text x="18" y="21">Curved shell</text>
-    <path class="fc-leader" d="M29 26 L12 45 V104 L52 132"/>
-    <circle class="fc-dot" cx="52" cy="132" r="2"/>
-    <text x="362" y="21">Blades</text>
-    <path class="fc-leader" d="M365 26 L356 40 V57"/>
-    <circle class="fc-dot" cx="356" cy="57" r="2"/>
-    <g text-anchor="middle">
-      <text class="fc-name" x="105" y="170">Impeller</text>
-      <text class="fc-note" x="105" y="188">From the engine</text>
-      <text class="fc-name" x="315" y="170">Turbine</text>
-      <text class="fc-note" x="315" y="188">To the gearbox</text>
+    <g class="fc-overview">
+      <use href="#fc-pair"/>
+      <text x="143" y="36">Guide ring</text><text x="480" y="36">Blades</text>
+      <path d="M143 45L160 96M480 45V78" stroke="var(--ink)" stroke-width="2"/>
+      <circle cx="160" cy="96" r="5"/><circle cx="480" cy="78" r="5"/>
+      <text x="160" y="322">Impeller</text><text x="480" y="322">Turbine</text>
+      <g font-weight="400"><text x="160" y="362">From the engine</text><text x="480" y="362">To the gearbox</text></g>
     </g>
   </g>
 </svg>
