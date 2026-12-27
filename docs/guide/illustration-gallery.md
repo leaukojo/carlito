@@ -1367,9 +1367,57 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (204e23e)](https://github.co
   <a href="img/review/gb-pair-89f4b9f-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="593" src="img/review/gb-pair-89f4b9f-320.webp" alt="Each arm turns on its output shaft. High gear has stopped. Open full size."></a>
 </div>
 
+## Bicycle gears
+
+<!-- Compared: gearbox.md Widget `bicycle-gears` (expand) -->
+
+**Bicycle gears · Ready for human review** · [Open the chapter](gearbox.md#bicycle-gears) · [See the checks](illustration-review.md#gearbox-and-shifting)
+
+Open Bicycle gears. Start at the pedal on the right and follow the chain to the rear wheel. One pedal turn gives two wheel turns with 16 rear teeth. With 36 teeth the wheel falls just short of one turn. The drawing omits the chain tensioner.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (7c6c2b6)](https://github.com/leaukojo/carlito/commit/7c6c2b65c4cd591960bb26eefe4fd873e40ab932) · [After (d49762f)](https://github.com/leaukojo/carlito/commit/d49762fce41e2cc0f547b007f3071e92a522ca48)
+
+**1440 × 900 · Light · 16 rear teeth**
+
+<div class="review-pair">
+  <a href="img/review/gb-bike-7c6c2b6-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="739" height="369" src="img/review/gb-bike-7c6c2b6-1440.webp" alt="The wheel is on the right and the result appears below the chain. Open full size."></a>
+  <a href="img/review/gb-bike-d49762f-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="739" height="534" src="img/review/gb-bike-d49762f-1440.webp" alt="The circles under the rear wheel show how far it turns for one pedal turn. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · 36 rear teeth**
+
+<div class="review-pair">
+  <a href="img/review/gb-climb-7c6c2b6-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="307" src="img/review/gb-climb-7c6c2b6-320.webp" alt="The wheel is on the right and the result appears below the chain. Open full size."></a>
+  <a href="img/review/gb-climb-d49762f-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="381" src="img/review/gb-climb-d49762f-320.webp" alt="The circles under the rear wheel show how far it turns for one pedal turn. Open full size."></a>
+</div>
+
+## Transfer case
+
+<!-- Compared: gearbox.md `img/transfer-case.svg` (expand) -->
+
+**Transfer case · Ready for human review** · [Open the chapter](gearbox.md#transfer-case) · [See the checks](illustration-review.md#gearbox-and-shifting)
+
+Open Transfer case. Follow the arrows to the front and rear axles. Each output makes four turns in high range and one in low range for the same four turns from the gearbox. The 4:1 reduction counts input turns per output turn.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (7c6c2b6)](https://github.com/leaukojo/carlito/commit/7c6c2b65c4cd591960bb26eefe4fd873e40ab932) · [After (d49762f)](https://github.com/leaukojo/carlito/commit/d49762fce41e2cc0f547b007f3071e92a522ca48)
+
+**1440 × 900 · Light · Both ranges**
+
+<div class="review-pair">
+  <a href="img/review/gb-case-7c6c2b6-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="545" height="214" src="img/review/gb-case-7c6c2b6-1440.webp" alt="One arrow leads from each range to a shared axle column. Open full size."></a>
+  <a href="img/review/gb-case-d49762f-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="545" height="527" src="img/review/gb-case-d49762f-1440.webp" alt="Two shafts leave the case. The rows count turns per output. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Both ranges**
+
+<div class="review-pair">
+  <a href="img/review/gb-case-7c6c2b6-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="101" src="img/review/gb-case-7c6c2b6-320.webp" alt="One arrow leads from each range to a shared axle column. Open full size."></a>
+  <a href="img/review/gb-case-d49762f-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="250" src="img/review/gb-case-d49762f-320.webp" alt="Two shafts leave the case. The rows count turns per output. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-200 placements still need review. Shared illustrations appear under each chapter that uses them.
+198 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -1481,12 +1529,10 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (204e23e)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>Gearbox and shifting · 4</summary>
+<details class="review-list"><summary>Gearbox and shifting · 2</summary>
 
 [Open Gearbox and shifting](gearbox.md)
 
-- Widget `bicycle-gears` (expand)
-- `img/transfer-case.svg` (expand)
 - Widget `gear-speed`
 - Widget `rev-match`
 

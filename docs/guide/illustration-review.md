@@ -6,13 +6,13 @@
 
 ## Fine Line migration
 
-**Next up — [bicycle gears](gearbox.md#bicycle-gears)** (expand). Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — [speed and torque by gear](gearbox.md#speed-and-torque-by-gear)** (gear-speed). Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 **Redesign, not conversion:** preserve the teaching objective, mechanical meaning and required interactive behaviour, not the original composition or geometry. Use Fine Line as the primary design language; freely rethink layout, viewpoint, shapes, labels and visual hierarchy when a clearer, more polished and consistent result is possible. Prefer a coherent new illustration to a close tracing of the old one.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map, governor droop, the camshaft, the cylinder head cutaway, camshaft arrangements and the [coupling sequence](illustration-gallery.md#coupling-overview) through the converter torque ratio. Compare the three [other couplings](illustration-gallery.md#wet-multi-plate-starting-clutch) with both states visible. Compare the [gearbox overview](illustration-gallery.md#gearbox-overview), tractor cutaway and gear pair. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map, governor droop, the camshaft, the cylinder head cutaway, camshaft arrangements and the [coupling sequence](illustration-gallery.md#coupling-overview) through the converter torque ratio. Compare the three [other couplings](illustration-gallery.md#wet-multi-plate-starting-clutch) with both states visible. Compare the [gearbox overview](illustration-gallery.md#gearbox-overview), tractor cutaway, gear pair, [bicycle gears](illustration-gallery.md#bicycle-gears) and transfer case. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -35,6 +35,8 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 
 - [x] Gearbox overview, both tractor views and gear pair, `204e23e` to `89f4b9f`. All 12 images decoded and matched their full-size links. Checked the local gallery and chapter at 320, 390 and 1440 px in both themes at 100% and 125% text. Tested the paused obstacle result, play, pause and removal. Checked both tooth profiles for intersections every 0.1° through one input tooth pitch. Gallery and docs checks passed. The public preview was unreachable through the network proxy.
 
+- [x] Bicycle gears and transfer case, `7c6c2b6` to `d49762f`. Followed both gallery links in the local guide and opened both disclosures. All eight new images decoded and matched their full-size links. Checked all four sprockets by keyboard at 320, 390 and 1440 px in both themes with normal and 125% text. The panel height stayed fixed and the turn counts matched 32 divided by the rear tooth count. Gallery and docs checks passed.
+
 ### Independent visual-direction checkpoint
 
 **Independent review complete. Keep Fine Line and Quick access.** No change of direction needs approval. I compared all 20 [gallery entries](illustration-gallery.md) with the reference and sampled the rendered Engine, Weight transfer and Forces chapters at `dcd595b` in Chromium 156.0.8078.79 with reduced motion, light and dark, at 1440 × 900, 390 × 844 and 320 × 844.
@@ -49,7 +51,7 @@ For the next comparison, identify the relationship a reader should spot first, t
 
 ### Next illustration (after the checkpoint)
 
-Open [Bicycle gears](gearbox.md#bicycle-gears). Follow the chain from the pedals to the rear wheel. Compare the change in ratio with the transfer case.
+Start with [Speed and torque by gear](gearbox.md#speed-and-torque-by-gear). Carry the selected vehicle, gear and road speed into the [shift graph](gearbox.md#what-happens-during-a-gear-change) where the examples match.
 
 ### Preparation checks
 
@@ -73,7 +75,7 @@ Each row describes a group of related illustrations. Start with the first unfini
 | Visual-direction checkpoint | [Complete](#independent-visual-direction-checkpoint). Keep Fine Line and Quick access. |
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
-| Engine and driveline | All 24 engine placements complete through [Camshaft arrangements](illustration-gallery.md#camshaft-arrangements). All 18 coupling placements complete through [Converter torque ratio](illustration-gallery.md#converter-torque-ratio). All three [other couplings](other-couplings.md) complete. Four gearbox placements complete through [Gear pair](illustration-gallery.md#gear-pair). [Bicycle gears](gearbox.md#bicycle-gears) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
+| Engine and driveline | All 24 engine placements complete through [Camshaft arrangements](illustration-gallery.md#camshaft-arrangements). All 18 coupling placements complete through [Converter torque ratio](illustration-gallery.md#converter-torque-ratio). All three [other couplings](other-couplings.md) complete. Six gearbox placements complete through [Transfer case](illustration-gallery.md#transfer-case). [Speed and torque by gear](gearbox.md#speed-and-torque-by-gear) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
 | Trucks and tractors | [Trucks](truck.md), [tractors](tractor.md), [towing, implements and air supply](#trucks-and-tractors). Check shared vehicle views in every chapter that uses them. |
@@ -371,8 +373,8 @@ The tiny gears and distant lever in the obstacle demo make the load hard to foll
 - [x] `img/tractor-cutaway.jpg` (crop) — [Tractor cutaway](illustration-gallery.md#tractor-cutaway). Follow the two parallel axes.
 - [x] `img/tractor-cutaway.jpg` (full) — [Tractor cutaway](illustration-gallery.md#tractor-cutaway). Find the detail below the seat.
 - [x] Widget `gear-pair` — [Gear pair](illustration-gallery.md#gear-pair). Add the obstacle. Watch the roller on each output shaft.
-- [ ] Widget `bicycle-gears` (expand)
-- [ ] `img/transfer-case.svg` (expand)
+- [x] Widget `bicycle-gears` (expand) — [Bicycle gears](illustration-gallery.md#bicycle-gears). Count wheel turns for one turn of the pedals. Try 16 and 36 rear teeth.
+- [x] `img/transfer-case.svg` (expand) — [Transfer case](illustration-gallery.md#transfer-case). Follow the two output shafts. Compare four gearbox turns in 4H and 4L.
 - [ ] Widget `gear-speed`
 - [ ] Widget `rev-match`
 
