@@ -19,8 +19,8 @@ A gearbox contains many gears that connect the input shaft to the output shaft.
 
 <figure>
 <a class="image-link gearbox-views" href="img/tractor-cutaway.jpg" target="_blank" rel="noopener" title="Open the full tractor photo">
-<span class="gearbox-photo"><img src="img/tractor-cutaway.jpg" alt="Meshing gears on parallel shafts inside the cutaway tractor gearbox."></span>
-<img src="img/tractor-cutaway.jpg" width="2136" height="2848" alt="The full cutaway shows the gearbox beneath the driver's seat.">
+<span class="gearbox-photo"><img src="img/tractor-cutaway.jpg" alt="Meshing gears on parallel shafts inside the cutaway tractor gearbox."><span class="shaft-axes" aria-hidden="true"></span></span>
+<span class="gearbox-context"><img src="img/tractor-cutaway.jpg" width="2136" height="2848" alt="The full cutaway shows the gearbox beneath the driver's seat."></span>
 </a>
 <figcaption>The gearbox beneath the driver's seat of a John Deere 3350. Detail and <a href="img/tractor-cutaway.jpg" target="_blank" rel="noopener">full photo</a> by Kozuch, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:John_Deere_3350_tractor_cut_cabin.JPG">Wikimedia Commons</a>.</figcaption>
 </figure>

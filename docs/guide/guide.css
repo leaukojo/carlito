@@ -335,7 +335,19 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .syn-note { margin-top: .8rem; min-height: 4.8em; }
 /* The uncropped 3:4 portrait sets the height of both views. */
 .page figure .gearbox-views { display: grid; grid-template-columns: 68% 30%; gap: 2%; width: 100%; }
-.page .gearbox-views > img { width: 100%; max-height: none; }
+.page .gearbox-context img { width: 100%; height: auto; max-height: none; }
+.gearbox-context { position: relative; }
+/* Match the detail at 184% of 68% of the row, 30% for the full view. */
+.gearbox-context::after {
+  content: ""; position: absolute; left: 8%; top: 63.5%; width: 54.35%; height: 23.98%;
+  box-sizing: border-box; border: 2px solid var(--fine-paper); border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--fine-ink), inset 0 0 0 1px var(--fine-ink);
+}
+.shaft-axes::before, .shaft-axes::after {
+  content: ""; position: absolute; left: 25%; width: 53%; top: 34%;
+  border-top: 2px dashed var(--fine-paper); filter: drop-shadow(0 1px 1px #000);
+}
+.shaft-axes::after { top: 55%; }
 .gearbox-photo { position: relative; overflow: hidden; border-radius: inherit; }
 .page .gearbox-photo img {
   position: absolute;
@@ -694,18 +706,17 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 }
 .gear-pair-board { overflow: hidden; border-radius: 8px; background: var(--fig-fill); }
 .gear-pair-panels {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 1px; background: var(--rule);
 }
-.gear-pair-panel { padding: 0.35rem 0.55rem 0.5rem; background: var(--fig-fill); }
+.gear-pair-panel { padding: .5rem; background: var(--fine-paper); color: var(--fine-ink); text-align: center; }
+.gear-pair-panel svg { display: block; width: 100%; max-width: 21rem; margin: auto; }
+.gear-pair-panel [data-result] { display: block; font-weight: 700; }
+.gear-pair-board > p { margin: 0; padding: .4rem; text-align: center; }
 .gear-pair-controls {
   justify-content: center; padding: 0.35rem; border-top: 1px solid var(--rule); font-size: 0.85rem;
 }
 .gear-pair-controls button { min-inline-size: 9rem; }
-.gear-pair-label {
-  text-align: center; color: var(--muted); font-size: 0.95rem; line-height: 1.4;
-}
-.gear-pair-label strong { color: var(--ink); font-size: 1.05rem; }
 .widget[data-widget="engine-cycle"] { container-type: inline-size; padding: .65rem; line-height: 1.4; }
 .engine-mode-picker button { flex-basis: 0; }
 .widget .engine-readout { margin-top: 0; }
