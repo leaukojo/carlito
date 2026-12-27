@@ -546,23 +546,25 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (91d97b7)](https://github.co
 
 **Idle screw · Ready for human review** · [Open How did older cars idle?](engine.md#how-did-older-cars-idle) · [See the checks](illustration-review.md#the-engine)
 
-Look for the dot where the screw tip rests against the throttle arm. Follow the arm down to the shaft at the centre of the flap. The screw stops the flap from closing all the way. The blue line shows air slipping through the gap above the flap.
+Find the orange dot where the screw stops the arm. Follow the dashed line between the two views of the same shaft. The arm holds the flap just far enough open for air to pass above its tip.
 
-Chromium 156.0.8078.79 · Reduced motion · [Before (9817f49)](https://github.com/leaukojo/carlito/commit/9817f49fcbdbc93e450ff68e5f551afd921f4f43) · [After (928734c)](https://github.com/leaukojo/carlito/commit/928734c7b211bcbe9b3399a8891c8804005dae24)
+Chromium 156.0.8078.79 · Reduced motion · [Before (507fd83)](https://github.com/leaukojo/carlito/commit/507fd8356de7be259512603b4a67e468173c6661) · [After (b9cb649)](https://github.com/leaukojo/carlito/commit/b9cb649af642431a5b45783a625f956730a34438)
 
 **1440 × 900 · Light · Petrol section expanded**
 
 <div class="review-pair">
-  <a href="img/review/idle-9817f49-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="739" height="240" src="img/review/idle-9817f49-1440.webp" alt="Idle screw with air and arm labels stacked above the passage. Open full size."></a>
-  <a href="img/review/idle-928734c-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="739" height="285" src="img/review/idle-928734c-1440.webp" alt="Idle screw with a marked contact point and airflow labels inside the passage. Open full size."></a>
+  <a href="img/review/idle-928734c-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="739" height="285" src="img/review/idle-928734c-1440.webp" alt="The arm extends into a long passage. Open full size."></a>
+  <a href="img/review/idle-b9cb649-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="739" height="361" src="img/review/idle-b9cb649-1440.webp" alt="Separate views of the stop and the air gap share a shaft. Open full size."></a>
 </div>
 
 **320 × 844 · Dark · Petrol section expanded**
 
 <div class="review-pair">
-  <a href="img/review/idle-9817f49-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="154" src="img/review/idle-9817f49-320.webp" alt="Idle screw with air and arm labels stacked above the passage. Open full size."></a>
-  <a href="img/review/idle-928734c-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="175" src="img/review/idle-928734c-320.webp" alt="Idle screw with a marked contact point and airflow labels inside the passage. Open full size."></a>
+  <a href="img/review/idle-928734c-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="175" src="img/review/idle-928734c-320.webp" alt="The arm extends into a long passage. Open full size."></a>
+  <a href="img/review/idle-b9cb649-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="211" src="img/review/idle-b9cb649-320.webp" alt="Separate views of the stop and the air gap share a shaft. Open full size."></a>
 </div>
+
+Earlier study · [Desktop](img/review/idle-9817f49-1440.webp) · [Phone](img/review/idle-9817f49-320.webp)
 
 ## Mechanical governor
 
@@ -570,27 +572,53 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (9817f49)](https://github.co
 
 **Mechanical governor · Ready for human review** · [Open How did older cars idle?](engine.md#how-did-older-cars-idle) · [See the checks](illustration-review.md#the-engine)
 
-Compare the distance from each weight to the central shaft. When RPM falls, the spring pushes the collar down and the weights move in. The injection pump supplies more fuel. When RPM rises, the weights swing out, lifting the collar and reducing the fuel supply.
+Start at the two pins near the foot of each shaft. As the weights swing out, the short ends of the arms lift the sleeve and compress the spring. The pump then supplies less fuel.
 
-Chromium 156.0.8078.79 · Reduced motion · [Before (7a2e5df)](https://github.com/leaukojo/carlito/commit/7a2e5dfd44797e42eef8db161fbbd13d0c4aff7f) · [After (377018e)](https://github.com/leaukojo/carlito/commit/377018e2d01c33aa632955925c45a58736939d17)
+Chromium 156.0.8078.79 · Reduced motion · [Before (507fd83)](https://github.com/leaukojo/carlito/commit/507fd8356de7be259512603b4a67e468173c6661) · [After (b9cb649)](https://github.com/leaukojo/carlito/commit/b9cb649af642431a5b45783a625f956730a34438)
 
 **1440 × 900 · Light · Diesel section expanded**
 
 <div class="review-pair">
-  <a href="img/review/gov-7a2e5df-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="739" height="251" src="img/review/gov-7a2e5df-1440.webp" alt="Mechanical governor with small open arrows beside the weights. Open full size."></a>
-  <a href="img/review/gov-377018e-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="739" height="308" src="img/review/gov-377018e-1440.webp" alt="Mechanical governor with solid arrows and marked pivots. Open full size."></a>
+  <a href="img/review/gov-377018e-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="739" height="308" src="img/review/gov-377018e-1440.webp" alt="Small governor arms below the spring. Open full size."></a>
+  <a href="img/review/governor-b9cb649-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="739" height="407" src="img/review/governor-b9cb649-1440.webp" alt="Aligned pins show how the spread of the weights lifts the sleeve. Open full size."></a>
 </div>
 
 **320 × 844 · Dark · Diesel section expanded**
 
 <div class="review-pair">
-  <a href="img/review/gov-7a2e5df-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="160" src="img/review/gov-7a2e5df-320.webp" alt="Mechanical governor with small open arrows beside the weights. Open full size."></a>
-  <a href="img/review/gov-377018e-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="186" src="img/review/gov-377018e-320.webp" alt="Mechanical governor with solid arrows and marked pivots. Open full size."></a>
+  <a href="img/review/gov-377018e-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="186" src="img/review/gov-377018e-320.webp" alt="Small governor arms below the spring. Open full size."></a>
+  <a href="img/review/governor-b9cb649-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="234" src="img/review/governor-b9cb649-320.webp" alt="Aligned pins show how the spread of the weights lifts the sleeve. Open full size."></a>
+</div>
+
+Earlier study · [Desktop](img/review/gov-7a2e5df-1440.webp) · [Phone](img/review/gov-7a2e5df-320.webp)
+
+## Carburettor
+
+<!-- Compared: engine.md `img/carburettor.svg` (expand) -->
+
+**Carburettor · Ready for human review** · [Open How did older engines control fuel?](engine.md#how-did-older-engines-control-fuel) · [See the checks](illustration-review.md#the-engine)
+
+Follow the petrol up through the jet to the narrowest part of the air passage. Look for drops on both sides of the throttle flap. Compare its angle with the [idle opening](illustration-gallery.md#idle-screw).
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (507fd83)](https://github.com/leaukojo/carlito/commit/507fd8356de7be259512603b4a67e468173c6661) · [After (b9cb649)](https://github.com/leaukojo/carlito/commit/b9cb649af642431a5b45783a625f956730a34438)
+
+**1440 × 900 · Light · Older engines section expanded**
+
+<div class="review-pair">
+  <a href="img/review/carb-507fd83-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="739" height="299" src="img/review/carb-507fd83-1440.webp" alt="One horizontal arrow leads from the jet towards the flap. Open full size."></a>
+  <a href="img/review/carb-b9cb649-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="739" height="399" src="img/review/carb-b9cb649-1440.webp" alt="Drops follow two streams around the open flap. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Older engines section expanded**
+
+<div class="review-pair">
+  <a href="img/review/carb-507fd83-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="258" height="182" src="img/review/carb-507fd83-320.webp" alt="One horizontal arrow leads from the jet towards the flap. Open full size."></a>
+  <a href="img/review/carb-b9cb649-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="229" src="img/review/carb-b9cb649-320.webp" alt="Drops follow two streams around the open flap. Open full size."></a>
 </div>
 
 ## Pending illustrations
 
-233 placements still need review. Shared illustrations appear under each chapter that uses them.
+232 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -702,11 +730,10 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (7a2e5df)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>The engine · 8</summary>
+<details class="review-list"><summary>The engine · 7</summary>
 
 [Open The engine](engine.md)
 
-- `img/carburettor.svg` (expand)
 - Widget `torque-curve`
 - `img/turbocharger.svg` (expand)
 - `img/pedal-map.svg`

@@ -6,13 +6,13 @@
 
 ## Fine Line migration
 
-**Next up — [carburettor](engine.md#how-did-older-engines-control-fuel)** (`img/carburettor.svg`). Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — [torque curve](engine.md#the-torque-curve)** (widget `torque-curve`). Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 **Redesign, not conversion:** preserve the teaching objective, mechanical meaning and required interactive behaviour, not the original composition or geometry. Use Fine Line as the primary design language; freely rethink layout, viewpoint, shapes, labels and visual hierarchy when a clearer, more polished and consistent result is possible. Prefer a coherent new illustration to a close tracing of the old one.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw and the mechanical governor. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor and the carburettor. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -20,6 +20,8 @@
 For each verified placement, add a labelled comparison to the relevant chapter above the pending list. Copy the Weight transfer comment with the chapter filename and checklist label, link the live section, give the review status and pin both revisions. Match viewport, theme and state. Use compact lazy-loaded captures with full-size links, reuse assets and preserve photo credits. Exclude gallery captures from the migration inventory.
 
 Run `python3 tools/review_gallery.py` to refresh the pending list from this checklist. Run it with `--check` to verify the list and comparison labels. Render on desktop and phone and run the docs checker before committing.
+
+- [x] Rechecked the idle screw, mechanical governor and carburettor after the checkpoint. Compared `507fd83` with `b9cb649` in Chromium 156.0.8078.79. All 12 full-size targets matched their captures. Gallery and chapter passed at 1440, 390 and 320 px in light and dark with reduced motion and 100% and 125% text. Gallery inventory and docs checks passed. No blockers.
 
 ### Independent visual-direction checkpoint
 
@@ -35,7 +37,7 @@ For the next comparison, identify the relationship a reader should spot first, t
 
 ### Next illustration (after the checkpoint)
 
-Expand “How did older engines control fuel?” and review the carburettor. Trace air through the narrow passage, fuel up the jet and the mixture past the throttle flap. Compare the flap with the idle screw figure.
+Check the [torque curve](engine.md#the-torque-curve) across the RPM range. Compare the marked point with the torque reading and verify the controls stay still on a phone.
 
 ### Preparation checks
 
@@ -59,7 +61,7 @@ Each row describes a group of related illustrations. Start with the first unfini
 | Visual-direction checkpoint | [Complete](#independent-visual-direction-checkpoint). Keep Fine Line and Quick access. |
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
-| Engine and driveline | Timing drive through [Mechanical governor](illustration-gallery.md#mechanical-governor) complete. [Carburettor](engine.md#how-did-older-engines-control-fuel) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
+| Engine and driveline | Timing drive through [Carburettor](illustration-gallery.md#carburettor) complete. [Torque curve](engine.md#the-torque-curve) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
 | Trucks and tractors | [Trucks](truck.md), [tractors](tractor.md), [towing, implements and air supply](#trucks-and-tractors). Check shared vehicle views in every chapter that uses them. |
@@ -257,9 +259,9 @@ The cycle explains one cylinder and then four, while the timing belt asks the re
 
 - [x] `img/engine-overview.svg` — [Engine overview](illustration-gallery.md#engine-overview), `16c3ce6` to `c47a8b6`. Checked the sole placement in Chromium 156.0.8078.79 with reduced motion at 1440, 390 and 320 px in both themes and at 125% text size. At 320 px the drawing grew from 118 to 140 px tall and labels from 12.3 to 14.4 px. No horizontal overflow. Solid input arrowheads, a clockwise shaft arrow matching the crank pin in the four-stroke view and three heat waves distinguish the paths by shape. Caption and alt text unchanged. No blockers.
 - [x] Widget `engine-cycle` — [Four-stroke cycle](illustration-gallery.md#four-stroke-cycle), `91d97b7` to `233ffda`. Chromium 156.0.8078.79, reduced motion, both themes at 1440, 390 and 320 px with normal and 125% text. Compared both engines at every degree from 0° to 720° and all 55 RPM settings. Valve motion, spark and spray, rod and crank geometry, firing order 1–3–4–2 and timing results match. The 720° endpoint still holds the final exhaust drawing. Checked the clockwise mark against the timing drive, stage buttons, mode keys and all eight part tips. Pointer and keyboard sweeps moved neither slider nor the following paragraph. At 320 px the tracks grew from 198 and 139 px to 265 px each. The panel grew from 812 to 970 px to fit the labels and stroke controls. No blockers.
-- [x] `img/idle-screw.svg` (expand) — [Idle screw](illustration-gallery.md#idle-screw), `9817f49` to `928734c`. Checked the expanded petrol figure in Chromium 156.0.8078.79 with reduced motion at 1440, 390 and 320 px in both themes and at 125% text size. The contact dot marks the original screw tip. The shaft, arm, flap angle and passage gap are unchanged. Air still passes above the flap toward the engine. At 320 px the labels grew from 9.7 to 12.9 px and the figure gained 21 px in height. No overflow. Caption and alt text unchanged. No blockers.
-- [x] `img/mechanical-governor.svg` (expand) — [Mechanical governor](illustration-gallery.md#mechanical-governor), `7a2e5df` to `377018e`. Checked the expanded diesel figure in Chromium 156.0.8078.79 with reduced motion at 1440, 390 and 320 px in both themes and at 125% text size. Preserved spring travel, lever geometry and weight positions. Falling RPM moves the weights inward for more fuel. Rising RPM moves them outward for less. At 320 px the spring and weight labels grew from 8.1 to 11.8 px and the figure gained 26 px in height. No overflow. Caption and alt text unchanged. No blockers.
-- [ ] `img/carburettor.svg` (expand)
+- [x] `img/idle-screw.svg` (expand) — [Idle screw](illustration-gallery.md#idle-screw), `507fd83` to `b9cb649`. At 320 px the gap above the flap spans about 8 px. The air path clears the wall and the tip. The opening is exaggerated for clarity. Expanded in Chromium 156.0.8078.79 with reduced motion at 1440, 390 and 320 px in both themes at normal and 125% text. Taller figure, no overflow. Caption and alt text unchanged.
+- [x] `img/mechanical-governor.svg` (expand) — [Mechanical governor](illustration-gallery.md#mechanical-governor), `507fd83` to `b9cb649`. Both arms turn 40° about fixed pins. At 320 px the sleeve rises about 12 px as the weights spread. The spring pushes it back down for more fuel. Expanded in Chromium 156.0.8078.79 with reduced motion at 1440, 390 and 320 px in both themes at normal and 125% text. Taller figure, no overflow. Caption and alt text unchanged.
+- [x] `img/carburettor.svg` (expand) — [Carburettor](illustration-gallery.md#carburettor), `507fd83` to `b9cb649`. At 320 px labels grew from 9.7 to 12.5 px. Traced the open fuel path through the jet and both streams past the blade towards the engine. The pivot matches the idle detail. Expanded in Chromium 156.0.8078.79 with reduced motion at 1440, 390 and 320 px in both themes at normal and 125% text. Taller figure, no overflow. Caption and alt text unchanged.
 - [ ] Widget `torque-curve`
 - [ ] `img/turbocharger.svg` (expand)
 - [ ] `img/pedal-map.svg`
