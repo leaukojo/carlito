@@ -2756,9 +2756,81 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (e35db55)](https://github.co
   <a href="img/review/cool-end-air-a137df8-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="257" height="319" src="img/review/cool-end-air-a137df8-320.webp" alt="A detail below the car separates the grille, three heat exchangers and fan. Open full size."></a>
 </div>
 
+## Tyre parts
+
+<!-- Compared: tyres.md `img/tyre-parts.svg` -->
+
+**Tyre parts · Ready for human review** · [Open the chapter](tyres.md#the-contact-patch) · [See the checks](illustration-review.md#tyres-and-grip)
+
+Find the flat section touching the road. In the face view, compare the width of the groove between blocks with the thin cut in each block.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (cd1abe5)](https://github.com/leaukojo/carlito/commit/cd1abe53568901af5d2ecaa2cdcbb0d93fa413a8) · [After (30f01ca)](https://github.com/leaukojo/carlito/commit/30f01caad8db3985d46dde2c392387ad7755f4fb)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/tyre-static-parts-cd1abe5-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="506" src="img/review/tyre-static-parts-cd1abe5-1440.webp" alt="A circular wheel and a rectangular tread sample. Open full size."></a>
+  <a href="img/review/tyre-static-parts-30f01ca-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="523" src="img/review/tyre-static-parts-30f01ca-1440.webp" alt="The flattened contact patch has a bracket and the tread detail distinguishes grooves from thin cuts. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/tyre-static-parts-cd1abe5-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="209" src="img/review/tyre-static-parts-cd1abe5-320.webp" alt="A circular wheel and a rectangular tread sample. Open full size."></a>
+  <a href="img/review/tyre-static-parts-30f01ca-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="284" src="img/review/tyre-static-parts-30f01ca-320.webp" alt="The flattened contact patch has a bracket and the tread detail distinguishes grooves from thin cuts. Open full size."></a>
+</div>
+
+## Sources of grip
+
+<!-- Compared: tyres.md `img/tyre-grip-sources.svg` -->
+
+**Sources of grip · Ready for human review** · [Open the chapter](tyres.md#grip-comes-from-friction) · [See the checks](illustration-review.md#tyres-and-grip)
+
+Follow the push back from the sloping face of the stone. The dashed circle picks out a much smaller region where molecules attract each other.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (cd1abe5)](https://github.com/leaukojo/carlito/commit/cd1abe53568901af5d2ecaa2cdcbb0d93fa413a8) · [After (30f01ca)](https://github.com/leaukojo/carlito/commit/30f01caad8db3985d46dde2c392387ad7755f4fb)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/tyre-static-grip-cd1abe5-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="345" src="img/review/tyre-static-grip-cd1abe5-1440.webp" alt="A molecular inset sits beside a road bump. Open full size."></a>
+  <a href="img/review/tyre-static-grip-30f01ca-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="622" src="img/review/tyre-static-grip-30f01ca-1440.webp" alt="The slope and molecular attractions have separate rows. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/tyre-static-grip-cd1abe5-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="148" src="img/review/tyre-static-grip-cd1abe5-320.webp" alt="A molecular inset sits beside a road bump. Open full size."></a>
+  <a href="img/review/tyre-static-grip-30f01ca-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="353" src="img/review/tyre-static-grip-30f01ca-320.webp" alt="The slope and molecular attractions have separate rows. Open full size."></a>
+</div>
+
+## Grip limit
+
+<!-- Compared: tyres.md `img/tyre-mu-limit.svg` -->
+
+**Grip limit · Ready for human review** · [Open the chapter](tyres.md#the-coefficient-of-friction) · [See the checks](illustration-review.md#tyres-and-grip)
+
+Start at the contact patch. The solid arrow shows the current push. The dotted line shows how much more push is available in the dry asphalt example.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (cd1abe5)](https://github.com/leaukojo/carlito/commit/cd1abe53568901af5d2ecaa2cdcbb0d93fa413a8) · [After (30f01ca)](https://github.com/leaukojo/carlito/commit/30f01caad8db3985d46dde2c392387ad7755f4fb)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/tyre-static-limit-cd1abe5-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="487" src="img/review/tyre-static-limit-cd1abe5-1440.webp" alt="The push arrow sits beside the wheel. Open full size."></a>
+  <a href="img/review/tyre-static-limit-30f01ca-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="449" src="img/review/tyre-static-limit-30f01ca-1440.webp" alt="A horizontal scale runs from the contact patch to the grip limit. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/tyre-static-limit-cd1abe5-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="202" src="img/review/tyre-static-limit-cd1abe5-320.webp" alt="The push arrow sits beside the wheel. Open full size."></a>
+  <a href="img/review/tyre-static-limit-30f01ca-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="259" src="img/review/tyre-static-limit-30f01ca-320.webp" alt="A horizontal scale runs from the contact patch to the grip limit. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-142 placements still need review. Shared illustrations appear under each chapter that uses them.
+139 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -2862,14 +2934,11 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (e35db55)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>Tyres and grip · 8</summary>
+<details class="review-list"><summary>Tyres and grip · 5</summary>
 
 [Open Tyres and grip](tyres.md)
 
-- `img/tyre-parts.svg`
 - `img/tyre-footprint-pressure.jpg`
-- `img/tyre-grip-sources.svg`
-- `img/tyre-mu-limit.svg`
 - `img/tyre-racing-slicks.jpg`
 - `img/tyre-road-tread.jpg`
 - `img/tyre-winter-sipes.jpg`
