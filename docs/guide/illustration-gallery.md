@@ -3140,9 +3140,57 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (4e32a45)](https://github.co
   <a href="img/review/steering-static-lock-4eb85a2-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="217" height="409" src="img/review/steering-static-lock-4eb85a2-320.webp" alt="Separate plots use matching scales and mark each change of slope. Open full size."></a>
 </div>
 
+## Suspension overview
+
+<!-- Compared: suspension.md `img/suspension.svg` -->
+
+**Suspension overview · Ready for human review** · [Open the chapter](suspension.md#a-spring-and-a-damper-at-each-corner) · [See the checks](illustration-review.md#suspension)
+
+Compare the exposed damper rods and the spaces between coils. Follow the orange bar from one short link through the body mounts to the other link.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (d3fdc9e)](https://github.com/leaukojo/carlito/commit/d3fdc9e42f248683a8d4515112885950046c03df) · [After (c7fa378)](https://github.com/leaukojo/carlito/commit/c7fa378c8d2d945fe8b24f2190f6b05dffb33676)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/susp-static-axle-d3fdc9e-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="542" src="img/review/susp-static-axle-d3fdc9e-1440.webp" alt="Both wheels sit on level ground with a bar drawn between the hubs. Open full size."></a>
+  <a href="img/review/susp-static-axle-c7fa378-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="536" src="img/review/susp-static-axle-c7fa378-1440.webp" alt="The wheel on the bump has a shorter spring and less exposed damper rod. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/susp-static-axle-d3fdc9e-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="246" src="img/review/susp-static-axle-d3fdc9e-320.webp" alt="Both wheels sit on level ground with a bar drawn between the hubs. Open full size."></a>
+  <a href="img/review/susp-static-axle-c7fa378-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="330" src="img/review/susp-static-axle-c7fa378-320.webp" alt="The wheel on the bump has a shorter spring and less exposed damper rod. Open full size."></a>
+</div>
+
+## Damper valves
+
+<!-- Compared: suspension.md `img/damper-valves.svg` (expand) -->
+
+**Damper valves · Ready for human review** · [Open the chapter](suspension.md#how-stiff-and-how-soft) · [See the checks](illustration-review.md#suspension)
+
+Expand **How a damper can be firmer one way than the other**. Follow each blue arrow through the piston and past the lifted discs. Check which opening stays shut.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (d3fdc9e)](https://github.com/leaukojo/carlito/commit/d3fdc9e42f248683a8d4515112885950046c03df) · [After (c7fa378)](https://github.com/leaukojo/carlito/commit/c7fa378c8d2d945fe8b24f2190f6b05dffb33676)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/susp-static-oil-d3fdc9e-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="737" height="592" src="img/review/susp-static-oil-d3fdc9e-1440.webp" alt="Two full tubes show the piston and oil flow. Open full size."></a>
+  <a href="img/review/susp-static-oil-c7fa378-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="737" height="579" src="img/review/susp-static-oil-c7fa378-1440.webp" alt="Enlarged piston sections show the wide bump port and the narrower rebound port. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/susp-static-oil-d3fdc9e-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="257" height="250" src="img/review/susp-static-oil-d3fdc9e-320.webp" alt="Two full tubes show the piston and oil flow. Open full size."></a>
+  <a href="img/review/susp-static-oil-c7fa378-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="257" height="322" src="img/review/susp-static-oil-c7fa378-320.webp" alt="Enlarged piston sections show the wide bump port and the narrower rebound port. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-126 placements still need review. Shared illustrations appear under each chapter that uses them.
+124 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -3288,13 +3336,11 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (4e32a45)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>Suspension · 7</summary>
+<details class="review-list"><summary>Suspension · 5</summary>
 
 [Open Suspension](suspension.md)
 
-- `img/suspension.svg`
 - `img/suspension-spring-damper-cutaway.jpg`
-- `img/damper-valves.svg` (expand)
 - `img/suspension-sway-bar.jpg`
 - Widget `anti-roll-bar`
 - Widget `anti-dive`
