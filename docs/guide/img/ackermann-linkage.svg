@@ -1,69 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 255" width="470" height="255">
-<title>How a track rod and angled steering arms turn the inside wheel more</title>
-<!-- Seen from above, front up. Pivots 120 px apart, wheelbase 150 px, arms 30 px aimed at the
-     middle of the rear axle: arm direction (60,150) normalised = (0.371, 0.928). Turning right, the
-     outer (left) arm is rotated 20 deg; the inner (right) angle that keeps the rod at its length
-     (97.7 px) is 24.9 deg. Full Ackermann would ask 27.2 deg (cot 20 - cot inner = 120 / 150), so
-     this simple linkage is close to it, not exact. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="st-ackermann-linkage" viewBox="0 0 560 880" style="max-width:30rem;margin:auto">
+<title>How the track rod steers both wheels</title>
+<desc>With the wheels straight the steering arms point to the rear axle centre. As the rod moves left the right wheel turns farther than the left.</desc>
 <style>
-.ak-t{font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-ink,#1c1c1f)}
-.ak-s{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-muted,#6b6b75)}
-.ak-wheel{fill:var(--fig-ink,#1c1c1f)}
-.ak-ghost{fill:none;stroke:var(--fig-muted,#6b6b75);stroke-width:1.5;stroke-dasharray:4 3}
-.ak-axle{stroke:var(--fig-muted,#6b6b75);stroke-width:4;fill:none}
-.ak-link{stroke:var(--fig-orange,#c45a12);stroke-width:4;fill:none;stroke-linecap:round}
-.ak-pin{fill:var(--fig-fill,#f3f1ec);stroke:var(--fig-ink,#1c1c1f);stroke-width:1.5}
-.ak-dash{stroke:var(--fig-blue,#1d5ca8);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
-.ak-dot{fill:var(--fig-blue,#1d5ca8)}
-.ak-move{stroke:var(--fig-ink,#1c1c1f);stroke-width:1.5;fill:none}
-.ak-fi{fill:var(--fig-ink,#1c1c1f)}
-.ak-blue-t{font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-blue,#1d5ca8)}
-.ak-orange-t{font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-orange,#c45a12)}
-@media (prefers-color-scheme:dark){
-.ak-t{fill:var(--fig-ink,#e9e7e2)}.ak-s{fill:var(--fig-muted,#a6a6b0)}.ak-wheel{fill:var(--fig-ink,#e9e7e2)}
-.ak-ghost{stroke:var(--fig-muted,#a6a6b0)}.ak-axle{stroke:var(--fig-muted,#a6a6b0)}.ak-link{stroke:var(--fig-orange,#f0a060)}
-.ak-pin{fill:var(--fig-fill,#22242a);stroke:var(--fig-ink,#e9e7e2)}.ak-dash{stroke:var(--fig-blue,#8ab6ff)}
-.ak-dot{fill:var(--fig-blue,#8ab6ff)}.ak-move{stroke:var(--fig-ink,#e9e7e2)}.ak-fi{fill:var(--fig-ink,#e9e7e2)}
-.ak-blue-t{fill:var(--fig-blue,#8ab6ff)}.ak-orange-t{fill:var(--fig-orange,#f0a060)}}
+.st-ackermann-linkage text { font:600 25px system-ui; fill:var(--fine-ink,#193337); stroke:none }
+.st-ackermann-linkage .st-head { font:750 28px system-ui }
+.st-ackermann-linkage .st-red { fill:#a73916 }
 </style>
-<defs><marker id="ak-ai" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path class="ak-fi" d="M0,0 L8,4 L0,8 Z"/></marker></defs>
-
-<!-- straight ahead -->
-<text class="ak-t" x="120" y="24" text-anchor="middle">Straight ahead</text>
-<line class="ak-axle" x1="60" y1="70" x2="180" y2="70"/>
-<line class="ak-axle" x1="48" y1="220" x2="192" y2="220"/>
-<rect class="ak-wheel" x="41" y="52" width="14" height="36" rx="4"/>
-<rect class="ak-wheel" x="185" y="52" width="14" height="36" rx="4"/>
-<rect class="ak-wheel" x="41" y="202" width="14" height="36" rx="4"/>
-<rect class="ak-wheel" x="185" y="202" width="14" height="36" rx="4"/>
-<line class="ak-dash" x1="71.1" y1="97.9" x2="120" y2="220"/>
-<line class="ak-dash" x1="168.9" y1="97.9" x2="120" y2="220"/>
-<circle class="ak-dot" cx="120" cy="220" r="5"/>
-<line class="ak-link" x1="60" y1="70" x2="71.1" y2="97.9"/>
-<line class="ak-link" x1="180" y1="70" x2="168.9" y2="97.9"/>
-<line class="ak-link" x1="71.1" y1="97.9" x2="168.9" y2="97.9"/>
-<circle class="ak-pin" cx="60" cy="70" r="4"/>
-<circle class="ak-pin" cx="180" cy="70" r="4"/>
-<text class="ak-orange-t" x="120" y="89" text-anchor="middle">steering arms</text>
-<text class="ak-orange-t" x="120" y="116" text-anchor="middle">track rod</text>
-<text class="ak-blue-t" x="120" y="248" text-anchor="middle">middle of the rear axle</text>
-
-<!-- turning right -->
-<text class="ak-t" x="350" y="24" text-anchor="middle">Turning right</text>
-<line class="ak-axle" x1="290" y1="70" x2="410" y2="70"/>
-<rect class="ak-ghost" x="271" y="52" width="14" height="36" rx="4"/>
-<rect class="ak-ghost" x="415" y="52" width="14" height="36" rx="4"/>
-<rect class="ak-wheel" x="271" y="52" width="14" height="36" rx="4" transform="rotate(20 290 70)"/>
-<rect class="ak-wheel" x="415" y="52" width="14" height="36" rx="4" transform="rotate(24.9 410 70)"/>
-<line class="ak-link" x1="290" y1="70" x2="290.9" y2="100"/>
-<line class="ak-link" x1="410" y1="70" x2="388.2" y2="90.6"/>
-<line class="ak-link" x1="290.9" y1="100" x2="388.2" y2="90.6"/>
-<circle class="ak-pin" cx="290" cy="70" r="4"/>
-<circle class="ak-pin" cx="410" cy="70" r="4"/>
-<line class="ak-move" x1="362" y1="114" x2="334" y2="114" marker-end="url(#ak-ai)"/>
-<text class="ak-s" x="340" y="134" text-anchor="middle">the rod slides across</text>
-<text class="ak-t" x="276" y="164" text-anchor="middle">outside wheel</text>
-<text class="ak-t" x="276" y="182" text-anchor="middle">20°</text>
-<text class="ak-t" x="420" y="164" text-anchor="middle">inside wheel</text>
-<text class="ak-t" x="420" y="182" text-anchor="middle">25°</text>
+<rect width="560" height="880" rx="14" fill="var(--fine-paper,#fcfcf9)"/>
+<g fill="none" stroke="var(--fine-ink,#193337)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <g id="al-tyre">
+      <rect x="-20" y="-48" width="40" height="96" rx="9" fill="#dce7e4"/>
+      <path d="M-19 -28H-6M6 -28H19M-19 0H-6M6 0H19M-19 28H-6M6 28H19M-6 -46V46M6 -46V46" stroke="#78928e" stroke-width="2"/>
+    </g>
+  </defs>
+  <!-- Pivot spacing 264, wheelbase 330, arm length 66. Solve inside angle
+       for constant track rod length. Display angles rounded to degrees. -->
+  <text class="st-head" x="22" y="39">Straight ahead</text>
+  <path d="M148 119L280 449L412 119" stroke-dasharray="7 7" stroke="#78928e" stroke-width="3"/>
+  <path d="M113 449H447" stroke="#78928e" stroke-width="10"/>
+  <use href="#al-tyre" x="113" y="449"/><use href="#al-tyre" x="447" y="449"/>
+  <circle cx="280" cy="449" r="7" fill="#193337"/>
+  <text x="280" y="492" text-anchor="middle">Rear axle</text>
+  <text x="280" y="218" text-anchor="middle" class="st-red">Track rod</text>
+  <text x="23" y="282">Steering</text><text x="23" y="312">arms</text>
+  <path d="M134 276L164 161" stroke-width="1.8"/>
+  <path d="M20 522H540" stroke="#c5d5d1"/>
+  <text class="st-head" x="22" y="562">Turning right</text>
+  <text x="27" y="611">Outside 20°</text>
+  <text x="534" y="611" text-anchor="end">Inside 25°</text>
+  <g transform="translate(0 119)">
+    <path d="M148 0H412" stroke="#91ada9" stroke-width="11"/>
+    <g transform="translate(148 0) rotate(0.00000)">
+      <path d="M-35 0H0L24.5118 61.28" stroke-width="10"/>
+      <use href="#al-tyre" x="-35"/>
+      <circle r="8" fill="#fcfcf9"/>
+    </g>
+    <g transform="translate(412 0) rotate(0.00000)">
+      <path d="M35 0H0L-24.5118 61.28" stroke-width="10"/>
+      <use href="#al-tyre" x="35"/>
+      <circle r="8" fill="#fcfcf9"/>
+    </g>
+    <path d="M172.5118 61.2795L387.4882 61.2795" stroke="#be481d" stroke-width="9"/>
+    <circle cx="172.5118" cy="61.2795" r="8" fill="#f9d7bc"/>
+    <circle cx="387.4882" cy="61.2795" r="8" fill="#f9d7bc"/>
+  </g>
+  <g transform="translate(0 698)">
+    <path d="M148 0H412" stroke="#91ada9" stroke-width="11"/>
+    <g stroke-dasharray="6 6" stroke="#78928e">
+      <rect x="93" y="-48" width="40" height="96" rx="9"/>
+      <rect x="427" y="-48" width="40" height="96" rx="9"/>
+    </g>
+    <g transform="translate(148 0) rotate(20.00000)">
+      <path d="M-35 0H0L24.5118 61.28" stroke-width="10"/>
+      <use href="#al-tyre" x="-35"/>
+      <circle r="8" fill="#fcfcf9"/>
+    </g>
+    <g transform="translate(412 0) rotate(24.77899)">
+      <path d="M35 0H0L-24.5118 61.28" stroke-width="10"/>
+      <use href="#al-tyre" x="35"/>
+      <circle r="8" fill="#fcfcf9"/>
+    </g>
+    <path d="M150.0747 65.9674L364.0616 45.3642" stroke="#be481d" stroke-width="9"/>
+    <circle cx="150.0747" cy="65.9674" r="8" fill="#f9d7bc"/>
+    <circle cx="364.0616" cy="45.3642" r="8" fill="#f9d7bc"/>
+  </g>
+  <path d="M331 800H224M241 789L224 800L241 811" stroke="#be481d" stroke-width="6"/>
+  <text class="st-red" x="280" y="851" text-anchor="middle">Rod moves left</text>
+</g>
 </svg>
