@@ -20,12 +20,34 @@ Begin after the [illustration migration](illustration-review.md) and its final p
 - Record the reviewed page and exact commit, evidence and issue dispositions here; link to the before/after gallery for any illustration changes. Run the documentation checker and commit a coherent reviewed page checkpoint. Keep user-approved prose unchanged; verify the diff before pushing. Use only the authorised guide branch. Do not reopen pages with no identified issue just to rewrite them.
 - Final reconciliation: every currently approved reader-facing page must have its own completed review result, with any open unresolved issue explicitly tracked. A review may conclude that no correction is needed; that is a successful outcome.
 
+## Start pages
+
+**Preliminary check at [ea2cd3d](https://github.com/leaukojo/carlito/tree/ea2cd3d9a4f723c3bcb3d42bfc3bb2b479e0def3/docs/guide).** The [migration tracker](illustration-review.md#fine-line-migration) still lists the wax thermostat as next. Neither Start page has figures, widgets or hidden examples. These two related pages introduce the guide and tell beginners where to look. Recheck both after final placement reconciliation. Neither counts as a completed audit.
+
+**Inventory.** The 54 entries in [pages.json](pages.json) include 9 writer pages, 13 other reader pages awaiting review and 1 in-progress chapter. All 23 carry the banner. Checking the marker in every file produced exactly the 31 candidates listed below. No bannered article was assessed. The [author’s update](https://github.com/leaukojo/carlito/commit/45a3e130d7c27ecc6c6640f4cc718f4c5626080a) rewrote the introduction and added the reading guide together without warnings. That is evidence of authorship, though there is no separate approval record in those two file histories. Confirm sign-off before closing either row.
+
+### About this guide
+
+**Potentially misleading · medium severity · high confidence in the status mismatch.** [Opening, line 11](https://github.com/leaukojo/carlito/blob/ea2cd3d9a4f723c3bcb3d42bfc3bb2b479e0def3/docs/guide/index.md#L11) says “I did review each page manually, and they required many iterations.” A beginner could take that assurance to include the linked drafts. Eleven of the reading guide’s 20 destinations still display a warning, including all three Basics links. The banners establish current review status. They cannot tell us what the author has read privately.
+
+**Proposed replacement for human approval** — “Some pages are still waiting for human review. You’ll see a warning at the top of those pages.”
+
+The Web target appears in [the export presets](https://github.com/leaukojo/carlito/blob/ea2cd3d9a4f723c3bcb3d42bfc3bb2b479e0def3/export_presets.cfg#L1-L4). Carlito [samples torque at the current engine speed](https://github.com/leaukojo/carlito/blob/ea2cd3d9a4f723c3bcb3d42bfc3bb2b479e0def3/src/vehicles/base/drivetrain.gd#L276-L279) and [models tyre grip as a function of load](https://github.com/leaukojo/carlito/blob/ea2cd3d9a4f723c3bcb3d42bfc3bb2b479e0def3/src/vehicles/base/wheel.gd#L1143-L1148). These checks establish that the models exist. Real-world accuracy and personal development history remain unverified.
+
+### How to read this guide
+
+**Potentially misleading · low severity · high confidence.** [Automotive topics, line 12](https://github.com/leaukojo/carlito/blob/ea2cd3d9a4f723c3bcb3d42bfc3bb2b479e0def3/docs/guide/reading-guide.md#L12) says “**Instruments and auxiliary systems** covers [fuel, coolant, battery and air](auxiliary.md) and readings such as [speed and position](position.md).” All 20 links resolve to registered pages. This one sends readers looking for three systems to a chapter that mentions gauges and [points elsewhere for the mechanisms](auxiliary.md#related). The [sidebar list](pages.json) puts Fuel and Engine cooling under Engine and driveline and Compressed-air supply under Trucks and Tractors. A beginner looking for “air” could also reasonably expect cabin ventilation.
+
+**Proposed replacement for human approval** — “**Instruments and auxiliary systems** covers [the battery and instruments](auxiliary.md), [climate control](climate-control.md) and [speed and position](position.md). For the systems behind the gauges, see [Fuel](fuel.md), [Engine cooling](cooling.md) and [Compressed-air supply](truck-air.md).”
+
+Both recommendations remain open. No article or illustration has changed.
+
 ## Page queue
 
 | Human-approved candidate | Audit status | Findings / review revision |
 | --- | --- | --- |
-| [About this guide](index.md) | Not started | — |
-| [How to read this guide](reading-guide.md) | Not started | — |
+| [About this guide](index.md) | Preliminary check only | [Start pages](#start-pages) · ea2cd3d |
+| [How to read this guide](reading-guide.md) | Preliminary check only | [Start pages](#start-pages) · ea2cd3d |
 | [Overview](driveline.md) | Not started | — |
 | [The engine](engine.md) | Not started | — |
 | [Clutch and torque converter](coupling.md) | Not started | — |
