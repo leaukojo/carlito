@@ -314,10 +314,9 @@ var _visual: Node3D
 var _query: PhysicsShapeQueryParameters3D = null
 var _query_body := RID()  ## body `_query.exclude` was built for
 var _convex_radius := 0.0  ## m Jolt rounds `_query`'s rim by (`jolt_convex_radius`)
-## The up `_query` is posed about its axle on (`query_basis`): the collider's of `_frame_collider`,
-## the last contact's, read when it changes; world up with none or a freed one.
+## Orient the next cast around its axle (`query_basis`) using the last collider's up.
+## Refresh on collider changes. A new or reset wheel starts with world up.
 var _frame_up := Vector3.UP
-var _frame_collider := 0
 ## `_contact_query`'s result: the hub's drop below the anchor (m) and the contact normal.
 var _contact_drop := 0.0
 var _contact_normal := Vector3.UP
@@ -374,6 +373,7 @@ func apply_tyre(fitted: TyreClass, stock: TyreClass) -> void:
 
 
 func reset() -> void:
+	steer_angle = 0.0
 	omega = 0.0
 	compression = 0.0
 	_prev_compression = 0.0
@@ -382,6 +382,10 @@ func reset() -> void:
 	_bar_compression = 0.0
 	_latched_lat = 0.0
 	in_contact = false
+	contact_collider = 0
+	_frame_up = Vector3.UP
+	contact_point = Vector3.ZERO
+	contact_normal = Vector3.UP
 	suspension_force = 0.0
 	slip = 0.0
 	slip_size = 0.0
@@ -391,6 +395,7 @@ func reset() -> void:
 	abs_active = false
 	tcs_active = false
 	force_long = 0.0
+	long_cap = 0.0
 	force_roll = 0.0
 	force_soil = 0.0
 	force_lat = 0.0
@@ -955,13 +960,13 @@ func _contact_query(space: PhysicsDirectSpaceState3D, body: RigidBody3D, ray_fro
 	if _query_body != body.get_rid():
 		_query_body = body.get_rid()
 		_query.exclude = [_query_body]
+	var previous_collider := contact_collider
 	contact_collider = 0
 	_swept_past = false
 	var found := _contact_pass(space, ray_from, up, wheel_basis, rest_length)
 	if _swept_past:
 		found = _carried_sweep(space, ray_from, up, rest_length)
-	if contact_collider != _frame_collider:
-		_frame_collider = contact_collider
+	if contact_collider != previous_collider:
 		var collider := instance_from_id(contact_collider) as Node3D
 		_frame_up = collider.global_basis.y.normalized() if collider != null else Vector3.UP
 	return found

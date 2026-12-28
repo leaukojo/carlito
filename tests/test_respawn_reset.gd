@@ -14,7 +14,7 @@ const Layers := preload("res://src/physics/collision_layers.gd")
 const FAMILIES := ["car", "truck", "tractor", "boat", "drone", "plane", "train"]
 
 
-func _spawn(variant: String) -> BaseVehicle:
+func _spawn(variant: String, pitch := 0.0) -> BaseVehicle:
 	var root: Node3D = auto_free(Node3D.new())
 	add_child(root)
 	# A floor so a wheeled body has something to sit on; nothing here ticks physics, but a RayWheel
@@ -28,7 +28,8 @@ func _spawn(variant: String) -> BaseVehicle:
 	shape.shape = box
 	ground.add_child(shape)
 	root.add_child(ground)
-	ground.global_position = Vector3(0.0, -5.0, 0.0)
+	ground.rotation.x = pitch
+	ground.global_position = -5.0 * ground.global_basis.y
 	var vehicle := (load(VehicleCatalog.scene_of(variant)) as PackedScene).instantiate() as BaseVehicle
 	root.add_child(vehicle)
 	# Bodies are not in the space state until the space has stepped once; the pose goes on after.
@@ -145,6 +146,63 @@ func test_respawn_returns_every_brake_to_ambient() -> void:
 					.is_equal(BrakeThermal.AMBIENT_C)
 
 
+## Exercise the real drive before the reset. The next physics tick would mask stale readings.
+func test_respawn_listeners_see_centred_wheels_and_released_diffs_and_retarder() -> void:
+	for variant in ["suv", "firetruck"]:
+		var v: BaseVehicle = await _spawn(variant)
+		var input := VehicleInput.new()
+		input.axle_diff = VehicleInput.AxleDiff.LOCKED
+		input.retarder = 1.0
+		for w in v.wheels:
+			w.omega = 20.0 / w.wheel_radius
+		v.drive.drive_omega(v.spec.ground_drive, input)
+		v.drive.tick(v, v.spec, input, 0.5, 0.0, 20.0, 1.0 / 60.0, [])
+		assert_bool(v.rear_diff_locked).is_true()
+		assert_float(absf(v.drive.mean_steer_angle())).is_greater(0.0)
+		if variant == "suv":
+			assert_bool(v.drive.front_diff_locked).is_true()
+		else:
+			assert_float(v.retarder_torque_applied).is_greater(0.0)
+
+		var check_reset := func() -> void:
+			assert_bool(v.rear_diff_locked).is_false()
+			assert_bool(v.drive.front_diff_locked).is_false()
+			assert_float(v.retarder_torque_applied).is_equal(0.0)
+			assert_float(v.drive.mean_steer_angle()).is_equal(0.0)
+			for w in v.wheels:
+				assert_float(w.steer_angle).is_equal(0.0)
+		v.respawned.connect(check_reset, CONNECT_ONE_SHOT)
+		v.respawn()
+		assert_bool(v.respawned.is_connected(check_reset)).is_false()
+
+
+## A cast uses the previous collider's frame. After a teleport its first cast must use
+## world up, just as a new wheel does, even when it left a pitched road.
+func test_respawn_forgets_the_old_road_before_the_first_contact_query() -> void:
+	var pitch := 0.2
+	var v: BaseVehicle = await _spawn("suv", pitch)
+	var w := v.wheels[0]
+	var gd := v.spec.ground_drive
+	var space := v.get_world_3d().direct_space_state
+	var slope := Basis(Vector3.RIGHT, pitch)
+	var hub := Vector3(2.0, w.wheel_radius + 0.5 * gd.rest_length, 0.0)
+	v.global_transform = Transform3D(slope, slope * (hub - w.anchor))
+	w.omega = 30.0
+	w.tick(v, gd, space, 0.0, 0.0, 1.0 / 60.0, [])
+	assert_bool(w.in_contact).is_true()
+	assert_float(w.long_cap).is_greater(0.0)
+	assert_int(w.contact_collider).is_not_equal(0)
+	assert_float(absf(w.contact_normal.z)).is_greater(0.1)
+	assert_float(w.contact_point.x).is_greater(1.0)
+	v.respawn()
+	assert_float(w.long_cap).is_equal(0.0)
+	assert_int(w.contact_collider).is_equal(0)
+	assert_vector(w.contact_normal).is_equal(Vector3.UP)
+	assert_vector(w.contact_point).is_equal(Vector3.ZERO)
+	w.tick(v, gd, space, 0.0, 0.0, 1.0 / 60.0, [])
+	assert_vector(w._query.transform.basis.x).is_equal(Vector3.UP)
+
+
 ## A respawn while rolling backwards used to come back still in R, because nothing rebuilt the
 ## gearbox — the direction latch `InputRouter.arbitrate_local` reads lives in `Drivetrain`.
 func test_respawn_hands_back_a_gearbox_in_neutral() -> void:
@@ -152,6 +210,16 @@ func test_respawn_hands_back_a_gearbox_in_neutral() -> void:
 	v.drivetrain.gear_byte = Drivetrain.GEAR_R
 	v.respawn()
 	assert_int(v.get_gear_byte()).is_equal(Drivetrain.GEAR_N)
+
+
+func test_respawn_releases_the_gearbox_output_holds() -> void:
+	var v: BaseVehicle = await _spawn("suv")
+	v.drive.park_engaged = true
+	v.respawn()
+	assert_bool(v.drive.park_engaged).is_false()
+	v.drive.standstill_lock = 500.0
+	v.respawn()
+	assert_float(v.drive.standstill_lock).is_equal(0.0)
 
 
 ## The airframe cycles are InputRouter's, and a respawn clears them through the same call a new

@@ -1096,6 +1096,13 @@ func update_dust(t: VehicleTelemetry) -> void:
 
 ## The wheel and dust half of BaseVehicle.respawn, avoiding a suspension spike and a dust streak.
 func respawn() -> void:
+	# Respawn listeners can read the drive before the next tick rewrites these values.
+	_applied_steer = 0.0
+	front_diff_locked = false
+	rear_diff_locked = false
+	retarder_torque_applied = 0.0
+	park_engaged = false
+	standstill_lock = 0.0
 	_hold = Vector2.ZERO
 	hill_holding = false
 	_drive_torque = 0.0
