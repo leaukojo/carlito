@@ -1825,9 +1825,129 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (e6e4c0f)](https://github.co
   <a href="img/review/dc-74f703c-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="258" height="543" src="img/review/dc-74f703c-320.webp" alt="Clutch faces open twice around the shared speed change. Open full size."></a>
 </div>
 
+## Truck gear knob
+
+<!-- Compared: gearbox-kinds.md Inline SVG of the truck gear knob (expand) -->
+
+**Truck gear knob · Ready for human review** · [Open the chapter](gearbox-kinds.md#ranges-and-splitters) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Compare the side button with the selector below the grip. A split keeps the lever in place. The range changes as the lever passes through neutral.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (de1271b)](https://github.com/leaukojo/carlito/commit/de1271b58ba11cff52242afade6617b9b9875181) · [After (4369276)](https://github.com/leaukojo/carlito/commit/43692766af4c28540120f11e68bcd4159e3b7647)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/tk-knob-de1271b-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="737" height="339" src="img/review/tk-knob-de1271b-1440.webp" alt="Small knob with three labels. Open full size."></a>
+  <a href="img/review/tk-knob-4369276-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="737" height="363" src="img/review/tk-knob-4369276-1440.webp" alt="The splitter and range selector each have a leader and a shift cue. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/tk-knob-de1271b-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="257" height="192" src="img/review/tk-knob-de1271b-320.webp" alt="Small knob with three labels. Open full size."></a>
+  <a href="img/review/tk-knob-4369276-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="257" height="245" src="img/review/tk-knob-4369276-320.webp" alt="The splitter and range selector each have a leader and a shift cue. Open full size."></a>
+</div>
+
+## I-Shift forks
+
+<!-- Compared: gearbox-kinds.md `img/anatomy/truck-gearbox-amt.jpg` -->
+
+**I-Shift forks · Ready for human review** · [Open the chapter](gearbox-kinds.md#the-automated-manual) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Find the three curved forks below the housing. Open the chapter photo to check the original without the markers.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (de1271b)](https://github.com/leaukojo/carlito/commit/de1271b58ba11cff52242afade6617b9b9875181) · [After (4369276)](https://github.com/leaukojo/carlito/commit/43692766af4c28540120f11e68bcd4159e3b7647)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/tk-forks-de1271b-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="318" src="img/review/tk-forks-de1271b-1440.webp" alt="Unmarked I-Shift gear-change unit. Open full size."></a>
+  <a href="img/review/tk-forks-4369276-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="397" src="img/review/tk-forks-4369276-1440.webp" alt="Three markers identify the nested forks. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/tk-forks-de1271b-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="294" src="img/review/tk-forks-de1271b-320.webp" alt="Unmarked I-Shift gear-change unit. Open full size."></a>
+  <a href="img/review/tk-forks-4369276-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="325" src="img/review/tk-forks-4369276-320.webp" alt="Three markers identify the nested forks. Open full size."></a>
+</div>
+
+## Dual-clutch shafts
+
+<!-- Compared: gearbox-kinds.md `img/dual-clutch-shafts.svg` -->
+
+**Dual-clutch shafts · Ready for human review** · [Open the chapter](gearbox-kinds.md#the-dual-clutch-gearbox) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Start at the solid line through clutch 1. Third drives the output. Follow the dashed line back through fourth and find the gap at clutch 2.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (de1271b)](https://github.com/leaukojo/carlito/commit/de1271b58ba11cff52242afade6617b9b9875181) · [After (4369276)](https://github.com/leaukojo/carlito/commit/43692766af4c28540120f11e68bcd4159e3b7647)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/tk-dual-de1271b-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="325" src="img/review/tk-dual-de1271b-1440.webp" alt="The two shaft paths share half the column. Open full size."></a>
+  <a href="img/review/tk-dual-4369276-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="553" src="img/review/tk-dual-4369276-1440.webp" alt="Solid and dashed paths distinguish drive from backdrive. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/tk-dual-de1271b-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="180" src="img/review/tk-dual-de1271b-320.webp" alt="The two shaft paths share half the column. Open full size."></a>
+  <a href="img/review/tk-dual-4369276-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="335" src="img/review/tk-dual-4369276-320.webp" alt="Solid and dashed paths distinguish drive from backdrive. Open full size."></a>
+</div>
+
+## Sequential drum
+
+<!-- Compared: gearbox-kinds.md `img/sequential-four-speed.svg` -->
+
+**Sequential drum · Ready for human review** · [Open the chapter](gearbox-kinds.md#the-sequential-gearbox) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Compare the two pins. As the drum turns, the straight groove keeps the left fork centred. The curved groove carries the right fork across to fourth.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (de1271b)](https://github.com/leaukojo/carlito/commit/de1271b58ba11cff52242afade6617b9b9875181) · [After (4369276)](https://github.com/leaukojo/carlito/commit/43692766af4c28540120f11e68bcd4159e3b7647)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/tk-drum-de1271b-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="973" src="img/review/tk-drum-de1271b-1440.webp" alt="Two shaded views of the drum and collars. Open full size."></a>
+  <a href="img/review/tk-drum-4369276-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="955" src="img/review/tk-drum-4369276-1440.webp" alt="The gold pair changes as the right pin shifts along the drum. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/tk-drum-de1271b-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="470" src="img/review/tk-drum-de1271b-320.webp" alt="Two shaded views of the drum and collars. Open full size."></a>
+  <a href="img/review/tk-drum-4369276-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="603" src="img/review/tk-drum-4369276-320.webp" alt="The gold pair changes as the right pin shifts along the drum. Open full size."></a>
+</div>
+
+## Aprilia gearbox
+
+<!-- Compared: gearbox-kinds.md `img/gearbox-sequential-aprilia.jpg` -->
+
+**Aprilia gearbox · Ready for human review** · [Open the chapter](gearbox-kinds.md#the-sequential-gearbox) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Follow the two dashed axes through the rows of gears. Compare them with the parallel input and output shafts in the drum drawing. Open the chapter photo for the unmarked original.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (de1271b)](https://github.com/leaukojo/carlito/commit/de1271b58ba11cff52242afade6617b9b9875181) · [After (4369276)](https://github.com/leaukojo/carlito/commit/43692766af4c28540120f11e68bcd4159e3b7647)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/tk-rows-de1271b-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="342" src="img/review/tk-rows-de1271b-1440.webp" alt="The gearbox on the workbench. Open full size."></a>
+  <a href="img/review/tk-rows-4369276-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="516" src="img/review/tk-rows-4369276-1440.webp" alt="Two dashed guides trace the gear rows. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/tk-rows-de1271b-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="379" src="img/review/tk-rows-de1271b-320.webp" alt="The gearbox on the workbench. Open full size."></a>
+  <a href="img/review/tk-rows-4369276-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="410" src="img/review/tk-rows-4369276-320.webp" alt="Two dashed guides trace the gear rows. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-179 placements still need review. Shared illustrations appear under each chapter that uses them.
+174 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -1931,15 +2051,10 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (e6e4c0f)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>Kinds of gearbox · 18</summary>
+<details class="review-list"><summary>Kinds of gearbox · 13</summary>
 
 [Open Kinds of gearbox](gearbox-kinds.md)
 
-- Inline SVG of the truck gear knob (expand)
-- `img/anatomy/truck-gearbox-amt.jpg`
-- `img/dual-clutch-shafts.svg`
-- `img/sequential-four-speed.svg`
-- `img/gearbox-sequential-aprilia.jpg`
 - Widget `planetary-drive` (automatic)
 - `img/planetary-output-clutches.svg` (expand)
 - `img/planetary-series.svg` (expand)
