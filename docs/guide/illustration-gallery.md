@@ -2708,9 +2708,57 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (4862712)](https://github.co
   <a href="img/review/cool-core-73dfc9b-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="357" src="img/review/cool-core-73dfc9b-320.webp" alt="An enlarged fin section below the core separates heat arrows from air flowing out of the page. Open full size."></a>
 </div>
 
+## Wax thermostat
+
+<!-- Compared: cooling.md `img/wax-thermostat.svg` -->
+
+**Wax thermostat · Ready for human review** · [Open the chapter](cooling.md#the-thermostat) · [See the checks](illustration-review.md#engine-cooling)
+
+Look at the gaps above and below the two discs. Follow the orange arrow from the engine in each view. Which outlet can coolant reach?
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (e35db55)](https://github.com/leaukojo/carlito/commit/e35db55518525022142a3a0dcd7233f6789966d5) · [After (a137df8)](https://github.com/leaukojo/carlito/commit/a137df8f9fb4367f5a6366b2f7221feabf61b61a)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/cool-end-wax-e35db55-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="454" src="img/review/cool-end-wax-e35db55-1440.webp" alt="Two thermostat sections share one row. Open full size."></a>
+  <a href="img/review/cool-end-wax-a137df8-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="888" src="img/review/cool-end-wax-a137df8-1440.webp" alt="Aligned sections show the spring shortening and the open route switching from bypass to radiator. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/cool-end-wax-e35db55-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="170" src="img/review/cool-end-wax-e35db55-320.webp" alt="Two thermostat sections share one row. Open full size."></a>
+  <a href="img/review/cool-end-wax-a137df8-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="484" src="img/review/cool-end-wax-a137df8-320.webp" alt="Aligned sections show the spring shortening and the open route switching from bypass to radiator. Open full size."></a>
+</div>
+
+## Engine compartment airflow
+
+<!-- Compared: cooling.md `img/engine-compartment-airflow.svg` (expand) -->
+
+**Engine compartment airflow · Ready for human review** · [Open the chapter](cooling.md#the-fan) · [See the checks](illustration-review.md#engine-cooling)
+
+Expand **How air flows through the engine compartment**. Follow the lower arrow into the grille, then trace the same route through the three cores and fan in the enlarged view.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (e35db55)](https://github.com/leaukojo/carlito/commit/e35db55518525022142a3a0dcd7233f6789966d5) · [After (a137df8)](https://github.com/leaukojo/carlito/commit/a137df8f9fb4367f5a6366b2f7221feabf61b61a)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/cool-end-air-e35db55-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="737" height="318" src="img/review/cool-end-air-e35db55-1440.webp" alt="The heat exchangers sit inside a full side view of the car. Open full size."></a>
+  <a href="img/review/cool-end-air-a137df8-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="737" height="655" src="img/review/cool-end-air-a137df8-1440.webp" alt="A detail below the car separates the grille, three heat exchangers and fan. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/cool-end-air-e35db55-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="257" height="111" src="img/review/cool-end-air-e35db55-320.webp" alt="The heat exchangers sit inside a full side view of the car. Open full size."></a>
+  <a href="img/review/cool-end-air-a137df8-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="257" height="319" src="img/review/cool-end-air-a137df8-320.webp" alt="A detail below the car separates the grille, three heat exchangers and fan. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-144 placements still need review. Shared illustrations appear under each chapter that uses them.
+142 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -2811,15 +2859,6 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (4862712)](https://github.co
 [Open Overview](driveline.md)
 
 - Widget `driveline`
-
-</details>
-
-<details class="review-list"><summary>Engine cooling · 2</summary>
-
-[Open Engine cooling](cooling.md)
-
-- `img/wax-thermostat.svg`
-- `img/engine-compartment-airflow.svg` (expand)
 
 </details>
 
