@@ -810,6 +810,33 @@ func _spawn(r: Rig) -> void:
 		r.host.tick_towing(input, 0.0, input.handbrake, 0.0, false, 0, 0.0, DELTA, [] as Array[Node])
 
 
+func test_respawn_releases_the_tipper_controls_until_the_host_drives_them_again() -> void:
+	for kind: String in KINDS:
+		var r := _rig(kind)
+		_spawn(r)
+		r.vehicle.call("set_attachment", r.tip_id)
+		var trailer := r.host.trailer
+		var input := VehicleInput.new()
+		input.handbrake = 1.0
+		r.host.tick_towing(input, 0.0, input.handbrake, 1.0, true, 1500, 0.0, DELTA, [])
+		assert_bool(r.host.body_up()).is_true()
+		assert_bool(trailer.pto_on).is_equal(kind == SEMI)
+		assert_int(trailer.pto_rpm).is_equal(1500 if kind == SEMI else 0)
+
+		r.vehicle.call("respawn")
+		assert_bool(trailer.pto_on).is_false()
+		assert_int(trailer.pto_rpm).is_equal(0)
+		assert_float(trailer.valve_flow).is_equal(0.0)
+		# A standalone body step must not replay the old raise request.
+		trailer.tick_body(DELTA)
+		assert_float(trailer.body_pos01()).is_equal(0.0)
+		assert_float(trailer.load_shift_z()).is_equal(0.0)
+		assert_float(r.host.speed_cap_kmh()).is_equal(0.0)
+
+		r.host.tick_towing(input, 0.0, input.handbrake, 1.0, true, 1500, 0.0, DELTA, [])
+		assert_bool(r.host.body_up()).is_true()
+
+
 func _reset_notices() -> void:
 	_notices = PackedStringArray()
 	_attachment_changes = 0

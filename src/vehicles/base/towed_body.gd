@@ -101,7 +101,7 @@ func _ready() -> void:
 	VehicleMath.declare_angular_damp(self, spec.angular_damping)
 	# A heavy body off a kerb can cross thin terrain collision in one tick.
 	continuous_cd = true
-	# What SemiTractor's fit check reads (body_is_colliding). Cheap: normally no contacts at all.
+	# What TowHost's fit check reads (body_is_colliding). Cheap: normally no contacts at all.
 	contact_monitor = true
 	max_contacts_reported = MAX_CONTACTS_REPORTED
 	var visuals: Array[Node3D] = []
@@ -264,7 +264,10 @@ func reset_at(pose: Transform3D) -> void:
 	_roll_state = StabilityControl.trailer_roll_state()
 	accel_lat = 0.0
 	_last_velocity = Vector3(NAN, NAN, NAN)
-	# Payload comes home too.
+	# Drop the previous coupling inputs before resetting the load model. TowHost
+	# supplies current commands on its next tick, including any held controls.
+	set_pto(false, 0)
+	set_valve(0.0)
 	set_load_offset(0.0)
 	reset_body()
 	reset_physics_interpolation()
@@ -305,8 +308,8 @@ func reset_body() -> void:
 	pass
 
 
-## How far the payload has slid back from the spec's centre of mass, 0..1. TowHost reads it to
-## clamp the raise interlock.
+## How far a tipping body is raised, 0..1. TowHost reads it for the raise interlock,
+## the body-up notice and the speed cap. A shifting load alone does not raise the body.
 func body_pos01() -> float:
 	return 0.0
 

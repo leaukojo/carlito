@@ -463,8 +463,7 @@ func test_tipping_walks_the_load_off_the_drawbar_and_onto_the_bogie() -> void:
 		.is_greater(0.01)
 	# A respawn brings the body AND its load home: leaving a shifted load behind would make respawn
 	# a way to keep weight where the driver never put it.
-	trailer.call(&"reset_body")
-	trailer.call(&"set_load_offset", 0.0)
+	trailer.call(&"reset_at", Transform3D.IDENTITY)
 	assert_float(trailer.call(&"body_pos01")).is_equal(0.0)
 	assert_float(trailer.call(&"live_kingpin_share")).is_equal_approx(parked, 1e-6)
 	trailer.free()
