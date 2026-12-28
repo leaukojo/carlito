@@ -699,13 +699,10 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .planetary-options small { font-variant-numeric: tabular-nums; color: var(--muted); }
 .planetary-shift { margin-top: 0.6rem; align-items: center; }
 .planetary-shift button { flex: 1 0 auto; }
-.planetary-shift input[type="range"] { flex: 5 1 7rem; width: auto; min-width: 5rem; }
-.planetary-shift [data-ratio] { font-weight: 650; font-variant-numeric: tabular-nums; min-width: 4em; }
 [data-mechanism="slip"] { --mechanism: #d88910; }
 [data-mechanism="brake"] { --mechanism: #c42d40; }
 [data-mechanism="clutch"] { --mechanism: #863fc4; }
 [data-mechanism="open"] { --mechanism: #526178; }
-.planetary-connections { margin-top: 0.9rem; background: var(--bg); border-radius: 8px; }
 .planetary-key > div { border-left: 4px solid transparent; padding-left: 0.5rem; }
 .planetary-key > .active {
   border-color: var(--mechanism);
@@ -727,11 +724,6 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .split-output { border-color: var(--carrier); }
 .split-bar { height: .8rem; border-radius: .25rem; margin: .5rem 0 .2rem; }
 .split-shares { display: flex; justify-content: space-between; }
-.planetary-stage { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.8rem; }
-.planetary-cutaway { width: 65%; position: relative; --clutch-ink: #7532ae; }
-:root[data-theme="dark"] .planetary-cutaway { --clutch-ink: #d0a1ff; }
-.planetary-cutaway canvas { display: block; width: 100%; }
-.planetary-cutaway svg { position: absolute; inset: 0; pointer-events: none; }
 .planetary-key { flex: 1; display: grid; gap: 0.65rem; }
 .planetary-key span { display: block; color: var(--muted); }
 .planetary-key strong::before {
@@ -739,10 +731,8 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
   margin-right: 0.45em; border-radius: 50%; background: var(--part);
 }
 @media (max-width: 640px) {
-  .planetary-connections { font-size: 16px; }
   .planetary-options, .planetary-key { grid-template-columns: repeat(2, 1fr); }
-  .planetary-stage { flex-direction: column; }
-  .planetary-cutaway, .planetary-key { width: 100%; }
+  .planetary-key { width: 100%; }
 }
 .gear-pair-board { overflow: hidden; border-radius: 8px; background: var(--fig-fill); }
 .gear-pair-panels {
@@ -1173,3 +1163,43 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 }
 .page figure .shift-photo img { width: 100%; max-height: none; border-radius: 0; }
 .shift-photo svg { position: absolute; top: 0; left: 0; width: 100%; }
+
+/* One planetary set, three views. Keep the same drawing area and track. */
+.auto-drive { container-type: inline-size; padding: .65rem; line-height: 1.35; }
+.auto-drive [hidden] { display: none; }
+.auto-tabs { display: flex; }
+.auto-tabs button {
+  flex: 1; color: var(--muted); background: transparent; border: none;
+  border-bottom: 3px solid transparent; font: inherit; font-weight: 600; cursor: pointer;
+}
+.auto-tabs button[aria-selected=true] { color: var(--accent); border-color: currentColor; }
+.auto-drive button, .output-choices button { min-height: 44px; padding: .15rem; }
+.auto-drive button[aria-pressed=true], .output-choices button[aria-pressed=true] {
+  text-decoration: underline 2px; text-underline-offset: .2em;
+}
+#auto-panel { display: grid; grid-template-columns: 2fr 1fr; gap: .6rem; align-items: center; margin: .5rem 0; }
+#auto-panel svg { background: var(--fine-paper); border-radius: .5rem; }
+#auto-panel text { text-anchor: middle; fill: var(--fine-ink); stroke: none; font: 600 30px system-ui; }
+.auto-output { outline: 2px solid var(--accent); border-radius: .3rem; }
+.auto-drive .planetary-key { grid-template-columns: 1fr; gap: .4rem; }
+.auto-drive .planetary-key > div { padding: .25rem; }
+.auto-drive .planetary-key span { min-height: 2lh; }
+.auto-drive .planetary-options { gap: .25rem; }
+.auto-drive .planetary-options button { min-width: 0; }
+.auto-drive .planetary-shift button { padding-inline: .4rem; }
+.auto-drive .planetary-shift [data-motion] { flex: 1 0 4.2em; }
+.auto-progress { display: grid; grid-template-columns: 1fr auto; margin-top: .4em; align-items: center; }
+.auto-progress output { font-weight: 650; font-variant-numeric: tabular-nums; }
+.auto-drive .auto-progress input { grid-column: 1/-1; height: 44px; width: 100%; margin: 0; }
+.auto-drive .w-readout { min-height: 4lh; margin-top: .2rem; }
+.output-choices { max-width: 35rem; margin: 0 auto .5rem; }
+.output-choices button { flex: 1 1 auto; }
+@container (max-width: 32rem) {
+  #auto-panel { grid-template-columns: 1fr; }
+  .auto-drive .planetary-key, .auto-drive .planetary-options { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .auto-drive .planetary-key { font-size: .88em; }
+  .auto-drive .w-readout { min-height: 7lh; }
+  .auto-tabs { font-size: .9em; }
+  .auto-tabs button { flex: 1 1 auto; }
+  .output-choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

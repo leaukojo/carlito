@@ -1,51 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 186" width="460" height="186">
-  <title>One planetary set and two sets in series</title>
-  <desc>The first set reduces twelve turns to three. The second set speeds those three turns up to four, giving a combined ratio of three to one.</desc>
-  <style>
-    .series { font: 15px system-ui, sans-serif; fill: var(--fig-ink, CanvasText); text-anchor: middle }
-    .series .heading { font-weight: 650; text-anchor: start }
-    .series .ratio { font-weight: 700; text-anchor: end }
-    .series .shaft { fill: none; stroke: var(--fig-muted, #75879a); stroke-width: 2 }
-    .series .low { color: var(--fig-blue, #3275ab) }
-    .series .high { color: var(--fig-green, #398657) }
-    .series rect { fill: var(--fig-fill, #edf2f8); stroke: currentColor; stroke-width: 1.6 }
-    .series .gear { fill: currentColor; font-weight: 650 }
-  </style>
-  <g class="series">
-    <g class="heading">
-      <text x="6" y="18">One set</text>
-      <text x="6" y="115">Two sets in series</text>
-    </g>
-    <g class="ratio">
-      <text x="454" y="18">4:1</text>
-      <text x="454" y="115">4:1 × 3:4 = 3:1</text>
-    </g>
-    <path d="M6 94H454" stroke="var(--fig-grid, #ccd5de)"/>
-    <g class="shaft">
-      <path d="M70 55H92m-6 -5 6 5-6 5M181 55H386m-6 -5 6 5-6 5"/>
-      <path d="M70 152H92m-6 -5 6 5-6 5M181 152H275m-6 -5 6 5-6 5M368 152H386m-6 -5 6 5-6 5"/>
-    </g>
-    <text x="36" y="60">12 turns</text>
-    <text x="36" y="157">12 turns</text>
-    <g class="low">
-      <rect x="97" y="31" width="84" height="48" rx="7"/>
-      <rect x="97" y="128" width="84" height="48" rx="7"/>
-      <g class="gear">
-        <text x="139" y="51">Low</text>
-        <text x="139" y="70">4:1</text>
-        <text x="139" y="148">Low</text>
-        <text x="139" y="167">4:1</text>
-      </g>
-    </g>
-    <text x="228" y="143">3 turns</text>
-    <g class="high">
-      <rect x="280" y="128" width="88" height="48" rx="7"/>
-      <g class="gear">
-        <text x="324" y="148">Overdrive</text>
-        <text x="324" y="167">3:4</text>
-      </g>
-    </g>
-    <text x="423" y="60">3 turns</text>
-    <text x="423" y="157">4 turns</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 584" style="max-width:34rem;margin:auto">
+<title>Two planetary sets in series</title>
+<desc>The first carrier makes three turns. Connected to the second carrier it drives the second ring through four turns while the second sun is held.</desc>
+<style>
+.ps-row text { font:600 29px system-ui; text-anchor:middle; fill:var(--fine-ink,#193337); stroke:none }
+.ps-row .ps-count { font-size:35px; font-weight:750 }
+</style>
+<rect width="640" height="584" rx="12" fill="var(--fine-paper,#fcfcf9)"/>
+<defs>
+  <g id="ps-turn">
+    <circle r="14" fill="var(--fine-face,#f4f7f4)"/>
+    <path d="M0 0V-10M-4 -6L0 -10L4 -6" fill="none"/>
   </g>
+  <g id="ps-three"><use href="#ps-turn"/><use href="#ps-turn" x="38"/><use href="#ps-turn" x="76"/></g>
+</defs>
+<g class="ps-row" stroke="var(--fine-ink,#193337)" stroke-width="var(--fine-outline,2.4)" stroke-linejoin="round" stroke-linecap="round">
+  <text x="320" y="45" class="ps-count">One set · 4:1</text>
+  <rect x="26" y="79" width="194" height="156" rx="10" fill="#f5b55b"/>
+  <text x="123" y="121">Sun input</text>
+  <text x="123" y="170" class="ps-count">12 turns</text>
+  <text x="123" y="212">Ring held</text>
+  <path d="M220 157H391L375 143M391 157L375 171" fill="none" stroke-width="5"/>
+  <text x="305" y="131">Low</text>
+  <rect x="400" y="79" width="212" height="156" rx="10" fill="#80c3e2"/>
+  <text x="506" y="121">Carrier</text>
+  <text x="506" y="170" class="ps-count">3 turns</text>
+  <use href="#ps-three" x="468" y="206"/>
+  <path d="M506 235V342L492 326M506 342L520 326" stroke-width="5" fill="none"/>
+  <text x="224" y="287">Join the two carriers</text>
+  <text x="224" y="328">Hold the second sun</text>
+  <rect x="400" y="352" width="212" height="144" rx="10" fill="#80c3e2"/>
+  <text x="506" y="393">Carrier</text>
+  <text x="506" y="440" class="ps-count">3 turns</text>
+  <use href="#ps-three" x="468" y="470"/>
+  <path d="M400 424H226L242 410M226 424L242 438" fill="none" stroke-width="5"/>
+  <text x="311" y="398">Overdrive</text><text x="311" y="467">3:4</text>
+  <rect x="26" y="352" width="194" height="144" rx="10" fill="#adbdc8"/>
+  <text x="123" y="393">Ring out</text><text x="123" y="440" class="ps-count">4 turns</text>
+  <use href="#ps-three" x="66" y="470"/><use href="#ps-turn" x="180" y="470"/>
+  <text x="320" y="555" class="ps-count">Two sets · 4:1 × 3:4 = 3:1</text>
+</g>
 </svg>
