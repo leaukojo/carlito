@@ -39,7 +39,7 @@
     <text x="22" y="-54" class="st-head">Speed × 2</text>
     <text x="535" y="-54" text-anchor="end" class="st-head st-red">Pull × 4</text>
     <path d="M82 0H472" stroke-dasharray="10 8" stroke-width="4"/>
-    <path d="M277 -9V9" stroke-width="3"/
+    <path d="M277 -9V9" stroke-width="3"/>
     <path d="M82 0A800 800 0 0 1 502 119.118" stroke="#17658e" stroke-width="6"/>
     <use href="#sq-car" transform="translate(82 0) rotate(90)"/>
     <circle cx="472" r="6" fill="#193337"/>
