@@ -2538,9 +2538,127 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (87251e2)](https://github.co
   <a href="img/review/axle-centre-f9c8609-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="473" src="img/review/axle-centre-f9c8609-320.webp" alt="Front and rear readings above the consequence of locking. Open full size."></a>
 </div>
 
+## Fuel delivery and gauge
+
+<!-- Compared: fuel.md `img/fuel-tank-gauge.svg` -->
+
+**Fuel delivery and gauge · Ready for human review** · [Open the chapter](fuel.md#the-tank-and-the-gauge) · [See the checks](illustration-review.md#fuel)
+
+Follow the pump outlet through the filter to the injectors. Below it, compare the two float positions. As the float drops, the contact at the opposite end of the arm moves up the track.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (6bb7ce5)](https://github.com/leaukojo/carlito/commit/6bb7ce5d9eadc554effb3b9198c330ea18492055) · [After (0a0b8d8)](https://github.com/leaukojo/carlito/commit/0a0b8d8134c65c454b70117980563c3e6d41f7ab)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/tank-gauge-6bb7ce5-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="549" src="img/review/tank-gauge-6bb7ce5-1440.webp" alt="Two small sender views sit side by side. Open full size."></a>
+  <a href="img/review/tank-gauge-0a0b8d8-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="823" src="img/review/tank-gauge-0a0b8d8-1440.webp" alt="Aligned pivots and gauges show the change from a high level to a low one. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/tank-gauge-6bb7ce5-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="235" src="img/review/tank-gauge-6bb7ce5-320.webp" alt="Two small sender views sit side by side. Open full size."></a>
+  <a href="img/review/tank-gauge-0a0b8d8-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="463" src="img/review/tank-gauge-0a0b8d8-320.webp" alt="Aligned pivots and gauges show the change from a high level to a low one. Open full size."></a>
+</div>
+
+## Tank baffles and jet pump
+
+<!-- Compared: fuel.md `img/fuel-tank-baffles.svg` (expand) -->
+
+**Tank baffles and jet pump · Ready for human review** · [Open the chapter](fuel.md#the-tank-and-the-gauge) · [See the checks](illustration-review.md#fuel)
+
+Open “Is it bad to drive with an almost empty tank?” The reservoir keeps the pickup covered. The enlargement shows how the return jet draws more fuel in from below.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (6bb7ce5)](https://github.com/leaukojo/carlito/commit/6bb7ce5d9eadc554effb3b9198c330ea18492055) · [After (0a0b8d8)](https://github.com/leaukojo/carlito/commit/0a0b8d8134c65c454b70117980563c3e6d41f7ab)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/tank-baffles-6bb7ce5-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="737" height="261" src="img/review/tank-baffles-6bb7ce5-1440.webp" alt="A single cutaway fits the nozzle and both inlets inside the tank. Open full size."></a>
+  <a href="img/review/tank-baffles-0a0b8d8-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="737" height="603" src="img/review/tank-baffles-0a0b8d8-1440.webp" alt="The blue jet and orange pickup stream meet in the enlarged passage. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/tank-baffles-6bb7ce5-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="257" height="140" src="img/review/tank-baffles-6bb7ce5-320.webp" alt="A single cutaway fits the nozzle and both inlets inside the tank. Open full size."></a>
+  <a href="img/review/tank-baffles-0a0b8d8-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="257" height="313" src="img/review/tank-baffles-0a0b8d8-320.webp" alt="The blue jet and orange pickup stream meet in the enlarged passage. Open full size."></a>
+</div>
+
+## Spark and self-ignition
+
+<!-- Compared: fuel.md `img/fuel-ignition.svg` (new) -->
+
+**Spark and self-ignition · Ready for human review** · [Open the chapter](fuel.md#diesel-grades-and-cetane) · [See the checks](illustration-review.md#fuel)
+
+New comparison at the start of the cetane section. Read across each row. The second petrol cylinder shows a separate ignition ahead of the flame. The diesel row starts with injection into hot air.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (6bb7ce5)](https://github.com/leaukojo/carlito/commit/6bb7ce5d9eadc554effb3b9198c330ea18492055) · [After (0a0b8d8)](https://github.com/leaukojo/carlito/commit/0a0b8d8134c65c454b70117980563c3e6d41f7ab)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/tank-ignition-6bb7ce5-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="76" src="img/review/tank-ignition-6bb7ce5-1440.webp" alt="The original opening sentence compares petrol and diesel. Open full size."></a>
+  <a href="img/review/tank-ignition-0a0b8d8-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="811" src="img/review/tank-ignition-0a0b8d8-1440.webp" alt="Three pairs of cylinders show normal petrol ignition, knock and diesel ignition. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/tank-ignition-6bb7ce5-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="134" src="img/review/tank-ignition-6bb7ce5-320.webp" alt="The original opening sentence compares petrol and diesel. Open full size."></a>
+  <a href="img/review/tank-ignition-0a0b8d8-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="546" src="img/review/tank-ignition-0a0b8d8-320.webp" alt="Three pairs of cylinders show normal petrol ignition, knock and diesel ignition. Open full size."></a>
+</div>
+
+## Fuel consumption by speed
+
+<!-- Compared: fuel.md Widget `fuel-burn` -->
+
+**Fuel consumption by speed · Ready for human review** · [Open the chapter](fuel.md#speed-and-fuel-consumption) · [See the checks](illustration-review.md#fuel)
+
+At 90 km/h on level ground in still air the orange point reads 5.0 L/100 km. The green ring marks 2.9 L/100 km at 46 km/h, where Auto selects sixth. Open the shift list for the speed of each change.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (6bb7ce5)](https://github.com/leaukojo/carlito/commit/6bb7ce5d9eadc554effb3b9198c330ea18492055) · [After (0a0b8d8)](https://github.com/leaukojo/carlito/commit/0a0b8d8134c65c454b70117980563c3e6d41f7ab)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/tank-plot-6bb7ce5-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="659" src="img/review/tank-plot-6bb7ce5-1440.webp" alt="The sawtooth curve has two unlabelled markers. Open full size."></a>
+  <a href="img/review/tank-plot-0a0b8d8-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="751" src="img/review/tank-plot-0a0b8d8-1440.webp" alt="A key identifies the markers and dashed guides line up with the five shifts. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/tank-plot-6bb7ce5-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="483" src="img/review/tank-plot-6bb7ce5-320.webp" alt="The sawtooth curve has two unlabelled markers. Open full size."></a>
+  <a href="img/review/tank-plot-0a0b8d8-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="736" src="img/review/tank-plot-0a0b8d8-320.webp" alt="A key identifies the markers and dashed guides line up with the five shifts. Open full size."></a>
+</div>
+
+## Headwind at the same speed
+
+**Headwind at the same speed · Ready for human review** · [Open the chapter](fuel.md#speed-and-fuel-consumption) · [See the checks](illustration-review.md#fuel)
+
+Keep the speed at 90 km/h and set a 50 km/h headwind. The same car now needs 8.1 L/100 km. The minimum moves to 38 km/h in fifth. Compare the axis limits as well as the dots.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (6bb7ce5)](https://github.com/leaukojo/carlito/commit/6bb7ce5d9eadc554effb3b9198c330ea18492055) · [After (0a0b8d8)](https://github.com/leaukojo/carlito/commit/0a0b8d8134c65c454b70117980563c3e6d41f7ab)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/tank-wind-6bb7ce5-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="659" src="img/review/tank-wind-6bb7ce5-1440.webp" alt="The long wind value squeezes the three tracks. Open full size."></a>
+  <a href="img/review/tank-wind-0a0b8d8-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="751" src="img/review/tank-wind-0a0b8d8-1440.webp" alt="The wind reading sits above a full-width track on phones. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/tank-wind-6bb7ce5-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="483" src="img/review/tank-wind-6bb7ce5-320.webp" alt="The long wind value squeezes the three tracks. Open full size."></a>
+  <a href="img/review/tank-wind-0a0b8d8-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="736" src="img/review/tank-wind-0a0b8d8-320.webp" alt="The wind reading sits above a full-width track on phones. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-149 placements still need review. Shared illustrations appear under each chapter that uses them.
+146 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -2641,16 +2759,6 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (87251e2)](https://github.co
 [Open Overview](driveline.md)
 
 - Widget `driveline`
-
-</details>
-
-<details class="review-list"><summary>Fuel · 3</summary>
-
-[Open Fuel](fuel.md)
-
-- `img/fuel-tank-gauge.svg`
-- `img/fuel-tank-baffles.svg` (expand)
-- Widget `fuel-burn`
 
 </details>
 

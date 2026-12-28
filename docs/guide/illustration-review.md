@@ -6,13 +6,13 @@
 
 ## Fine Line migration
 
-**Next up — [the tank and the gauge](fuel.md#the-tank-and-the-gauge)**. Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — [the cooling circuit](cooling.md#the-radiator-and-the-coolant)**. Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 **Redesign, not conversion:** preserve the teaching objective, mechanical meaning and required interactive behaviour, not the original composition or geometry. Use Fine Line as the primary design language; freely rethink layout, viewpoint, shapes, labels and visual hierarchy when a clearer, more polished and consistent result is possible. Prefer a coherent new illustration to a close tracing of the old one.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map, governor droop, the camshaft, the cylinder head cutaway, camshaft arrangements and the [coupling sequence](illustration-gallery.md#coupling-overview) through the converter torque ratio. Compare the three [other couplings](illustration-gallery.md#wet-multi-plate-starting-clutch) with both states visible. Compare the [gearbox overview](illustration-gallery.md#gearbox-overview), tractor cutaway, gear pair, [bicycle gears](illustration-gallery.md#bicycle-gears), transfer case, [speed and torque by gear](illustration-gallery.md#speed-and-torque-by-gear) and rev matching. Follow the [manual gearbox](illustration-gallery.md#constant-mesh) from the helical pairs to reverse. Compare the [selector rails](illustration-gallery.md#selector-rails), lockout and [synchroniser](illustration-gallery.md#synchroniser-contact) through engagement. Compare the [truck gear knob](illustration-gallery.md#truck-gear-knob), shift forks, dual-clutch shafts and sequential gearbox. Trace the [automatic gearbox](illustration-gallery.md#automatic-planetary-drive) through the output clutches and two sets in series. Compare the [parking pawl](illustration-gallery.md#parking-pawl), powershift, belt drive, [hydrostatic drive](illustration-gallery.md#hydrostatic-drive), power split and gearbox photos. Follow the [differential](illustration-gallery.md#differential-overview) from the pinion through the [racks](illustration-gallery.md#differential-racks), clutch, lock and [tyre forces](illustration-gallery.md#tyre-force-on-ice). The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map, governor droop, the camshaft, the cylinder head cutaway, camshaft arrangements and the [coupling sequence](illustration-gallery.md#coupling-overview) through the converter torque ratio. Compare the three [other couplings](illustration-gallery.md#wet-multi-plate-starting-clutch) with both states visible. Compare the [gearbox overview](illustration-gallery.md#gearbox-overview), tractor cutaway, gear pair, [bicycle gears](illustration-gallery.md#bicycle-gears), transfer case, [speed and torque by gear](illustration-gallery.md#speed-and-torque-by-gear) and rev matching. Follow the [manual gearbox](illustration-gallery.md#constant-mesh) from the helical pairs to reverse. Compare the [selector rails](illustration-gallery.md#selector-rails), lockout and [synchroniser](illustration-gallery.md#synchroniser-contact) through engagement. Compare the [truck gear knob](illustration-gallery.md#truck-gear-knob), shift forks, dual-clutch shafts and sequential gearbox. Trace the [automatic gearbox](illustration-gallery.md#automatic-planetary-drive) through the output clutches and two sets in series. Compare the [parking pawl](illustration-gallery.md#parking-pawl), powershift, belt drive, [hydrostatic drive](illustration-gallery.md#hydrostatic-drive), power split and gearbox photos. Follow the [differential](illustration-gallery.md#differential-overview) from the pinion through the [racks](illustration-gallery.md#differential-racks), clutch, lock and [tyre forces](illustration-gallery.md#tyre-force-on-ice). Compare the [fuel sender](illustration-gallery.md#fuel-delivery-and-gauge), jet pump, [ignition sequences](illustration-gallery.md#spark-and-self-ignition) and consumption in [still air](illustration-gallery.md#fuel-consumption-by-speed) and a [headwind](illustration-gallery.md#headwind-at-the-same-speed). The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -63,6 +63,9 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
   - Tested both final drive views through all 401 positions, wheel paths with and without the differential, both centre settings through 101 positions and the limits panel. The two turn comparisons now have 268 px tracks at 320 px. Some phone panels are taller.
   - Checked the three rack conditions including forces at full travel, all five conditions in both 3D views, Play, Step, Follow carrier, All pairs, both clutch and lock states and all three thrust settings. Compared the speed strips, torque totals and pin engagement. The existing 3D gear views require WebGL.
 
+- [x] Fuel, `6bb7ce5` to `0a0b8d8`. Two tank drawings, one new ignition comparison and the consumption widget. Compared the original cetane introduction with the same passage plus the new figure. Checked the local reader and gallery in Chromium 156.0.8078.79 with reduced motion at 320, 390 and 1440 px, light and dark, normal and 125% text. Opened the low-fuel disclosure. All 20 gallery images decoded at the stated dimensions and matched their full-size links.
+  - Compared the original and revised model across 377,349 combinations of speed, slope, wind and gear choice. The feasible samples, idle results and minimum descriptions agreed. Swept each slider in Auto and gears 1 through 6. Tested pointer and keyboard input, five upshifts in still air, two downshifts under load and three separate fuel cut-off intervals. At 390 px the tracks stay 338 px wide in still air and a 50 km/h headwind. The phone layout takes more height, especially with enlarged text.
+
 ### Independent visual-direction checkpoint
 
 **Independent review complete. Keep Fine Line and Quick access.** No change of direction needs approval. I compared all 20 [gallery entries](illustration-gallery.md) with the reference and sampled the rendered Engine, Weight transfer and Forces chapters at `dcd595b` in Chromium 156.0.8078.79 with reduced motion, light and dark, at 1440 × 900, 390 × 844 and 320 × 844.
@@ -77,7 +80,7 @@ For the next comparison, identify the relationship a reader should spot first, t
 
 ### Next illustration (after the checkpoint)
 
-Compare the float, sender contact and gauge reading as the level falls in [the tank and the gauge](fuel.md#the-tank-and-the-gauge).
+Follow the [cooling circuit](cooling.md#the-radiator-and-the-coolant) through the radiator and thermostat. Keep the cold and warm paths easy to compare.
 
 ### Preparation checks
 
@@ -101,7 +104,7 @@ Each row describes a group of related illustrations. Start with the first unfini
 | Visual-direction checkpoint | [Complete](#independent-visual-direction-checkpoint). Keep Fine Line and Quick access. |
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
-| Engine and driveline | All 24 engine placements complete through [Camshaft arrangements](illustration-gallery.md#camshaft-arrangements). All 18 coupling placements complete through [Converter torque ratio](illustration-gallery.md#converter-torque-ratio). All three [other couplings](other-couplings.md) complete. All eight gearbox placements complete through [Rev matching](illustration-gallery.md#rev-matching). All 34 Kinds of gearbox placements complete through the [Porsche gearbox](illustration-gallery.md#porsche-gearbox). All 12 differential placements complete through the [centre differential](illustration-gallery.md#centre-differential). [Fuel](fuel.md) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
+| Engine and driveline | All 24 engine placements complete through [Camshaft arrangements](illustration-gallery.md#camshaft-arrangements). All 18 coupling placements complete through [Converter torque ratio](illustration-gallery.md#converter-torque-ratio). All three [other couplings](other-couplings.md) complete. All eight gearbox placements complete through [Rev matching](illustration-gallery.md#rev-matching). All 34 Kinds of gearbox placements complete through the [Porsche gearbox](illustration-gallery.md#porsche-gearbox). All 12 differential placements complete through the [centre differential](illustration-gallery.md#centre-differential). All four Fuel placements complete through the [consumption plot](illustration-gallery.md#fuel-consumption-by-speed). [Engine cooling](cooling.md) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
 | Trucks and tractors | [Trucks](truck.md), [tractors](tractor.md), [towing, implements and air supply](#trucks-and-tractors). Check shared vehicle views in every chapter that uses them. |
@@ -198,6 +201,8 @@ Use the chosen [Quick access widget rules](design-rules.md) for all redesigns. T
 ## Placement checklist
 
 At the preparation checkpoint, 165 images, six inline SVGs, 73 widget mounts and seven study panels yielded 253 entries after counting the clutch overlay with its photo and adding three coupling help views. The chapter inventories double as checklists. “Expand” marks a disclosure. Check each placement only after verification, including overlays, alternate views, help and photo cards in that widget. Append the result to its row. Search by filename and widget name across chapters before signing off a shared asset. For cockpit and anatomy, open each part card in each vehicle family and check the image, credit and licence against the widget’s photo table.
+
+The new [ignition comparison](illustration-gallery.md#spark-and-self-ignition) brings the inventory to 254 placements.
 
 Reconcile new manifest entries, Markdown images, HTML images, inline SVGs, widget mounts and study panels on each pass. At the preparation checkpoint these pages had no placements — index, reading-guide, auxiliary, glossary, signals, simplifications, how-its-built, simulation, chassis-view, making-a-level, electric-and-hybrid, template (code examples only), inventory, open_questions and illustration-review.
 
@@ -478,13 +483,14 @@ The rack and 3D gear views are a strong pair. Preserve left and right wheel orde
 
 [Open Fuel](fuel.md)
 
-The first two drawings explain the tank. A long middle section on combustion has no visual counterpart. Add side-by-side cylinder timelines showing spark, unwanted knock and intended diesel ignition. On the consumption plot, identify the gear changes behind the sawtooth and key the green minimum and orange current point directly.
+The tank drawings lead from pump delivery to the float sender and reservoir. The new cylinder pairs compare spark ignition, knock and diesel self-ignition. The consumption curve marks automatic gear changes and identifies the minimum and current point.
 
-<details><summary>Inventory · 3 items</summary>
+<details><summary>Inventory · 4 items</summary>
 
-- [ ] `img/fuel-tank-gauge.svg`
-- [ ] `img/fuel-tank-baffles.svg` (expand)
-- [ ] Widget `fuel-burn`
+- [x] `img/fuel-tank-gauge.svg` — [Fuel delivery and gauge](illustration-gallery.md#fuel-delivery-and-gauge).
+- [x] `img/fuel-tank-baffles.svg` (expand) — [Tank baffles and jet pump](illustration-gallery.md#tank-baffles-and-jet-pump).
+- [x] `img/fuel-ignition.svg` (new) — [Spark and self-ignition](illustration-gallery.md#spark-and-self-ignition).
+- [x] Widget `fuel-burn` — [Fuel consumption by speed](illustration-gallery.md#fuel-consumption-by-speed).
 
 </details>
 
