@@ -2656,9 +2656,57 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (6bb7ce5)](https://github.co
   <a href="img/review/tank-wind-0a0b8d8-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="736" src="img/review/tank-wind-0a0b8d8-320.webp" alt="The wind reading sits above a full-width track on phones. Open full size."></a>
 </div>
 
+## Cooling circuit
+
+<!-- Compared: cooling.md `img/cooling-circuit.svg` -->
+
+**Cooling circuit · Ready for human review** · [Open the chapter](cooling.md#the-radiator-and-the-coolant) · [See the checks](illustration-review.md#engine-cooling)
+
+Start at the pump and trace the water jacket up to the thermostat. The dashed route skips the radiator when cold. The heater core has its own return.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (4862712)](https://github.com/leaukojo/carlito/commit/48627120a9e4545fc33afbc6b3059297c0082601) · [After (73dfc9b)](https://github.com/leaukojo/carlito/commit/73dfc9b7528e7a3747cc39f3696eab10655b6ae3)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/cool-loop-4862712-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="499" src="img/review/cool-loop-4862712-1440.webp" alt="Small labels surround a wide circuit diagram. Open full size."></a>
+  <a href="img/review/cool-loop-73dfc9b-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="585" src="img/review/cool-loop-73dfc9b-1440.webp" alt="The bypass runs down the middle and joins the return before the pump. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/cool-loop-4862712-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="187" src="img/review/cool-loop-4862712-320.webp" alt="Small labels surround a wide circuit diagram. Open full size."></a>
+  <a href="img/review/cool-loop-73dfc9b-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="319" src="img/review/cool-loop-73dfc9b-320.webp" alt="The bypass runs down the middle and joins the return before the pump. Open full size."></a>
+</div>
+
+## Radiator cutaway
+
+<!-- Compared: cooling.md `img/radiator-cutaway.svg` -->
+
+**Radiator cutaway · Ready for human review** · [Open the chapter](cooling.md#the-radiator-and-the-coolant) · [See the checks](illustration-review.md#engine-cooling)
+
+Find the radiator on the right of the small circuit. Follow the four tubes down, then look between the middle two. The arrows trace heat through the wall and folded fin into the air.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (4862712)](https://github.com/leaukojo/carlito/commit/48627120a9e4545fc33afbc6b3059297c0082601) · [After (73dfc9b)](https://github.com/leaukojo/carlito/commit/73dfc9b7528e7a3747cc39f3696eab10655b6ae3)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/cool-core-4862712-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="448" src="img/review/cool-core-4862712-1440.webp" alt="The tube bank and a small section sit side by side. Open full size."></a>
+  <a href="img/review/cool-core-73dfc9b-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="655" src="img/review/cool-core-73dfc9b-1440.webp" alt="An enlarged fin section below the core separates heat arrows from air flowing out of the page. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/cool-core-4862712-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="168" src="img/review/cool-core-4862712-320.webp" alt="The tube bank and a small section sit side by side. Open full size."></a>
+  <a href="img/review/cool-core-73dfc9b-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="357" src="img/review/cool-core-73dfc9b-320.webp" alt="An enlarged fin section below the core separates heat arrows from air flowing out of the page. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-146 placements still need review. Shared illustrations appear under each chapter that uses them.
+144 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -2762,12 +2810,10 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (6bb7ce5)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>Engine cooling · 4</summary>
+<details class="review-list"><summary>Engine cooling · 2</summary>
 
 [Open Engine cooling](cooling.md)
 
-- `img/cooling-circuit.svg`
-- `img/radiator-cutaway.svg`
 - `img/wax-thermostat.svg`
 - `img/engine-compartment-airflow.svg` (expand)
 
