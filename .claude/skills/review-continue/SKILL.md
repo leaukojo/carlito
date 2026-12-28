@@ -1,6 +1,6 @@
 ---
 name: review-continue
-description: Continue the ongoing project review ("continue reviewing"): pick the next item from .claude/review_journal/summary.md for the session's model (Opus or Sonnet), then review or fix it, or diagnose it and write its brief (a `diagnose` item, Opus).
+description: Continue the ongoing project review ("continue reviewing"): pick the next item from .claude/review_journal/summary.md for the session's scope and available tools, then review or fix it, or diagnose it and write its brief (a `diagnose` item).
 ---
 
 The journal is `.claude/review_journal/`: `summary.md` (unit map, queue, things for the user to
@@ -12,14 +12,17 @@ The project wants no new features: the review trims, fixes and simplifies.
 
 ## One session
 
-1. **Pick one item**, among those tagged for the session's own model (an item tagged
-   `diagnose`: § Diagnose only). The top of the Queue if it holds a ready item (approved proposal, or a
-   deferred fix); otherwise the first unit in the map whose `Reviewed at` is empty; otherwise
-   the unit with the most commits since its `Reviewed at`
-   (`git log --oneline <hash>..HEAD -- <paths> | wc -l`). BETA units (boat, drone, plane,
-   train) only when no land unit qualifies. One item per session; a unit too large to read in
-   one session is split in the map first, and one part is reviewed. Where the Queue sets stages
-   or a pause, its own rules win: a session they stop picks no unit in its place.
+1. **Pick one item.** Respect pauses, stages, approvals and named prerequisites first.
+   A blocked stage cannot be bypassed with a different unit. Leave items needing unavailable
+   hardware, sibling access or visual review in the Queue. Keep diagnose-only work separate.
+   Model tags guide assignment when available. An unavailable model alone never blocks an item.
+   Within the user's scope, prefer a ready queued fix with reproducible evidence. For headless
+   simulator work, rank observable faults in the running simulator above tooling and docs.
+   A focused unit-map investigation with a failing regression qualifies even if unrelated
+   Queue items remain. Break ties by Queue order, then the first unreviewed map unit, then
+   most commits since review (`git log --oneline <hash>..HEAD -- <paths> | wc -l`).
+   BETA units (boat, drone, plane, train) only when no land unit qualifies. Record the reason
+   for the choice. Split oversized units in the map and leave `Reviewed at` blank for a partial review.
 2. **Review it** for: bloat (dead code, unreferenced files, duplicated logic), an implementation
    more complicated than its job, bad design, covers over a fault (§ Covers), false `COMPROMISE`
    labels, useless tests, stale docs, and wrong comments or explanations. A unit's tests and
@@ -61,7 +64,8 @@ The project wants no new features: the review trims, fixes and simplifies.
    A fix meant to change behaviour passes when what it measures stays realistic, not when it
    matches the figures from before (user, 2026-11-16); a simplification still keeps them to the
    bit (step 4).
-7. **Commit to `dev`, never push.** One purpose per commit, message prefixed `review:`. Stage
+7. **Use the branch the user specifies.** Push only when explicitly requested.
+   One purpose per commit, message prefixed `review:`. Stage
    by path, never `git add -A`: files already modified when the session starts are the user's
    and stay out of every commit. The pre-commit hook is never skipped. The journal update is
    the session's last commit.
@@ -78,7 +82,7 @@ The project wants no new features: the review trims, fixes and simplifies.
 
 ## Diagnose only
 
-A diagnose session (Opus) finds a cause and writes its brief; it fixes nothing: the fix is a
+A diagnose session finds a cause and writes its brief; it fixes nothing: the fix is a
 later session's, from the brief, so a fix that failed is never retried in the context that
 failed it. It derives, and never sweeps or reads a unit for its own sake.
 
@@ -92,12 +96,12 @@ failed it. It derives, and never sweeps or reads a unit for its own sake.
   Never worth it: a logging run, a sweep, a unit's read, tests, docs, tools, a measure tool's
   own setting, or anything whose steps a Queue line can spell out. Those are plain fix items.
 - **Prepared first.** Where an item needs figures (a per-tick log, a baseline at HEAD, a run
-  line shown to work), a Sonnet session gathers them into a session file under a Queue line
+  line shown to work), a preparation session gathers them into a session file under a Queue line
   "gather for <item>", and the diagnose line names that file. An item whose figures are missing
   is not ready: it is skipped.
 - **Hand-back.** A session that hits a fix's stop condition undoes the fix, writes the trace and
   what it tried, and puts one `diagnose` line at the top of the stage it came from.
-- **Pick.** A `diagnose` line is picked in Queue order like any other line tagged for Opus. With
+- **Pick.** A `diagnose` line follows the same readiness rules. With
   only unready ones left, stop and say which gather item unblocks the next one: no unit is read
   in its place.
 - **Do.** Read the code, trace the fault to what produces it, and prove it with the one run or
@@ -129,7 +133,7 @@ session unsure how to rate an item it queues takes the higher level.
     wheels or towing is diagnosed first (§ Diagnose only), then fixed from its brief at `high`.
 - **Mode.** Plan mode when the item restructures code, crosses units or will end in a proposal:
   the plan is what the user approves. Auto mode for a unit review and for mechanical fixes.
-- **Model.** The session's own model (`/model`), never a subagent doing the item. Opus or
+- **Model.** Where available, use the session's own model (`/model`), never a subagent doing the item. Opus or
   Sonnet: Fable is never used or recommended. A `diagnose` item is Opus's (§ Diagnose only). A
   fix with a brief is Opus's where it touches the vehicle physics (map units 2 to 7) or needs
   judgement, Sonnet's where it is mechanical or in docs, tools and tests with no physics. Every
