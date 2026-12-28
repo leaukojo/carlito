@@ -2996,9 +2996,153 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (3278a77)](https://github.co
   <a href="img/review/ground-static-grip-b571d22-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="591" src="img/review/ground-static-grip-b571d22-320.webp" alt="Each bar has a tyre name and a value relative to the all-season tyre on dry asphalt. Open full size."></a>
 </div>
 
+## Cornering force
+
+<!-- Compared: steering.md `img/speed-squared.svg` -->
+
+**Cornering force · Ready for human review** · [Open the chapter](steering.md#from-the-steering-wheel-to-the-road-wheels) · [See the checks](illustration-review.md#steering-and-ackermann)
+
+Compare one step with two in the same time. The dots show where the car would go straight ahead. The short arrows measure the gaps to the bend.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (4e32a45)](https://github.com/leaukojo/carlito/commit/4e32a45ce87a323b11262c495c6e1cf4f5a4632e) · [After (4eb85a2)](https://github.com/leaukojo/carlito/commit/4eb85a22eea37e1e51eba67a458cc928106bbda3)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/steering-static-speed-4e32a45-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="344" src="img/review/steering-static-speed-4e32a45-1440.webp" alt="Two side-by-side bends compare gaps labelled 1 and 4. Open full size."></a>
+  <a href="img/review/steering-static-speed-4eb85a2-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="575" src="img/review/steering-static-speed-4eb85a2-1440.webp" alt="Aligned arcs separate the approximate gap ratio from the fourfold force. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/steering-static-speed-4e32a45-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="148" src="img/review/steering-static-speed-4e32a45-320.webp" alt="Two side-by-side bends compare gaps labelled 1 and 4. Open full size."></a>
+  <a href="img/review/steering-static-speed-4eb85a2-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="328" src="img/review/steering-static-speed-4eb85a2-320.webp" alt="Aligned arcs separate the approximate gap ratio from the fourfold force. Open full size."></a>
+</div>
+
+## Bicycle model
+
+<!-- Compared: steering.md `img/bicycle-model.svg` -->
+
+**Bicycle model · Ready for human review** · [Open the chapter](steering.md#one-angle-the-bicycle-model) · [See the checks](illustration-review.md#steering-and-ackermann)
+
+Follow the two side forces to the shared centre. The blue arc is the path of the rear wheel.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (4e32a45)](https://github.com/leaukojo/carlito/commit/4e32a45ce87a323b11262c495c6e1cf4f5a4632e) · [After (4eb85a2)](https://github.com/leaukojo/carlito/commit/4eb85a22eea37e1e51eba67a458cc928106bbda3)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/steering-static-bike-4e32a45-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="561" src="img/review/steering-static-bike-4e32a45-1440.webp" alt="Two wheel normals extend to the turn centre. Open full size."></a>
+  <a href="img/review/steering-static-bike-4eb85a2-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="469" src="img/review/steering-static-bike-4eb85a2-1440.webp" alt="Right angle marks show how each force relates to its wheel. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/steering-static-bike-4e32a45-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="229" src="img/review/steering-static-bike-4e32a45-320.webp" alt="Two wheel normals extend to the turn centre. Open full size."></a>
+  <a href="img/review/steering-static-bike-4eb85a2-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="269" src="img/review/steering-static-bike-4eb85a2-320.webp" alt="Right angle marks show how each force relates to its wheel. Open full size."></a>
+</div>
+
+## Wider turns at speed
+
+<!-- Compared: steering.md `img/speed-wider-circle.svg` -->
+
+**Wider turns at speed · Ready for human review** · [Open the chapter](steering.md#one-angle-the-bicycle-model) · [See the checks](illustration-review.md#steering-and-ackermann)
+
+Start with the same heading. Compare the tight dashed path with the wider blue path and the orange slide.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (4e32a45)](https://github.com/leaukojo/carlito/commit/4e32a45ce87a323b11262c495c6e1cf4f5a4632e) · [After (4eb85a2)](https://github.com/leaukojo/carlito/commit/4eb85a22eea37e1e51eba67a458cc928106bbda3)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/steering-static-paths-4e32a45-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="549" src="img/review/steering-static-paths-4e32a45-1440.webp" alt="Three curves start at a small rectangle. Open full size."></a>
+  <a href="img/review/steering-static-paths-4eb85a2-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="538" src="img/review/steering-static-paths-4eb85a2-1440.webp" alt="A top view of the car sets the starting direction for the three labelled paths. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/steering-static-paths-4e32a45-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="249" src="img/review/steering-static-paths-4e32a45-320.webp" alt="Three curves start at a small rectangle. Open full size."></a>
+  <a href="img/review/steering-static-paths-4eb85a2-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="331" src="img/review/steering-static-paths-4eb85a2-320.webp" alt="A top view of the car sets the starting direction for the three labelled paths. Open full size."></a>
+</div>
+
+## Ackermann linkage
+
+<!-- Compared: steering.md `img/ackermann-linkage.svg` -->
+
+**Ackermann linkage · Ready for human review** · [Open the chapter](steering.md#two-wheels-two-circles-ackermann-steering) · [See the checks](illustration-review.md#steering-and-ackermann)
+
+Find the steering arms behind the pivots. Compare the solid tyres with the dashed outlines as the rod moves left.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (4e32a45)](https://github.com/leaukojo/carlito/commit/4e32a45ce87a323b11262c495c6e1cf4f5a4632e) · [After (4eb85a2)](https://github.com/leaukojo/carlito/commit/4eb85a22eea37e1e51eba67a458cc928106bbda3)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/steering-static-rod-4e32a45-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="447" src="img/review/steering-static-rod-4e32a45-1440.webp" alt="The two front axles sit side by side. Open full size."></a>
+  <a href="img/review/steering-static-rod-4eb85a2-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="785" src="img/review/steering-static-rod-4eb85a2-1440.webp" alt="Aligned pivots show the same rod length with different wheel angles. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/steering-static-rod-4e32a45-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="210" src="img/review/steering-static-rod-4e32a45-320.webp" alt="The two front axles sit side by side. Open full size."></a>
+  <a href="img/review/steering-static-rod-4eb85a2-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="507" src="img/review/steering-static-rod-4eb85a2-320.webp" alt="Aligned pivots show the same rod length with different wheel angles. Open full size."></a>
+</div>
+
+## Compliance steer
+
+<!-- Compared: steering.md `img/compliance-steer.svg` -->
+
+**Compliance steer · Ready for human review** · [Open the chapter](steering.md#the-suspension-steers-a-little-too) · [See the checks](illustration-review.md#steering-and-ackermann)
+
+Compare the red pins with the dashed centres. The softer front bush moves farther, turning the front of the wheel towards the body.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (4e32a45)](https://github.com/leaukojo/carlito/commit/4e32a45ce87a323b11262c495c6e1cf4f5a4632e) · [After (4eb85a2)](https://github.com/leaukojo/carlito/commit/4eb85a22eea37e1e51eba67a458cc928106bbda3)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/steering-static-bush-4e32a45-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="423" src="img/review/steering-static-bush-4e32a45-1440.webp" alt="A small wheel outline shows the change in angle. Open full size."></a>
+  <a href="img/review/steering-static-bush-4eb85a2-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="506" src="img/review/steering-static-bush-4eb85a2-1440.webp" alt="Two enlarged bushes show the unequal displacements beside the wheel. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/steering-static-bush-4e32a45-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="202" src="img/review/steering-static-bush-4e32a45-320.webp" alt="A small wheel outline shows the change in angle. Open full size."></a>
+  <a href="img/review/steering-static-bush-4eb85a2-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="314" src="img/review/steering-static-bush-4eb85a2-320.webp" alt="Two enlarged bushes show the unequal displacements beside the wheel. Open full size."></a>
+</div>
+
+## Steering taper
+
+<!-- Compared: steering.md `img/steer-taper.svg` (expand) -->
+
+**Steering taper · Ready for human review** · [Open the chapter](steering.md#what-carlito-simulates) · [See the checks](illustration-review.md#steering-and-ackermann)
+
+Expand **Simplification list**. Read each dot against the common speed scale to find where the steering limit stops falling.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (4e32a45)](https://github.com/leaukojo/carlito/commit/4e32a45ce87a323b11262c495c6e1cf4f5a4632e) · [After (4eb85a2)](https://github.com/leaukojo/carlito/commit/4eb85a22eea37e1e51eba67a458cc928106bbda3)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/steering-static-lock-4e32a45-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="697" height="528" src="img/review/steering-static-lock-4e32a45-1440.webp" alt="Three lines share a single set of axes. Open full size."></a>
+  <a href="img/review/steering-static-lock-4eb85a2-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="697" height="761" src="img/review/steering-static-lock-4eb85a2-1440.webp" alt="Separate plots use matching scales and mark each change of slope. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/steering-static-lock-4e32a45-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="217" height="233" src="img/review/steering-static-lock-4e32a45-320.webp" alt="Three lines share a single set of axes. Open full size."></a>
+  <a href="img/review/steering-static-lock-4eb85a2-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="217" height="409" src="img/review/steering-static-lock-4eb85a2-320.webp" alt="Separate plots use matching scales and mark each change of slope. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-132 placements still need review. Shared illustrations appear under each chapter that uses them.
+126 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -3136,17 +3280,11 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (3278a77)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>Steering and Ackermann · 7</summary>
+<details class="review-list"><summary>Steering and Ackermann · 1</summary>
 
 [Open Steering and Ackermann](steering.md)
 
-- `img/speed-squared.svg`
-- `img/bicycle-model.svg`
-- `img/speed-wider-circle.svg`
 - Widget `ackermann`
-- `img/ackermann-linkage.svg`
-- `img/compliance-steer.svg`
-- `img/steer-taper.svg` (expand)
 
 </details>
 
