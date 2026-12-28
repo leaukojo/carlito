@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## ESC's K table follows the live mass (`WheelDrive.set_esc_mass`, from `BaseVehicle.set_live_mass`):
+## Truck ESC telemetry and calibration. The K table follows the live mass (`WheelDrive.set_esc_mass`, from `BaseVehicle.set_live_mass`):
 ## the shipped table at the spec mass, the baked laden one nearest a laden mass, never a build.
 
 
@@ -46,3 +46,24 @@ func test_a_body_with_no_laden_tables_keeps_its_shipped_one() -> void:
 	var v := await _spawn("sedan")
 	v.set_live_mass(v.mass * 2.0)
 	assert_that(v.drive.esc_reference_k).is_equal(v.spec.ground_drive.esc_reference_k)
+
+
+## The controller has released the brakes, but the chambers still request enough
+## retardation for the stop lamps. Read the packed status a dashboard receives.
+func test_roll_demand_can_end_before_the_stop_lamp_request() -> void:
+	var v := await _spawn("firetruck")
+	var input := VehicleInput.new()
+	var tick := 1.0 / 60.0
+	var mask := VehicleTelemetry.ST_ESC | VehicleTelemetry.ST_ESC_ROLL | VehicleTelemetry.ST_BRAKE_LIGHT
+	v.drive._roll_app = 0.1
+	v.drive._roll_chamber = 0.08
+	v.drive.esc_step(v, v.spec.ground_drive, input, v.drivetrain, 0.0, tick)
+	v._update_telemetry(input, tick)
+	assert_int(v.telemetry.status & mask).is_equal(mask)
+	v.drive.esc_step(v, v.spec.ground_drive, input, v.drivetrain, 0.0, tick)
+	v._update_telemetry(input, tick)
+	assert_int(v.telemetry.status & mask).is_equal(VehicleTelemetry.ST_BRAKE_LIGHT)
+	for i in 30:
+		v.drive.esc_step(v, v.spec.ground_drive, input, v.drivetrain, 0.0, tick)
+	v._update_telemetry(input, tick)
+	assert_int(v.telemetry.status & mask).is_equal(0)

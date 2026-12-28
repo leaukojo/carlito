@@ -55,13 +55,13 @@ const ST_REVERSE := 1 << 3     ## engaged gear is R
 const ST_NEUTRAL := 1 << 4     ## engaged gear is N
 const ST_HANDBRAKE := 1 << 5   ## parking brake engaged
 const ST_HEADLIGHTS := 1 << 6  ## headlights at LOW or brighter
-const ST_ESC := 1 << 7         ## stability control braking for the yaw or the roll (`WheelDrive.esc_active`)
+const ST_ESC := 1 << 7         ## yaw or roll intervention requested (`WheelDrive.esc_active`)
 ## The stop-lamp request of braking the body commands itself: roll stability past
 ## `StabilityControl.LAMP_DECEL` (`WheelDrive.brake_light_request`; a truck's VDC1 SPN 1815).
 const ST_BRAKE_LIGHT := 1 << 8
 const ST_ESC_OFF := 1 << 9      ## a fitted ESC switched off (`WheelDrive.esc_switched_off`; VDC1 SPN 1814)
 const ST_ESC_YAW := 1 << 10     ## the yaw controller braking (`WheelDrive.esc_yaw_active`; VDC1 YC)
-const ST_ESC_ROLL := 1 << 11    ## roll stability braking (`WheelDrive.esc_roll_active`; VDC1 ROP)
+const ST_ESC_ROLL := 1 << 11    ## roll demand before chamber lag (`WheelDrive.esc_roll_active`; VDC1 ROP)
 
 # --- motion (measured from the sim) ---
 var speed := 0.0        ## signed longitudinal m/s (contract 'speed')

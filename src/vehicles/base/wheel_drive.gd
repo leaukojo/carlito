@@ -108,9 +108,9 @@ var _drive_torque := 0.0
 ## choice, not state: a respawn keeps it.
 var tyre: TyreClass
 var _crr := 0.0  ## the fitted class's hard-road rolling resistance (`rolling_resistance`)
-## Stability control braked a wheel this tick, for the yaw or the roll (`esc_step`).
+## Yaw or roll intervention requested this tick. Roll chambers can keep venting after it ends.
 var esc_active := false
-## Which part braked this tick, the yaw controller's or roll stability's (a truck's VDC1 YC / ROP),
+## Which controller requested braking (a truck's VDC1 YC / ROP),
 ## and whether a fitted ESC is switched off (`esc_off`; VDC1 SPN 1814 not fully operational).
 var esc_yaw_active := false
 var esc_roll_active := false
