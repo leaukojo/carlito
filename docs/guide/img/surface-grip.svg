@@ -1,55 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300">
-<title>Peak grip of four car tyres on five kinds of ground</title>
-<!-- Response = Surface.REF_GRIP x (class dry / all-season dry) x class surface_grip (TyreClass.grip_response).
-     REF_GRIP Asphalt 1, Wet 0.75, Snow 0.34, Ice 0.12, Mud 0.45; summer.tres dry 1.1, Mud 0.9 Snow 0.5 Ice 0.67;
-     winter.tres dry 0.97, Mud 1.05 Snow 1.2 Ice 1.53; studded.tres dry 0.94, Mud 1.05 Snow 1.52 Ice 2.5.
-     Bar height = 190/1.2 per unit of grip. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="ground-grip" viewBox="0 0 560 1044" style="max-width:26rem;margin:auto">
+<title>Relative peak grip in Carlito</title>
+<desc>All five groups use the same scale. Summer leads on dry and wet asphalt, studded winter leads on snow and ice, and the four road tyres give similar grip in mud.</desc>
+<!-- TyreClass.grip_response with all-season stock. Width = 260 × Surface.REF_GRIP
+     × dry ratio × class surface factor. Only the printed values are rounded. -->
 <style>
-.sf-t{font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-ink,#1c1c1f)}
-.sf-s{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-muted,#6b6b75)}
-.sf-axis{stroke:var(--fig-ink,#1c1c1f);stroke-width:1.5;fill:none}
-.sf-grid{stroke:var(--fig-grid,#e3e0d8);stroke-width:1;fill:none}
-.sf-blue{fill:var(--fig-blue,#1d5ca8)}.sf-orange{fill:var(--fig-orange,#c45a12)}
-.sf-green{fill:var(--fig-green,#2e7d32)}.sf-red{fill:var(--fig-red,#b3261e)}
-@media (prefers-color-scheme:dark){
-.sf-t{fill:var(--fig-ink,#e9e7e2)}.sf-s{fill:var(--fig-muted,#a6a6b0)}.sf-axis{stroke:var(--fig-ink,#e9e7e2)}
-.sf-grid{stroke:var(--fig-grid,#30323a)}.sf-blue{fill:var(--fig-blue,#8ab6ff)}.sf-orange{fill:var(--fig-orange,#f0a060)}
-.sf-green{fill:var(--fig-green,#7cc884)}.sf-red{fill:var(--fig-red,#f08a80)}}
+.ground-grip text { font:600 25px system-ui; font-variant-numeric:tabular-nums; fill:var(--fine-ink,#193337); stroke:none }
+.ground-grip .gg-head { fill:#17596b; font:750 28px system-ui }
 </style>
-<line class="sf-grid" x1="58" y1="156.8" x2="406" y2="156.8"/>
-<text class="sf-s" x="52" y="160.8" text-anchor="end">0.5</text>
-<line class="sf-grid" x1="58" y1="77.7" x2="406" y2="77.7"/>
-<text class="sf-s" x="52" y="81.7" text-anchor="end">1</text>
-<text class="sf-s" x="52" y="240" text-anchor="end">0</text>
-<path class="sf-axis" d="M58,40 L58,236 L408,236"/>
-<text class="sf-t" x="14" y="141" text-anchor="middle" transform="rotate(-90 14 141)">peak grip</text>
-<rect class="sf-blue" x="68.0" y="77.7" width="11" height="158.3"><title>All-season on dry asphalt: 1.00</title></rect>
-<rect class="sf-orange" x="81.0" y="61.8" width="11" height="174.2"><title>Summer on dry asphalt: 1.10</title></rect>
-<rect class="sf-green" x="94.0" y="82.4" width="11" height="153.6"><title>Winter on dry asphalt: 0.97</title></rect>
-<rect class="sf-red" x="107.0" y="87.2" width="11" height="148.8"><title>Studded on dry asphalt: 0.94</title></rect>
-<text class="sf-s" x="93.0" y="254" text-anchor="middle">Dry</text>
-<rect class="sf-blue" x="136.0" y="117.3" width="11" height="118.7"><title>All-season on wet: 0.75</title></rect>
-<rect class="sf-orange" x="149.0" y="105.4" width="11" height="130.6"><title>Summer on wet: 0.83</title></rect>
-<rect class="sf-green" x="162.0" y="120.8" width="11" height="115.2"><title>Winter on wet: 0.73</title></rect>
-<rect class="sf-red" x="175.0" y="124.4" width="11" height="111.6"><title>Studded on wet: 0.71</title></rect>
-<text class="sf-s" x="161.0" y="254" text-anchor="middle">Wet</text>
-<rect class="sf-blue" x="204.0" y="182.2" width="11" height="53.8"><title>All-season on snow: 0.34</title></rect>
-<rect class="sf-orange" x="217.0" y="206.4" width="11" height="29.6"><title>Summer on snow: 0.19</title></rect>
-<rect class="sf-green" x="230.0" y="173.3" width="11" height="62.7"><title>Winter on snow: 0.40</title></rect>
-<rect class="sf-red" x="243.0" y="159.1" width="11" height="76.9"><title>Studded on snow: 0.49</title></rect>
-<text class="sf-s" x="229.0" y="254" text-anchor="middle">Snow</text>
-<rect class="sf-blue" x="272.0" y="217.0" width="11" height="19.0"><title>All-season on ice: 0.12</title></rect>
-<rect class="sf-orange" x="285.0" y="222.0" width="11" height="14.0"><title>Summer on ice: 0.09</title></rect>
-<rect class="sf-green" x="298.0" y="207.8" width="11" height="28.2"><title>Winter on ice: 0.18</title></rect>
-<rect class="sf-red" x="311.0" y="191.3" width="11" height="44.6"><title>Studded on ice: 0.28</title></rect>
-<text class="sf-s" x="297.0" y="254" text-anchor="middle">Ice</text>
-<rect class="sf-blue" x="340.0" y="164.8" width="11" height="71.2"><title>All-season on mud: 0.45</title></rect>
-<rect class="sf-orange" x="353.0" y="165.5" width="11" height="70.5"><title>Summer on mud: 0.45</title></rect>
-<rect class="sf-green" x="366.0" y="163.4" width="11" height="72.6"><title>Winter on mud: 0.46</title></rect>
-<rect class="sf-red" x="379.0" y="165.7" width="11" height="70.3"><title>Studded on mud: 0.44</title></rect>
-<text class="sf-s" x="365.0" y="254" text-anchor="middle">Mud</text>
-<rect class="sf-blue" x="62" y="270" width="12" height="12"/><text class="sf-s" x="79" y="281">All-season</text>
-<rect class="sf-orange" x="160" y="270" width="12" height="12"/><text class="sf-s" x="177" y="281">Summer</text>
-<rect class="sf-green" x="240" y="270" width="12" height="12"/><text class="sf-s" x="257" y="281">Winter</text>
-<rect class="sf-red" x="322" y="270" width="12" height="12"/><text class="sf-s" x="339" y="281">Studded</text>
+<rect width="560" height="1044" rx="14" fill="var(--fine-paper,#fcfcf9)"/>
+<defs>
+  <g id="gg-grid" stroke-width="1.6">
+    <path d="M168 0V142" stroke="#193337"/>
+    <path d="M298 0V142M428 0V142" stroke="#91ada9" stroke-dasharray="5 5"/>
+    <path d="M18 151H542" stroke="#c5d5d1"/>
+  </g>
+</defs>
+<g stroke="var(--fine-ink,#193337)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <text x="22" y="37" class="gg-head">Peak grip in Carlito</text>
+  <text x="22" y="73">1 = all-season on dry asphalt</text>
+  <g transform="translate(0 92)">
+    <text x="22" y="29" class="gg-head">Dry asphalt</text>
+    <use href="#gg-grid" y="38"/>
+    <text x="22" y="66">All-season</text>
+    <rect x="168" y="47" width="260" height="21" rx="3" fill="#91ada9"/>
+    <text x="536" y="66" text-anchor="end">1.00</text>
+    <text x="22" y="101">Summer</text>
+    <rect x="168" y="82" width="286" height="21" rx="3" fill="#f5a678"/>
+    <text x="536" y="101" text-anchor="end">1.10</text>
+    <text x="22" y="136">Winter</text>
+    <rect x="168" y="117" width="252.2" height="21" rx="3" fill="#82bad7"/>
+    <text x="536" y="136" text-anchor="end">0.97</text>
+    <text x="22" y="171">Studded</text>
+    <rect x="168" y="152" width="244.4" height="21" rx="3" fill="#24678b"/>
+    <text x="536" y="171" text-anchor="end">0.94</text>
+  </g>
+  <g transform="translate(0 282)">
+    <text x="22" y="29" class="gg-head">Wet asphalt</text>
+    <use href="#gg-grid" y="38"/>
+    <text x="22" y="66">All-season</text>
+    <rect x="168" y="47" width="195" height="21" rx="3" fill="#91ada9"/>
+    <text x="536" y="66" text-anchor="end">0.75</text>
+    <text x="22" y="101">Summer</text>
+    <rect x="168" y="82" width="214.5" height="21" rx="3" fill="#f5a678"/>
+    <text x="536" y="101" text-anchor="end">0.83</text>
+    <text x="22" y="136">Winter</text>
+    <rect x="168" y="117" width="189.15" height="21" rx="3" fill="#82bad7"/>
+    <text x="536" y="136" text-anchor="end">0.73</text>
+    <text x="22" y="171">Studded</text>
+    <rect x="168" y="152" width="183.3" height="21" rx="3" fill="#24678b"/>
+    <text x="536" y="171" text-anchor="end">0.71</text>
+  </g>
+  <g transform="translate(0 472)">
+    <text x="22" y="29" class="gg-head">Snow</text>
+    <use href="#gg-grid" y="38"/>
+    <text x="22" y="66">All-season</text>
+    <rect x="168" y="47" width="88.4" height="21" rx="3" fill="#91ada9"/>
+    <text x="536" y="66" text-anchor="end">0.34</text>
+    <text x="22" y="101">Summer</text>
+    <rect x="168" y="82" width="48.62" height="21" rx="3" fill="#f5a678"/>
+    <text x="536" y="101" text-anchor="end">0.19</text>
+    <text x="22" y="136">Winter</text>
+    <rect x="168" y="117" width="102.8976" height="21" rx="3" fill="#82bad7"/>
+    <text x="536" y="136" text-anchor="end">0.40</text>
+    <text x="22" y="171">Studded</text>
+    <rect x="168" y="152" width="126.30592" height="21" rx="3" fill="#24678b"/>
+    <text x="536" y="171" text-anchor="end">0.49</text>
+  </g>
+  <g transform="translate(0 662)">
+    <text x="22" y="29" class="gg-head">Ice</text>
+    <use href="#gg-grid" y="38"/>
+    <text x="22" y="66">All-season</text>
+    <rect x="168" y="47" width="31.2" height="21" rx="3" fill="#91ada9"/>
+    <text x="536" y="66" text-anchor="end">0.12</text>
+    <text x="22" y="101">Summer</text>
+    <rect x="168" y="82" width="22.9944" height="21" rx="3" fill="#f5a678"/>
+    <text x="536" y="101" text-anchor="end">0.09</text>
+    <text x="22" y="136">Winter</text>
+    <rect x="168" y="117" width="46.30392" height="21" rx="3" fill="#82bad7"/>
+    <text x="536" y="136" text-anchor="end">0.18</text>
+    <text x="22" y="171">Studded</text>
+    <rect x="168" y="152" width="73.32" height="21" rx="3" fill="#24678b"/>
+    <text x="536" y="171" text-anchor="end">0.28</text>
+  </g>
+  <g transform="translate(0 852)">
+    <text x="22" y="29" class="gg-head">Mud</text>
+    <use href="#gg-grid" y="38"/>
+    <text x="22" y="66">All-season</text>
+    <rect x="168" y="47" width="117" height="21" rx="3" fill="#91ada9"/>
+    <text x="536" y="66" text-anchor="end">0.45</text>
+    <text x="22" y="101">Summer</text>
+    <rect x="168" y="82" width="115.83" height="21" rx="3" fill="#f5a678"/>
+    <text x="536" y="101" text-anchor="end">0.45</text>
+    <text x="22" y="136">Winter</text>
+    <rect x="168" y="117" width="119.1645" height="21" rx="3" fill="#82bad7"/>
+    <text x="536" y="136" text-anchor="end">0.46</text>
+    <text x="22" y="171">Studded</text>
+    <rect x="168" y="152" width="115.479" height="21" rx="3" fill="#24678b"/>
+    <text x="536" y="171" text-anchor="end">0.44</text>
+  </g>
+</g>
 </svg>
