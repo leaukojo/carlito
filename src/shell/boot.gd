@@ -764,6 +764,9 @@ func _process(_delta: float) -> void:
 			_warmup = ShaderWarmup.begin(_level)
 			_hold_frames = HOLD_FRAMES
 		_:
+			# Even a failed request stays registered until collected.
+			if status == ResourceLoader.THREAD_LOAD_FAILED:
+				ResourceLoader.load_threaded_get(_loading_path)
 			_load_failed()
 
 

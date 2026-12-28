@@ -1224,6 +1224,27 @@ func test_vehicle_select_back_emits_closed() -> void:
 	assert_bool(closed[0]).is_true()
 
 
+# Stop at the fallback request so the test needs neither a renderer nor a live level.
+class _FallbackBoot extends Boot:
+	var fallback := ""
+
+	func _load_level(scene_path: String, _variant := "", _attachment: Variant = null) -> void:
+		fallback = scene_path
+
+
+func test_failed_threaded_load_releases_the_request_and_falls_back() -> void:
+	const PATH := "user://missing_boot_test_level.tscn"
+	var boot: _FallbackBoot = auto_free(_FallbackBoot.new())
+	assert_int(ResourceLoader.load_threaded_request(PATH)).is_equal(OK)
+	while ResourceLoader.load_threaded_get_status(PATH) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		await get_tree().process_frame
+	assert_int(ResourceLoader.load_threaded_get_status(PATH)).is_equal(ResourceLoader.THREAD_LOAD_FAILED)
+	boot._loading_path = PATH
+	boot._process(0.0)
+	assert_str(boot.fallback).is_equal(LevelRegistry.scene_of(Boot.DEFAULT_LEVEL))
+	assert_int(ResourceLoader.load_threaded_get_status(PATH)).is_equal(ResourceLoader.THREAD_LOAD_INVALID_RESOURCE)
+
+
 # --- boot's overlay stack -----------------------------------------------------
 
 ## A live Boot on flatland. `_ready()`'s own `_boot()` kicks off a threaded load that awaits
