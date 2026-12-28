@@ -83,6 +83,31 @@ func test_a_path_crosses_the_stadium_band() -> void:
 	assert_bool(z.crosses(Vector3(0, 0, 5), Vector3(0, 0, 5))).is_false()
 
 
+func test_a_tick_can_clip_a_waypoint_between_samples() -> void:
+	var z := ZoneShape.ring(Transform3D.IDENTITY, 0.0, 3.0)
+	# A 45 cm step. Both endpoints miss and the tangent lies halfway between samples.
+	for radius in [2.9999, 3.0, 3.001]:
+		var a := Vector3(-0.225, 0, radius)
+		var b := Vector3(0.225, 0, radius)
+		assert_bool(z.crosses(a, b)).is_equal(radius <= 3.0)
+		assert_bool(z.crosses(b, a)).is_equal(radius <= 3.0)
+
+
+func test_stadium_crossings_must_reach_the_band_at_the_right_height() -> void:
+	var z := ZoneShape.ring(Transform3D.IDENTITY, 12.0, 18.0, 2.0, 20.0)
+	assert_bool(z.crosses(Vector3(38, 0, -0.225), Vector3(38, 0, 0.225))).is_true()
+	assert_bool(z.crosses(Vector3(-19, 0, 0), Vector3(19, 0, 0))).is_false()
+	assert_bool(z.crosses(Vector3(0, -2, 15), Vector3(0, 2, 15))).is_true()
+	assert_bool(z.crosses(Vector3(0, -2, 20), Vector3(0, 2, -20))).is_false()
+	assert_bool(z.crosses(Vector3(0, 1, 20), Vector3(0, 1, -20))).is_true()
+
+
+func test_a_thin_ring_is_reached_even_when_the_tick_ends_in_the_hole() -> void:
+	var z := ZoneShape.ring(Transform3D.IDENTITY, 2.99, 3.01)
+	assert_bool(z.crosses(Vector3(3.225, 0, 0), Vector3(2.775, 0, 0))).is_true()
+	assert_bool(z.crosses(Vector3(2.775, 0, 0), Vector3(-2.775, 0, 0))).is_false()
+
+
 func test_stadium_needs_a_non_negative_half_length() -> void:
 	var z := ZoneShape.ring(Transform3D.IDENTITY, 10.0, 20.0, 0.0, -1.0)
 	assert_str(z.problem()).is_not_equal("")

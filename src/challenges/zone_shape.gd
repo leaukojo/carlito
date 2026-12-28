@@ -13,9 +13,6 @@ enum Kind { BOX, RING }
 ## Boundary slack: absorbs float noise from composing transforms, far below anything a wire
 ## signal resolves (the finest, lat/lon, is about 1 cm).
 const EPS := 1e-6
-## Sample spacing when a path is tested against a RING. Rings are metres across, so 10 cm
-## cannot step over one.
-const RING_STEP := 0.1
 
 var kind := Kind.BOX
 ## Orthonormal: the dimensions below are the size, never a node scale.
@@ -56,29 +53,24 @@ func contains(p: Vector3) -> bool:
 	if height > 0.0 and absf(local.y) > height * 0.5 + EPS:
 		return false
 	# half_length 0 collapses this to the centre point, i.e. today's circle.
-	var dx := local.x - clampf(local.x, -half_length, half_length)
-	var r := Vector2(dx, local.z).length()
+	var r := _radius(Vector2(local.x, local.z))
 	return r >= inner_r - EPS and r <= outer_r + EPS
 
 
 ## Whether the straight path a -> b passes through the zone. This is the tick-to-tick test that
 ## stops a gate thinner than one tick of travel (0.46 m at 100 km/h) from being skipped between
-## two samples. Exact for a box (slab clipping in the zone's frame); sampled for a ring.
+## two samples. Clip a box against all three slabs, a ring against just its height.
 func crosses(a: Vector3, b: Vector3) -> bool:
-	if kind == Kind.RING:
-		var steps := clampi(ceili(a.distance_to(b) / RING_STEP), 1, 256)
-		for i in steps + 1:
-			if contains(a.lerp(b, float(i) / steps)):
-				return true
-		return false
 	var inv := xform.affine_inverse()
 	var la := inv * a
 	var d := inv * b - la
-	var half := size * 0.5
 	var t0 := 0.0
 	var t1 := 1.0
 	for axis in 3:
-		var h := half[axis] + EPS
+		if kind == Kind.RING and (axis != 1 or height <= 0.0):
+			continue
+		var extent := size[axis] if kind == Kind.BOX else height
+		var h := extent * 0.5 + EPS
 		if absf(d[axis]) < 1e-12:
 			if absf(la[axis]) > h:
 				return false
@@ -89,7 +81,34 @@ func crosses(a: Vector3, b: Vector3) -> bool:
 		t1 = minf(t1, maxf(ta, tb))
 		if t0 > t1:
 			return false
-	return true
+	if kind == Kind.BOX:
+		return true
+	var start := Vector2(la.x, la.z)
+	var travel := Vector2(d.x, d.z)
+	return _crosses_band(start + travel * t0, start + travel * t1)
+
+
+func _radius(p: Vector2) -> float:
+	return Vector2(p.x - clampf(p.x, -half_length, half_length), p.y).length()
+
+
+## Distance to the stadium centre segment is continuous and convex along the path.
+## Its maximum is at an endpoint. A crossing needs that maximum to reach the inner
+## edge and the closest approach to reach the outer edge.
+func _crosses_band(a: Vector2, b: Vector2) -> bool:
+	var ra := _radius(a)
+	var rb := _radius(b)
+	if maxf(ra, rb) < inner_r - EPS:
+		return false
+	if minf(ra, rb) <= outer_r + EPS:
+		return true
+	if a == b:
+		return false
+	if half_length == 0.0:
+		return Geometry2D.get_closest_point_to_segment(Vector2.ZERO, a, b).length() <= outer_r + EPS
+	var end := Vector2(half_length, 0)
+	var pair := Geometry2D.get_closest_points_between_segments(a, b, -end, end)
+	return pair[0].distance_to(pair[1]) <= outer_r + EPS
 
 
 ## Angle of `p` about the zone's vertical axis, radians. Only differences between two readings
