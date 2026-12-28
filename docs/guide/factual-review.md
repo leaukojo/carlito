@@ -8,7 +8,7 @@
 
 On 27 December, Camille paused the [illustration migration](illustration-review.md) until they can work on it directly and approved starting the text audit now. This supersedes the earlier sequence for this report. Review prose, tables and expandable text only. Leave illustrations, captions, widgets, simulator and all other pages untouched. No visual review is implied by a completed text check.
 
-**Next up** — finish [ABS, traction and stability control](driver-aids.md), lines 1–404 and 454–465. The [simulator and signal sections](#driver-aids) are already checked.
+**Next up** — finish [ABS, traction and stability control](driver-aids.md), lines 1–404. The [simulator, signals and closing links](#driver-aids) are already checked.
 
 ## Eligibility
 
@@ -167,7 +167,7 @@ The remaining prose, tables and expandable explanations were reviewed at [68292e
 
 ## Driver aids
 
-**Partial text review at [b0217db](https://github.com/leaukojo/carlito/blob/b0217dbf7f9b208009aa79c85b59e141b8f34148/docs/guide/driver-aids.md#L405-L452).** The unbannered reader page in [pages.json](pages.json) is unchanged since [human review](https://github.com/leaukojo/carlito/commit/8119cb7). Checked lines 405–452, including the expanded simplifications and every sloppyCAN row, against the code, contract and test assertions. Four proposals await Camille’s decision. Resume with lines 1–404 and 454–465, then reconcile the page. No runtime or visual checks.
+**Partial text review at [b0217db](https://github.com/leaukojo/carlito/blob/b0217dbf7f9b208009aa79c85b59e141b8f34148/docs/guide/driver-aids.md#L405-L452).** The unbannered reader page in [pages.json](pages.json) is unchanged since [human review](https://github.com/leaukojo/carlito/commit/8119cb7). Checked lines 405–452, including the expanded simplifications and every sloppyCAN row, against the code, contract and test assertions. This pass produced D1–D4. See the closing sections below for the remaining coverage. No runtime or visual checks.
 
 **D1 · Potentially misleading · medium severity · high confidence.** [Lines 424–426](https://github.com/leaukojo/carlito/blob/b0217dbf7f9b208009aa79c85b59e141b8f34148/docs/guide/driver-aids.md#L424-L426) say “The simulated ABS knows the true road speed and holds each wheel smoothly at the peak (a slip of 0.12), so it does a little better than a real one. Traction control does the same.” [Line 451](https://github.com/leaukojo/carlito/blob/b0217dbf7f9b208009aa79c85b59e141b8f34148/docs/guide/driver-aids.md#L451) adds “Under ABS or traction control in a straight line it sits near 0.12 (Car, truck, tractor).”
 
@@ -192,6 +192,20 @@ The [spin limits](https://github.com/leaukojo/carlito/blob/b0217dbf7f9b208009aa7
 **Replace the two descriptions in order with** “Trailer ABS is limiting braking on at least one wheel to prevent lock-up (Truck).” and “The trailer’s own roll controller is in its full intervention stage. A test brake pulse alone leaves this flag clear (Truck).”
 
 **Other checks.** The [equipment and calibration fields](https://github.com/leaukojo/carlito/blob/b0217dbf7f9b208009aa79c85b59e141b8f34148/src/vehicles/base/ground_drive_spec.gd#L145-L177), [slip constants](https://github.com/leaukojo/carlito/blob/b0217dbf7f9b208009aa79c85b59e141b8f34148/src/vehicles/base/wheel.gd#L22-L31) and shared longitudinal peak in all 26 explicit vehicle grip curves support the parameter list. The [contract](https://github.com/leaukojo/carlito/blob/b0217dbf7f9b208009aa79c85b59e141b8f34148/contract/carlito_contract.json#L38-L39) and [input router](https://github.com/leaukojo/carlito/blob/b0217dbf7f9b208009aa79c85b59e141b8f34148/src/input/input_router.gd#L920-L921) agree that switching ESC off also disables TC. [Status bits 7–11](https://github.com/leaukojo/carlito/blob/b0217dbf7f9b208009aa79c85b59e141b8f34148/src/vehicles/base/vehicle_telemetry.gd#L305-L315) match the table. Bit 8 is specifically the [roll controller’s brake-light request](https://github.com/leaukojo/carlito/blob/b0217dbf7f9b208009aa79c85b59e141b8f34148/src/vehicles/base/wheel_drive.gd#L489-L493), so yaw braking alone can set bits 7 and 10 while leaving 8 clear.
+
+### Driver aids scenarios and related links
+
+**[Lines 454–465 checked at 6e22e0d](https://github.com/leaukojo/carlito/blob/6e22e0d19fc49ab7fb50f268e05b6d49c085a2f1/docs/guide/driver-aids.md#L454-L465).** The page remains unchanged since approval. All five scenario links match their presets. The [emergency stops](https://github.com/leaukojo/carlito/blob/6e22e0d19fc49ab7fb50f268e05b6d49c085a2f1/docs/guide/widgets/forces.js#L524-L527) use the same initial speed and pedal input. The [launch examples](https://github.com/leaukojo/carlito/blob/6e22e0d19fc49ab7fb50f268e05b6d49c085a2f1/docs/guide/widgets/forces.js#L512-L515) illustrate wheelspin. For a same-surface comparison, the snow example explicitly invites switching traction control back on. The Slip, Brakes and Understeer links lead to the stated topics.
+
+**D5 · Potentially misleading · medium severity · high confidence.** [Line 458](https://github.com/leaukojo/carlito/blob/6e22e0d19fc49ab7fb50f268e05b6d49c085a2f1/docs/guide/driver-aids.md#L458) says “[Full truck turning too fast](forces.md#example-truck-lifts-wheel): what roll stability prevents.” The [preset](https://github.com/leaukojo/carlito/blob/6e22e0d19fc49ab7fb50f268e05b6d49c085a2f1/docs/guide/widgets/forces.js#L554-L555) shows inside wheels lifting. The [forces model](https://github.com/leaukojo/carlito/blob/6e22e0d19fc49ab7fb50f268e05b6d49c085a2f1/docs/guide/forces.md#L37) omits stability control, so the scenario cannot show whether intervention would prevent lift in that turn.
+
+**Replace the bullet with** “[Full truck turning too fast](forces.md#example-truck-lifts-wheel) — the inside wheels lift in this example without roll stability control.”
+
+**D6 · Incorrect · low severity · high confidence.** [Line 465](https://github.com/leaukojo/carlito/blob/6e22e0d19fc49ab7fb50f268e05b6d49c085a2f1/docs/guide/driver-aids.md#L465) says “[Glossary](glossary.md): every term on this page.” The [glossary](https://github.com/leaukojo/carlito/blob/6e22e0d19fc49ab7fb50f268e05b6d49c085a2f1/docs/guide/glossary.md) defines ABS, traction control and stability control but has no entry for brake assist, a term in the [previously checked simplifications](https://github.com/leaukojo/carlito/blob/6e22e0d19fc49ab7fb50f268e05b6d49c085a2f1/docs/guide/driver-aids.md#L436).
+
+**Replace the bullet with** “[Glossary](glossary.md) — definitions of ABS, traction control and stability control.”
+
+**Resume at line 1.** Only lines 1–404 and final page reconciliation remain. D1–D6 await Camille’s decision.
 
 ## Holding still
 
@@ -278,7 +292,7 @@ Both recommendations remain open. No article or illustration has changed.
 | [Air and rolling resistance](resistance.md) | Not started | — |
 | [Wind and conditions](conditions.md) | Not started | — |
 | [Brakes](brakes.md) | Text checked, three open proposals | [Brakes completion](#brakes-completion) · 4f51c9e and [air sections](#truck-air-brakes) · ac7ad3d |
-| [ABS, traction and stability control](driver-aids.md) | Lines 405–452 checked, four open proposals | [Driver aids](#driver-aids) · b0217db |
+| [ABS, traction and stability control](driver-aids.md) | Lines 405–465 checked, six open proposals | [Driver aids](#driver-aids) · b0217db and 6e22e0d |
 | [Holding still](holding.md) | Text checked, six open proposals | [Holding still](#holding-still) · c5df98f |
 | [Towing](towing.md) | Trailer air brakes only | [Truck air brakes](#truck-air-brakes) · ac7ad3d |
 | [Implements and the PTO](implements.md) | Not started | — |
