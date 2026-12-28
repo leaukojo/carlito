@@ -801,6 +801,35 @@ func test_detached_is_the_spec_exactly() -> void:
 	assert_vector(t.center_of_mass).is_equal(t.spec.center_of_mass)
 
 
+func test_respawn_raises_the_spreader_and_stops_its_drives_until_the_next_input() -> void:
+	var t := await _spawn_tractor()
+	t.set_attachment(SPREADER_PATH)
+	var spreader := t._hitch.implement
+	var raised := t._hitch.ball_lift()
+	var input := VehicleInput.new()
+	input.key = InputRouter.KEY_IGNITION
+	input.hitch_request = 0.0
+	input.pto = true
+	input.scv_flow = 1.0
+	t.set("_display_input", input)
+	for i in 100:
+		await get_tree().physics_frame
+	assert_float(t._hitch.ball_lift()).is_less(raised)
+	assert_int(spreader.pto_rpm).is_greater(0)
+	assert_float(spreader.scv_flow).is_equal(1.0)
+
+	t.respawn()
+	assert_float(t._hitch.ball_lift()).is_equal(raised)
+	assert_bool(spreader.pto_on).is_false()
+	assert_int(spreader.pto_rpm).is_equal(0)
+	assert_float(spreader.scv_flow).is_equal(0.0)
+	# The driver still holds both controls.
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	assert_bool(spreader.pto_on).is_true()
+	assert_float(spreader.scv_flow).is_equal(1.0)
+
+
 func test_a_respawn_with_the_plough_on_carries_it_again_one_tick_later() -> void:
 	var t := await _spawn_tractor()
 	_carry(t, PLOUGH_PATH, 1.0)

@@ -325,6 +325,10 @@ func _front_axle_driven() -> bool:
 func reset_session_state() -> void:
 	super.reset_session_state()
 	_hitch_actual = SPAWN_HITCH
+	if _hitch != null:
+		_hitch.set_hitch(_hitch_actual)
+		_hitch.set_pto(false, 0)
+		_hitch.set_scv(0.0)
 	_carried_applied = 0.0
 	_com_applied = spec.center_of_mass
 	if _drawbar != null:
