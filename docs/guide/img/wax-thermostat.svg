@@ -10,12 +10,13 @@
 <defs>
   <!-- Both seats, the piston and the spring abutments stay fixed. -->
   <g id="cw-body">
-    <path fill="#fcece0" d="M164 64H366V215H530V271H366V390H310V435H210V390H164Z"/>
+    <path fill="#fcece0" stroke="none" d="M164 64H366V215H530V271H366V390H310V435H210V390H164Z"/>
     <g fill="var(--fine-edge,#c5d5d1)">
       <path d="M150 64H164V128H211V140H164V378H218V390H210V435H196V390H150Z"/>
       <path d="M380 64H366V128H309V140H366V215H530V201H380Z
                M530 271H366V378H302V390H310V435H324V390H380V285H530Z"/>
-      <path d="M164 305H236V317H164ZM366 305H284V317H366Z"/>
+      <path d="M164 305H230V317H164ZM320 305H290V317H320Z"/>
+      <path d="M320 311H366" stroke-dasharray="4 5" stroke="#78928e" stroke-width="1.5"/>
       <path d="M164 76H273V88H164Z"/>
     </g>
   </g>

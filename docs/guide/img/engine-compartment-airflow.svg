@@ -34,7 +34,7 @@
   <path d="M98 226V311" stroke="#be481d" stroke-width="1.7" stroke-dasharray="6 7" opacity=".55"/>
   <rect x="12" y="311" width="516" height="347" rx="14" fill="#fcfcf9" stroke="#be481d" stroke-width="1.6" stroke-dasharray="6 6"/>
   <text x="31" y="351">Grille</text><text x="158" y="351">Intercooler</text><text x="393" y="351">Fan</text>
-  <path d="M68 362V401M228 362V401M413 362L386 390M151 558V588M304 558V588" stroke-width="1.8"/>
+  <path d="M68 362V401M228 362V401M413 362L376 401M151 558V588M304 558V588" stroke-width="1.8"/>
   <use href="#cb-core" x="129" y="401"/>
   <use href="#cb-core" x="206" y="401"/>
   <use href="#cb-core" x="282" y="401"/>
