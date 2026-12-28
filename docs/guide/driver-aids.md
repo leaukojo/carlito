@@ -222,8 +222,10 @@ The parameters the simulator uses for this, and where each is set, are listed in
   <!-- RayWheel.tcs_take: "TC removes drive, never brakes" -->
 - **Calibrated in advance.** Like a real unit, ESC works from what sensors would see rather than
   from the true slide. How the car should turn comes from that car's own steady handling, worked
-  out in advance. It does nothing below 20 km/h or in reverse, and roll stability steps in at 70 %
-  of the lift point measured for each truck and load.
+  out in advance. ESC uses the full speed across the ground while the vehicle moves nose first.
+  Below 20 km/h, or when the vehicle moves exactly sideways or backwards, yaw braking stops
+  immediately, even in a forward gear. Truck roll stability steps in at 70 % of the lift point
+  measured for each truck and load. Its brakes release gradually.
   <!-- StabilityControl header, MIN_SPEED, ROLL_SHARE 0.7; GroundDriveSpec.esc_reference_k, esc_roll_lift_g -->
 - **No simulated failures.** See [the dashboard lamps](#the-dashboard-lamps) for what the lights show.
 - **No brake assist** that adds pedal for a panicking driver.

@@ -3344,7 +3344,7 @@ func test_esc_unfitted_or_slow_does_nothing() -> void:
 
 func test_esc_reads_the_whole_ground_speed_in_a_spin() -> void:
 	# 72 km/h at ~75 deg of body slip: the nose's own part of it is under MIN_SPEED, the whole
-	# speed is not, and ESC stays on through the spin.
+	# speed is not, and the body is still travelling nose first.
 	var rig: Array = await _esc_rig(true)
 	var drive: WheelDrive = rig[0]
 	var body: RigidBody3D = rig[1]
@@ -3355,6 +3355,55 @@ func test_esc_reads_the_whole_ground_speed_in_a_spin() -> void:
 	drive.esc_step(body, gd, VehicleInput.new(), dt, 5.2, TICK)
 	assert_float(5.2).is_less(StabilityControl.MIN_SPEED)
 	assert_bool(drive.esc_active).is_true()
+
+
+## The controller uses direction of travel. Keep D1 selected while crossing sideways
+## at 72 km/h, then check reverse motion and forward motion with R still selected.
+func test_esc_yaw_follows_the_direction_of_travel_through_a_sideways_slide() -> void:
+	var rig: Array = await _esc_rig(true)
+	var drive: WheelDrive = rig[0]
+	var body: RigidBody3D = rig[1]
+	var gd: GroundDriveSpec = (rig[2] as VehicleSpec).ground_drive
+	var dt := Drivetrain.new(rig[2])
+	var input := VehicleInput.new()
+	body.angular_velocity = Vector3.UP
+	for nose: float in [0.01, 0.0, -0.01, -20.0, 20.0]:
+		input.gear_request = Drivetrain.GEAR_R if absf(nose) == 20.0 else 1
+		dt.gear_byte = input.gear_request
+		body.linear_velocity = Vector3(sqrt(400.0 - nose * nose), 0.0, -nose)
+		drive._esc_velocity = body.linear_velocity  # isolate direction from acceleration
+		drive.esc_step(body, gd, input, dt, nose, TICK)
+		if nose > 0.0:
+			assert_bool(drive.esc_yaw_active).is_true()
+			assert_float(dt.esc_cap).is_less(1.0)
+			assert_float(drive._slip_est).is_less(0.0)
+		else:
+			assert_that(drive._esc_torque).is_equal(Vector4.ZERO)
+			assert_float(dt.esc_cap).is_equal(1.0)
+			assert_float(drive._slip_est).is_equal(0.0)
+
+
+## Unlike the yaw command, the truck's roll demand ramps down and its chambers
+## retain pressure. Keep lateral acceleration high through the change of direction.
+func test_roll_brakes_release_gradually_when_a_slide_crosses_sideways() -> void:
+	var rig: Array = await _esc_rig(true)
+	var drive: WheelDrive = rig[0]
+	var body: RigidBody3D = rig[1]
+	var gd: GroundDriveSpec = (rig[2] as VehicleSpec).ground_drive
+	gd.esc_roll_lift_g = PackedVector2Array([Vector2(body.mass, 0.5)])
+	var dt := Drivetrain.new(rig[2])
+	var input := VehicleInput.new()
+	body.linear_velocity = Vector3(20.0, 0.0, -0.1)
+	for i in 6:
+		body.linear_velocity += Vector3.LEFT * StabilityControl.G * TICK
+		drive.esc_step(body, gd, input, dt, 0.1, TICK)
+	var initial_roll := drive.roll_application()
+	assert_float(initial_roll).is_greater(TICK / StabilityControl.RELEASE_S)
+	body.linear_velocity += Vector3(-StabilityControl.G * TICK, 0.0, 0.2)
+	drive.esc_step(body, gd, input, dt, -0.1, TICK)
+	assert_float(drive.roll_application()).is_equal_approx(initial_roll - TICK / StabilityControl.RELEASE_S, 1e-6)
+	assert_float(dt.esc_cap).is_equal_approx(1.0 - drive.roll_application(), 1e-6)
+	assert_float(drive.service_level(input)).is_greater(0.0)
 
 
 func test_esc_torque_adds_to_the_pedal_capped_at_the_declared_brake() -> void:
