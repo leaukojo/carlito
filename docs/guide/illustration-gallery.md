@@ -276,6 +276,8 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (7c40b9d)](https://github.co
 
 **Air and exhaust paths · Ready for human review** · [See the engine figure](engine.md#other-parts-in-and-around-the-engine) · [See the checks](illustration-review.md#the-engine)
 
+<p class="review-correction">Turbo linkage · The original uses dashed lines for both the shaft and EGR. The revision distinguishes the solid mechanical connection from the exhaust return (44b4e0b to 0be452d). Preserve that distinction in any replacement.</p>
+
 Follow the air from the filter through the compressor and intercooler to both cylinders. The solid shaft links the turbine below to the compressor above. On the right, the dashed line carries some exhaust through the EGR valve back to the intake.
 
 The rest of the exhaust flows left through the turbine, then turns right along the bottom. Look for one oxygen sensor on each side of the catalytic converter. The taller drawing makes room for larger labels.
@@ -490,6 +492,8 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (f4c8908)](https://github.co
 <!-- Compared: engine.md `img/engine-overview.svg` -->
 
 **Engine overview · Ready for human review** · [Open What's an engine](engine.md#whats-an-engine) · [See the checks](illustration-review.md#the-engine)
+
+<p class="review-correction">Shaft direction · The original arrow runs anticlockwise. The revised arrow runs clockwise to match the four-stroke view (16c3ce6 to c47a8b6). Check consistency across the two views before any rollback.</p>
 
 Follow the two straight arrows into the engine. The curved arrow now turns clockwise around the shaft end, matching the crankshaft in the [four-stroke cutaway](engine.md#the-four-stroke-cycle). The three wavy lines above the block show heat leaving.
 

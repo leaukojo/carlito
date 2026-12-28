@@ -377,6 +377,11 @@
   // ---- routing ----------------------------------------------------------------------------
   function scrollToAnchor(at) {
     var target = at ? document.getElementById(at) : null;
+    if (target && target.closest('.review-group[hidden]')) {
+      var filter = content.querySelector('.review-bar select');
+      filter.value = 'All';
+      filter.dispatchEvent(new Event('change'));
+    }
     if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);
   }
@@ -419,6 +424,7 @@
       wrapTables(content);
       current = id;
       markCurrent(id);
+      if (id === 'illustration-gallery') setupGalleryReview(article);
       buildOutline(article, id);
       markSection(route.at);
       document.title = page.title + ' | Carlito Mechanics Guide';

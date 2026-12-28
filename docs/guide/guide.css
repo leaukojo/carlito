@@ -1387,3 +1387,58 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 @container (max-width: 14rem) {
   .widget .burn-current { min-height: 5lh; }
 }
+
+/* Human decisions stay separate from the migration checklist. */
+.review-bar, .review-form, .review-report {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: .6rem;
+  padding: .75rem;
+  margin: 1rem 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.review-bar {
+  position: sticky;
+  top: var(--top-h);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: .3rem .5rem;
+  gap: .25rem;
+}
+.review-bar a, .review-choices label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+.review-bar select, .review-report button, .review-choices label, .page-illustration-gallery textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+  padding: .4rem;
+  min-height: 44px;
+  max-width: 100%;
+}
+.review-bar select, .review-report button { cursor: pointer; }
+.review-form legend { font-weight: 650; font-size: .9rem; max-width: 100%; }
+.review-choices { display: flex; flex-wrap: wrap; gap: .3rem; }
+.review-choices label { flex: 1 0 auto; gap: .25rem; }
+.review-choices label:has(:checked), .review-report button { background: var(--accent); color: var(--bg); }
+.review-choices input { margin: 0; }
+.page-illustration-gallery textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  margin: .25rem 0 .65rem;
+  font-size: max(1rem, 16px);
+}
+.review-form > label { display: block; margin-top: .65rem; }
+.review-correction { border-left: .25rem solid var(--note-rule); padding: .65rem; background: var(--note-bg); }
+.page-illustration-gallery :is(h2, h3, textarea, input, .review-empty) { scroll-margin-top: calc(var(--top-h) + 7rem); }
