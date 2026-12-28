@@ -115,7 +115,7 @@
         </g>
       </g>
       <g text-anchor="middle" font-size="15" stroke="none" fill="var(--fig-ink)">
-        <text x="54" y="169" transform="rotate(-90 54 169)" fill="white" stroke="#304c68"
+        <text x="54" y="169" transform="rotate(-90 54 169)" fill="white" stroke="#193337"
           stroke-width="3" paint-order="stroke">Engine shaft</text>
         <text x="194" y="${169 - 4 * (gap + 4) + 5}" fill="#173956" font-weight="650">Upper cone</text>
         <text x="194" y="${169 + 4 * (gap + 4) + 5}" fill="#173956" font-weight="650">Lower cone</text>
@@ -136,20 +136,20 @@
     const pulleys = radii.map((r, i) => `
       <g transform="translate(${i * distance} 0)">
         <circle r="${rim}" fill="url(#${id}-face)"/>
-        <circle r="${r}" fill="#416e99" fill-opacity=".22" stroke="#355b7f" stroke-dasharray="3 3"/>
+        <circle r="${r}" fill="#537b74" fill-opacity=".22" stroke="#355b7f" stroke-dasharray="3 3"/>
         <g data-rotor>
           <path d="M0 0V${-r}" stroke="#254464" stroke-width="3"/>
           <circle r="${hub}" fill="#254464"/>
           <path d="M0 0V-10" stroke="white" stroke-linecap="round" stroke-width="4"/>
         </g>
-        <path d="M${-r} 77v47 M${r} 77v47" stroke="var(--fig-muted)" stroke-dasharray="3 4"/>
+        <path d="M${-r} 77v11 M${-r} 111v13 M${r} 77v11 M${r} 111v13" stroke="var(--fig-muted)" stroke-dasharray="3 4"/>
         ${section(r, id)}
       </g>`);
     return `<g transform="translate(87 101)">
       ${pulleys.join('')}
       <g transform="rotate(-45)">${loop.rear}${loop.front}</g>
-      <g fill="var(--fig-muted)" stroke="none" font-size="14" text-anchor="middle">
-        <text x="108" y="-62">Top view</text>
+      <g fill="var(--fig-muted)" stroke="none" font-size="17" text-anchor="middle">
+        <text x="108" y="-59">Top view</text>
         <text x="108" y="106">Cross-section</text>
       </g>
     </g>`;
@@ -192,40 +192,38 @@
   function make(root) {
     const id = 'belt-cvt-' + ++count;
     root.innerHTML = `
-      <div class="coupling-controls">
+      <div class="drive-tabs" role="group" aria-label="Pulley view">
         <button type="button" data-flat>Top &amp; section</button>
         <button type="button" data-iso>Isometric</button>
         <button type="button" data-zoom>Close-up</button>
       </div>
-      <svg viewBox="0 0 390 314" aria-hidden="true" focusable="false">
+      <div class="belt-speeds"><span>Engine · ${rpm} rpm</span><span data-speed></span></div>
+      <svg viewBox="0 26 390 288" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id="${id}-steel">
             <stop stop-color="#45627e"/><stop offset=".25" stop-color="#aec7da"/>
-            <stop offset=".55" stop-color="#7395b5"/><stop offset="1" stop-color="#304c68"/>
+            <stop offset=".55" stop-color="#7395b5"/><stop offset="1" stop-color="#193337"/>
           </linearGradient>
           <linearGradient id="${id}-face" x2="1" y2=".65">
-            <stop stop-color="#7b9ab7"/><stop offset=".42" stop-color="#e0eef7"/>
-            <stop offset=".8" stop-color="#8fadc8"/><stop offset="1" stop-color="#c8ddeb"/>
+            <stop stop-color="#c5d5d1"/><stop offset=".42" stop-color="#fcfcf9"/>
+            <stop offset=".8" stop-color="#d9e6e1"/><stop offset="1" stop-color="#f4f7f4"/>
           </linearGradient>
           <linearGradient id="${id}-rubber">
             <stop stop-color="#733610"/><stop offset=".23" stop-color="#d46b19"/>
             <stop offset=".8" stop-color="#ad4810"/><stop offset="1" stop-color="#642e11"/>
           </linearGradient>
           <pattern id="${id}-section" width="6" height="6" patternUnits="userSpaceOnUse">
-            <rect width="6" height="6" fill="#a9c6dc"/>
-            <path d="M0 6L6 0" stroke="#6586a2"/>
+            <rect width="6" height="6" fill="#e4edea"/>
+            <path d="M0 6L6 0" stroke="#95afa8"/>
           </pattern>
         </defs>
-        <g data-model stroke="#304c68" stroke-width="1.25" stroke-linejoin="round"></g>
-        <g text-anchor="middle" font-size="15" font-weight="650" fill="var(--fig-ink)">
-          <text x="87" y="22">Engine · ${rpm} rpm</text>
-          <text data-speed x="303" y="22"></text>
-        </g>
+        <g data-model stroke="#193337" stroke-width="1.25" stroke-linejoin="round"></g>
       </svg>
       <div class="coupling-controls">
         <button type="button" data-value="0">Low</button>
         <button type="button" data-value="50">1:1</button>
         <button type="button" data-value="100">High</button>
+        <button type="button" data-motion></button>
         <button type="button" data-cover>Hide upper cones</button>
       </div>
       <div class="w-controls">
@@ -233,19 +231,25 @@
         <input id="${id}" type="range" min="0" max="100" value="0">
         <output for="${id}"></output>
       </div>
-      <div class="w-readout" aria-live="polite"></div>`;
+      <div class="w-readout" aria-live="polite"><span></span></div>`;
 
     const slider = root.querySelector('input');
     const cover = root.querySelector('[data-cover]');
     const model = root.querySelector('[data-model]');
     const presets = root.querySelectorAll('[data-value]');
+    GuideKit.viewKeys(root.querySelector('.drive-tabs'));
     const views = ['flat', 'iso', 'zoom'];
+    const messages = [
+      'The green edges show where the cones grip the belt. Friction carries it around with the pulley. The closer the cones get, the farther the belt rides from the shaft.',
+      'The belt runs at the same radius on both pulleys. The shafts turn together.',
+      'The engine pulls a short length of belt per turn. The larger circle on the output needs more belt for one turn, so it turns slower.',
+      'The engine pulls more belt per turn. The smaller circle on the output needs less belt for one turn, so it turns faster.',
+    ];
     let view = 'flat';
     const angles = [0, 0];
     let radii, rotors, treads;
     let travel = 0;
     let covered = true;
-    let frame, last;
 
     function paint() {
       rotors.forEach((part, i) => part.setAttribute('transform', `rotate(${angles[i]})`));
@@ -280,25 +284,18 @@
       root.querySelector('[data-speed]').textContent = 'Output · ' + speed + ' rpm';
       root.querySelector('output').value = ratio + ':1';
       slider.setAttribute('aria-valuetext', `${ratio} to 1, output ${speed} rpm`);
-      const state = view === 'zoom'
-        ? 'The green edges show where the cones grip the belt. Friction carries it around with the pulley. The closer the cones get, the farther the belt rides from the shaft.'
-        : a === b ? 'The belt runs at the same radius on both pulleys. The shafts turn together.'
-        : a < b ? 'The engine pulls a short length of belt per turn. The larger circle on the output needs more belt for one turn, so it turns slower.'
-        : 'The engine pulls more belt per turn. The smaller circle on the output needs less belt for one turn, so it turns faster.';
-      const readout = root.querySelector('.w-readout');
+      const state = messages[view === 'zoom' ? 0 : a === b ? 1 : a < b ? 2 : 3];
+      const readout = root.querySelector('.w-readout span');
+      readout.parentNode.dataset.reserve = messages[view === 'zoom' ? 0 : 2];
       if (readout.textContent !== state) readout.textContent = state;
     }
 
-    function tick(now) {
-      if (!root.isConnected) return;
-      const dt = Math.min((now - last) / 1000, 0.1);
-      last = now;
+    GuideKit.motion(root, dt => {
       const step = dt * rpm * 2 * Math.PI * radii[0] / 60;
       travel = (travel + step) % length;
       radii.forEach((r, i) => angles[i] = (angles[i] + step / r * 180 / Math.PI) % 360);
       paint();
-      frame = requestAnimationFrame(tick);
-    }
+    });
 
     presets.forEach(button => button.addEventListener('click', () => {
       slider.value = button.dataset.value;
@@ -311,15 +308,6 @@
     slider.addEventListener('input', draw);
     cover.addEventListener('click', () => { covered = !covered; draw(); });
     draw();
-    const observer = new IntersectionObserver(entries => {
-      cancelAnimationFrame(frame);
-      if (!root.isConnected) observer.disconnect();
-      else if (entries[entries.length - 1].isIntersecting) {
-        last = performance.now();
-        frame = requestAnimationFrame(tick);
-      }
-    });
-    observer.observe(root);
   }
 
   window.GuideWidgets = window.GuideWidgets || {};

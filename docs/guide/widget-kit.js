@@ -202,5 +202,50 @@
     };
   }
 
-  window.GuideKit = { fineLine: fineLine, vehiclePicker: vehiclePicker, helpButton: helpButton, limitsButton: limitsButton, icon: svgIcon, card: card };
+  // Advance a visible demonstration by elapsed seconds, excluding time offscreen.
+  function motion(root, advance) {
+    const button = root.querySelector('[data-motion]');
+    let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let visible = false, frame, last;
+    function tick(now) {
+      if (!root.isConnected) return;
+      advance(Math.max(0, Math.min(.1, (now - last) / 1000)));
+      last = now;
+      frame = requestAnimationFrame(tick);
+    }
+    function sync() {
+      cancelAnimationFrame(frame);
+      button.textContent = playing ? 'Pause' : 'Play';
+      if (playing && visible) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    }
+    button.addEventListener('click', () => {
+      playing = !playing;
+      sync();
+    });
+    const observer = new IntersectionObserver(entries => {
+      if (!root.isConnected) observer.disconnect();
+      visible = entries[entries.length - 1].isIntersecting;
+      sync();
+    });
+    observer.observe(root);
+    sync();
+  }
+
+  function viewKeys(group) {
+    group.addEventListener('keydown', event => {
+      const buttons = [...group.querySelectorAll('button')];
+      const index = buttons.indexOf(event.target);
+      const step = {ArrowRight: 1, ArrowLeft: -1}[event.key];
+      if (index < 0 || !step) return;
+      event.preventDefault();
+      const next = buttons[(index + step + buttons.length) % buttons.length];
+      next.focus();
+      next.click();
+    });
+  }
+
+  window.GuideKit = { motion, viewKeys, fineLine: fineLine, vehiclePicker: vehiclePicker, helpButton: helpButton, limitsButton: limitsButton, icon: svgIcon, card: card };
 })();

@@ -714,10 +714,9 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 }
 .split-engine, .split-output { width: fit-content; margin: auto; padding-inline: 1rem; }
 .split-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-.split-inputs > * { display: grid; gap: .25rem; align-items: center; border-color: var(--ring); }
-.split-inputs label:last-child { border-color: var(--sun); }
-.split-inputs select { justify-self: center; }
-.widget .split-inputs input { width: 85%; margin: auto; accent-color: var(--sun); }
+.split-inputs > * { min-width: 0; display: grid; gap: .25rem; align-items: center; border-color: var(--ring); }
+.split-inputs > :last-child { border-color: var(--sun); }
+.widget .split-speed input { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--sun); }
 .split-set { position: relative; }
 .split-set canvas { position: absolute; width: 50%; top: 6%; left: 25%; }
 .split-set svg { position: relative; }
@@ -1202,4 +1201,74 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
   .auto-tabs { font-size: .9em; }
   .auto-tabs button { flex: 1 1 auto; }
   .output-choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+/* Keep the drawings on paper and the controls in the reader theme. */
+.page .figure-row figure .transmission-photo img { max-height: none; }
+.page figure a.transmission-photo { max-width: 34rem; }
+.page figure a.transmission-photo:has(img[src$="pulley.jpg"]) { max-width: 303px; }
+.page figure a.transmission-photo:has(img[src$="toyota-cutaway.jpg"]) { max-width: 15rem; }
+.widget:is([data-widget="powershift-ranges"], [data-widget="belt-cvt"], [data-widget="hydrostatic"], [data-layout="split"]) {
+  padding: .5rem; line-height: 1.4; container-type: inline-size;
+}
+:is([data-widget="powershift-ranges"], [data-widget="belt-cvt"]) > svg, .hst-views svg {
+  --bg: var(--fine-paper); --surface: var(--fine-paper);
+  --fig-ink: var(--fine-ink); --fig-muted: #435f60; --fig-grid: var(--fine-edge);
+  --fig-blue: #195e84; --fig-orange: #ac4818; --fig-green: #006c55;
+  background: var(--fine-paper); border-radius: .4rem; max-width: 32rem; margin-inline: auto;
+}
+.belt-speeds { display: flex; justify-content: space-around; margin: .6rem auto .25rem; max-width: 32rem; font-weight: 650; }
+.belt-speeds span { flex: 1; text-align: center; font-variant-numeric: tabular-nums; }
+[data-widget="belt-cvt"] .coupling-controls { margin-top: .4rem; }
+[data-widget="belt-cvt"] input { height: 44px; margin: 0; }
+.split-speed { display: block; color: var(--ink); font-weight: 650; }
+@container (max-width: 38rem) {
+  .hst-views[data-view="loop"] > :last-child,
+  .hst-views:is([data-view="side"], [data-view="end"]) > :first-child,
+  .hst-views[data-view="side"] svg + svg,
+  .hst-views[data-view="end"] > :last-child svg:first-child { display: none; }
+  .hst-views[data-view="end"] svg + svg { margin-top: 0; }
+  .hst-row { grid-template-columns: 2.4rem 1fr 5.4em; gap: .4rem; margin-bottom: .4rem; }
+  .hst-row span { display: block; margin: 0; white-space: normal; }
+  .hst-controls { margin-bottom: .5rem; padding-bottom: .4rem; }
+  .hst-controls label { margin-top: .3rem; gap: 0; }
+  .hst-controls input { height: 40px; }
+  .widget .hst-ratio p { margin: 0; padding: .35rem; }
+}
+@container (max-width: 24rem) {
+  .ps-gears { grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: .2rem; }
+  .ps-gears button { padding: 0; }
+  .ps-gears span, .hst-controls button { font-size: min(1em, 5.6cqi); }
+  .hst-controls button { padding-inline: 0; }
+  .widget[data-widget="belt-cvt"] .w-controls { grid-template-columns: 1fr auto; row-gap: 0; }
+  [data-widget="belt-cvt"] input { grid-column: 1/-1; grid-row: 2; }
+}
+.motion-bar, .drive-tabs { display: flex; align-items: center; gap: .25rem; }
+.motion-bar { justify-content: center; margin-block: .35rem; }
+.drive-tabs { flex: 1; }
+.drive-tabs button, .widget button[data-motion] {
+  color: var(--ink); background: transparent; font: inherit; cursor: pointer;
+  min-height: 44px; padding: 0 .15rem; border: 0; border-bottom: 3px solid transparent;
+}
+.drive-tabs button { flex: 1; }
+.drive-tabs button[aria-pressed=true] { color: var(--accent); border-color: currentColor; font-weight: 700; }
+.widget button[data-motion] { border: 1px solid var(--rule); border-radius: .4rem; min-width: 4em; }
+.motion-bar .hst-view { display: none; }
+.split-ranges button, [data-widget="belt-cvt"] .coupling-controls button {
+  flex: 1; padding: .2rem; min-height: 44px;
+}
+.split-ranges button[aria-pressed=true] { text-decoration: underline; }
+.split-speed, .split-stage button[data-motion] { margin-top: .5rem; }
+@container (max-width: 38rem) {
+  .motion-bar .hst-view { display: flex; }
+  .motion-bar { font-size: min(1em, 5.25cqi); }
+  .hst-views:not([data-view="all"]) svg { max-width: 18rem; }
+}
+.widget [data-reserve] { display: grid; }
+.widget [data-reserve]::after, .widget [data-reserve] > span { grid-area: 1 / 1; }
+.widget [data-reserve]::after { content: attr(data-reserve); visibility: hidden; }
+@container (max-width: 21rem) {
+  .hst-row .volume { min-height: 2lh; }
+  .belt-speeds span { min-height: 2lh; }
+  .ps-product { min-height: calc(2lh + 1rem); }
 }

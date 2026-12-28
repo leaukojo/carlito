@@ -194,10 +194,18 @@
         <div class="hst-values"><strong></strong><span></span></div>
       </div>`;
     }
-    root.innerHTML = row('Pump', blue) + row('Motor', green) + '<p></p>';
+    root.innerHTML = row('Pump', blue) + row('Motor', green) + '<p><span></span></p>';
     const rows = [...root.querySelectorAll('.hst-row')];
     const pointers = root.querySelectorAll('.pointer');
-    const summary = root.querySelector('p');
+    function describe(ratio) {
+      const fraction = Math.abs(ratio);
+      const turns = fraction ? Number((1 / fraction).toFixed(2)) : 0;
+      return !fraction ? 'No oil flows. The pump spins and the motor stays still.'
+        : `${turns}:1 · ${turns === 1 ? 'One pump turn' : turns + ' pump turns'} for one motor turn${ratio < 0 ? ' in reverse' : ''}. ` +
+          (fraction === 1 ? 'Both shafts have the same torque.' : `The motor delivers ${turns} times the pump torque.`);
+    }
+    const summary = root.querySelector('p span');
+    summary.parentNode.dataset.reserve = describe(-.09);
     function readout(row, fraction, speed, torque) {
       row.querySelector('.volume').textContent = (volume * fraction).toFixed(1).replace(/\.0$/, '') + ' mL per turn';
       row.querySelector('.hst-track div').style.width = 100 * fraction + '%';
@@ -209,10 +217,7 @@
         const fraction = Math.abs(ratio);
         readout(rows[0], fraction, rpm, fraction ? load * fraction : null);
         readout(rows[1], 1, Math.round(rpm * fraction), fraction ? load : null);
-        const turns = fraction ? Number((1 / fraction).toFixed(2)) : 0;
-        summary.textContent = !fraction ? 'No oil flows. The pump spins and the motor stays still.'
-          : `${turns}:1 · ${turns === 1 ? 'One pump turn' : turns + ' pump turns'} for one motor turn${ratio < 0 ? ' in reverse' : ''}. ` +
-            (fraction === 1 ? 'Both shafts have the same torque.' : `The motor delivers ${turns} times the pump torque.`);
+        summary.textContent = describe(ratio);
       },
       turn(input, output) {
         pointers[0].setAttribute('transform', `rotate(${input * 360 / tau})`);
@@ -233,10 +238,26 @@
         <label>HST drive pedal <input name="drive" type="range" min="0" max="100" value="25"><output></output></label>
       </div>
       <div class="hst-ratio"></div>
-      <div class="hst-views"><div></div><div></div></div>`;
+      <div class="motion-bar">
+        <div class="hst-view drive-tabs" role="group" aria-label="Hydraulic view">
+          <button type="button" value="loop" aria-pressed="true">Circuit</button>
+          <button type="button" value="side" aria-pressed="false">Side</button>
+          <button type="button" value="end" aria-pressed="false">Shaft end</button>
+          <button type="button" value="all" aria-pressed="false">All</button>
+        </div>
+        <button type="button" data-motion></button>
+      </div>
+      <div class="hst-views" data-view="loop"><div></div><div></div></div>`;
     const comparison = hydraulicRatio(root.querySelector('.hst-ratio'));
     const overview = root.querySelector('.hst-views').firstElementChild;
     const paintDetail = closeUps(overview.nextElementSibling);
+    const views = root.querySelector('.hst-view');
+    GuideKit.viewKeys(views);
+    views.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
+      overview.parentElement.dataset.view = button.value;
+      views.querySelector('[aria-pressed=true]').setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-pressed', 'true');
+    }));
     const pipes = ['M242 72H298Q312 72 312 86V232Q312 246 298 246H86Q72 246 72 260V318Q72 332 86 332H98',
          'M98 398H52Q38 398 38 384V226Q38 212 52 212H264Q278 212 278 198V152Q278 138 264 138H242'];
     overview.innerHTML = `<svg viewBox="0 0 340 464" role="img"
@@ -291,7 +312,7 @@
     const throttle = root.querySelector('[name="throttle"]');
     const pedal = root.querySelector('[name="drive"]');
     const engineSpeed = overview.querySelector('.engine-speed text');
-    let direction = 1, travel = pedal.value, ratio, frame, last, engine = 0, rotation = 0;
+    let direction = 1, travel = pedal.value, ratio, engine = 0, rotation = 0;
 
     function paint() {
       turn(units[0], engine, .45 * ratio);
@@ -333,28 +354,12 @@
     throttle.addEventListener('input', () => select(direction));
     select(direction);
 
-    function tick(now) {
-      if (!root.isConnected) return;
-      const dt = Math.max(0, Math.min(.1, (now - last) / 1000));
-      last = now;
-      // Show both shafts at 1/100 of their actual speed.
+    GuideKit.motion(root, dt => {
       const step = dt * tau * throttle.valueAsNumber / 6000;
       engine = (engine + step) % tau;
       rotation += step * ratio;
       paint();
-      frame = requestAnimationFrame(tick);
-    }
-
-    const visibility = new IntersectionObserver(entries => {
-      cancelAnimationFrame(frame);
-      if (!root.isConnected) {
-        visibility.disconnect();
-      } else if (entries[entries.length - 1].isIntersecting) {
-        last = performance.now();
-        frame = requestAnimationFrame(tick);
-      }
     });
-    visibility.observe(root);
   }
 
   window.GuideWidgets = window.GuideWidgets || {};

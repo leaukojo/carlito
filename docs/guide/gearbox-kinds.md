@@ -764,11 +764,29 @@ where those forces balance.
 
 <div class="figure-row">
 <figure>
+<a class="image-link shift-photo transmission-photo" href="img/cvt-pulley.jpg" target="_blank" rel="noopener">
 <img src="img/cvt-pulley.jpg" width="303" height="417" alt="A notched belt between two smooth metal pulley faces. The shaft runs left to right through the gap below the belt.">
+<svg viewBox="0 0 360 495.45" aria-hidden="true">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M154 22V94M142 82L154 96L166 82M156 471V401M144 413L156 399L168 413" stroke="var(--fine-ink)" stroke-width="6"/>
+    <path d="M154 22V94M142 82L154 96L166 82M156 471V401M144 413L156 399L168 413" stroke="var(--fine-paper)" stroke-width="2.5"/>
+  </g>
+</svg>
+Belt between the cones
+</a>
 <figcaption>Here the shaft runs sideways. The two discs on either side of the belt are the upper and lower cones in the drawing. <a href="https://commons.wikimedia.org/wiki/File:CVT-Fliehkraft.JPG">Thomas Ihle</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
 </figure>
 <figure>
+<a class="image-link shift-photo transmission-photo" href="img/cvt-van-doorne.jpg" target="_blank" rel="noopener">
 <img src="img/cvt-van-doorne.jpg" width="2048" height="1365" alt="Two wide black belts running between pairs of silver pulley halves at the rear of a racing car.">
+<svg viewBox="0 0 360 239.94" aria-hidden="true">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M346 120L300 139L269 165M273 152L269 165L282 163" stroke="var(--fine-ink)" stroke-width="6"/>
+    <path d="M346 120L300 139L269 165M273 152L269 165L282 163" stroke="var(--fine-paper)" stroke-width="2.5"/>
+  </g>
+</svg>
+Belt deep in the groove
+</a>
 <figcaption>Look at the lower right pulley. The belt sits deep in the groove, leaving much of the sloping face exposed. <a href="https://commons.wikimedia.org/wiki/File:Van_Doorne_transmission.jpg">Mark van Seeters</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption>
 </figure>
 </div>
@@ -780,12 +798,30 @@ along as the belt travels between the pulleys.
 
 <div class="figure-row">
 <figure>
+<a class="image-link shift-photo transmission-photo" href="img/cvt-scooter.jpg" target="_blank" rel="noopener">
 <img src="img/cvt-scooter.jpg" width="649" height="487" alt="The open transmission of a scooter with a dark rubber belt around the engine pulley at left and driven pulley by the rear wheel at right.">
+<svg viewBox="0 0 360 270.14" aria-hidden="true">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M146 46V98M138 90L146 98L154 90M146 229V187M138 195L146 187L154 195" stroke="var(--fine-ink)" stroke-width="6"/>
+    <path d="M146 46V98M138 90L146 98L154 90M146 229V187M138 195L146 187L154 195" stroke="var(--fine-paper)" stroke-width="2.5"/>
+  </g>
+</svg>
+Two runs of one belt
+</a>
 <figcaption>A scooter CVT with the cover off. Photo by Hpridal, public domain. <a href="https://commons.wikimedia.org/wiki/File:Skutr_variator.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
 
 <figure>
+<a class="image-link shift-photo transmission-photo" href="img/cvt-toyota-cutaway.jpg" target="_blank" rel="noopener">
 <img src="img/cvt-toyota-cutaway.jpg" width="875" height="1805" alt="A cutaway Toyota CVT showing a metal belt between two shiny pulley halves near the top of the unit.">
+<svg viewBox="0 0 360 742.63" aria-hidden="true">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M38 300H123M111 288L123 300L111 312M279 300H185M197 288L185 300L197 312" stroke="var(--fine-ink)" stroke-width="6"/>
+    <path d="M38 300H123M111 288L123 300L111 312M279 300H185M197 288L185 300L197 312" stroke="var(--fine-paper)" stroke-width="2.5"/>
+  </g>
+</svg>
+Steel belt
+</a>
 <figcaption>A Toyota Super CVT-i cutaway. The label points to the metal belt. Photo by Hatsukari715, cropped by Lord van Tasm, public domain. <a href="https://commons.wikimedia.org/wiki/File:Toyota_Super_CVT-i_01_(cropped).JPG">Wikimedia Commons</a>.</figcaption>
 </figure>
 </div>
@@ -1098,7 +1134,16 @@ The parameters the simulator uses for this, and where each is set, are listed in
 ## Gallery
 
 <figure>
+<a class="image-link shift-photo transmission-photo" href="img/gearbox-cutaway-manual.jpg" target="_blank" rel="noopener">
 <img src="img/gearbox-cutaway-manual.jpg" alt="A manual car gearbox cut open, showing pairs of gears of different sizes stacked along parallel shafts">
+<svg viewBox="0 0 360 239.4" aria-hidden="true">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 7">
+    <path d="M114 79L303 99M121 153L296 172" stroke="var(--fine-ink)" stroke-width="6"/>
+    <path d="M114 79L303 99M121 153L296 172" stroke="var(--fine-paper)" stroke-width="2.5"/>
+  </g>
+</svg>
+Parallel shafts
+</a>
 <figcaption>A cutaway Porsche manual gearbox. Photo by BerndB, brightened on <a href="https://commons.wikimedia.org/wiki/File:Porsche-gearbox-cutaway.jpg">Wikimedia Commons</a> by Geek3, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption>
 </figure>
 

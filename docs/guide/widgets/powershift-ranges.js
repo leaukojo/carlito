@@ -27,7 +27,7 @@
           ${clutch(-45, 0, on)}
           <rect x="-25" y="-16" width="84" height="32" rx="6"
                 fill="${on ? 'var(--fig-blue)' : 'var(--bg)'}" stroke="${on ? 'var(--fig-blue)' : 'var(--fig-grid)'}"/>
-          <g fill="${on ? 'var(--bg)' : 'var(--fig-muted)'}" font-size="18">
+          <g fill="${on ? 'var(--bg)' : 'var(--fig-muted)'}" font-size="19">
             <text x="-12" y="6">${label}</text>
             <text x="29" y="6" font-weight="${on ? 700 : 450}">${ratios[i]}:1</text>
           </g>
@@ -54,30 +54,30 @@
     });
     root.innerHTML = `
       <svg viewBox="0 0 420 242" aria-hidden="true" focusable="false" fill="var(--fig-ink)"
-           text-anchor="middle" font-size="16" font-weight="650">
+           text-anchor="middle" font-size="19" font-weight="650">
         <g data-banks></g>
         <path d="M12 111H44M376 111H408" stroke="var(--fig-orange)" stroke-width="4"/>
         <path d="M45 111l-10 -7v14ZM217 111l-10 -7v14ZM411 111l-10 -7v14Z" fill="var(--fig-orange)"/>
-        <g font-size="14"><text x="28" y="98">Engine</text><text x="391" y="98">Wheels</text></g>
+        <g font-size="16"><text x="31" y="103">Engine</text><text x="388" y="103">Wheels</text></g>
         ${clutch(61, 216, false)}
         ${clutch(237, 216, true)}
         <g text-anchor="start">
           <text x="90" y="222">Open clutch</text>
-          <text x="266" y="222">Engaged clutch</text>
+          <text x="260" y="222">Engaged clutch</text>
         </g>
       </svg>
       <div class="ps-product"></div>
       <div class="ps-gears" role="group" aria-label="Select a forward gear">
         <span></span>${headings}${rows.join('')}
       </div>
-      <div class="w-readout" aria-live="polite"></div>`;
+      <div class="w-readout" aria-live="polite"><span></span></div>`;
 
     const buttons = root.querySelectorAll('button');
     const columns = root.querySelectorAll('[data-step]');
     const labels = root.querySelectorAll('[data-range]');
     const banks = root.querySelector('[data-banks]');
     const product = root.querySelector('.ps-product');
-    const readout = root.querySelector('.w-readout');
+    const readout = root.querySelector('.w-readout span');
 
     function select(index) {
       const step = index % 4;
@@ -89,15 +89,21 @@
       const a = stepRatios[step];
       const b = rangeRatios[range];
       product.textContent = `Gear ${index + 1} · ${a}:1 × ${b}:1 = ${a * b}:1`;
+      readout.textContent = describe(index, step, range);
+    }
+
+    function describe(index, step, range) {
       const next = step < 3
         ? `For gear ${index + 2}, clutch ${ranges[range]} stays engaged and clutch ${step + 2} takes over from ${step + 1}.`
         : range < 3
           ? `For gear ${index + 2}, the step changes from 4 to 1 and the range changes from ${ranges[range]} to ${ranges[range + 1]}.`
           : 'The highest step in the highest range gives the fastest gear.';
-      readout.textContent = `Clutches ${step + 1} and ${ranges[range]} are engaged. The other six are open. ${next}`;
+      return `Clutches ${step + 1} and ${ranges[range]} are engaged. The other six are open. ${next}`;
     }
 
     buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
+    // Reserve the two-digit change from one range to the next.
+    readout.parentNode.dataset.reserve = describe(11, 3, 2);
     select(3);
   }
 

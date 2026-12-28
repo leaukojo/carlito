@@ -169,6 +169,12 @@
   function makeSplit(root) {
     root.innerHTML = `
       <div class="split-stage" style="--ring:${colors[1]};--sun:${colors[0]};--carrier:${colors[2]}">
+        <div class="coupling-controls split-ranges" role="group" aria-label="Mechanical range and gear ratio">
+          <button type="button" value="3">Low · 3:1</button>
+          <button type="button" value="2">Mid · 2:1</button>
+          <button type="button" value="1.5">High · 1.5:1</button>
+        </div>
+        <label class="split-speed">HST sun speed <input type="range" min="0" max="1800" step="20" value="1200" aria-label="Sun speed"></label>
         <div class="split-engine"><strong>Engine</strong> · 1,800 rpm</div>
         <svg viewBox="0 0 440 40" aria-hidden="true">
           <path d="M220 0V14" stroke="currentColor" stroke-width="4"/>
@@ -179,18 +185,10 @@
           <path d="M322 28h16l-8 12z" fill="var(--sun)"/>
         </svg>
         <div class="split-inputs">
-          <label><strong>Gears</strong>
-            <select aria-label="Mechanical range and gear ratio">
-              <option value="3">Low · 3:1</option>
-              <option value="2">Mid · 2:1</option>
-              <option value="1.5">High · 1.5:1</option>
-            </select>
-            <span data-ring></span>
-          </label>
-          <label><strong>HST</strong>
-            <input type="range" min="0" max="1800" step="20" value="1200" aria-label="Sun speed">
+          <div><strong>Gears</strong><span data-ring></span></div>
+          <div><strong>HST</strong>
             <span data-sun></span>
-          </label>
+          </div>
         </div>
         <div class="split-set">
           <canvas width="660" height="660" role="img" aria-label="The engine drives the ring through the selected gears and the sun through the HST. The blue planet carrier drives the wheels."></canvas>
@@ -207,6 +205,7 @@
           </svg>
         </div>
         <div class="split-output"><strong data-carrier></strong><br>Final drive → Wheels</div>
+        <button type="button" data-motion></button>
       </div>
       <div class="w-readout">
         <strong>Share of power under load (ideal)</strong>
@@ -216,7 +215,8 @@
     const canvas = root.querySelector('canvas');
     const ctx = canvas.getContext('2d');
     const slider = root.querySelector('input');
-    const range = root.querySelector('select');
+    const ranges = root.querySelectorAll('.split-ranges button');
+    let range = ranges[0];
     const ringLabel = root.querySelector('[data-ring]');
     const sunLabel = root.querySelector('[data-sun]');
     const carrierLabel = root.querySelector('[data-carrier]');
@@ -226,6 +226,7 @@
     let sun = 0, rim = 0, carrier = 0;
 
     function update() {
+      ranges.forEach(button => button.setAttribute('aria-pressed', button === range));
       rimSpeed = 1800 / Number(range.value);
       sunSpeed = slider.valueAsNumber;
       carrierSpeed = (sunSpeed + 3 * rimSpeed) / 4;
@@ -282,30 +283,20 @@
       part(hub, colors[2], carrier);
     }
 
-    let frame, last;
-    function tick(now) {
-      if (!root.isConnected) return;
-      const step = Math.min(100, now - last) * turn / 6000000; // 1/100 speed
-      last = now;
+    GuideKit.motion(root, dt => {
+      const step = dt * turn / 6000; // 1/100 speed
       sun = (sun + sunSpeed * step) % turn;
       rim = (rim + rimSpeed * step) % turn;
       carrier = (carrier + carrierSpeed * step) % turn;
       paint();
-      frame = requestAnimationFrame(tick);
-    }
-    range.addEventListener('change', update);
+    });
+    ranges.forEach(button => button.addEventListener('click', () => {
+      range = button;
+      update();
+    }));
     slider.addEventListener('input', update);
     update();
     paint();
-    const observer = new IntersectionObserver(entries => {
-      cancelAnimationFrame(frame);
-      if (!root.isConnected) observer.disconnect();
-      else if (entries[entries.length - 1].isIntersecting) {
-        last = performance.now();
-        frame = requestAnimationFrame(tick);
-      }
-    });
-    observer.observe(root);
   }
 
 
