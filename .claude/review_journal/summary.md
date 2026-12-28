@@ -2,7 +2,7 @@
 
 Protocol: `.claude/skills/review-continue/SKILL.md`. Launch with "continue reviewing".
 
-`COMPROMISE` mentions at 83165b6: 34 in `src kit tools tests`, 19 in `docs` (count with
+`COMPROMISE` mentions at 29f5a57: 34 in `src kit tools tests`, 19 in `docs` (count with
 `grep -rI COMPROMISE <dirs> | wc -l`). Goal: only real ones keep the label.
 
 Past sessions: `sessions/`, each named by its date and item; a deleted one is in git history.
@@ -33,9 +33,6 @@ bodies are left to each unit's review.
 - **Paired contract check (unit 9).** Exercise matching, stale and missing sloppyCAN copies.
   Make `--check` read-only and distinguish a skipped local check from a verified match.
   Review how to verify the exact two release revisions before promotion. See `docs/deploying.md`. [high, plan, Opus]
-- **Gear-only bridge input (unit 8).** Send fresh gear-only messages while steering locally in
-  the sandbox. Compare an accelerator message and an expired message. Pin who drives in the
-  arbitration tests and reconcile `docs/systems.md` with `docs/guide/open_questions.md`. [medium, auto, Sonnet]
 - **Phone performance baseline (needs a phone and the deployed dev build).** Follow
   `docs/deploying.md` § Checking the phone frame-rate target. Record the slowest reproducible
   view against the 60 fps goal and report first-swap and first-night pauses separately. [medium, auto, Sonnet]
@@ -92,7 +89,7 @@ Sizes are GDScript lines at 716bf06, rounded. A unit's tests and `docs/` pages g
 | 5 | Towing | `tow_host`, `towed_body`, `articulation`, `coupling_profile` in `src/vehicles/base/`; `tests/test_trailer.gd`, `test_tow_host.gd`, `test_drawbar_trailer.gd` | 3.2k tests | | not reviewed; findings to start from: `sessions/2026-11-19-towing-one-tick-caps.md` § Unit 5 findings |
 | 6 | Truck | `src/vehicles/truck/`, `tests/test_truck.gd`, `docs/truck.md` | 1.0k | | |
 | 7 | Tractor | `src/vehicles/tractor/`, `tests/test_tractor.gd`, `docs/tractor.md` | 1.7k | | |
-| 8 | Input | `src/input/`, `tests/test_input_arbitration.gd`, `test_key_shaper.gd`, `test_input_map.gd` | 2.1k | | |
+| 8 | Input | `src/input/`, `tests/test_input_arbitration.gd`, `test_key_shaper.gd`, `test_input_map.gd` | 2.1k | | Gear-only fallback tested through BridgeSource (sessions/2026-12-28-input-gear.md). Full review pending. |
 | 9 | Bridge and contract | `src/bridge/`, `contract/`, `tests/test_contract.gd`, `tools/gen_js_contract.mjs` | 0.5k + 1.2k tests | | |
 | 10 | UI | `src/ui/`, `tests/test_dashboard.gd` | 5.8k | | |
 | 11 | Shell | `src/shell/`, `tests/test_boot_params.gd` | 1.9k | | |
