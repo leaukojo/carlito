@@ -61,16 +61,18 @@ func step(frame: ChallengeFrame, delta: float) -> Status:
 		_was_lit = lit
 		return Status.RUNNING
 	_since_rise += delta
-	if lit and not _was_lit:
-		if _rises > 0 and not period_in_band(_since_rise, min_hz, max_hz, tolerance_s):
+	var rose := lit and not _was_lit
+	if rose and _rises > 0:
+		if not period_in_band(_since_rise, min_hz, max_hz, tolerance_s):
 			message = "%s flashing at %s Hz, needed %s to %s Hz" % [lamp,
 					String.num(1.0 / _since_rise, 2), String.num(min_hz, 2), String.num(max_hz, 2)]
 			return Status.FAIL
-		_rises += 1
-		_since_rise = 0.0
 	elif _since_rise > 1.0 / min_hz + tolerance_s + HOLD_EPS:
 		message = "%s: no flash for %s s in %s" % [lamp, String.num(_since_rise, 2), zone]
 		return Status.FAIL
+	if rose:
+		_rises += 1
+		_since_rise = 0.0
 	_was_lit = lit
 	return Status.RUNNING
 

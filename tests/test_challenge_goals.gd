@@ -344,6 +344,16 @@ func test_flashing_past_the_tolerance_fails() -> void:
 	assert_int(_flash(_flasher(), [63, 63, 63])).is_equal(S.PASS)           # 0.95 Hz, the limit
 
 
+## Entry is tick zero. The first rise can take the full 1 s plus 50 ms, even
+## though it is not a complete period. One tick later it has already timed out.
+func test_first_flash_obeys_the_same_timeout_as_a_steady_bit() -> void:
+	for ticks in [63, 64]:
+		var g := _flasher()
+		assert_int(_run(g, _lamp_frame(INSIDE, false), ticks).x).is_equal(S.RUNNING)
+		var result := g.step(_lamp_frame(INSIDE, true), DT)
+		assert_int(result).is_equal(S.RUNNING if ticks == 63 else S.FAIL)
+
+
 func test_a_steady_bit_fails_the_blink_check() -> void:
 	var g := _flasher()
 	g.step(_lamp_frame(INSIDE, false), DT)
