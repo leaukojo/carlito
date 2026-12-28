@@ -86,7 +86,7 @@ Sizes are GDScript lines at 716bf06, rounded. A unit's tests and `docs/` pages g
 | 9 | Bridge and contract | `src/bridge/`, `contract/`, `tests/test_contract.gd`, `tools/gen_js_contract.mjs` | 0.5k + 1.2k tests | | Read-only contract checks and paired verification (sessions/2026-12-28-contract-check.md). Full review pending. |
 | 10 | UI | `src/ui/`, `tests/test_dashboard.gd` | 5.8k | | |
 | 11 | Shell | `src/shell/`, `tests/test_boot_params.gd` | 1.9k | | |
-| 12 | Challenges | `src/challenges/`, `tests/test_challenge_*.gd` | 1.7k | | Ring crossings fixed (`sessions/2026-12-28-ring-crossings.md`). Other challenge logic open. |
+| 12 | Challenges | `src/challenges/`, `tests/test_challenge_*.gd` | 1.7k | | Ring crossings fixed (`sessions/2026-12-28-ring-crossings.md`). First flash timeout fixed (`sessions/2026-12-28-first-flash.md`). Other challenge logic open. |
 | 13 | Levels | `src/levels/`, `src/physics/`, `src/water/` | 2.2k | | |
 | 14 | Kit runtime | `kit/bake/`, `kit/helpers/`, `kit/terrain/`, `tests/test_bake.gd`, `test_road.gd`, `docs/level_kit.md` | 4.3k | | |
 | 15 | Kit editor addon | `addons/carlito_kit/`, `docs/making_a_level.md` | 5.1k | | |
