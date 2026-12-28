@@ -12,7 +12,7 @@
           <button type="button">More torque</button>
         </div>
       </div>
-      <svg viewBox="0 0 480 300" role="img" fill="currentColor" font-size="20" text-anchor="middle">
+      <svg viewBox="0 0 480 260" role="img" fill="currentColor" font-size="27" text-anchor="middle">
         <title>Push on a gear tooth and contact with the carrier</title>
         <defs>
           <clipPath id="torsen-face"><rect x="90" y="65" width="244" height="184" rx="5"/></clipPath>
@@ -23,8 +23,8 @@
             <stop offset="1" stop-color="#0a223d" stop-opacity=".75"/>
           </linearGradient>
         </defs>
-        <text x="210" y="25">Side gear</text>
-        <text x="404" y="25">Carrier</text>
+        <text x="210" y="28">Side gear</text>
+        <text x="404" y="28">Carrier</text>
         <path d="M210 35v23 M404 35v19h-44v10" stroke="var(--muted)" fill="none"/>
         <rect x="25" y="139" width="429" height="36" rx="4" fill="#3189d5"/>
         <path d="M448 73H350v55 M448 241H350v-55" fill="none" stroke="#97aabd" stroke-width="32"/>
@@ -35,9 +35,10 @@
         </g>
         <path data-contact d="M334 69v59 M334 186v59" stroke="var(--fig-orange)"/>
         <g transform="translate(208 177)" data-force></g>
-        <text x="240" y="286" font-size="18" data-key></text>
+
       </svg>
-      <div aria-live="polite"></div>`;
+      <div data-key></div>
+      <div class="w-readout" aria-live="polite"><span></span></div>`;
 
     const buttons = root.querySelectorAll('button');
     const teeth = root.querySelector('[data-teeth]');
@@ -66,11 +67,14 @@
       root.querySelector('[data-key]').textContent = angled
         ? 'White = tooth push     ·     Orange = sideways push'
         : 'White = tooth push';
-      root.querySelector('[aria-live]').textContent = [
+      const captions = [
         'With straight teeth, the push turns the gear without pressing it sideways against the carrier.',
         'The push is at right angles to the tooth. Tilt the tooth and part of the push now presses the gear against the grey carrier.',
         'More drive torque means a harder push at the teeth. The gear presses harder against the carrier, so friction can resist more torque.'
-      ][index];
+      ];
+      const caption = root.querySelector('.w-readout');
+      caption.dataset.reserve = captions[2];
+      caption.firstChild.textContent = captions[index];
     }
     buttons.forEach((button, i) => button.onclick = () => show(i));
     show(0);

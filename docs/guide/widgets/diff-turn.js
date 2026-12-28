@@ -13,9 +13,9 @@
   var NS = 'http://www.w3.org/2000/svg';
   var CAR = { L: 1.584, tf: 1.26, tr: 1.26, radius: 0.36, maxSteer: 38 };
   var R_MAX = 40;
-  var CX = 300, RY = 196; // the middle of the rear axle, in viewBox units
-  // ViewBox units per metre. The turning centre stays in view up to about 11 m.
-  var SCALE = 26;
+  var CX = 300, RY = 187; // the middle of the rear axle, in viewBox units
+  // ViewBox units per metre. The turning centre stays in view up to about 9 m.
+  var SCALE = 32;
 
   function el(name, attrs, parent) {
     var e = document.createElementNS(NS, name);
@@ -24,7 +24,7 @@
     return e;
   }
   function text(parent, x, y, str, extra) {
-    var t = el('text', Object.assign({ x: x, y: y, 'font-size': 13, fill: 'var(--fig-muted)' }, extra || {}), parent);
+    var t = el('text', Object.assign({ x: x, y: y, 'font-size': 19, fill: 'var(--fig-muted)' }, extra || {}), parent);
     t.textContent = str;
     return t;
   }
@@ -44,6 +44,10 @@
     el('rect', { x: 0, y: 0, width: 420, height: 250 }, clip);
     var layer = el('g', { 'clip-path': 'url(#' + clipId + ')' }, svg);
 
+    var key = document.createElement('div');
+    key.className = 'axle-path-key';
+    root.appendChild(key);
+
     var uid = 'dt' + Math.random().toString(36).slice(2, 8);
     var controls = document.createElement('div');
     controls.className = 'w-controls';
@@ -52,13 +56,14 @@
       '<output for="' + uid + '-r"></output>' +
       '<label for="' + uid + '-v">Speed</label><input id="' + uid + '-v" type="range" min="5" max="40" step="1" value="20">' +
       '<output for="' + uid + '-v"></output>' +
-      '<label for="' + uid + '-diff">Driven axle</label><select id="' + uid + '-diff">' +
-      '<option value="open">With differential</option><option value="solid">Without differential</option>' +
-      '</select><span></span>';
+      '<div class="hst-controls axle-modes"><div role="group" aria-label="Driven axle">' +
+      '<button type="button" value="open">With differential</button>' +
+      '<button type="button" value="solid">Without differential</button></div></div>';
     root.appendChild(controls);
     var rIn = controls.querySelectorAll('input')[0];
     var vIn = controls.querySelectorAll('input')[1];
-    var diff = controls.querySelector('select');
+    var modes = controls.querySelectorAll('button');
+    var solid = false;
     var outs = controls.querySelectorAll('output');
 
     var readout = document.createElement('div');
@@ -70,7 +75,7 @@
     function draw() {
       var R = parseFloat(rIn.value);
       var kmh = parseFloat(vIn.value);
-      var solid = diff.value === 'solid';
+      modes.forEach(function (button) { button.setAttribute('aria-pressed', (button.value === 'solid') === solid); });
       var s = SCALE;
       var FY = RY - v.L * s;     // the front axle's line
       var cx = CX - R * s;       // the turning centre, on the rear axle's line
@@ -136,13 +141,13 @@
       });
       if (centreSeen) {
         el('circle', { cx: cx, cy: RY, r: 4.5, fill: 'var(--fig-ink)' }, layer);
-        text(layer, cx, RY + 20, 'Turn centre', { 'text-anchor': cx < 60 ? 'start' : 'middle', fill: 'var(--fig-ink)' });
+        text(layer, cx, RY + 25, 'Turn centre', { 'text-anchor': cx < 66 ? 'start' : cx > 155 ? 'end' : 'middle', fill: 'var(--fig-ink)' });
       }
-      if (solid) text(layer, 411, 240, 'Arrows show tyre scrub', { 'text-anchor': 'end', fill: 'var(--fig-ink)' });
+      key.textContent = solid ? 'Arrows show tyre scrub' : 'Dashed lines show front wheel paths';
 
       outs[0].textContent = one(R) + ' m';
       outs[1].textContent = kmh + ' km/h';
-      readout.innerHTML = '<strong>Left</strong> ' + one(speeds[0]) + ' km/h · <strong>Right</strong> ' + one(speeds[1]) + ' km/h';
+      readout.innerHTML = '<span>Left<strong>' + one(speeds[0]) + ' km/h</strong></span><span>Right<strong>' + one(speeds[1]) + ' km/h</strong></span>';
     }
 
     rIn.min = String(minRadius(v));
@@ -150,7 +155,12 @@
     rIn.value = '8';
     rIn.addEventListener('input', draw);
     vIn.addEventListener('input', draw);
-    diff.addEventListener('change', draw);
+    modes.forEach(function (button) {
+      button.addEventListener('click', function () {
+        solid = button.value === 'solid';
+        draw();
+      });
+    });
     draw();
   }
 

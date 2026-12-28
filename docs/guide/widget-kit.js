@@ -247,5 +247,18 @@
     });
   }
 
-  window.GuideKit = { motion, viewKeys, fineLine: fineLine, vehiclePicker: vehiclePicker, helpButton: helpButton, limitsButton: limitsButton, icon: svgIcon, card: card };
+  // The rack, gear and locking demonstrations use the same carrier speed.
+  function axleSpeeds(root) {
+    const strip = root.querySelector('.axle-speeds');
+    strip.innerHTML = ['Left wheel', 'Carrier', 'Right wheel'].map(name =>
+      `<div><span>${name}</span><strong></strong></div>`).join('');
+    const values = strip.querySelectorAll('strong');
+    return offset => {
+      [120 - offset, 120, 120 + offset].forEach((rpm, i) => {
+        values[i].textContent = rpm + ' rpm';
+      });
+    };
+  }
+
+  window.GuideKit = { axleSpeeds, motion, viewKeys, fineLine: fineLine, vehiclePicker: vehiclePicker, helpButton: helpButton, limitsButton: limitsButton, icon: svgIcon, card: card };
 })();

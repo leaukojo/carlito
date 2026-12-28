@@ -147,7 +147,7 @@
           <button type="button" aria-pressed="false">From above</button>
         </div>
       </div>
-      <div style="position:relative">
+      <div class="axle-view">
         <canvas width="1280" height="720" style="width:100%;display:block" role="img"
           aria-label="The drive shaft ends at the green pinion. Its ten teeth mesh with the forty teeth of the orange ring gear on the differential. Blue half-shafts extend to either side."></canvas>
         <svg viewBox="0 0 640 360" style="position:absolute;inset:0" aria-hidden="true">
@@ -155,18 +155,18 @@
             <path stroke="currentColor" stroke-width="1.6" fill="none"
               d="M136 144H182L253 208 M113 312H137L188 292
                  M427 32H401L365 60 M468 109H438L391 150"/>
-            <g fill="currentColor" font-size="23" font-weight="600">
-              <text x="52" y="151">Pinion</text>
+            <g fill="currentColor" font-size="28" font-weight="600">
+              <text x="38" y="151">Pinion</text>
               <text x="29" y="340">Drive shaft</text>
               <text x="436" y="39">Ring gear</text>
-              <text x="475" y="116">Differential</text>
+              <text x="469" y="116">Differential</text>
             </g>
           </g>
           <g data-view="above" style="display:none">
             <path stroke="currentColor" stroke-width="1.6" fill="none"
               d="M160 52V110 M480 52V110 M204 163H240L289 136
                  M404 163H383L338 133 M242 231H273L307 199 M387 289H320"/>
-            <g fill="currentColor" font-size="23" font-weight="600">
+            <g fill="currentColor" font-size="28" font-weight="600">
               <text x="160" y="41" text-anchor="middle">Half-shaft</text>
               <text x="480" y="41" text-anchor="middle">Half-shaft</text>
               <text x="196" y="170" text-anchor="end">Ring gear</text>
@@ -178,9 +178,9 @@
         </svg>
       </div>
       <div class="w-controls">
-        <span>Pinion <strong></strong></span>
+        <span>Pinion turns <strong></strong></span>
         <input type="range" aria-label="Pinion turns" min="0" max="${ratio}" step="0.01" value="0">
-        <span>Ring <strong></strong></span>
+        <span>Ring turns <strong></strong></span>
       </div>`;
     var canvas = root.querySelector('canvas');
     var gl = canvas.getContext('webgl', { antialias: true });
@@ -189,6 +189,7 @@
       return;
     }
     var draw = renderer(gl);
+    GuideKit.viewKeys(root.querySelector('.hst-controls'));
     var buttons = root.querySelectorAll('button');
     var labels = root.querySelectorAll('[data-view]');
     var fromAbove = false;

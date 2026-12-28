@@ -245,11 +245,7 @@
         <span style="--part:#f8a332">${torsen ? 'Right pinion' : 'Pin'}</span>
         <span style="--part:#91a6bf">Carrier</span>
       </div>
-      <div class="driveline-cutaway-speeds" aria-live="polite">
-        <div><span>Left wheel</span><strong></strong></div>
-        <div><span>Carrier</span><strong>${RPM} rpm</strong></div>
-        <div><span>Right wheel</span><strong></strong></div>
-      </div>`;
+      <div class="axle-speeds" aria-live="polite"></div>`;
     const canvas = root.querySelector('canvas');
     const modes = root.querySelectorAll('.diff-modes button');
     const follow = root.querySelector('[data-follow]');
@@ -259,7 +255,7 @@
       canvas.setAttribute('aria-label', 'Parallel green and gold pinions mesh in the middle. Each drives one blue side gear.');
     }
     const play = root.querySelector('[data-play]');
-    const speeds = root.querySelectorAll('strong');
+    const speeds = GuideKit.axleSpeeds(root);
     let angle = 0, relative = 0, offset = 0;
     let playing = false, visible = true, frame = null, previous;
     const gl = canvas.getContext('webgl', { antialias: true });
@@ -297,8 +293,7 @@
     function selectMode(button) {
       modes.forEach(item => item.setAttribute('aria-pressed', item === button));
       offset = Number(button.value);
-      speeds[0].textContent = RPM - offset + ' rpm';
-      speeds[2].textContent = RPM + offset + ' rpm';
+      speeds(offset);
       draw();
     }
     play.addEventListener('click', () => {

@@ -840,13 +840,12 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .rack-motion button { min-width: 5.5rem; }
 .diff-key {
   display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem 1rem;
-  font-size: .86rem; padding-bottom: .8rem; border-bottom: 1px solid var(--rule);
+  font-size: .86rem; margin-top: .5rem;
 }
 .diff-key span::before {
   content: ""; display: inline-block; width: .75em; height: .75em;
   margin-right: .35em; border-radius: 50%; background: var(--part);
 }
-.widget[data-widget="diff-open"] strong { font-size: 1rem; }
 .driveline-cutaway-speeds {
   display: grid; grid-template-columns: 1fr 1.55fr 1fr; gap: 0.3rem;
   margin-top: 0.55rem; text-align: center; line-height: 1.35; font-size: 0.78rem;
@@ -1272,3 +1271,63 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
   .belt-speeds span { min-height: 2lh; }
   .ps-product { min-height: calc(2lh + 1rem); }
 }
+
+/* Compare the same axle from the unrolled racks to the locking pins. */
+.page figure a.axle-photo { max-width: 34rem; }
+.widget:is([data-widget^="diff-"], [data-widget="final-drive"]) {
+  padding: .55rem; line-height: 1.4; container-type: inline-size;
+}
+:is([data-widget^="diff-"], [data-widget="final-drive"]) .hst-controls {
+  margin-bottom: .5rem; padding-bottom: 0; border-bottom: none;
+}
+:is([data-widget^="diff-"], [data-widget="final-drive"]) button:not(.w-help) {
+  min-height: 44px; font-weight: 500;
+}
+:is([data-widget^="diff-"], [data-widget="final-drive"]) button[aria-pressed=true] {
+  text-decoration: underline; text-underline-offset: .17em;
+}
+:is([data-widget^="diff-"], [data-widget="final-drive"]) input[type=range] {
+  min-width: 0; margin: 0; height: 44px;
+}
+.axle-view { position: relative; }
+.axle-view, .diff-scene, [data-widget^="diff-"] > svg {
+  color: var(--fine-ink); background: var(--fine-paper); border-radius: .45rem;
+  --fig-fill: var(--fine-face); --surface: var(--fine-paper); --bg: var(--fine-paper);
+  --fig-muted: #536868; --muted: #536868; --fig-ink: var(--fine-ink);
+  --fig-orange: #b44418; --fig-blue: #175f92;
+}
+.axle-speeds, .axle-rpm, [data-widget="diff-turn"] .w-readout {
+  display: flex; text-align: center; font-variant-numeric: tabular-nums;
+}
+.axle-speeds { margin: .5rem 0; padding: .4rem 0; background: var(--accent-soft); border-radius: .35rem; }
+.axle-speeds > div, .axle-rpm span, [data-widget="diff-turn"] .w-readout span { flex: 1; }
+.axle-speeds > div + div { border-left: 1px solid var(--rule); }
+.axle-speeds span { font-size: min(.88rem, 5.4cqi); }
+.axle-speeds strong, .axle-rpm strong, [data-widget="diff-turn"] strong {
+  display: block; font-size: min(1rem, 6.2cqi); white-space: nowrap;
+}
+
+.diff-toolbar button { min-width: 4.6em; }
+.diff-toolbar label, .rack-motion label { display: flex; align-items: center; min-height: 44px; gap: .25rem; }
+.axle-path-key, .rack-load, [data-widget="diff-torsen"] [data-key] { text-align: center; padding-block: .3rem; }
+.axle-rpm { margin-block: .5rem; }
+.widget .w-controls:has(.axle-modes) { grid-template-columns: 9em minmax(0,1fr) 6em; }
+.w-controls .axle-modes { grid-column: 1/-1; margin: 0; }
+[data-widget="final-drive"] .w-controls { font-variant-numeric: tabular-nums; }
+@container (max-width: 34rem) {
+  .widget:is([data-widget="diff-turn"], [data-widget="diff-centre"], [data-widget="final-drive"]) .w-controls {
+    grid-template-columns: 1fr auto; gap: 0 .25rem;
+  }
+  .w-controls:has(.axle-modes) input:first-of-type, [data-widget="final-drive"] .w-controls input { grid-area: 2 / 1 / 3 / 3; }
+  .w-controls:has(.axle-modes) input:nth-of-type(2) { grid-area: 4 / 1 / 5 / 3; }
+  .w-controls .axle-modes { grid-row: 6; }
+  [data-widget="final-drive"] .w-controls strong { display: block; }
+  [data-widget="final-drive"] .w-controls span:last-child { text-align: right; }
+  .widget .rack-motion { display: grid; grid-template-columns: auto 1fr; gap: .4rem; }
+  .widget .rack-motion input[type=range] { grid-area: 1 / 1 / 2 / 3; }
+  .rack-motion button { min-width: 4.8em; }
+  .diff-key { display: grid; grid-template-columns: auto auto; gap: .25rem .75rem; font-size: min(.86rem, 5.7cqi); }
+}
+.axle-path-key { min-height: calc(2lh + .6rem); }
+[data-widget="diff-torsen"] [data-key] { min-height: calc(2lh + .6rem); }
+[data-widget="diff-centre"] svg text { paint-order: stroke; stroke: var(--fine-face); stroke-width: 4px; }

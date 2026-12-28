@@ -36,16 +36,9 @@
           <button type="button">${lock ? 'Lock' : 'Add clutches'}</button>
         </div>
       </div>
-      <svg viewBox="0 0 480 ${lock ? 289 : 361}" role="img" fill="currentColor" text-anchor="middle" font-size="20">
+      <div class="axle-speeds" aria-live="polite"></div>
+      <svg viewBox="0 58 480 ${lock ? 225 : 303}" role="img" fill="currentColor" text-anchor="middle" font-size="20">
         <title>Left wheel at 90 rpm, carrier at 120 rpm, right wheel at 150 rpm.</title>
-        <text x="76" y="23">${lock ? 'Left wheel' : 'Slower wheel'}</text>
-        <text x="240" y="23">Carrier</text>
-        <text x="404" y="23">${lock ? 'Right wheel' : 'Faster wheel'}</text>
-        <g font-weight="700">
-          <text data-left x="76" y="51">90 rpm</text>
-          <text x="240" y="51">120 rpm</text>
-          <text data-right x="404" y="51">150 rpm</text>
-        </g>
         <path d="M26 63v53 M240 63v18 M454 63v53" stroke="var(--muted)" stroke-dasharray="4 4"/>
         ${half(false, lock)}${half(true, lock)}
         <path d="M240 102v152" stroke="#e49c33" stroke-width="12"/>
@@ -53,21 +46,23 @@
         <g data-torque transform="translate(108 0)"></g>
         <g data-torque transform="translate(372 0)"></g>
       </svg>
-      <div aria-live="polite"></div>`;
+      <div class="w-readout" aria-live="polite"><span></span></div>`;
 
+    const speeds = GuideKit.axleSpeeds(root);
     const buttons = root.querySelectorAll('button');
-    const caption = root.querySelector('[aria-live]');
+    const caption = root.querySelector('.w-readout span');
+    const lockedText = 'The orange pins hold the right side gear to the carrier. Both wheels now turn at 120 rpm.';
+    const clutchText = 'Where the plates touch (orange), friction pulls the slower wheel along and holds the faster wheel back. In this example one wheel gains 75 N·m and the other loses 75 N·m. The total is still 350 N·m.';
     function show(active) {
       buttons.forEach((button, i) => button.setAttribute('aria-pressed', Boolean(i) === active));
       if (lock) {
         root.querySelector('[data-ring]').setAttribute('transform', active ? 'translate(40 0)' : 'translate(0 0)');
-        root.querySelector('[data-left]').textContent = active ? '120 rpm' : '90 rpm';
-        root.querySelector('[data-right]').textContent = active ? '120 rpm' : '150 rpm';
+        speeds(active ? 0 : 30);
         root.querySelector('title').textContent = active
           ? 'The pins engage the right side gear. Both wheels and the carrier turn at 120 rpm.'
           : 'The pins are clear of the side gear. The wheels turn at 90 and 150 rpm.';
         caption.textContent = active
-          ? 'The orange pins hold the right side gear to the carrier. Both wheels now turn at 120 rpm.'
+          ? lockedText
           : 'The orange pins stop short of the side gear. The wheels can turn at different speeds.';
         return;
       }
@@ -79,15 +74,17 @@
         const change = clutches ? (i ? ' − 75' : ' + 75') : '';
         const torque = clutches ? (i ? 100 : 250) : 175;
         label.innerHTML = `
-          <text y="301">${clutches ? '175' : ''}<tspan fill="var(--fig-orange)">${change}</tspan></text>
-          <text y="337" font-size="25" font-weight="700">${torque} N·m</text>`;
+          <text y="301" font-size="26">${clutches ? '175' : ''}<tspan fill="var(--fig-orange)">${change}</tspan></text>
+          <text y="337" font-size="29" font-weight="700">${torque} N·m</text>`;
       });
       caption.textContent = clutches
-        ? 'Where the plates touch (orange), friction pulls the slower wheel along and holds the faster wheel back. In this example one wheel gains 75 N·m and the other loses 75 N·m. The total is still 350 N·m.'
+        ? clutchText
         : 'The carrier supplies 350 N·m. The green spider gears give each wheel 175 N·m, even though the wheels turn at different speeds.';
     }
     buttons[0].onclick = () => show(false);
     buttons[1].onclick = () => show(true);
+    if (!lock) speeds(30);
+    caption.parentNode.dataset.reserve = lock ? lockedText : clutchText;
     show(false);
   }
 

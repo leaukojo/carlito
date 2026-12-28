@@ -103,7 +103,23 @@ The right wheel gains exactly as much speed as the left wheel loses. If the carr
 
 
 <figure>
+<a class="image-link shift-photo axle-photo" href="img/differential-cutaway.jpg" target="_blank" rel="noopener">
 <img src="img/differential-cutaway.jpg" alt="A car differential housing cut open, showing the bevel gears inside and the shafts running out to each side">
+<svg viewBox="0 0 780 585" aria-hidden="true">
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M543 82H485L402 208M267 494H324L400 304" stroke="var(--fine-ink)" stroke-width="9"/>
+    <path d="M543 82H485L402 208M267 494H324L400 304" stroke="var(--fine-paper)" stroke-width="4"/>
+  </g>
+  <g fill="var(--fine-paper)" stroke="var(--fine-ink)" stroke-width="3">
+    <circle cx="402" cy="208" r="8"/><circle cx="400" cy="304" r="8"/>
+    <rect x="530" y="48" width="218" height="66" rx="12"/>
+    <rect x="96" y="461" width="176" height="66" rx="12"/>
+  </g>
+  <g fill="var(--fine-ink)" text-anchor="middle" font-size="39" font-weight="650">
+    <text x="639" y="94">Ring gear</text><text x="184" y="507">Pinion</text>
+  </g>
+</svg>
+</a>
 <figcaption>A differential cut open. Photo: DrJunge, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Differentialgetriebe2.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
 

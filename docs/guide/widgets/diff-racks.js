@@ -49,15 +49,13 @@
         </div>
       </div>
       <svg viewBox="0 0 640 292" role="img" overflow="hidden">
-        <g fill="currentColor" font-size="23" font-weight="600">
+        <g fill="currentColor" font-size="30" font-weight="600">
           <text x="4" y="32">Left side gear</text>
-          <text x="4" y="277">Right side gear</text>
-          <text x="636" y="32" text-anchor="end" data-left></text>
-          <text x="636" y="277" text-anchor="end" data-right></text>
-          <text x="4" y="124">Carrier</text>
-          <text x="4" y="151">pin</text>
-          <text x="4" y="178" font-size="20">120 rpm</text>
-          <text x="636" y="154" text-anchor="end">Spider gear</text>
+          <text x="4" y="283">Right side gear</text>
+          <text x="4" y="127" font-size="24">Carrier</text>
+          <text x="4" y="177" font-size="25">pin</text>
+
+          <text data-spider x="636" y="154" text-anchor="end">Spider gear</text>
         </g>
         <path d="M${start} 37V255" stroke="var(--fig-muted)" stroke-dasharray="5 5" stroke-width="2"/>
         <g transform="translate(0 ${146 - radius})">${rack()}</g>
@@ -84,11 +82,15 @@
         </g>
         <path data-pin stroke="#854800" stroke-width="2" fill="#ffb335"/>
       </svg>
+      <div class="axle-speeds" aria-live="polite"></div>
       <div class="coupling-controls rack-motion">
         <button type="button">Play</button>
         <input type="range" aria-label="Carrier travel" min="0" max="1000" value="0">
         <label><input type="checkbox"> Forces on spider gear</label>
+      </div>
+      <div class="rack-load" hidden>Pin → 100 N<br>Each rack ← 50 N
       </div>`;
+    const speeds = GuideKit.axleSpeeds(root);
     const svg = root.querySelector('svg');
     const [left, right] = svg.querySelectorAll('[data-rack]');
     const centre = svg.querySelector('[data-centre]');
@@ -112,7 +114,7 @@
       // In SVG a negative angle slows the upper contact and speeds up the lower one.
       gear.setAttribute('transform', `rotate(${-spin / radius * 360 / tau})`);
       pin.setAttribute('d', forces.checked ? `M96 146H${x - 14}` : `M96 142H${x - 33}v-6l16 10-16 10v-6H96Z`);
-      leader.setAttribute('d', forces.checked ? '' : `M492 146H${x + 56}`);
+      leader.setAttribute('d', forces.checked ? '' : `M455 146H${x + 56}`);
       slider.setAttribute('aria-valuetext', Math.round(slider.valueAsNumber / 10) + '%');
     }
 
@@ -138,8 +140,9 @@
       slip = Number(button.dataset.slip);
       modes.forEach(item => item.setAttribute('aria-pressed', item === button));
       const l = 120 * (1 - slip), r = 120 * (1 + slip);
-      svg.querySelector('[data-left]').textContent = l + ' rpm';
-      svg.querySelector('[data-right]').textContent = r + ' rpm';
+      speeds(120 * slip);
+      root.querySelector('.rack-load').hidden = !forces.checked;
+      svg.querySelector('[data-spider]').setAttribute('visibility', forces.checked ? 'hidden' : 'visible');
       arrows.setAttribute('visibility', forces.checked ? 'visible' : 'hidden');
       const load = forces.checked ? ' The pin pushes right with 100 N. Each rack pushes left with 50 N.' : '';
       svg.setAttribute('aria-label', `Side gears shown as straight racks. Left wheel ${l} rpm,

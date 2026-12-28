@@ -1,34 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" width="420" height="250">
-<title>What each kind of differential lets an axle push with one wheel on ice</title>
-<!-- Worked example in differentials.md, with equal-size wheels and equal loads on ice (0.1)
-     and dry road (1). Each bar represents tyre force as a share of the dry tyre's grip. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 496" class="axle-force" style="max-width:32rem;margin:auto">
+<title>Tyre force with one wheel on ice</title>
+<desc>The ice tyre supports 250 N in all three cases. The dry tyre delivers 250 N with an open differential, 625 N with a 2.5 to 1 bias, and 2,500 N with the lock engaged.</desc>
 <style>
-.df-t{font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-ink,#1c1c1f)}
-.df-s{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-muted,#6b6b75)}
-.df-ice{fill:var(--fig-blue,#1d5ca8)}
-.df-dry{fill:var(--fig-orange,#c45a12)}
-.df-cap{fill:none;stroke:var(--fig-grid,#e3e0d8);stroke-width:1.5;stroke-dasharray:4 3}
-@media (prefers-color-scheme:dark){
-.df-t{fill:var(--fig-ink,#e9e7e2)}.df-s{fill:var(--fig-muted,#a6a6b0)}.df-ice{fill:var(--fig-blue,#8ab6ff)}
-.df-dry{fill:var(--fig-orange,#f0a060)}.df-cap{stroke:var(--fig-grid,#30323a)}}
+text.axle-row-text, .axle-force text { fill:var(--fine-ink,#193337); font:550 25px system-ui; font-variant-numeric:tabular-nums }
+.axle-force .axle-kind { font-weight:750; font-size:28px }
 </style>
-<text class="df-t" x="10" y="40">Open</text>
-<text class="df-s" x="142" y="60" text-anchor="end">wheel on ice</text>
-<rect class="df-ice" x="150" y="49" width="25" height="14"/>
-<text class="df-s" x="142" y="80" text-anchor="end">wheel on dry road</text>
-<rect class="df-cap" x="150" y="69" width="250" height="14"/>
-<rect class="df-dry" x="150" y="69" width="25" height="14"/>
-<text class="df-t" x="10" y="110">Limited-slip, ratio 2.5</text>
-<text class="df-s" x="142" y="130" text-anchor="end">wheel on ice</text>
-<rect class="df-ice" x="150" y="119" width="25" height="14"/>
-<text class="df-s" x="142" y="150" text-anchor="end">wheel on dry road</text>
-<rect class="df-cap" x="150" y="139" width="250" height="14"/>
-<rect class="df-dry" x="150" y="139" width="62.5" height="14"/>
-<text class="df-t" x="10" y="180">Locked</text>
-<text class="df-s" x="142" y="200" text-anchor="end">wheel on ice</text>
-<rect class="df-ice" x="150" y="189" width="25" height="14"/>
-<text class="df-s" x="142" y="220" text-anchor="end">wheel on dry road</text>
-<rect class="df-cap" x="150" y="209" width="250" height="14"/>
-<rect class="df-dry" x="150" y="209" width="250.0" height="14"/>
-<text class="df-s" x="150" y="246">dashed box: what the dry wheel could push</text>
+<rect width="560" height="496" rx="14" fill="var(--fine-paper,#fcfcf9)"/>
+<defs>
+  <!-- All six bars share a scale of 8 N per drawing unit. -->
+  <g id="axle-pair">
+    <text class="axle-row-text" x="24" y="42">Ice</text>
+    <text class="axle-row-text" x="24" y="84">Dry</text>
+    <path d="M87 33H399.5M87 75H399.5" stroke="#e1eae7" stroke-width="20"/>
+    <path d="M87 33H118.25" stroke="#27698a" stroke-width="20"/>
+    <path d="M87 16V92M399.5 16V92" stroke="#74918b" stroke-width="1.5"/>
+    <text class="axle-row-text" x="536" y="42" text-anchor="end">250 N</text>
+  </g>
+</defs>
+<path d="M22 162H538M22 322H538" stroke="#c5d5d1" stroke-width="2"/>
+<g transform="translate(0 44)">
+  <text class="axle-kind" x="24">Open</text>
+  <use href="#axle-pair"/>
+  <path d="M87 75H118.25" stroke="#c94421" stroke-width="20"/>
+  <text x="536" y="84" text-anchor="end">250 N</text>
+</g>
+<g transform="translate(0 204)">
+  <text class="axle-kind" x="24">Limited slip · 2.5 to 1</text>
+  <use href="#axle-pair"/>
+  <path d="M87 75H165.125" stroke="#c94421" stroke-width="20"/>
+  <text x="536" y="84" text-anchor="end">625 N</text>
+</g>
+<g transform="translate(0 364)">
+  <text class="axle-kind" x="24">Locked</text>
+  <use href="#axle-pair"/>
+  <path d="M87 75H399.5" stroke="#c94421" stroke-width="20"/>
+  <text x="536" y="84" text-anchor="end">2,500 N</text>
+</g>
 </svg>
