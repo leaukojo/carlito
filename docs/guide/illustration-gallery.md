@@ -2948,9 +2948,57 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (5c3957b)](https://github.co
   <a href="img/review/slip-static-load-ff4694e-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="227" src="img/review/slip-static-load-ff4694e-320.webp" alt="The horizontal grip bars end at 1 and 1.8, leaving a hatched gap to 2. Open full size."></a>
 </div>
 
+## Tyre treads
+
+<!-- Compared: surfaces.md `img/tyre-treads.svg` -->
+
+**Tyre treads · Ready for human review** · [Open the chapter](surfaces.md#tyre-classes) · [See the checks](illustration-review.md#ground-and-tyre-types)
+
+Compare the two winter rows. Look for the metal pins between the fine cuts. Then compare the open spaces between mud blocks and tractor lugs.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (3278a77)](https://github.com/leaukojo/carlito/commit/3278a770433df2f7d87400d71bafb3adeb59ca29) · [After (b571d22)](https://github.com/leaukojo/carlito/commit/b571d2264f684b0d3a93b86227973627cea12535)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/ground-static-tread-3278a77-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="634" src="img/review/ground-static-tread-3278a77-1440.webp" alt="Eight samples share two rows with names below. Open full size."></a>
+  <a href="img/review/ground-static-tread-b571d22-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="788" src="img/review/ground-static-tread-b571d22-1440.webp" alt="Each sample has a short feature label. The two winter tyres share the same blocks and cuts. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/ground-static-tread-3278a77-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="280" src="img/review/ground-static-tread-3278a77-320.webp" alt="Eight samples share two rows with names below. Open full size."></a>
+  <a href="img/review/ground-static-tread-b571d22-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="579" src="img/review/ground-static-tread-b571d22-320.webp" alt="Each sample has a short feature label. The two winter tyres share the same blocks and cuts. Open full size."></a>
+</div>
+
+## Surface grip
+
+<!-- Compared: surfaces.md `img/surface-grip.svg` -->
+
+**Surface grip · Ready for human review** · [Open the chapter](surfaces.md#how-the-class-changes-grip-and-drag) · [See the checks](illustration-review.md#ground-and-tyre-types)
+
+Find the longest bar on dry asphalt, then on ice. The scale stays fixed across all five surfaces, so the similar lengths in mud are meaningful too.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (3278a77)](https://github.com/leaukojo/carlito/commit/3278a770433df2f7d87400d71bafb3adeb59ca29) · [After (b571d22)](https://github.com/leaukojo/carlito/commit/b571d2264f684b0d3a93b86227973627cea12535)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/ground-static-grip-3278a77-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="579" src="img/review/ground-static-grip-3278a77-1440.webp" alt="A four-colour key identifies the clustered bars. Open full size."></a>
+  <a href="img/review/ground-static-grip-b571d22-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="806" src="img/review/ground-static-grip-b571d22-1440.webp" alt="Each bar has a tyre name and a value relative to the all-season tyre on dry asphalt. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/ground-static-grip-3278a77-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="260" src="img/review/ground-static-grip-3278a77-320.webp" alt="A four-colour key identifies the clustered bars. Open full size."></a>
+  <a href="img/review/ground-static-grip-b571d22-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="591" src="img/review/ground-static-grip-b571d22-320.webp" alt="Each bar has a tyre name and a value relative to the all-season tyre on dry asphalt. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-134 placements still need review. Shared illustrations appear under each chapter that uses them.
+132 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -3074,19 +3122,17 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (5c3957b)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>Ground and tyre types · 9</summary>
+<details class="review-list"><summary>Ground and tyre types · 7</summary>
 
 [Open Ground and tyre types](surfaces.md)
 
 - `img/tractor-tracks-mud.jpg`
-- `img/tyre-treads.svg`
 - `img/tyre-road-tread.jpg`
 - `img/tyre-winter-sipes.jpg`
 - `img/tyre-studded.jpg`
 - `img/tyre-mud-terrain.jpg`
 - `img/tyre-tractor-lugs.jpg`
 - `img/tyre-racing-slicks.jpg`
-- `img/surface-grip.svg`
 
 </details>
 
