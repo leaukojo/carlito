@@ -83,10 +83,14 @@ When sloppyCAN drives, it sends the [gear byte](glossary.md#gear-byte):
 ## Who drives: local or sloppyCAN
 
 Outside a challenge, fresh accelerator, brake or steering commands from sloppyCAN give it
-control of driving. With an accessory-only connection, the keyboard, touch screen or gamepad
-still drives. The local driver keeps the headlights, brake lamps and horn while sloppyCAN
-can operate equipment such as the tractor's hitch. When messages go stale, local controls
-take over the vehicle.
+control of driving, even when the value is zero. A gear command alone leaves you in control.
+For example, if sloppyCAN sends only R, you can still steer locally and the vehicle stays
+in local automatic mode. If it sends R together with an accelerator command, sloppyCAN
+takes over and commands reverse.
+
+With an accessory-only connection, you keep the headlights, brake lamps and horn while
+sloppyCAN can operate equipment such as the tractor's hitch. When messages go stale,
+local controls take over the vehicle.
 <!-- InputRouter._physics_process: "A fresh bridge carrying a driving control drives outright. A fresh bridge carrying none ... hands the driving group to local input"; blend_local_driving -->
 
 For controls that sloppyCAN owns, a missing command gives the control its resting value.

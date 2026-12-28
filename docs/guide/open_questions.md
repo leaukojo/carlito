@@ -36,13 +36,6 @@ says meanwhile. Newest last.
 - **Guide meanwhile:** the auxiliary page describes the tanks filling and emptying, without a
   cut-out pressure.
 
-### 4. Does a gear command alone take over driving?
-
-The runtime guide lists accelerator, brake and steering as the inputs that transfer driving
-to sloppyCAN. Gear sets direction once the bridge drives. To check whether gear alone also
-transfers control, send fresh gear-only messages in the sandbox and try steering locally.
-The controls page lists the three inputs both accounts agree on.
-
 ## Ideas
 
 ### Load scenarios in the simulator

@@ -65,7 +65,8 @@ static/pure, tested in `tests/test_input_arbitration.gd`.
     present. `bridge_source.gd` writes the key only when sloppyCAN sent it: 0 is a command.
 - "Ignition off" notice clears when the key reaches Ignition (`GameState.notice_cleared`).
 
-Three paths, chosen per tick:
+Outside the challenge lock, `gear` alone leaves steering and gear local. Any driving key
+counts even at zero. The router checks raw keys each tick.
 
 | Path | When | Input |
 |---|---|---|

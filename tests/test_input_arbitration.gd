@@ -1292,6 +1292,45 @@ func test_a_live_bridge_drives_under_the_lock() -> void:
 	assert_int(touch.polls).is_equal(0)
 
 
+class _SteeringPad extends RouterFixtures.IdlePad:
+	func poll() -> Dictionary[StringName, Variant]:
+		return {&"steer": 0.5}
+
+
+## Hold the stick through all three sandbox paths. MANUAL distinguishes live fallback
+## (local automatic) from a stale bridge (local manual). Use the real BridgeSource.
+func test_gear_alone_leaves_steering_local_until_a_driving_control_arrives() -> void:
+	var router := _router()
+	router._pad_source = _SteeringPad.new()
+	router.set_manual_gearbox(true)
+	Bridge.set("_active", true)
+	Bridge.set("_inbound", {"gear": GEAR_R})
+	router._physics_process(1.0 / 60.0)
+	var out: VehicleInput = router.get_vehicle_input()
+	assert_bool(router.bridge_drives()).is_false()
+	assert_float(out.steer).is_equal(0.5)
+	assert_bool(out.gear_auto).is_true()
+	assert_int(out.gear_request).is_equal(GEAR_N)
+
+	Bridge.set("_inbound", {"gear": GEAR_R, "accel": 50})
+	router._physics_process(1.0 / 60.0)
+	out = router.get_vehicle_input()
+	assert_bool(router.bridge_drives()).is_true()
+	assert_float(out.steer).is_equal(0.0)
+	assert_int(out.gear_request).is_equal(GEAR_R)
+	assert_float(out.throttle).is_equal(-0.5)
+
+	# Simulate expiry at the freshness gate, retaining the last payload to catch stale reads.
+	Bridge.set("_active", false)
+	router._physics_process(1.0 / 60.0)
+	out = router.get_vehicle_input()
+	assert_bool(router.bridge_drives()).is_false()
+	assert_float(out.steer).is_equal(0.5)
+	assert_bool(out.gear_auto).is_false()
+	assert_int(out.gear_request).is_equal(GEAR_N)
+	assert_float(out.throttle).is_equal(0.0)
+
+
 func test_a_quiet_bridge_under_the_lock_still_owns_the_vehicle() -> void:
 	# A challenge: no driving controls until the player sends them is the expected state (S8).
 	var touch := _CountingTouch.new()
