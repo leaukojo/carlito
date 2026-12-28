@@ -275,7 +275,6 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 /* ---- figures ---- */
 .page figure { margin: 1.5rem 0; }
 .page figure svg.figure-svg { display: block; width: 100%; height: auto; }
-.page figure svg.dual-clutch-shafts { width: 50%; margin-inline: auto; }
 .page figure img { display: block; max-height: 18rem; width: auto; border-radius: 0.55rem; }
 /* MathML glyphs can extend beyond the equation box. Give them room while allowing wide equations to scroll sideways. */
 .page .formula { margin: 1rem 0; padding-block: 0.5em; max-width: 40rem; font-size: clamp(1rem, 4vw, 1.2rem); }
@@ -1163,3 +1162,14 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 [data-widget="shift-linkage"] text { fill: var(--fine-ink); stroke: none; font: 650 30px system-ui; }
 [data-widget="shift-linkage"] output { flex-basis: 100%; text-align: center; font-weight: 650; }
 .shift-gate button[aria-pressed=true] { text-decoration: underline 3px; text-underline-offset: .2em; }
+
+.page figure .truck-selector { max-width: 32rem; margin: auto; }
+.truck-selector text { fill: var(--fine-ink); font: 500 31px system-ui; }
+.truck-selector text:is(:first-child, :nth-child(4)) { font-weight: 750; }
+.page figure a.shift-photo {
+  position: relative; width: 100%; max-width: 28rem; margin: auto;
+  overflow: hidden; background: var(--fine-paper); color: var(--fine-ink);
+  text-decoration: none; text-align: center; font: 650 .96rem/2 system-ui;
+}
+.page figure .shift-photo img { width: 100%; max-height: none; border-radius: 0; }
+.shift-photo svg { position: absolute; top: 0; left: 0; width: 100%; }

@@ -312,25 +312,29 @@ both a range section and a splitter.
 gear lever with two extra controls on its knob.
 
 <figure>
-<svg viewBox="0 0 640 260" role="img" aria-label="A schematic truck gear knob with a splitter button on its side and a range selector below the front of the knob.">
-  <rect x="253" y="140" width="38" height="106" rx="11" fill="#8a98a5" stroke="#34495e" stroke-width="2"/>
-  <rect x="224" y="30" width="96" height="125" rx="27" fill="#34495e" stroke="#203040" stroke-width="3"/>
-  <rect x="237" y="44" width="69" height="60" rx="12" fill="#526474"/>
-  <path d="M250 61V86 M271 61V86 M293 61V86 M250 73H293" stroke="#e8edf2" stroke-width="3" stroke-linecap="round" fill="none"/>
-  <rect x="314" y="65" width="22" height="32" rx="5" fill="#d58a36" stroke="#744819" stroke-width="2"/>
-  <path d="M247 135H297L290 160H254Z" fill="#6aa2d1" stroke="#294c70" stroke-width="2"/>
-  <g stroke="#66788a" stroke-width="1.7" fill="none" stroke-linecap="round">
-    <path d="M224 55H176L150 43"/>
-    <path d="M336 81H365L390 64"/>
-    <path d="M297 147H356L390 165"/>
+<svg class="truck-selector figure-svg" viewBox="0 0 640 416" role="img" aria-label="A schematic truck gear knob with a splitter button on its side and a range selector below the front of the knob.">
+  <rect width="640" height="416" rx="12" fill="var(--fine-paper)"/>
+  <g fill="var(--fine-face)" stroke="var(--fine-ink)" stroke-width="var(--fine-outline)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M105 232H181V392H105Z" fill="var(--fine-edge)"/>
+    <path d="M119 314V390M168 314V390" stroke-width="var(--fine-seam)"/>
+    <path d="M30 123Q30 40 113 33H173Q256 40 256 123V206Q256 242 199 273H87Q30 242 30 206Z"/>
+    <rect x="65" y="57" width="156" height="111" rx="36" fill="var(--fine-edge)"/>
+    <path d="M94 84V141M143 84V141M192 84V141M94 112H192" stroke-width="6" fill="none"/>
+    <path d="M34 211Q138 238 252 211" stroke-width="var(--fine-seam)" fill="none"/>
+    <rect x="241" y="118" width="45" height="83" rx="12" fill="#f4c66c"/>
+    <path d="M251 142H275M251 156H275M251 170H275" stroke-width="var(--fine-seam)"/>
+    <path d="M80 246H206L189 313H97Z" fill="#80c3e2"/>
+    <path d="M91 263H195M94 275H192M97 287H189" stroke-width="var(--fine-seam)"/>
+    <path d="M286 156H308L341 91H366M198 280H269L310 263H341" fill="none"/>
+    <circle cx="286" cy="156" r="5"/><circle cx="198" cy="280" r="5"/>
   </g>
-  <g font-family="system-ui, sans-serif" fill="currentColor" font-size="17">
-    <text x="12" y="39" font-weight="600">Gear knob</text>
-    <text x="12" y="61" font-size="14">Move to select a gear</text>
-    <text x="397" y="59" font-weight="600">Splitter button</text>
-    <text x="397" y="81" font-size="14">Low / high split</text>
-    <text x="397" y="160" font-weight="600">Range selector</text>
-    <text x="397" y="182" font-size="14">Low / high range</text>
+  <g>
+    <text x="352" y="72">Splitter button</text>
+    <text x="352" y="134">Same lever</text>
+    <text x="352" y="171">position</text>
+    <text x="321" y="245">Range selector</text>
+    <text x="321" y="309">Range changes</text>
+    <text x="321" y="346">in neutral</text>
   </g>
 </svg>
 <figcaption>Schematic of a truck gear knob. The position and shape of the controls vary between models.</figcaption>
@@ -394,7 +398,17 @@ reduces driver workload and helps optimise fuel consumption.
 <span class="sources">[Volvo on I-Shift controls](https://www.volvotrucks.in/content/volvo-trucks/india/en-in/trucks/features/i-shift) · [Volvo’s comparison of torque during a shift](https://www.volvotrucks.com/en-en/news-stories/stories/2016/oct/one-minute-ishift-dual-clutch.html)</span>
 
 <figure>
+<a class="image-link shift-photo" href="img/anatomy/truck-gearbox-amt.jpg" target="_blank" rel="noopener">
 <img src="img/anatomy/truck-gearbox-amt.jpg" alt="A Volvo I-Shift gear-change unit removed from the gearbox, with three curved shift forks protruding from its housing.">
+<svg viewBox="0 0 500 375" aria-hidden="true">
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none" >
+    <path d="M209 348L184 302L193 270M269 348L259 310L236 281M323 348L367 315L380 276" stroke="var(--fine-ink)" stroke-width="6"/>
+    <path d="M209 348L184 302L193 270M269 348L259 310L236 281M323 348L367 315L380 276" stroke="var(--fine-paper)" stroke-width="2.5"/>
+  </g>
+  <g fill="var(--fine-accent)" stroke="var(--fine-ink)" stroke-width="2"><circle cx="193" cy="270" r="6"/><circle cx="236" cy="281" r="6"/><circle cx="380" cy="276" r="6"/></g>
+</svg>
+<span>Shift forks</span>
+</a>
 <figcaption>The Volvo I-Shift unit that moves the shift forks. Photo by Panoha, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:I_shift_gear_change_unit.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
 
@@ -448,7 +462,17 @@ Sequential gearboxes are particularly common in motorcycles and purpose-built ra
 ![Four gear pairs mesh between the input and output shafts. The left fork stays centred between first and second. As the drum turns, its curved groove moves the right fork and collar from third to fourth.](img/sequential-four-speed.svg "The right-hand collar releases third gear and locks fourth to the output shaft. The left fork stays put because its pin follows a straight section of the groove. Gold marks the pair carrying the drive.")
 
 <figure>
+<a class="image-link shift-photo" href="img/gearbox-sequential-aprilia.jpg" target="_blank" rel="noopener">
 <img src="img/gearbox-sequential-aprilia.jpg" alt="The Aprilia RS 250 gearbox removed from its case, with two parallel rows of meshing gears on a workbench.">
+<svg viewBox="0 0 500 481.6" aria-hidden="true">
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="12 8">
+    <path d="M92 249L256 85M151 373L335 189" stroke="var(--fine-ink)" stroke-width="6"/>
+    <path d="M92 249L256 85M151 373L335 189" stroke="var(--fine-paper)" stroke-width="2.5"/>
+  </g>
+  <g fill="var(--fine-accent)" stroke="var(--fine-ink)" stroke-width="2"></g>
+</svg>
+<span>Parallel shafts</span>
+</a>
 <figcaption>The removable sequential gearbox from an Aprilia RS 250 motorcycle. Photo by Helfer1982, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Kassettengetriebe_Aprilia_RS_250.jpg">Wikimedia Commons</a>.</figcaption>
 </figure>
 
