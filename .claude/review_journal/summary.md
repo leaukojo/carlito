@@ -2,7 +2,7 @@
 
 Protocol: `.claude/skills/review-continue/SKILL.md`. Launch with "continue reviewing".
 
-`COMPROMISE` mentions at bf0fb55: 34 in `src kit tools tests`, 19 in `docs` (count with
+`COMPROMISE` mentions at 9180f19: 34 in `src kit tools tests`, 19 in `docs` (count with
 `grep -rI COMPROMISE <dirs> | wc -l`). Goal: only real ones keep the label.
 
 Past sessions: `sessions/`, each named by its date and item; a deleted one is in git history.
@@ -79,7 +79,7 @@ Sizes are GDScript lines at 716bf06, rounded. A unit's tests and `docs/` pages g
 | 4d | Vehicle base: brakes, hold, lamps, horn | `brake_sizing.gd`, `brake_thermal.gd`, `hill_hold.gd`, `lamp_set.gd`, `horn.gd`; `tests/test_brake_thermal.gd`, `test_brake_fade_wiring.gd`, `test_hill_hold.gd`, `test_lamps.gd` | 0.8k + 0.75k tests | | |
 | 4e1 | Vehicle base: the tyres | `tyre_class.gd`, `attachment_catalog.gd`, `src/vehicles/tyres/`; `tests/test_tyre_class.gd` | 0.1k + 0.2k tests | 024ff71 | 1 duplicate test removed; no `COMPROMISE`; the full suite not run after (`sessions/2026-12-01-tyres-4e1.md`) |
 | 4e2 | Vehicle base: the small rest | `vehicle_math.gd`, `chase_camera.gd`, `static_mesh_merge.gd`; `tests/test_vehicle_math.gd`, `test_static_mesh_merge.gd` | 0.6k + 0.7k tests | | |
-| 5 | Towing | `tow_host`, `towed_body`, `articulation`, `coupling_profile` in `src/vehicles/base/`; `tests/test_trailer.gd`, `test_tow_host.gd`, `test_drawbar_trailer.gd` | 3.2k tests | | not reviewed; findings to start from: `sessions/2026-11-19-towing-one-tick-caps.md` § Unit 5 findings |
+| 5 | Towing | `tow_host`, `towed_body`, `articulation`, `coupling_profile` in `src/vehicles/base/`; `tests/test_trailer.gd`, `test_tow_host.gd`, `test_drawbar_trailer.gd` | 3.2k tests | | Tipper reset fixed (`sessions/2026-12-28-tipper-reset.md`). Remaining review notes in `sessions/2026-11-19-towing-one-tick-caps.md` § Unit 5 findings |
 | 6 | Truck | `src/vehicles/truck/`, `tests/test_truck.gd`, `docs/truck.md` | 1.0k | | |
 | 7 | Tractor | `src/vehicles/tractor/`, `tests/test_tractor.gd`, `docs/tractor.md` | 1.7k | | |
 | 8 | Input | `src/input/`, `tests/test_input_arbitration.gd`, `test_key_shaper.gd`, `test_input_map.gd` | 2.1k | | Gear-only fallback tested through BridgeSource (sessions/2026-12-28-input-gear.md). Full review pending. |
