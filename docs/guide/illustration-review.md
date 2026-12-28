@@ -6,13 +6,13 @@
 
 ## Fine Line migration
 
-**Next up — [parking pawl](gearbox-kinds.md#the-parking-pawl)**. Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next up — [differential overview](differentials.md)**. Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 **Redesign, not conversion:** preserve the teaching objective, mechanical meaning and required interactive behaviour, not the original composition or geometry. Use Fine Line as the primary design language; freely rethink layout, viewpoint, shapes, labels and visual hierarchy when a clearer, more polished and consistent result is possible. Prefer a coherent new illustration to a close tracing of the old one.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map, governor droop, the camshaft, the cylinder head cutaway, camshaft arrangements and the [coupling sequence](illustration-gallery.md#coupling-overview) through the converter torque ratio. Compare the three [other couplings](illustration-gallery.md#wet-multi-plate-starting-clutch) with both states visible. Compare the [gearbox overview](illustration-gallery.md#gearbox-overview), tractor cutaway, gear pair, [bicycle gears](illustration-gallery.md#bicycle-gears), transfer case, [speed and torque by gear](illustration-gallery.md#speed-and-torque-by-gear) and rev matching. Follow the [manual gearbox](illustration-gallery.md#constant-mesh) from the helical pairs to reverse. Compare the [selector rails](illustration-gallery.md#selector-rails), lockout and [synchroniser](illustration-gallery.md#synchroniser-contact) through engagement. Compare the [truck gear knob](illustration-gallery.md#truck-gear-knob), shift forks, dual-clutch shafts and sequential gearbox. Trace the [automatic gearbox](illustration-gallery.md#automatic-planetary-drive) through the output clutches and two sets in series. The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map, governor droop, the camshaft, the cylinder head cutaway, camshaft arrangements and the [coupling sequence](illustration-gallery.md#coupling-overview) through the converter torque ratio. Compare the three [other couplings](illustration-gallery.md#wet-multi-plate-starting-clutch) with both states visible. Compare the [gearbox overview](illustration-gallery.md#gearbox-overview), tractor cutaway, gear pair, [bicycle gears](illustration-gallery.md#bicycle-gears), transfer case, [speed and torque by gear](illustration-gallery.md#speed-and-torque-by-gear) and rev matching. Follow the [manual gearbox](illustration-gallery.md#constant-mesh) from the helical pairs to reverse. Compare the [selector rails](illustration-gallery.md#selector-rails), lockout and [synchroniser](illustration-gallery.md#synchroniser-contact) through engagement. Compare the [truck gear knob](illustration-gallery.md#truck-gear-knob), shift forks, dual-clutch shafts and sequential gearbox. Trace the [automatic gearbox](illustration-gallery.md#automatic-planetary-drive) through the output clutches and two sets in series. Compare the [parking pawl](illustration-gallery.md#parking-pawl), powershift, belt drive, [hydrostatic drive](illustration-gallery.md#hydrostatic-drive), power split and gearbox photos. The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -56,6 +56,9 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 - [x] Automatic planetary drive, output clutches and two sets in series, `bfda44d` to `8773be4`. Local reader in Chromium 156.0.8078.79 with reduced motion, both themes at 1440, 390 and 320 px, normal and 125% text. Opened both disclosures and checked all three output choices and All. The automatic layout alone changes in the shared widget.
   - Tried all eight arrangements and every percentage of the shift in both directions in all three views. Checked the displayed ratio against the speed ramp. The track, panel height and following content stayed within 1 px at a fixed width. Checked pointer dragging, arrow keys, tab switching, play and pause. The original keeps rotating with reduced motion, so the captures match the arrangement and shift progress but differ in tooth position. All ten gallery images decoded at the stated sizes and matched their full-size links. Gallery and docs checks passed.
 
+- [x] Parking pawl through Porsche gearbox, `6c2d9c0` to `839105e`. Ten placements. Checked the local reader and gallery in Chromium 156.0.8078.79 at 1440, 390 and 320 px in both themes, normal and 125% text. The original powershift overflows at 320 px with enlarged text. The new chapter fits. Checked five photo markers and original links. All 40 gallery captures decoded at their listed dimensions and matched their links.
+  - Checked all 16 gears, 101 belt settings in each view, the full drive pedal in both directions, neutral and 91 sun speeds in each range. Panel heights held steady at a fixed view. Tested pointer input, arrow keys, cone visibility, the four phone view options, pause and resume. The original loops can run with reduced motion. The comparison matches settings but angles can differ. At 390 px the circuit view still takes about 846 px, with the shaft end available separately.
+
 ### Independent visual-direction checkpoint
 
 **Independent review complete. Keep Fine Line and Quick access.** No change of direction needs approval. I compared all 20 [gallery entries](illustration-gallery.md) with the reference and sampled the rendered Engine, Weight transfer and Forces chapters at `dcd595b` in Chromium 156.0.8078.79 with reduced motion, light and dark, at 1440 × 900, 390 × 844 and 320 × 844.
@@ -70,7 +73,7 @@ For the next comparison, identify the relationship a reader should spot first, t
 
 ### Next illustration (after the checkpoint)
 
-Compare the [parking pawl](gearbox-kinds.md#the-parking-pawl) in and out of Park. Keep the pivot fixed and show the clearance before engagement.
+Follow the [differential overview](differentials.md) from the gearbox to the two driven wheels. Keep left and right consistent with the rack and gear views.
 
 ### Preparation checks
 
@@ -94,7 +97,7 @@ Each row describes a group of related illustrations. Start with the first unfini
 | Visual-direction checkpoint | [Complete](#independent-visual-direction-checkpoint). Keep Fine Line and Quick access. |
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
-| Engine and driveline | All 24 engine placements complete through [Camshaft arrangements](illustration-gallery.md#camshaft-arrangements). All 18 coupling placements complete through [Converter torque ratio](illustration-gallery.md#converter-torque-ratio). All three [other couplings](other-couplings.md) complete. All eight gearbox placements complete through [Rev matching](illustration-gallery.md#rev-matching). Kinds of gearbox complete through [planetary sets in series](illustration-gallery.md#planetary-sets-in-series). [Parking pawl](gearbox-kinds.md#the-parking-pawl) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
+| Engine and driveline | All 24 engine placements complete through [Camshaft arrangements](illustration-gallery.md#camshaft-arrangements). All 18 coupling placements complete through [Converter torque ratio](illustration-gallery.md#converter-torque-ratio). All three [other couplings](other-couplings.md) complete. All eight gearbox placements complete through [Rev matching](illustration-gallery.md#rev-matching). All 34 Kinds of gearbox placements complete through the [Porsche gearbox](illustration-gallery.md#porsche-gearbox). [Differential overview](differentials.md) next, then the remaining [engine and driveline inventory](#engine-and-driveline). |
 | Tyres and handling | The rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
 | Trucks and tractors | [Trucks](truck.md), [tractors](tractor.md), [towing, implements and air supply](#trucks-and-tractors). Check shared vehicle views in every chapter that uses them. |
@@ -431,16 +434,16 @@ The collar, lever and synchroniser use a slider, gear buttons and playback for r
 - [x] Widget `planetary-drive` (automatic) — [Automatic planetary drive](illustration-gallery.md#automatic-planetary-drive).
 - [x] `img/planetary-output-clutches.svg` (expand) — [Planetary output clutches](illustration-gallery.md#planetary-output-clutches).
 - [x] `img/planetary-series.svg` (expand) — [Planetary sets in series](illustration-gallery.md#planetary-sets-in-series).
-- [ ] `img/parking-pawl.svg`
-- [ ] Widget `powershift-ranges` (expand)
-- [ ] Widget `belt-cvt`
-- [ ] `img/cvt-pulley.jpg`
-- [ ] `img/cvt-van-doorne.jpg`
-- [ ] `img/cvt-scooter.jpg`
-- [ ] `img/cvt-toyota-cutaway.jpg`
-- [ ] Widget `hydrostatic`
-- [ ] Widget `planetary-drive` (power split)
-- [ ] `img/gearbox-cutaway-manual.jpg`
+- [x] `img/parking-pawl.svg` — [Parking pawl](illustration-gallery.md#parking-pawl).
+- [x] Widget `powershift-ranges` (expand) — [Powershift ranges](illustration-gallery.md#powershift-ranges).
+- [x] Widget `belt-cvt` — [Belt CVT](illustration-gallery.md#belt-cvt).
+- [x] `img/cvt-pulley.jpg` — [Pulley faces](illustration-gallery.md#pulley-faces).
+- [x] `img/cvt-van-doorne.jpg` — [Van Doorne transmission](illustration-gallery.md#van-doorne-transmission).
+- [x] `img/cvt-scooter.jpg` — [Scooter belt](illustration-gallery.md#scooter-belt).
+- [x] `img/cvt-toyota-cutaway.jpg` — [Toyota steel belt](illustration-gallery.md#toyota-steel-belt).
+- [x] Widget `hydrostatic` — [Hydrostatic drive](illustration-gallery.md#hydrostatic-drive).
+- [x] Widget `planetary-drive` (power split) — [Power split](illustration-gallery.md#power-split).
+- [x] `img/gearbox-cutaway-manual.jpg` — [Porsche gearbox](illustration-gallery.md#porsche-gearbox).
 
 </details>
 

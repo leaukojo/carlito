@@ -2010,9 +2010,249 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (bfda44d)](https://github.co
   <a href="img/review/at-series-8773be4-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="257" height="313" src="img/review/at-series-8773be4-320.webp" alt="Three turn marks on each carrier lead to four at the ring. Open full size."></a>
 </div>
 
+## Parking pawl
+
+<!-- Compared: gearbox-kinds.md `img/parking-pawl.svg` -->
+
+**Parking pawl · Ready for human review** · [Open the chapter](gearbox-kinds.md#the-parking-pawl) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Follow the orange tip past the tooth tops. The pivot stays put while the tip moves into the gap.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (6c2d9c0)](https://github.com/leaukojo/carlito/commit/6c2d9c0522912054dff2c6ea5ac252fe41036833) · [After (839105e)](https://github.com/leaukojo/carlito/commit/839105e52f6cbaecbd339f169a1fe82451d2192b)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/park-pawl-6c2d9c0-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="315" src="img/review/park-pawl-6c2d9c0-1440.webp" alt="Two small gears side by side. Open full size."></a>
+  <a href="img/review/park-pawl-839105e-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="566" src="img/review/park-pawl-839105e-1440.webp" alt="Aligned gears with clearance marked above the first. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/park-pawl-6c2d9c0-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="229" src="img/review/park-pawl-6c2d9c0-320.webp" alt="Two small gears side by side. Open full size."></a>
+  <a href="img/review/park-pawl-839105e-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="410" src="img/review/park-pawl-839105e-320.webp" alt="Aligned gears with clearance marked above the first. Open full size."></a>
+</div>
+
+## Powershift ranges
+
+<!-- Compared: gearbox-kinds.md Widget `powershift-ranges` (expand) -->
+
+**Powershift ranges · Ready for human review** · [Open the chapter](gearbox-kinds.md#partial-and-full-powershift) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Gear 4 uses step 4 and range A. Select 5 in the chapter to see both clutches change together.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (6c2d9c0)](https://github.com/leaukojo/carlito/commit/6c2d9c0522912054dff2c6ea5ac252fe41036833) · [After (839105e)](https://github.com/leaukojo/carlito/commit/839105e52f6cbaecbd339f169a1fe82451d2192b)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/park-step-6c2d9c0-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="737" height="782" src="img/review/park-step-6c2d9c0-1440.webp" alt="Gear 4 selected below two banks of clutches. Open full size."></a>
+  <a href="img/review/park-step-839105e-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="737" height="640" src="img/review/park-step-839105e-1440.webp" alt="The step and range stand out on a light panel above the compact gear grid. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/park-step-6c2d9c0-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="257" height="603" src="img/review/park-step-6c2d9c0-320.webp" alt="Gear 4 selected below two banks of clutches. Open full size."></a>
+  <a href="img/review/park-step-839105e-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="257" height="557" src="img/review/park-step-839105e-320.webp" alt="The step and range stand out on a light panel above the compact gear grid. Open full size."></a>
+</div>
+
+## Belt CVT
+
+<!-- Compared: gearbox-kinds.md Widget `belt-cvt` -->
+
+**Belt CVT · Ready for human review** · [Open the chapter](gearbox-kinds.md#the-belt-cvt) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Compare the short radius at the engine with the long one at the output. At 20 rpm in low, the output turns at 7.3 rpm.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (6c2d9c0)](https://github.com/leaukojo/carlito/commit/6c2d9c0522912054dff2c6ea5ac252fe41036833) · [After (839105e)](https://github.com/leaukojo/carlito/commit/839105e52f6cbaecbd339f169a1fe82451d2192b)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/park-belt-6c2d9c0-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="817" src="img/review/park-belt-6c2d9c0-1440.webp" alt="Speeds are inside the drawing. Open full size."></a>
+  <a href="img/review/park-belt-839105e-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="653" src="img/review/park-belt-839105e-1440.webp" alt="Separate speed labels and a longer phone slider frame the same low ratio. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/park-belt-6c2d9c0-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="523" src="img/review/park-belt-6c2d9c0-320.webp" alt="Speeds are inside the drawing. Open full size."></a>
+  <a href="img/review/park-belt-839105e-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="557" src="img/review/park-belt-839105e-320.webp" alt="Separate speed labels and a longer phone slider frame the same low ratio. Open full size."></a>
+</div>
+
+## Pulley faces
+
+<!-- Compared: gearbox-kinds.md `img/cvt-pulley.jpg` -->
+
+**Pulley faces · Ready for human review** · [Open the chapter](gearbox-kinds.md#the-belt-cvt) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+The shaft runs across the photo. Follow the dark belt down between the two faces.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (6c2d9c0)](https://github.com/leaukojo/carlito/commit/6c2d9c0522912054dff2c6ea5ac252fe41036833) · [After (839105e)](https://github.com/leaukojo/carlito/commit/839105e52f6cbaecbd339f169a1fe82451d2192b)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/park-cvt-pulley-6c2d9c0-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="376" height="302" src="img/review/park-cvt-pulley-6c2d9c0-1440.webp" alt="Side view of a pulley. Open full size."></a>
+  <a href="img/review/park-cvt-pulley-839105e-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="376" height="526" src="img/review/park-cvt-pulley-839105e-1440.webp" alt="Opposing arrows pick out the narrow belt. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/park-cvt-pulley-6c2d9c0-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="326" src="img/review/park-cvt-pulley-6c2d9c0-320.webp" alt="Side view of a pulley. Open full size."></a>
+  <a href="img/review/park-cvt-pulley-839105e-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="529" src="img/review/park-cvt-pulley-839105e-320.webp" alt="Opposing arrows pick out the narrow belt. Open full size."></a>
+</div>
+
+## Van Doorne transmission
+
+<!-- Compared: gearbox-kinds.md `img/cvt-van-doorne.jpg` -->
+
+**Van Doorne transmission · Ready for human review** · [Open the chapter](gearbox-kinds.md#the-belt-cvt) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Start at the bottom right and look for the exposed metal beside the belt.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (6c2d9c0)](https://github.com/leaukojo/carlito/commit/6c2d9c0522912054dff2c6ea5ac252fe41036833) · [After (839105e)](https://github.com/leaukojo/carlito/commit/839105e52f6cbaecbd339f169a1fe82451d2192b)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/park-cvt-van-doorne-6c2d9c0-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="376" height="302" src="img/review/park-cvt-van-doorne-6c2d9c0-1440.webp" alt="Two belts behind a racing car. Open full size."></a>
+  <a href="img/review/park-cvt-van-doorne-839105e-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="376" height="526" src="img/review/park-cvt-van-doorne-839105e-1440.webp" alt="A leader points into the lower pulley groove. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/park-cvt-van-doorne-6c2d9c0-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="294" src="img/review/park-cvt-van-doorne-6c2d9c0-320.webp" alt="Two belts behind a racing car. Open full size."></a>
+  <a href="img/review/park-cvt-van-doorne-839105e-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="325" src="img/review/park-cvt-van-doorne-839105e-320.webp" alt="A leader points into the lower pulley groove. Open full size."></a>
+</div>
+
+## Scooter belt
+
+<!-- Compared: gearbox-kinds.md `img/cvt-scooter.jpg` -->
+
+**Scooter belt · Ready for human review** · [Open the chapter](gearbox-kinds.md#the-belt-cvt) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Trace the upper run from the small pulley to the large one and follow the lower run back.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (6c2d9c0)](https://github.com/leaukojo/carlito/commit/6c2d9c0522912054dff2c6ea5ac252fe41036833) · [After (839105e)](https://github.com/leaukojo/carlito/commit/839105e52f6cbaecbd339f169a1fe82451d2192b)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/park-cvt-scooter-6c2d9c0-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="376" height="302" src="img/review/park-cvt-scooter-6c2d9c0-1440.webp" alt="Scooter transmission with its cover off. Open full size."></a>
+  <a href="img/review/park-cvt-scooter-839105e-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="376" height="604" src="img/review/park-cvt-scooter-839105e-1440.webp" alt="Arrows locate the two straight runs of one belt. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/park-cvt-scooter-6c2d9c0-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="294" src="img/review/park-cvt-scooter-6c2d9c0-320.webp" alt="Scooter transmission with its cover off. Open full size."></a>
+  <a href="img/review/park-cvt-scooter-839105e-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="325" src="img/review/park-cvt-scooter-839105e-320.webp" alt="Arrows locate the two straight runs of one belt. Open full size."></a>
+</div>
+
+## Toyota steel belt
+
+<!-- Compared: gearbox-kinds.md `img/cvt-toyota-cutaway.jpg` -->
+
+**Toyota steel belt · Ready for human review** · [Open the chapter](gearbox-kinds.md#the-belt-cvt) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Look between the arrows below the original label. The narrow bright strip is the steel belt.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (6c2d9c0)](https://github.com/leaukojo/carlito/commit/6c2d9c0522912054dff2c6ea5ac252fe41036833) · [After (839105e)](https://github.com/leaukojo/carlito/commit/839105e52f6cbaecbd339f169a1fe82451d2192b)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/park-cvt-toyota-cutaway-6c2d9c0-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="376" height="302" src="img/review/park-cvt-toyota-cutaway-6c2d9c0-1440.webp" alt="A small upright cutaway. Open full size."></a>
+  <a href="img/review/park-cvt-toyota-cutaway-839105e-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="376" height="604" src="img/review/park-cvt-toyota-cutaway-839105e-1440.webp" alt="The enlarged cutaway shows the closely spaced steel elements. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/park-cvt-toyota-cutaway-6c2d9c0-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="326" src="img/review/park-cvt-toyota-cutaway-6c2d9c0-320.webp" alt="A small upright cutaway. Open full size."></a>
+  <a href="img/review/park-cvt-toyota-cutaway-839105e-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="628" src="img/review/park-cvt-toyota-cutaway-839105e-320.webp" alt="The enlarged cutaway shows the closely spaced steel elements. Open full size."></a>
+</div>
+
+## Hydrostatic drive
+
+<!-- Compared: gearbox-kinds.md Widget `hydrostatic` -->
+
+**Hydrostatic drive · Ready for human review** · [Open the chapter](gearbox-kinds.md#hydrostatic-transmission-hst) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+At a quarter pedal, the pump moves 10 mL per turn and the motor takes 40 mL. Compare 2,000 rpm with 500 rpm. On a phone choose Shaft end to follow the green piston or All to restore the full sequence.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (6c2d9c0)](https://github.com/leaukojo/carlito/commit/6c2d9c0522912054dff2c6ea5ac252fe41036833) · [After (839105e)](https://github.com/leaukojo/carlito/commit/839105e52f6cbaecbd339f169a1fe82451d2192b)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/park-hst-6c2d9c0-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="977" src="img/review/park-hst-6c2d9c0-1440.webp" alt="All three views follow the pedal. Open full size."></a>
+  <a href="img/review/park-hst-839105e-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="1033" src="img/review/park-hst-839105e-1440.webp" alt="The circuit is selected below the two speed readings. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/park-hst-6c2d9c0-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="1287" src="img/review/park-hst-6c2d9c0-320.webp" alt="All three views follow the pedal. Open full size."></a>
+  <a href="img/review/park-hst-839105e-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="883" src="img/review/park-hst-839105e-320.webp" alt="The circuit is selected below the two speed readings. Open full size."></a>
+</div>
+
+## Power split
+
+<!-- Compared: gearbox-kinds.md Widget `planetary-drive` (power split) -->
+
+**Power split · Ready for human review** · [Open the chapter](gearbox-kinds.md#the-tractors-power-split-cvt) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+In low range the ring turns at 600 rpm and the sun at 1,200 rpm. The carrier turns at 750 rpm. The full track lets you adjust the sun without changing the range.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (6c2d9c0)](https://github.com/leaukojo/carlito/commit/6c2d9c0522912054dff2c6ea5ac252fe41036833) · [After (839105e)](https://github.com/leaukojo/carlito/commit/839105e52f6cbaecbd339f169a1fe82451d2192b)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/park-split-6c2d9c0-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="644" src="img/review/park-split-6c2d9c0-1440.webp" alt="Sun speed control inside the hydraulic branch. Open full size."></a>
+  <a href="img/review/park-split-839105e-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="736" src="img/review/park-split-839105e-1440.webp" alt="Three ranges and a wide sun speed control above the branches. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/park-split-6c2d9c0-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="541" src="img/review/park-split-6c2d9c0-320.webp" alt="Sun speed control inside the hydraulic branch. Open full size."></a>
+  <a href="img/review/park-split-839105e-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="624" src="img/review/park-split-839105e-320.webp" alt="Three ranges and a wide sun speed control above the branches. Open full size."></a>
+</div>
+
+## Porsche gearbox
+
+<!-- Compared: gearbox-kinds.md `img/gearbox-cutaway-manual.jpg` -->
+
+**Porsche gearbox · Ready for human review** · [Open the chapter](gearbox-kinds.md#gallery) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Follow both dashed lines across the cutaway to find the two rows of gears. Open the original photograph for an unobstructed view.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (6c2d9c0)](https://github.com/leaukojo/carlito/commit/6c2d9c0522912054dff2c6ea5ac252fe41036833) · [After (839105e)](https://github.com/leaukojo/carlito/commit/839105e52f6cbaecbd339f169a1fe82451d2192b)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/park-gearbox-cutaway-manual-6c2d9c0-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="342" src="img/review/park-gearbox-cutaway-manual-6c2d9c0-1440.webp" alt="Small manual gearbox cutaway. Open full size."></a>
+  <a href="img/review/park-gearbox-cutaway-manual-839105e-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="447" src="img/review/park-gearbox-cutaway-manual-839105e-1440.webp" alt="Parallel guides across the larger gear pairs. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/park-gearbox-cutaway-manual-6c2d9c0-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="294" src="img/review/park-gearbox-cutaway-manual-6c2d9c0-320.webp" alt="Small manual gearbox cutaway. Open full size."></a>
+  <a href="img/review/park-gearbox-cutaway-manual-839105e-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="324" src="img/review/park-gearbox-cutaway-manual-839105e-320.webp" alt="Parallel guides across the larger gear pairs. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-171 placements still need review. Shared illustrations appear under each chapter that uses them.
+161 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -2113,23 +2353,6 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (bfda44d)](https://github.co
 [Open Overview](driveline.md)
 
 - Widget `driveline`
-
-</details>
-
-<details class="review-list"><summary>Kinds of gearbox · 10</summary>
-
-[Open Kinds of gearbox](gearbox-kinds.md)
-
-- `img/parking-pawl.svg`
-- Widget `powershift-ranges` (expand)
-- Widget `belt-cvt`
-- `img/cvt-pulley.jpg`
-- `img/cvt-van-doorne.jpg`
-- `img/cvt-scooter.jpg`
-- `img/cvt-toyota-cutaway.jpg`
-- Widget `hydrostatic`
-- Widget `planetary-drive` (power split)
-- `img/gearbox-cutaway-manual.jpg`
 
 </details>
 
