@@ -6,13 +6,13 @@
 
 ## Fine Line migration
 
-**Next static SVG — [slip ratio](slip.md#a-tyre-needs-slip-to-grip)**. Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Next static SVG — [tyre treads](surfaces.md#tyre-classes)**. Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
 
 **Redesign, not conversion:** preserve the teaching objective, mechanical meaning and required interactive behaviour, not the original composition or geometry. Use Fine Line as the primary design language; freely rethink layout, viewpoint, shapes, labels and visual hierarchy when a clearer, more polished and consistent result is possible. Prefer a coherent new illustration to a close tracing of the old one.
 
 ### Visual review gallery
 
-[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map, governor droop, the camshaft, the cylinder head cutaway, camshaft arrangements and the [coupling sequence](illustration-gallery.md#coupling-overview) through the converter torque ratio. Compare the three [other couplings](illustration-gallery.md#wet-multi-plate-starting-clutch) with both states visible. Compare the [gearbox overview](illustration-gallery.md#gearbox-overview), tractor cutaway, gear pair, [bicycle gears](illustration-gallery.md#bicycle-gears), transfer case, [speed and torque by gear](illustration-gallery.md#speed-and-torque-by-gear) and rev matching. Follow the [manual gearbox](illustration-gallery.md#constant-mesh) from the helical pairs to reverse. Compare the [selector rails](illustration-gallery.md#selector-rails), lockout and [synchroniser](illustration-gallery.md#synchroniser-contact) through engagement. Compare the [truck gear knob](illustration-gallery.md#truck-gear-knob), shift forks, dual-clutch shafts and sequential gearbox. Trace the [automatic gearbox](illustration-gallery.md#automatic-planetary-drive) through the output clutches and two sets in series. Compare the [parking pawl](illustration-gallery.md#parking-pawl), powershift, belt drive, [hydrostatic drive](illustration-gallery.md#hydrostatic-drive), power split and gearbox photos. Follow the [differential](illustration-gallery.md#differential-overview) from the pinion through the [racks](illustration-gallery.md#differential-racks), clutch, lock and [tyre forces](illustration-gallery.md#tyre-force-on-ice). Compare the [fuel sender](illustration-gallery.md#fuel-delivery-and-gauge), jet pump, [ignition sequences](illustration-gallery.md#spark-and-self-ignition) and consumption in [still air](illustration-gallery.md#fuel-consumption-by-speed) and a [headwind](illustration-gallery.md#headwind-at-the-same-speed). Trace the [cooling circuit](illustration-gallery.md#cooling-circuit) and inspect the [radiator cutaway](illustration-gallery.md#radiator-cutaway). Compare the [wax thermostat](illustration-gallery.md#wax-thermostat) and [engine compartment airflow](illustration-gallery.md#engine-compartment-airflow). Follow the [tyre parts](illustration-gallery.md#tyre-parts) through the [grip limit](illustration-gallery.md#grip-limit). The pending list includes the hidden study and repeated uses of shared assets.
+[Open the before/after gallery](illustration-gallery.md). Compare Weight transfer, rollover, the coach tilt table, Forces, the timing drive, variable valve timing, the accessory belt, the diesel cutaway, the air and exhaust paths, the seven engine gallery photos, the engine overview, the four-stroke cycle, the idle screw, the mechanical governor, the carburettor, the torque curve, the turbocharger, the pedal map, governor droop, the camshaft, the cylinder head cutaway, camshaft arrangements and the [coupling sequence](illustration-gallery.md#coupling-overview) through the converter torque ratio. Compare the three [other couplings](illustration-gallery.md#wet-multi-plate-starting-clutch) with both states visible. Compare the [gearbox overview](illustration-gallery.md#gearbox-overview), tractor cutaway, gear pair, [bicycle gears](illustration-gallery.md#bicycle-gears), transfer case, [speed and torque by gear](illustration-gallery.md#speed-and-torque-by-gear) and rev matching. Follow the [manual gearbox](illustration-gallery.md#constant-mesh) from the helical pairs to reverse. Compare the [selector rails](illustration-gallery.md#selector-rails), lockout and [synchroniser](illustration-gallery.md#synchroniser-contact) through engagement. Compare the [truck gear knob](illustration-gallery.md#truck-gear-knob), shift forks, dual-clutch shafts and sequential gearbox. Trace the [automatic gearbox](illustration-gallery.md#automatic-planetary-drive) through the output clutches and two sets in series. Compare the [parking pawl](illustration-gallery.md#parking-pawl), powershift, belt drive, [hydrostatic drive](illustration-gallery.md#hydrostatic-drive), power split and gearbox photos. Follow the [differential](illustration-gallery.md#differential-overview) from the pinion through the [racks](illustration-gallery.md#differential-racks), clutch, lock and [tyre forces](illustration-gallery.md#tyre-force-on-ice). Compare the [fuel sender](illustration-gallery.md#fuel-delivery-and-gauge), jet pump, [ignition sequences](illustration-gallery.md#spark-and-self-ignition) and consumption in [still air](illustration-gallery.md#fuel-consumption-by-speed) and a [headwind](illustration-gallery.md#headwind-at-the-same-speed). Trace the [cooling circuit](illustration-gallery.md#cooling-circuit) and inspect the [radiator cutaway](illustration-gallery.md#radiator-cutaway). Compare the [wax thermostat](illustration-gallery.md#wax-thermostat) and [engine compartment airflow](illustration-gallery.md#engine-compartment-airflow). Follow the [tyre parts](illustration-gallery.md#tyre-parts) through the [grip limit](illustration-gallery.md#grip-limit). Compare [slip ratio](illustration-gallery.md#slip-ratio) and angle, the grip curve, the friction ellipse and [load sensitivity](illustration-gallery.md#load-sensitivity). The pending list includes the hidden study and repeated uses of shared assets.
 
 - [x] Captured the original at `b33f007` and the redesign at `9a0ded5` in Chromium 156.0.8078.79 with reduced motion. Compared braking at 1440 × 900 in light mode, acceleration at 390 × 844 in light mode and cornering at 12 m/s² at 390 × 844 in dark mode. The phone controls and equation now fit, with a taller panel.
 - [x] Checked the gallery at 1440, 390 and 320 px in both themes and ran the docs checker. Screenshots support visual review only. The checker reported the same top-level docs budget overrun as on unchanged `05708fa` (421 characters).
@@ -76,6 +76,10 @@ Run `python3 tools/review_gallery.py` to refresh the pending list from this chec
 
 **Mechanical correction to retain independently of design approval** — In the grip limit diagram, draw the tyre’s push on the road from the contact patch along the surface. The original horizontal arrow floated to the right of the wheel. The load and the approximate 2,500 N limit for μ ≈ 1 are unchanged.
 
+- [x] Slip ratio through load sensitivity, `5c3957b` to `ff4694e`. Checked five static figures and the local gallery in Chromium 156.0.8078.79 with reduced motion at 320, 390 and 1440 px in light and dark at 100% and 125% text. All twenty captures decoded and matched their full-size links. The live widget remains pending.
+
+**Mechanical clarification to retain independently of design approval** — Keep the distinction between signed slip ratio and the magnitude plotted on the grip curve. A locked wheel has ratio −1 and belongs at magnitude 1. The original dot for zero tyre speed was correct. The new speed labels make the calculation explicit.
+
 ### Independent visual-direction checkpoint
 
 **Independent review complete. Keep Fine Line and Quick access.** No change of direction needs approval. I compared all 20 [gallery entries](illustration-gallery.md) with the reference and sampled the rendered Engine, Weight transfer and Forces chapters at `dcd595b` in Chromium 156.0.8078.79 with reduced motion, light and dark, at 1440 × 900, 390 × 844 and 320 × 844.
@@ -90,7 +94,7 @@ For the next comparison, identify the relationship a reader should spot first, t
 
 ### Next illustration (after the checkpoint)
 
-Compare the car and tyre speeds for [rolling, spinning and locked wheels](slip.md#a-tyre-needs-slip-to-grip). The five Tyres and grip photographs remain pending.
+Compare the [eight tread patterns](surfaces.md#tyre-classes) in the same order as the chapter. The Tyres and grip photographs and live slip widget remain pending.
 
 ### Preparation checks
 
@@ -115,7 +119,7 @@ Each row describes a group of related illustrations. Start with the first unfini
 | Review gallery | Update the gallery with each verified batch. |
 | Vehicle loads | [Forces](illustration-gallery.md#forces-on-a-vehicle) complete. Both scales checked against the list. |
 | Engine and driveline | All 24 engine placements complete through [Camshaft arrangements](illustration-gallery.md#camshaft-arrangements). All 18 coupling placements complete through [Converter torque ratio](illustration-gallery.md#converter-torque-ratio). All three [other couplings](other-couplings.md) complete. All eight gearbox placements complete through [Rev matching](illustration-gallery.md#rev-matching). All 34 Kinds of gearbox placements complete through the [Porsche gearbox](illustration-gallery.md#porsche-gearbox). All 12 differential placements complete through the [centre differential](illustration-gallery.md#centre-differential). All four Fuel placements complete through the [consumption plot](illustration-gallery.md#fuel-consumption-by-speed). All four Engine cooling placements complete through [engine compartment airflow](illustration-gallery.md#engine-compartment-airflow). |
-| Tyres and handling | Three [Tyres and grip diagrams](illustration-gallery.md#tyre-parts) compared. Five photos remain, then the rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
+| Tyres and handling | Three [Tyres and grip diagrams](illustration-gallery.md#tyre-parts) compared. All five [static slip diagrams](illustration-gallery.md#slip-ratio) compared. Five photos and the live slip widget remain, then the rest of the [handling inventory](#tyres-and-handling), including steering geometry, slip plots and paths. |
 | Brakes and control | [Brake hardware, heat, ABS and holding](#brakes-and-control). Check the force and slip conventions against the tyre chapter. |
 | Trucks and tractors | [Trucks](truck.md), [tractors](tractor.md), [towing, implements and air supply](#trucks-and-tractors). Check shared vehicle views in every chapter that uses them. |
 | Instruments and auxiliary systems | [Climate control, position and distance](#instruments-and-auxiliary-systems). Include the 3D views. |
@@ -548,12 +552,12 @@ Use the curve and the live marker together. Keep the peak and locked endpoint la
 
 <details><summary>Inventory · 6 items</summary>
 
-- [ ] `img/slip-ratio.svg`
-- [ ] `img/slip-angle.svg`
-- [ ] `img/grip-curve.svg`
+- [x] `img/slip-ratio.svg` — [Slip ratio](illustration-gallery.md#slip-ratio).
+- [x] `img/slip-angle.svg` — [Slip angle](illustration-gallery.md#slip-angle).
+- [x] `img/grip-curve.svg` — [Grip curve](illustration-gallery.md#grip-curve).
 - [ ] Widget `slip-grip`
-- [ ] `img/friction-ellipse.svg`
-- [ ] `img/load-sensitivity.svg`
+- [x] `img/friction-ellipse.svg` — [Friction ellipse](illustration-gallery.md#friction-ellipse).
+- [x] `img/load-sensitivity.svg` — [Load sensitivity](illustration-gallery.md#load-sensitivity).
 
 </details>
 

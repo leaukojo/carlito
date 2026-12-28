@@ -2828,9 +2828,129 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (cd1abe5)](https://github.co
   <a href="img/review/tyre-static-limit-30f01ca-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="259" src="img/review/tyre-static-limit-30f01ca-320.webp" alt="A horizontal scale runs from the contact patch to the grip limit. Open full size."></a>
 </div>
 
+## Slip ratio
+
+<!-- Compared: slip.md `img/slip-ratio.svg` -->
+
+**Slip ratio · Ready for human review** · [Open the chapter](slip.md#slip-ratio-along-the-wheel) · [See the checks](illustration-review.md#slip-and-the-grip-curve)
+
+Hold the car speed at 20 m/s. Read the three tyre speeds and check how the sign of the ratio changes.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (5c3957b)](https://github.com/leaukojo/carlito/commit/5c3957b0c8a44bba392005507e3698fe58dbd50a) · [After (ff4694e)](https://github.com/leaukojo/carlito/commit/ff4694e61bacae1f8cd354a0388899baf6cb58a5)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/slip-static-ratio-5c3957b-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="509" src="img/review/slip-static-ratio-5c3957b-1440.webp" alt="Horizontal bars compare car and tyre speeds. Open full size."></a>
+  <a href="img/review/slip-static-ratio-ff4694e-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="572" src="img/review/slip-static-ratio-ff4694e-1440.webp" alt="Vertical bars share a scale and give the speeds for ratios 0, +1 and −1. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/slip-static-ratio-5c3957b-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="234" src="img/review/slip-static-ratio-5c3957b-320.webp" alt="Horizontal bars compare car and tyre speeds. Open full size."></a>
+  <a href="img/review/slip-static-ratio-ff4694e-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="350" src="img/review/slip-static-ratio-ff4694e-320.webp" alt="Vertical bars share a scale and give the speeds for ratios 0, +1 and −1. Open full size."></a>
+</div>
+
+## Slip angle
+
+<!-- Compared: slip.md `img/slip-angle.svg` -->
+
+**Slip angle · Ready for human review** · [Open the chapter](slip.md#slip-angle-across-the-wheel) · [See the checks](illustration-review.md#slip-and-the-grip-curve)
+
+Compare the dashed heading with the blue travel arrow. The right angle shows why the lateral force points slightly backwards relative to travel.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (5c3957b)](https://github.com/leaukojo/carlito/commit/5c3957b0c8a44bba392005507e3698fe58dbd50a) · [After (ff4694e)](https://github.com/leaukojo/carlito/commit/ff4694e61bacae1f8cd354a0388899baf6cb58a5)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/slip-static-angle-5c3957b-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="487" src="img/review/slip-static-angle-5c3957b-1440.webp" alt="Heading and travel meet above the wheel. Open full size."></a>
+  <a href="img/review/slip-static-angle-ff4694e-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="511" src="img/review/slip-static-angle-ff4694e-1440.webp" alt="The marked right angle connects the sideways force to the tyre heading. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/slip-static-angle-5c3957b-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="226" src="img/review/slip-static-angle-5c3957b-320.webp" alt="Heading and travel meet above the wheel. Open full size."></a>
+  <a href="img/review/slip-static-angle-ff4694e-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="316" src="img/review/slip-static-angle-ff4694e-320.webp" alt="The marked right angle connects the sideways force to the tyre heading. Open full size."></a>
+</div>
+
+## Grip curve
+
+<!-- Compared: slip.md `img/grip-curve.svg` -->
+
+**Grip curve · Ready for human review** · [Open the chapter](slip.md#the-grip-curve) · [See the checks](illustration-review.md#slip-and-the-grip-curve)
+
+Compare the force at the peak with the force at a locked wheel. The horizontal scale uses the size of the slip, so both −1 and +1 land at the right edge.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (5c3957b)](https://github.com/leaukojo/carlito/commit/5c3957b0c8a44bba392005507e3698fe58dbd50a) · [After (ff4694e)](https://github.com/leaukojo/carlito/commit/ff4694e61bacae1f8cd354a0388899baf6cb58a5)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/slip-static-curve-5c3957b-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="561" src="img/review/slip-static-curve-5c3957b-1440.webp" alt="Small notes sit above and below the curve. Open full size."></a>
+  <a href="img/review/slip-static-curve-ff4694e-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="450" src="img/review/slip-static-curve-ff4694e-1440.webp" alt="The peak and the endpoint have direct labels on a plot of slip magnitude. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/slip-static-curve-5c3957b-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="229" src="img/review/slip-static-curve-5c3957b-320.webp" alt="Small notes sit above and below the curve. Open full size."></a>
+  <a href="img/review/slip-static-curve-ff4694e-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="259" src="img/review/slip-static-curve-ff4694e-320.webp" alt="The peak and the endpoint have direct labels on a plot of slip magnitude. Open full size."></a>
+</div>
+
+## Friction ellipse
+
+<!-- Compared: slip.md `img/friction-ellipse.svg` -->
+
+**Friction ellipse · Ready for human review** · [Open the chapter](slip.md#sharing-grip-between-braking-and-turning) · [See the checks](illustration-review.md#slip-and-the-grip-curve)
+
+Trace the dashed lines back to the axes. The orange arrow reaches the boundary with less braking and less turning than either blue arrow alone.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (5c3957b)](https://github.com/leaukojo/carlito/commit/5c3957b0c8a44bba392005507e3698fe58dbd50a) · [After (ff4694e)](https://github.com/leaukojo/carlito/commit/ff4694e61bacae1f8cd354a0388899baf6cb58a5)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/slip-static-ellipse-5c3957b-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="579" src="img/review/slip-static-ellipse-5c3957b-1440.webp" alt="Three lines show separate and combined forces. Open full size."></a>
+  <a href="img/review/slip-static-ellipse-ff4694e-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="549" src="img/review/slip-static-ellipse-ff4694e-1440.webp" alt="Dashed projections show the two components of the combined force. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/slip-static-ellipse-5c3957b-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="236" src="img/review/slip-static-ellipse-5c3957b-320.webp" alt="Three lines show separate and combined forces. Open full size."></a>
+  <a href="img/review/slip-static-ellipse-ff4694e-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="313" src="img/review/slip-static-ellipse-ff4694e-320.webp" alt="Dashed projections show the two components of the combined force. Open full size."></a>
+</div>
+
+## Load sensitivity
+
+<!-- Compared: slip.md `img/load-sensitivity.svg` -->
+
+**Load sensitivity · Ready for human review** · [Open the chapter](slip.md#a-tyre-pressed-harder-grips-more-but-not-in-proportion) · [See the checks](illustration-review.md#slip-and-the-grip-curve)
+
+Read the two blue lengths against the same scale. The hatched gap shows how far the example falls short of twice the original grip.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (5c3957b)](https://github.com/leaukojo/carlito/commit/5c3957b0c8a44bba392005507e3698fe58dbd50a) · [After (ff4694e)](https://github.com/leaukojo/carlito/commit/ff4694e61bacae1f8cd354a0388899baf6cb58a5)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/slip-static-load-5c3957b-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="487" src="img/review/slip-static-load-5c3957b-1440.webp" alt="Stacked weights sit above two bars. Open full size."></a>
+  <a href="img/review/slip-static-load-ff4694e-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="390" src="img/review/slip-static-load-ff4694e-1440.webp" alt="The horizontal grip bars end at 1 and 1.8, leaving a hatched gap to 2. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/slip-static-load-5c3957b-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="202" src="img/review/slip-static-load-5c3957b-320.webp" alt="Stacked weights sit above two bars. Open full size."></a>
+  <a href="img/review/slip-static-load-ff4694e-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="227" src="img/review/slip-static-load-ff4694e-320.webp" alt="The horizontal grip bars end at 1 and 1.8, leaving a hatched gap to 2. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-139 placements still need review. Shared illustrations appear under each chapter that uses them.
+134 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -2946,16 +3066,11 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (cd1abe5)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>Slip and the grip curve · 6</summary>
+<details class="review-list"><summary>Slip and the grip curve · 1</summary>
 
 [Open Slip and the grip curve](slip.md)
 
-- `img/slip-ratio.svg`
-- `img/slip-angle.svg`
-- `img/grip-curve.svg`
 - Widget `slip-grip`
-- `img/friction-ellipse.svg`
-- `img/load-sensitivity.svg`
 
 </details>
 
