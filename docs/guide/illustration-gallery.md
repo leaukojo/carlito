@@ -1945,9 +1945,74 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (de1271b)](https://github.co
   <a href="img/review/tk-rows-4369276-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="410" src="img/review/tk-rows-4369276-320.webp" alt="Two dashed guides trace the gear rows. Open full size."></a>
 </div>
 
+## Automatic planetary drive
+
+<!-- Compared: gearbox-kinds.md Widget `planetary-drive` (automatic) -->
+
+**Automatic planetary drive · Ready for human review** · [Open the chapter](gearbox-kinds.md#the-automatic-gearbox) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+In reverse, the brake holds the blue carrier. Follow the white marks on the sun and ring as they turn in opposite directions. On the phone, look for the slipping ring clutch during the shift. The carrier stays connected to the output.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (bfda44d)](https://github.com/leaukojo/carlito/commit/bfda44db6c3f06e8746c4d6eb622e62a94ea6af8) · [After (8773be4)](https://github.com/leaukojo/carlito/commit/8773be4af7d52c4fee0282592100cb6a7b879c98)
+
+**1440 × 900 · Light · Reverse · −3:1**
+
+<div class="review-pair">
+  <a href="img/review/at-drive-bfda44d-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="769" height="925" src="img/review/at-drive-bfda44d-1440.webp" alt="The cutaway and connections share a panel. Open full size."></a>
+  <a href="img/review/at-drive-8773be4-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="769" height="634" src="img/review/at-drive-8773be4-1440.webp" alt="The fixed pins let the planets spin while the carrier stands still. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Low to Direct · 60% · 2.50:1**
+
+<div class="review-pair">
+  <a href="img/review/at-drive-bfda44d-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="941" src="img/review/at-drive-bfda44d-320.webp" alt="The connection diagram sits above the cutaway. Open full size."></a>
+  <a href="img/review/at-drive-8773be4-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="849" src="img/review/at-drive-8773be4-320.webp" alt="Connections shows the ring brake open and the clutch slipping. Open full size."></a>
+</div>
+
+## Planetary output clutches
+
+<!-- Compared: gearbox-kinds.md `img/planetary-output-clutches.svg` (expand) -->
+
+**Planetary output clutches · Ready for human review** · [Open the chapter](gearbox-kinds.md#the-automatic-gearbox) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Look for the two plates that touch under the green output drum. From left to right the three clutches connect the ring, carrier and sun. On the phone choose Reverse or Overdrive to move the contact without moving the shafts.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (bfda44d)](https://github.com/leaukojo/carlito/commit/bfda44db6c3f06e8746c4d6eb622e62a94ea6af8) · [After (8773be4)](https://github.com/leaukojo/carlito/commit/8773be4af7d52c4fee0282592100cb6a7b879c98)
+
+**1440 × 900 · Light · All three outputs**
+
+<div class="review-pair">
+  <a href="img/review/at-clutch-bfda44d-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="737" height="854" src="img/review/at-clutch-bfda44d-1440.webp" alt="Three small sections with a shared key. Open full size."></a>
+  <a href="img/review/at-clutch-8773be4-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="737" height="1261" src="img/review/at-clutch-8773be4-1440.webp" alt="The engaged clutch and held member are named above each section. Open full size."></a>
+</div>
+
+**320 × 844 · Dark · Low gear · 4:1**
+
+<div class="review-pair">
+  <a href="img/review/at-clutch-bfda44d-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="257" height="381" src="img/review/at-clutch-bfda44d-320.webp" alt="All three sections shrink to fit the phone. Open full size."></a>
+  <a href="img/review/at-clutch-8773be4-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="257" height="381" src="img/review/at-clutch-8773be4-320.webp" alt="Low shows the carrier connected and ring held. All restores the comparison. Open full size."></a>
+</div>
+
+## Planetary sets in series
+
+<!-- Compared: gearbox-kinds.md `img/planetary-series.svg` (expand) -->
+
+**Planetary sets in series · Ready for human review** · [Open the chapter](gearbox-kinds.md#the-automatic-gearbox) · [See the checks](illustration-review.md#kinds-of-gearbox)
+
+Follow the three carrier turns down to the second set. Its sun is held, so the ring makes four turns. Twelve turns in and four out give 3:1.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (bfda44d)](https://github.com/leaukojo/carlito/commit/bfda44db6c3f06e8746c4d6eb622e62a94ea6af8) · [After (8773be4)](https://github.com/leaukojo/carlito/commit/8773be4af7d52c4fee0282592100cb6a7b879c98)
+
+**320 × 844 · Dark · 12 turns in · 4 out**
+
+<div class="review-pair">
+  <a href="img/review/at-series-bfda44d-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="257" height="182" src="img/review/at-series-bfda44d-320.webp" alt="A horizontal diagram compares one and two sets. Open full size."></a>
+  <a href="img/review/at-series-8773be4-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="257" height="313" src="img/review/at-series-8773be4-320.webp" alt="Three turn marks on each carrier lead to four at the ring. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-174 placements still need review. Shared illustrations appear under each chapter that uses them.
+171 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -2051,13 +2116,10 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (de1271b)](https://github.co
 
 </details>
 
-<details class="review-list"><summary>Kinds of gearbox · 13</summary>
+<details class="review-list"><summary>Kinds of gearbox · 10</summary>
 
 [Open Kinds of gearbox](gearbox-kinds.md)
 
-- Widget `planetary-drive` (automatic)
-- `img/planetary-output-clutches.svg` (expand)
-- `img/planetary-series.svg` (expand)
 - `img/parking-pawl.svg`
 - Widget `powershift-ranges` (expand)
 - Widget `belt-cvt`
