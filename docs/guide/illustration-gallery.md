@@ -2250,9 +2250,297 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (6c2d9c0)](https://github.co
   <a href="img/review/park-gearbox-cutaway-manual-839105e-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="324" src="img/review/park-gearbox-cutaway-manual-839105e-320.webp" alt="Parallel guides across the larger gear pairs. Open full size."></a>
 </div>
 
+## Differential overview
+
+<!-- Compared: differentials.md `img/differential-overview.svg` -->
+
+**Differential overview · Ready for human review** · [Open the chapter](differentials.md) · [See the checks](illustration-review.md#differentials-and-four-wheel-drive)
+
+Follow the drive shaft down to the pinion. The ring gear turns the carrier, and the two half-shafts lead out to the wheels.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (87251e2)](https://github.com/leaukojo/carlito/commit/87251e287ab7ea2974ef907a3766c5174741a11c) · [After (f9c8609)](https://github.com/leaukojo/carlito/commit/f9c8609ed214a3aa3e796f46c0204e9d5535d58a)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/axle-overview-87251e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="428" src="img/review/axle-overview-87251e2-1440.webp" alt="A side-to-side power path inside a car outline. Open full size."></a>
+  <a href="img/review/axle-overview-f9c8609-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="524" src="img/review/axle-overview-f9c8609-1440.webp" alt="The rear axle fills the width, with the pinion directly above it. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/axle-overview-87251e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="253" src="img/review/axle-overview-87251e2-320.webp" alt="A side-to-side power path inside a car outline. Open full size."></a>
+  <a href="img/review/axle-overview-f9c8609-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="332" src="img/review/axle-overview-f9c8609-320.webp" alt="The rear axle fills the width, with the pinion directly above it. Open full size."></a>
+</div>
+
+## Final drive
+
+<!-- Compared: differentials.md Widget `final-drive` -->
+
+**Final drive · Ready for human review** · [Open the chapter](differentials.md#the-final-drive) · [See the checks](illustration-review.md#differentials-and-four-wheel-drive)
+
+Four turns of the ten-tooth pinion give one turn of the forty-tooth ring. Switch to From above in the chapter to see both half-shafts.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (87251e2)](https://github.com/leaukojo/carlito/commit/87251e287ab7ea2974ef907a3766c5174741a11c) · [After (f9c8609)](https://github.com/leaukojo/carlito/commit/f9c8609ed214a3aa3e796f46c0204e9d5535d58a)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/axle-final-87251e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="558" src="img/review/axle-final-87251e2-1440.webp" alt="The angled view has a short slider between counters. Open full size."></a>
+  <a href="img/review/axle-final-f9c8609-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="549" src="img/review/axle-final-f9c8609-1440.webp" alt="The counters name the units and leave the full phone width for the slider. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/axle-final-87251e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="270" src="img/review/axle-final-87251e2-320.webp" alt="The angled view has a short slider between counters. Open full size."></a>
+  <a href="img/review/axle-final-f9c8609-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="320" src="img/review/axle-final-f9c8609-320.webp" alt="The counters name the units and leave the full phone width for the slider. Open full size."></a>
+</div>
+
+## Wheel paths
+
+<!-- Compared: differentials.md Widget `diff-turn` -->
+
+**Wheel paths · Ready for human review** · [Open the chapter](differentials.md#why-wheels-need-to-turn-at-different-speeds) · [See the checks](illustration-review.md#differentials-and-four-wheel-drive)
+
+At 20 km/h on an 8 m bend the front wheels need 18.8 and 21.9 km/h. Compare Without differential to see which way each tyre scrubs.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (87251e2)](https://github.com/leaukojo/carlito/commit/87251e287ab7ea2974ef907a3766c5174741a11c) · [After (f9c8609)](https://github.com/leaukojo/carlito/commit/f9c8609ed214a3aa3e796f46c0204e9d5535d58a)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/axle-turn-87251e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="634" src="img/review/axle-turn-87251e2-1440.webp" alt="The narrow selector cuts off the axle choice. Open full size."></a>
+  <a href="img/review/axle-turn-f9c8609-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="750" src="img/review/axle-turn-f9c8609-1440.webp" alt="Two axle buttons and separate left and right readings. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/axle-turn-87251e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="345" src="img/review/axle-turn-87251e2-320.webp" alt="The narrow selector cuts off the axle choice. Open full size."></a>
+  <a href="img/review/axle-turn-f9c8609-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="497" src="img/review/axle-turn-f9c8609-320.webp" alt="Two axle buttons and separate left and right readings. Open full size."></a>
+</div>
+
+## Differential racks
+
+<!-- Compared: differentials.md Widget `diff-racks` -->
+
+**Differential racks · Ready for human review** · [Open the chapter](differentials.md#the-open-differential) · [See the checks](illustration-review.md#differentials-and-four-wheel-drive)
+
+Hold the left wheel. As the carrier moves, only the bottom rack travels. At the end of the stroke the pin pushes with 100 N and each rack pushes back with 50 N.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (87251e2)](https://github.com/leaukojo/carlito/commit/87251e287ab7ea2974ef907a3766c5174741a11c) · [After (f9c8609)](https://github.com/leaukojo/carlito/commit/f9c8609ed214a3aa3e796f46c0204e9d5535d58a)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/axle-racks-87251e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="481" src="img/review/axle-racks-87251e2-1440.webp" alt="The pin force arrow runs into the spider gear label. Open full size."></a>
+  <a href="img/review/axle-racks-f9c8609-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="580" src="img/review/axle-racks-f9c8609-1440.webp" alt="Loads below the track and the stationary wheel at zero rpm. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/axle-racks-87251e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="298" src="img/review/axle-racks-87251e2-320.webp" alt="The pin force arrow runs into the spider gear label. Open full size."></a>
+  <a href="img/review/axle-racks-f9c8609-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="418" src="img/review/axle-racks-f9c8609-320.webp" alt="Loads below the track and the stationary wheel at zero rpm. Open full size."></a>
+</div>
+
+## Open differential
+
+<!-- Compared: differentials.md Widget `diff-open` -->
+
+**Open differential · Ready for human review** · [Open the chapter](differentials.md#the-open-differential) · [See the checks](illustration-review.md#differentials-and-four-wheel-drive)
+
+In a left turn the left wheel loses 30 rpm and the right gains 30. Follow the carrier and press Step to isolate rotation about the pin.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (87251e2)](https://github.com/leaukojo/carlito/commit/87251e287ab7ea2974ef907a3766c5174741a11c) · [After (f9c8609)](https://github.com/leaukojo/carlito/commit/f9c8609ed214a3aa3e796f46c0204e9d5535d58a)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/axle-open-87251e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="620" src="img/review/axle-open-87251e2-1440.webp" alt="Bevel gears above three unevenly spaced speeds. Open full size."></a>
+  <a href="img/review/axle-open-f9c8609-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="612" src="img/review/axle-open-f9c8609-1440.webp" alt="Three equal columns show 90, 120 and 150 rpm. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/axle-open-87251e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="457" src="img/review/axle-open-87251e2-320.webp" alt="Bevel gears above three unevenly spaced speeds. Open full size."></a>
+  <a href="img/review/axle-open-f9c8609-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="438" src="img/review/axle-open-f9c8609-320.webp" alt="Three equal columns show 90, 120 and 150 rpm. Open full size."></a>
+</div>
+
+## Differential cutaway
+
+<!-- Compared: differentials.md `img/differential-cutaway.jpg` -->
+
+**Differential cutaway · Ready for human review** · [Open the chapter](differentials.md#the-open-differential) · [See the checks](illustration-review.md#differentials-and-four-wheel-drive)
+
+Look for the pinion entering from the right. Its teeth meet the ring gear behind it. Open the photo to see the original without labels.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (87251e2)](https://github.com/leaukojo/carlito/commit/87251e287ab7ea2974ef907a3766c5174741a11c) · [After (f9c8609)](https://github.com/leaukojo/carlito/commit/f9c8609ed214a3aa3e796f46c0204e9d5535d58a)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/axle-photo-87251e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="318" src="img/review/axle-photo-87251e2-1440.webp" alt="An unmarked differential with its housing cut away. Open full size."></a>
+  <a href="img/review/axle-photo-f9c8609-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="438" src="img/review/axle-photo-f9c8609-1440.webp" alt="Leaders locate the teeth of the ring gear and pinion. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/axle-photo-87251e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="270" src="img/review/axle-photo-87251e2-320.webp" alt="An unmarked differential with its housing cut away. Open full size."></a>
+  <a href="img/review/axle-photo-f9c8609-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="270" src="img/review/axle-photo-f9c8609-320.webp" alt="Leaders locate the teeth of the ring gear and pinion. Open full size."></a>
+</div>
+
+## Clutch differential
+
+<!-- Compared: differentials.md Widget `diff-clutch` (expand) -->
+
+**Clutch differential · Ready for human review** · [Open the chapter](differentials.md#clutch-lsd) · [See the checks](illustration-review.md#differentials-and-four-wheel-drive)
+
+With clutches added, the left side gains 75 N·m and the right loses 75 N·m. Compare the unchanged speeds with the open differential above.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (87251e2)](https://github.com/leaukojo/carlito/commit/87251e287ab7ea2974ef907a3766c5174741a11c) · [After (f9c8609)](https://github.com/leaukojo/carlito/commit/f9c8609ed214a3aa3e796f46c0204e9d5535d58a)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/axle-clutch-87251e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="737" height="686" src="img/review/axle-clutch-87251e2-1440.webp" alt="Small speed labels inside the plate drawing. Open full size."></a>
+  <a href="img/review/axle-clutch-f9c8609-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="737" height="661" src="img/review/axle-clutch-f9c8609-1440.webp" alt="The speed strip sits above the 250 and 100 N·m outputs. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/axle-clutch-87251e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="257" height="430" src="img/review/axle-clutch-87251e2-320.webp" alt="Small speed labels inside the plate drawing. Open full size."></a>
+  <a href="img/review/axle-clutch-f9c8609-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="257" height="459" src="img/review/axle-clutch-f9c8609-320.webp" alt="The speed strip sits above the 250 and 100 N·m outputs. Open full size."></a>
+</div>
+
+## Paired pinions
+
+<!-- Compared: differentials.md Widget `diff-open` (Torsen) (expand) -->
+
+**Paired pinions · Ready for human review** · [Open the chapter](differentials.md#torsen) · [See the checks](illustration-review.md#differentials-and-four-wheel-drive)
+
+Compare the left turn with the open differential. The same speeds now sit beneath a pair of helical pinions. Follow carrier is on.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (87251e2)](https://github.com/leaukojo/carlito/commit/87251e287ab7ea2974ef907a3766c5174741a11c) · [After (f9c8609)](https://github.com/leaukojo/carlito/commit/f9c8609ed214a3aa3e796f46c0204e9d5535d58a)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/axle-helical-87251e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="737" height="604" src="img/review/axle-helical-87251e2-1440.webp" alt="The right reading wraps between the number and its unit. Open full size."></a>
+  <a href="img/review/axle-helical-f9c8609-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="737" height="596" src="img/review/axle-helical-f9c8609-1440.webp" alt="The two wheel speeds align on either side of 120 rpm. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/axle-helical-87251e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="257" height="487" src="img/review/axle-helical-87251e2-320.webp" alt="The right reading wraps between the number and its unit. Open full size."></a>
+  <a href="img/review/axle-helical-f9c8609-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="257" height="466" src="img/review/axle-helical-f9c8609-320.webp" alt="The two wheel speeds align on either side of 120 rpm. Open full size."></a>
+</div>
+
+## Sideways thrust
+
+<!-- Compared: differentials.md Widget `diff-torsen` (expand) -->
+
+**Sideways thrust · Ready for human review** · [Open the chapter](differentials.md#torsen) · [See the checks](illustration-review.md#differentials-and-four-wheel-drive)
+
+With More torque selected, follow the horizontal part of the white push to the right. The orange contact marks show where the gear presses on the carrier.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (87251e2)](https://github.com/leaukojo/carlito/commit/87251e287ab7ea2974ef907a3766c5174741a11c) · [After (f9c8609)](https://github.com/leaukojo/carlito/commit/f9c8609ed214a3aa3e796f46c0204e9d5535d58a)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/axle-torsen-87251e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="737" height="597" src="img/review/axle-torsen-87251e2-1440.webp" alt="The force key sits inside the small drawing. Open full size."></a>
+  <a href="img/review/axle-torsen-f9c8609-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="737" height="583" src="img/review/axle-torsen-f9c8609-1440.webp" alt="A separate key identifies the tooth push and its sideways component. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/axle-torsen-87251e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="257" height="370" src="img/review/axle-torsen-87251e2-320.webp" alt="The force key sits inside the small drawing. Open full size."></a>
+  <a href="img/review/axle-torsen-f9c8609-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="257" height="388" src="img/review/axle-torsen-f9c8609-320.webp" alt="A separate key identifies the tooth push and its sideways component. Open full size."></a>
+</div>
+
+## Locking pins
+
+<!-- Compared: differentials.md Widget `diff-clutch` (lock) (expand) -->
+
+**Locking pins · Ready for human review** · [Open the chapter](differentials.md#locking-mechanism) · [See the checks](illustration-review.md#differentials-and-four-wheel-drive)
+
+With Lock selected, the pins enter the right side gear. All three readings now agree at 120 rpm.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (87251e2)](https://github.com/leaukojo/carlito/commit/87251e287ab7ea2974ef907a3766c5174741a11c) · [After (f9c8609)](https://github.com/leaukojo/carlito/commit/f9c8609ed214a3aa3e796f46c0204e9d5535d58a)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/axle-lock-87251e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="737" height="556" src="img/review/axle-lock-87251e2-1440.webp" alt="Three small speed labels above the engaged lock. Open full size."></a>
+  <a href="img/review/axle-lock-f9c8609-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="737" height="524" src="img/review/axle-lock-f9c8609-1440.webp" alt="A single row aligns the equal shaft and carrier speeds. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/axle-lock-87251e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="257" height="299" src="img/review/axle-lock-87251e2-320.webp" alt="Three small speed labels above the engaged lock. Open full size."></a>
+  <a href="img/review/axle-lock-f9c8609-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="257" height="338" src="img/review/axle-lock-f9c8609-320.webp" alt="A single row aligns the equal shaft and carrier speeds. Open full size."></a>
+</div>
+
+## Tyre force on ice
+
+<!-- Compared: differentials.md `img/differential.svg` -->
+
+**Tyre force on ice · Ready for human review** · [Open the chapter](differentials.md#locking-differentials) · [See the checks](illustration-review.md#differentials-and-four-wheel-drive)
+
+Read down the dry rows. With the ice tyre at 250 N, a 2.5 to 1 bias permits 625 N on dry road. The lock lets the dry tyre reach 2,500 N when enough torque is available.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (87251e2)](https://github.com/leaukojo/carlito/commit/87251e287ab7ea2974ef907a3766c5174741a11c) · [After (f9c8609)](https://github.com/leaukojo/carlito/commit/f9c8609ed214a3aa3e796f46c0204e9d5535d58a)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/axle-force-87251e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="487" src="img/review/axle-force-87251e2-1440.webp" alt="Bar lengths indicate the available force. Open full size."></a>
+  <a href="img/review/axle-force-f9c8609-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="484" src="img/review/axle-force-f9c8609-1440.webp" alt="All six bars use the same scale and give the force in newtons. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/axle-force-87251e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="250" src="img/review/axle-force-87251e2-320.webp" alt="Bar lengths indicate the available force. Open full size."></a>
+  <a href="img/review/axle-force-f9c8609-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="333" src="img/review/axle-force-f9c8609-320.webp" alt="All six bars use the same scale and give the force in newtons. Open full size."></a>
+</div>
+
+## Centre differential
+
+<!-- Compared: differentials.md Widget `diff-centre` -->
+
+**Centre differential · Ready for human review** · [Open the chapter](differentials.md#the-centre-differential) · [See the checks](illustration-review.md#differentials-and-four-wheel-drive)
+
+With the centre locked on a 6.7 m bend, compare the speeds the shafts would need for free rolling. The 33 rpm difference explains why a locked driveline can wind up.
+
+Chromium 156.0.8078.79 · Reduced motion · [Before (87251e2)](https://github.com/leaukojo/carlito/commit/87251e287ab7ea2974ef907a3766c5174741a11c) · [After (f9c8609)](https://github.com/leaukojo/carlito/commit/f9c8609ed214a3aa3e796f46c0204e9d5535d58a)
+
+**1440 × 900 · Light**
+
+<div class="review-pair">
+  <a href="img/review/axle-centre-87251e2-1440.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="768" height="565" src="img/review/axle-centre-87251e2-1440.webp" alt="Free-rolling speeds in a paragraph beneath a narrow control. Open full size."></a>
+  <a href="img/review/axle-centre-f9c8609-1440.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="768" height="641" src="img/review/axle-centre-f9c8609-1440.webp" alt="Front and rear readings above the consequence of locking. Open full size."></a>
+</div>
+
+**320 × 844 · Dark**
+
+<div class="review-pair">
+  <a href="img/review/axle-centre-87251e2-320.webp" target="_blank" rel="noopener"><strong>Before</strong><img loading="lazy" width="288" height="415" src="img/review/axle-centre-87251e2-320.webp" alt="Free-rolling speeds in a paragraph beneath a narrow control. Open full size."></a>
+  <a href="img/review/axle-centre-f9c8609-320.webp" target="_blank" rel="noopener"><strong>After</strong><img loading="lazy" width="288" height="473" src="img/review/axle-centre-f9c8609-320.webp" alt="Front and rear readings above the consequence of locking. Open full size."></a>
+</div>
+
 ## Pending illustrations
 
-161 placements still need review. Shared illustrations appear under each chapter that uses them.
+149 placements still need review. Shared illustrations appear under each chapter that uses them.
 
 <details class="review-list"><summary>Driving basics · 1</summary>
 
@@ -2353,25 +2641,6 @@ Chromium 156.0.8078.79 · Reduced motion · [Before (6c2d9c0)](https://github.co
 [Open Overview](driveline.md)
 
 - Widget `driveline`
-
-</details>
-
-<details class="review-list"><summary>Differentials and four-wheel drive · 12</summary>
-
-[Open Differentials and four-wheel drive](differentials.md)
-
-- `img/differential-overview.svg`
-- Widget `final-drive`
-- Widget `diff-turn`
-- Widget `diff-racks`
-- Widget `diff-open`
-- `img/differential-cutaway.jpg`
-- Widget `diff-clutch` (expand)
-- Widget `diff-open` (Torsen) (expand)
-- Widget `diff-torsen` (expand)
-- Widget `diff-clutch` (lock) (expand)
-- `img/differential.svg`
-- Widget `diff-centre`
 
 </details>
 
