@@ -3,7 +3,8 @@
 // consumes a committed JS-global copy so it loads from file:// (Web Serial forces that)
 // with no build step. Run after editing the contract:
 //     node tools/gen_js_contract.mjs
-//     node tools/gen_js_contract.mjs --check   # the gates' form: exit 1 when the copy was stale
+//     node tools/gen_js_contract.mjs --check   # read-only local check, skips absent sibling
+//     node tools/gen_js_contract.mjs --check-required   # require a verified match
 // The body is the contract's own text, verbatim (CRLF -> LF, ends trimmed), and beside it
 // CARLITO_CONTRACT_HASH is the SHA-256 of exactly that text. contract.gd hashes the same bytes,
 // so both sides warn at runtime on a version OR content mismatch, and sloppyCAN CI re-hashes the
@@ -23,10 +24,15 @@ const here = dirname(fileURLToPath(import.meta.url));
 const srcPath = resolve(here, '../contract/carlito_contract.json');
 const outDir = resolve(here, '../../sloppycan');
 const outPath = resolve(outDir, 'js', 'carlito_contract.js');
-const check = process.argv.slice(2).includes('--check');
+const args = process.argv.slice(2);
+const mode = args[0];
+if (args.length > 1 || (mode !== undefined && mode !== '--check' && mode !== '--check-required')) {
+  console.error('Usage: node tools/gen_js_contract.mjs [--check | --check-required]');
+  process.exit(2);
+}
 
 if (!existsSync(outDir)) {
-  if (check) {
+  if (mode === '--check') {
     console.log(`Sibling sloppycan checkout not found at ${outDir}: contract sync check skipped.`);
     process.exit(0);
   }
@@ -52,9 +58,12 @@ const body = `window.CARLITO_CONTRACT = ${source};\nwindow.CARLITO_CONTRACT_HASH
 const text = banner + body;
 // CRLF-normalized: a sloppycan checkout under core.autocrlf is not stale for its line endings.
 const before = existsSync(outPath) ? readFileSync(outPath, 'utf8').replace(/\r\n/g, '\n') : null;
-if (before !== text) writeFileSync(outPath, text);
-console.log(`${before === text ? 'Up to date' : 'Wrote'} ${outPath} (contract v${contract.version} ${hash.slice(0, 12)}, ${contract.signals.length} signals)`);
-if (check && before !== text) {
-  console.error('sloppyCAN contract copy was stale: just regenerated it. Review + commit it in the sloppycan repo.');
-  process.exit(1);
+if (before !== text) {
+  if (mode !== undefined) {
+    console.error(`Contract copy ${before === null ? 'missing' : 'stale'} at ${outPath}. ` +
+      'Review any local edits before running node tools/gen_js_contract.mjs to regenerate.');
+    process.exit(1);
+  }
+  writeFileSync(outPath, text);
 }
+console.log(`${before === text ? 'Up to date' : 'Wrote'} ${outPath} (contract v${contract.version} ${hash.slice(0, 12)}, ${contract.signals.length} signals)`);

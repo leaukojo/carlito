@@ -11,8 +11,8 @@ Rules: `contract/CLAUDE.md`. Steps:
    `status.bits` entry (a new `PA_*` / roster bit likewise); never renumber.
 4. A new "out" signal needs a matching telemetry member var (`to_bridge_dict` walks the property
    list); a new "in" signal needs its `bridge_source.gd` key and arbitration in `src/input/`.
-5. `node tools/gen_js_contract.mjs` (the pre-commit hook also runs it and fails until the copy is
-   committed in `../sloppycan`).
+5. Review sibling edits before running `node tools/gen_js_contract.mjs`. Commit the generated
+   copy in `../sloppycan`. The pre-commit hook only checks the working copy when present.
 6. Run `tests/test_contract.gd`, `test_telemetry.gd`, `test_dashboard.gd`, then the full suite.
 7. Tell the user: the change lands on `dev` in both `carlito` and `sloppycan` and is promoted
    together (`docs/deploying.md` § Contract changes are a paired deploy).

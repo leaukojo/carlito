@@ -125,8 +125,8 @@ web export + level packs) beside a parallel `tracking` job, then `publish-dev` c
 `build/web/` into `gh-pages:/dev/`. For gdUnit4, check the suite summary and honor the
 runner's exit status. For the bake, smoke and tracking runs, check the Godot log verdict and
 the tool's completion output (`[bake] complete: … 0 failed`, `Carlito level OK: <id> (<variant>, baked: <bool>)`,
-the tracking summary, two `steer-wheel floor:` lines). Contract sync is a pre-commit/preflight
-gate, not CI.
+the tracking summary, two `steer-wheel floor:` lines). CI tests the generator on fixtures. Hooks and
+preflight check local sync.
 
 `publish-dev` publishes only when its commit is still `dev`'s tip: of two overlapping pushes,
 the older run skips, so dev never rolls back — and if the newer run fails, dev keeps whatever
@@ -166,11 +166,11 @@ on `dev` in both [`carlito`](https://github.com/leaukojo/carlito) and
 [`sloppycan`](https://github.com/leaukojo/sloppycan) and both promote together. Promoting
 one alone puts a live stable pair on mismatched versions.
 
-The contract check in the pre-commit hook and preflight needs a sibling `../sloppycan`
-checkout. With the sibling missing, the check skips. With a stale copy, even
-`node tools/gen_js_contract.mjs --check` rewrites the JS file in the sibling and reports
-failure. The pre-commit hook expects the updated copy to be committed in sloppyCAN.
-See `contract/CLAUDE.md`.
+Local gates run `node tools/gen_js_contract.mjs --check` read-only. A missing
+sibling skips. A missing or stale copy fails. Review local edits before running
+`node tools/gen_js_contract.mjs` to regenerate. Before promotion, check out both exact
+candidate commits in clean sibling directories (`../sloppycan`) and run
+`node tools/gen_js_contract.mjs --check-required` from Carlito. Only a match passes.
 
 sloppyCAN mirrors this (`main` + `dev`, `gh-pages`, a matching promote workflow) but ships
 no service worker: stable is `https://leaukojo.github.io/sloppycan/`, dev is

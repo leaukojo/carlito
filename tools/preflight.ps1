@@ -54,6 +54,10 @@ Announce 'Head-include sync check'
 node tools/check_head_include.mjs
 if ($LASTEXITCODE -ne 0) { Fail 'head-include sync (export_presets.cfg vs src/bridge/web/head_include.html)' }
 
+Announce 'Contract generator fixture tests'
+node --test tests/gen_js_contract.test.mjs
+if ($LASTEXITCODE -ne 0) { Fail 'contract generator fixtures' }
+
 Announce 'Contract sync check'
 node tools/gen_js_contract.mjs --check
 if ($LASTEXITCODE -ne 0) { Fail 'contract sync' }

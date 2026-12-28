@@ -34,6 +34,9 @@ jobs:
           unzip -q templates.tpz -d /tmp/templates
           mv /tmp/templates/templates/* "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
 
+      - name: Contract generator fixture tests
+        run: node --test tests/gen_js_contract.test.mjs
+
       # export_presets.cfg's pasted Head Include must match its source file verbatim
       # (docs/deploying.md § The web export). GitHub-hosted ubuntu runners ship node.
       - name: Head-include sync check
