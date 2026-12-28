@@ -1,57 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="355" viewBox="0 0 600 355" role="img" aria-labelledby="wt-title wt-desc">
-<title id="wt-title">Wax thermostat, cold and warm</title><desc id="wt-desc">Simplified double-valve thermostat. The piston bears against the fixed housing. Expanding wax moves the capsule and main valve down against a spring, opening the radiator route and closing the bypass.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" class="cool-wax" viewBox="0 0 560 942" style="max-width:33rem;margin:auto">
+<title>One capsule operates both valves</title>
+<desc>The piston stays against its bridge. Expanding wax pushes the capsule down, compressing the spring. The upper disc lifts away from its seat as the lower disc meets the bypass seat.</desc>
 <style>
-.wt{--ink:var(--fig-ink,#1c1c1f);--bg:var(--fig-fill,#f3f1ec);--metal:var(--fig-grid,#e3e0d8);--muted:var(--fig-muted,#60636a);--fluid:var(--fig-orange,#a4490e);--wax:#dcad59}
-@media(prefers-color-scheme:dark){.wt{--ink:var(--fig-ink,#e9e7e2);--bg:var(--fig-fill,#22242a);--metal:var(--fig-grid,#30323a);--muted:var(--fig-muted,#afb1ba);--fluid:var(--fig-orange,#f0a060)}}
-.wt text{font:13px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}.wt .head{font-weight:600;font-size:15px}.wt .small{font-size:11px}.wt .metal{fill:var(--metal);stroke:var(--ink);stroke-width:1.4}.wt .leader{fill:none;stroke:var(--muted);stroke-width:1}.wt .flow{fill:none;stroke:var(--fluid);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cool-wax text { font:600 25px system-ui; fill:var(--fine-ink,#193337); stroke:none }
+.cool-wax .cw-head { font:750 28px system-ui }
+.cool-wax .cw-open { fill:#aa3915 }
 </style>
-<g class="wt"><defs></defs>
-<rect width="600" height="355" rx="12" fill="var(--bg)"/><path d="M300 16V339" stroke="var(--metal)" stroke-width="2"/>
-<g transform="translate(0 0)">
-<text class="head" x="150" y="24">Cold engine</text>
-<path d="M83 52H177V92H195V158H225V192H195V240H160V278H100V240H65V92H83Z" fill="var(--fluid)" fill-opacity=".10" stroke="var(--ink)" stroke-width="1.4"/>
-<path d="M83 52H177M225 158V192M100 278H160" stroke="var(--bg)" stroke-width="4"/>
-<text x="130" y="43" class="small">To radiator</text><text x="256" y="147" class="small">From engine</text><text x="130" y="294" class="small">Bypass</text>
-<path d="M109 83H151" stroke="var(--ink)" stroke-width="4"/>
-<path d="M65 120H100M160 120H195" stroke="var(--ink)" stroke-width="5"/>
-<rect x="96" y="117" width="68" height="6" rx="2" class="metal"/>
-<rect x="119" y="124" width="22" height="61" rx="5" class="metal"/>
-<rect x="123" y="148" width="14" height="32" rx="3" fill="var(--wax)"/>
-<path d="M130 83V148" stroke="var(--ink)" stroke-width="4"/>
-<path d="M104 127.0 L114 133.9 L104 140.8 L114 147.8 L104 154.7 L114 161.6 L104 168.5 L114 175.4 L104 182.3 L114 189.3 L104 196.2 L114 203.1 L104 210.0 M146 127.0 L156 133.9 L146 140.8 L156 147.8 L146 154.7 L156 161.6 L146 168.5 L156 175.4 L146 182.3 L156 189.3 L146 196.2 L156 203.1 L146 210.0" stroke="var(--muted)" stroke-width="2" fill="none"/>
-<path d="M98 210H116M144 210H162" stroke="var(--ink)" stroke-width="3"/>
-<path d="M130 185V215" stroke="var(--ink)" stroke-width="3"/>
-<path d="M65 240H111M149 240H195" stroke="var(--ink)" stroke-width="4"/>
-<rect x="107" y="212" width="46" height="6" rx="2" class="metal"/>
-<path d="M219 175H181V228H139V257.5" class="flow"  stroke-linecap="butt"/><path d="M132.75 257.5 L139 270 L145.25 257.5Z" fill="var(--fluid)" stroke="none"/>
-<text x="30" y="79" class="small">Piston</text><path d="M51 76H72L126 91" class="leader"/>
-<text x="34" y="105" class="small">Main valve</text><path d="M62 109L96 120" class="leader"/>
-<text x="30" y="153" class="small">Spring</text><path d="M52 156H63L104 158" class="leader"/>
-<text x="35" y="202" class="small">Wax</text><text x="35" y="214" class="small">capsule</text><path d="M58 207H77L119 174" class="leader"/>
-<text x="250" y="258" class="small">Bypass valve</text><path d="M211 253L153 215" class="leader"/>
-<text x="150" y="320">Radiator path closed</text><text x="150" y="338" class="small">Bypass open</text>
-</g><g transform="translate(300 0)">
-<text class="head" x="150" y="24">Warm engine</text>
-<path d="M83 52H177V92H195V158H225V192H195V240H160V278H100V240H65V92H83Z" fill="var(--fluid)" fill-opacity=".10" stroke="var(--ink)" stroke-width="1.4"/>
-<path d="M83 52H177M225 158V192M100 278H160" stroke="var(--bg)" stroke-width="4"/>
-<text x="130" y="43" class="small">To radiator</text><text x="256" y="147" class="small">From engine</text><text x="130" y="294" class="small">Bypass</text>
-<path d="M109 83H151" stroke="var(--ink)" stroke-width="4"/>
-<path d="M65 120H100M160 120H195" stroke="var(--ink)" stroke-width="5"/>
-<rect x="96" y="142" width="68" height="6" rx="2" class="metal"/>
-<rect x="119" y="149" width="22" height="61" rx="5" class="metal"/>
-<rect x="123" y="165" width="14" height="40" rx="3" fill="var(--wax)"/>
-<path d="M130 83V165" stroke="var(--ink)" stroke-width="4"/>
-<path d="M104 152.0 L114 156.8 L104 161.7 L114 166.5 L104 171.3 L114 176.2 L104 181.0 L114 185.8 L104 190.7 L114 195.5 L104 200.3 L114 205.2 L104 210.0 M146 152.0 L156 156.8 L146 161.7 L156 166.5 L146 171.3 L156 176.2 L146 181.0 L156 185.8 L146 190.7 L156 195.5 L146 200.3 L156 205.2 L146 210.0" stroke="var(--muted)" stroke-width="2" fill="none"/>
-<path d="M98 210H116M144 210H162" stroke="var(--ink)" stroke-width="3"/>
-<path d="M130 210V240" stroke="var(--ink)" stroke-width="3"/>
-<path d="M65 240H111M149 240H195" stroke="var(--ink)" stroke-width="4"/>
-<rect x="107" y="237" width="46" height="6" rx="2" class="metal"/>
-<path d="M219 175H181V132H149V105H164V69.5" class="flow"  stroke-linecap="butt"/><path d="M170.25 69.5 L164 57 L157.75 69.5Z" fill="var(--fluid)" stroke="none"/>
-<text x="30" y="79" class="small">Piston</text><path d="M51 76H72L126 91" class="leader"/>
-<text x="34" y="105" class="small">Main valve</text><path d="M62 109L96 145" class="leader"/>
-<text x="30" y="153" class="small">Spring</text><path d="M52 156H63L104 170" class="leader"/>
-<text x="35" y="202" class="small">Wax</text><text x="35" y="214" class="small">capsule</text><path d="M58 207H77L119 198" class="leader"/>
-<text x="250" y="258" class="small">Bypass valve</text><path d="M211 253L153 240" class="leader"/>
-<text x="150" y="320">Radiator path open</text><text x="150" y="338" class="small">Bypass closed</text>
+<rect width="560" height="942" rx="14" fill="var(--fine-paper,#fcfcf9)"/>
+<defs>
+  <!-- Both seats, the piston and the spring abutments stay fixed. -->
+  <g id="cw-body">
+    <path fill="#fcece0" d="M164 64H366V215H530V271H366V390H310V435H210V390H164Z"/>
+    <g fill="var(--fine-edge,#c5d5d1)">
+      <path d="M150 64H164V128H211V140H164V378H218V390H210V435H196V390H150Z"/>
+      <path d="M380 64H366V128H309V140H366V215H530V201H380Z
+               M530 271H366V378H302V390H310V435H324V390H380V285H530Z"/>
+      <path d="M164 305H236V317H164ZM366 305H284V317H366Z"/>
+      <path d="M164 76H273V88H164Z"/>
+    </g>
+  </g>
+  <!-- Translate both discs and capsule by the same 38 units. -->
+  <g id="cw-carriage" fill="var(--fine-face,#f4f7f4)">
+    <path d="M254 290H266V328H254Z"/>
+    <rect x="233" y="151" width="54" height="143" rx="16"/>
+    <rect x="205" y="328" width="110" height="12" rx="3"/>
+    <path d="M191 140H329V153H292L284 163H236L228 153H191Z"/>
+  </g>
+  <path id="cw-coil" d="M207 153L222 165L207 178L222 191L207 203L222 216L207 229L222 241L207 254L222 267L207 279L222 292L207 305" stroke-width="4"/>
+  <g id="cw-spring">
+    <use href="#cw-coil"/><use href="#cw-coil" transform="translate(520 0) scale(-1 1)"/>
+  </g>
+</defs>
+<g fill="none" stroke="var(--fine-ink,#193337)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <text class="cw-head" x="19" y="40">Cold</text>
+  <text x="156" y="40">Radiator closed</text>
+  <g transform="translate(403 11)" stroke-width="3">
+    <path d="M12 28V8H109V48H12V28Z" stroke="#78928e"/>
+    <rect y="17" width="30" height="23" fill="#e3ece9"/>
+    <rect x="97" width="24" height="56" rx="4" fill="#e3ece9"/>
+    <circle cx="55" cy="8" r="8" fill="#e34a23"/>
+  </g>
+  <use href="#cw-body"/>
+    <text x="464" y="181" text-anchor="middle">From engine</text>
+  <use href="#cw-spring"/>
+  <use href="#cw-carriage"/>
+  <rect x="253" y="88" width="14" height="146" fill="#c5d5d1"/>
+  <path d="M242 234H278V274Q278 285 267 285H253Q242 285 242 274Z" fill="#ffbf52"/>
+  <text x="18" y="89">Piston</text>
+  <text x="18" y="140">Main</text><text x="18" y="168">valve</text>
+  <text x="18" y="213">Spring</text>
+  <text x="18" y="269">Wax</text>
+  <text x="18" y="332">Bypass</text><text x="18" y="360">valve</text>
+  <path stroke-width="1.7" d="M108 82H126L252 111M94 147H191M111 205H208M83 261H242M116 333H205"/>
+  <path d="M517 243H363Q341 243 341 265V346Q341 365 322 365H279Q260 365 260 384V426M249 411L260 426L271 411M454 232L439 243L454 254" stroke="#be481d" stroke-width="6"/>
+  <text class="cw-head cw-open" x="340" y="427">Bypass open</text>
+  <path d="M20 464H540" stroke="#c5d5d1"/>
+  <g transform="translate(0 476)">
+    <text class="cw-head" x="19" y="40">Warm</text>
+    <text class="cw-head cw-open" x="156" y="40">Radiator open</text>
+    <use href="#cw-body"/>
+    <text x="464" y="181" text-anchor="middle">From engine</text>
+    <use href="#cw-spring" transform="translate(0 76.25) scale(1 .75)"/>
+    <use href="#cw-carriage" y="38"/>
+    <rect x="253" y="88" width="14" height="146" fill="#c5d5d1"/>
+    <path d="M242 234H278V312Q278 323 267 323H253Q242 323 242 312Z" fill="#ffbf52"/>
+    <text x="18" y="87">Fixed</text><text x="18" y="115">piston</text>
+    <text x="18" y="180">Main</text><text x="18" y="208">valve</text>
+    <text x="18" y="249">Spring</text>
+    <text x="18" y="302">Wax</text>
+    <text x="18" y="370">Bypass</text><text x="18" y="398">valve</text>
+    <path stroke-width="1.7" d="M108 109H252M94 185H191M111 241H212M83 294H242M116 371H205"/>
+    <path d="M517 243H365Q347 243 347 225V175Q347 159 331 159H309Q290 159 290 140V66M279 81L290 66L301 81M454 232L439 243L454 254" stroke="#be481d" stroke-width="6"/>
+    <text x="340" y="427">Bypass closed</text>
+  </g>
 </g>
-</g></svg>
+</svg>
