@@ -1,58 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" width="420" height="250">
-<title>Slip angle, seen from above</title>
+<svg xmlns="http://www.w3.org/2000/svg" class="sl-slip-angle" viewBox="0 0 560 510" style="max-width:33rem;margin:auto">
+<title>A front tyre in a left turn</title>
+<desc>Seen from above, wheel heading is left of local travel. The lateral force on the tyre is perpendicular to the heading, so it also points slightly back relative to travel.</desc>
 <style>
-.sa-t{font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-ink,#1c1c1f)}
-.sa-s{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-muted,#6b6b75)}
-.sa-tyrefill{fill:var(--fig-ink,#1c1c1f)}
-.sa-tread{stroke:var(--fig-fill,#f3f1ec);stroke-width:2}
-.sa-dash{stroke:var(--fig-muted,#6b6b75);stroke-width:2;stroke-dasharray:6 5;fill:none}
-.sa-blue-l{stroke:var(--fig-blue,#1d5ca8);stroke-width:3;fill:none}
-.sa-orange-l{stroke:var(--fig-orange,#c45a12);stroke-width:4;fill:none}
-.sa-blue{fill:var(--fig-blue,#1d5ca8)}.sa-orange{fill:var(--fig-orange,#c45a12)}
-.sa-arc{stroke:var(--fig-ink,#1c1c1f);stroke-width:1.5;fill:none}
-.sa-body{fill:var(--fig-muted,#6b6b75);fill-opacity:.12;stroke:var(--fig-muted,#6b6b75);stroke-width:2}
-.sa-glass{fill:none;stroke:var(--fig-muted,#6b6b75);stroke-width:2}
-.sa-blue-t{font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-blue,#1d5ca8)}
-.sa-orange-t{font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--fig-orange,#c45a12)}
-@media (prefers-color-scheme:dark){
-.sa-t{fill:var(--fig-ink,#e9e7e2)}.sa-s{fill:var(--fig-muted,#a6a6b0)}.sa-tyrefill{fill:var(--fig-ink,#e9e7e2)}
-.sa-tread{stroke:var(--fig-fill,#22242a)}.sa-dash{stroke:var(--fig-muted,#a6a6b0)}.sa-arc{stroke:var(--fig-ink,#e9e7e2)}
-.sa-body{fill:var(--fig-muted,#a6a6b0);stroke:var(--fig-muted,#a6a6b0)}.sa-glass{stroke:var(--fig-muted,#a6a6b0)}
-.sa-blue-l{stroke:var(--fig-blue,#8ab6ff)}.sa-orange-l{stroke:var(--fig-orange,#f0a060)}
-.sa-blue{fill:var(--fig-blue,#8ab6ff)}.sa-orange{fill:var(--fig-orange,#f0a060)}
-.sa-blue-t{fill:var(--fig-blue,#8ab6ff)}.sa-orange-t{fill:var(--fig-orange,#f0a060)}}
+.sl-slip-angle text { font:600 25px system-ui; fill:var(--fine-ink,#193337); stroke:none }
+.sl-slip-angle .sl-head { font:750 28px system-ui }
+.sl-slip-angle .sl-blue { fill:#17658e }
+.sl-slip-angle .sl-red { fill:#a73916 }
 </style>
-<defs>
-<marker id="sa-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="sa-blue"/></marker>
-<marker id="sa-orange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="sa-orange"/></marker>
-</defs>
-<!-- the front of the car, its windscreen near the bottom edge -->
-<path class="sa-body" d="M204,262 L204,82 Q204,50 236,50 L366,50 Q398,50 398,82 L398,262"/>
-<path class="sa-glass" d="M222,236 L234,204 L368,204 L380,236"/>
-<!-- the front-right tyre, steered the same way -->
-<g transform="rotate(-12 392 140)">
-<rect class="sa-tyrefill" x="375" y="100" width="34" height="80" rx="7"/>
-<line class="sa-tread" x1="379" y1="115" x2="405" y2="115"/><line class="sa-tread" x1="379" y1="130" x2="405" y2="130"/>
-<line class="sa-tread" x1="379" y1="145" x2="405" y2="145"/><line class="sa-tread" x1="379" y1="160" x2="405" y2="160"/>
+<rect width="560" height="510" rx="14" fill="var(--fine-paper,#fcfcf9)"/>
+<g fill="none" stroke="var(--fine-ink,#193337)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <g id="sa-tyre">
+      <rect x="-38" y="-83" width="76" height="166" rx="15" fill="#dce7e4"/>
+      <path d="M-38 -56H-9M9 -56H38M-38 -23H-9M9 -23H38M-38 10H-9M9 10H38M-38 43H-9M9 43H38M-38 66H-9M9 66H38M-9 -82V82M9 -82V82" stroke="#78928e" stroke-width="3"/>
+    </g>
+  </defs>
+  <path d="M260 475V258Q260 192 326 192H439Q503 192 503 258V475" fill="#f4f7f4" stroke="#78928e"/>
+  <path d="M285 475L308 418Q380 405 455 418L480 475M294 218H327M436 218H468" stroke="#78928e" stroke-width="2"/>
+  <path d="M258 311H492" stroke="#91ada9" stroke-width="14"/>
+  <use href="#sa-tyre" transform="translate(492 311) rotate(-13)"/>
+  <text x="25" y="43">Heading</text>
+  <text x="286" y="43" class="sl-blue">Travel</text>
+  <text x="307" y="145" class="sl-head">Slip angle</text>
+  <path d="M260 311V28M249 45L260 28L271 45" stroke="#17658e" stroke-width="6"/>
+  <path d="M260 311L182 39" stroke-width="4" stroke-dasharray="9 8"/>
+  <path d="M209 134A184 184 0 0 1 260 127" stroke="#be481d" stroke-width="5"/>
+  <path d="M300 138L276 108L234 129" stroke-width="1.8"/>
+  <g transform="translate(260 311) rotate(-16)">
+    <use href="#sa-tyre"/>
+    <path d="M0 80V-89" stroke-dasharray="9 8" stroke-width="4"/>
+    <path d="M0 0H-218M-200 -12L-218 0L-200 12" stroke="#be481d" stroke-width="7"/>
+    <path d="M-57 0V-57H0" stroke-width="3"/>
+    <circle r="7" fill="#193337"/>
+  </g>
+  <text x="25" y="416" class="sl-red">Sideways force</text>
+  <text x="25" y="447" class="sl-red">on tyre</text>
 </g>
-<!-- where it points: the tyre's own axis, 12 degrees into a left turn -->
-<line class="sa-dash" x1="243" y1="295" x2="183" y2="13"/>
-<text class="sa-s" x="176" y="20" text-anchor="end">where the tyre points</text>
-<!-- where it travels -->
-<line class="sa-blue-l" x1="210" y1="140" x2="210" y2="26" marker-end="url(#sa-blue)"/>
-<text class="sa-blue-t" x="218" y="34">where it travels</text>
-<!-- the angle between them -->
-<path class="sa-arc" d="M210,52 A88,88 0 0 0 191.7,53.9"/>
-<text class="sa-t" x="184" y="72" text-anchor="end">slip angle</text>
-<!-- the front-left tyre -->
-<g transform="rotate(-12 210 140)">
-<rect class="sa-tyrefill" x="193" y="100" width="34" height="80" rx="7"/>
-<line class="sa-tread" x1="197" y1="115" x2="223" y2="115"/><line class="sa-tread" x1="197" y1="130" x2="223" y2="130"/>
-<line class="sa-tread" x1="197" y1="145" x2="223" y2="145"/><line class="sa-tread" x1="197" y1="160" x2="223" y2="160"/>
-</g>
-<!-- the force it makes: across the tyre, so 12 degrees back from square to the travel -->
-<line class="sa-orange-l" x1="190.4" y1="144.2" x2="73" y2="169.2" marker-end="url(#sa-orange)"/>
-<text class="sa-orange-t" x="62" y="124">sideways force,</text>
-<text class="sa-orange-t" x="62" y="141">into the turn</text>
-<text class="sa-s" x="10" y="236">seen from above, turning left</text>
 </svg>
