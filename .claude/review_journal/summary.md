@@ -2,7 +2,7 @@
 
 Protocol: `.claude/skills/review-continue/SKILL.md`. Launch with "continue reviewing".
 
-`COMPROMISE` mentions at 9180f19: 34 in `src kit tools tests`, 19 in `docs` (count with
+`COMPROMISE` mentions at 1960755: 34 in `src kit tools tests`, 19 in `docs` (count with
 `grep -rI COMPROMISE <dirs> | wc -l`). Goal: only real ones keep the label.
 
 Past sessions: `sessions/`, each named by its date and item; a deleted one is in git history.
@@ -18,6 +18,12 @@ bodies are left to each unit's review.
   Model tags are advisory. For headless simulator work, prefer reproducible runtime faults
   over tooling or docs. Keep items that need unavailable resources queued.
 - A `diagnose` line: the skill's § Diagnose only. A hand-back goes to the top of the Queue.
+
+- **Intermittent renderer errors during vehicle changes (unit 13).** Resume from
+  `sessions/2026-12-28-level-warm.md`. Repeat the spawn and shell menu tests headless
+  with --verbose. Compare rapid spawns with and without concurrent family loads in
+  a temporary fixture. Check wrong RID errors and DummyMesh leaks even on green
+  runs. Keep the player’s preload behaviour intact. [high, auto, Opus]
 
 - (after units 3 and 4a to 4e2 are reviewed: it touches both) Rigid crank's dead outputs (read
   `2026-11-11-drivetrain-2a.md` finding 2 and `2026-11-12-drivetrain-2b.md` § Deferred with
@@ -87,7 +93,7 @@ Sizes are GDScript lines at 716bf06, rounded. A unit's tests and `docs/` pages g
 | 10 | UI | `src/ui/`, `tests/test_dashboard.gd` | 5.8k | | |
 | 11 | Shell | `src/shell/`, `tests/test_boot_params.gd` | 1.9k | | |
 | 12 | Challenges | `src/challenges/`, `tests/test_challenge_*.gd` | 1.7k | | Ring crossings fixed (`sessions/2026-12-28-ring-crossings.md`). First flash timeout fixed (`sessions/2026-12-28-first-flash.md`). Other challenge logic open. |
-| 13 | Levels | `src/levels/`, `src/physics/`, `src/water/` | 2.2k | | |
+| 13 | Levels | `src/levels/`, `src/physics/`, `src/water/` | 2.2k | | Pending variant loads collected on exit (`sessions/2026-12-28-level-warm.md`). Remaining level review open. |
 | 14 | Kit runtime | `kit/bake/`, `kit/helpers/`, `kit/terrain/`, `tests/test_bake.gd`, `test_road.gd`, `docs/level_kit.md` | 4.3k | | |
 | 15 | Kit editor addon | `addons/carlito_kit/`, `docs/making_a_level.md` | 5.1k | | |
 | 16a | Measure tools: `measure_vehicles` host | `measure_vehicles.gd`'s args, queue, spawn, accel / launch trace and gates, tracking, coast, braking, report and doc tables; `docs/vehicle_measurements.md` | 2.8k + 0.7k doc | | split from 16 at a8303eb; the rule and the pass contract: `sessions/2026-11-26-measure-split.md` |
