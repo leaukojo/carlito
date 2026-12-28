@@ -32,3 +32,16 @@ func test_has_spawn_for_any_type_spawn_accepts_every_family() -> void:
 func test_has_spawn_for_train_reads_the_rail_loop_not_a_spawn_marker() -> void:
 	var level := _level_with_spawn(PackedStringArray(["train"]))
 	assert_bool(level.has_spawn_for(&"train")).is_false()
+
+
+func test_leaving_the_tree_releases_outstanding_variant_requests() -> void:
+	var level := _level_with_spawn(PackedStringArray(["car"]))
+	# Inject one known request even if earlier tests cached the whole car family.
+	const PATH := "res://src/levels/base/default_env.tres"
+	assert_int(ResourceLoader.load_threaded_request(PATH)).is_equal(OK)
+	level._warming.append(PATH)
+	remove_child(level)
+	while ResourceLoader.load_threaded_get_status(PATH) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		await get_tree().process_frame
+	await get_tree().process_frame
+	assert_int(ResourceLoader.load_threaded_get_status(PATH)).is_equal(ResourceLoader.THREAD_LOAD_INVALID_RESOURCE)

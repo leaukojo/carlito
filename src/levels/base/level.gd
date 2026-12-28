@@ -384,6 +384,21 @@ func _warm_family(family: String, spawned: String) -> void:
 			_warming.append(path)
 
 
+func _exit_tree() -> void:
+	# _process stops here, but each accepted request still needs a matching get.
+	if not _warming.is_empty():
+		_drain_requests(get_tree(), _warming)
+		_warming = PackedStringArray()
+
+
+## Outlive the level without blocking the next scene on unfinished loads.
+static func _drain_requests(tree: SceneTree, paths: PackedStringArray) -> void:
+	for path in paths:
+		while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			await tree.process_frame
+		ResourceLoader.load_threaded_get(path)
+
+
 func _process(delta: float) -> void:
 	_pad_view(delta)
 	for i in range(_warming.size() - 1, -1, -1):
