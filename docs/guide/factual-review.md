@@ -8,7 +8,7 @@
 
 On 27 December, Camille paused the [illustration migration](illustration-review.md) until they can work on it directly and approved starting the text audit now. This supersedes the earlier sequence for this report. Review prose, tables and expandable text only. Leave illustrations, captions, widgets, simulator and all other pages untouched. No visual review is implied by a completed text check.
 
-**Next up** — [Implements and the PTO](implements.md). The [Towing review](#towing-completion) includes the shared hydraulic tipper example.
+**Next up** — [Electrical supply and instruments](auxiliary.md). Recheck approval and banner status before starting.
 
 ## Eligibility
 
@@ -134,6 +134,44 @@ The remaining prose, tables and expandable explanations were reviewed at [68292e
 ### Towing
 
 **No correction proposed in the checked section.** [How the pedal reaches the trailer, lines 153–175](https://github.com/leaukojo/carlito/blob/ac7ad3d26f80121a42650cb12f31b8e808720e03/docs/guide/towing.md#L153-L175) separates the supply hose, control pressure and local reservoir. [Utah §§6.2.4–6.2.6](https://dld.utah.gov/cdl-manual-section-6-combination-vehicles/) confirms the relay valve uses local air and loss of the supply line triggers emergency braking. This checks the two-hose explanation only. The [completion record](#towing-completion) covers the rest of Towing.
+
+## Implements and the PTO
+
+**Full text reviewed at [b8740ba](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/docs/guide/implements.md).** The unbannered reader page has one change since [human approval](https://github.com/leaukojo/carlito/commit/96a782a). [76974ae](https://github.com/leaukojo/carlito/commit/76974ae) added the [ground speed link](position.md#why-tractors-measure-two-speeds), which resolves to the comparison with wheel speed. This covers lines 1–665, including all four expandable explanations, the tables, scenario descriptions and related links. Four proposals await Camille’s decision.
+
+### Implement controls and signals
+
+**I1 · Potentially misleading · medium severity · high confidence.** [Lines 587–588](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/docs/guide/implements.md#L586-L588) say “The simulation disables the commanded flow when the engine is not running.” [Line 647](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/docs/guide/implements.md#L647) describes `scv_flow` as “Hydraulic remote command; 0–100% (Tractor).”
+
+A reader could expect a half-speed stroke at 50% and motion to stop at zero flow. The [tractor](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/src/vehicles/tractor/tractor.gd#L194-L210) sends zero with ignition off. The [spreader](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/src/vehicles/tractor/implements/spreader.gd#L90-L96) and [farm tipper](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/src/vehicles/tractor/trailers/farm_tipper.gd#L107-L111) move towards the requested position at their own rates. The [raise interlock](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/src/vehicles/base/tow_host.gd#L323-L331) still allows lowering.
+
+**Replace the second sentence about the remote with** “The command sets a target position. For example, 50% holds the spreader gate half open. To raise the farm tipper body, stop and apply the parking brake. Switching off the engine sets the target to zero, so the gate closes or the body lowers.”
+
+**Replace the signal description with** “Target spreader gate opening or farm tipper body position, 0–100% (Tractor).”
+
+**I2 · Potentially misleading · medium severity · high confidence.** [Line 650](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/docs/guide/implements.md#L650) describes `engine_load` as “Delivered engine torque as a percentage of peak reference torque (Truck and tractor).”
+
+Both [tractor](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/src/vehicles/tractor/tractor.gd#L173-L176) and [truck](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/src/vehicles/truck/truck.gd#L94-L96) use the [same calculation](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/src/vehicles/base/vehicle_telemetry.gd#L254-L266). It multiplies full-load torque at current rpm by the applied throttle fraction and divides by peak torque. [Net crankshaft torque](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/src/vehicles/base/drivetrain.gd#L404-L414) also includes the motoring term. During fuel cut the signal can read zero while the engine resists rotation.
+
+**Replace the description with** “Full-load torque at current rpm multiplied by the applied throttle fraction, expressed as a percentage of peak torque. Excludes engine braking (Truck and tractor).”
+
+### Parameter list and glossary
+
+**I3 · Potentially misleading · low severity · high confidence.** The [per-implement list](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/docs/guide/implements.md#L597-L601) gives “Weight (`MASS_KG`, `MASS_CENTRE`)” and “PTO power (`PTO_RATED_KW`, `PTO_SHAPE`, `CUT_KW`)”. Neither set identifies the spreader’s parameters. Its [constants](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/src/vehicles/tractor/implements/spreader.gd#L18-L40) and [calculations](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/src/vehicles/tractor/implements/spreader.gd#L65-L75) give 150 kg + 0.792 m³ × 950 kg/m³ = 902.4 kg and a constant 2 kW reference demand.
+
+**Add after the PTO power entry** “For the spreader, `mass_kg()` and `mass_centre()` combine the frame and full hopper. `DISC_KW` sets the disc’s reference power.”
+
+**I4 · Incorrect · low severity · high confidence.** [Line 662](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/docs/guide/implements.md#L662) promises “Glossary: every term on this page.” The [glossary](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/docs/guide/glossary.md) covers ballast, PTO and ISOBUS but lacks rockshaft, mouldboard and Task Controller.
+
+**Replace the entry with** “[Glossary](glossary.md) — definitions of ballast, PTO and ISOBUS.”
+
+### Implements evidence and limits
+
+- **Connections and draft, lines 1–301.** [UN Regulation 147](https://eur-lex.europa.eu/eli/reg/2022/2055/oj/eng/pdf#page=30) distinguishes coupling designs and their articulation. Carlito’s [farm drawbar](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/src/vehicles/tractor/drawbar.gd#L13-L20) specifies 57° yaw, 20° pitch and 25° roll. For a fully carried load on level ground, moments about the rear axle give a front change of −1,000 × 1.5 / 2.5 = −600 kg equivalent and a rear change of +1,600 kg. [Penn State Extension](https://extension.psu.edu/tractor-stability-and-instability) covers drawbar leverage. [ASAE D497.5](https://www.tractoresymaquinas.com/wp-content/uploads/2021/07/ASABE_D497.5.pdf#page=4) scales mouldboard draft by width and depth with a quadratic speed term. Pulling power is force × speed in the direction of pull. [New Holland’s T6010 manual](https://www.manualslib.com/manual/926989/New-Holland-T6010.html?page=181) documents draft sensing at the lower links.
+- **Power, lines 302–486.** [TractorData](https://www.tractordata.com/articles/technical/pto.html) distinguishes the three clutch arrangements and [HSE](https://www.hse.gov.uk/pubns/ais40.pdf#page=2) covers shaft guarding. At fixed power, torque at 1,000 rpm is 54% of that at 540 rpm. [Deere’s 6R 120 specification](https://www.deere.com/en-us/products-solutions/tractors/utility-tractors/6r-120-tractor-mdhhquw) lists 1,967 / 1,496 / 1,962 engine rpm for 540 / 540E / 1,000. For a double-acting cylinder, subtract the opposing pressure × area forces to get net hydraulic force. Inlet flow divided by the corresponding piston area gives ideal speed. [Parker](https://www.parker.com/content/dam/Parker-com/Literature/Mobile-Hydraulic-Systems-Division---Europe/HY17-8562-UK_M250LS.pdf#page=11) documents float ports to tank. [Muncie](https://munciepower.com/company/blog_detail/wet_line_kits_for_dump_trailers_two_line_vs_three_line) and the [Towing review](#towing-completion) support the wet-kit example.
+- **Electronic control, lines 487–555.** [Connector pinout](https://www.erich-jaeger.com/fileadmin/content/03_Service/Downloads/03_Agricultural%20Vehicles/03_Posters/EJH_-_Poster_-_Information_on_ISOBUS_en.pdf), [ISO 11783-5](https://standards.iteh.ai/catalog/standards/iso/80812e80-f868-401a-b6b3-a2b9cf36adbe/iso-11783-5-2011), [AEF functions](https://www.aef-online.org/aef-tour/) and [terminal object pools](https://agisostack-plus-plus.readthedocs.io/en/latest/Tutorials/Virtual%20Terminal%20Basics.html) support the separation of power, network identity, display and section control. [AMAZONE’s controller description](https://amazone.net/en/products-digital-solutions/digital-solutions/terminals-hardware/machine-specific-controllers/amatron-4-isobus-terminal-for-maximum-comfort-968188) explicitly covers forward-speed compensation. The page’s [weighing reference](https://amazone.net/en/products-digital-solutions/agricultural-technology/fertilising-technology/trailed-spreader/pro-weighing-system-with-torque-measuring-system-1443608) covers metering. [AEF TIM](https://www.aef-online.org/aef-tim/) and [KUHN](https://www.kuhn.com/en/hay-forage/balers/round-balers/variable-chamber-round-balers/kuhn-baler-automation) support the authorised baler stop example.
+- **Carlito, lines 556–665.** Compared the [signal contract](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/contract/carlito_contract.json#L67-L87), [tractor logic](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/src/vehicles/tractor/tractor.gd#L163-L274) and [telemetry](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/src/vehicles/tractor/tractor_telemetry.gd#L16-L136). The PTO preset gives 1,950 / 2,100 × 2,200 ≈ 2,043 rpm. The [plough](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/src/vehicles/tractor/implements/plough.gd#L12-L47) and [harrow](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/src/vehicles/tractor/implements/harrow.gd#L12-L60) match the 25 / 10 cm depths and 10 / 9 km/h draft caps. [Recorded raised-tool loads](https://github.com/leaukojo/carlito/blob/b8740baccccb75b71418351466129088fe0850be/docs/tractor.md#L81-L94) give 1,614 / 7,900 ≈ 20.4% and 1,638 / 8,550 ≈ 19.2% front share for the tested tractor.
+- **Limits.** Some manufacturer links returned redirects or viewer shells. The Deere rpm comparison uses the indexed specification table. Individual Deere control screens were unverified. Simulation checks used source and recorded measurements without running the simulator or testing widgets.
 
 ## Towing completion
 
@@ -365,7 +403,7 @@ Both recommendations remain open. No article or illustration has changed.
 | [ABS, traction and stability control](driver-aids.md) | Text checked, nine open proposals | [Driver aids](#driver-aids) · b0217db, 6e22e0d and [completion](#driver-aids-completion) · 9e4714d |
 | [Holding still](holding.md) | Text checked, six open proposals | [Holding still](#holding-still) · c5df98f |
 | [Towing](towing.md) | Text checked, four open proposals | [Towing completion](#towing-completion) · b1a102b and [air section](#truck-air-brakes) · ac7ad3d |
-| [Implements and the PTO](implements.md) | Not started | — |
+| [Implements and the PTO](implements.md) | Text checked, four open proposals | [Implements and the PTO](#implements-and-the-pto) · b8740ba |
 | [Compressed-air supply](truck-air.md) | Text checked, two open proposals | [Truck air brakes](#truck-air-brakes) · ac7ad3d |
 | [Electrical supply and instruments](auxiliary.md) | Not started | — |
 | [Climate control](climate-control.md) | Not started | — |
