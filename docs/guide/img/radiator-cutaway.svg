@@ -1,47 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="350" viewBox="0 0 600 350" role="img" aria-labelledby="rc-title rc-desc">
-<title id="rc-title">How a radiator transfers heat</title><desc id="rc-desc">A simplified downflow radiator with upper and lower tanks and parallel vertical coolant tubes connected by folded metal fins. A separate enlarged section shows heat travelling from coolant through tube walls and fins into air flowing between fins.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" class="cool-core" viewBox="0 0 560 695" style="max-width:33rem;margin:auto">
+<title>From the coolant to the passing air</title>
+<desc>Hot coolant divides between parallel tubes and collects in the lower tank. In section, heat passes through the tube wall into the folded fin. Air flows out of the page between folds.</desc>
 <style>
-.rc{--ink:var(--fig-ink,#1c1c1f);--bg:var(--fig-fill,#f3f1ec);--metal:var(--fig-grid,#e3e0d8);--muted:var(--fig-muted,#60636a);--blue:var(--fig-blue,#1d5ca8);--hot:var(--fig-orange,#a4490e)}
-@media(prefers-color-scheme:dark){.rc{--ink:var(--fig-ink,#e9e7e2);--bg:var(--fig-fill,#22242a);--metal:var(--fig-grid,#30323a);--muted:var(--fig-muted,#afb1ba);--blue:var(--fig-blue,#8ab6ff);--hot:var(--fig-orange,#f0a060)}}
-.rc text{font:13px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}.rc .small{font-size:11px}.rc .head{font-weight:600;font-size:14px}.rc .leader{stroke:var(--muted);stroke-width:1;fill:none}.rc .flow{stroke:var(--ink);stroke-width:1.5;fill:none}.rc .heat{stroke:var(--hot);stroke-width:2;fill:none}.rc .air{stroke:var(--blue);stroke-width:2;fill:none}
+.cool-core text { font:600 25px system-ui; fill:var(--fine-ink,#193337); stroke:none }
+.cool-core .cr-title { font-size:28px; font-weight:750 }
 </style>
-<g class="rc" stroke-linecap="round" stroke-linejoin="round">
+<rect width="560" height="695" rx="14" fill="var(--fine-paper,#fcfcf9)"/>
 <defs>
-<linearGradient id="rc-temp" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--hot)" stop-opacity=".45"/><stop offset="1" stop-color="var(--blue)" stop-opacity=".45"/></linearGradient>
-
-
-
+  <linearGradient id="cr-fluid" x2="0" y2="1">
+    <stop stop-color="#f9d7bc"/><stop offset="1" stop-color="#c2e1ef"/>
+  </linearGradient>
+  <g id="cr-tube">
+    <rect x="-15" width="30" height="175" fill="url(#cr-fluid)"/>
+    <path d="M0 34V141M-8 128L0 141L8 128" stroke-width="4"/>
+  </g>
+  <path id="cr-fins" d="M0 5l55 12-55 12 55 12-55 12 55 12-55 12 55 12-55 12 55 12-55 12 55 12-55 12 55 12-55 12" stroke-width="1.8"/>
+  <g id="cr-air">
+    <circle r="14" fill="#fcfcf9"/><circle r="4" fill="#193337"/>
+  </g>
 </defs>
-<rect width="600" height="350" rx="12" fill="var(--bg)"/>
-<text class="head" x="235" y="24">Radiator cutaway</text>
-<!-- inlet and outlet headers, tubes and corrugated fins -->
-<path d="M30 76H145" stroke="var(--hot)" stroke-width="12" opacity=".45"/><path d="M31 76H127" class="heat"  stroke-linecap="butt"/><path d="M127 81 L137 76 L127 71Z" fill="var(--hot)" stroke="none"/>
-<text x="83" y="58">Hot coolant</text>
-<rect x="145" y="60" width="185" height="34" rx="8" fill="var(--hot)" fill-opacity=".28" stroke="var(--ink)" stroke-width="1.5"/>
-<path d="M177 101L208 109L177 117L208 125L177 133L208 141L177 149L208 157L177 165L208 173L177 181L208 189L177 197L208 205L177 213L208 221L177 229L208 237L177 245L208 253" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-linejoin="round"/><path d="M222 101L253 109L222 117L253 125L222 133L253 141L222 149L253 157L222 165L253 173L222 181L253 189L222 197L253 205L222 213L253 221L222 229L253 237L222 245L253 253" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-linejoin="round"/><path d="M267 101L298 109L267 117L298 125L267 133L298 141L267 149L298 157L267 165L298 173L267 181L298 189L267 197L298 205L267 213L298 221L267 229L298 237L267 245L298 253" fill="none" stroke="var(--muted)" stroke-width="1.8" stroke-linejoin="round"/><rect x="163" y="92" width="14" height="173" rx="2" fill="url(#rc-temp)" stroke="var(--ink)" stroke-width="1.2"/><path d="M170 112V139.5" class="flow"  stroke-linecap="butt"/><path d="M166.25 139.5 L170 147 L173.75 139.5Z" fill="var(--ink)" stroke="none"/><path d="M170 210V237.5" class="flow"  stroke-linecap="butt"/><path d="M166.25 237.5 L170 245 L173.75 237.5Z" fill="var(--ink)" stroke="none"/><rect x="208" y="92" width="14" height="173" rx="2" fill="url(#rc-temp)" stroke="var(--ink)" stroke-width="1.2"/><path d="M215 112V139.5" class="flow"  stroke-linecap="butt"/><path d="M211.25 139.5 L215 147 L218.75 139.5Z" fill="var(--ink)" stroke="none"/><path d="M215 210V237.5" class="flow"  stroke-linecap="butt"/><path d="M211.25 237.5 L215 245 L218.75 237.5Z" fill="var(--ink)" stroke="none"/><rect x="253" y="92" width="14" height="173" rx="2" fill="url(#rc-temp)" stroke="var(--ink)" stroke-width="1.2"/><path d="M260 112V139.5" class="flow"  stroke-linecap="butt"/><path d="M256.25 139.5 L260 147 L263.75 139.5Z" fill="var(--ink)" stroke="none"/><path d="M260 210V237.5" class="flow"  stroke-linecap="butt"/><path d="M256.25 237.5 L260 245 L263.75 237.5Z" fill="var(--ink)" stroke="none"/><rect x="298" y="92" width="14" height="173" rx="2" fill="url(#rc-temp)" stroke="var(--ink)" stroke-width="1.2"/><path d="M305 112V139.5" class="flow"  stroke-linecap="butt"/><path d="M301.25 139.5 L305 147 L308.75 139.5Z" fill="var(--ink)" stroke="none"/><path d="M305 210V237.5" class="flow"  stroke-linecap="butt"/><path d="M301.25 237.5 L305 245 L308.75 237.5Z" fill="var(--ink)" stroke="none"/>
-<rect x="145" y="263" width="185" height="34" rx="8" fill="var(--blue)" fill-opacity=".28" stroke="var(--ink)" stroke-width="1.5"/>
-<path d="M145 280H30" stroke="var(--blue)" stroke-width="12" opacity=".4"/><path d="M140 280H42" class="air"  stroke-linecap="butt"/><path d="M42 275 L32 280 L42 285Z" fill="var(--blue)" stroke="none"/><text x="83" y="310">Cooler coolant</text>
-<text x="238" y="81" class="small">Upper tank</text><text x="238" y="284" class="small">Lower tank</text>
-<text x="80" y="139">Coolant tubes</text><path d="M126 145H163" class="leader"/>
-<text x="80" y="211">Metal fins</text><path d="M113 216H150L193 209" class="leader"/>
-<rect x="205" y="164" width="62" height="36" rx="3" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/>
-<path d="M267 164L355 110M267 200L355 256" class="leader" stroke-dasharray="4 3"/>
-<!-- enlarged horizontal section through the core: tube sections with a folded fin between them -->
-<rect x="355" y="69" width="225" height="232" rx="8" fill="var(--bg)" stroke="var(--muted)" stroke-width="1"/>
-<text x="467" y="52" class="head">Through the core</text>
-<text x="467" y="87" class="small">Coolant tubes (cross-section)</text>
-<rect x="380" y="103" width="175" height="21" rx="8" fill="var(--metal)" stroke="var(--ink)" stroke-width="1.5"/><rect x="385" y="108" width="165" height="11" rx="5" fill="var(--hot)" fill-opacity=".45"/>
-<rect x="380" y="242" width="175" height="21" rx="8" fill="var(--metal)" stroke="var(--ink)" stroke-width="1.5"/><rect x="385" y="247" width="165" height="11" rx="5" fill="var(--hot)" fill-opacity=".45"/>
-<path d="M390 124L411 242H421L442 124H452L473 242H483L504 124H514L535 242H545" stroke="var(--muted)" stroke-width="4" fill="none"/>
-<!-- Heat leaves tube wall and fin into the adjacent air channels -->
-<path d="M420 115V137" class="heat" stroke-linecap="butt"/><path d="M415 137L420 147L425 137Z" fill="var(--hot)" stroke="none"/>
-<path d="M435 163.33L445 165.5" class="heat" stroke-linecap="butt"/><path d="M443.94 170.39L454.77 167.62L446.06 160.61Z" fill="var(--hot)" stroke="none"/>
-<path d="M493.85 181L505 183" class="heat" stroke-linecap="butt"/><path d="M504.12 187.92L514.84 184.77L505.88 178.08Z" fill="var(--hot)" stroke="none"/>
-<!-- Air flows out of the page through the open passages between fins. -->
-<circle cx="416" cy="166" r="8" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.6"/><circle cx="416" cy="166" r="2.4" fill="var(--blue)"/>
-<circle cx="445" cy="211" r="8" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.6"/><circle cx="445" cy="211" r="2.4" fill="var(--blue)"/>
-<circle cx="481" cy="148" r="8" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.6"/><circle cx="481" cy="148" r="2.4" fill="var(--blue)"/>
-<circle cx="508" cy="213" r="8" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.6"/><circle cx="508" cy="213" r="2.4" fill="var(--blue)"/>
-<text x="467" y="282" class="small">Airflow out of the page</text>
-<path d="M365 325H382" class="heat"  stroke-linecap="butt"/><path d="M382 330 L392 325 L382 320Z" fill="var(--hot)" stroke="none"/><text x="420" y="329" class="small">Heat</text><circle cx="469" cy="325" r="7" fill="none" stroke="var(--blue)" stroke-width="1.5"/><circle cx="469" cy="325" r="2" fill="var(--blue)"/><text x="514" y="329" class="small">Airflow</text>
-</g></svg>
+<g fill="none" stroke="var(--fine-ink,#193337)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <text x="22" y="42" class="cr-title">Radiator</text>
+  <g transform="translate(402 17)" stroke-width="3">
+    <path d="M12 28V8H109V48H12V28Z" stroke="#78928e"/>
+    <rect x="0" y="17" width="30" height="23" fill="#e3ece9"/>
+    <rect x="97" width="24" height="56" rx="4" fill="#f9d7bc" stroke="#be481d"/>
+    <path d="M103 9V47M115 9V47" stroke="#be481d"/>
+  </g>
+  <path d="M25 94H220M108 83L124 94L108 105" stroke="#be481d" stroke-width="6"/>
+  <text x="24" y="137">Hot inlet</text>
+  <rect x="218" y="76" width="305" height="36" rx="8" fill="#f9d7bc"/>
+  <g transform="translate(243 112)">
+    <use href="#cr-tube"/><use href="#cr-tube" x="85"/><use href="#cr-tube" x="170"/><use href="#cr-tube" x="255"/>
+    <use href="#cr-fins" x="15"/><use href="#cr-fins" x="100"/><use href="#cr-fins" x="185"/>
+  </g>
+  <rect x="218" y="287" width="305" height="36" rx="8" fill="#c2e1ef"/>
+  <path d="M218 305H25M42 294L25 305L42 316" stroke="#17658e" stroke-width="6"/>
+  <text x="24" y="351">Cooler outlet</text>
+  <text x="24" y="197">Tubes</text><text x="24" y="253">Folded fins</text>
+  <path d="M117 189H229M174 246H201L273 224" stroke-width="1.8"/>
+  <rect x="302" y="148" width="137" height="104" rx="7" stroke="#be481d" stroke-dasharray="6 6" stroke-width="3"/>
+  <path d="M24 376H536" stroke="#c5d5d1"/>
+  <text x="24" y="418" class="cr-title">Between two tubes</text>
+  <g fill="#c5d5d1">
+    <rect x="30" y="451" width="72" height="160" rx="18"/>
+    <rect x="458" y="451" width="72" height="160" rx="18"/>
+  </g>
+  <g fill="#f9d7bc">
+    <rect x="42" y="462" width="48" height="138" rx="10"/>
+    <rect x="470" y="462" width="48" height="138" rx="10"/>
+  </g>
+  <path d="M102 595L161 465L221 595L280 465L339 595L399 465L458 595" stroke-width="8" stroke="#71908b"/>
+  <use href="#cr-air" x="161" y="554"/><use href="#cr-air" x="221" y="505"/>
+  <use href="#cr-air" x="280" y="554"/><use href="#cr-air" x="339" y="505"/>
+  <use href="#cr-air" x="399" y="554"/>
+  <path d="M63 583H107L133 525M119 534L133 525L136 542M496 583H453L427 525M441 534L427 525L424 542" stroke="#be481d" stroke-width="5"/>
+  <path d="M133 525L155 532M149 523L155 532L145 537M427 525L405 532M411 523L405 532L415 537" stroke="#be481d" stroke-width="4"/>
+  <path d="M24 655H62M50 647L62 655L50 663" stroke="#be481d" stroke-width="5"/>
+  <text x="75" y="663">Heat</text>
+  <use href="#cr-air" x="207" y="655"/><text x="236" y="663">Air out of the page</text>
+</g>
+</svg>
