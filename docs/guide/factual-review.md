@@ -18,7 +18,9 @@ At ac7ad3d the 54 listed files comprise 31 unmarked reader candidates, 13 marked
 
 **Documented review milestones** cover [Brakes](https://github.com/leaukojo/carlito/commit/b089293), [Driver aids](https://github.com/leaukojo/carlito/commit/8119cb7), [Holding still](https://github.com/leaukojo/carlito/commit/260343b), [Towing](https://github.com/leaukojo/carlito/commit/16b2c16), [Implements](https://github.com/leaukojo/carlito/commit/96a782a), [Fuel](https://github.com/leaukojo/carlito/commit/6c3777d), [Compressed-air supply](https://github.com/leaukojo/carlito/commit/f8c7527), [Engine cooling](https://github.com/leaukojo/carlito/commit/5c12597), [Electrical supply](https://github.com/leaukojo/carlito/commit/2403ad7) and [Position](https://github.com/leaukojo/carlito/commit/93115f0). Check later changes against those milestones.
 
-**Approval still to verify** for the other 21 candidates, including the two Start pages, Overview, Engine and Coupling. Keep them separate from reviewed material until there is evidence of sign-off. The earlier Start notes below are provisional.
+Camille also confirmed prior review of The engine, Fuel and Engine cooling. This brings the total with review evidence to 11.
+
+**Approval still to verify** for the other 20 candidates, including the two Start pages, Overview and Coupling. Keep them separate from reviewed material until there is evidence of sign-off. The earlier Start notes below are provisional.
 
 ## Review method
 
@@ -28,6 +30,48 @@ At ac7ad3d the 54 listed files comprise 31 unmarked reader candidates, 13 marked
 - **Do not edit any human-approved prose**, including headings, definitions, examples, equations, captions, links or references in the article. If an issue concerns text, report the exact passage, evidence, severity and proposed correction for Camille's separate decision. A factual problem is not permission to make a prose correction. Do not remove human-review warnings or change simulator behaviour.
 - Change only this report. Run the documentation checker, inspect the diff and push only to the authorised guide branch.
 - Final reconciliation: every currently approved reader-facing page must have its own completed review result, with any open unresolved issue explicitly tracked. A review may conclude that no correction is needed; that is a successful outcome.
+
+## Engine power, fuel and heat
+
+**Text checked at [2490f9e](https://github.com/leaukojo/carlito/tree/2490f9eb78e603ebd66c746f4e0e7af985f06f35/docs/guide).** All three pages were unmarked. This pass follows the accelerator request through fuel consumption to heat rejection. The six proposed changes below await human approval. Simulator checks use source code, without running a vehicle.
+
+### The engine
+
+**Partial coverage.** Checked the idle explanation (129–145), distinction between the two limiters (548–560) and the linked pedal, load, speed and fuel readings (802–820). The [load calculation](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/src/vehicles/base/vehicle_telemetry.gd#L260-L266) does divide by peak torque, so a fully pressed pedal need not produce a 100% load reading. Other sections, including the individual vehicle control maps, remain open.
+
+**E1 · Overgeneralisation · medium severity · high confidence.** [Line 550](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/docs/guide/engine.md#L550) says “There are two limiters in a vehicle”. A road-speed cap is optional. [Ford’s manual](https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/CG3854en-202012-20210414143637.pdf#page=295) identifies the speed limiter as optional and explains that a descent can take the vehicle past its setting. [Carlito also supports an unset limit](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/src/vehicles/base/vehicle_spec.gd#L138).
+
+**Replace the introductory line with** “Two different limits can affect how fast a vehicle goes. A vehicle may have one or both.”
+
+**E2 · Missing sign convention · medium severity · high confidence.** [Line 810](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/docs/guide/engine.md#L810) says “The pedal amount applied. It can read 100 even when a limiter cuts fuel.” A reader comparing this with the unsigned accelerator input has no explanation for a negative reading. The [router](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/src/input/input_router.gd#L973-L980) negates the request in reverse. [Telemetry](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/src/vehicles/base/base_vehicle.gd#L266) retains that sign and [the contract](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/contract/carlito_contract.json#L46) permits −100 to +100.
+
+**Replace the description with** “The accelerator request in percent. Half pedal reads 50 in forward gear and −50 in reverse. The reading can stay at 100 even when a limiter cuts fuel.”
+
+**E3 · Misleading scope · medium severity · high confidence.** [Line 812](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/docs/guide/engine.md#L812) says “The governor’s road-speed setting. Zero means there is no limit set.” The [published value](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/src/vehicles/base/base_vehicle.gd#L84) comes from the vehicle specification. For example, the [semi’s setting](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/src/vehicles/truck/semi_spec.tres#L306) is 90 km/h. With a tipping body raised, [the towing system](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/src/vehicles/base/tow_host.gd#L118-L129) requests a [5 km/h cap](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/src/vehicles/base/tow_host.gd#L29) through [the semi](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/src/vehicles/truck/semi.gd#L109). The [governor](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/src/vehicles/base/drivetrain.gd#L315-L325) uses the lower value without changing the signal.
+
+**Replace the description with** “The vehicle’s usual road-speed limit. Zero means no limit is configured for the vehicle itself. A temporary limit, such as 5 km/h with a tipper raised, does not appear here.”
+
+### Fuel
+
+**Partial coverage.** Checked selected energy and consumption claims in lines 397–614. [US DOE fuel properties](https://afdc.energy.gov/fuels/properties) give approximately 31–32, 36 and 21 MJ/L for petrol, diesel and ethanol on a lower-heating-value basis. [Toyota](https://global.toyota/en/mobility/tnga/powertrain2018/engine/) and [Scania](https://www.scania.com/group/en/home/newsroom/news/2022/the-beating-heart-of-the-new-powertrain.html) support the named 40% and 50% peak efficiencies. The freight comparison gives 1,188 ÷ 11,200 ≈ 10.6%. At 200 g/kWh and 100 kW the engine consumes 20 kg/h. The 100 km trips consume 10, 5 and 10 L using unrounded times. The [fuel model](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/src/vehicles/base/vehicle_telemetry.gd#L188-L216) and [constants](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/src/vehicles/base/vehicle_telemetry.gd#L21-L34) support the rated tank duration and indicated efficiencies. Tank hardware, fuel grades, the complete efficiency ranges and restart studies remain open.
+
+**F1 · Misleading generalisation · medium severity · high confidence.** [Line 488](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/docs/guide/fuel.md#L488) says “Although an idling engine produces no power to move the vehicle, it still consumes fuel”. Zero wheel power applies while stationary. [Ford’s automatic transmission instructions](https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/ENUSA_CG3441_Fusion_og_200711.pdf#page=91) explain why a higher cold idle increases creep in gear.
+
+**Replace the sentence with** “When the car is stopped with the engine [idling](engine.md#idling), it burns fuel without travelling anywhere. In Drive, some automatic cars can creep forward at idle when the brakes are released.” **Change the table label at line 407** from “Idling” to “Idling while stationary”.
+
+**F2 · Incorrect absolute · medium severity · high confidence.** [Line 535](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/docs/guide/fuel.md#L535) says “All its energy ultimately comes from fuel, but less of it is wasted.” On a descent, a car can gain battery energy as it loses height, even if it starts the trip at the top. [Lexus describes making room in the battery before a long downhill stretch](https://assets.sia.toyota.com/publications/en/om-s/OMF6028U/pdf/OMF6028U.pdf#page=33).
+
+**Replace that sentence with** “It can charge its battery using the engine or by recovering energy as it slows down or travels downhill.”
+
+**F3 · Incorrect warning boundary · low severity · high confidence.** [Line 612](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/docs/guide/fuel.md#L612) says “warning below 15 %”. The [contract](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/contract/carlito_contract.json#L61) sets a low threshold of 15. The [dashboard bar](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/src/ui/dash_bar.gd#L30-L33) includes equality. It [reads the underlying value](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/src/ui/dashboard.gd#L1136-L1142), while the [outgoing percentage is rounded](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/src/vehicles/base/vehicle_telemetry.gd#L336-L361). A transmitted 15 can therefore represent 15.4% with no dashboard warning.
+
+**Replace the description with** “Remaining fuel, rounded to a whole percent. Carlito’s dashboard warns when the unrounded level reaches 15% or less.”
+
+### Engine cooling
+
+**No change proposed for the claims checked.** Checked wax thermostat operation, the coolant mixture example, temperature differences, Siberian cold and the simulation and signal sections. [MAHLE’s thermostat guide](https://mpulse.mahle.com/assets/Artikelbilder/Thermostate/EN_48_1803_Thermostat_Broschuere_EN_2024_WEB_Doppelseiten.pdf#page=3) supports the wax mechanism. [Mobil’s 50/50 data](https://www.mobil.com/en-us/commercial-vehicle-lube/pds/na-us-mobil-heavy-duty-sca-precharged-5050-prediluted-coolantantifreeze) give −37 °C, 226 °F (107.8 °C) at normal pressure and 129 °C with a 15 psi cap (about 1.03 bar above atmosphere). The stated 70 and 40 °C differences follow from 90 − 20 and 90 − 50. [WMO](https://wmo.int/asu-map?map=Temp_005) records −67.8 °C in Russia.
+
+[Fuel rate divided by rated burn](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/src/vehicles/base/base_vehicle.gd#L300-L314) drives a [clamped target](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/src/vehicles/base/vehicle_telemetry.gd#L218-L229). At half rated burn this gives 99 °C. With [2 °C/s](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/src/vehicles/base/base_vehicle.gd#L20) and no overshoot, the 108 °C maximum stays below the [110 °C warning](https://github.com/leaukojo/carlito/blob/2490f9eb78e603ebd66c746f4e0e7af985f06f35/contract/carlito_contract.json#L62). The exact fan power ranges, manufacturer climate tests, preheaters and remaining heat-transfer claims still need independent verification.
 
 ## Truck air brakes
 
@@ -84,14 +128,14 @@ Both recommendations remain open. No article or illustration has changed.
 | [About this guide](index.md) | Preliminary check only | [Start pages](#start-pages) · ea2cd3d |
 | [How to read this guide](reading-guide.md) | Preliminary check only | [Start pages](#start-pages) · ea2cd3d |
 | [Overview](driveline.md) | Not started | — |
-| [The engine](engine.md) | Not started | — |
+| [The engine](engine.md) | Partial, three proposals | [Engine power, fuel and heat](#engine-power-fuel-and-heat) · 2490f9e |
 | [Clutch and torque converter](coupling.md) | Not started | — |
 | [Other couplings](other-couplings.md) | Not started | — |
 | [Gearbox and shifting](gearbox.md) | Not started | — |
 | [Kinds of gearbox](gearbox-kinds.md) | Not started | — |
 | [Differentials and four-wheel drive](differentials.md) | Not started | — |
-| [Fuel](fuel.md) | Not started | — |
-| [Engine cooling](cooling.md) | Not started | — |
+| [Fuel](fuel.md) | Partial, three proposals | [Engine power, fuel and heat](#engine-power-fuel-and-heat) · 2490f9e |
+| [Engine cooling](cooling.md) | Partial, no finding so far | [Engine power, fuel and heat](#engine-power-fuel-and-heat) · 2490f9e |
 | [Tyres and grip](tyres.md) | Not started | — |
 | [Slip and the grip curve](slip.md) | Not started | — |
 | [Ground and tyre types](surfaces.md) | Not started | — |
