@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fuel-fire" viewBox="0 0 560 754" style="max-width:33rem;margin:auto">
+<title>How ignition starts and spreads</title>
+<desc>Read each pair from left to right. The spark starts a flame in petrol. With knock, unburned mixture ahead of that flame ignites on its own. In a diesel, the injected fuel is meant to ignite in compressed hot air after a short delay.</desc>
+<style>
+.fuel-fire text { font:550 25px system-ui; stroke:none; fill:var(--fine-ink,#193337); text-anchor:middle }
+.fuel-fire .fi-heading { font-size:29px; font-weight:750 }
+</style>
+<rect width="560" height="754" rx="14" fill="var(--fine-paper,#fcfcf9)"/>
+<defs>
+  <g id="fi-chamber">
+    <path d="M0 122V0H202V122" fill="#e7f1f3"/>
+    <path d="M7 121V82H195V121M8 94H194M8 104H194" fill="#c5d5d1"/>
+  </g>
+  <g id="fi-plug">
+    <path d="M33 -14H53V13H33Z" fill="#fcfcf9"/>
+    <path d="M29 -7H57M43 13V21M33 13V27H41"/>
+  </g>
+  <g id="fi-spark">
+    <use href="#fi-chamber"/>
+    <circle cx="43" cy="25" r="18" fill="#ffcea0" stroke="#c44a21"/>
+    <use href="#fi-plug"/>
+    <path d="M46 15L38 25H49L41 36" stroke="#c44a21" stroke-width="4"/>
+  </g>
+  <g id="fi-spray">
+    <use href="#fi-chamber"/>
+    <path d="M88 -14H114V11L106 20H96L88 11Z" fill="#fcfcf9"/>
+    <path d="M97 23L37 65M99 25L76 73M103 25L126 73M105 23L165 65" stroke="#175f92" stroke-width="4" stroke-dasharray="4 7"/>
+  </g>
+  <path id="fi-next" d="M249 43H310M295 30L310 43L295 56" stroke-width="4"/>
+</defs>
+<g stroke="var(--fine-ink,#193337)" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M24 246H536M24 494H536" stroke="#c5d5d1"/>
+  <g transform="translate(0 76)">
+    <text x="280" y="-37" class="fi-heading">Petrol</text>
+    <use href="#fi-spark" x="26"/><use href="#fi-next"/>
+    <g transform="translate(332 0)">
+      <use href="#fi-chamber"/>
+      <path d="M1 2H144Q175 42 144 80H1Z" fill="#ffcea0" stroke="none"/>
+      <path d="M144 2Q175 42 144 80" stroke="#c44a21" stroke-width="5"/>
+      <use href="#fi-plug"/>
+    </g>
+    <text x="127" y="154">Spark</text><text x="433" y="154">Flame spreads</text>
+  </g>
+  <g transform="translate(0 324)">
+    <text x="280" y="-37" class="fi-heading">Petrol with knock</text>
+    <use href="#fi-spark" x="26"/><use href="#fi-next"/>
+    <g transform="translate(332 0)">
+      <use href="#fi-chamber"/>
+      <path d="M1 2H90Q125 42 90 80H1Z" fill="#ffcea0" stroke="none"/>
+      <path d="M90 2Q125 42 90 80" stroke="#c44a21" stroke-width="5"/>
+      <use href="#fi-plug"/>
+      <path d="M163 9L170 29L189 19L180 38L196 50L175 51L176 72L161 57L145 71L149 50L128 44L147 35L138 17L157 28Z" fill="#e34a23" stroke="#942f15"/>
+    </g>
+    <text x="127" y="154">Spark</text><text x="422" y="154">Gas ahead ignites</text>
+  </g>
+  <g transform="translate(0 572)">
+    <text x="280" y="-37" class="fi-heading">Diesel</text>
+    <use href="#fi-spray" x="26"/><use href="#fi-next"/>
+    <g transform="translate(332 0)">
+      <use href="#fi-spray"/>
+      <path d="M18 69Q9 50 67 35Q89 26 76 48Q65 74 44 75Q23 78 18 69Z M185 64Q191 47 133 35Q114 31 127 54Q145 78 165 75Q181 74 185 64Z" fill="#ffcea0" stroke="#c44a21" stroke-width="3"/>
+    </g>
+    <text x="134" y="154">Spray into hot air</text><text x="430" y="154">Fuel self-ignites</text>
+  </g>
+</g>
+</svg>

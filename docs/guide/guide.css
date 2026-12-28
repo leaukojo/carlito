@@ -1331,3 +1331,59 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor { opacity: 1; }
 .axle-path-key { min-height: calc(2lh + .6rem); }
 [data-widget="diff-torsen"] [data-key] { min-height: calc(2lh + .6rem); }
 [data-widget="diff-centre"] svg text { paint-order: stroke; stroke: var(--fine-face); stroke-width: 4px; }
+
+/* The trace, shift guides and key share one palette in both themes. */
+.widget[data-widget="fuel-burn"] {
+  container-type: inline-size; padding: .55rem; line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.burn-chart {
+  --fig-ink: var(--fine-ink); --fig-muted: var(--fine-ink); --fig-grid: var(--fine-edge);
+  --fig-blue: #175f92; --fig-orange: #ce4219; --fig-green: #067451; --surface: var(--fine-paper);
+  color: var(--fine-ink); background: var(--fine-paper); border-radius: .45rem;
+}
+.burn-key {
+  display: flex; justify-content: space-around; padding-top: .55rem;
+  font-size: min(.96rem, 4.9cqi); font-weight: 600;
+}
+.burn-key span { display: flex; align-items: center; gap: .3em; }
+.burn-key span::before { content: ""; width: .8em; }
+.burn-key span:first-child::before { height: .8em; border-radius: 50%; background: var(--fig-orange); }
+.burn-key span:nth-child(2)::before { height: .8em; border-radius: 50%; border: 2px solid var(--fig-green); }
+.burn-key span:last-child::before { border-top: 2px dashed #6d7777; }
+.burn-chart svg { max-width: 34rem; margin-inline: auto; }
+.widget[data-widget="fuel-burn"] .w-controls {
+  grid-template-columns: 4em minmax(0, 1fr) 11em; gap: .2rem .6rem; margin-top: .45rem;
+}
+[data-widget="fuel-burn"] input { min-width: 0; margin: 0; height: 44px; }
+.burn-gears { grid-area: 4 / 2; display: grid; grid-template-columns: 1.65fr repeat(6, 1fr); }
+.burn-gears button {
+  min-height: 44px; color: var(--ink); background: var(--bg); font: inherit;
+  border: 1px solid var(--rule); cursor: pointer; padding: 0;
+}
+.burn-gears button:first-child { border-radius: .4rem 0 0 .4rem; }
+.burn-gears button:last-child { border-radius: 0 .4rem .4rem 0; }
+.burn-gears button[aria-pressed=true] {
+  color: var(--bg); background: var(--accent); font-weight: 700; text-decoration: underline;
+}
+.burn-gears button:focus-visible { z-index: 1; }
+.widget .burn-current, .widget .burn-best {
+  margin-top: .45rem; padding: .4rem .5rem; box-sizing: content-box;
+  min-height: 2lh; border-inline-start: 3px solid var(--fig-orange);
+}
+.widget .burn-best { border-color: var(--fig-green); }
+.widget .burn-shifts { margin: .5rem 0 0; }
+@container (max-width: 37rem) {
+  .widget[data-widget="fuel-burn"] .w-controls { grid-template-columns: 1fr auto; row-gap: 0; }
+  [data-widget="fuel-burn"] input:nth-of-type(1) { grid-area: 2 / 1 / 3 / 3; }
+  [data-widget="fuel-burn"] input:nth-of-type(2) { grid-area: 4 / 1 / 5 / 3; }
+  [data-widget="fuel-burn"] input:nth-of-type(3) { grid-area: 6 / 1 / 7 / 3; }
+  .burn-gears { grid-area: 8 / 1 / 9 / 3; margin-top: .25rem; }
+  .widget .burn-current, .widget .burn-best { min-height: 3lh; }
+}
+@container (max-width: 20rem) {
+  .widget .burn-current, .widget .burn-best { min-height: 4lh; }
+}
+@container (max-width: 14rem) {
+  .widget .burn-current { min-height: 5lh; }
+}

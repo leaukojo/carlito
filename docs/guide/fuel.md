@@ -271,6 +271,8 @@ Furthermore, the ECU can remember previous ignition timing corrections at differ
 
 While engineers try to prevent spontaneous ignition in a petrol engine, they rely on it in a diesel engine.
 
+![Petrol normally burns from a spark. With knock, mixture ahead of the flame ignites spontaneously. Injected diesel fuel ignites in hot compressed air after a short delay.](img/fuel-ignition.svg)
+
 The **cetane number** measures how readily diesel fuel ignites under standardised test conditions. A higher cetane number generally means a shorter delay between injection and ignition. Less fuel accumulates before combustion begins, resulting in a more gradual rise in pressure and smoother, quieter engine operation. Fuel that ignites more readily also makes starting easier when the engine is cold.
 
 Some filling stations offer premium diesel with a higher cetane number and additional cleaning additives. Unlike premium petrol, drivers can benefit from these properties even if their engine was designed for ordinary diesel. Premium diesel does not necessarily provide more power or better fuel economy.

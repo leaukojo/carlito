@@ -24,7 +24,7 @@
   var PEAK_T = 185, FRIC_IDLE = 0.07, FRIC_RED = 0.25;
   var ETA = 0.41, LHV = 41.05e6, DENSITY = 0.757;
   var AUTO_MIN_RPM = 1200; // the gear the widget picks: the highest that keeps the engine above this
-  var X0 = 52, X1 = 404, Y0 = 168, Y1 = 18, VMIN = 0, VMAX = 150;
+  var X0 = 43, X1 = 404, Y0 = 218, Y1 = 46, VMIN = 0, VMAX = 150;
 
   function torqueAt(rpm) {
     if (rpm <= CURVE[0][0]) return CURVE[0][1];
@@ -89,7 +89,7 @@
     return e;
   }
   function text(parent, x, y, str, extra) {
-    var t = el('text', Object.assign({ x: x, y: y, 'font-size': 13, fill: 'var(--fig-muted)' }, extra || {}), parent);
+    var t = el('text', Object.assign({ x: x, y: y, 'font-size': 19, fill: 'var(--fig-muted)' }, extra || {}), parent);
     t.textContent = str;
     return t;
   }
@@ -158,23 +158,27 @@
   }
   function make(root) {
     root.innerHTML = '';
-    var svg = el('svg', { viewBox: '0 0 420 214', role: 'img',
-      'aria-label': 'Modelled fuel consumption per 100 km against road speed, with the lowest consumption highlighted in green' }, root);
+    var chart = document.createElement('div');
+    chart.className = 'burn-chart';
+    chart.innerHTML = '<div class="burn-key"><span>Current</span><span>Lowest</span><span>Gear change</span></div>';
+    root.appendChild(chart);
+    var svg = el('svg', { viewBox: '0 0 420 260', role: 'img',
+      'aria-label': 'Modelled fuel consumption per 100 km against road speed, with gear changes marked by dashed lines' }, chart);
     var px = function (k) { return X0 + (X1 - X0) * (k - VMIN) / (VMAX - VMIN); };
     var ymax = 10;
     var py = function (l) { return Y0 - (Y0 - Y1) * l / ymax; };
     var grid = el('g', {}, svg);
+    var changes = el('g', { stroke: '#6d7777', 'stroke-width': 1.8, 'stroke-dasharray': '6 5' }, svg);
     el('path', { d: 'M' + X0 + ',' + (Y1 - 6) + ' L' + X0 + ',' + Y0 + ' L' + (X1 + 4) + ',' + Y0,
       fill: 'none', stroke: 'var(--fig-ink)', 'stroke-width': 1.5 }, svg);
     [0, 50, 100, 150].forEach(function (k) {
-      text(svg, px(k), Y0 + 16, String(k), { 'text-anchor': k === 150 ? 'end' : 'middle' });
+      text(svg, px(k), Y0 + 26, String(k), { 'text-anchor': k === 150 ? 'end' : 'middle' });
     });
-    text(svg, (X0 + X1) / 2, Y0 + 32, 'Road speed (km/h)', { 'text-anchor': 'middle', fill: 'var(--fig-ink)', 'font-weight': 600 });
-    text(svg, 12, (Y0 + Y1) / 2, 'L/100 km', { 'text-anchor': 'middle', fill: 'var(--fig-ink)', 'font-weight': 600,
-      transform: 'rotate(-90 12 ' + (Y0 + Y1) / 2 + ')' });
+    text(svg, X0, 25, 'L/100 km', { fill: 'var(--fig-ink)', 'font-weight': 650 });
+    text(svg, X1, 25, 'Speed in km/h', { 'text-anchor': 'end', fill: 'var(--fig-ink)', 'font-weight': 650 });
     var curve = el('path', { fill: 'none', stroke: 'var(--fig-blue)', 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
     var optimumLayer = el('g', { 'aria-hidden': 'true' }, svg);
-    var marker = el('circle', { r: 5.5, fill: 'var(--fig-orange)', stroke: 'var(--surface)', 'stroke-width': 2 }, svg);
+    var marker = el('circle', { r: 6.5, fill: 'var(--fig-orange)', stroke: 'var(--surface)', 'stroke-width': 2 }, svg);
     var uid = 'fb' + Math.random().toString(36).slice(2, 8);
     var controls = document.createElement('div');
     controls.className = 'w-controls';
@@ -185,12 +189,17 @@
       '<output for="' + uid + '-s"></output>' +
       '<label for="' + uid + '-w">Wind</label><input id="' + uid + '-w" type="range" min="-50" max="50" step="5" value="0">' +
       '<output for="' + uid + '-w"></output>' +
-      '<label for="' + uid + '-g">Gear</label><select id="' + uid + '-g"><option value="auto">Auto</option>' +
-      RATIOS.map(function (_, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + '</option>'; }).join('') +
-      '</select><output for="' + uid + '-g"></output>';
+      '<span>Gear</span><output></output>' +
+      '<div class="burn-gears" role="group" aria-label="Gear">' +
+      ['auto', '1', '2', '3', '4', '5', '6'].map(function (value) {
+        var label = value === 'auto' ? 'Auto' : value;
+        return '<button type="button" value="' + value + '" aria-label="' +
+          (value === 'auto' ? 'Automatic gear selection' : 'Gear ' + value) + '">' + label + '</button>';
+      }).join('') + '</div>';
     root.appendChild(controls);
     var ins = controls.querySelectorAll('input');
-    var vIn = ins[0], sIn = ins[1], wIn = ins[2], gIn = controls.querySelector('select');
+    var vIn = ins[0], sIn = ins[1], wIn = ins[2], mode = 'auto';
+    var gears = controls.querySelectorAll('button');
     var outs = controls.querySelectorAll('output');
     var readout = document.createElement('div');
     readout.className = 'w-readout';
@@ -199,39 +208,61 @@
     var bestReadout = document.createElement('div');
     bestReadout.className = 'w-readout';
     bestReadout.setAttribute('aria-live', 'polite');
-    bestReadout.style.borderInlineStart = '3px solid var(--fig-green, #27864b)';
+    readout.classList.add('burn-current');
+    bestReadout.classList.add('burn-best');
     root.appendChild(bestReadout);
+    var shifts = document.createElement('details');
+    shifts.className = 'burn-shifts';
+    shifts.innerHTML = '<summary>Gear changes on the curve</summary><ul></ul>';
+    root.appendChild(shifts);
+    var list = shifts.querySelector('ul');
     function drawGrid() {
       while (grid.firstChild) grid.removeChild(grid.firstChild);
       var step = ymax <= 10 ? 2 : ymax <= 30 ? 5 : ymax <= 60 ? 10 : 20;
       for (var l = 0; l <= ymax + 1e-6; l += step) {
         el('line', { x1: X0, y1: py(l), x2: X1, y2: py(l), stroke: 'var(--fig-grid)' }, grid);
-        text(grid, X0 - 6, py(l) + 4, String(l), { 'text-anchor': 'end' });
+        text(grid, X0 - 6, py(l) + 6, String(l), { 'text-anchor': 'end' });
       }
     }
     function update() {
-      var kmh = Number(vIn.value), slope = Number(sIn.value), wind = Number(wIn.value), mode = gIn.value;
+      var kmh = Number(vIn.value), slope = Number(sIn.value), wind = Number(wIn.value);
+      gears.forEach(function (button) { button.setAttribute('aria-pressed', button.value === mode); });
       var gear = selectedGear(kmh, slope, mode, wind);
       outs[0].textContent = kmh + ' km/h';
       outs[1].textContent = (slope > 0 ? '+' : '') + slope + ' %';
       outs[2].textContent = wind === 0 ? 'Still air' :
         Math.abs(wind) + ' km/h ' + (wind > 0 ? 'headwind' : 'tailwind');
-      outs[3].textContent = kmh === 0 ? 'N (idle)' : gear < 0 ? '—' : mode === 'auto' ? 'Gear ' + (gear + 1) : '';
+      outs[3].textContent = kmh === 0 ? 'N (idle)' : gear < 0 ? '—' : 'Gear ' + (gear + 1);
+      ins.forEach(function (control, i) { control.setAttribute('aria-valuetext', outs[i].textContent); });
       var c = curvePoints(slope, mode, wind), s = operatingPoint(kmh, slope, mode, wind);
       ymax = niceMax(Math.max(c.top, s.ok && s.l100 !== null ? s.l100 : 0, 1));
       drawGrid();
+      changes.replaceChildren();
+      list.replaceChildren();
       var previous = null;
       curve.setAttribute('d', c.pts.map(function (p) {
         if (!p) { previous = null; return ''; }
+        // Use adjacent feasible samples. Under high load Auto may also shift down.
+        if (previous && previous.gear !== p.gear) {
+          el('path', { d: 'M' + px(p.kmh) + ' ' + Y1 + 'V' + Y0 }, changes);
+          var item = document.createElement('li');
+          item.textContent = p.kmh + ' km/h · Gear ' + (previous.gear + 1) + ' → ' + (p.gear + 1);
+          list.appendChild(item);
+        }
         var command = previous ? 'L' : 'M';
         previous = p;
         return command + px(p.kmh) + ',' + py(p.l100);
       }).join(' '));
+      if (!list.childElementCount) {
+        var note = document.createElement('li');
+        note.textContent = mode === 'auto' ? 'No shifts in the feasible range.' : 'Gear ' + mode + ' is fixed.';
+        list.appendChild(note);
+      }
       var best = optimum(c.pts);
       while (optimumLayer.firstChild) optimumLayer.removeChild(optimumLayer.firstChild);
       var green = 'var(--fig-green, #27864b)';
       function bestDot(p) {
-        el('circle', { cx: px(p.kmh), cy: py(p.l100), r: 8, fill: 'none',
+        el('circle', { cx: px(p.kmh), cy: py(p.l100), r: 10, fill: 'none',
           stroke: green, 'stroke-width': 2.5 }, optimumLayer);
       }
       if (best.zeros.length) {
@@ -262,7 +293,12 @@
     vIn.addEventListener('input', update);
     sIn.addEventListener('input', update);
     wIn.addEventListener('input', update);
-    gIn.addEventListener('change', update);
+    gears.forEach(function (button) {
+      button.addEventListener('click', function () {
+        mode = button.value;
+        update();
+      });
+    });
     update();
   }
   window.GuideWidgets = window.GuideWidgets || {};
