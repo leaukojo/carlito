@@ -46,14 +46,6 @@ static func _inertia(v: BaseVehicle) -> Vector3:
 	return Vector3(1.0 / inv.x, 1.0 / inv.y, 1.0 / inv.z)
 
 
-## The declared yaw moment the spec asks for, off the same axle stations the body uses.
-static func _declared_yaw(v: BaseVehicle) -> float:
-	var ax := BrakeSizing.axle_geometry(v.spec)
-	var com_z := v.spec.center_of_mass.z
-	return v.spec.yaw_dynamic_index * v.mass * (com_z - float(ax["front_z"])) \
-			* (float(ax["rear_z"]) - com_z)
-
-
 func test_the_override_is_never_the_way_to_read_the_tensor() -> void:
 	var v := await _spawn("sedan", LOW)
 	# Both of these are the override, and a body that declares no yaw sets neither. Reading them
@@ -85,7 +77,12 @@ func test_one_declared_axis_leaves_the_other_two_computed() -> void:
 
 func test_a_declared_yaw_is_index_times_mass_times_the_axle_arms() -> void:
 	var v := await _spawn("sedan", MID, 1.2)
-	assert_float(_inertia(v).y / _declared_yaw(v)).is_equal_approx(1.0, 1e-3)
+	# The sedan's two axles are asymmetric about the origin. Read the left hubs
+	# directly so an error in BrakeSizing.axle_geometry cannot change the expectation.
+	var hubs := v.spec.ground_drive.wheel_positions
+	var z := v.spec.center_of_mass.z
+	var expected := 1.2 * v.mass * (z - hubs[0].z) * (hubs[2].z - z)
+	assert_float(_inertia(v).y / expected).is_equal_approx(1.0, 1e-3)
 
 
 func test_roll_and_pitch_follow_the_com_with_yaw_declared() -> void:
