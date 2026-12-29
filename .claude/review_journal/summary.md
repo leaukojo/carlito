@@ -1,57 +1,51 @@
 # Review journal: summary
 
-Protocol: `.claude/skills/review-continue/SKILL.md`. Launch with "continue reviewing".
+For “continue reviewing”, follow the [procedure](../skills/review-continue/SKILL.md).
+See [pending decisions](proposals.md) before changing behavior and [ideas](suggestions.md) for feature requests.
 
 `COMPROMISE` mentions at 0369bd0: 34 in `src kit tools tests`, 19 in `docs` (count with
 `grep -rI COMPROMISE <dirs> | wc -l`). Goal: only real ones keep the label.
 
-Past sessions: `sessions/`, each named by its date and item; a deleted one is in git history.
-
-Units 1 to 3a were read before the skill asked for simpler implementations: they come back
-through the most-commits rule, or sooner on the user's word. The mechanical sweep ran: the guards
-(`check_orphans`, `check_docs`) cover public funcs and citations; duplicate tests with different
-bodies are left to each unit's review.
+[Session evidence](sessions/) is indexed by unit. For older deleted notes, use
+`git log --diff-filter=D -- <path>` then `git show <deletion>^:<path>`.
+For units 1–3b, Reviewed at points to the surviving commit recording the review.
+Original IDs in unit order were c6686e0, ab672ce, 1f85257, dd8dd5e, 8294fee and 4dc88e9.
 
 ## Queue
-
-- Follow step 1 of the skill. Preserve stages, pauses and “after” or “needs” dependencies.
-  Model tags are advisory. For headless simulator work, prefer reproducible runtime faults
-  over tooling or docs. Keep items that need unavailable resources queued.
-- A `diagnose` line: the skill's § Diagnose only. A hand-back goes to the top of the Queue.
 
 - **Headless renderer follow-up (unit 13).** Empty-project reproduction in
   `sessions/2026-12-28-renderer.md`. Check a future engine build against the threaded
   and sequential controls before rerunning rapid swaps. Keep player preloading and
-  teardown coverage intact. No evidence yet for a player renderer change. [high, auto, Opus]
+  teardown coverage intact. No evidence yet for a player renderer change. [auto]
 
 - (after units 3 and 4a to 4e2 are reviewed: it touches both) Rigid crank's dead outputs (read
   `2026-11-11-drivetrain-2a.md` finding 2 and `2026-11-12-drivetrain-2b.md` § Deferred with
-  `git show 31ec0bf:.claude/review_journal/sessions/<file>`). On a body where
+  `git show 7d98c6f:.claude/review_journal/sessions/<file>`). On a body where
   `Drivetrain.drives_wheels` is false, `process`'s returned axle torque reaches no wheel and
   `drive_wheel_omega` is always 0, so the branch's limiter, `crank_forward` and overrun do
   nothing. Remove them, `WheelDrive.tick`'s `axle_torque` path and the tests that pin them; keep
   the free-rev rpm, `applied_throttle` and the gearbox. Also check the branch's `esc_cap` line
   (untested, maybe dead) and reword the one test comment that describes `crank_forward`.
-  [high, plan, Opus]
+  [plan]
 
 - **Phone performance baseline (needs a phone and the deployed dev build).** Follow
   `docs/deploying.md` § Checking the phone frame-rate target. Record the slowest reproducible
-  view against the 60 fps goal and report first-swap and first-night pauses separately. [medium, auto, Sonnet]
+  view against the 60 fps goal and report first-swap and first-night pauses separately. [auto]
 - **First CAN challenge (units 9 and 12).** Follow the README's hardware-free Start Up exercise
   from a fresh sloppyCAN Demo session. Trace a drive command through the bridge, observe the
-  telemetry on return and verify the solver reports a pass. Record any broken step. [medium, auto, Sonnet]
+  telemetry on return and verify the solver reports a pass. Record any broken step. [auto]
 - **Tipper command (unit 6).** Trace the tipper's use of the refuse body's `body_cmd` through
   Carlito and sloppyCAN. Use the truck tipper entry in `docs/TODO.md` to assess a dedicated
-  command and how existing exercises would behave across the change. [high, plan, Opus]
+  command and how existing exercises would behave across the change. [plan]
 - **RAMN manual gear range (unit 9).** Check which exercises require an explicitly selected
   gear above D6. Document the hardware limit where it matters and use the RAMN entry in
-  `docs/TODO.md` for the firmware follow-up and older-Carlito compatibility check. [medium, auto, Sonnet]
+  `docs/TODO.md` for the firmware follow-up and older-Carlito compatibility check. [auto]
 - **Documentation measurements (unit 18).** Reproduce the docs check counting the 60 fps goal
   and its frame-time equivalent as measured outputs. Check that a stated target passes while
-  a duplicated measured figure is still reported. [medium, auto, Sonnet]
+  a duplicated measured figure is still reported. [auto]
 - **Sedan braking in the Forces widget (unit 21).** Compare the rear axle load at full pedal
   with the recorded simulator stop. Check the widget's front tyre load sensitivity, then replay
-  its examples and verify the force sums as described in `docs/TODO.md`. [high, plan, Opus]
+  its examples and verify the force sums as described in `docs/TODO.md`. [plan]
 
 ## Please verify (user, by driving)
 
@@ -75,12 +69,12 @@ Sizes are GDScript lines at 716bf06, rounded. A unit's tests and `docs/` pages g
 
 | # | Unit | Paths | Size | Reviewed at | Result |
 |---|------|-------|------|-------------|--------|
-| 1 | COMPROMISE triage | every `COMPROMISE` in `src/`, `kit/`, `tools/`, `tests/`, `docs/` | 72 mentions | c6686e0 | 18 mentions relabelled (design choices, an estimate, an engine limit, a code debt); 54 real ones stay; 1 fix queued |
-| 2a | Drivetrain: the class | `src/vehicles/base/drivetrain.gd` | 1.6k | ab672ce | 4 wrong comments on the rigid crank fixed; no dead symbol; both `COMPROMISE` labels real; 1 fix queued (the rigid branch's dead outputs) |
-| 2b | Drivetrain: its tests and doc | `tests/test_drivetrain.gd`, `docs/drivetrain.md` | 2.8k tests + 0.4k doc | 1f85257 | 1 hollow test case and 1 duplicate test removed, 3 wrong test comments and 5 wrong doc figures fixed (heavy vans' inertia, reserve and motoring; the tractor's governed upshift; anti-stall); the doc's measured figures not re-run |
-| 2c | Drivetrain: the small files | `differential.gd`, `torque_converter.gd`, `shift_policy.gd`, `pedal_map.gd` in `src/vehicles/base/`; `tests/test_differential.gd`, `test_shift_policy.gd`, `test_torque_converter.gd` | 1.0k + 1.2k tests | dd8dd5e | `start_gear` put on the one engine law (it read the drive without the motoring share; the semis' part-pedal start gear moves); 1 duplicate test and 3 dead fixture lines removed, 3 history-worded test comments fixed; no dead symbol, no wrong comment, the one `COMPROMISE` real |
-| 3a | Wheels: the wheel | `src/vehicles/base/wheel.gd` | 1.1k | 8294fee | 6 wrong or misplaced comments fixed, 1 misnamed parameter renamed (`surface_drag_force`'s `mass`); no dead symbol; the 3 `COMPROMISE` labels real; notes for its next read: `sessions/2026-11-15-wheel-leftovers.md` and `sessions/2026-11-16-contact-reading-steps.md`, § For unit 3a's next read |
-| 3b | Wheels: the owner | `src/vehicles/base/wheel_drive.gd` | 1.1k | 4dc88e9 | 3 wrong comments fixed, 2 duplicates (ESC clear, dust half track) and 1 dead clamp removed; `LOCK_STUCK_SPIN` is the one pass's tolerance, not a cover; the 3 `COMPROMISE` labels real; the pawl's second steady state diagnosed and fixed (`sessions/2026-11-26-pawl-rollback-fix.md`) |
+| 1 | COMPROMISE triage | every `COMPROMISE` in `src/`, `kit/`, `tools/`, `tests/`, `docs/` | 72 mentions | 313c116 | 18 mentions relabelled (design choices, an estimate, an engine limit, a code debt); 54 real ones stay; 1 fix queued |
+| 2a | Drivetrain: the class | `src/vehicles/base/drivetrain.gd` | 1.6k | 7d98c6f | 4 wrong comments on the rigid crank fixed; no dead symbol; both `COMPROMISE` labels real; 1 fix queued (the rigid branch's dead outputs) |
+| 2b | Drivetrain: its tests and doc | `tests/test_drivetrain.gd`, `docs/drivetrain.md` | 2.8k tests + 0.4k doc | 7d98c6f | 1 hollow test case and 1 duplicate test removed, 3 wrong test comments and 5 wrong doc figures fixed (heavy vans' inertia, reserve and motoring; the tractor's governed upshift; anti-stall); the doc's measured figures not re-run |
+| 2c | Drivetrain: the small files | `differential.gd`, `torque_converter.gd`, `shift_policy.gd`, `pedal_map.gd` in `src/vehicles/base/`; `tests/test_differential.gd`, `test_shift_policy.gd`, `test_torque_converter.gd` | 1.0k + 1.2k tests | 7d98c6f | `start_gear` put on the one engine law (it read the drive without the motoring share; the semis' part-pedal start gear moves); 1 duplicate test and 3 dead fixture lines removed, 3 history-worded test comments fixed; no dead symbol, no wrong comment, the one `COMPROMISE` real |
+| 3a | Wheels: the wheel | `src/vehicles/base/wheel.gd` | 1.1k | e36d048 | 6 wrong or misplaced comments fixed, 1 misnamed parameter renamed (`surface_drag_force`'s `mass`); no dead symbol; the 3 `COMPROMISE` labels real; notes for its next read: `sessions/2026-11-15-wheel-leftovers.md` and `sessions/2026-11-16-contact-reading-steps.md`, § For unit 3a's next read |
+| 3b | Wheels: the owner | `src/vehicles/base/wheel_drive.gd` | 1.1k | 4db47d1 | 3 wrong comments fixed, 2 duplicates (ESC clear, dust half track) and 1 dead clamp removed; `LOCK_STUCK_SPIN` is the one pass's tolerance, not a cover; the 3 `COMPROMISE` labels real; the pawl's second steady state diagnosed and fixed (`sessions/2026-11-26-pawl-rollback-fix.md`) |
 | 3c1 | Wheels: the tests, the wheel | `tests/test_wheel_spin.gd` from the top to § "corner_mass sizes the one-tick contact clamps" | 1.2k tests | 0b77104 | 2 duplicate tests and 2 hollow ones (same call twice) removed, a wrong file header and 3 history-worded comments fixed; no `COMPROMISE` (uncommitted at the session's end: the user commits) |
 | 3c2 | Wheels: the tests, the drive's setup and the contact | `tests/test_wheel_spin.gd` § "corner_mass sizes ..." to § "spin compliance" | 1.2k tests | b7793cc | 2 duplicate tests, 1 hollow assertion and `contact_masses`' dead zero-mass guard (with its test) removed; 2 wrong comments and a misplaced section header fixed; no `COMPROMISE` |
 | 3c3 | Wheels: the tests, the driveline | `tests/test_wheel_spin.gd` § "the differential passes in WheelDrive" to the end | 1.2k tests | a11ccac | 1 duplicate test removed (the milder AWD pawl case), the shaft-frame fixture given `roll_spin`, 2 history-worded comments fixed; no `COMPROMISE` |
@@ -101,17 +95,17 @@ Sizes are GDScript lines at 716bf06, rounded. A unit's tests and `docs/` pages g
 | 12 | Challenges | `src/challenges/`, `tests/test_challenge_*.gd` | 1.7k | | Ring crossings fixed (`sessions/2026-12-28-ring-crossings.md`). First flash timeout fixed (`sessions/2026-12-28-first-flash.md`). Other challenge logic open. |
 | 13 | Levels | `src/levels/`, `src/physics/`, `src/water/` | 2.2k | | Pending variant loads collected on exit (`sessions/2026-12-28-level-warm.md`). Headless RID errors isolated (see Queue). Remaining level review open. |
 | 14 | Kit runtime | `kit/bake/`, `kit/helpers/`, `kit/terrain/`, `tests/test_bake.gd`, `test_road.gd`, `docs/level_kit.md` | 4.3k | | |
-| 15 | Kit editor addon | `addons/carlito_kit/`, `docs/making_a_level.md` | 5.1k | | |
-| 16a | Measure tools: `measure_vehicles` host | `measure_vehicles.gd`'s args, queue, spawn, accel / launch trace and gates, tracking, coast, braking, report and doc tables; `docs/vehicle_measurements.md` | 2.8k + 0.7k doc | | split from 16 at a8303eb; the rule and the pass contract: `sessions/2026-11-26-measure-split.md` |
+| 15 | Kit editor addon | `addons/carlito_kit/`, `docs/guide/making-a-level.md` | 5.1k | | |
+| 16a | Measure tools: `measure_vehicles` host | `measure_vehicles.gd`'s args, queue, spawn, accel / launch trace and gates, tracking, coast, braking, report and doc tables; `docs/vehicle_measurements.md` | 2.8k + 0.7k doc | | split from 16 in 4b9a9f3; the rule and the pass contract: `sessions/2026-11-26-measure-split.md` |
 | 16b | Measure tools: lateral and cruise | `measure_vehicles.gd`'s cornering, step, sine, ESC reference, circle, cruise probes; `tests/test_measure_sine.gd`, `test_measure_settle.gd` | 1.8k + 0.2k tests | | |
-| 16c | Measure tools: tractor passes | `measure_vehicles_{hitch,plough,arm}.gd` | 0.9k | | moved out of the host (ca04892), not yet reviewed |
-| 16d | Measure tools: shared and the moved passes | `measure_vehicles_{kerb,side,scrape,parked}.gd` (parked: stall, freerev, rest, handbrake, moved at 6feded8), `measure_rig.gd`, `tc_pedal.gd`, `doc_region.gd`; `tests/test_measure_chatter.gd`, `test_measure_ground.gd` | 1.9k + 0.2k tests | | |
+| 16c | Measure tools: tractor passes | `measure_vehicles_{hitch,plough,arm}.gd` | 0.9k | | moved out of the host (4b9a9f3), not yet reviewed |
+| 16d | Measure tools: shared and the moved passes | `measure_vehicles_{kerb,side,scrape,parked}.gd` (parked: stall, freerev, rest, handbrake, moved in 4b9a9f3), `measure_rig.gd`, `tc_pedal.gd`, `doc_region.gd`; `tests/test_measure_chatter.gd`, `test_measure_ground.gd` | 1.9k + 0.2k tests | | |
 | 16e | Measure tools: grade | `measure_grade.gd`, `tests/test_measure_descent.gd` | 2.3k + 0.1k tests | | |
 | 16f | Measure tools: the rest | `measure_rough.gd`, `measure_semi_launch.gd`, `measure_air_loss.gd` | 1.9k | | |
 | 17 | Generators | `tools/gen_*`, `tests/test_kit_gen.gd`, `test_kenney_variants.gd`, `test_vehicle_catalog.gd` | over 6k | | |
 | 18 | Build and CI tools | rest of `tools/`, `tools/git-hooks/`, `.github/`, `docs/deploying.md`, `docs/machine_setup.md` | | | |
 | 19 | Unowned tests | tests no other unit lists, `tests/fixtures/`, `*_fixtures.gd` | | | |
-| 20 | System docs | `docs/overview.md`, `systems.md`, `sources.md`, `TODO.md`, `HUMAN_EXPLANATIONS.md`, `README.md` | 1.3k | | |
+| 20 | System docs | `docs/overview.md`, `systems.md`, `sources.md`, `TODO.md`, `README.md` | 1.3k | | |
 | 21 | Player guide | `docs/guide/` | | | |
 | 22 | Agent instructions | every `CLAUDE.md`, `.claude/skills/` | | | |
 | 23 | BETA: boat | `src/vehicles/boat/`, `watercraft/`, `tests/test_boat*.gd`, `docs/boat.md` | 0.6k | | |

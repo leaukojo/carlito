@@ -1,21 +1,21 @@
-# CLAUDE.md
+# Carlito project rules
 
-**Carlito**: a browser CAN-bus driving sandbox. Drive a car / truck / tractor / boat / drone /
-plane / train while exchanging live signals with the sloppyCAN/RAMN simulator over a postMessage
-bridge. Web-first. Levels are signal playgrounds (grades for `engine_load`, fields for hitch/PTO,
-water for pitch/roll); challenges (`ChallengeRegistry.DEFS`) are the goal-driven, bridge-only
-exception that teaches CAN. Docs map: `docs/overview.md`. The Godot 3 generation is an outside
-backup: a reference, not a source.
+Read applicable directory-level `CLAUDE.md` files before editing. For “continue reviewing” start at
+[review-continue](skills/review-continue/SKILL.md). For contract, level or handling changes see the
+[contract](skills/contract-edit/SKILL.md), [level](skills/level-edit/SKILL.md) or [vehicle](skills/vehicle-feel/SKILL.md) checklist.
+
+Carlito is a browser-based Godot sandbox teaching CAN through a postMessage bridge to sloppyCAN/RAMN.
+Prioritize coherent physics, truthful telemetry and reliable controls over driving feel.
+See `docs/overview.md`. The Godot 3 backup is reference only.
 
 ## Working style
 
-- Act as a senior Godot dev, no workarounds: the engine's real tools (GridMap/palette, never
-  hand-placed piles of nodes); asset footprints measured against the 1.8 m car.
+- Use GridMap and palette instead of hand-placing node piles. Size assets against the 1.8 m car.
 - The user verifies by driving: a demo or verification scene is a real Level with a VehicleSpawn
   (F6-runnable, unregistered), never camera-only. Visual bar: crisp splat borders, plateaued
   buildable terrain, coasts circular by water at sea level, no square edge.
-- Measure headless what headless can; ask the user only for feel and transients (shift jolts,
-  roll-back). "Quickly / do not verify" = make the small change and stop.
+- Measure headlessly first. Reserve driving checks for what the measurements cannot establish.
+  Keep human-reviewed guide prose unchanged without explicit approval.
 - **An approved plan changes only with the user's OK.** Follow-up work is a new plan, not TODO
   items; a task the user said to skip stays skipped. A plan file's `State:` line (done / next /
   open findings) is kept current at each step.

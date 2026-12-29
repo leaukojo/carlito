@@ -1,17 +1,16 @@
 # Setting up a new machine
 
-What a fresh clone needs before Godot, the git hooks and Claude Code work the same as on every
-other machine. Most of it travels with the repo; this page covers the per-machine rest.
+Windows setup for a fresh clone. For a prepared Linux workspace see [Headless checks](#headless-checks).
 
 ## Install
 
 | Tool | Why | Get it |
 |---|---|---|
 | Godot **4.7.1-stable**, the `_console.exe` build | every run; the plain exe prints nothing headless | godotengine.org download archive |
-| Git for Windows, with Git Bash | the git hooks and the Claude Code hooks run in bash | git-scm.com |
+| Git for Windows, with Git Bash | runs the repository Git hooks | git-scm.com |
 | Node.js 18+ | the doc/text checks, the Godot wrapper, the hooks | nodejs.org (LTS) |
 | the `sloppycan` repo, cloned next to this one | contract sync gates (they skip without it) | `git clone` into `..\sloppycan` |
-| poppler (`pdftoppm`), optional | lets Claude read scanned PDF sources | `winget install oschwartz10612.Poppler` |
+| poppler (`pdftoppm`), optional | renders scanned PDF pages | `winget install oschwartz10612.Poppler` |
 | Python 3, optional | ad-hoc analysis (not the Microsoft Store stub) | python.org |
 
 ## Run once per clone
@@ -29,40 +28,29 @@ powershell -ExecutionPolicy Bypass -File tools/setup_machine.ps1 -Godot "C:\<dir
 5. builds the import cache and the level bakes;
 6. records its version (`git config carlito.setupversion`).
 
-When a Claude Code session starts on a clone that is missing any of this, it reports what is
-missing (`tools/claude_hooks/session_check.mjs`).
+## Headless checks
 
-## What travels with the repo (nothing to do)
+From the repository root, `node tools/claude_hooks/session_check.mjs` reports missing setup.
+Its setup version is Windows-specific. On Linux check the reported paths and caches before
+rebuilding anything. Set `GODOT_BIN` to the absolute 4.7.1 executable path. If the home directory
+is read-only, point `XDG_DATA_HOME`, `XDG_CACHE_HOME` and `XDG_CONFIG_HOME` at writable directories.
 
-- `.gitattributes`: LF line endings in every checkout, whatever `core.autocrlf` says.
-- `.claude/settings.json`: Claude's hooks and the `PYTHONUTF8` setting, which stops non-ASCII
-  text from failing under a non-UTF-8 Windows locale. The hooks:
-  - `tools/claude_hooks/pretool_guard.mjs` (before shell, edit and web calls) blocks edits to repo files
-    made through a shell, `--no-verify`, email addresses in web requests, Godot runs that bypass
-    the wrapper, and changes to the tree while a Godot run reads it;
-  - `session_check.mjs` runs at session start;
-  - the freshness check runs on Stop.
-- `tools/godot_run.mjs`: the headless-Godot wrapper (a lock per checkout, a timeout,
-  kill-on-parse-error).
-- The pre-commit hook, `tools/preflight.ps1` and CI, which share their gates, including
-  `tools/check_gd_text.mjs` and `tools/godot_verdict.mjs` (a Godot log's verdict).
+```sh
+node tools/godot_run.mjs --tests -- --headless --ignoreHeadlessMode --fixed-fps 60 -a tests/test_truck.gd
+```
 
-## Per machine, by design
+Repeat `-a` for related suites or use `-a tests` for all. Check the summary, runtime errors and exit
+status. Headless runs cannot verify UI input or appearance. Keep one Godot run per checkout and
+wait for it to finish before editing files it reads. The wrapper handles locking and timeouts.
 
-- `git config carlito.godotbin`, `core.hooksPath` and `carlito.setupversion`: local git config,
-  set by the setup script.
-- `.godot/` (the import cache, and `godot_run.lock`) and `*.baked.scn`: gitignored build output.
-- `~/.claude/` (Claude's personal memory and global settings) does not travel. A rule that must
-  hold on every machine goes in a CLAUDE.md, never only in memory.
+## Before committing
 
-## Optional personal extras (in `~/.claude/`, copy by hand)
+Git needs `core.hooksPath` set to `tools/git-hooks` and an executable hook. If either is missing,
+run `sh tools/git-hooks/pre-commit` on the staged changes. The repository's assistant-specific
+hooks in `.claude/settings.json` do not run automatically in Astra. Check bake and contract
+freshness when those inputs change. See the [project rules](../.claude/CLAUDE.md) for the relevant checklists.
 
-None of these is needed by the repo; they make long sessions easier.
-
-- The `chrome-devtools-mcp` plugin (`/plugin`, marketplace `claude-plugins-official`): lets Claude
-  drive Chrome to load the web build and the sloppyCAN page, read the console and take traces.
-- `~/.claude/claude-notify.ps1`, hooked on Stop, Notification and `PreToolUse` of
-  `AskUserQuestion|ExitPlanMode`: a Windows toast when Claude finishes or needs an answer. It needs
-  the BurntToast module (`Install-Module BurntToast -Scope CurrentUser`).
-- `~/.claude/statusline-command.ps1` as `statusLine`: model, effort, context %, 5 h / 7 d usage and the
-  prompt-cache expiry time.
+Git configuration, import caches, baked scenes and local assistant settings stay per clone.
+Shared instructions live in the tracked Markdown files linked from the README. The docs guard
+reserves the root for project files and rejects a root `AGENTS.md`. Both `.codex/` and `.agents/`
+are ignored, so instructions there cannot serve as shared onboarding.

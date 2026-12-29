@@ -65,6 +65,12 @@ For a local web build, install the matching Godot web export templates and creat
 
 If you want to contribute, see `docs/TODO.md` for a list of current issues. If you want to make a new level, or understand how the game is built, see the guide's [Inside the project](https://leaukojo.github.io/carlito/guide/#how-its-built) pages (`docs/guide/how-its-built.md`, `docs/guide/making-a-level.md`).
 
+## Working on Carlito
+
+Start with the [project rules](.claude/CLAUDE.md) and the `CLAUDE.md` files along the path you change.
+For “continue reviewing”, follow the [review procedure](.claude/skills/review-continue/SKILL.md)
+and [journal](.claude/review_journal/summary.md). These are ordinary Markdown files. No assistant plugin is required.
+
 ## Credits
 
 - [**Kenney**](https://kenney.nl) (CC0) for almost all of the art: City Kit (Roads,

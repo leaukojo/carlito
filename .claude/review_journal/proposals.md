@@ -1,7 +1,13 @@
 # Proposals
 
-Changes that need the user's decision. One entry each: what, evidence, cost, risk. An approved
-entry moves to the Queue in `summary.md`; a refused one is deleted.
+Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
+implemented. Record resolutions with evidence in the relevant session.
+
+## Position guide wording (deferred)
+
+Keep the human-reviewed [position page](../../docs/guide/position.md) intact pending approval. The proposed free-fall
+paragraph and restoration commit are in [Unit 4c2](sessions/2026-12-29-specs-4c2.md).
+This is a prose-only decision, separate from the contract metadata below.
 
 ## Correct the free-fall example in the acc_vert description
 
