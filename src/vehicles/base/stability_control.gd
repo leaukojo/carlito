@@ -323,11 +323,11 @@ static func trailer_roll_step(state: Dictionary, speed: float, lat_g: float, lif
 						else TrailerStage.PULSE
 		TrailerStage.PULSE:
 			s["timer"] += delta
-			if s["ratio0"] - ratio > TRAILER_LIFT_SLIP:
-				s["stage"] = TrailerStage.FULL
-			elif g < release:
-				# Non-critical before the read ended: no verdict, nothing learned.
+			if g < release:
+				# Release takes priority even if the inside wheels slow on this tick.
 				s["stage"] = TrailerStage.IDLE
+			elif s["ratio0"] - ratio > TRAILER_LIFT_SLIP:
+				s["stage"] = TrailerStage.FULL
 			elif s["timer"] >= TRAILER_PULSE_S:
 				s["raise"] = minf(s["raise"] + TRAILER_LEARN_G,
 						(TRAILER_MAX_SHARE - ROLL_SHARE) * lift_g)

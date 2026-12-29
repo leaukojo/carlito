@@ -700,6 +700,32 @@ func test_every_semi_trailer_carries_its_own_roll_over_control_and_the_farm_trai
 	farm.free()
 
 
+func test_a_trailer_pulse_releases_even_if_the_inside_wheels_slow_on_that_tick() -> void:
+	var trailer := _instance(BOX) as TowedBody
+	add_child(trailer)
+	var gd := trailer.spec.ground_drive
+	trailer._last_fwd_speed = 25.0
+	for turn: float in [1.0, -1.0]:
+		trailer._roll_state = StabilityControl.trailer_roll_state()
+		for w in trailer.wheels:
+			w.omega = 25.0 / w.wheel_radius
+		# Ease over the box's 0.2394 g threshold, then drop below its 0.2052 g release.
+		var cmd := Vector2.ZERO
+		for i in 18:
+			trailer.accel_lat = turn * StabilityControl.G * (0.235 if i < 10 else 0.241)
+			cmd = trailer._roll_control_step(gd, DELTA)
+		assert_vector(cmd).is_equal(Vector2.ONE * StabilityControl.TRAILER_PULSE)
+		for w in trailer.wheels:
+			if turn * w.anchor.x < 0.0:
+				w.omega *= 0.9
+		trailer.accel_lat = turn * StabilityControl.G * 0.200
+		assert_vector(trailer._roll_control_step(gd, DELTA)).is_equal(Vector2.ZERO)
+		assert_bool(trailer.vdc_active()).is_false()
+		assert_int(trailer._roll_state["stage"]).is_equal(StabilityControl.TrailerStage.IDLE)
+		assert_float(trailer._roll_state["raise"]).is_equal(0.0)
+	trailer.free()
+
+
 func test_vdc_active_reads_the_full_application_and_never_the_test_pulse() -> void:
 	# R13 Annex 21 2.2.4: "VDC active" is the intervention, never a learning one.
 	var trailer := _instance(BOX) as TowedBody
