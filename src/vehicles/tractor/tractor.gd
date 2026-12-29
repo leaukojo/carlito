@@ -324,6 +324,7 @@ func _front_axle_driven() -> bool:
 ## writes the surviving implement's load again.
 func reset_session_state() -> void:
 	super.reset_session_state()
+	draft_applied = 0.0
 	_hitch_actual = SPAWN_HITCH
 	if _hitch != null:
 		_hitch.set_hitch(_hitch_actual)

@@ -360,9 +360,7 @@ func test_draft_scales_with_depth_and_soil_and_is_zero_without_either() -> void:
 	assert_float(TractorT.draft_newtons(v, 1.0, 1.0, -500.0, FLAT, 4000.0, dt)).is_equal(0.0)
 
 
-## The soil is `Surface.FIELD` wherever a level paints it, never a channel number: a level whose
-## channel 4 is Snow has no soil there, and Field painted in channel 7 is soil.
-func test_soil_is_the_field_surface_not_a_channel() -> void:
+func _terrain_painted_on_channel_four() -> HeightmapTerrain:
 	var t: HeightmapTerrain = auto_free(HeightmapTerrain.new())
 	t.terrain_size = Vector2(4, 4)
 	add_child(t)
@@ -372,6 +370,13 @@ func test_soil_is_the_field_surface_not_a_channel() -> void:
 	bare.fill(Color(0, 0, 0, 0))
 	t.splatmap = ImageTexture.create_from_image(bare)
 	t.splatmap2 = ImageTexture.create_from_image(full)   # channel 4 at full weight
+	return t
+
+
+## The soil is `Surface.FIELD` wherever a level paints it, never a channel number: a level whose
+## channel 4 is Snow has no soil there, and Field painted in channel 7 is soil.
+func test_soil_is_the_field_surface_not_a_channel() -> void:
+	var t := _terrain_painted_on_channel_four()
 	var terrains: Array[Node] = [t]
 	var table := PackedInt32Array(HeightmapTerrain.DEFAULT_CHANNEL_SURFACE)
 	table[4] = Surface.SNOW
@@ -799,6 +804,48 @@ func test_detached_is_the_spec_exactly() -> void:
 	_carry(t, ImplementCatalog.DETACHED, 1.0)
 	assert_float(t.mass).is_equal(t.spec.mass)
 	assert_vector(t.center_of_mass).is_equal(t.spec.center_of_mass)
+
+
+func test_harrow_draft_and_pto_load_through_reverse_and_respawn() -> void:
+	var t := await _spawn_tractor()
+	t.set_attachment("res://src/vehicles/tractor/implements/harrow.tscn")
+	t._hitch_actual = 0.0
+	t._hitch.set_hitch(0.0)
+	var field := _terrain_painted_on_channel_four()
+	var table := PackedInt32Array(HeightmapTerrain.DEFAULT_CHANNEL_SURFACE)
+	table[4] = Surface.FIELD
+	field.channel_surface = table
+	field.global_position = t._hitch.hitch_point()
+	t._grip_terrains = [field]
+	var input := VehicleInput.new()
+	input.key = InputRouter.KEY_IGNITION
+	input.hitch_request = 0.0
+	var reading := t.telemetry as TractorTelemetry
+
+	t.linear_velocity = Vector3.FORWARD * V_REF
+	input.pto = true
+	t._tick_extras(input, 1.0 / 60.0)
+	assert_float(t.drivetrain.accessory_torque).is_greater(0.0)
+
+	input.pto = false
+	t._tick_extras(input, 1.0 / 60.0)
+	assert_float(t.draft_applied).is_equal_approx(-8570.0, 0.01)
+	assert_int(reading.draft_force).is_equal(38)
+	assert_float(t.drivetrain.accessory_torque).is_equal(0.0)
+
+	# Reverse flips draft. The powered tines still take 31.8 kW at rated crank speed.
+	input.pto = true
+	t.linear_velocity = Vector3.BACK * V_REF
+	t._tick_extras(input, 1.0 / 60.0)
+	assert_float(t.draft_applied).is_equal_approx(8570.0, 0.01)
+	assert_int(reading.draft_force).is_equal(38)
+	var crank_nm := 31800.0 * 60.0 / (TAU * TractorT.PTO_RATED_RPM * VehicleTelemetry.PTO_EFFICIENCY)
+	assert_float(t.drivetrain.accessory_torque).is_equal_approx(crank_nm, 0.01)
+
+	t.respawn()
+	assert_int(reading.draft_force).is_equal(0)
+	assert_float(t.drivetrain.accessory_torque).is_equal(0.0)
+	assert_float(t.draft_applied).is_equal(0.0)
 
 
 func test_respawn_raises_the_spreader_and_stops_its_drives_until_the_next_input() -> void:
