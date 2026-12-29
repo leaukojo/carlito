@@ -67,3 +67,13 @@ func test_roll_demand_can_end_before_the_stop_lamp_request() -> void:
 		v.drive.esc_step(v, v.spec.ground_drive, input, v.drivetrain, 0.0, tick)
 	v._update_telemetry(input, tick)
 	assert_int(v.telemetry.status & mask).is_equal(0)
+	# The chassis still shows the venting brakes after the lamp goes out.
+	for wheel in ChassisReading.read(v.drive, v.telemetry, v.center_of_mass).wheels:
+		assert_bool(wheel.esc_braked).is_true()
+	for i in 210:
+		v.drive.esc_step(v, v.spec.ground_drive, input, v.drivetrain, 0.0, tick)
+	# The chamber and torque still have a positive tail. Only the highlights clear.
+	assert_float(v.drive._roll_chamber).is_greater(0.0)
+	assert_float(v.drive._esc_brake.x).is_greater(0.0)
+	for wheel in ChassisReading.read(v.drive, v.telemetry, v.center_of_mass).wheels:
+		assert_bool(wheel.esc_braked).is_false()

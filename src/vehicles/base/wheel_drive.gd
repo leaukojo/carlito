@@ -509,10 +509,10 @@ func _clear_esc() -> void:
 	brake_light_request = false
 
 
-## Stability control brakes `wheels[i]` this tick, for the yaw or the roll: the torque `esc_step`
-## handed its corner, which `tick` adds to the pedal's.
+## Chassis highlight for yaw or roll braking. Ignore the venting chamber's negligible
+## torque tail here only. The wheel still takes the full command in `tick`.
 func esc_brakes(i: int) -> bool:
-	return _esc_brake[_corner[i]] > 0.0
+	return not is_zero_approx(_esc_brake[_corner[i]])
 
 
 ## What the axles the body drives put down (N): each wheel's peak longitudinal force at its load
