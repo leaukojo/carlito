@@ -3,6 +3,17 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
+## Count a held Dump once across a body interlock
+
+[Garbage truck trace](sessions/2026-12-29-truck-pto.md). A one-tick park
+brake release adds another 625 kg after the next dwell with Dump held.
+Keep the completed-cycle latch in RefuseBody._step_arm while Dump stays
+selected, still cancel partial dwell and rearm on another command. This
+small change affects mass and handling for repeated interlock toggles.
+Approval needed. Check a continuous hold, interrupted dwell, completed
+dump, deliberate reselection and reset. Stop if ordinary cycle timing,
+payload increments or arm motion change.
+
 ## Clear towing loads on uncoupling
 
 [Manual drop regression](sessions/2026-12-29-towing-drop.md). Both rigs weigh
