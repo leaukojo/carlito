@@ -698,7 +698,6 @@ func tick(body: RigidBody3D, spec: VehicleSpec, input: VehicleInput, steer: floa
 						input.retarder, ground_speed, w.omega, w.wheel_radius, compliance,
 						_retarder_rating)
 				brake_t += ret
-				retarder_torque_applied += ret
 		w.brake_friction_share = friction_t / brake_t if brake_t > 0.0 else 1.0
 		w.tick(body, gd, space, drive_t, brake_t, delta, grip_terrains, abs_slip,
 				tcs_slip if w.driven else 0.0, tcs_drive * _ratio[i] if w.driven else 0.0)
@@ -711,8 +710,10 @@ func tick(body: RigidBody3D, spec: VehicleSpec, input: VehicleInput, steer: floa
 		w.apply_patch(body)
 	if coupled != null:
 		_report_to_controller(gd, input, coupled)
-	# The reacted brake splits by the commanded shares; only the friction brakes' part heats.
+	# ABS can reduce the combined brake. Split the settled torque by the commanded shares
+	# for both the retarder readout and lining heat.
 	for w in wheels:
+		retarder_torque_applied += w.brake_reacted * (1.0 - w.brake_friction_share)
 		w.heat_brake(ground_speed, delta)
 		w.update_visual(gd, delta)
 	_apply_resistance(body, gd, delta)

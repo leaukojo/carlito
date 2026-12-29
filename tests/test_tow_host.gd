@@ -1579,6 +1579,41 @@ func test_the_two_machines_differ_only_where_decision_seven_says_they_may() -> v
 
 # --- two decided deltas -------------------------------------------------------------------------
 
+func test_semi_retarder_readback_follows_the_reacted_share_under_abs() -> void:
+	var r := await _standing_rig(SEMI)
+	var unit := r.vehicle as SemiTractor
+	var t := unit.telemetry as TruckTelemetry
+	unit.display_only = true
+	unit._display_input.retarder = 1.0
+	unit.linear_velocity = Vector3.FORWARD * 20.0
+	r.host.trailer.linear_velocity = unit.linear_velocity
+	var gd := unit.spec.ground_drive
+	var rated := gd.retarder_rating_nm * unit.spec.final_drive
+	# Hold the stalk through a full foot-brake application and release. The trailer
+	# sees only the pedal. The cab reports the retarder left after the wheel solve.
+	for pedal: float in [0.0, 1.0, 0.0]:
+		unit._display_input.brake = pedal
+		for w in unit.wheels:
+			w.omega = 20.0 / w.wheel_radius
+		unit._physics_process(DELTA)
+		assert_int(t.trailer_brake_demand).is_equal(roundi(100.0 * pedal))
+		var reacted := 0.0
+		for w in unit.wheels:
+			if not w.driven:
+				continue
+			assert_bool(w.in_contact).is_true()
+			var commanded := w.brake_spin / w.spin_compliance
+			var service := pedal * gd.axle_brake_torque(true)
+			assert_float(commanded).is_greater(service)
+			if pedal > 0.0:
+				assert_bool(w.abs_active).is_true()
+				assert_float(w.brake_reacted).is_less(commanded)
+			reacted += w.brake_reacted * (1.0 - service / commanded)
+		assert_float(reacted).is_greater(0.0)
+		assert_float(unit.retarder_torque_applied).is_equal_approx(reacted, 1e-5)
+		assert_int(t.to_bridge_dict()["retarder_state"]).is_equal(roundi(100.0 * reacted / rated))
+
+
 func test_the_semi_reports_one_slipping_trailer_wheel_and_clears_on_recovery() -> void:
 	var r := await _standing_rig(SEMI)
 	var unit := r.vehicle as SemiTractor
