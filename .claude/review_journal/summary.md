@@ -23,15 +23,9 @@ Original IDs in unit order were c6686e0, ab672ce, 1f85257, dd8dd5e, 8294fee and 
   and sequential controls before rerunning rapid swaps. Keep player preloading and
   teardown coverage intact. No evidence yet for a player renderer change. [auto]
 
-- (after units 3 and 4a to 4e2 are reviewed: it touches both) Rigid crank's dead outputs (read
-  `2026-11-11-drivetrain-2a.md` finding 2 and `2026-11-12-drivetrain-2b.md` § Deferred with
-  `git show 7d98c6f:.claude/review_journal/sessions/<file>`). On a body where
-  `Drivetrain.drives_wheels` is false, `process`'s returned axle torque reaches no wheel and
-  `drive_wheel_omega` is always 0, so the branch's limiter, `crank_forward` and overrun do
-  nothing. Remove them, `WheelDrive.tick`'s `axle_torque` path and the tests that pin them; keep
-  the free-rev rpm, `applied_throttle` and the gearbox. Also check the branch's `esc_cap` line
-  (untested, maybe dead) and reword the one test comment that describes `crank_forward`.
-  [plan]
+- **Rigid crank cleanup (approval pending).** [Audit](sessions/2026-12-29-rigid-crank-audit.md)
+  recommends deferring removal. No shipped effect found, but wheel tests inject
+  known torque through the same input. Preserve those tests and telemetry. [plan]
 
 - **Phone performance baseline (needs a phone and the deployed dev build).** Follow
   `docs/deploying.md` § Checking the phone frame-rate target. Record the slowest reproducible
