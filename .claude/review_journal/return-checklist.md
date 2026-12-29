@@ -10,7 +10,7 @@ The cloud runs headless regression tests; these checks cover visible behaviour, 
 - [ ] **Stability control indication:** In the firetruck after roll intervention, verify that the purple chassis marks clear as brake pressure vents. In a laden box semi, unwind a turn during a test pulse and watch for an unexpected brake grab. [Review evidence](sessions/2026-12-29-esc-approvals.md)
 - [ ] **Parking pawl:** With the AWD SUV on a steep grade, let it roll back, then select P. It should stop within a few centimetres and stay stopped. [Review evidence](sessions/2026-11-26-pawl-rollback-fix.md)
 - [ ] **Normal controls and handoff:** Drive, switch control source between local and sloppyCAN demo, change vehicle, respawn and verify that brake/gear/steering/implement commands do not carry over incorrectly. This is a simulator-only smoke check, not a physical CAN test. [Review journal](summary.md)
-- [ ] **First CAN challenge:** Start a clean sloppyCAN Demo session and follow the README's hardware-free Start Up exercise. Verify command input and returned telemetry, and that the solver reports a pass. (The review queue may complete this before the return; if so, leave only device/browser-specific verification.) [Review journal](summary.md)
+- [ ] **First CAN challenge:** In a fresh sloppyCAN Demo browser session, drive Start up through the finish and verify the solver receives the pass. Press RETRY and check that returned telemetry follows the new car and the clock restarts. Leave for Flatland and verify the challenge field returns to false. [Headless evidence](sessions/2026-12-29-start-up.md) covers the simulator side.
 
 ## Rendering, levels and performance
 

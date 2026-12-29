@@ -13,12 +13,12 @@ Original IDs in unit order were c6686e0, ab672ce, 1f85257, dd8dd5e, 8294fee and 
 
 ## Queue
 
-### Finish this land review in four checks
+### Targeted land review complete
 
-[Source analysis, fixtures and measured controls at 7f69c47](sessions/2026-12-29-review-remainder.md).
-Take one pass per item in order. Close each with a regression or a documented
-control, or park it with a specific blocker or [decision](proposals.md).
-Then stop. The unit map records coverage. Blank cells stay open.
+[Four-check plan and source analysis](sessions/2026-12-29-review-remainder.md).
+Two checks close with regressions and two await decisions. Stop here.
+The unit map records coverage, including partial reads. Blank cells
+do not extend this pass.
 
 1. **Challenge brake override (8/9/12) closed.** [Shell trace and regression](sessions/2026-12-29-challenge-brake.md)
    confirm that silence preserves the cut. Explicit Park and either pedal
@@ -28,13 +28,10 @@ Then stop. The unit map records coverage. Blank cells stay open.
    and CVT boxes. [Correction pending approval](proposals.md).
 3. **Pending touch tap (8/10/11) diagnosed.** [Boot trace](sessions/2026-12-29-hand-lock.md)
    reproduces HAND replay with synchronous loads. A hidden local poll drains
-   it. Browser timing unverified. [Decision pending](proposals.md). Resume at check 4.
-4. **Start up through retry and exit (9–12)** [auto]. Drive
-   `src/challenges/defs/car_start_up.tres` with synthetic inputs. Check one
-   pass, retry with a new body, then leave. Compare dashboard and Bridge
-   bindings with the live telemetry, clock restart and cleared challenge
-   envelope at the next publish opportunity. Bridge polls before the vehicle
-   and the runner steps after it. Keep browser confirmation separate.
+   it. Browser timing unverified. [Decision pending](proposals.md).
+4. **Start up retry and exit (9–12) closed.** [Drive and regression](sessions/2026-12-29-start-up.md)
+   confirm that the dashboard and bridge follow the new body, the clock
+   restarts and the envelope clears on exit. Browser confirmation stays separate.
 
 ### Separate follow-ups and dependencies
 
