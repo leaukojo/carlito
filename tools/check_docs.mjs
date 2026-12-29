@@ -264,6 +264,9 @@ for (const f of gdFiles.filter((g) => /^(src|kit)\//.test(g))) {
 // `(?!\d{4}s\b)`: a decade or product name ("1990s", "3000s"), not seconds. `·`: a torque
 // ("470 N·m") is an engine spec, sourced, not a measured output.
 const MEASURED_FIGURE = /(?<![\w.])(?!\d{4}s\b)\d+(?:\.\d+)?\s?(?:s|ms|µs|g|km\/h|fps|mm|kN|N|°)(?![\w/²·])/g;
+// Exclude only an explicit frame-rate goal and its adjacent frame budget.
+// The same figures reported as results elsewhere on the line still count.
+const FPS_TARGET = /\b(?:(?:targets|target(?: of|:)?|goal(?: of|:)?)\s+60\s?fps\b|60\s?fps\s+(?:target|goal)\b)(?:\s*\(16\.(?:67|7)\s?ms(?: per frame)?\))?/gi;
 const MEASURED_FIGURE_CAP = 14;
 const figureHits = [];
 for (const f of docs.filter((d) => /^docs\/[^/]+\.md$/.test(d))) {
@@ -271,7 +274,9 @@ for (const f of docs.filter((d) => /^docs\/[^/]+\.md$/.test(d))) {
   read(f).split('\n').forEach((line, i) => {
     if (/<!-- measure:/.test(line)) return void (inRegion = true);
     if (/<!-- \/measure:/.test(line)) return void (inRegion = false);
-    if (!inRegion) for (const m of line.replace(/`[^`\n]+`/g, '').matchAll(MEASURED_FIGURE)) figureHits.push(`  ${f}:${i + 1}: ${m[0]}`);
+    if (inRegion) return;
+    const prose = line.replace(/`[^`\n]+`/g, '').replace(FPS_TARGET, ' ');
+    for (const m of prose.matchAll(MEASURED_FIGURE)) figureHits.push(`  ${f}:${i + 1}: ${m[0]}`);
   });
 }
 if (figureHits.length > MEASURED_FIGURE_CAP) {
