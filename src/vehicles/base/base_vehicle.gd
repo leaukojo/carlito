@@ -281,7 +281,7 @@ func _update_telemetry(input: VehicleInput, delta: float) -> void:
 	telemetry.acc_lat = accel.y
 	telemetry.acc_vert = accel.z
 
-	telemetry.ground = true  # train/boat/drone overwrite ST_GROUND in their own _tick_extras
+	telemetry.ground = true  # the train keeps this value, boat and drone supply their own
 	if drive != null:
 		drive.fill_slip(telemetry)
 		drive.fill_brake_temp(telemetry)

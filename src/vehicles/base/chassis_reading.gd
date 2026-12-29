@@ -56,7 +56,7 @@ var coupling := Vector2.ZERO
 var yaw_stop := 0.0
 
 
-## `vehicle`'s reading this tick; null on a body with no wheels (boat, plane, drone, train). The
+## `vehicle`'s reading this tick; null on a body with no wheels (boat, drone, train). The
 ## first of `hosts` (its `TowHost`s) with a wheeled body coupled adds that body's (`towed`): a
 ## machine tows one body at a time. Both must be in the tree, where a transform reads.
 static func of(vehicle: BaseVehicle, hosts: Array[TowHost] = []) -> ChassisReading:

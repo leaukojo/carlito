@@ -14,8 +14,8 @@ const METERS_PER_DEG_LAT := 111320.0  ## mean meters per degree of latitude
 # --- fuel: a Willans line on the delivered fuel (modeled; docs/drivetrain.md § Fuel) ---
 ## PETROL: pump E10. DIESEL: EN 590, the road diesels' and the tractor's.
 enum Fuel { PETROL, DIESEL }
-## Indicated efficiency per Fuel: the fuel's chemical power over the power of the torque it adds
-## above the motoring law. PETROL 0.41 puts the `sedan`'s minimum within 1 % of US EPA's measured
+## Indicated efficiency per Fuel is the power added above the motoring law divided by the
+## fuel's chemical power. PETROL 0.41 puts the `sedan`'s minimum within 1 % of US EPA's measured
 ## 2.5 L Malibu map's 239 g/kWh, through the same engine's motoring curve; DIESEL 0.45 is Volvo Penta's TD640VE and TAD1641GE at
 ## full load over their published friction power (0.450, 0.456). Sources: docs/sources.md § Fuel.
 const FUEL_INDICATED_EFFICIENCY: Array[float] = [0.41, 0.45]
@@ -93,7 +93,7 @@ var ground := false     ## all wheels in contact (contract 'ground')
 var impact := 0.0       ## impact event magnitude m/s^2, peak-held (contract 'impact')
 
 # --- configuration (DECLARED, not measured) ---
-## Copied off the spec once in BaseVehicle._ready.
+## Copied from the spec at spawn and respawn.
 var speed_limit := 0    ## road-speed governor km/h, 0 = ungoverned (contract 'speed_limit')
 
 # --- navigation ---
