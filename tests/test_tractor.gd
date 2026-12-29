@@ -171,6 +171,33 @@ func test_the_foot_brake_engages_the_front_axle_and_brakes_only_the_rears() -> v
 	assert_int(drive._driven_count).is_equal(2)
 
 
+func test_rear_wheel_speed_and_slip_survive_front_axle_engagement() -> void:
+	var t := await _spawn_tractor()
+	var gd := t.spec.ground_drive
+	# Reverse at 3 m/s along the chassis with some lateral motion. Both axle means
+	# run at 4 m/s at the tread, so the smaller fronts spin faster in rad/s.
+	t.linear_velocity = t.global_basis * Vector3(1.0, 0.0, 3.0)
+	for wheel in t.wheels:
+		var tread := 4.0
+		if wheel.is_rear:
+			tread = 3.0 if wheel.anchor.x < 0.0 else 5.0
+		wheel.omega = -tread / gd.axle_radius(wheel.is_rear)
+
+	var input := VehicleInput.new()
+	var dt := 1.0 / 60.0
+	for step in 4:
+		input.brake = 0.2 if step == 1 else 0.0
+		input.fwd_drive = step == 3
+		t.drive.drive_omega(gd, input)
+		t._update_telemetry(input, dt)
+		t._tick_extras(input, dt)
+		var signals := t.telemetry.to_bridge_dict()
+		assert_bool(signals["fwd_drive_state"]).is_equal(step == 1 or step == 3)
+		assert_float(signals["wheel_speed"]).is_equal_approx(14.4, 1e-5)
+		assert_float(signals["ground_speed"]).is_equal_approx(10.8, 1e-5)
+		assert_int(signals["wheel_slip"]).is_equal(25)
+
+
 func test_guidance_steer_unit_is_nan_with_no_guidance_command() -> void:
 	var spec := _tractor_spec()
 	var drive := WheelDriveScript.new(auto_free(Node3D.new()), spec)
