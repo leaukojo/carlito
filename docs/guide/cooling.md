@@ -71,7 +71,7 @@ The radiator needs a continuous flow of air to carry heat away from the coolant.
 
 Passenger cars commonly use electric fans, while trucks and tractors often use large engine-driven fans with controllable couplings.
 
-The amount of heat an engine produces depends on its load, but the airflow created by the vehicle's movement depends largely on its speed. These two things do not always increase together.
+The amount of heat an engine produces depends on its [load](engine.md#engine-load), but the airflow created by the vehicle's movement depends largely on its speed. These two things do not always increase together.
 
 | Operating conditions | Heat entering the cooling system | Airflow from vehicle movement |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ The amount of heat an engine produces depends on its load, but the airflow creat
 
 This is why a tractor travelling at walking speed can need a much more powerful cooling fan than a car travelling at motorway speed.
 
-Heat can also enter the cooling system from equipment other than the engine. A truck with a [hydraulic retarder](brakes.md#the-retarder) that transfers heat to the engine coolant can place considerable demands on the radiator during a descent, even when fuel injection is cut off.
+Heat can also enter the cooling system from equipment other than the engine. A truck with a [hydraulic retarder](brakes.md#the-retarder) that transfers heat to the engine coolant can place considerable demands on the radiator during a descent, even when [fuel injection is cut off](fuel.md#slowing-down-without-burning-fuel).
 
 <details><summary>How air flows through the engine compartment</summary>
 

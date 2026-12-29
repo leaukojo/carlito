@@ -395,7 +395,7 @@ lower speed.
 <span id="ground-speed-and-working-speed"></span>
 
 The wheels and the PTO share the engine's available power. An implement can
-therefore place a heavy load on the engine even when it requires relatively
+therefore place a [heavy load](engine.md#engine-load) on the engine even when it requires relatively
 little pulling force, because much of the engine's power may be used to drive
 its working parts.
 

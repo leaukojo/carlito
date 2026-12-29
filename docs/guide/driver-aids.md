@@ -227,7 +227,7 @@ and intervenes when its actual behaviour deviates significantly from its expecte
 response to the driver's steering inputs.
 
 The computer uses the steering angle and estimated road speed to predict how quickly the
-vehicle should rotate in a bend. A yaw-rate sensor measures its actual rotation, while a
+vehicle should rotate in a bend. A [yaw-rate sensor](position.md#turning) measures its actual rotation, while a
 lateral acceleration sensor measures how strongly it accelerates sideways. Together, these
 measurements help the controller detect whether the vehicle is responding as intended.
 
@@ -334,7 +334,7 @@ for the bend.
 
 The controller monitors sideways acceleration and other measurements to estimate rollover
 risk. It can reduce drive torque and apply the truck's brakes, and where appropriate the
-trailer brakes. Reducing speed is particularly effective because sideways acceleration
+[trailer brakes](towing.md#how-the-pedal-reaches-the-trailer). Reducing speed is particularly effective because sideways acceleration
 in a bend is proportional to the square of speed: at half the speed, the same bend
 requires only a quarter of the sideways acceleration.
 

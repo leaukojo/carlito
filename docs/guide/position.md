@@ -281,7 +281,7 @@ Many road vehicle speedometers intentionally indicate a slightly higher speed th
 
 ### Why tractors measure two speeds
 
-When a tractor pulls a heavy implement, its driven wheels can turn considerably faster than its actual movement over the ground would suggest. To measure this slip, tractors compare two speeds:
+When a tractor [pulls a heavy implement](implements.md#draft-pulling-through-the-soil), its driven wheels can turn considerably faster than its actual movement over the ground would suggest. To measure this slip, tractors compare two speeds:
 
 - **Wheel speed** is the speed calculated from the driven wheels' rotation and their effective rolling circumference.
 - **Ground speed** is how fast the tractor is actually advancing. It can be measured independently using satellite navigation or a radar directed at the ground.

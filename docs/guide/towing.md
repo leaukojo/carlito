@@ -221,7 +221,7 @@ also differ between regions and generations of vehicles.
 **North America.** A conventional truck uses a seven-pin electrical connector
 (SAE J560) to operate the trailer's lights and supply electrical power. The
 trailer can send messages back to the truck along a wire that also supplies
-power, for example to illuminate an ABS fault warning on the dashboard. This
+power, for example to illuminate an [ABS fault warning](auxiliary.md#warning-lamps) on the dashboard. This
 technique is called **power line communication** (PLC4TRUCKS, SAE J2497).
 
 **Europe.** Trucks commonly have separate electrical connectors for lighting

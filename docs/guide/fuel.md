@@ -417,7 +417,7 @@ During steady motorway driving, the engine generally operates more efficiently t
 
 A combustion engine uses heat to increase the pressure of gases and push the pistons down. However, it cannot convert all that heat into mechanical work.
 
-The exhaust gases are still hot when they leave the cylinders, and some heat is transferred to the cylinder walls. The cooling system removes this heat to prevent the engine from overheating.
+The exhaust gases are still hot when they leave the cylinders, and some heat is transferred to the cylinder walls. The [cooling system](cooling.md#the-radiator-and-the-coolant) removes this heat to prevent the engine from overheating.
 
 Diesel engines generally convert a greater proportion of the fuel's energy into mechanical work than conventional petrol engines, which is one reason for their lower fuel consumption. However, diesel combustion tends to produce more nitrogen oxides and soot, requiring more sophisticated exhaust treatment systems. Better fuel efficiency does not therefore necessarily mean lower environmental impact.
 
@@ -479,7 +479,7 @@ However, these advantages depend on how much cargo or how many passengers the ve
 
 </details>
 
-Not all the energy that fails to reach the wheels is wasted. The engine also powers the alternator, which supplies electricity to the vehicle, and the air conditioning compressor, which cools the cabin. Even some of the heat removed by the cooling system can be used to heat the cabin in winter.
+Not all the energy that fails to reach the wheels is wasted. The engine also powers the [alternator](auxiliary.md#the-cost-of-generating-electricity), which supplies electricity to the vehicle, and the air conditioning compressor, which cools the cabin. Even some of the heat removed by the cooling system can be used to heat the cabin in winter.
 
 In commercial vehicles, useful work does not necessarily involve moving the vehicle at all. A stationary tractor can power agricultural equipment, while a truck can operate a crane or a tipping mechanism through its [power take-off (PTO)](implements.md#ptos-on-trucks).
 
@@ -526,7 +526,7 @@ See [Engine braking](engine.md#engine-braking) for an explanation of how this wo
 A hybrid vehicle combines a combustion engine with one or more electric motors and a battery. This allows it to use the energy contained in its fuel more efficiently in several ways:
 
 - **Avoiding idling.** The combustion engine can stop when the vehicle is stationary, while the battery continues to supply electrical equipment.
-- **Recovering braking energy.** Instead of converting all the vehicle's kinetic energy into heat when braking, the electric motor acts as a generator, recovering some of that energy for later use.
+- **[Recovering braking energy](brakes.md#regenerative-braking).** Instead of converting all the vehicle's kinetic energy into heat when braking, the electric motor acts as a generator, recovering some of that energy for later use.
 - **Operating the engine more efficiently.** When little power is needed, the combustion engine can be stopped or operated at a more efficient load, with surplus power used to charge the battery.
 - **Assisting acceleration.** The electric motor can provide additional power when needed, allowing manufacturers to use an engine designed more for fuel efficiency than maximum power.
 

@@ -114,7 +114,7 @@ prevents unwanted rollback.
 
 In the planetary gearset arrangement described in the gearbox chapter, the mechanical
 branch drives the gearset while the hydraulic branch resists its rotation. This is somewhat
-similar to driving through one gearbox while applying engine braking through another.
+similar to driving through one gearbox while applying [engine braking](engine.md#engine-braking) through another.
 
 However, rather than dissipating the absorbed energy as heat, the hydraulic motor acts
 as a pump and returns energy to the input shaft through the hydraulic circuit.

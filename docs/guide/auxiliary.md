@@ -130,7 +130,7 @@ See [Electric and hybrid vehicles](electric-and-hybrid.md).
 
 ## Warning lamps
 
-A gauge shows a quantity, such as the amount of fuel remaining or the coolant temperature. A warning lamp draws attention to a particular condition.
+A gauge shows a quantity, such as the amount of fuel remaining or the [coolant temperature](cooling.md#controlling-engine-temperature). A warning lamp draws attention to a particular condition.
 
 The battery symbol is a good example. When the engine is running, it generally indicates a problem with the charging system, not simply that the battery is low on charge. If the alternator stops generating electricity, the battery temporarily supplies the equipment instead. As it discharges, the voltage eventually falls too far for the engine's computers and other equipment to operate.
 
@@ -144,7 +144,7 @@ Heavy trucks often have additional general warning lamps, including a red stop l
 
 ## Engine hours
 
-A tractor can spend an entire day operating a stationary machine through its [PTO](implements.md). Its odometer would hardly change, even though the engine has been running, oil has been circulating and moving parts have been wearing.
+A tractor can spend an entire day operating a stationary machine through its [PTO](implements.md). Its [odometer](position.md#distance-and-time) would hardly change, even though the engine has been running, oil has been circulating and moving parts have been wearing.
 
 That is why tractors and many trucks have an **hour meter**. It records engine operating time rather than distance travelled. Maintenance such as changing the engine oil can be scheduled in operating hours, including time spent idling or powering equipment while stationary.
 

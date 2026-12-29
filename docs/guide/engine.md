@@ -116,7 +116,7 @@ See [Petrol grades and octane](fuel.md#petrol-grades-and-octane) for how fuel af
 
 ## Starting
 
-When you start the engine, the battery powers a small electric **starter motor**
+When you start the engine, the battery powers a small electric **[starter motor](auxiliary.md#battery-and-alternator)**
 (it makes the whirring sound you hear before the engine catches, especially in older cars).
 It turns the crankshaft and pushes the pistons through their first compression strokes.
 On a cold morning, the battery gives less power and thicker oil makes the engine harder to turn,
@@ -728,7 +728,7 @@ the accessory drive does not need to keep the shafts at precise angles relative 
 - **Engine block and cylinder head.** The block contains the cylinders. The head closes
   them at the top and usually holds the valves. The **head gasket** seals the joint around
   the cylinders and the passages where oil and coolant flow.
-- **Radiator.** Coolant picks up heat as a pump moves it through the block and head.
+- **[Radiator](cooling.md#the-radiator-and-the-coolant).** Coolant picks up heat as a pump moves it through the block and head.
   Air flowing over the radiator's fins carries that heat away, and the cooler coolant
   returns to the engine. See [Engine cooling](cooling.md) for how the thermostat and
   fan help control engine temperature.

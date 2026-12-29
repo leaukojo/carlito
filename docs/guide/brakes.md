@@ -439,7 +439,7 @@ discussed later on this page.
 
 ## Air and spring brakes
 
-A large truck's dashboard often features two air pressure gauges. Unlike most passenger
+A large truck's dashboard often features [two air pressure gauges](truck-air.md#managing-the-air-supply). Unlike most passenger
 cars, heavy trucks use compressed air rather than hydraulic fluid to operate their brakes.
 The two gauges indicate the pressure available in two separate braking circuits.
 

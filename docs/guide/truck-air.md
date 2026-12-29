@@ -17,7 +17,7 @@ Depending on the truck, compressed air can be used for:
 | Equipment | How compressed air is used |
 |---|---|
 | [Service brakes (foot brakes)](brakes.md#air-and-spring-brakes) | Applies the wheel brakes. |
-| Parking brakes | Compresses the springs to release the brakes. |
+| [Parking brakes](brakes.md#why-the-parking-brake-works-the-other-way-around) | Compresses the springs to release the brakes. |
 | Air suspension | Supports the vehicle and adjusts its ride height. |
 | Gearbox | Operates gear-changing mechanisms in some transmissions. |
 | Differential locks | Engages and disengages the locking mechanism on some axles. |
