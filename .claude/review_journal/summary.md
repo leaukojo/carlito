@@ -13,6 +13,11 @@ Original IDs in unit order were c6686e0, ab672ce, 1f85257, dd8dd5e, 8294fee and 
 
 ## Queue
 
+- **Bake output hashes (units 14 and 18).** In a disposable checkout compare Godot 4.7.1
+  canonical scene text for level_2 alone and in registry order. Trace the first differing
+  resource or ID and check whether it also explains levels 1, 3 and 4. Preserve the freshness
+  guard and manifests. See `sessions/2026-12-29-review-startup.md`. [diagnose]
+
 - **Headless renderer follow-up (unit 13).** Empty-project reproduction in
   `sessions/2026-12-28-renderer.md`. Check a future engine build against the threaded
   and sequential controls before rerunning rapid swaps. Keep player preloading and
@@ -106,7 +111,7 @@ Sizes are GDScript lines at 716bf06, rounded. A unit's tests and `docs/` pages g
 | 16e | Measure tools: grade | `measure_grade.gd`, `tests/test_measure_descent.gd` | 2.3k + 0.1k tests | | |
 | 16f | Measure tools: the rest | `measure_rough.gd`, `measure_semi_launch.gd`, `measure_air_loss.gd` | 1.9k | | |
 | 17 | Generators | `tools/gen_*`, `tests/test_kit_gen.gd`, `test_kenney_variants.gd`, `test_vehicle_catalog.gd` | over 6k | | |
-| 18 | Build and CI tools | rest of `tools/`, `tools/git-hooks/`, `.github/`, `docs/deploying.md`, `docs/machine_setup.md` | | | |
+| 18 | Build and CI tools | rest of `tools/`, `tools/git-hooks/`, `.github/`, `docs/deploying.md`, `docs/machine_setup.md` | | | Linux review startup verified (`sessions/2026-12-29-review-startup.md`). Remaining tooling review open. |
 | 19 | Unowned tests | tests no other unit lists, `tests/fixtures/`, `*_fixtures.gd` | | | |
 | 20 | System docs | `docs/overview.md`, `systems.md`, `sources.md`, `TODO.md`, `README.md` | 1.3k | | |
 | 21 | Player guide | `docs/guide/` | | | |
