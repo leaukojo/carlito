@@ -232,9 +232,11 @@ The parameters the simulator uses for this, and where each is set, are listed in
 - **An odometer that cannot be fooled.** It adds up the body's own speed along its length, not the
   turns of a wheel, so tyre size and wheelspin do not change it.
   <!-- VehicleTelemetry.odo_step: |speed| x delta -->
-- **No gravity in the accelerometers.** They read only the change in motion, so a parked car reads
-  zero, and so does a falling one.
-  <!-- VehicleTelemetry.body_accel: "Kinematic, with no gravity term, so a body at rest and one in free fall both read zero" -->
+- **Acceleration from motion.** Carlito measures how fast the vehicle's velocity changes.
+  A parked car reads zero on every axis. In free fall the acceleration points straight down.
+  If the car is level, none of that acceleration is along or across the car. If it tips nose
+  down, some of it shows up as forward acceleration.
+  <!-- VehicleTelemetry.body_accel, test_free_fall_acceleration_in_body_axes -->
 - **No memory.** The odometer and the hour meter start from zero at every respawn.
   <!-- contract engine_hours: "Reseeds to 0 on respawn, like the odometer" -->
 - **A simple impact detector.** Any jolt over about 2.5 g counts. Its size is held, then shrinks
