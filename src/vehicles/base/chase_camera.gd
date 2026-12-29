@@ -88,8 +88,14 @@ func orbit(degrees: Vector2) -> void:
 	if not _orbit_deg.has(mode):
 		return
 	var o: Vector2 = _orbit_deg[mode]
+	# Target yaw leaves elevation unchanged. Zoom or a new target can move the limits
+	# relative to the stored pitch, so discard any excess before adding the next input.
+	var base := _elevation_deg(_follow_offset(Transform3D.IDENTITY, _framing()))
+	var low := ORBIT_PITCH_MIN - base
+	var high := ORBIT_PITCH_MAX - base
+	var pitch := clampf(o.y, low, high)
 	_orbit_deg[mode] = Vector2(wrapf(o.x + degrees.x, -180.0, 180.0),
-			clampf(o.y + degrees.y, -ORBIT_PITCH_MAX, ORBIT_PITCH_MAX))
+			clampf(pitch + degrees.y, low, high))
 
 
 ## Drop the current view's orbit back to the authored angle. No-op in HOOD.
@@ -184,6 +190,10 @@ func _follow_offset(tt: Transform3D, f: Dictionary) -> Vector3:
 					+ Vector3.UP * float(f.get("height", height)) * z
 
 
+static func _elevation_deg(offset: Vector3) -> float:
+	return rad_to_deg(atan2(offset.y, Vector2(offset.x, offset.z).length()))
+
+
 ## Turn [param offset] by the current view's orbit, keeping its length (the zoom) intact.
 func _orbited(offset: Vector3) -> Vector3:
 	var o: Vector2 = _orbit_deg[mode]
@@ -191,8 +201,7 @@ func _orbited(offset: Vector3) -> Vector3:
 	if o == Vector2.ZERO or radius < MIN_PIVOT_DIST:
 		return offset
 	var yaw := atan2(offset.x, offset.z) + deg_to_rad(o.x)
-	var elevation := deg_to_rad(clampf(
-			rad_to_deg(atan2(offset.y, Vector2(offset.x, offset.z).length())) + o.y,
+	var elevation := deg_to_rad(clampf(_elevation_deg(offset) + o.y,
 			ORBIT_PITCH_MIN, ORBIT_PITCH_MAX))
 	var flat := radius * cos(elevation)
 	return Vector3(sin(yaw) * flat, radius * sin(elevation), cos(yaw) * flat)
