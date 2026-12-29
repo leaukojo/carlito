@@ -197,6 +197,34 @@ func test_a_towed_bodys_service_and_parking_brakes_both_fade() -> void:
 	assert_float(_commanded(parked.wheels[1])).is_equal_approx(gd.handbrake_torque, 1e-6)
 
 
+func test_banked_trailer_senses_level_acceleration_and_brakes_the_outside() -> void:
+	var terrains: Array[Node] = []
+	for turn: float in [1.0, -1.0]:
+		var trailer: TowedBody = await _trailer()
+		# Face east (+X), so level left is north (-Z). Bank the body 30 degrees.
+		trailer.global_basis = Basis(Vector3.UP, -PI / 2.0) * Basis(Vector3.FORWARD, PI / 6.0)
+		trailer.linear_velocity = Vector3.RIGHT * 25.0
+		trailer.tick_towed(0.0, 0.0, TICK, terrains)
+		# Pure heave cannot trigger roll control, even on the bank.
+		trailer.linear_velocity += Vector3.UP * (6.0 * TICK)
+		trailer.tick_towed(0.0, 0.0, TICK, terrains)
+		assert_float(trailer.accel_lat).is_equal_approx(0.0, 1e-5)
+		assert_bool(trailer.vdc_active()).is_false()
+		# A rapid 3 m/s² turn crosses the box's threshold. Give the outside chamber
+		# four ticks to rise past the inside pulse, with no demand from the tractor.
+		for i in 4:
+			trailer.linear_velocity += Vector3.FORWARD * (turn * 3.0 * TICK)
+			trailer.tick_towed(0.0, 0.0, TICK, terrains)
+		assert_float(trailer.accel_lat).is_equal_approx(turn * 3.0, 1e-5)
+		assert_bool(trailer.vdc_active()).is_true()
+		var pulse := StabilityControl.TRAILER_PULSE * trailer.spec.ground_drive.brake_torque
+		for w in trailer.wheels:
+			if turn * w.anchor.x > 0.0:
+				assert_float(_commanded(w)).is_greater(pulse)
+			else:
+				assert_float(_commanded(w)).is_equal_approx(pulse, 1e-5 * pulse)
+
+
 func test_a_towed_bodys_own_roll_application_brakes_and_heats_its_side_alone() -> void:
 	# Each side takes the higher of the demand's lag and roll-over control's own, through the same
 	# service term, so the heat model sees it. Frozen at rest the function commands 0: the seeded
