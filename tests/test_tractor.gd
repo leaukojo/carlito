@@ -743,6 +743,7 @@ func test_the_shell_hook_is_duck_typed_and_the_tractor_answers_it() -> void:
 ## pose and the mass write need the tractor in the tree.
 
 const PLOUGH_PATH := "res://src/vehicles/tractor/implements/plough.tscn"
+const HARROW_PATH := "res://src/vehicles/tractor/implements/harrow.tscn"
 const SPREADER_PATH := "res://src/vehicles/tractor/implements/spreader.tscn"
 
 
@@ -789,6 +790,40 @@ func test_at_the_bottom_stop_the_ground_carries_its_share() -> void:
 			t.spec.mass + plough.mass_kg() * (1.0 - plough.ground_share()), 1e-3)
 
 
+func test_harrow_carries_the_same_partial_load_lowering_and_raising() -> void:
+	var t := await _spawn_tractor()
+	t.set_attachment(HARROW_PATH)
+	var hitch := t._hitch
+	var harrow := hitch.implement
+	# Snap in free space to measure the target from the scene before the drawn mount lags.
+	var mount := harrow.get_parent() as Node3D
+	hitch.set_hitch(0.0)
+	var bottom := mount.position.y
+	hitch.set_hitch(0.1)
+	var lift := mount.position.y - bottom
+	assert_float(lift).is_greater(0.0)
+	assert_float(lift).is_less(harrow.tool_depth())
+	var grounded := harrow.ground_share() * (1.0 - lift / harrow.tool_depth())
+	var carried := harrow.mass_kg() * (1.0 - grounded)
+	var total := t.spec.mass + carried
+	var point := t.to_local(harrow.to_global(harrow.mass_centre()))
+	var com := t.spec.center_of_mass + (point - t.spec.center_of_mass) * (carried / total)
+	hitch.set_hitch(1.0)
+
+	# A full stroke takes 90 ticks. Cross 10% on the way down and again from the bottom.
+	var input := VehicleInput.new()
+	for tick in range(1, 100):
+		input.hitch_request = 0.0 if tick <= 90 else 1.0
+		t._tick_extras(input, 1.0 / 60.0)
+		if tick != 81 and tick != 99:
+			continue
+		assert_int((t.telemetry as TractorTelemetry).hitch_pos_actual).is_equal(10)
+		assert_float(t.mass).is_equal_approx(total, 0.001)
+		assert_vector(t.center_of_mass).is_equal_approx(com, Vector3.ONE * 1e-5)
+		for wheel in t.drive.wheels:
+			assert_float(wheel.corner_mass).is_equal_approx(total / 4.0, 0.001)
+
+
 func test_the_spreader_is_carried_whole_raised_and_lowered() -> void:
 	var t := await _spawn_tractor()
 	_carry(t, SPREADER_PATH, 1.0)
@@ -808,7 +843,7 @@ func test_detached_is_the_spec_exactly() -> void:
 
 func test_harrow_draft_and_pto_load_through_reverse_and_respawn() -> void:
 	var t := await _spawn_tractor()
-	t.set_attachment("res://src/vehicles/tractor/implements/harrow.tscn")
+	t.set_attachment(HARROW_PATH)
 	t._hitch_actual = 0.0
 	t._hitch.set_hitch(0.0)
 	var field := _terrain_painted_on_channel_four()
