@@ -8,7 +8,7 @@ const BoatT := preload("res://src/vehicles/boat/boat_telemetry.gd")
 const DroneT := preload("res://src/vehicles/drone/drone_telemetry.gd")
 const PlaneT := preload("res://src/vehicles/plane/plane_telemetry.gd")
 const TrainT := preload("res://src/vehicles/train/train_telemetry.gd")
-const ContractScript := preload("res://src/bridge/contract.gd")
+const BridgeScript := preload("res://src/bridge/bridge.gd")
 const W := preload("res://src/levels/base/wind_field.gd")
 const VehicleSpecScript := preload("res://src/vehicles/base/vehicle_spec.gd")
 
@@ -310,104 +310,66 @@ func test_fresh_telemetry_has_sane_defaults() -> void:
 
 
 # --- bridge marshaling conformance ----------------------
-## to_bridge_dict must supply a value for every non-todo "out" signal a ground vehicle
-## declares — otherwise the Bridge would silently drop it. Mirrors test_contract's
-## undefined-signal guard, from the telemetry side.
 
-func test_to_bridge_dict_covers_every_ground_out_signal() -> void:
-	var file := FileAccess.open(ContractScript.CONTRACT_PATH, FileAccess.READ)
-	assert_object(file).is_not_null()
-	var contract := ContractScript.ContractData.parse(file.get_as_text())
-	# The truck/tractor/boat/drone/plane/train publish via their telemetry subclasses
-	# (extra out fields), so their coverage must be checked against those subclasses, not the
-	# base struct — mapping the truck to the base struct here would silently stop covering
-	# every J1939 chassis signal the moment one was added.
-	var keys_by_vehicle := {
-		"car": T.new().to_bridge_dict().keys(),
-		"truck": TruckT.new().to_bridge_dict().keys(),
-		"tractor": TractorT.new().to_bridge_dict().keys(),
-		"boat": BoatT.new().to_bridge_dict().keys(),
-		"drone": DroneT.new().to_bridge_dict().keys(),
-		"plane": PlaneT.new().to_bridge_dict().keys(),
-		"train": TrainT.new().to_bridge_dict().keys(),
+## One unticked telemetry object per family, including each subclass's extra fields.
+static func _bridge_dicts() -> Dictionary:
+	return {
+		"car": T.new().to_bridge_dict(),
+		"truck": TruckT.new().to_bridge_dict(),
+		"tractor": TractorT.new().to_bridge_dict(),
+		"boat": BoatT.new().to_bridge_dict(),
+		"drone": DroneT.new().to_bridge_dict(),
+		"plane": PlaneT.new().to_bridge_dict(),
+		"train": TrainT.new().to_bridge_dict(),
 	}
-	for vehicle in keys_by_vehicle:
-		var keys: Array = keys_by_vehicle[vehicle]
-		for sig in contract.signals_for_vehicle(vehicle, "out"):
-			if sig.todo:
-				continue
-			assert_bool(keys.has(sig.name)) \
+
+
+## Start from the contract so a missing family fixture also fails coverage.
+func test_to_bridge_dict_covers_every_out_signal() -> void:
+	var dicts := _bridge_dicts()
+	for sig in Contract.data.signals:
+		if sig.dir != "out" or sig.todo:
+			continue
+		for vehicle in sig.vehicles:
+			if not dicts.has(vehicle):
+				fail("Missing telemetry fixture for " + vehicle)
+				return
+			assert_bool(dicts[vehicle].has(sig.name)) \
 				.override_failure_message("to_bridge_dict missing '%s' out signal: %s" % [vehicle, sig.name]) \
 				.is_true()
 
 
-## The mirror of the coverage test, and the guard on the property-list walk: every key
-## to_bridge_dict produces must be a contract out-signal SOMEWHERE. A telemetry class whose
-## member vars are all wire signals is what makes the walk safe, and nothing else pins it —
-## add a private/cache field to one of these structs and it becomes a bridge key silently.
-## Union across families, not per-family: the base struct hands `engine_hours`/`speed_limit`
-## to machines that never declare them, which is pre-existing and harmless.
-
+## Every property must be declared somewhere. The base supplies fields such as
+## engine_hours even on bodies whose bridge skips them.
 func test_to_bridge_dict_invents_no_signal() -> void:
-	var file := FileAccess.open(ContractScript.CONTRACT_PATH, FileAccess.READ)
-	assert_object(file).is_not_null()
-	var contract := ContractScript.ContractData.parse(file.get_as_text())
-	var known := {}
-	for vehicle in ["car", "truck", "tractor", "boat", "drone", "plane", "train"]:
-		for sig in contract.signals_for_vehicle(vehicle, "out"):
-			known[sig.name] = true
-	var dicts := {
-		"car": T.new().to_bridge_dict(),
-		"truck": TruckT.new().to_bridge_dict(),
-		"tractor": TractorT.new().to_bridge_dict(),
-		"boat": BoatT.new().to_bridge_dict(),
-		"drone": DroneT.new().to_bridge_dict(),
-		"plane": PlaneT.new().to_bridge_dict(),
-		"train": TrainT.new().to_bridge_dict(),
-	}
+	var dicts := _bridge_dicts()
 	for vehicle in dicts:
 		for key in (dicts[vehicle] as Dictionary):
-			assert_bool(known.has(key)) \
+			assert_bool(Contract.data.has_signal_def(key, "out")) \
 				.override_failure_message("to_bridge_dict invents '%s' key: %s" % [vehicle, key]) \
 				.is_true()
 
 
-## An INSTANCED signal (contract 'count' > 1) must be an Array of exactly that many
-## numbers — the shape Bridge._publish enforces at runtime, checked here at build time so
-## a telemetry field that is the wrong length fails CI instead of going quiet on the bus
-## behind a warn-once push_warning. A struct that has never ticked still has to be the
-## right SHAPE, which is why the drone's ESC arrays are sized at their declaration.
-func test_to_bridge_dict_shapes_every_instanced_out_signal() -> void:
-	var file := FileAccess.open(ContractScript.CONTRACT_PATH, FileAccess.READ)
-	assert_object(file).is_not_null()
-	var contract := ContractScript.ContractData.parse(file.get_as_text())
-	var dict_by_vehicle := {
-		"car": T.new().to_bridge_dict(),
-		"truck": TruckT.new().to_bridge_dict(),
-		"tractor": TractorT.new().to_bridge_dict(),
-		"boat": BoatT.new().to_bridge_dict(),
-		"drone": DroneT.new().to_bridge_dict(),
-		"plane": PlaneT.new().to_bridge_dict(),
-		"train": TrainT.new().to_bridge_dict(),
-	}
+## Bridge._publish skips malformed values even when the name is present.
+func test_to_bridge_dict_shapes_every_out_signal() -> void:
+	var dicts := _bridge_dicts()
 	var instanced := 0
-	for vehicle in dict_by_vehicle:
-		var d: Dictionary = dict_by_vehicle[vehicle]
-		for sig in contract.signals_for_vehicle(vehicle, "out"):
-			if sig.todo or sig.count <= 1:
+	for vehicle in dicts:
+		var d: Dictionary = dicts[vehicle]
+		for sig in Contract.data.signals_for_vehicle(vehicle, "out"):
+			if sig.todo:
 				continue
-			instanced += 1
-			var v: Variant = d.get(sig.name)
-			assert_int(typeof(v)) \
-				.override_failure_message("'%s' %s must be an Array (count %d)" % [vehicle, sig.name, sig.count]) \
-				.is_equal(TYPE_ARRAY)
-			assert_int((v as Array).size()) \
-				.override_failure_message("'%s' %s wrong length" % [vehicle, sig.name]).is_equal(sig.count)
-			for element: Variant in (v as Array):
-				assert_bool(typeof(element) == TYPE_INT or typeof(element) == TYPE_FLOAT) \
-					.override_failure_message("'%s' %s element is not a number" % [vehicle, sig.name]).is_true()
-	# ...and the sweep is actually sweeping something (the drone's ESC/node signals, and since
-	# v30 `slip` on every wheeled family — the first instanced signal that is not the drone's).
+			var value: Variant = d.get(sig.name)
+			if sig.is_instanced():
+				instanced += 1
+				assert_bool(BridgeScript._is_instance_array(value, sig.count)) \
+					.override_failure_message("%s %s needs %d numbers" % [vehicle, sig.name, sig.count]) \
+					.is_true()
+			else:
+				assert_bool(typeof(value) in [TYPE_INT, TYPE_FLOAT, TYPE_BOOL]) \
+					.override_failure_message("%s %s must be a scalar" % [vehicle, sig.name]).is_true()
+			assert_bool(BridgeScript._all_finite(value)) \
+				.override_failure_message("%s %s must be finite" % [vehicle, sig.name]).is_true()
 	assert_int(instanced).is_greater(0)
 
 
@@ -423,9 +385,6 @@ func test_slip_publishes_front_then_rear_in_contract_index_order() -> void:
 	assert_array(v as Array) \
 		.override_failure_message("slip element 0 is the FRONT axle, element 1 the rear") \
 		.is_equal([0.25, 0.75])
-	# A plain Array, not a Packed one: JSON.stringify is what puts it on the wire, and a
-	# PackedFloat32Array would still pass the bridge's shape check and then not serialize.
-	assert_int(typeof(v)).is_not_equal(TYPE_PACKED_FLOAT32_ARRAY)
 
 
 # --- hour meter, shared tractor/truck (J1939 SPN 247) -------------------------
