@@ -1276,6 +1276,57 @@ func after_test() -> void:
 	get_tree().paused = false
 	InputRouter.set_bridge_only(false)
 	Bridge.set_challenge(null)
+	Bridge._active = false
+	Bridge._inbound = {}
+
+
+## RETRY replaces the body even when the family stays the same. Check both
+## cached readers against the live vehicle before the next bridge publish.
+func _check_car_readers(boot: Boot) -> void:
+	var live: VehicleTelemetry = boot._level.vehicle.telemetry
+	assert_object(boot._dashboard._telem).is_same(live)
+	assert_object(Bridge._telem).is_same(live)
+	boot._dashboard._process(0.0)
+	assert_float(boot._dashboard._speedo.value).is_equal(live.kmh)
+	assert_float(Bridge._telem.to_bridge_dict()["kmh"]).is_equal(live.kmh)
+
+
+func test_start_up_retry_rebinds_readers_and_exit_clears_only_the_attempt() -> void:
+	var boot := _booted()
+	boot._progress = ChallengeProgress.new("", ChallengeRegistry.ids())
+	_run_challenge(boot, "car_start_up")
+	var first: BaseVehicle = boot._level.vehicle
+	Bridge._active = true
+	for attempt in 2:
+		var car: BaseVehicle = boot._level.vehicle
+		if attempt == 1:
+			assert_object(car).is_not_same(first)
+			assert_object(car.telemetry).is_not_same(first.telemetry)
+		assert_dict(Bridge._challenge_value()).is_equal(
+				{"id": "car_start_up", "state": "running", "t": 0.0})
+		assert_float(car.telemetry.kmh).is_equal(0.0)
+		_check_car_readers(boot)
+
+		# Distinct speeds and commands make stale readings visible. Place the
+		# car in Finish on the third tick to isolate the shell from driving time.
+		var pedal := 75 if attempt == 0 else 25
+		Bridge._inbound = {"key": 3, "gear": 1, "accel": pedal}
+		car.linear_velocity = -car.global_basis.z * (10.0 if attempt == 0 else 2.0)
+		for tick in 3:
+			if tick == 2:
+				car.global_position = boot._runner._zones[&"Finish"].xform.origin
+			InputRouter._physics_process(1.0 / 60.0)
+			car._physics_process(1.0 / 60.0)
+			boot._runner.tick(1.0 / 60.0)
+		assert_float(car.telemetry.kmh).is_greater(0.0)
+		_check_car_readers(boot)
+		assert_int(Bridge._telem.to_bridge_dict()["throttle"]).is_equal(pedal)
+		assert_dict(Bridge._challenge_value()).is_equal(
+				{"id": "car_start_up", "state": "passed", "t": 0.05})
+		_press(boot._result, "RETRY" if attempt == 0 else "CHALLENGES")
+	assert_bool(Bridge._challenge_value() == false).is_true()
+	assert_bool(InputRouter._bridge_only).is_false()
+	_check_car_readers(boot)
 
 
 ## A home-level load spawns the picked body with the picked attachment, then forgets it.
