@@ -13,10 +13,10 @@ Original IDs in unit order were c6686e0, ab672ce, 1f85257, dd8dd5e, 8294fee and 
 
 ## Queue
 
-- **Bake output hashes (units 14 and 18).** In a disposable checkout compare Godot 4.7.1
-  canonical scene text for level_2 alone and in registry order. Trace the first differing
-  resource or ID and check whether it also explains levels 1, 3 and 4. Preserve the freshness
-  guard and manifests. See `sessions/2026-12-29-review-startup.md`. [diagnose]
+- **Bake hashes (units 14 and 18).** [Diagnosis](sessions/2026-12-29-bake-hashes.md)
+  isolates numeric differences for 3 and 4. Resume with a matching authoring-host
+  dump for 1 at cf7a8d4. Preserve stamps and strict freshness. Independent standalone
+  naming fix awaits [approval](proposals.md). [diagnose]
 
 - **Headless renderer follow-up (unit 13).** Empty-project reproduction in
   `sessions/2026-12-28-renderer.md`. Check a future engine build against the threaded
