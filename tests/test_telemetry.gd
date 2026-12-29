@@ -1,6 +1,5 @@
 extends GdUnitTestSuite
-## Telemetry derivations: pure static math. Motion from sim (no test); tested: GPS,
-## heading, odometer, acceleration, impact gate, auxiliary systems, status packer.
+## Telemetry derivations, free fall through the physics tick and bridge field mapping.
 
 const T := preload("res://src/vehicles/base/vehicle_telemetry.gd")
 const TractorT := preload("res://src/vehicles/tractor/tractor_telemetry.gd")
@@ -112,12 +111,32 @@ func test_body_accel_projects_onto_forward_right_and_up() -> void:
 		.is_equal(Vector3.ZERO)
 
 
-## Kinematic (contract acc_vert desc): reports changes in motion, not gravity.
-## At rest reads zero, not +9.8 up.
-func test_body_accel_carries_no_gravity_term() -> void:
+## A constant velocity gives zero on all axes.
+func test_body_accel_is_zero_at_constant_velocity() -> void:
 	var v := Vector3(3, -7, 2)
 	assert_vector(T.body_accel(v, v, 1.0 / 60.0, Vector3(0, 0, -1), Vector3(1, 0, 0), Vector3.UP)) \
 		.is_equal_approx(Vector3.ZERO, Vector3.ONE * 1e-6)
+
+
+## With no wheels or aero forces, gravity alone changes the velocity. Roll 30 degrees
+## right so the fall projects onto both the right and up axes.
+func test_free_fall_acceleration_in_body_axes() -> void:
+	var body: BaseVehicle = auto_free(BaseVehicle.new())
+	body.spec = VehicleSpecScript.new()
+	body.display_only = true
+	body.rotation.z = -PI / 6.0
+	var shape := CollisionShape3D.new()
+	shape.shape = BoxShape3D.new()
+	body.add_child(shape)
+	add_child(body)
+	# Enter the physics loop, integrate and let the body publish the velocity change.
+	for i in 3:
+		await get_tree().physics_frame
+	var g := float(ProjectSettings.get_setting("physics/3d/default_gravity"))
+	var wire := body.telemetry.to_bridge_dict()
+	assert_float(wire["accLong"]).is_equal_approx(0.0, 1e-4)
+	assert_float(wire["accLat"]).is_equal_approx(0.5 * g, 1e-4)
+	assert_float(wire["acc_vert"]).is_equal_approx(-cos(PI / 6.0) * g, 1e-4)
 
 
 # --- impact gate ---

@@ -160,8 +160,8 @@ static func odo_step(prev_km: float, speed_ms: float, delta: float) -> float:
 
 
 ## Body-frame acceleration (long, lat, vert) m/s^2 from the velocity change over the tick,
-## projected onto forward/right/up. Kinematic, with no gravity term, so a body at rest and one in
-## free fall both read zero.
+## projected onto forward/right/up. At rest the change is zero. In free fall the velocity
+## change already includes gravity, so a level body reads −g along its up axis.
 static func body_accel(v_now: Vector3, v_prev: Vector3, delta: float,
 		forward: Vector3, right: Vector3, up: Vector3) -> Vector3:
 	if delta <= 0.0:
