@@ -8,10 +8,6 @@ implemented. Record resolutions with evidence in the relevant session.
 [Three headless comparisons](sessions/2026-12-29-review-remainder.md).
 No behavior change approved.
 
-- Should a challenge's forced Park clear brake override like explicit Park?
-  Running the same latch update is small, but would allow throttle at rest
-  after a dropout with both pedals still pressed. With D held, the current cut needs
-  a pedal release to restore throttle.
 - On a completed drop, clear the tipper speed cap alongside the wheel loads
   if the garage trace confirms the stale limit. This advances available
   power by one tick. Check both gearboxes and leave replacements alone.

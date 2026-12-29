@@ -20,10 +20,9 @@ Take one pass per item in order. Close each with a regression or a documented
 control, or park it with a specific blocker or [decision](proposals.md).
 Then stop. The unit map records coverage. Blank cells stay open.
 
-1. **Challenge brake override (8/9/12)** [diagnose]. Replay probe 1 in
-   `test_input_arbitration.gd`. Compare stale, explicit Park and uninterrupted
-   pedals on reconnect, including an explicit zero pedal input. Resolve whether silence
-   should preserve the cut before changing the router.
+1. **Challenge brake override (8/9/12) closed.** [Shell trace and regression](sessions/2026-12-29-challenge-brake.md)
+   confirm that silence preserves the cut. Explicit Park and either pedal
+   release clear it. No runtime change. Resume at check 2.
 2. **Tipping body speed cap (5–7)** [diagnose]. Replay probe 3 through the
    garage's same-body attachment path. Compare the first bare governor input
    with the bed-down control and check the tractor's CVT speed command.
