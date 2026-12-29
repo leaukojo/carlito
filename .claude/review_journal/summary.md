@@ -22,12 +22,10 @@ Then stop. The unit map records coverage. Blank cells stay open.
 
 1. **Challenge brake override (8/9/12) closed.** [Shell trace and regression](sessions/2026-12-29-challenge-brake.md)
    confirm that silence preserves the cut. Explicit Park and either pedal
-   release clear it. No runtime change. Resume at check 2.
-2. **Tipping body speed cap (5–7)** [diagnose]. Replay probe 3 through the
-   garage's same-body attachment path. Compare the first bare governor input
-   with the bed-down control and check the tractor's CVT speed command.
-   Preserve the raised coupled cap and existing replacement timing. Stop
-   before any change to handling.
+   release clear it. No runtime change.
+2. **Tipping body speed cap (5–7) diagnosed.** [Garage trace](sessions/2026-12-29-garage-cap.md)
+   confirms the first bare tick retains the raised body's limit on stepped
+   and CVT boxes. [Correction pending approval](proposals.md). Resume at check 3.
 3. **Pending touch tap (8/10/11)** [diagnose]. Try probe 2 through Boot
    challenge entry and exit with no bridge. Check that no old HAND tap reaches
    the new body and one new tap toggles once. If the shell always drains or

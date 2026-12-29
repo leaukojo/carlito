@@ -8,9 +8,12 @@ implemented. Record resolutions with evidence in the relevant session.
 [Three headless comparisons](sessions/2026-12-29-review-remainder.md).
 No behavior change approved.
 
-- On a completed drop, clear the tipper speed cap alongside the wheel loads
-  if the garage trace confirms the stale limit. This advances available
-  power by one tick. Check both gearboxes and leave replacements alone.
+- [Raised tipper garage drop](sessions/2026-12-29-garage-cap.md) confirms a
+  stale 5 km/h cap. Clear drivetrain.speed_cap_kmh alongside wheel loads in
+  TowHost.uncouple on completed drops only. This single assignment restores
+  available fuel or CVT speed command one tick earlier and can change gear
+  selection. Require the matched-history comparison on all three variants.
+  Stop if retained tipper, replacement timing or teardown changes.
 - If the shell can replay HAND, discard pending touch taps on lock. This
   could also discard a last valid tap. Preserve held-control release and
   the rule that locked ticks do not poll local sources.
