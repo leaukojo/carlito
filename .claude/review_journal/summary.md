@@ -39,9 +39,6 @@ Original IDs in unit order were c6686e0, ab672ce, 1f85257, dd8dd5e, 8294fee and 
 - **RAMN manual gear range (unit 9).** Check which exercises require an explicitly selected
   gear above D6. Document the hardware limit where it matters and use the RAMN entry in
   `docs/TODO.md` for the firmware follow-up and older-Carlito compatibility check. [auto]
-- **Documentation measurements (unit 18).** Reproduce the docs check counting the 60 fps goal
-  and its frame-time equivalent as measured outputs. Check that a stated target passes while
-  a duplicated measured figure is still reported. [auto]
 - **Sedan braking in the Forces widget (unit 21).** Compare the rear axle load at full pedal
   with the recorded simulator stop. Check the widget's front tyre load sensitivity, then replay
   its examples and verify the force sums as described in `docs/TODO.md`. [plan]
@@ -105,7 +102,7 @@ Sizes are GDScript lines at 716bf06, rounded. A unit's tests and `docs/` pages g
 | 16e | Measure tools: grade | `measure_grade.gd`, `tests/test_measure_descent.gd` | 2.3k + 0.1k tests | | |
 | 16f | Measure tools: the rest | `measure_rough.gd`, `measure_semi_launch.gd`, `measure_air_loss.gd` | 1.9k | | |
 | 17 | Generators | `tools/gen_*`, `tests/test_kit_gen.gd`, `test_kenney_variants.gd`, `test_vehicle_catalog.gd` | over 6k | | |
-| 18 | Build and CI tools | rest of `tools/`, `tools/git-hooks/`, `.github/`, `docs/deploying.md`, `docs/machine_setup.md` | | | Linux review startup verified (`sessions/2026-12-29-review-startup.md`). Remaining tooling review open. |
+| 18 | Build and CI tools | rest of `tools/`, `tools/git-hooks/`, `.github/`, `docs/deploying.md`, `docs/machine_setup.md` | | | Linux review startup verified (`sessions/2026-12-29-review-startup.md`). [Frame-rate target check](sessions/2026-12-29-fps-target.md) fixed. Remaining tooling review open. |
 | 19 | Unowned tests | tests no other unit lists, `tests/fixtures/`, `*_fixtures.gd` | | | |
 | 20 | System docs | `docs/overview.md`, `systems.md`, `sources.md`, `TODO.md`, `README.md` | 1.3k | | |
 | 21 | Player guide | `docs/guide/` | | | |
