@@ -14,9 +14,11 @@ No behavior change approved.
   available fuel or CVT speed command one tick earlier and can change gear
   selection. Require the matched-history comparison on all three variants.
   Stop if retained tipper, replacement timing or teardown changes.
-- If the shell can replay HAND, discard pending touch taps on lock. This
-  could also discard a last valid tap. Preserve held-control release and
-  the rule that locked ticks do not poll local sources.
+- [Pending HAND](sessions/2026-12-29-hand-lock.md) replays across synchronous
+  challenge entry and exit. In TouchControls.set_driving_locked(true), clear
+  only the queued parking_brake_toggle edge. This drops a last unconsumed tap
+  at the lock boundary. Keep normal menu and held-pad behavior intact.
+  No extra local polls. Browser exposure depends on loading timing.
 
 ## Stable collision names for standalone bakes
 

@@ -25,11 +25,10 @@ Then stop. The unit map records coverage. Blank cells stay open.
    release clear it. No runtime change.
 2. **Tipping body speed cap (5–7) diagnosed.** [Garage trace](sessions/2026-12-29-garage-cap.md)
    confirms the first bare tick retains the raised body's limit on stepped
-   and CVT boxes. [Correction pending approval](proposals.md). Resume at check 3.
-3. **Pending touch tap (8/10/11)** [diagnose]. Try probe 2 through Boot
-   challenge entry and exit with no bridge. Check that no old HAND tap reaches
-   the new body and one new tap toggles once. If the shell always drains or
-   rebuilds first, record that control and close.
+   and CVT boxes. [Correction pending approval](proposals.md).
+3. **Pending touch tap (8/10/11) diagnosed.** [Boot trace](sessions/2026-12-29-hand-lock.md)
+   reproduces HAND replay with synchronous loads. A hidden local poll drains
+   it. Browser timing unverified. [Decision pending](proposals.md). Resume at check 4.
 4. **Start up through retry and exit (9–12)** [auto]. Drive
    `src/challenges/defs/car_start_up.tres` with synthetic inputs. Check one
    pass, retry with a new body, then leave. Compare dashboard and Bridge
