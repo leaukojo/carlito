@@ -89,6 +89,37 @@ func test_hand_taps_the_routers_parking_brake() -> void:
 	assert_bool(bool(t.poll().get(&"parking_brake_toggle", false))).is_false()
 
 
+## No local poll occurs between entering and leaving a bridge-only challenge.
+## HAND is a queued tap, unlike GAS which releases on loss of visibility.
+func test_driving_lock_discards_only_the_pending_hand_tap() -> void:
+	var t := _touch()
+	var hand: TouchControls.Pad
+	var gas: TouchControls.Pad
+	for label in t.find_children("*", "Label", true, false):
+		if label.text == "HAND":
+			hand = label.get_parent() as TouchControls.Pad
+		if label.text == "GAS":
+			gas = label.get_parent() as TouchControls.Pad
+	var press := InputEventScreenTouch.new()
+	press.pressed = true
+	gas._gui_input(press)
+	hand.held.emit(true)
+	hand.held.emit(false)
+	t._edges[TouchControls.KEY_LIGHTS_CYCLE] = true
+	assert_float(t._held[TouchControls.KEY_ACCEL]).is_equal(1.0)
+	assert_bool(t._edges[&"parking_brake_toggle"]).is_true()
+	t.set_driving_locked(true)
+	t.set_driving_locked(false)
+	var returned := t.poll()
+	assert_bool(returned[&"parking_brake_toggle"]).is_false()
+	assert_bool(returned[TouchControls.KEY_LIGHTS_CYCLE]).is_true()
+	assert_float(returned[TouchControls.KEY_ACCEL]).is_equal(0.0)
+	hand.held.emit(true)
+	hand.held.emit(false)
+	assert_bool(t.poll()[&"parking_brake_toggle"]).is_true()
+	assert_bool(t.poll()[&"parking_brake_toggle"]).is_false()
+
+
 func test_challenge_pads_emit_retry_and_info() -> void:
 	var t := _touch()
 	var fired := []
