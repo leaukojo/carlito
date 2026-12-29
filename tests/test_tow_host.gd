@@ -1725,3 +1725,52 @@ func test_dropping_a_body_while_moving_is_allowed_because_a_drop_lays_nothing() 
 		assert_int(_notices.size()) \
 			.override_failure_message("%s: the driver was told why a press that WORKED did not" % kind) \
 			.is_equal(0)
+
+
+func test_first_wheel_tick_after_a_drop_uses_the_bare_mass_and_brake_command() -> void:
+	for kind: String in KINDS:
+		var r := _rig(kind)
+		_spawn(r)
+		r.vehicle.call("set_attachment", r.bare_id)
+		var rig := r.vehicle as BaseVehicle
+		rig.display_only = true
+		rig._display_input.brake = 0.30
+		rig.linear_velocity = Vector3.FORWARD * 8.0
+		var wheel := rig.wheels[0 if kind == SEMI else -1]
+		# Tick synchronously so the road speed stays fixed across the three configurations.
+		for _i in 2:
+			rig._physics_process(DELTA)
+		var bare_nm := wheel.brake_spin / wheel.spin_compliance
+		assert_float(bare_nm).is_greater(0.0)
+		assert_float(rig.drivetrain.load_mass_kg).is_equal(rig.mass)
+
+		var trailer_id := _press_before(r, r.bare_id)
+		r.vehicle.call("set_attachment", trailer_id)
+		assert_bool(r.host.is_coupled()).is_true()
+		for _i in 2:
+			rig._physics_process(DELTA)
+		assert_float(rig.drivetrain.load_mass_kg).is_equal(rig.mass + r.host.towed_mass_kg())
+		var coupled_nm := wheel.brake_spin / wheel.spin_compliance
+		if kind == SEMI:
+			assert_float(coupled_nm).is_greater(bare_nm)
+		else:
+			assert_float(coupled_nm).is_equal_approx(bare_nm, 0.01)
+
+		r.vehicle.call("cycle_implement")
+		assert_bool(r.host.is_coupled()).is_false()
+		assert_float(rig.drive.roll_load_kg).is_equal(0.0)
+		for _i in 2:
+			rig._physics_process(DELTA)
+			assert_float(rig.drivetrain.load_mass_kg).is_equal(rig.mass)
+			assert_float(wheel.brake_spin / wheel.spin_compliance).is_equal_approx(bare_nm, 0.01)
+
+		# Replacing a trailer with an identical one must not insert a bare wheel tick.
+		r.vehicle.call("set_attachment", trailer_id)
+		rig._physics_process(DELTA)
+		var first := r.host.trailer
+		r.vehicle.call("set_attachment", trailer_id)
+		assert_bool(r.host.is_coupled()).is_true()
+		assert_bool(first == r.host.trailer).is_false()
+		rig._physics_process(DELTA)
+		assert_float(rig.drivetrain.load_mass_kg).is_equal(rig.mass + r.host.towed_mass_kg())
+		assert_float(wheel.brake_spin / wheel.spin_compliance).is_equal_approx(coupled_nm, 0.01)

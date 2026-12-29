@@ -183,7 +183,7 @@ func couple(scene: PackedScene) -> bool:
 		uncouple()
 		return false
 	var pose := coupled_pose(chassis.global_transform)
-	uncouple()
+	_detach(true)  # A replacement keeps the coupled tick timing.
 	trailer = candidate
 	host.add_child(trailer)
 	trailer.global_transform = pose
@@ -207,10 +207,21 @@ func couple(scene: PackedScene) -> bool:
 	return true
 
 
+## A completed drop must reach hold_step and the wheels before the next _tick_extras.
+## Zero selects the chassis' live mass for brake and roll load sensing.
+func uncouple(unparent := true) -> void:
+	var chassis := _chassis() as BaseVehicle
+	if unparent and is_coupled() and chassis != null and chassis.drive != null:
+		chassis.drive.towed_kg = 0.0
+		chassis.drive.brake_load_kg = 0.0
+		chassis.drive.roll_load_kg = 0.0
+	_detach(unparent)
+
+
 ## Uncouple: joint first, then the towed body, both leaving the tree synchronously (`queue_free`
 ## alone defers, and a swap in the meantime leaves two jointed bodies at one pose). `unparent`
 ## false is the teardown path, since `remove_child` fails mid-`_exit_tree`.
-func uncouple(unparent := true) -> void:
+func _detach(unparent: bool) -> void:
 	if is_instance_valid(_joint):
 		if unparent:
 			_unparent(_joint)
