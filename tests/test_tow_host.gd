@@ -779,12 +779,12 @@ class Rig:
 	var bare_id := ""         ## nothing on the back
 
 
-func _rig(kind: String) -> Rig:
+func _rig(kind: String, tractor_variant := "tractor-kenney") -> Rig:
 	var r := Rig.new()
 	r.kind = kind
 	r.root = auto_free(Node3D.new()) as Node3D
 	add_child(r.root)
-	var variant := "semi" if kind == SEMI else "tractor-kenney"
+	var variant := "semi" if kind == SEMI else tractor_variant
 	r.vehicle = _freed_instance(CatalogScript.scene_of(variant))
 	r.root.add_child(r.vehicle)
 	# Level._spawn_vehicle assigns this AFTER add_child, which is the whole reason the spawn
@@ -1725,6 +1725,67 @@ func test_dropping_a_body_while_moving_is_allowed_because_a_drop_lays_nothing() 
 		assert_int(_notices.size()) \
 			.override_failure_message("%s: the driver was told why a press that WORKED did not" % kind) \
 			.is_equal(0)
+
+
+## Keep the same crank and gearbox history on both sides of a drop. A
+## never-loaded control can already be in another gear by the time we drop.
+func _rolling_tipper(variant: String) -> Rig:
+	var r := _rig(SEMI if variant == "semi" else TRACTOR, variant)
+	_spawn(r)
+	var unit := r.vehicle as BaseVehicle
+	unit.display_only = true
+	unit.call("set_attachment", r.tip_id)
+	var input := unit._display_input
+	input.key = InputRouter.KEY_IGNITION
+	input.handbrake = 1.0
+	input.pto = r.kind == SEMI
+	input.body_cmd = RefuseBody.Cmd.LIFT
+	input.scv_flow = 1.0
+	for i in 5:
+		unit._physics_process(DELTA)
+	input.handbrake = 0.0
+	input.pto = false
+	input.body_cmd = RefuseBody.Cmd.IDLE
+	input.gear_request = 1
+	input.throttle = 1.0
+	unit.linear_velocity = -unit.global_basis.z * 2.0
+	for w in unit.wheels:
+		w.omega = 2.0 / w.wheel_radius
+	unit._physics_process(DELTA)
+	for w in unit.wheels:
+		w.omega = 2.0 / w.wheel_radius
+	assert_bool(r.host.body_up()).is_true()
+	assert_float(unit.drivetrain.speed_cap_kmh).is_equal(TowHost.BODY_UP_CAP_KMH)
+	return r
+
+
+func test_drop_releases_the_tip_limit_before_the_first_bare_drivetrain_step() -> void:
+	for variant: String in ["semi", "tractor-kenney", "tractor-cvt"]:
+		var r := _rolling_tipper(variant)
+		var control := _rolling_tipper(variant)
+		var unit := r.vehicle as BaseVehicle
+		var reference := control.vehicle as BaseVehicle
+		unit.call("set_attachment", r.bare_id)
+		reference.call("set_attachment", control.bare_id)
+		reference.drivetrain.speed_cap_kmh = 0.0
+		assert_float(unit.drivetrain.speed_cap_kmh).is_equal(0.0)
+		unit._physics_process(DELTA)
+		reference._physics_process(DELTA)
+		assert_float(unit.drivetrain.applied_throttle).is_equal_approx(
+				reference.drivetrain.applied_throttle, 1e-6)
+		assert_float(unit.drivetrain.cvt_i).is_equal_approx(reference.drivetrain.cvt_i, 1e-6)
+
+
+func test_replacing_a_raised_tipper_keeps_the_coupled_sample_until_the_next_tick() -> void:
+	var r := _rolling_tipper("semi")
+	var unit := r.vehicle as BaseVehicle
+	unit._physics_process(DELTA)
+	assert_float(unit.drivetrain.speed_cap_kmh).is_equal(TowHost.BODY_UP_CAP_KMH)
+	unit.call("set_attachment", TrailerCat.first())
+	assert_bool(r.host.is_coupled()).is_true()
+	assert_float(unit.drivetrain.speed_cap_kmh).is_equal(TowHost.BODY_UP_CAP_KMH)
+	unit._physics_process(DELTA)
+	assert_float(unit.drivetrain.speed_cap_kmh).is_equal(0.0)
 
 
 func test_first_wheel_tick_after_a_drop_uses_the_bare_mass_and_brake_command() -> void:

@@ -215,6 +215,7 @@ func uncouple(unparent := true) -> void:
 		chassis.drive.towed_kg = 0.0
 		chassis.drive.brake_load_kg = 0.0
 		chassis.drive.roll_load_kg = 0.0
+		chassis.drivetrain.speed_cap_kmh = 0.0  # The raised body leaves with the trailer.
 	_detach(unparent)
 
 
