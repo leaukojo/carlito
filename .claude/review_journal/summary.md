@@ -3,6 +3,9 @@
 For “continue reviewing”, follow the [procedure](../skills/review-continue/SKILL.md).
 See [pending decisions](proposals.md) before changing behavior and [ideas](suggestions.md) for feature requests.
 
+[Architecture critique](sessions/2026-12-29-architecture.md) covers the tunable hatchback
+and programmable ECU options for discussion on return. The review stays closed.
+
 `COMPROMISE` mentions at 0369bd0: 34 in `src kit tools tests`, 19 in `docs` (count with
 `grep -rI COMPROMISE <dirs> | wc -l`). Goal: only real ones keep the label.
 
