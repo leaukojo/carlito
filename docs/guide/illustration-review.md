@@ -154,7 +154,8 @@ After the current migration and factual-review work, revisit the existing [engin
 
 - [x] **Brakes and towing.** [Brakes](brakes.md#gallery) pairs the air reservoir with a truck disc brake, then shows an ABS hydraulic unit and a retarder. [Towing](towing.md#gallery) compares the fifth wheel with an air connector. All six photos reuse the anatomy files. Keep the existing teaching photos in place.
 - [x] **Gallery format.** Keep the [engine gallery](engine.md#gallery) together. Its seven photos already wrap into rows, with separate links for inspection and explanation. Reuse those rows for short sets. The [gearbox cutaway](gearbox-kinds.md#gallery) can keep its shaft markings. A separate library would repeat these examples.
-- [ ] Check whether differentials and suspension would benefit from comparisons beyond the photos already in the guide.
+- [x] **Final comparisons.** [Differentials](differentials.md#gallery) shows a truck axle housing and an exposed ring gear. [Suspension](suspension.md#gallery) compares a truck leaf spring with a tractor axle pivot. [Clutch and torque converter](coupling.md#gallery) pairs two cutaways so readers can compare friction surfaces with curved blades. The anatomy image named `torsen.jpg` is a drawing. The source for `lsd.jpg` leaves the mechanism unclear. Neither is included.
+- [x] **Gallery pass complete.** Five new galleries share twelve existing anatomy photos. Gearbox types, implements and tyres already have photo comparisons beside the relevant explanations. The air reservoir stays beside the compressor explanation and also appears alongside the truck brake. Further galleries would repeat those examples.
 
 ### Visual field guide to real vehicles and equipment
 

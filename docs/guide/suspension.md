@@ -233,3 +233,17 @@ The car, the truck and the tractor do not send the body's pitch or roll.
 - [Weight transfer and rollover](weight-transfer.md): what the suspension does in a turn.
 - [Slip and the grip curve](slip.md): why the load on each tyre matters.
 - [Glossary](glossary.md): every term on this page.
+
+## Gallery
+
+Select a photo to open it in a new tab.
+
+<figure>
+<a class="image-link" href="img/anatomy/truck-suspension.jpg" target="_blank" rel="noopener" aria-label="Open the truck leaf spring photo in a new tab"><img src="img/anatomy/truck-suspension.jpg" width="500" height="333" loading="lazy" alt="A stack of curved steel strips held by two clamps between a truck’s rear wheels."></a>
+<figcaption>Look between the tyres, just above the round cap. The stack of curved strips forms a <a href="#a-spring-and-a-damper-at-each-corner">spring</a>. Each strip is called a leaf. Photo by Tennen-Gas, resized, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Trunnion_001.JPG">Wikimedia Commons</a>.</figcaption>
+</figure>
+
+<figure>
+<a class="image-link" href="img/anatomy/tractor-suspension.jpg" target="_blank" rel="noopener" aria-label="Open the tractor axle pivot photo in a new tab"><img src="img/anatomy/tractor-suspension.jpg" width="500" height="375" loading="lazy" alt="A thick red axle beam runs diagonally up from the lower left to a mount beneath the tractor."></a>
+<figcaption>Follow the red beam from the lower left to the pivot under this McCormick tractor. The <a href="#the-tractor-tyres-as-springs-and-a-swinging-axle">front axle</a> can tilt here as one wheel climbs a bump. Photo by HobbyAstronaut, resized, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Swing_axle_of_a_McCormick_Tractor.jpg">Wikimedia Commons</a>.</figcaption>
+</figure>

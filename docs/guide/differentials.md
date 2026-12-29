@@ -353,3 +353,17 @@ The parameters the simulator uses for this, and where each is set, are listed in
 - [Slip and the grip curve](slip.md): why a spinning wheel grips less.
 - [Steering and Ackermann](steering.md): why each front wheel is steered to its own circle.
 - [Glossary](glossary.md): every term on this page.
+
+## Gallery
+
+Select a photo to open it in a new tab.
+
+<figure>
+<a class="image-link" href="img/anatomy/truck-diff-rear.jpg" target="_blank" rel="noopener" aria-label="Open the truck rear axles photo in a new tab"><img src="img/anatomy/truck-diff-rear.jpg" width="500" height="375" loading="lazy" alt="Two parallel frame rails run between two rows of paired tyres. A rounded housing sits between the nearest wheels."></a>
+<figcaption>Seen from above, this truck has two driven rear axles. The bulge between the nearest wheels houses a <a href="#the-differential">differential</a>. Photo by Panoha, resized, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Rear_axles_tandem.jpg">Wikimedia Commons</a>.</figcaption>
+</figure>
+
+<figure>
+<a class="image-link" href="img/anatomy/differential.jpg" target="_blank" rel="noopener" aria-label="Open the exposed truck differential photo in a new tab"><img src="img/anatomy/differential.jpg" width="500" height="333" loading="lazy" alt="A large ring of angled teeth surrounds a cylindrical carrier with a row of bolts."></a>
+<figcaption>With this truck differential out of the axle, you can see the <a href="#the-final-drive">ring gear</a>. Follow the row of bolts just inside its teeth to see where it joins the carrier. Photo by Tennen-Gas, resized, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Differential_gear_001.JPG">Wikimedia Commons</a>.</figcaption>
+</figure>

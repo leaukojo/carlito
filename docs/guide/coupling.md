@@ -526,3 +526,17 @@ No signal reports the clutch or converter directly. Their effect shows in these:
 - [Other couplings](other-couplings.md) covers wet multi-plate, centrifugal and magnetic powder clutches.
 - [Gearbox and shifting](gearbox.md): the gears on the other side.
 - [Glossary](glossary.md): every term on this page.
+
+## Gallery
+
+Select a photo to open it in a new tab.
+
+<figure>
+<a class="image-link" href="img/anatomy/clutch.jpg" target="_blank" rel="noopener" aria-label="Open the clutch and flywheel cutaway photo in a new tab"><img src="img/anatomy/clutch.jpg" width="500" height="437" loading="lazy" alt="A wedge cut from a circular assembly reveals a thin dark layer sandwiched between metal faces."></a>
+<figcaption>An Opel <a href="#the-friction-clutch">friction clutch</a> and flywheel cut open together. Look along the cut on the left for the flat layers that press together. Photo by Cschirp, resized, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Zweimassenschwungrad_und_kupplung_aufgeschnitten.jpg">Wikimedia Commons</a>.</figcaption>
+</figure>
+
+<figure>
+<a class="image-link" href="img/anatomy/torque-converter.jpg" target="_blank" rel="noopener" aria-label="Open the torque converter cutaway photo in a new tab"><img src="img/anatomy/torque-converter.jpg" width="500" height="667" loading="lazy" alt="A cut through a round metal casing shows curved blades above and below a hollow central shaft."></a>
+<figcaption>Inside this ZF <a href="#torque-converter">torque converter</a>, look above and below the shaft. The curved blades guide oil around the housing. Photo by Aconcagua, resized, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Bauma_2007_ZF_Drehmomentwandler.jpg">Wikimedia Commons</a>.</figcaption>
+</figure>
