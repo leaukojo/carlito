@@ -19,19 +19,19 @@ Original IDs in unit order were c6686e0, ab672ce, 1f85257, dd8dd5e, 8294fee and 
 ### Targeted land review complete
 
 [Four-check plan and source analysis](sessions/2026-12-29-review-remainder.md).
-Two checks close with regressions and two await decisions. Stop here.
+All four checks are closed. The [approved fixes](sessions/2026-12-29-approved-handoffs.md) cover checks 2 and 3.
 The unit map records coverage, including partial reads. Blank cells
 do not extend this pass.
 
 1. **Challenge brake override (8/9/12) closed.** [Shell trace and regression](sessions/2026-12-29-challenge-brake.md)
    confirm that silence preserves the cut. Explicit Park and either pedal
    release clear it. No runtime change.
-2. **Tipping body speed cap (5–7) diagnosed.** [Garage trace](sessions/2026-12-29-garage-cap.md)
-   confirms the first bare tick retains the raised body's limit on stepped
-   and CVT boxes. [Correction pending approval](proposals.md).
-3. **Pending touch tap (8/10/11) diagnosed.** [Boot trace](sessions/2026-12-29-hand-lock.md)
-   reproduces HAND replay with synchronous loads. A hidden local poll drains
-   it. Browser timing unverified. [Decision pending](proposals.md).
+2. **Tipping body speed cap (5–7) fixed.** The [garage drop](sessions/2026-12-29-garage-cap.md)
+   releases the raised body's limit before the first bare solve. A trailer
+   replacement retains its coupled timing.
+3. **Pending touch tap (8/10/11) fixed.** Entering the challenge lock drops
+   the [queued HAND tap](sessions/2026-12-29-hand-lock.md). Fresh taps and
+   held-pad releases remain covered. Browser timing is unverified.
 4. **Start up retry and exit (9–12) closed.** [Drive and regression](sessions/2026-12-29-start-up.md)
    confirm that the dashboard and bridge follow the new body, the clock
    restarts and the envelope clears on exit. Browser confirmation stays separate.

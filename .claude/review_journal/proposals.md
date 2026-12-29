@@ -3,23 +3,6 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
-## Control and towing decisions pending the focused checks
-
-[Three headless comparisons](sessions/2026-12-29-review-remainder.md).
-No behavior change approved.
-
-- [Raised tipper garage drop](sessions/2026-12-29-garage-cap.md) confirms a
-  stale 5 km/h cap. Clear drivetrain.speed_cap_kmh alongside wheel loads in
-  TowHost.uncouple on completed drops only. This single assignment restores
-  available fuel or CVT speed command one tick earlier and can change gear
-  selection. Require the matched-history comparison on all three variants.
-  Stop if retained tipper, replacement timing or teardown changes.
-- [Pending HAND](sessions/2026-12-29-hand-lock.md) replays across synchronous
-  challenge entry and exit. In TouchControls.set_driving_locked(true), clear
-  only the queued parking_brake_toggle edge. This drops a last unconsumed tap
-  at the lock boundary. Keep normal menu and held-pad behavior intact.
-  No extra local polls. Browser exposure depends on loading timing.
-
 ## Stable collision names for standalone bakes
 
 [Trial and evidence](sessions/2026-12-29-bake-hashes.md). Assign shape names
