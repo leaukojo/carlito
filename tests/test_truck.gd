@@ -1,11 +1,11 @@
 extends GdUnitTestSuite
 ## Truck J1939 chassis math: the air brake reservoirs and the spring-brake gate, the auxiliary
-## driveline retarder, and the drive-axle load read. Pure statics, no physics body.
+## driveline retarder, and the drive-axle load read. Pure math and scene wiring.
 ##
 ## The two behavioural claims it exists to pin, because both are quiet failures: the retarder
 ## cannot lock a wheel (its torque is capped below what the road can answer at that contact patch,
-## a property of the model rather than a clamp someone might tune away), and the spring brakes hold
-## gear 1 at stall on every shipped truck spec, so a truck that loses its air cannot drive away.
+## a property of the model rather than a clamp someone might tune away), and low air applies the spring
+## brakes and inhibits drive, so the engine cannot overpower the parking brake.
 
 const TruckT := preload("res://src/vehicles/truck/truck_telemetry.gd")
 const Body := preload("res://src/vehicles/truck/refuse_body.gd")
@@ -175,6 +175,30 @@ func test_spring_brakes_apply_below_the_cut_in() -> void:
 	assert_bool(TruckT.spring_brakes_applied(gate - 0.1, gate - 0.1)).is_true()
 	assert_bool(TruckT.spring_brakes_applied(0.0, 0.0)).is_true()
 	assert_bool(TruckT.spring_brakes_applied(TruckT.AIR_MAX_BAR, TruckT.AIR_MAX_BAR)).is_false()
+
+
+func test_secondary_pressure_alone_engages_and_releases_both_air_interlocks() -> void:
+	var truck: TruckVehicle = auto_free((load(CatalogScript.scene_of("firetruck")) as PackedScene).instantiate())
+	add_child(truck)
+	var t := truck.telemetry as TruckTelemetry
+	var input := VehicleInput.new()
+	# A full application leaves circuit two half a compressor tick below cut-in.
+	var charge := TruckT.AIR_CHARGE_RATE * DT
+	var low := TruckT.AIR_SPRING_BRAKE_BAR - charge * 0.5
+	t.air_secondary = low + TruckT.AIR_PRESS_SECONDARY
+	input.brake = 1.0
+	truck._tick_extras(input, DT)
+	assert_float(t.air_primary).is_equal_approx(TruckT.AIR_SPAWN_BAR - TruckT.AIR_PRESS_PRIMARY, 1e-6)
+	assert_float(t.air_secondary).is_equal_approx(low, 1e-6)
+	assert_float(truck.drive.spring_brake).is_equal(1.0)
+	assert_bool(truck.drivetrain.drive_inhibit).is_true()
+
+	# Hold the pedal through restart. No second chamber fill, so one tick clears both.
+	input.key = InputRouter.KEY_IGNITION
+	truck._tick_extras(input, DT)
+	assert_float(t.air_secondary).is_equal_approx(low + charge, 1e-6)
+	assert_float(truck.drive.spring_brake).is_equal(0.0)
+	assert_bool(truck.drivetrain.drive_inhibit).is_false()
 
 
 # --- the ECM's PTO mode ----------------------------------------------------------------

@@ -30,8 +30,8 @@ extends Node3D
 
 const MeasureRig := preload("res://tools/measure_rig.gd")
 
-## `all`: the Kenney truck and both tractor units, each with the trailer it spawns coupled to.
-const ALL_VARIANTS: Array[String] = ["garbage-truck", "semi", "semi-conventional"]
+## `all`: both Kenney trucks and both tractor units, each with the trailer it spawns coupled to.
+const ALL_VARIANTS: Array[String] = ["garbage-truck", "firetruck", "semi", "semi-conventional"]
 const PASSES: Array[String] = ["park", "floor", "roll"]
 
 ## m the ground reaches from the origin, where every pass starts (`MeasureRig.tilt_ramp`): the
