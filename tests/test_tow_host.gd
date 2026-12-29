@@ -1002,6 +1002,41 @@ func _standing_rig(kind: String, x := 0.0) -> Rig:
 	return r
 
 
+func test_attachment_cycle_refuses_a_body_contact_but_accepts_a_clear_gap() -> void:
+	const Layers := preload("res://src/physics/collision_layers.gd")
+	var x := 0.0
+	for kind: String in KINDS:
+		for blocked: bool in [false, true]:
+			var r := await _standing_rig(kind, x)
+			x += 300.0  # Keep each rig on its own ground.
+			r.vehicle.call("set_attachment", _one_press_before(r))
+			# At 3 m aft of the coupling, the box and farm tipper span 0.95-0.96 m either side.
+			# The prop's inside face overlaps by 5-6 cm or clears by 9-10 cm.
+			var prop := StaticBody3D.new()
+			prop.collision_layer = Layers.PROPS
+			prop.collision_mask = Layers.DYNAMIC
+			var shape := CollisionShape3D.new()
+			var box := BoxShape3D.new()
+			box.size = Vector3(0.4, 0.4, 0.4)
+			shape.shape = box
+			prop.add_child(shape)
+			r.root.add_child(prop)
+			var pose := r.host.coupled_pose(r.vehicle.global_transform)
+			prop.global_transform = pose.translated_local(Vector3(1.1 if blocked else 1.25, 0.9, 3.0))
+			await get_tree().physics_frame
+			_reset_notices()
+			r.vehicle.call("cycle_implement")
+			assert_bool(r.host.is_coupled()).is_true()
+			for tick in TowHost.COUPLE_WATCH_TICKS + 1:
+				await get_tree().physics_frame
+			assert_bool(r.host.is_coupled()).override_failure_message(
+					"%s: unexpected coupling after fit check (blocked=%s)" % [kind, blocked]) \
+					.is_equal(not blocked)
+			assert_str(r.vehicle.call("current_attachment")).is_equal(r.bare_id if blocked else r.towed_id)
+			assert_int(_notices.count(r.host.profile().no_room_notice)).is_equal(1 if blocked else 0)
+			assert_int(_attachment_changes).is_equal(1 if blocked else 0)
+
+
 func test_a_coupled_rig_standing_still_stays_mirror_symmetric() -> void:
 	# Laid symmetric on flat ground, a rig has nothing to pick a side with but float noise. A 60 Hz
 	# overshoot in the towed tyres' lateral cap amplifies it tick on tick until the rig stands skewed,

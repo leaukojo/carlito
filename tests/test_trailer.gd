@@ -1312,20 +1312,6 @@ func test_every_trailer_stands_on_RAYCASTS_so_a_body_contact_really_does_mean_st
 		node.free()
 
 
-func test_the_trailer_reports_its_contacts_or_the_fit_check_is_blind() -> void:
-	# body_is_colliding reads get_colliding_bodies(), which returns nothing at all unless the body is
-	# monitoring contacts. Set in _ready rather than per scene, and asserted here because the failure
-	# mode is silent: no error, no contacts, every coupling accepted forever.
-	assert_int(TowedBodyScript.MAX_CONTACTS_REPORTED) \
-		.override_failure_message("the fit check needs at least one contact reported").is_greater(0)
-	var found := false
-	var script: Script = load("res://src/vehicles/base/towed_body.gd")
-	for m: Dictionary in script.get_script_method_list():
-		if String(m["name"]) == "body_is_colliding":
-			found = true
-	assert_bool(found).override_failure_message("body_is_colliding is gone").is_true()
-
-
 func test_the_showroom_hook_is_duck_typed_and_pins_the_trailer_too() -> void:
 	# The garage freezes its vehicle and hovers it off the floor; a vehicle that owns other bodies
 	# has to pin those with it. The hook is asked of the VEHICLE (garage.gd duck-types it there) and
