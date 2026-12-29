@@ -3,6 +3,16 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
+## Clear towing loads on uncoupling
+
+[Manual drop regression](sessions/2026-12-29-towing-drop.md). Both rigs weigh
+the old trailer for one tick and the semi nearly doubles its front brake
+command at 30% pedal. Recommend refreshing the chassis towing loads on a
+completed drop before the next hold and wheel steps. Keep normal coupled
+timing. Restore the regression, compare bare and coupled controls and check
+replacement and teardown before accepting. Stop if steady braking changes.
+Approval needed for the first tick's brake and drivetrain change.
+
 ## Stable collision names for standalone bakes
 
 [Trial and evidence](sessions/2026-12-29-bake-hashes.md). Assign shape names
