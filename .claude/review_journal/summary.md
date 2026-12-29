@@ -4,10 +4,10 @@ For “continue reviewing”, follow the [procedure](../skills/review-continue/S
 See [pending decisions](proposals.md) before changing behavior and [ideas](suggestions.md) for feature requests.
 
 [Architecture critique](sessions/2026-12-29-architecture.md) covers the tunable hatchback
-and programmable ECU options for discussion on return. The review stays closed.
+and programmable ECU options for discussion on return.
 [Sensor fidelity](sessions/2026-12-29-sensor-fidelity.md) follows the signals into
 sloppyCAN and records separate decisions for an IMU, road speed and navigation.
-These are partial reads. No unit or implementation queue changes.
+These are partial reads. Defer sensor implementation until before programmable ECU work.
 
 `COMPROMISE` mentions at 0369bd0: 34 in `src kit tools tests`, 19 in `docs` (count with
 `grep -rI COMPROMISE <dirs> | wc -l`). Goal: only real ones keep the label.
@@ -18,6 +18,18 @@ For units 1–3b, Reviewed at points to the surviving commit recording the revie
 Original IDs in unit order were c6686e0, ab672ce, 1f85257, dd8dd5e, 8294fee and 4dc88e9.
 
 ## Queue
+
+### First pass open
+
+[Inventory, companion tests and tanker evidence](sessions/2026-12-29-first-pass.md).
+Units 5–22 still lack a complete recorded read. Leave 23–26 open after land.
+Skip covered paths and obsolete code. Keep existing approval and host dependencies.
+
+- **Trailer fall recovery (5, 6, 7)** [auto]. In the two simulated rigs place
+  only the trailer below `FALL_RESPAWN_Y` and compare with the boundary.
+  Check that `TowHost.tick_towing` respawns the whole rig once with the
+  attachment intact and no stale commands. Check existing reset coverage
+  first. Stop for a diagnosis if the joint or physical tick needs redesign.
 
 ### Targeted land review complete
 
@@ -115,12 +127,12 @@ Sizes are GDScript lines at 716bf06, rounded. A unit's tests and `docs/` pages g
 | 4d | Vehicle base: brakes, hold, lamps, horn | `brake_sizing.gd`, `brake_thermal.gd`, `hill_hold.gd`, `lamp_set.gd`, `horn.gd`; `tests/test_brake_thermal.gd`, `test_brake_fade_wiring.gd`, `test_hill_hold.gd`, `test_lamps.gd` | 0.8k + 0.75k tests | 0fcab88 | Fixed false hill-assist readings with the pedal down and tested sedan beam aim across switches (`sessions/2026-12-29-brakes-4d.md`). |
 | 4e1 | Vehicle base: the tyres | `tyre_class.gd`, `attachment_catalog.gd`, `src/vehicles/tyres/`; `tests/test_tyre_class.gd` | 0.1k + 0.2k tests | 024ff71 | 1 duplicate test removed; no `COMPROMISE`; the full suite not run after (`sessions/2026-12-01-tyres-4e1.md`) |
 | 4e2 | Vehicle base: the small rest | `vehicle_math.gd`, `chase_camera.gd`, `static_mesh_merge.gd`; `tests/test_vehicle_math.gd`, `test_chase_camera.gd`, `test_static_mesh_merge.gd` | 0.6k + 0.7k tests | f208873 | Banked trailer sensor through brake commands covered (`sessions/2026-12-29-lateral-4e2.md`). Orbit reversal fixed (`sessions/2026-12-29-camera-4e2.md`). Banked yaw impulse and tilted mesh normals checked (`sessions/2026-12-29-math-merge-4e2.md`). |
-| 5 | Towing | `tow_host`, `towed_body`, `articulation`, `coupling_profile` in `src/vehicles/base/`; `tests/test_trailer.gd`, `test_tow_host.gd`, `test_drawbar_trailer.gd` | 3.2k tests | | Tipper reset fixed (`sessions/2026-12-28-tipper-reset.md`). Same-tick [ABS](sessions/2026-12-29-towing-abs.md) and VDC covered (`sessions/2026-12-29-towing-vdc.md`). [First-tick load and braking after manual drop](sessions/2026-12-29-uncoupling.md) fixed. [Joint yaw stops](sessions/2026-12-29-towing-yaw.md) checked. [Contact fit checks](sessions/2026-12-29-towing-fit.md) covered. [Live tipper loads](sessions/2026-12-29-towing-loads.md) verified. Remaining review notes in `sessions/2026-11-19-towing-one-tick-caps.md` § Unit 5 findings |
+| 5 | Towing | `tow_host`, `towed_body`, `articulation`, `coupling_profile` in `src/vehicles/base/`; `tests/test_trailer.gd`, `test_tow_host.gd`, `test_drawbar_trailer.gd` | 3.2k tests | | Tipper reset fixed (`sessions/2026-12-28-tipper-reset.md`). Same-tick [ABS](sessions/2026-12-29-towing-abs.md) and VDC covered (`sessions/2026-12-29-towing-vdc.md`). [First-tick load and braking after manual drop](sessions/2026-12-29-uncoupling.md) fixed. [Joint yaw stops](sessions/2026-12-29-towing-yaw.md) checked. [Contact fit checks](sessions/2026-12-29-towing-fit.md) covered. [Live tipper loads](sessions/2026-12-29-towing-loads.md) verified. [Tanker tick order](sessions/2026-12-29-first-pass.md) covered. Remaining review notes in `sessions/2026-11-19-towing-one-tick-caps.md` § Unit 5 findings |
 | 6 | Truck | `src/vehicles/truck/`, `tests/test_truck.gd`, `docs/truck.md` | 1.0k | | [Air supply and spring brakes](sessions/2026-12-29-truck-air.md) covered. [Retarder readback under ABS](sessions/2026-12-29-truck-retarder.md) fixed. [PTO and pump](sessions/2026-12-29-truck-pto.md) covered. [Held Dump double count](sessions/2026-12-29-dump-interlock.md) fixed. [Hopper mass through reset and conventional trailer signals](sessions/2026-12-29-truck-payload.md) checked. Partial review. |
-| 7 | Tractor | `src/vehicles/tractor/`, `tests/test_tractor.gd`, `docs/tractor.md` | 1.7k | | Mounted implement reset fixed (`sessions/2026-12-28-tractor-reset.md`). [Harrow load and raw draft reset](sessions/2026-12-29-harrow-load.md) checked. [Partial lift](sessions/2026-12-29-partial-lift.md) tested in both directions. [Drawbar flow and attachment telemetry](sessions/2026-12-29-drawbar-flow.md) checked. [Front drive and slip](sessions/2026-12-29-tractor-mfwd.md) checked. [CVT mower engagement and release](sessions/2026-12-29-cvt-mower.md) verified. Targeted first pass complete. |
+| 7 | Tractor | `src/vehicles/tractor/`, `tests/test_tractor.gd`, `docs/tractor.md` | 1.7k | | Mounted implement reset fixed (`sessions/2026-12-28-tractor-reset.md`). [Harrow load and raw draft reset](sessions/2026-12-29-harrow-load.md) checked. [Partial lift](sessions/2026-12-29-partial-lift.md) tested in both directions. [Drawbar flow and attachment telemetry](sessions/2026-12-29-drawbar-flow.md) checked. [Front drive and slip](sessions/2026-12-29-tractor-mfwd.md) checked. [CVT mower engagement and release](sessions/2026-12-29-cvt-mower.md) verified. Targeted checks complete. Full read pending. |
 | 8 | Input | `src/input/`, `tests/test_input_arbitration.gd`, `test_key_shaper.gd`, `test_input_map.gd` | 2.1k | | Gear-only fallback tested through BridgeSource (sessions/2026-12-28-input-gear.md). [Rolling auto-hold handoff](sessions/2026-12-29-input-hold.md) covered. [L1 release before Cross](sessions/2026-12-29-pad-release.md) covered. Full review pending. |
 | 9 | Bridge and contract | `src/bridge/`, `contract/`, `tests/test_contract.gd`, `tools/gen_js_contract.mjs` | 0.5k + 1.2k tests | | Read-only contract checks and paired verification (sessions/2026-12-28-contract-check.md). Full review pending. |
-| 10 | UI | `src/ui/`, `tests/test_dashboard.gd` | 5.8k | | |
+| 10 | UI | `src/ui/`, `tests/test_dashboard.gd` | 5.8k | | [Touch lock](sessions/2026-12-29-hand-lock.md) and [retry](sessions/2026-12-29-start-up.md) partial. |
 | 11 | Shell | `src/shell/`, `tests/test_boot_params.gd` | 1.9k | | Failed threaded level loads released before fallback (`sessions/2026-12-28-failed-load.md`). Full review pending. |
 | 12 | Challenges | `src/challenges/`, `tests/test_challenge_*.gd` | 1.7k | | Ring crossings fixed (`sessions/2026-12-28-ring-crossings.md`). First flash timeout fixed (`sessions/2026-12-28-first-flash.md`). Other challenge logic open. |
 | 13 | Levels | `src/levels/`, `src/physics/`, `src/water/` | 2.2k | | Pending variant loads collected on exit (`sessions/2026-12-28-level-warm.md`). Headless RID errors isolated (see Queue). Remaining level review open. |
