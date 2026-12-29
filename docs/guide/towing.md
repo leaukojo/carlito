@@ -290,3 +290,17 @@ The farm tipper on the tractor has no trailer link of its own.
 - [Brakes](brakes.md#air-and-spring-brakes).
 - [ABS, traction and stability control](driver-aids.md#roll-stability-on-trucks).
 - [Weight transfer and rollover](weight-transfer.md#wheel-lift-and-rollover).
+
+## Gallery
+
+Select a photo to open it in a new tab.
+
+<figure>
+<a class="image-link" href="img/anatomy/truck-fifth-wheel.jpg" target="_blank" rel="noopener" aria-label="Open the fifth wheel photo in a new tab"><img src="img/anatomy/truck-fifth-wheel.jpg" width="500" height="371" loading="lazy" alt="Overhead view of a fifth wheel with a wide V-shaped opening and a round socket at its narrow end."></a>
+<figcaption>Trace the path of the kingpin from the wide end of the slot to the centre of the <a href="#fifth-wheel">fifth wheel</a>. The trailer rests on the flat surface on either side. Photo by Photohelp13, resized, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Saf_Holland_turntable,_fifth_wheel_01.jpg">Wikimedia Commons</a>.</figcaption>
+</figure>
+
+<figure>
+<a class="image-link" href="img/anatomy/truck-trailer-link.jpg" target="_blank" rel="noopener" aria-label="Open the trailer air coupling photo in a new tab"><img src="img/anatomy/truck-trailer-link.jpg" width="500" height="752" loading="lazy" alt="A purple coupling on a yellow trailer with two curved metal lips around a black rubber seal."></a>
+<figcaption>A <a href="#how-the-pedal-reaches-the-trailer">trailer air line</a> connects here. The curved lips of this gladhand coupling hold the matching connector against the round seal. Photo by <a href="https://www.flickr.com/photos/11677381@N00/209558272">phot0geek</a>, resized, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Glad_Hand.jpg">Wikimedia Commons</a>.</figcaption>
+</figure>

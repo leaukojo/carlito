@@ -749,3 +749,31 @@ The following links describe the parameters behind these behaviours.
 - [ABS, traction and stability control](driver-aids.md): the systems that work the brakes for the driver.
 - [Holding still](holding.md): the handbrake, the park pawl and the other ways a vehicle stays put.
 - [Towing](towing.md): how a trailer's brakes share the stop.
+
+## Gallery
+
+Select a photo to open it in a new tab.
+
+<div class="figure-row">
+<figure>
+<a class="image-link" href="img/anatomy/truck-air-tanks.jpg" target="_blank" rel="noopener" aria-label="Open the air reservoir photo in a new tab"><img src="img/anatomy/truck-air-tanks.jpg" width="500" height="375" loading="lazy" alt="Two metal straps hold a grey cylindrical tank across the truck frame."></a>
+<figcaption>Look between the frame rails for the <a href="truck-air.md#producing-and-storing-compressed-air">compressed-air reservoir</a>. The two broad bands hold the tank in place. Photo by Panoha, resized, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:A_truck_chassis_section.jpg">Wikimedia Commons</a>.</figcaption>
+</figure>
+
+<figure>
+<a class="image-link" href="img/anatomy/truck-disc-brakes.jpg" target="_blank" rel="noopener" aria-label="Open the truck disc brake photo in a new tab"><img src="img/anatomy/truck-disc-brakes.jpg" width="500" height="375" loading="lazy" alt="A grey caliper wraps around the right edge of a shiny disc behind the wheel studs."></a>
+<figcaption>On this <a href="#air-and-spring-brakes">air-operated</a> truck brake, look behind the wheel studs for the smooth ring where the <a href="#brake-hardware">disc brake</a> pads rub. Photo by Panoha, resized, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Air_disc_brake.jpg">Wikimedia Commons</a>.</figcaption>
+</figure>
+</div>
+
+<div class="figure-row">
+<figure>
+<a class="image-link" href="img/anatomy/abs.jpg" target="_blank" rel="noopener" aria-label="Open the ABS hydraulic unit photo in a new tab"><img src="img/anatomy/abs.jpg" width="500" height="375" loading="lazy" alt="A silver block with a row of round openings and exposed copper windings on the left."></a>
+<figcaption>This <a href="driver-aids.md#how-abs-works">ABS hydraulic unit</a> controls brake fluid pressure. Look for the exposed copper windings on the motor to the left of the block. Photo by Samf4u, resized, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:ABS_HCU_April_2018.jpg">Wikimedia Commons</a>.</figcaption>
+</figure>
+
+<figure>
+<a class="image-link" href="img/anatomy/truck-retarder.jpg" target="_blank" rel="noopener" aria-label="Open the retarder cutaway photo in a new tab"><img src="img/anatomy/truck-retarder.jpg" width="500" height="333" loading="lazy" alt="A cut through a blue housing exposes a steel gear with slanted teeth."></a>
+<figcaption>A Voith <a href="#the-retarder">retarder</a> cutaway. The white edge shows where the housing was cut away to expose the gear on the right. Photo by Spielvogel, resized, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Aquatarder_Voith_SWR_2865.jpg">Wikimedia Commons</a>.</figcaption>
+</figure>
+</div>
