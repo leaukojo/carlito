@@ -39,7 +39,10 @@ func test_sedan_full_lock_switches_between_ackermann_and_parallel() -> void:
 	# hubs sit 0.630 m either side of the centreline.
 	for parallel in [false, true, false]:
 		input.parallel_steer = parallel
+		sedan.drive.drive_omega(sedan.spec.ground_drive, input)
 		sedan.drive.tick(sedan, sedan.spec, input, -1.0, 0.0, 0.0, 1.0 / 60.0, [])
+		for wheel in sedan.wheels:
+			assert_bool(is_finite(wheel.omega)).is_true()
 		assert_float(rad_to_deg(sedan.wheels[0].steer_angle)).is_equal_approx(
 				38.0 if parallel else 48.58, 0.01)
 		assert_float(rad_to_deg(sedan.wheels[1].steer_angle)).is_equal_approx(
