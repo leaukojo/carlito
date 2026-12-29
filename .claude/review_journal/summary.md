@@ -13,6 +13,38 @@ Original IDs in unit order were c6686e0, ab672ce, 1f85257, dd8dd5e, 8294fee and 
 
 ## Queue
 
+### Finish this land review in four checks
+
+[Source analysis, fixtures and measured controls at 7f69c47](sessions/2026-12-29-review-remainder.md).
+Take one pass per item in order. Close each with a regression or a documented
+control, or park it with a specific blocker or [decision](proposals.md).
+Then stop. The unit map records coverage. Blank cells stay open.
+
+1. **Challenge brake override (8/9/12)** [diagnose]. Replay probe 1 in
+   `test_input_arbitration.gd`. Compare stale, explicit Park and uninterrupted
+   pedals on reconnect, including an explicit zero pedal input. Resolve whether silence
+   should preserve the cut before changing the router.
+2. **Tipping body speed cap (5–7)** [diagnose]. Replay probe 3 through the
+   garage's same-body attachment path. Compare the first bare governor input
+   with the bed-down control and check the tractor's CVT speed command.
+   Preserve the raised coupled cap and existing replacement timing. Stop
+   before any change to handling.
+3. **Pending touch tap (8/10/11)** [diagnose]. Try probe 2 through Boot
+   challenge entry and exit with no bridge. Check that no old HAND tap reaches
+   the new body and one new tap toggles once. If the shell always drains or
+   rebuilds first, record that control and close.
+4. **Start up through retry and exit (9–12)** [auto]. Drive
+   `src/challenges/defs/car_start_up.tres` with synthetic inputs. Check one
+   pass, retry with a new body, then leave. Compare dashboard and Bridge
+   bindings with the live telemetry, clock restart and cleared challenge
+   envelope at the next publish opportunity. Bridge polls before the vehicle
+   and the runner steps after it. Keep browser confirmation separate.
+
+### Separate follow-ups and dependencies
+
+Keep these outside the four checks. See the [return checklist](return-checklist.md)
+for hands-on validation. Resume only when the relevant dependency or scope changes.
+
 - **Bake hashes (units 14 and 18).** [Diagnosis](sessions/2026-12-29-bake-hashes.md)
   isolates numeric differences for 3 and 4. Resume with a matching authoring-host
   dump for 1 at cf7a8d4. Preserve stamps and strict freshness. Independent standalone
@@ -30,7 +62,7 @@ Original IDs in unit order were c6686e0, ab672ce, 1f85257, dd8dd5e, 8294fee and 
 - **Phone performance baseline (needs a phone and the deployed dev build).** Follow
   `docs/deploying.md` § Checking the phone frame-rate target. Record the slowest reproducible
   view against the 60 fps goal and report first-swap and first-night pauses separately. [auto]
-- **First CAN challenge (units 9 and 12).** Follow the README's hardware-free Start Up exercise
+- **First CAN challenge (units 9 and 12, browser).** Use the Start up briefing
   from a fresh sloppyCAN Demo session. Trace a drive command through the bridge, observe the
   telemetry on return and verify the solver reports a pass. Record any broken step. [auto]
 - **Tipper command (unit 6).** Trace the tipper's use of the refuse body's `body_cmd` through

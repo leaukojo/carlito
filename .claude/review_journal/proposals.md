@@ -3,6 +3,22 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
+## Control and towing decisions pending the focused checks
+
+[Three headless comparisons](sessions/2026-12-29-review-remainder.md).
+No behavior change approved.
+
+- Should a challenge's forced Park clear brake override like explicit Park?
+  Running the same latch update is small, but would allow throttle at rest
+  after a dropout with both pedals still pressed. With D held, the current cut needs
+  a pedal release to restore throttle.
+- On a completed drop, clear the tipper speed cap alongside the wheel loads
+  if the garage trace confirms the stale limit. This advances available
+  power by one tick. Check both gearboxes and leave replacements alone.
+- If the shell can replay HAND, discard pending touch taps on lock. This
+  could also discard a last valid tap. Preserve held-control release and
+  the rule that locked ticks do not poll local sources.
+
 ## Stable collision names for standalone bakes
 
 [Trial and evidence](sessions/2026-12-29-bake-hashes.md). Assign shape names
