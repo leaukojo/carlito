@@ -1461,6 +1461,34 @@ func test_the_two_machines_differ_only_where_decision_seven_says_they_may() -> v
 
 # --- two decided deltas -------------------------------------------------------------------------
 
+func test_the_semi_reports_the_trailers_own_roll_intervention_on_the_same_tick() -> void:
+	var r := _rig(SEMI)
+	_spawn(r)
+	r.vehicle.call("set_attachment", "res://src/vehicles/truck/trailers/box.tscn")
+	var trailer := r.host.trailer
+	var t: TruckTelemetry = r.vehicle.get("telemetry")
+	var input := VehicleInput.new()
+	input.esc_off = true  # The cab switch leaves the trailer's own controller armed.
+	trailer.linear_velocity = Vector3.FORWARD * 25.0
+	r.vehicle.call("_tick_extras", input, DELTA)
+	assert_bool(t.trailer_connected).is_true()
+	assert_bool(t.trailer_vdc).is_false()
+
+	# A rapid turn triggers full application. EBS21 reports it even with no EBS11 demand.
+	trailer.linear_velocity += Vector3.LEFT * (3.0 * DELTA)
+	r.vehicle.call("_tick_extras", input, DELTA)
+	assert_bool(trailer.vdc_active()).is_true()
+	assert_bool(t.trailer_vdc).is_true()
+	assert_int(t.trailer_brake_demand).is_equal(0)
+	assert_int(t.trailer_brake_applied).is_equal(0)
+
+	# Constant velocity releases the intervention while the data pair stays connected.
+	r.vehicle.call("_tick_extras", input, DELTA)
+	assert_bool(trailer.vdc_active()).is_false()
+	assert_bool(t.trailer_vdc).is_false()
+	assert_bool(t.trailer_connected).is_true()
+
+
 func test_the_iso_bus_publishes_bobtail_zeros_on_the_tick_a_trailer_is_refused() -> void:
 	# A decided delta, not an oversight. TowHost.tick_towing owns the fall and fit checks, so the ISO
 	# 11992 publish happens after them. The one visible tick is the one the fit check takes the trailer
