@@ -6,7 +6,7 @@ extends GdUnitTestSuite
 
 const WheelDriveScript := preload("res://src/vehicles/base/wheel_drive.gd")
 
-## `sedan`: track 1.264 m (t / L 0.80), wheelbase 1.58 m.
+## Idealised sedan with track / wheelbase = 0.80.
 const SEDAN_L := 1.58
 const SEDAN_HALF_TRACK := 0.632
 
@@ -30,12 +30,21 @@ func test_full_ackermann_puts_both_wheels_on_one_centre() -> void:
 			SEDAN_L / tan(right) - SEDAN_HALF_TRACK, 1e-4)
 
 
-func test_sedan_full_lock_splits_to_the_computed_pair() -> void:
-	var mean := deg_to_rad(38.0)
-	var inner := WheelDriveScript.ackermann_angle(mean, -SEDAN_HALF_TRACK, SEDAN_L, 1.0)
-	var outer := WheelDriveScript.ackermann_angle(mean, SEDAN_HALF_TRACK, SEDAN_L, 1.0)
-	assert_float(rad_to_deg(inner)).is_equal_approx(48.6, 0.1)
-	assert_float(rad_to_deg(outer)).is_equal_approx(30.8, 0.1)
+func test_sedan_full_lock_switches_between_ackermann_and_parallel() -> void:
+	var sedan: BaseVehicle = auto_free(VehicleShot.spawn_display(VehicleCatalog.scene_of("sedan")))
+	add_child(sedan)
+	await get_tree().physics_frame
+	var input := VehicleInput.new()
+	# At 38° lock the rear-axle turn radius is 1.584 / tan(38°). The two front
+	# hubs sit 0.630 m either side of the centreline.
+	for parallel in [false, true, false]:
+		input.parallel_steer = parallel
+		sedan.drive.tick(sedan, sedan.spec, input, -1.0, 0.0, 0.0, 1.0 / 60.0, [])
+		assert_float(rad_to_deg(sedan.wheels[0].steer_angle)).is_equal_approx(
+				38.0 if parallel else 48.58, 0.01)
+		assert_float(rad_to_deg(sedan.wheels[1].steer_angle)).is_equal_approx(
+				38.0 if parallel else 30.80, 0.01)
+		assert_float(sedan.spec.ground_drive.ackermann).is_equal(1.0)
 
 
 func test_any_fraction_orders_the_pair_mirrors_it_and_keeps_the_cotangent_mean() -> void:
@@ -47,6 +56,9 @@ func test_any_fraction_orders_the_pair_mirrors_it_and_keeps_the_cotangent_mean()
 			var outer := WheelDriveScript.ackermann_angle(mean, SEDAN_HALF_TRACK, SEDAN_L, f)
 			assert_float(inner).is_greater(mean)
 			assert_float(outer).is_less(mean)
+			# The cotangent difference measures how much of the track the split uses.
+			assert_float(1.0 / tan(outer) - 1.0 / tan(inner)).is_equal_approx(
+					f * 2.0 * SEDAN_HALF_TRACK / SEDAN_L, 1e-5)
 			# Mirrored: a right turn swaps the wheels.
 			assert_float(WheelDriveScript.ackermann_angle(-mean, SEDAN_HALF_TRACK, SEDAN_L, f)) \
 					.is_equal_approx(-inner, 1e-6)
@@ -58,7 +70,7 @@ func test_any_fraction_orders_the_pair_mirrors_it_and_keeps_the_cotangent_mean()
 
 # --- roll steer: an angle off the axle's suspension roll, added after the split ----------------
 
-## On the sedan's track, the right wheel 2 cm deeper than the left: the axle rolled right (a left
+## On the fixture's track, the right wheel 2 cm deeper than the left: the axle rolled right (a left
 ## turn) by atan(0.02 / 1.264).
 const RS_LEFT := 0.050
 const RS_RIGHT := 0.070
@@ -97,7 +109,7 @@ func test_the_angle_is_the_coefficient_times_the_axle_roll() -> void:
 			1e-12)
 
 
-## A 2000 kg four-wheeler on the sedan's track, front steered, roll steer on both axles, rear
+## A 2000 kg four-wheeler on the fixture's track, front steered, roll steer on both axles, rear
 ## compliance steer `compliance` (deg/kN) and an anti-roll bar of `bar` N/m on both (0: none).
 func _rs_drive(front: float, rear: float, compliance := 0.0, bar := 0.0) -> WheelDrive:
 	var gd := GroundDriveSpec.new()
