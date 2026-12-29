@@ -397,10 +397,12 @@ func hold_step(body: RigidBody3D, gd: GroundDriveSpec, input: VehicleInput,
 		pull = HillHold.pull_torque(gravity, normal.normalized(), forward, lever)
 		drivetrain.standing_load = ShiftPolicy.standing_load(gravity, normal.normalized(), forward,
 				_crr + soil / touching, lever)
-	_hold = HillHold.step(hill_hold_kind(gd, input), gd.hill_hold_s, _hold.x, _hold.y, input.brake,
+	var kind := hill_hold_kind(gd, input)
+	_hold = HillHold.step(kind, gd.hill_hold_s, _hold.x, _hold.y, input.brake,
 			absf(input.throttle), at_rest, in_gear,
 			HillHold.drive_holds(dir, _drive_torque, pull), delta)
-	hill_holding = _hold.x > input.brake
+	# ASSIST only adds braking after release. Its float32 latch can round above the pedal.
+	hill_holding = _hold.x > input.brake and (kind != HillHold.Kind.ASSIST or input.brake == 0.0)
 
 
 ## Whether the anti-lock modulates the foot brake: fitted, and not switched off by the LAB switch

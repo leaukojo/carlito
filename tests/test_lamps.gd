@@ -1,8 +1,5 @@
 extends GdUnitTestSuite
-## §6 lamp decision logic + the procedural horn stream. Pure statics, no scene tree: the
-## scene-touching parts of LampSet (Light3D energy, material overrides) need a tree and are not
-## tested here. What is asserted is the tri-state rule, the horn synthesis, and the absence of any
-## local blink clock in lamp_set.gd.
+## Lamp decisions, the sedan's bound beams and the procedural horn stream.
 
 # --- rear tri-state (STOP > TAIL > OFF) --------------------------------------
 
@@ -101,6 +98,29 @@ func test_only_road_low_beam_is_asymmetric() -> void:
 	# ...and an aircraft lamp keeps its authored aim at EVERY level, including LOW.
 	for lights in [LampSet.HL_OFF, LampSet.HL_CLEARANCE, LampSet.HL_LOW, LampSet.HL_HIGH]:
 		assert_vector(LampSet.beam_splay(true, lights, -1.0)).is_equal(Vector2.ZERO)
+
+
+func test_sedan_dipped_beams_splay_outward_and_reset_on_high() -> void:
+	var sedan: BaseVehicle = auto_free((load("res://src/vehicles/kenney/sedan.tscn") as PackedScene)
+			.instantiate())
+	var lamps := LampSet.new()
+	lamps.setup(sedan, sedan.spec)
+	var left := sedan.get_node("Lamps/HeadlightL") as SpotLight3D
+	var right := sedan.get_node("Lamps/HeadlightR") as SpotLight3D
+	lamps.apply(false, LampSet.HL_LOW, false, false)
+	var dipped := left.transform.basis
+	assert_float((-dipped.z).x).is_less(0.0)
+	assert_float((-right.transform.basis.z).x).is_greater(0.0)
+	assert_float((-dipped.z).y).is_less((-right.transform.basis.z).y)
+	assert_float((-right.transform.basis.z).y).is_less(0.0)
+	lamps.apply(false, LampSet.HL_HIGH, false, false)
+	for beam in [left, right]:
+		assert_bool(beam.visible).is_true()
+		assert_float(beam.light_energy).is_equal(LampSet.HEAD_ENERGY[LampSet.HL_HIGH])
+		assert_float(beam.transform.basis.z.x).is_equal(0.0)
+	# Switching back must restore the original dip without accumulating pitch or yaw.
+	lamps.apply(false, LampSet.HL_LOW, false, false)
+	assert_that(left.transform.basis).is_equal(dipped)
 
 
 # --- the flashing lamps: there is no clock left to test ------------------------

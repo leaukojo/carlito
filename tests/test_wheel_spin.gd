@@ -3049,6 +3049,8 @@ func test_hill_start_assist_holds_until_the_converter_carries_the_grade() -> voi
 	var creep_dt := _held_converter_drive(spec, drive, input, idle_axle, 0.0)
 	input.brake = 0.6
 	drive.hold_step(body, gd, input, creep_dt, 0.0, TICK)
+	# The driver still supplies the entire pedal application.
+	assert_bool(drive.hill_holding).is_false()
 	input.brake = 0.0
 	drive.hold_step(body, gd, input, creep_dt, 0.0, TICK)
 	assert_bool(drive.hill_holding).is_true()
