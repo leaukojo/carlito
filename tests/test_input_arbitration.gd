@@ -1132,6 +1132,30 @@ func test_the_local_path_holds_the_brake_at_a_standstill_and_the_bridge_creeps()
 	assert_float(router.get_vehicle_input().brake).is_equal(0.0)
 
 
+func test_auto_hold_does_not_reapply_after_a_rolling_bridge_handoff() -> void:
+	for source: BridgeSourceScript in [_IdleBridge.new(), _QuietBridge.new()]:
+		var router := _router()
+		router.set_auto_hold_on(true)
+		var body: _RollingBody = auto_free(_RollingBody.new())
+		router.register_vehicle(body)
+		router._physics_process(1.0 / 60.0)
+		assert_bool(router.auto_hold_holding()).is_true()
+		# Rolling alone cannot release a latched hold. Both bridge paths must clear it.
+		body.speed = 2.0
+		router._physics_process(1.0 / 60.0)
+		assert_float(router.get_vehicle_input().brake).is_equal(RouterScript.AUTO_HOLD_BRAKE)
+		router._bridge_source = source
+		router._physics_process(1.0 / 60.0)
+		assert_float(router.get_vehicle_input().brake).is_equal(0.0)
+		router._bridge_source = BridgeSourceScript.new()
+		router._physics_process(1.0 / 60.0)
+		var local: VehicleInput = router.get_vehicle_input()
+		assert_int(local.gear_request).is_equal(GEAR_D1)
+		assert_float(local.brake).is_equal(0.0)
+		assert_bool(local.lamps.brake_lamp).is_false()
+		assert_bool(router.auto_hold_holding()).is_false()
+
+
 ## A pad holding its triggers where the test puts them, unshaped like the real one.
 class _TriggerPad extends RouterFixtures.IdlePad:
 	var accel := 0.0
