@@ -841,6 +841,48 @@ func test_detached_is_the_spec_exactly() -> void:
 	assert_vector(t.center_of_mass).is_equal(t.spec.center_of_mass)
 
 
+func test_held_scv_follows_the_attachment_and_needs_a_running_pump() -> void:
+	var t := await _spawn_tractor()
+	t.set_attachment(SPREADER_PATH)
+	var input := VehicleInput.new()
+	input.key = InputRouter.KEY_IGNITION
+	input.scv_flow = 0.6
+	input.handbrake = 1.0
+	var dt := 1.0 / 60.0
+	for i in TowHost.SPAWN_COUPLE_TICKS:
+		t._tick_extras(input, dt)
+	assert_float(t._hitch.implement.scv_flow).is_equal(0.6)
+	var signals := t.telemetry.to_bridge_dict()
+	assert_bool(signals["implement_connected"]).is_true()
+	assert_int(signals["implement_type"]).is_equal(ImplementBase.CLASS_FERTILIZER)
+
+	# The trailer has a hose but no ISOBUS address. Key on alone cannot run the pump.
+	t.set_attachment("res://src/vehicles/tractor/trailers/farm_tipper.tscn")
+	var trailer := t._drawbar.trailer
+	assert_object(trailer).is_not_null()
+	input.key = InputRouter.KEY_ON
+	t._tick_extras(input, dt)
+	signals = t.telemetry.to_bridge_dict()
+	assert_bool(signals["implement_connected"]).is_false()
+	assert_int(signals["implement_type"]).is_equal(ImplementBase.CLASS_NONE)
+	assert_float(trailer.valve_flow).is_equal(0.0)
+	assert_float(trailer.body_pos01()).is_equal(0.0)
+
+	input.key = InputRouter.KEY_IGNITION
+	t._tick_extras(input, dt)
+	assert_bool(trailer.pto_on).is_false()
+	assert_float(trailer.valve_flow).is_equal(0.6)
+	assert_float(trailer.body_pos01()).is_greater(0.0)
+
+	t.set_attachment(SPREADER_PATH)
+	t._tick_extras(input, dt)
+	assert_bool(t._drawbar.is_coupled()).is_false()
+	assert_float(t._hitch.implement.scv_flow).is_equal(0.6)
+	signals = t.telemetry.to_bridge_dict()
+	assert_bool(signals["implement_connected"]).is_true()
+	assert_int(signals["implement_type"]).is_equal(ImplementBase.CLASS_FERTILIZER)
+
+
 func test_harrow_draft_and_pto_load_through_reverse_and_respawn() -> void:
 	var t := await _spawn_tractor()
 	t.set_attachment(HARROW_PATH)
