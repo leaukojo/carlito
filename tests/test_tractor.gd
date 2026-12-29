@@ -993,9 +993,7 @@ func test_a_respawn_with_the_plough_on_carries_it_again_one_tick_later() -> void
 	assert_float(t.mass).is_equal_approx(t.spec.mass + t._hitch.implement.mass_kg(), 1e-3)
 
 
-## `axle_load` is the rear springs' force, so it needs a floor and real ticks. The display body
-## ticks on its own input, set here: parked on the foot brake, the hitch on the lever.
-func test_axle_load_reads_the_rear_springs_and_rises_when_the_plough_is_raised() -> void:
+func _tractor_on_floor(variant: String) -> TractorVehicle:
 	var root: Node3D = auto_free(Node3D.new())
 	add_child(root)
 	var ground := StaticBody3D.new()
@@ -1008,12 +1006,53 @@ func test_axle_load_reads_the_rear_springs_and_rises_when_the_plough_is_raised()
 	ground.add_child(shape)
 	root.add_child(ground)
 	ground.global_position = Vector3(0.0, -5.0, 0.0)
-	var t := (load(CatalogScript.scene_of("tractor-kenney")) as PackedScene).instantiate() \
+	var t := (load(CatalogScript.scene_of(variant)) as PackedScene).instantiate() \
 			as TractorVehicle
 	t.display_only = true
 	root.add_child(t)
 	await get_tree().physics_frame
 	t.global_position = Vector3(0.0, 2.0, 0.0)
+	return t
+
+
+func test_cvt_governor_takes_and_releases_mower_load_at_fixed_hand_throttle() -> void:
+	var t := await _tractor_on_floor("tractor-cvt")
+	t.set_attachment("res://src/vehicles/tractor/implements/mower.tscn")
+	var input := t._display_input
+	input.key = InputRouter.KEY_IGNITION
+	input.gear_request = 1
+	input.hitch_request = 0.0
+	input.hand_throttle = t.pto_hand_throttle()
+	var tel := t.telemetry as TractorTelemetry
+	# Allow the deck to lower and the governor to reach the preset in D at zero pedal.
+	for i in 240:
+		await get_tree().physics_frame
+	var unloaded := tel.rpm
+	var unloaded_load := tel.engine_load
+	assert_float(unloaded).is_equal_approx(TractorT.PTO_RATED_RPM, 1.0)
+
+	input.pto = true
+	for i in 120:
+		await get_tree().physics_frame
+	assert_float(tel.rpm).is_less(unloaded)
+	assert_float(tel.rpm).is_greater(unloaded / (1.0 + t.spec.governor_droop))
+	assert_int(tel.engine_load).is_greater(unloaded_load)
+	assert_int(tel.gear_byte).is_equal(1)
+	assert_int(tel.pto_rpm).is_equal(int(540.0 * tel.rpm / TractorT.PTO_RATED_RPM))
+	assert_float(t.drivetrain.cvt_i).is_equal(0.0)
+
+	input.pto = false
+	for i in 120:
+		await get_tree().physics_frame
+	assert_int(tel.pto_rpm).is_equal(0)
+	assert_float(tel.rpm).is_equal_approx(unloaded, 1.0)
+	assert_int(tel.engine_load).is_equal(unloaded_load)
+
+
+## `axle_load` is the rear springs' force, so it needs a floor and real ticks. The display body
+## ticks on its own input, set here: parked on the foot brake, the hitch on the lever.
+func test_axle_load_reads_the_rear_springs_and_rises_when_the_plough_is_raised() -> void:
+	var t := await _tractor_on_floor("tractor-kenney")
 	t.set_attachment(PLOUGH_PATH)
 	var input := VehicleInput.new()
 	input.key = InputRouter.KEY_IGNITION
