@@ -3342,6 +3342,28 @@ func test_esc_unfitted_or_slow_does_nothing() -> void:
 	assert_float(dt.esc_cap).is_equal(1.0)
 
 
+## Straight steer and zero yaw leave only the slip estimate to ask for a correction.
+func test_esc_acts_on_accumulated_lateral_acceleration_alone() -> void:
+	var rig: Array = await _esc_rig(true)
+	var drive: WheelDrive = rig[0]
+	var body: RigidBody3D = rig[1]
+	var gd: GroundDriveSpec = (rig[2] as VehicleSpec).ground_drive
+	var dt := Drivetrain.new(rig[2])
+	var input := VehicleInput.new()
+	# A steady push to the left at 5 m/s². Seed the velocity at tick zero.
+	for i in 25:
+		body.linear_velocity = Vector3(-5.0 * i * TICK, 0.0, -20.0)
+		drive.esc_step(body, gd, input, dt, 20.0, TICK)
+		if i == 22:
+			# The true angle has crossed the limit, the leaky estimate has yet to.
+			assert_float(atan2(-body.linear_velocity.x, 20.0)).is_greater(StabilityControl.SLIP_LIMIT)
+			assert_float(drive._slip_est).is_less(StabilityControl.SLIP_LIMIT)
+			assert_bool(drive.esc_yaw_active).is_false()
+	assert_float(drive._slip_est).is_greater(StabilityControl.SLIP_LIMIT)
+	assert_float(drive._esc_torque.z).is_greater(0.0)  # left rear turns the nose left
+	assert_float(dt.esc_cap).is_less(1.0)
+
+
 func test_esc_reads_the_whole_ground_speed_in_a_spin() -> void:
 	# 72 km/h at ~75 deg of body slip: the nose's own part of it is under MIN_SPEED, the whole
 	# speed is not, and the body is still travelling nose first.
