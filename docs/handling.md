@@ -43,13 +43,14 @@ A body with its COM off z 0 reads its yaw ~5 % apart over 1 m of COM height in t
 
 ## Resistance balance
 
-Resistance applies what `0.5*rho*Cd*A*v^2 + crr*N` owes to within a
-newton, and summed tyre force matches `axle_torque / r` to within two. The `balance` line in
-`measure_vehicles` (`tyres - resistance + rake`) closes on the measured acceleration to a newton
-or two; a gap means a new force is unaccounted for. `Wheel.contact_normal` is diagnostic only;
-`Wheel.force_long` feeds only the next tick's link force (§ Pitch), and `force_lat` only the next
-tick's compliance steer through the bar's latch (§ Balance). `rake` reads ~0 only on the
-flat.
+On the flat in still air, `measure_vehicles` checks `tyres - resistance + rake` against
+mass times acceleration. The declared resistance is `0.5*rho*Cd*A*v^2 + crr*N`.
+At steady wheel speed without braking, `tyres` (sum of `force_long - force_roll`) matches
+`axle_torque / r` for a common drive radius. Launch also accelerates the wheels.
+`rake` is suspension force along travel, near zero here.
+
+`RayWheel.contact_normal` feeds suspension, contact masses and hill hold. `ChassisReading`
+reads both `force_long` (also used for link force) and `force_lat` (compliance steer).
 
 ## Pitch
 
@@ -252,25 +253,30 @@ its fastest row and tips its three largest lift-off overshoots there into spins.
 
 ## Stability control
 
-Every road body with ABS carries ESC (`GroundDriveSpec.esc_equipped`; not `race`, `race-future` or
-the tractors). `StabilityControl` reads only what a real unit senses: speed, the mean steer, yaw
-rate and a bank-compensated lateral acceleration, with body slip estimated from them. The yaw it
-asks is the bicycle model's on the body's own steady K (`esc_reference_k`, the corner model's K
-against g; the refuse truck's per hopper level, `esc_laden_k`), bounded by the measured g plus a margin. Past a dead-band
-it brakes one wheel (the outer front against oversteer, the inner rear against understeer) inside
-the spin step with ABS on, and trims the delivered fuel in proportion. On the trucks it adds roll
-stability: past `ROLL_SHARE` of the measured first lift at the load (`esc_roll_lift_g`: a semi's
-parked coupled load, a rigid truck's live mass), or as the steer asks that g, it brakes every wheel and a semi's trailer and cuts
-the fuel, the unit's own wheels through its chambers' fill (`roll_chamber_step`); the yaw torque keeps its priority on a wheel (`corner_torques`).
-- **Switch and lamps.** `esc_off` (the bridge, or SANDBOX ▸ STABILITY CONTROL) takes TC with it;
-  `tcs_off` leaves ESC on. Status bits 7 and 9-11 report it (a truck's VDC1, `docs/truck.md`); the
-  ESC lamp is steady while off and flashes while ESC acts. Only roll stability past `LAMP_DECEL`
-  lights the brake lamp and opens the lock-up (bit 8; R13: yaw braking is selective braking). The
-  handbrake leaves it on: a J-turn still turns, tamer, and ESC catches the spin at its end.
-- **Measured** (sine with dwell: `docs/vehicle_measurements.md` § Sine with dwell). The step
-  pass's lifted spins go with ESC on; the accel and
-  cruise tables do not move. ESC's inner-rear brake turns a ploughing car in (corner peaks rise);
-  the semis stop under their tip; near-limit steady step cells slow (the bobtail's most).
+Road vehicles with ABS carry ESC (`GroundDriveSpec.esc_equipped`). The tractors, `race` and
+`race-future` lack it. `StabilityControl.slip_step` estimates body slip from speed, yaw rate
+and bank-compensated lateral acceleration. It treats the axis across the nose as perpendicular
+to travel, a small-slip approximation.
+
+The bicycle model takes mean steer and steady K at the measured g (`esc_reference_k`, or
+`esc_laden_k` per hopper level on the refuse truck). Measured g plus a margin bounds the
+requested yaw rate. Yaw error beyond the dead-band and estimated slip beyond `SLIP_LIMIT`
+set the corrective moment. ESC brakes one wheel under ABS in the spin step (outer front for
+oversteer, inner rear for understeer) and trims fuel proportionally.
+
+Trucks brake all wheels including the trailer's and trim fuel when measured or requested g exceeds
+`ROLL_SHARE` of first lift (`esc_roll_lift_g` at parked coupled load or rigid truck live mass).
+The unit's chambers fill via `roll_chamber_step`. Yaw has priority (`corner_torques`).
+
+- **Switch and lamps.** `esc_off` (bridge or SANDBOX ▸ STABILITY CONTROL) disables TC too.
+  `tcs_off` leaves ESC on. Status bits 7 and 9–11 report ESC (VDC1 in `docs/truck.md`).
+  The lamp is steady when off and flashes during intervention. ESC requests
+  stop lamps (bit 8) and converter unlock only for roll braking, from `LAMP_DECEL`
+  until commanded deceleration drops below `LAMP_RELEASE_DECEL`. The handbrake leaves ESC on,
+  so it can catch a spin at the end of a J-turn.
+- **Measured** (`docs/vehicle_measurements.md` § Sine with dwell). ESC stops lift-off spins
+  on the step pass. Acceleration and cruise stay unchanged. Inner-rear braking raises corner
+  peaks. Semis stop short of tipping. Near-limit steps slow most on the bobtail.
 - **Chassis tables stay ESC-off.** `doc=steer`, `doc=cornering` and `doc=tyres` set `noesc`: K,
   the balance and the corner limit are the chassis's. ESC retires no handling COMPROMISE: the
   lift-off `rear_lat_grip` patch on `suv` stands for unmodelled roll camber and is judged with it off.

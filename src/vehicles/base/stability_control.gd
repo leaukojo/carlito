@@ -101,8 +101,10 @@ static func reference_yaw(speed: float, steer: float, wheelbase: float, k_deg_g:
 	return clampf(speed * steer / den, -bound, bound)
 
 
-## One tick of the body-slip estimate (rad): `β̇ = a_y / v − r`, leaked over SLIP_LEAK_S. Reset
-## to 0 below MIN_SPEED.
+## Body slip β is the direction of travel minus the heading. In the plane its rate is
+## `a_perp / v − r`, with acceleration perpendicular to travel. For small β we approximate
+## a_perp by the sensor's acceleration across the nose. Leak the estimate (rad) over
+## SLIP_LEAK_S to limit drift and reset it below MIN_SPEED.
 static func slip_step(beta: float, lat_acc: float, yaw_rate: float, speed: float,
 		delta: float) -> float:
 	if speed < MIN_SPEED:
