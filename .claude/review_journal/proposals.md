@@ -13,3 +13,16 @@ measured braking and status readings (`sessions/2026-12-28-roll-release.md`).
 Cost is one predicate and a regression covering pressure decay. The tradeoff is that
 the purple mark also ignores genuine commands below Godot's approximate-zero tolerance
 in N·m. This affects only the ESC highlight, not whether a normal slip bar is drawn.
+
+## Release a trailer test pulse when lateral g drops below the release level
+
+In StabilityControl.trailer_roll_step, check release before a wheel-speed reaction
+during PULSE. When both arrived together on the box trailer, the outside brake
+command jumped from 0.15 to 1 for one tick below release and vdc_active went true.
+The control with unchanged wheel speeds released immediately. See
+`sessions/2026-12-29-stability-control-4b.md` for the sensor replay.
+
+Cost is a branch reorder, a regression for both turn directions and a rerun of
+the trailer roll passes. A brief dip in measured g could discard a genuine lift
+reaction. This changes braking and the timing of trailer_vdc. Frequency in free
+driving is unknown.
