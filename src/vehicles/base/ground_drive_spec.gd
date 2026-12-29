@@ -326,8 +326,8 @@ func axle_half_width(rear: bool) -> float:
 
 
 ## The radius (m) the final drive is quoted at: the rear axle's when it is driven, else the
-## front's. A wheel at radius `r` turns `r / drive_radius()` times the shaft (`WheelDrive`'s shaft
-## frame).
+## front's. A wheel of radius `r` turns at `drive_radius() / r` times the shaft speed
+## (`WheelDrive.shaft_frame`).
 func drive_radius() -> float:
 	return axle_radius(driven_rear)
 
