@@ -1461,6 +1461,37 @@ func test_the_two_machines_differ_only_where_decision_seven_says_they_may() -> v
 
 # --- two decided deltas -------------------------------------------------------------------------
 
+func test_the_semi_reports_one_slipping_trailer_wheel_and_clears_on_recovery() -> void:
+	var r := await _standing_rig(SEMI)
+	var unit := r.vehicle as SemiTractor
+	var trailer := r.host.trailer
+	var t := unit.telemetry as TruckTelemetry
+	unit.display_only = true
+	unit._display_input.brake = 0.1
+	unit._display_input.abs_off = true  # Cab switch only.
+	unit.linear_velocity = Vector3.FORWARD * 20.0
+	trailer.linear_velocity = unit.linear_velocity
+	var last := trailer.wheels[-1]
+	# Hold the pedal through rolling, one slow wheel, recovery and a mechanical park hold.
+	for step in 4:
+		for w in trailer.wheels:
+			w.omega = 20.0 / w.wheel_radius
+		if step == 1 or step == 3:
+			last.omega *= 0.5
+		unit._display_input.handbrake = 1.0 if step == 3 else 0.0
+		unit._physics_process(DELTA)
+		assert_bool(t.trailer_connected).is_true()
+		assert_int(t.trailer_brake_applied).is_greater(0)
+		for w in trailer.wheels:
+			assert_bool(w.in_contact).is_true()
+			assert_bool(w.abs_active).is_equal(step == 1 and w == last)
+		assert_bool(t.trailer_abs).is_equal(step == 1)
+		if step == 1:
+			assert_float(last.brake_reacted).is_equal_approx(0.0, 1e-5)
+		else:
+			assert_float(last.brake_reacted).is_greater(0.0)
+
+
 func test_the_semi_reports_the_trailers_own_roll_intervention_on_the_same_tick() -> void:
 	var r := _rig(SEMI)
 	_spawn(r)
