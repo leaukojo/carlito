@@ -124,8 +124,9 @@ func test_positions_and_normals_survive_a_rotated_scaled_mirrored_child() -> voi
 	# Rotated 90 deg about Y and pushed off-origin.
 	var rot := Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(5, 0, 0))
 	parent.add_child(_mesh_child("Rotated", mat, rot))
-	# Non-uniform scale.
-	var scaled := Transform3D(Basis.IDENTITY.scaled(Vector3(2, 1, 3)), Vector3(0, 5, 0))
+	# Tilt before scaling so transforming a normal as a position would skew it.
+	var tilted := Basis(Vector3.RIGHT, PI / 4.0)
+	var scaled := Transform3D(tilted.scaled(Vector3(2, 1, 3)), Vector3(0, 5, 0))
 	parent.add_child(_mesh_child("Scaled", mat, scaled))
 	# Mirrored (negative determinant): winding must flip, normals must stay outward.
 	var mirrored := Transform3D(Basis.IDENTITY.scaled(Vector3(-1, 1, 1)), Vector3(0, 0, 5))
@@ -154,9 +155,9 @@ func test_positions_and_normals_survive_a_rotated_scaled_mirrored_child() -> voi
 	for t in range(0, idx.size(), 3):
 		var a := out_pos[idx[t]]
 		var face := (out_pos[idx[t + 1]] - a).cross(out_pos[idx[t + 2]] - a)
-		assert_float(face.dot(out_norm[idx[t]])) \
-			.override_failure_message("triangle at index %d is wound inside-out" % t) \
-			.is_less(0.0)
+		assert_float(face.normalized().dot(out_norm[idx[t]])) \
+			.override_failure_message("triangle at index %d has wrong winding or normal" % t) \
+			.is_equal_approx(-1.0, 1e-5)
 
 
 # --- hidden, not freed -------------------------------------------------------------------------

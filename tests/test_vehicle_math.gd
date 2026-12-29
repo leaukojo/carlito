@@ -183,6 +183,24 @@ func test_yaw_torque_capped_and_one_tick_clamped() -> void:
 			.is_equal_approx(p_cap, 1e-4)
 
 
+func test_banked_body_yaw_moment_predicts_the_solver_impulse_response() -> void:
+	# A banked trailer sees the tractor's vertical yaw axis equally along local X and Y.
+	# Unit angular impulse gives 0.5 / 2 + 0.5 / 8 rad/s about world up.
+	var body: RigidBody3D = auto_free(RigidBody3D.new())
+	body.inertia = Vector3(2, 8, 9)
+	body.rotation.z = PI / 4.0
+	body.gravity_scale = 0.0
+	body.angular_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+	add_child(body)
+	await get_tree().physics_frame
+	var inverse := M.inverse_moment(body, Vector3.UP)
+	assert_float(inverse).is_equal_approx(0.3125, 1e-5)
+	assert_float(M.moment_about(body, Vector3.UP)).is_equal_approx(3.2, 1e-5)
+	body.apply_torque_impulse(Vector3.UP)
+	await get_tree().physics_frame
+	assert_float(body.angular_velocity.y).is_equal_approx(inverse, 1e-5)
+
+
 # --- carried_com: a load's mass-weighted pull on the centre of mass ---------------
 
 func test_carried_com_is_the_mass_weighted_mean() -> void:
