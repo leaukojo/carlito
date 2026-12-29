@@ -242,3 +242,17 @@ func test_respawn_clears_the_airframe_cycles_but_not_the_driver_toggles() -> voi
 	assert_bool(InputRouter.get("_hardpoint")).is_false()
 	assert_int(InputRouter.get("_lights")).is_equal(3)
 	assert_bool(InputRouter.get("_pto")).is_true()
+
+
+func test_preview_respawn_leaves_the_driven_bodys_controls_alone() -> void:
+	var driven: BaseVehicle = await _spawn("sedan")
+	var preview := VehicleShot.spawn_display(VehicleCatalog.scene_of("suv")) as BaseVehicle
+	driven.get_parent().add_child(preview)
+	InputRouter.set("_parking_brake", true)
+	InputRouter.set("_local_gear", Drivetrain.GEAR_R)
+	preview.respawn()
+	assert_bool(InputRouter.get("_parking_brake")).is_true()
+	assert_int(InputRouter.get("_local_gear")).is_equal(Drivetrain.GEAR_R)
+	driven.respawn()
+	assert_bool(InputRouter.get("_parking_brake")).is_false()
+	assert_int(InputRouter.get("_local_gear")).is_equal(Drivetrain.GEAR_N)

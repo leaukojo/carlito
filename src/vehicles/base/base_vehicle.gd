@@ -407,7 +407,8 @@ func reset_session_state() -> void:
 	_horn_player.stop()
 	_prev_horn = false
 	_clear_overturned()
-	InputRouter.reset_vehicle_cycles()
+	if not display_only:
+		InputRouter.reset_vehicle_cycles()
 
 
 ## The one runtime `mass` write for a wheeled body: the RayWheel one-tick clamps are sized off
