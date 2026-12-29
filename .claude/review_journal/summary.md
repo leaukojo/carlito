@@ -49,6 +49,9 @@ Original IDs in unit order were c6686e0, ab672ce, 1f85257, dd8dd5e, 8294fee and 
 
 ## Please verify (user, by driving)
 
+- In CHASE, ISO and TOP, hold orbit at either pitch limit and reverse. Check that
+  the camera starts returning smoothly without an unresponsive stretch.
+
 - Firetruck after roll intervention, watch the purple chassis marks clear as pressure vents.
   With a laden box semi, unwind a turn during a test pulse and check for an unexpected brake
   grab. The coincident wheel slowdown was reproduced with scripted sensors in
@@ -84,7 +87,7 @@ Sizes are GDScript lines at 716bf06, rounded. A unit's tests and `docs/` pages g
 | 4c2 | Vehicle base, specs and geometry | `vehicle_spec.gd`, `ground_drive_spec.gd`; `tests/test_body_inertia.gd`, `test_steering_geometry.gd`; `docs/vehicles.md` | 0.5k + 0.6k tests + 0.4k doc | 7f527e9 | Independent yaw check, full-lock wheel tick and fractional steering checks, tractor and shaft corrections. Position guide restored pending approval (`sessions/2026-12-29-specs-4c2.md`). |
 | 4d | Vehicle base: brakes, hold, lamps, horn | `brake_sizing.gd`, `brake_thermal.gd`, `hill_hold.gd`, `lamp_set.gd`, `horn.gd`; `tests/test_brake_thermal.gd`, `test_brake_fade_wiring.gd`, `test_hill_hold.gd`, `test_lamps.gd` | 0.8k + 0.75k tests | 0fcab88 | Fixed false hill-assist readings with the pedal down and tested sedan beam aim across switches (`sessions/2026-12-29-brakes-4d.md`). |
 | 4e1 | Vehicle base: the tyres | `tyre_class.gd`, `attachment_catalog.gd`, `src/vehicles/tyres/`; `tests/test_tyre_class.gd` | 0.1k + 0.2k tests | 024ff71 | 1 duplicate test removed; no `COMPROMISE`; the full suite not run after (`sessions/2026-12-01-tyres-4e1.md`) |
-| 4e2 | Vehicle base: the small rest | `vehicle_math.gd`, `chase_camera.gd`, `static_mesh_merge.gd`; `tests/test_vehicle_math.gd`, `test_static_mesh_merge.gd` | 0.6k + 0.7k tests | | Banked trailer sensor through brake commands covered (`sessions/2026-12-29-lateral-4e2.md`). Orbit reversal proposed (`sessions/2026-12-29-camera-4e2.md`). Resume with mesh merging and remaining math tests. |
+| 4e2 | Vehicle base: the small rest | `vehicle_math.gd`, `chase_camera.gd`, `static_mesh_merge.gd`; `tests/test_vehicle_math.gd`, `test_chase_camera.gd`, `test_static_mesh_merge.gd` | 0.6k + 0.7k tests | | Banked trailer sensor through brake commands covered (`sessions/2026-12-29-lateral-4e2.md`). Orbit reversal fixed (`sessions/2026-12-29-camera-4e2.md`). Resume with mesh merging and remaining math tests. |
 | 5 | Towing | `tow_host`, `towed_body`, `articulation`, `coupling_profile` in `src/vehicles/base/`; `tests/test_trailer.gd`, `test_tow_host.gd`, `test_drawbar_trailer.gd` | 3.2k tests | | Tipper reset fixed (`sessions/2026-12-28-tipper-reset.md`). Remaining review notes in `sessions/2026-11-19-towing-one-tick-caps.md` § Unit 5 findings |
 | 6 | Truck | `src/vehicles/truck/`, `tests/test_truck.gd`, `docs/truck.md` | 1.0k | | |
 | 7 | Tractor | `src/vehicles/tractor/`, `tests/test_tractor.gd`, `docs/tractor.md` | 1.7k | | Mounted implement reset fixed (`sessions/2026-12-28-tractor-reset.md`). Remaining tractor review open. |
