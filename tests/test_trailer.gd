@@ -1602,6 +1602,30 @@ func test_the_ram_aims_along_its_own_axis() -> void:
 
 # --- the tanker: a labelled model of a shifting centre of mass ---------------------------------
 
+func test_tanker_surge_follows_this_ticks_motion_along_the_trailer() -> void:
+	# Turn across world Z. A change in forward speed must move the physical
+	# centre of mass before the wheels run, even when world Z speed stays zero.
+	var tanker := auto_free(_instance(TANKER)) as TowedBody
+	add_child(tanker)
+	var pose := _yawed(PI / 2.0, Vector3.UP * 10.0)
+	tanker.reset_at(pose)
+	var rest := tanker.spec.center_of_mass.z
+	var step := TankerScript.SURGE_TRAVEL * DELTA / TankerScript.SURGE_TIME
+	var terrain: Array[Node] = []
+	tanker.linear_velocity = Vector3.RIGHT * 0.2
+	tanker.tick_towed(0.0, 0.0, DELTA, terrain)
+	assert_float(tanker.center_of_mass.z - rest).is_equal_approx(step, 1e-6)
+	# Coast back to neutral, then slow while still moving forward.
+	tanker.tick_towed(0.0, 0.0, DELTA, terrain)
+	assert_float(tanker.center_of_mass.z - rest).is_equal_approx(0.0, 1e-6)
+	tanker.linear_velocity = Vector3.RIGHT * 0.1
+	tanker.tick_towed(0.0, 0.0, DELTA, terrain)
+	assert_float(tanker.center_of_mass.z - rest).is_equal_approx(-step, 1e-6)
+	tanker.reset_at(pose)
+	tanker.tick_towed(0.0, 0.0, DELTA, terrain)
+	assert_float(tanker.center_of_mass.z - rest).is_equal_approx(0.0, 1e-6)
+
+
 func test_the_surge_runs_forward_under_braking_and_back_under_power() -> void:
 	# The sign is the whole feel of the vehicle and is easy to get backwards: +z is rearward in the
 	# trailer's own frame (the origin is the kingpin), so speeding up slumps the load back onto the
