@@ -203,6 +203,54 @@ func test_secondary_pressure_alone_engages_and_releases_both_air_interlocks() ->
 
 # --- the ECM's PTO mode ----------------------------------------------------------------
 
+func test_garbage_truck_governs_the_lift_and_unloads_the_pump_when_inhibited() -> void:
+	var scene := load(CatalogScript.scene_of("garbage-truck")) as PackedScene
+	var truck: TruckVehicle = auto_free(scene.instantiate())
+	truck.display_only = true
+	add_child(truck)
+	var input := truck._display_input
+	var t := truck.telemetry as TruckTelemetry
+	input.key = InputRouter.KEY_IGNITION
+	input.gear_auto = false
+	input.handbrake = 1.0
+	input.pto = true
+	for _i in 180:
+		truck._physics_process(DT)
+	var standby_load := t.engine_load
+	var rated := Body.PUMP_RATED_ENGINE_RPM
+	assert_float(truck.drivetrain.rpm).is_equal_approx(rated, 1.0)
+	assert_float(truck.drivetrain.accessory_torque).is_equal(0.0)
+
+	input.body_cmd = Body.Cmd.LIFT
+	for _i in roundi(0.5 * Body.ARM_TRAVEL_SEC / DT):
+		truck._physics_process(DT)
+	assert_int(t.body_pos).is_equal(50)
+	assert_float(truck.drivetrain.rpm).is_equal_approx(rated, 1.0)
+	assert_int(t.engine_load).is_greater(standby_load)
+	var crank_kw := truck.drivetrain.accessory_torque * rated * TAU / 60000.0
+	assert_float(crank_kw * VehicleTelemetry.PTO_EFFICIENCY).is_equal_approx(Body.PUMP_KW, 1e-5)
+
+	# The park interlock freezes the arm with the body bus still powered.
+	input.handbrake = 0.0
+	truck._physics_process(DT)
+	assert_bool(t.body_bus).is_true()
+	assert_bool(t.body_inhibit).is_true()
+	assert_float(truck.drivetrain.accessory_torque).is_equal(0.0)
+	assert_float(truck.drivetrain.pto_set_rpm).is_equal(0.0)
+	input.handbrake = 1.0
+	input.pto = false
+	for _i in 30:
+		truck._physics_process(DT)
+	assert_bool(t.body_bus).is_false()
+	assert_bool(t.body_inhibit).is_true()
+	assert_int(t.body_pos).is_equal(50)
+	input.pto = true
+	for _i in 30:
+		truck._physics_process(DT)
+	assert_bool(t.body_inhibit).is_false()
+	assert_int(t.body_pos).is_greater(50)
+
+
 func test_the_pto_mode_needs_the_pto_the_park_brake_and_a_stop() -> void:
 	var held := RefuseBody.PARK_BRAKE_MIN + 0.1
 	var crawl := TruckT.PTO_MODE_MAX_SPEED_MS
