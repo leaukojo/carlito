@@ -972,27 +972,40 @@ func test_the_trailer_bus_flag_is_opposite_on_the_two_shipped_units() -> void:
 
 
 func test_a_coupled_trailer_on_the_north_american_unit_publishes_honest_zeros() -> void:
-	# TruckVehicle clears the whole bus every tick and SemiTractor only overwrites it behind
-	# spec.trailer_bus_equipped, so this reproduces the publish step exactly for a unit without the
-	# pair: real values are offered, the gate refuses them, and every trailer signal stays a real zero.
+	# Seed stale readings on every truck without the data pair. On the conventional
+	# a real coupled and braking trailer also supplies fresh values the gate must reject.
 	for variant in CatalogScript.variants_in_family("truck"):
-		var unit := _truck_scene(variant)
-		var spec: VehicleSpec = unit.get("spec")
-		unit.free()
-		if spec.trailer_bus_equipped:
+		var unit := _truck_scene(variant) as TruckVehicle
+		if unit.spec.trailer_bus_equipped:
+			unit.free()
 			continue
-		var t := TruckT.new()
-		# Values a coupled trailer really would produce, so a publish that ignored the gate is visible
-		# rather than indistinguishable from a fresh struct.
+		var root: Node3D = auto_free(Node3D.new())
+		add_child(root)
+		unit.display_only = true
+		root.add_child(unit)
+		var t := unit.telemetry as TruckTelemetry
+		var input := VehicleInput.new()
+		var host := unit.get_node_or_null("FifthWheel") as TowHost
+		if variant == CONVENTIONAL:
+			for _i in TowHost.SPAWN_COUPLE_TICKS:
+				unit._tick_extras(input, DT)
+			(unit as SemiTractor).set_attachment("res://src/vehicles/truck/trailers/flatbed.tscn")
+			assert_bool(host.is_coupled()).is_true()
+			# The new trailer fills from the tractor before any pedal draw.
+			var pressure := t.air_primary
+			unit._tick_extras(input, DT)
+			assert_float(t.air_primary).is_less(pressure)
+			assert_float(host.trailer.brake_applied()).is_equal(0.0)
+			input.brake = 1.0
 		t.trailer_connected = true
 		t.trailer_axle_load = 19766.0
 		t.trailer_brake_demand = 55
 		t.trailer_brake_applied = 40
 		t.trailer_abs = true
 		t.trailer_vdc = true
-		# The per-tick clear, and then the publish that never happens: SemiTractor writes the five
-		# fields ONLY under `if spec.trailer_bus_equipped`, and this unit does not have it.
-		t.clear_trailer_bus()
+		unit._tick_extras(input, DT)
+		if variant == CONVENTIONAL:
+			assert_float(host.trailer.brake_applied()).is_greater(0.0)
 		assert_bool(t.trailer_connected) \
 			.override_failure_message(
 				"%s: a coupled trailer must not claim on a unit with no data pair" % variant) \
@@ -1009,6 +1022,8 @@ func test_a_coupled_trailer_on_the_north_american_unit_publishes_honest_zeros() 
 			assert_bool(d.has(key)) \
 				.override_failure_message("%s: to_bridge_dict drops '%s'" % [variant, key]) \
 				.is_true()
+		if variant == CONVENTIONAL:
+			host.uncouple()
 
 
 func test_the_trailer_still_brakes_on_the_unit_with_no_bus() -> void:
