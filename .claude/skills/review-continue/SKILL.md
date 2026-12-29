@@ -49,8 +49,9 @@ Use the project’s domain checklists, including paired contract checks and bake
 A checklist describes dependencies. If a paired write is outside scope, keep the change
 pending and report what remains. Do not ship one side of a contract change.
 
-Use the [headless commands](../../../docs/machine_setup.md#headless-checks). Group related focused
-suites in one run. Run the full suite once on the final runtime changes. For workflow or docs
+On Linux, use [the review runner](../../../docs/machine_setup.md#headless-checks) for setup and tests.
+Pass focused suite paths together to `bash tools/review_tests.sh`. Run it without arguments
+once for the full suite on final runtime changes. For workflow or docs
 only, run `node tools/check_docs.mjs` and check changed links, including skill and journal paths
 outside the guard’s scan. Check named commits with `git cat-file -e <hash>^{commit}`.
 

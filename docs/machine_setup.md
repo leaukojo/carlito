@@ -30,18 +30,20 @@ powershell -ExecutionPolicy Bypass -File tools/setup_machine.ps1 -Godot "C:\<dir
 
 ## Headless checks
 
-From the repository root, `node tools/claude_hooks/session_check.mjs` reports missing setup.
-Its setup version is Windows-specific. On Linux check the reported paths and caches before
-rebuilding anything. Set `GODOT_BIN` to the absolute 4.7.1 executable path. If the home directory
-is read-only, point `XDG_DATA_HOME`, `XDG_CACHE_HOME` and `XDG_CONFIG_HOME` at writable directories.
+On Linux, run focused suites together or omit the paths for all tests.
 
 ```sh
-node tools/godot_run.mjs --tests -- --headless --ignoreHeadlessMode --fixed-fps 60 -a tests/test_truck.gd
+bash tools/review_tests.sh tests/test_truck.gd tests/test_trailer.gd
 ```
 
-Repeat `-a` for related suites or use `-a tests` for all. Check the summary, runtime errors and exit
-status. Headless runs cannot verify UI input or appearance. Keep one Godot run per checkout and
-wait for it to finish before editing files it reads. The wrapper handles locking and timeouts.
+The runner checks the CI version before setup. It tries `GODOT_BIN`, local Git configuration,
+the prepared workspace binary, then PATH. It imports a cold checkout. If a baked scene is missing,
+it runs the CI bake sequence in a temporary copy and copies back only missing scenes. Existing
+scenes and tracked manifests stay untouched. Run the separate freshness gate for bake changes
+or a manifest warning. See [the level checklist](../.claude/skills/level-edit/SKILL.md).
+
+Check the summary, runtime errors and exit status. Headless runs cannot verify UI input or
+appearance. Keep one Godot run per checkout and wait for it to finish before editing files it reads.
 
 ## Before committing
 
