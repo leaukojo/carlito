@@ -117,11 +117,14 @@ func step(cmd: int, inhibit: bool, delta: float, flow := 1.0) -> void:
 
 
 func _step_arm(cmd: int, inhibit: bool, delta: float, flow: float) -> void:
+	# Inhibition cancels a partial dwell. Only leaving Dump rearms a completed cycle.
+	if cmd != Cmd.DUMP:
+		_dumped = false
+		_dwell = 0.0
 	if inhibit:
 		# Frozen where it stands, not driven home: losing PTO mid-lift leaves the arm up.
 		state = State.INHIBITED
 		_dwell = 0.0
-		_dumped = false
 		return
 
 	if cmd == Cmd.DUMP:
@@ -136,14 +139,9 @@ func _step_arm(cmd: int, inhibit: bool, delta: float, flow: float) -> void:
 			return
 		# Dump lifts first, then tips.
 		_dwell = 0.0
-		_dumped = false
 		state = State.LIFTING
 		pos = move_toward(pos, 1.0, delta * flow / ARM_TRAVEL_SEC)
 		return
-
-	# The latch clears on any other command: one Dump selection is one cycle.
-	_dwell = 0.0
-	_dumped = false
 
 	if cmd == Cmd.LIFT:
 		state = State.LIFTING

@@ -742,6 +742,52 @@ func test_dump_lifts_first_then_tips_and_fills_the_hopper_once() -> void:
 		.is_equal(Body.HOPPER_PER_CYCLE)
 
 
+func test_held_dump_cannot_reload_the_truck_after_a_park_brake_interruption() -> void:
+	var scene := load(CatalogScript.scene_of("garbage-truck")) as PackedScene
+	var truck: TruckVehicle = auto_free(scene.instantiate())
+	truck.display_only = true
+	add_child(truck)
+	var input := truck._display_input
+	var t := truck.telemetry as TruckTelemetry
+	input.key = InputRouter.KEY_IGNITION
+	input.gear_auto = false
+	input.handbrake = 1.0
+	input.pto = true
+	input.body_cmd = Body.Cmd.DUMP
+	for _i in 480:
+		truck._physics_process(DT)
+	assert_int(t.body_pos).is_equal(100)
+	assert_int(t.hopper_load).is_equal(13)
+	assert_float(truck.mass).is_equal(truck.spec.mass + 625.0)
+
+	input.handbrake = 0.0
+	truck._physics_process(DT)
+	assert_bool(t.body_inhibit).is_true()
+	assert_int(t.body_pos).is_equal(100)
+	input.handbrake = 1.0
+	for _i in 90:
+		truck._physics_process(DT)
+	assert_bool(t.body_inhibit).is_false()
+	assert_int(t.body_pos).is_equal(100)
+	assert_int(t.hopper_load).is_equal(13)
+	assert_float(truck.mass).is_equal(truck.spec.mass + 625.0)
+
+
+func test_inhibition_cancels_partial_dwell_and_leaving_dump_rearms_even_when_inhibited() -> void:
+	var unit := Body.new()
+	_run(unit, Body.Cmd.LIFT, Body.ARM_TRAVEL_SEC)
+	_run(unit, Body.Cmd.DUMP, Body.DUMP_DWELL_SEC * 0.5)
+	unit.step(Body.Cmd.DUMP, true, DT)
+	_run(unit, Body.Cmd.DUMP, Body.DUMP_DWELL_SEC - DT)
+	assert_float(unit.hopper).is_equal(0.0)
+	unit.step(Body.Cmd.DUMP, false, DT)
+	assert_float(unit.hopper).is_equal(Body.HOPPER_PER_CYCLE)
+	unit.step(Body.Cmd.LOWER, true, DT)
+	assert_float(unit.pos).is_equal_approx(1.0, 1e-6)
+	_run(unit, Body.Cmd.DUMP, Body.DUMP_DWELL_SEC)
+	assert_float(unit.hopper).is_equal(2.0 * Body.HOPPER_PER_CYCLE)
+
+
 func test_a_second_cycle_needs_the_command_to_leave_dump() -> void:
 	var unit := Body.new()
 	_run(unit, Body.Cmd.DUMP, Body.ARM_TRAVEL_SEC + Body.DUMP_DWELL_SEC + 0.5)
