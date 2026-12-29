@@ -1221,6 +1221,46 @@ func test_the_router_cuts_the_throttle_once_a_braked_body_creeps() -> void:
 	assert_float(router.get_vehicle_input().throttle).is_equal(0.0)
 
 
+## A silent challenge requests Park without a driver command. The synthetic
+## idle must not release the cut as a fresh P request or pedal lift does.
+func test_challenge_silence_preserves_the_brake_override_on_reconnect() -> void:
+	var router := _locked_router(_CountingTouch.new())
+	var body: _RollingBody = auto_free(_RollingBody.new())
+	router.register_vehicle(body)
+	var both := {"key": RouterScript.KEY_IGNITION, "gear": GEAR_D1, "accel": 100, "brake": 100}
+	var dt := 1.0 / 60.0
+	for middle: Dictionary in [both, {}, both.merged({"gear": RouterScript.GEAR_P}, true),
+			both.merged({"brake": 0}, true), both.merged({"accel": 0}, true)]:
+		# Start each sequence unlatched, then cross the threshold on both pedals.
+		router.reset_vehicle_cycles()
+		body.speed = 2.0
+		Bridge.set("_active", true)
+		Bridge.set("_inbound", both)
+		router._physics_process(dt)
+		assert_float(router.get_vehicle_input().throttle).is_equal(0.0)
+
+		body.speed = 0.0
+		Bridge.set("_active", not middle.is_empty())
+		Bridge.set("_inbound", middle)
+		router._physics_process(dt)
+		if middle.is_empty():
+			var idle: VehicleInput = router.get_vehicle_input()
+			assert_int(idle.key).is_equal(RouterScript.KEY_LOCK)
+			assert_int(idle.gear_request).is_equal(RouterScript.GEAR_P)
+			assert_float(idle.handbrake).is_equal(1.0)
+			assert_float(idle.throttle).is_equal(0.0)
+
+		Bridge.set("_active", true)
+		Bridge.set("_inbound", both)
+		router._physics_process(dt)
+		var resumed: VehicleInput = router.get_vehicle_input()
+		assert_int(resumed.gear_request).is_equal(GEAR_D1)
+		assert_float(resumed.brake).is_equal(1.0)
+		var cut := middle.is_empty() or middle == both
+		assert_float(resumed.throttle).override_failure_message("Middle sample %s" % [middle]) \
+				.is_equal(0.0 if cut else 1.0)
+
+
 ## A bridge that is live and sending full throttle in D1.
 class _LiveBridge extends BridgeSourceScript:
 	func poll() -> Dictionary[StringName, Variant]:
