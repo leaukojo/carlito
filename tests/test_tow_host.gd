@@ -1146,6 +1146,54 @@ func test_the_shipped_trailers_clamp_only_within_a_hair_of_straight() -> void:
 				.is_less_equal(moment * rate / DELTA)
 
 
+func test_both_tippers_transfer_real_spring_load_as_the_bed_rises_and_returns() -> void:
+	for kind: String in KINDS:
+		var r := await _standing_rig(kind, 300.0 if kind == SEMI else 0.0)
+		var unit := r.vehicle as BaseVehicle
+		unit.display_only = true
+		var input := unit._display_input
+		input.key = InputRouter.KEY_IGNITION
+		input.handbrake = 1.0
+		input.pto = kind == SEMI
+		unit.call("set_attachment", r.tip_id)
+		var trailer := r.host.trailer
+		var parked := Vector2.ZERO
+		for step in 3:
+			var target := 1.0 if step == 1 else 0.0
+			if kind == SEMI:
+				input.hitch_request = 1.0 - target
+			else:
+				input.scv_flow = target
+			# Settle the fresh coupling, then allow the slower 6 s stroke plus settling.
+			for tick in (300 if step == 0 else 450):
+				await get_tree().physics_frame
+			assert_float(trailer.body_pos01()).is_equal_approx(target, 1e-5)
+			var bogie := VehicleTelemetry.axle_load_kg(trailer.bogie_suspension_force())
+			var rear := VehicleTelemetry.axle_load_kg(unit.drive.rear_suspension_force())
+			assert_float(unit.telemetry.get("axle_load")).is_equal_approx(rear, 0.01)
+			var supported := bogie
+			for w in unit.drive.wheels:
+				supported += VehicleTelemetry.axle_load_kg(w.suspension_force)
+			var mass := unit.mass + trailer.mass
+			assert_float(supported).is_equal_approx(mass, 0.005 * mass)
+			if kind == SEMI:
+				var t := unit.telemetry as TruckTelemetry
+				assert_float(t.trailer_axle_load).is_equal_approx(bogie, 0.01)
+				assert_float(unit.drive.brake_load_kg).is_equal_approx(unit.mass + r.host.coupled_load_kg(), 0.01)
+				assert_float(unit.drive.roll_load_kg).is_equal_approx(unit.mass + r.host.parked_load_kg(), 0.01)
+			if step == 0:
+				parked = Vector2(rear, bogie)
+			elif step == 1:
+				# The hitch estimate uses lever arms. Suspension pitch and the front
+				# axle also affect how much of that transfer each spring sees.
+				var transfer := r.host.parked_load_kg() - r.host.coupled_load_kg()
+				assert_float(transfer).is_greater(0.0)
+				assert_float(bogie - parked.y).is_greater(0.5 * transfer)
+				assert_float(rear).is_less(parked.x)
+			else:
+				assert_vector(Vector2(rear, bogie)).is_equal_approx(parked, parked * 0.01)
+
+
 func test_roll_stability_reads_the_parked_load_while_the_surge_moves_the_live_one() -> void:
 	# A tanker's surge under the rig's own braking moves the load-sensed `brake_load_kg`, never the
 	# load roll stability's lift table reads (`roll_load_kg`), or its braking lowers its own threshold.
