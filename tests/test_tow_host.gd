@@ -1030,6 +1030,41 @@ func test_a_coupled_rig_standing_still_stays_mirror_symmetric() -> void:
 				.is_less(1.0e-4)
 
 
+func test_each_coupled_trailer_stops_at_its_displayed_yaw_limit_on_a_grade() -> void:
+	# Isolate the actual joint from tyres, plate friction and gravity. Pitch and bank
+	# the parked unit so world yaw cannot stand in for rotation about the pin.
+	for kind: String in KINDS:
+		for side: float in [-1.0, 1.0]:
+			var r := _rig(kind)
+			_spawn(r)
+			var unit := r.vehicle as BaseVehicle
+			unit.set_physics_process(false)
+			unit.freeze = true
+			unit.global_position = Vector3(side * 30.0, 0.0, 30.0 if kind == SEMI else 0.0)
+			unit.global_basis = Basis.from_euler(Vector3(0.2, 0.8, 0.15))
+			unit.call("set_attachment", r.towed_id)
+			var body := r.host.trailer
+			body.gravity_scale = 0.0
+			var limit := deg_to_rad(r.host.profile().yaw_deg)
+			# Start 3 degrees inside the stop. Match COM velocity to a rotation about
+			# the fixed coupling point so the joint starts without a linear impulse.
+			body.global_basis = unit.global_basis * Basis(Vector3.DOWN, side * (limit - deg_to_rad(3.0)))
+			body.angular_velocity = -unit.global_basis.y * side * 0.5
+			body.linear_velocity = body.angular_velocity.cross(body.global_basis * body.center_of_mass)
+			var peak := 0.0
+			for tick in 20:
+				await get_tree().physics_frame
+				peak = maxf(peak, r.host.articulation() * side)
+			# At 0.5 rad/s a free joint would travel over 9 degrees in 20 ticks.
+			# Allow two physics steps of overshoot at the stop.
+			var reading := ChassisReading.of(unit, [r.host]).towed
+			assert_float(reading.yaw_stop).is_equal_approx(limit, 1e-5)
+			assert_float(peak).override_failure_message(
+					"%s side %+.0f reached %.2f degrees" % [kind, side, rad_to_deg(peak)]) \
+					.is_equal_approx(limit, deg_to_rad(1.0))
+			assert_float(reading.frame.get_rotation()).is_equal_approx(side * limit, deg_to_rad(1.0))
+
+
 func test_a_kicked_trailer_never_swings_back_tick_to_tick() -> void:
 	# The plate's one-tick stop and the towed tyres' caps each size on a free-body moment, which the
 	# joint only makes larger, so a kick's relative yaw falls over ticks and never crosses zero
