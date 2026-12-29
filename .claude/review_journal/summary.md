@@ -2,7 +2,7 @@
 
 Protocol: `.claude/skills/review-continue/SKILL.md`. Launch with "continue reviewing".
 
-`COMPROMISE` mentions at 0d57d07: 34 in `src kit tools tests`, 19 in `docs` (count with
+`COMPROMISE` mentions at 81194c9: 34 in `src kit tools tests`, 19 in `docs` (count with
 `grep -rI COMPROMISE <dirs> | wc -l`). Goal: only real ones keep the label.
 
 Past sessions: `sessions/`, each named by its date and item; a deleted one is in git history.
@@ -81,7 +81,8 @@ Sizes are GDScript lines at 716bf06, rounded. A unit's tests and `docs/` pages g
 | 3c3 | Wheels: the tests, the driveline | `tests/test_wheel_spin.gd` § "the differential passes in WheelDrive" to the end | 1.2k tests | a11ccac | 1 duplicate test removed (the milder AWD pawl case), the shaft-frame fixture given `roll_spin`, 2 history-worded comments fixed; no `COMPROMISE` |
 | 4a | Vehicle base: the balance model | `balance_model.gd`, `tests/test_balance_model.gd` | 0.9k + 1.0k tests | 83165b6 | 15 dead missing-key defaults removed with the 1.5 tests that took them; 1 hollow assertion (limit's settling) made real, 1 hollow comparison removed; 4 wrong or misleading comments fixed; no `COMPROMISE` (`sessions/2026-12-01-balance-model-4a.md`) |
 | 4b | Vehicle base: stability control | `stability_control.gd`; `tests/test_stability_control.gd`, `test_esc_laden_table.gd`; `docs/handling.md` | 0.35k + 0.55k tests + 0.3k doc | 0d57d07 | Slip-only braking regression, small-slip and force balance corrections, trailer pulse release proposed (`sessions/2026-12-29-stability-control-4b.md`). Prior checks in `sessions/2026-12-28-esc-sideways.md`, `sessions/2026-12-28-roll-release.md` and `sessions/2026-11-15-unit4-derivations.md`. |
-| 4c | Vehicle base: the body | `base_vehicle.gd`, `vehicle_telemetry.gd`, `chassis_reading.gd`, `vehicle_spec.gd`, `ground_drive_spec.gd`; `tests/test_telemetry.gd`, `test_chassis_reading.gd`, `test_respawn_reset.gd`, `test_overturned.gd`, `test_body_inertia.gd`, `test_steering_geometry.gd`; `docs/vehicles.md` | 1.6k + 1.6k tests + 0.4k doc | | Wheel reset reviewed (sessions/2026-12-28-respawn.md). For the remaining review, consider splitting out the spec files and `test_body_inertia`, `test_steering_geometry`, `docs/vehicles.md` |
+| 4c1 | Vehicle base, body and telemetry | `base_vehicle.gd`, `vehicle_telemetry.gd`, `chassis_reading.gd`; `tests/test_telemetry.gd`, `test_chassis_reading.gd`, `test_respawn_reset.gd`, `test_overturned.gd` | 1.1k + 1.1k tests | 81194c9 | Isolated preview resets, tested free fall and bridge coverage, proposed acc_vert wording (`sessions/2026-12-29-body-4c1.md`). Wheel reset in `sessions/2026-12-28-respawn.md`. |
+| 4c2 | Vehicle base, specs and geometry | `vehicle_spec.gd`, `ground_drive_spec.gd`; `tests/test_body_inertia.gd`, `test_steering_geometry.gd`; `docs/vehicles.md` | 0.5k + 0.6k tests + 0.4k doc | | |
 | 4d | Vehicle base: brakes, hold, lamps, horn | `brake_sizing.gd`, `brake_thermal.gd`, `hill_hold.gd`, `lamp_set.gd`, `horn.gd`; `tests/test_brake_thermal.gd`, `test_brake_fade_wiring.gd`, `test_hill_hold.gd`, `test_lamps.gd` | 0.8k + 0.75k tests | | |
 | 4e1 | Vehicle base: the tyres | `tyre_class.gd`, `attachment_catalog.gd`, `src/vehicles/tyres/`; `tests/test_tyre_class.gd` | 0.1k + 0.2k tests | 024ff71 | 1 duplicate test removed; no `COMPROMISE`; the full suite not run after (`sessions/2026-12-01-tyres-4e1.md`) |
 | 4e2 | Vehicle base: the small rest | `vehicle_math.gd`, `chase_camera.gd`, `static_mesh_merge.gd`; `tests/test_vehicle_math.gd`, `test_static_mesh_merge.gd` | 0.6k + 0.7k tests | | |
