@@ -17,8 +17,8 @@ const FAMILIES := ["car", "truck", "tractor", "boat", "drone", "plane", "train"]
 func _spawn(variant: String, pitch := 0.0) -> BaseVehicle:
 	var root: Node3D = auto_free(Node3D.new())
 	add_child(root)
-	# A floor so a wheeled body has something to sit on; nothing here ticks physics, but a RayWheel
-	# reset that finds no ground must still be the reset state the reference was taken in.
+	# A level or inclined floor for the suspension rays. Most reset checks use the raised pose
+	# before contact. The payload check places the truck at ride height and lets it settle.
 	var ground := StaticBody3D.new()
 	ground.collision_layer = Layers.TERRAIN
 	ground.collision_mask = 0
@@ -256,3 +256,53 @@ func test_preview_respawn_leaves_the_driven_bodys_controls_alone() -> void:
 	driven.respawn()
 	assert_bool(InputRouter.get("_parking_brake")).is_false()
 	assert_int(InputRouter.get("_local_gear")).is_equal(Drivetrain.GEAR_N)
+
+
+func test_garbage_truck_springs_carry_the_unrounded_hopper_payload_until_respawn() -> void:
+	var truck := await _spawn("garbage-truck") as TruckVehicle
+	truck.display_only = true
+	truck.spawn_transform = Transform3D(Basis.IDENTITY, Vector3.UP * truck.rest_ride_height())
+	truck.respawn()
+	var t := truck.telemetry as TruckTelemetry
+	var input := truck._display_input
+	input.key = InputRouter.KEY_IGNITION
+	input.gear_auto = false
+	input.handbrake = 1.0
+	input.pto = true
+	var empty_rear := await _settled_rear_kg(truck, truck.spec.mass)
+
+	# One complete lift and dwell. The gauge rounds 12.5% to 13%, the mass takes one eighth.
+	input.body_cmd = RefuseBody.Cmd.DUMP
+	for _tick in 270:
+		await get_tree().physics_frame
+	input.body_cmd = RefuseBody.Cmd.LOWER
+	var loaded_kg := truck.spec.mass + RefuseBody.HOPPER_PAYLOAD_KG / 8.0
+	var loaded_rear := await _settled_rear_kg(truck, loaded_kg)
+	assert_int(t.hopper_load).is_equal(13)
+	assert_float(loaded_rear).is_greater(empty_rear)
+
+	input.body_cmd = RefuseBody.Cmd.IDLE
+	truck.respawn()
+	assert_int(t.hopper_load).is_equal(0)
+	assert_float(t.axle_load).is_equal(0.0)
+	assert_float(truck.mass).is_equal(truck.spec.mass)
+	var reset_rear := await _settled_rear_kg(truck, truck.spec.mass)
+	assert_int(t.hopper_load).is_equal(0)
+	assert_float(reset_rear).is_equal_approx(empty_rear, 0.005 * empty_rear)
+
+
+func _settled_rear_kg(truck: TruckVehicle, expected_kg: float) -> float:
+	# Allow the arm to stow and the suspension to settle on the level floor.
+	for _tick in 200:
+		await get_tree().physics_frame
+	var supported := 0.0
+	var rear := 0.0
+	for w in truck.wheels:
+		supported += w.suspension_force / BrakeSizing.G
+		if w.is_rear:
+			rear += w.suspension_force / BrakeSizing.G
+		assert_float(w.corner_mass).is_equal_approx(expected_kg / truck.wheels.size(), 0.01)
+	assert_float(truck.mass).is_equal(expected_kg)
+	assert_float(supported).is_equal_approx(expected_kg, 0.005 * expected_kg)
+	assert_float((truck.telemetry as TruckTelemetry).axle_load).is_equal_approx(rear, 0.01)
+	return rear
