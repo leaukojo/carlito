@@ -57,6 +57,24 @@ func test_l1_mid_hold_releases_what_the_press_took() -> void:
 	assert_array(layer.emitted).contains_exactly(["+handbrake", "-handbrake"])
 
 
+func test_releasing_l1_before_cross_keeps_the_spool_action_until_cross_is_up() -> void:
+	var layer := _layer()
+	layer.family = "tractor"
+	layer.caps = {"scv": true}
+	layer.l1 = true
+	_button(layer, JOY_BUTTON_LEFT_SHOULDER, true)
+	_button(layer, JOY_BUTTON_A, true)
+	layer.l1 = false
+	_button(layer, JOY_BUTTON_LEFT_SHOULDER, false)
+	_button(layer, JOY_BUTTON_A, true)  # repeated down while Cross is still held
+	assert_array(layer.emitted).contains_exactly(["+scv"])
+	_button(layer, JOY_BUTTON_A, false)
+	assert_array(layer.emitted).contains_exactly(["+scv", "-scv"])
+	_button(layer, JOY_BUTTON_A, true)
+	_button(layer, JOY_BUTTON_A, false)
+	assert_array(layer.emitted).contains_exactly(["+scv", "-scv", "+handbrake", "-handbrake"])
+
+
 func test_l1_picks_the_vehicle_layer() -> void:
 	var layer := _layer()
 	layer.family = "drone"
