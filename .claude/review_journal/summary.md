@@ -32,13 +32,14 @@ Skip covered paths and obsolete code. Keep existing approval and host dependenci
 [Approved reset fixes](sessions/2026-12-30-approved-resets.md) cover
 semi brake load on respawn and queued manual shifts on entering a challenge.
 
-- **Local implement controls (6, 8b, 10, 11)** [plan]. [Attachment trace](sessions/2026-12-30-attachment-controls.md)
-  shows hidden keyboard commands moving the tipper. Await [approval](proposals.md).
-- **Road vehicle construction (11, 13, 17)** [auto]. Trace existing spawn
-  and respawn configuration for two variants with different tyre choices.
-  Compare fitted class, wheel grip and saved selection at the first solve,
-  on returning to the first variant and after a challenge. Check existing
-  stock-tyre and menu tests first. No new construction system or live swaps.
+[Approved implement guard and tyre checks](sessions/2026-12-30-implement-guard.md)
+cover local presses and first-tick tyre configuration on two road variants.
+
+- **Attachment controls at spawn (6, 10, 11)** [auto]. Trace a preselected
+  tipper from Garage and level load through Boot._fit_next_attachment and
+  TowHost's spawn countdown. Compare touch controls and the pad legend
+  with the coupled trailer and an ordinary E cycle. Check existing tests
+  first. Diagnose any mismatch before proposing player-visible changes.
 
 ### Targeted land review complete
 
@@ -140,10 +141,10 @@ Sizes are GDScript lines at 716bf06, rounded (8a–b at d21d27d). A unit's tests
 | 6 | Truck | `src/vehicles/truck/`, `tests/test_truck.gd`, `docs/truck.md` | 1.0k | | [Air supply and spring brakes](sessions/2026-12-29-truck-air.md) covered. [Retarder readback under ABS](sessions/2026-12-29-truck-retarder.md) fixed. [PTO and pump](sessions/2026-12-29-truck-pto.md) covered. [Held Dump double count](sessions/2026-12-29-dump-interlock.md) fixed. [Hopper mass through reset and conventional trailer signals](sessions/2026-12-29-truck-payload.md) checked. Partial review. |
 | 7 | Tractor | `src/vehicles/tractor/`, `tests/test_tractor.gd`, `docs/tractor.md` | 1.7k | | Mounted implement reset fixed (`sessions/2026-12-28-tractor-reset.md`). [Harrow load and raw draft reset](sessions/2026-12-29-harrow-load.md) checked. [Partial lift](sessions/2026-12-29-partial-lift.md) tested in both directions. [Drawbar flow and attachment telemetry](sessions/2026-12-29-drawbar-flow.md) checked. [Front drive and slip](sessions/2026-12-29-tractor-mfwd.md) checked. [CVT mower engagement and release](sessions/2026-12-29-cvt-mower.md) verified. Targeted checks complete. Full read pending. |
 | 8a | Local sources and shaping | `pad_layer.gd`, `sources/{local,pad}_source.gd`, `key_shaper.gd`, `cycles.gd`, `subsystem_counts.gd` in `src/input/`, `tests/test_pad_layer.gd`, `test_key_shaper.gd`, `test_input_map.gd`, `router_fixtures.gd` | 0.5k | d21d27d | [Focus loss, per-device release and steering rate](sessions/2026-12-30-local-input.md). |
-| 8b | Arbitration and control availability | `input_router.gd`, `vehicle_input.gd`, `action_registry.gd`, `sources/bridge_source.gd` in `src/input/`, `tests/test_input_arbitration.gd`, `test_action_registry.gd` | 1.8k | | [Attachment controls](sessions/2026-12-30-attachment-controls.md) pending. [Manual shift lock](sessions/2026-12-30-approved-resets.md) fixed. Gear-only fallback tested through BridgeSource (sessions/2026-12-28-input-gear.md). [Rolling auto-hold handoff](sessions/2026-12-29-input-hold.md) covered. [L1 release before Cross](sessions/2026-12-29-pad-release.md) covered. Full review pending. |
+| 8b | Arbitration and control availability | `input_router.gd`, `vehicle_input.gd`, `action_registry.gd`, `sources/bridge_source.gd` in `src/input/`, `tests/test_input_arbitration.gd`, `test_action_registry.gd` | 1.8k | | [Local implement presses](sessions/2026-12-30-implement-guard.md) fixed. [Manual shift lock](sessions/2026-12-30-approved-resets.md) fixed. Gear-only fallback tested through BridgeSource (sessions/2026-12-28-input-gear.md). [Rolling auto-hold handoff](sessions/2026-12-29-input-hold.md) covered. [L1 release before Cross](sessions/2026-12-29-pad-release.md) covered. Full review pending. |
 | 9 | Bridge and contract | `src/bridge/`, `contract/`, `tests/test_contract.gd`, `tools/gen_js_contract.mjs` | 0.5k + 1.2k tests | | Read-only contract checks and paired verification (sessions/2026-12-28-contract-check.md). Full review pending. |
 | 10 | UI | `src/ui/`, `tests/test_dashboard.gd` | 5.8k | | [Touch lock](sessions/2026-12-29-hand-lock.md) and [retry](sessions/2026-12-29-start-up.md) partial. |
-| 11 | Shell | `src/shell/`, `tests/test_boot_params.gd` | 1.9k | | Failed threaded level loads released before fallback (`sessions/2026-12-28-failed-load.md`). Full review pending. |
+| 11 | Shell | `src/shell/`, `tests/test_boot_params.gd` | 1.9k | | [Fitted controls and first-tick tyres](sessions/2026-12-30-implement-guard.md) checked. Failed threaded level loads released before fallback (`sessions/2026-12-28-failed-load.md`). Full review pending. |
 | 12 | Challenges | `src/challenges/`, `tests/test_challenge_*.gd` | 1.7k | | Ring crossings fixed (`sessions/2026-12-28-ring-crossings.md`). First flash timeout fixed (`sessions/2026-12-28-first-flash.md`). Other challenge logic open. |
 | 13 | Levels | `src/levels/`, `src/physics/`, `src/water/` | 2.2k | | Pending variant loads collected on exit (`sessions/2026-12-28-level-warm.md`). Headless RID errors isolated (see Queue). Remaining level review open. |
 | 14 | Kit runtime | `kit/bake/`, `kit/helpers/`, `kit/terrain/`, `tests/test_bake.gd`, `test_road.gd`, `docs/level_kit.md` | 4.3k | | |

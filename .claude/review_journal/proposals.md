@@ -3,16 +3,6 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
-## Local implement keys without a fitted consumer
-
-[Drawn controls and valve trace](sessions/2026-12-30-attachment-controls.md).
-P and I on a box can raise the next tipper when parked. X can also
-raise it with PTO engaged. Apply the existing capability rules to new
-local PTO, hitch and refuse-command edges in InputRouter. Keep valid
-driver settings across swaps and preserve all bridge commands. This
-would remove keyboard preselection while the controls are hidden.
-Small router change plus paired truck and tractor tests. Await approval.
-
 ## Stable collision names for standalone bakes
 
 [Trial and evidence](sessions/2026-12-29-bake-hashes.md). Assign shape names
