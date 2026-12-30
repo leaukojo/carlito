@@ -1247,27 +1247,31 @@ func test_failed_threaded_load_releases_the_request_and_falls_back() -> void:
 
 # --- boot's overlay stack -----------------------------------------------------
 
-## A live Boot on flatland. `_ready()`'s own `_boot()` kicks off a threaded load that awaits
-## `RenderingServer.frame_post_draw` — a frame this CLI test runner never presents, so that
-## coroutine sits stuck at the await forever, harmlessly. Force the level in directly instead,
-## the same scene the headless path would have loaded synchronously.
+## Headless Boot completes the load synchronously. Only the rendered path waits
+## for frame_post_draw, which these synchronous tests cannot advance.
+func _finish_rendered_load(boot: Boot, scene_path: String) -> void:
+	if DisplayServer.get_name() != "headless":
+		boot._finish_load(load(scene_path) as PackedScene)
+
+
 func _booted() -> Boot:
 	var boot := (load("res://src/shell/boot.tscn") as PackedScene).instantiate() as Boot
 	add_child(boot)
-	boot._next_variant = ""
-	boot._finish_load(load(LevelRegistry.scene_of(Boot.DEFAULT_LEVEL)) as PackedScene)
+	_finish_rendered_load(boot, LevelRegistry.scene_of(Boot.DEFAULT_LEVEL))
 	auto_free(boot)
 	return boot
 
 
-## Mirrors `Boot._start_challenge` (end any attempt, queue the def, load its arena) with the
-## same direct `_finish_load` in place of the stuck-await threaded load.
-func _run_challenge(boot: Boot, id: String) -> void:
-	var def := ChallengeRegistry.def_of(id)
-	boot._end_challenge()
-	boot._pending_challenge = def
-	boot._next_variant = def.variant
-	boot._finish_load(load(LevelRegistry.scene_of(def.arena)) as PackedScene)
+func _run_challenge(boot: Boot, def: ChallengeDef) -> void:
+	boot._start_challenge(def)
+	_finish_rendered_load(boot, LevelRegistry.scene_of(def.arena))
+
+
+## Outgoing levels can still be children until the end of this frame.
+func _check_active_level(boot: Boot) -> void:
+	var active := boot.get_children().filter(func(child: Node) -> bool:
+		return child is Level and not child.is_queued_for_deletion())
+	assert_array(active).contains_exactly([boot._level])
 
 
 ## A test that leaves an attempt running leaves the autoloads' challenge lock on: under it a
@@ -1294,7 +1298,7 @@ func _check_car_readers(boot: Boot) -> void:
 func test_start_up_retry_rebinds_readers_and_exit_clears_only_the_attempt() -> void:
 	var boot := _booted()
 	boot._progress = ChallengeProgress.new("", ChallengeRegistry.ids())
-	_run_challenge(boot, "car_start_up")
+	_run_challenge(boot, ChallengeRegistry.def_of("car_start_up"))
 	var first: BaseVehicle = boot._level.vehicle
 	Bridge._active = true
 	for attempt in 2:
@@ -1336,9 +1340,7 @@ func test_respawn_clears_the_result_when_the_attempt_resumes() -> void:
 	var dt := 1.0 / 60.0
 	var def := ChallengeRegistry.def_of("car_start_up").duplicate() as ChallengeDef
 	def.par_s = 1.0
-	boot._pending_challenge = def
-	boot._next_variant = def.variant
-	boot._finish_load(load(LevelRegistry.scene_of(def.arena)) as PackedScene)
+	_run_challenge(boot, def)
 	var car: BaseVehicle = boot._level.vehicle
 	car.global_position = boot._runner._zones[&"Finish"].xform.origin
 	boot._runner.tick(dt)
@@ -1369,10 +1371,11 @@ func test_respawn_clears_the_result_when_the_attempt_resumes() -> void:
 ## A home-level load spawns the picked body with the picked attachment, then forgets it.
 func test_a_home_level_load_fits_the_picked_attachment() -> void:
 	var boot := _booted()
-	boot._next_variant = "semi"
-	boot._next_attachment = TrailerCatalog.TRAILERS[1]
-	boot._level.queue_free()
-	boot._finish_load(load(LevelRegistry.scene_of("flatland")) as PackedScene)
+	_check_active_level(boot)
+	var home := LevelRegistry.home_of("truck")
+	boot._on_level_drive_chosen(home, "semi", TrailerCatalog.TRAILERS[1])
+	_finish_rendered_load(boot, home)
+	_check_active_level(boot)
 	assert_str(GameState.current_variant).is_equal("semi")
 	assert_str(String(boot._level.vehicle.current_attachment())).is_equal(TrailerCatalog.TRAILERS[1])
 	assert_object(boot._next_attachment).is_null()
@@ -1498,8 +1501,9 @@ func test_pause_menu_spawn_page_needs_two_spawns_and_emits_the_index() -> void:
 ## point, and a challenge offers none (its course owns the spawn).
 func test_boot_spawn_point_moves_the_body_and_respawn_returns_there() -> void:
 	var boot := _booted()
-	boot._next_variant = "sedan"
-	boot._finish_load(load(LevelRegistry.scene_of("car_arena")) as PackedScene)
+	var arena := LevelRegistry.scene_of("car_arena")
+	boot._load_level(arena, "sedan")
+	_finish_rendered_load(boot, arena)
 	var names := boot._spawn_points().map(func(n: VehicleSpawn) -> String: return String(n.name))
 	assert_array(names).is_equal(["Spawn", "PadAsphalt", "PadWet", "PadSnow", "Skidpad"])
 	var body: BaseVehicle = boot._level.vehicle
@@ -1514,7 +1518,8 @@ func test_boot_spawn_point_moves_the_body_and_respawn_returns_there() -> void:
 	at = Vector2(body.global_position.x, body.global_position.z)
 	assert_float(at.distance_to(want)).is_less(0.01)
 
-	_run_challenge(boot, "car_box_stop")
+	_run_challenge(boot, ChallengeRegistry.def_of("car_box_stop"))
+	_check_active_level(boot)
 	assert_array(boot._spawn_points()).is_empty()
 
 
@@ -1650,7 +1655,7 @@ func test_boot_esc_closes_the_top_overlay_only() -> void:
 ## they were opened and land back in the running attempt, not free play.
 func test_boot_briefing_then_level_esc_twice_returns_to_the_attempt() -> void:
 	var boot := _booted()
-	_run_challenge(boot, "car_blind_stadium")
+	_run_challenge(boot, ChallengeRegistry.def_of("car_blind_stadium"))
 	assert_object(boot._challenge).is_not_null()
 	assert_object(boot._runner).is_not_null()
 
@@ -1709,7 +1714,7 @@ func test_boot_fits_the_stored_tyre_and_a_challenge_runs_the_stock() -> void:
 	assert_str(boot._settings.tyre_of("pickup")).is_equal("mud")
 	assert_str(boot._settings.tyre_of("sedan")).is_equal("no_such_class")
 
-	_run_challenge(boot, "car_blind_stadium")
+	_run_challenge(boot, ChallengeRegistry.def_of("car_blind_stadium"))
 	assert_str(GameState.current_variant).is_equal("sedan-sports")
 	_check_first_tyre_tick(boot._level.vehicle, "all_season")
 	assert_str(boot._settings.tyre_of("sedan-sports")).is_equal("summer")
