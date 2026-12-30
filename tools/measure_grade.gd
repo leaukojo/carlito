@@ -1188,7 +1188,7 @@ func _print_roll() -> void:
 # ----------------------------------------------------------------- climb mode
 
 ## CLIMB MODE (`climb`; one variant): settled SETTLE_S on the foot brake near the foot of a fixed
-## grade (`grade=<%>`, else ASCENT_GRADE), then released into the automatic box at a held pedal
+## grade (`grade=<%>`, else ASCENT_GRADE), then released in D (or `gear=`) at a held pedal
 ## (`pedal=<0..1>`, else full) for ASCENT_S or until the ramp's top. Prints each shift (road speed,
 ## the road speed's rpm in the gear left and the one landed in, and the gearbox's road-load
 ## estimate where it keeps one) and a `falls back` gate: an upshift a later downshift undoes, back
@@ -1218,9 +1218,10 @@ func _start_ascent(which: String, args: PackedStringArray) -> void:
 	var down := minf(RAMP_LENGTH * 0.5 - ASCENT_MARGIN, ASCENT_DEPTH / sin(deg_to_rad(_angle)))
 	_ascent_room = RAMP_LENGTH * 0.5 - ASCENT_MARGIN + down
 	_spawn(_angle, 0.0, -down)
-	print("=== climb: %s on %.1f %% %s, pedal %.0f %%%s%s, automatic D, %.0f s or the ramp's top ==="
+	var gearbox := "manual, requested D%d" % _held_gear if _held_gear > 0 else "automatic D"
+	print("=== climb: %s on %.1f %% %s, pedal %.0f %%%s%s, %s, %.0f s or the ramp's top ==="
 			% [_variant, _ascent_grade, _surface, 100.0 * _ascent_pedal(), ", tipper" if _tipper else "",
-			", MFWD" if _mfwd else "", ASCENT_S])
+			", MFWD" if _mfwd else "", gearbox, ASCENT_S])
 	_phase = Ph.ASCENT_SETTLE
 	_t = 0.0
 	_trace_t = 0.0
