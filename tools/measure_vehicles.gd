@@ -328,7 +328,8 @@ var _strip_text := ""  ## the run's strip, surface, steer and cap, for the conso
 var _car: BaseVehicle
 var _variant := ""
 var _phase := Phase.ACCEL
-var _failures := 0
+var _tracking_failures := 0
+var _droop_failures := 0
 ## FAILs that were on KNOWN_TRACKING_FAILS, counted apart so they never reach the exit code.
 var _known_failures := 0
 ## Allowlisted variants that PASSED: the entry is stale and should be deleted with its plan.
@@ -909,7 +910,7 @@ func _ready() -> void:
 			_trailer = selected[0].get_file().get_basename()
 		_probe = PloughPass.new(self, flags, START_Z, selected, _held_gear, _trace, _trace_every,
 				_trace_s, MeasureRig.PiHold.new(SPEED_HOLD_KP, SPEED_HOLD_KI), restart,
-				_finish_vehicle, _gate_line, _hunting_gate, func() -> void: _failures += 1)
+				_finish_vehicle, _gate_line, _hunting_gate, func() -> void: _droop_failures += 1)
 	elif _kerb:
 		_probe = KerbPass.new(self, START_Z, _seconds,
 				MeasureRig.PiHold.new(SPEED_HOLD_KP, SPEED_HOLD_KI), restart, _finish_vehicle)
@@ -1015,16 +1016,38 @@ func _spec_overrides(car: BaseVehicle) -> void:
 		gd.ackermann = _ackermann
 
 
+## CI reads the success prefix and failure phrase. Count only rows that reached tracking.
+static func tracking_summary(rows: Array[Dictionary], failures: int, known: int) -> String:
+	var measured := 0
+	var skipped := 0
+	for row in rows:
+		if not row.has("tracking"):
+			continue
+		if row["tracking"]["skipped"]:
+			skipped += 1
+		else:
+			measured += 1
+	if measured == 0:
+		return "no tracking measurements (%d skipped)" % skipped if skipped else ""
+	var result := "all vehicles tracked straight"
+	if failures > 0:
+		result = "%d vehicle(s) with a tracking FAIL" % failures
+	elif known > 0:
+		result += " except %d known FAIL(s)" % known
+	if skipped > 0:
+		result += " in completed runs (%d measured, %d skipped)" % [measured, skipped]
+	return result
+
+
 func _next_vehicle() -> void:
 	MeasureRig.free_body(self, _car)
 	_car = null
 	if _queue.is_empty():
-		if _failures > 0:
-			print("%d vehicle(s) with a tracking FAIL" % _failures)
-		elif _known_failures > 0:
-			print("all vehicles tracked straight except %d known FAIL(s)" % _known_failures)
-		else:
-			print("all vehicles tracked straight")
+		var summary := tracking_summary(_sweep, _tracking_failures, _known_failures)
+		if summary != "":
+			print(summary)
+		if _droop_failures > 0:
+			print("%d governor run(s) with a droop FAIL" % _droop_failures)
 		if _known_failures > 0:
 			print("  known FAIL(s) allowed by KNOWN_TRACKING_FAILS - see the plan named there")
 		for allowed in _stale_allowances:
@@ -1052,7 +1075,7 @@ func _next_vehicle() -> void:
 			DocRegion.write(_doc, _freerev_table())
 		elif _doc == "trailer_roll":
 			DocRegion.write(_doc, _trailer_roll_table())
-		get_tree().quit(1 if _strict and _failures > 0 else 0)
+		get_tree().quit(1 if _strict and (_tracking_failures + _droop_failures) > 0 else 0)
 		return
 	_variant = _queue.pop_front()
 	if not _runs.is_empty():
@@ -2613,7 +2636,7 @@ func _report_tracking(skipped: bool) -> void:
 			if known:
 				_known_failures += 1
 			else:
-				_failures += 1
+				_tracking_failures += 1
 		elif known:
 			_stale_allowances.append(_variant)
 		var verdict := "PASS" if ok else ("FAIL (known)" if known else "FAIL")

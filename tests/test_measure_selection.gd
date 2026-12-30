@@ -1,6 +1,7 @@
 extends GdUnitTestSuite
 ## A measurement command must exercise the requested pass before claiming a result.
 
+const Measure := preload("res://tools/measure_vehicles.gd")
 const Plough := preload("res://tools/measure_vehicles_plough.gd")
 
 
@@ -19,3 +20,21 @@ func test_explicit_plough_filter_needs_a_mounted_draft_machine() -> void:
 	for implement in ["mower", "harow", "farm_tipper", "none", ""]:
 		assert_array(Plough.select_implements(["plough", "governor", "trailer=" + implement])).is_empty()
 	assert_array(Plough.select_implements(["plough", "course", "trailer=harrow", "trailer="])).is_empty()
+
+
+func test_tracking_summary_distinguishes_unmeasured_and_skipped_runs() -> void:
+	var skipped := {"tracking": {"skipped": true}}
+	var measured := {"tracking": {"skipped": false, "pass": true}}
+	assert_str(Measure.tracking_summary([{"governor": []}, {}], 0, 0)).is_empty()
+	assert_str(Measure.tracking_summary([skipped], 0, 0)).is_equal("no tracking measurements (1 skipped)")
+	assert_str(Measure.tracking_summary([measured, skipped], 0, 0)) \
+			.is_equal("all vehicles tracked straight in completed runs (1 measured, 1 skipped)")
+
+
+func test_tracking_preserves_the_ci_verdict_phrases() -> void:
+	var passed := {"tracking": {"skipped": false, "pass": true}}
+	var failed := {"tracking": {"skipped": false, "pass": false}}
+	assert_str(Measure.tracking_summary([passed], 0, 0)).is_equal("all vehicles tracked straight")
+	assert_str(Measure.tracking_summary([failed], 1, 0)).is_equal("1 vehicle(s) with a tracking FAIL")
+	assert_str(Measure.tracking_summary([failed], 0, 1)) \
+			.is_equal("all vehicles tracked straight except 1 known FAIL(s)")
