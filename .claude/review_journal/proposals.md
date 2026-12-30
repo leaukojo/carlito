@@ -13,6 +13,26 @@ completed stops. Do not replace dependent doc tables with incomplete
 measurements. This skips subsequent trials after a timeout. Preserve
 valid partial-speed tests, exit rules and physical controls.
 
+## Cold references for short descents
+
+[Boundary runs](sessions/2026-12-30-grade-reports.md). A healthy
+cold comparison at 60 km/h was dropped just before its fixed 30 s
+hold ended because the hot run requested 160 m. Give the cold hold
+its own time budget and ramp allowance. Retain genuine stall and
+off-ramp detection. This adds a cold stop and comparison where
+previously absent and can increase ramp size for custom runs.
+
+## Expected front brake heat on coupled rigs
+
+[Work split](sessions/2026-12-30-grade-reports.md). The existing
+check attributes half of the entire semi rig's brake energy to its
+front axle even though the trailer dissipates a large fraction.
+For coupled runs, show a clearly identified estimate based on the
+powered unit's residual after subtracting measured trailer brake
+work. Keep the independent whole-rig energy check. This changes the
+meaning of a diagnostic and introduces dependence on the trailer
+measurement. A nominal torque split alone misses full-pedal behavior.
+
 ## Stable collision names for standalone bakes
 
 [Trial and evidence](sessions/2026-12-29-bake-hashes.md). Assign shape names
