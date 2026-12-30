@@ -1623,9 +1623,14 @@ func test_boot_fits_the_stored_tyre_and_a_challenge_runs_the_stock() -> void:
 	boot._settings = UserSettings.new("")
 	boot._settings.set_tyre("sedan", "winter")
 	boot._level.set_vehicle("sedan")
-	assert_str(boot._level.vehicle.drive.tyre.id).is_equal("winter")
+	_check_first_tyre_tick(boot._level.vehicle, "winter")
 	boot._level.vehicle.respawn()
-	assert_str(boot._level.vehicle.drive.tyre.id).is_equal("winter")
+	_check_first_tyre_tick(boot._level.vehicle, "winter")
+	boot._settings.set_tyre("sedan-sports", "summer")
+	boot._level.set_vehicle("sedan-sports")
+	_check_first_tyre_tick(boot._level.vehicle, "summer")
+	boot._level.set_vehicle("sedan")
+	_check_first_tyre_tick(boot._level.vehicle, "winter")
 	boot._settings.set_tyre("sedan", "no_such_class")
 	boot._level.set_vehicle("sedan")
 	assert_str(boot._level.vehicle.drive.tyre.id).is_equal("all_season")
@@ -1635,9 +1640,23 @@ func test_boot_fits_the_stored_tyre_and_a_challenge_runs_the_stock() -> void:
 	assert_str(boot._settings.tyre_of("pickup")).is_equal("mud")
 	assert_str(boot._settings.tyre_of("sedan")).is_equal("no_such_class")
 
-	boot._settings.set_tyre("sedan-sports", "summer")
 	_run_challenge(boot, "car_blind_stadium")
 	assert_str(GameState.current_variant).is_equal("sedan-sports")
-	assert_str(boot._level.vehicle.drive.tyre.id).is_equal("all_season")
+	_check_first_tyre_tick(boot._level.vehicle, "all_season")
+	assert_str(boot._settings.tyre_of("sedan-sports")).is_equal("summer")
 	boot._end_challenge()
-	assert_str(boot._level.vehicle.drive.tyre.id).is_equal("summer")
+	_check_first_tyre_tick(boot._level.vehicle, "summer")
+
+
+## The wheel solver and the gearbox both need the selected class on the first tick.
+func _check_first_tyre_tick(car: BaseVehicle, id: String) -> void:
+	var gd := car.spec.ground_drive
+	var fitted := TyreCatalog.by_id(id)
+	var grip := TyreClass.grip_response(fitted, gd.tyre)
+	var crr := gd.rolling_resistance * TyreClass.crr_scale(fitted, gd.tyre)
+	assert_str(car.drive.tyre.id).is_equal(id)
+	for wheel in car.wheels:
+		assert_array(Array(wheel.tyre_grip)).is_equal(Array(grip))
+		assert_float(wheel.rolling_crr).is_equal_approx(crr, 1e-9)
+	car._physics_process(1.0 / 60.0)
+	assert_float(car.drivetrain.rolling_crr).is_equal_approx(crr, 1e-9)
