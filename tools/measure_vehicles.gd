@@ -966,11 +966,11 @@ func _ready() -> void:
 		steer_label = "full right lock"
 	elif _hitch_pass:
 		steer_label = "parked"
-	elif _plough_pass:
-		steer_label = "level 1's field (grip %.2f, drag %.2f) under it" % [Surface.ref_grip(Surface.FIELD),
-				Surface.drag(Surface.FIELD)]
-	_strip_text = "a flat plane, %.0f m of run, %s, %s, %.0f s cap per pass" % [
-			RUN_LENGTH, _surface_label(), steer_label, _seconds]
+	if _probe is PloughPass:
+		_strip_text = "a flat plane, %.0f m of run, %s" % [RUN_LENGTH, _probe.strip_label()]
+	else:
+		_strip_text = "a flat plane, %.0f m of run, %s, %s, %.0f s cap per pass" % [
+				RUN_LENGTH, _surface_label(), steer_label, _seconds]
 	print("strip: %s\n" % _strip_text)
 	MeasureRig.drive(100.0, 0.0)
 	_first_pending = true
@@ -981,6 +981,12 @@ static func _tyre_fit(variant: String) -> int:
 	var spec := Catalog.spec_of(variant)
 	return spec.ground_drive.tyre_fit if spec != null and spec.ground_drive != null \
 			else TyreClass.Fit.NONE
+
+
+func _tyre_surface_label(surface: int) -> String:
+	if _probe is PloughPass:
+		return _probe.field_label()
+	return Surface.display_name(surface) if surface >= 0 else "bare ground"
 
 
 ## What the strip is painted: per run under doc=tyres, else `surface=` or bare ground.
@@ -1114,7 +1120,7 @@ func _next_vehicle() -> void:
 		_current["stock"] = _car.drive != null and _car.drive.tyre == _car.spec.ground_drive.tyre
 		_current["surface"] = _surface
 		print("--- %s: tyre %s, on %s ---" % [_variant, tyre,
-				Surface.display_name(_surface) if _surface >= 0 else "bare ground"])
+				_tyre_surface_label(_surface)])
 	# Strip top is y=0; wheels just touching, no spawn drop onto the springs.
 	MeasureRig.place(_car, Transform3D(Basis.IDENTITY, Vector3(0.0, _car.rest_ride_height(), START_Z)))
 	_apply_trailer()
@@ -4495,8 +4501,7 @@ func _report_lines(e: Dictionary) -> Array[String]:
 	var ref_label: String = ref.get("label", "no reference data for this variant")
 	var run := ""
 	if e.has("tyre"):
-		run = ", tyre %s on %s" % [e["tyre"], Surface.display_name(e["surface"])
-				if int(e["surface"]) >= 0 else "bare ground"]
+		run = ", tyre %s on %s" % [e["tyre"], _tyre_surface_label(e["surface"])]
 	lines.append("## %s (%s)%s" % [e["variant"], e["family"], run])
 	lines.append("")
 	if e.has("mass_label"):

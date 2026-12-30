@@ -38,3 +38,22 @@ func test_tracking_preserves_the_ci_verdict_phrases() -> void:
 	assert_str(Measure.tracking_summary([failed], 1, 0)).is_equal("1 vehicle(s) with a tracking FAIL")
 	assert_str(Measure.tracking_summary([failed], 0, 1)) \
 			.is_equal("all vehicles tracked straight except 1 known FAIL(s)")
+
+
+func test_surface_labels_follow_the_active_probe() -> void:
+	var host := Measure.new()
+	assert_str(host._tyre_surface_label(-1)).is_equal("bare ground")
+	assert_str(host._tyre_surface_label(Surface.SAND)).is_equal(Surface.display_name(Surface.SAND))
+	for course in [false, true]:
+		var flags := PackedStringArray(["plough"])
+		if course:
+			flags.append("course")
+		var probe := Plough.new(host, flags, 0.0, [], 0, false, 1, 0.0, null,
+				Callable(), Callable(), Callable(), Callable(), Callable())
+		host._probe = probe
+		var ground := "level 1's field with light soil bands" if course else "level 1's field"
+		assert_str(host._tyre_surface_label(-1)).is_equal(ground)
+		assert_str(probe.strip_label()).starts_with(ground)
+		if course:
+			assert_str(probe.strip_label()).contains("%.0f s timeout" % Plough.COURSE_TIMEOUT_S)
+	host.free()

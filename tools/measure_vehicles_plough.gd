@@ -204,6 +204,18 @@ func _init(tool: Node3D, flags: PackedStringArray, start_z: float, implements: A
 	tool.add_child(strip)
 
 
+func field_label() -> String:
+	return "level 1's field with light soil bands" if _course else "level 1's field"
+
+
+## FieldStrip supplies the ground and the stages own their timers, independent of the host cap.
+func strip_label() -> String:
+	if _course:
+		return "%s, %.0f s timeout per run after setup" % [field_label(), COURSE_TIMEOUT_S]
+	return "%s (grip %.2f, drag %.2f)" % [field_label(), Surface.ref_grip(Surface.FIELD),
+			Surface.drag(Surface.FIELD)]
+
+
 ## The draft pass on `car`, headed `title` ("<variant> (<drive>)"): each draft-relevant implement in turn.
 func start(car: BaseVehicle, title: String, current: Dictionary) -> void:
 	_car = car
