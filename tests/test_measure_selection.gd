@@ -57,3 +57,22 @@ func test_surface_labels_follow_the_active_probe() -> void:
 		if course:
 			assert_str(probe.strip_label()).contains("%.0f s timeout" % Plough.COURSE_TIMEOUT_S)
 	host.free()
+
+
+func test_same_second_sweeps_keep_each_report_and_the_import_guard() -> void:
+	var root := create_temp_dir("sweeps")
+	var dir := root.path_join("specs_sweep")
+	for suffix in ["", "-2", "-3"]:
+		var path := Measure._sweep_path(dir, "stamp")
+		assert_str(path).is_equal(dir.path_join("stamp%s.md" % suffix))
+		assert_bool(Measure.MeasureRig.write_report(path, "load — " + suffix)).is_true()
+	assert_bool(FileAccess.file_exists(root.path_join(".gdignore"))).is_true()
+	for suffix in ["", "-2", "-3"]:
+		var path := dir.path_join("stamp%s.md" % suffix)
+		assert_str(FileAccess.get_file_as_string(path)).is_equal("load — " + suffix)
+
+
+func test_report_writer_rejects_a_directory_as_the_output_file() -> void:
+	var dir := create_temp_dir("blocked/specs_sweep/report.md")
+	assert_bool(Measure.MeasureRig.write_report(dir, "unwritable")).is_false()
+	assert_bool(DirAccess.dir_exists_absolute(dir)).is_true()

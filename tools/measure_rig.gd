@@ -84,13 +84,34 @@ static func slope_pose(body: Node, angle: float, up: float, yaw := 0.0, lift := 
 
 
 
-## Makes `dir` (under res://reports/) and reports/.gdignore: reports/ is untracked, and without
-## the .gdignore Godot imports every CSV as a translation.
-static func make_report_dir(dir: String) -> void:
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
-	var guard := ProjectSettings.globalize_path("res://reports/.gdignore")
+## Both tools write one directory below reports/. Keep CSV files out of Godot's
+## translation importer. A save error is separate from the measurement gates.
+static func write_report(path: String, text: String) -> bool:
+	var dir := path.get_base_dir()
+	var err := DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
+	if err != OK:
+		printerr("Could not prepare %s for %s: %s" % [dir, path, error_string(err)])
+		return false
+	var guard := dir.get_base_dir().path_join(".gdignore")
 	if not FileAccess.file_exists(guard):
-		FileAccess.open(guard, FileAccess.WRITE)
+		var marker := FileAccess.open(guard, FileAccess.WRITE)
+		if marker == null:
+			printerr("Could not create %s for %s: %s" % [guard, path,
+					error_string(FileAccess.get_open_error())])
+			return false
+		marker.close()
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		printerr("Could not write %s: %s" % [path, error_string(FileAccess.get_open_error())])
+		return false
+	var bytes := text.to_utf8_buffer()
+	var stored := file.store_buffer(bytes)
+	file.close()
+	# A buffered write can succeed before the filesystem rejects the final flush.
+	if not stored or FileAccess.get_size(path) != bytes.size():
+		printerr("Incomplete report write: %s" % path)
+		return false
+	return true
 
 
 ## A tool's `<prefix><value>` flag (prefix e.g. "pedal="): the value of the last one, "" when absent.

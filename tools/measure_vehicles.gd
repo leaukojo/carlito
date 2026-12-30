@@ -4480,7 +4480,6 @@ static func _secs(v: Variant, fmt := "%.2f") -> String:
 ## One markdown file per sweep, measured figures beside REFERENCE_SPECS_PATH's real-world
 ## comparison figures. Named by timestamp so a re-run never overwrites the last one.
 func _write_report() -> void:
-	MeasureRig.make_report_dir(REPORT_DIR)
 	var stamp := Time.get_datetime_string_from_system().replace(":", "-").replace("T", "_")
 	var lines: Array[String] = []
 	lines.append("# Vehicle spec sweep — %s" % stamp)
@@ -4491,8 +4490,17 @@ func _write_report() -> void:
 	lines.append("")
 	for entry in _sweep:
 		lines.append_array(_report_lines(entry))
-	var f := FileAccess.open(REPORT_DIR + stamp + ".md", FileAccess.WRITE)
-	f.store_string("\n".join(lines))
+	MeasureRig.write_report(_sweep_path(REPORT_DIR, stamp), "\n".join(lines))
+
+
+## godot_run serializes this checkout, but successive runs can share a timestamp.
+static func _sweep_path(dir: String, stamp: String) -> String:
+	var path := dir.path_join(stamp + ".md")
+	var index := 2
+	while FileAccess.file_exists(path) or DirAccess.dir_exists_absolute(path):
+		path = dir.path_join("%s-%d.md" % [stamp, index])
+		index += 1
+	return path
 
 
 func _report_lines(e: Dictionary) -> Array[String]:

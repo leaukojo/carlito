@@ -816,14 +816,9 @@ func _trailer_roll_table() -> Array[String]:
 
 
 func _write_csv() -> void:
-	MeasureRig.make_report_dir(REPORT_DIR)
 	var path := "%s%s%s.csv" % [REPORT_DIR, _variant, _csv_suffix]
-	var f := FileAccess.open(path, FileAccess.WRITE)
-	if f == null:
-		printerr("could not write %s (err %d)" % [path, FileAccess.get_open_error()])
+	if not MeasureRig.write_report(path, "\n".join(_rows)):
 		return
-	f.store_string("\n".join(_rows))
-	f.close()
 	print("\nCSV: %s (%d rows)" % [ProjectSettings.globalize_path(path), _rows.size() - 1])
 
 
