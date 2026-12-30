@@ -59,10 +59,13 @@ cover the mode conflict, hitch filters and STOP dwell on both tractors.
 - **Parking, creep and grade inputs (16e)** [plan]. [Observed motion
   and controls](sessions/2026-12-30-park-creep.md) include the known
   semi cross-slope movement. See [input decisions](proposals.md).
-- **Ramp and level measurements (16e)** [auto]. Follow the ramp
-  bisection outcomes and the level slope sampling into the reported
-  figures. Compare a fixed-angle control with a measured boundary.
-  Skip presets and preserve the pending command decisions.
+- **Semi launch and recoupling (16f)** [auto]. After the
+  [ramp and air-loss checks](sessions/2026-12-30-ramp-level.md),
+  compare the requested trailer with what is present when the
+  semi launch probe leaves P1 and P4. Exercise a normal rig and
+  explicit bobtail before simulating a refusal in isolation. Check
+  whether strict launch and steady results still mean what they
+  claim. Preserve intentional bobtail runs and skip doc presets.
 
 ### Targeted land review complete
 
@@ -176,8 +179,8 @@ Sizes are GDScript lines at 716bf06, rounded (8a–b at d21d27d). A unit's tests
 | 16b | Measure tools: lateral and cruise | `measure_vehicles.gd`'s cornering, step, sine, ESC reference, circle, cruise probes; `tests/test_measure_sine.gd`, `test_measure_settle.gd` | 1.8k + 0.2k tests | | |
 | 16c | Measure tools: tractor passes | `measure_vehicles_{hitch,plough,arm}.gd` | 0.9k | | [Selection and governor](sessions/2026-12-30-restart-and-linkage.md) and [course cross-check](sessions/2026-12-30-measure-selection.md) partial. [Stage checks](sessions/2026-12-30-report-writes.md) partial. [Selections and STOP](sessions/2026-12-30-tractor-modes.md) checked. Arm deadline boundary open. |
 | 16d | Measure tools: shared and the moved passes | `measure_vehicles_{kerb,side,scrape,parked}.gd` (parked: stall, freerev, rest, handbrake, moved in 4b9a9f3), `measure_rig.gd`, `tc_pedal.gd`, `doc_region.gd`; `tests/test_measure_chatter.gd`, `test_measure_ground.gd` | 1.9k + 0.2k tests | | [Flag and parked pass checks](sessions/2026-12-30-measure-selection.md) partial. [Report directory handling](sessions/2026-12-30-report-writes.md) checked. Resume at kerb. |
-| 16e | Measure tools: grade | `measure_grade.gd`, `tests/test_measure_descent.gd` | 2.3k + 0.1k tests | | [Hold and stop boundaries](sessions/2026-12-30-tractor-modes.md) partial. [Grade reporting](sessions/2026-12-30-grade-reports.md) checked. [Parking and creep](sessions/2026-12-30-park-creep.md) checked. Resume at ramp and level sampling. |
-| 16f | Measure tools: the rest | `measure_rough.gd`, `measure_semi_launch.gd`, `measure_air_loss.gd` | 1.9k | | [Semi CSV writes](sessions/2026-12-30-report-writes.md) only. |
+| 16e | Measure tools: grade | `measure_grade.gd`, `tests/test_measure_descent.gd` | 2.3k + 0.1k tests | | [Hold and stop boundaries](sessions/2026-12-30-tractor-modes.md) partial. [Grade reporting](sessions/2026-12-30-grade-reports.md) checked. [Parking and creep](sessions/2026-12-30-park-creep.md) checked. [Ramp and level](sessions/2026-12-30-ramp-level.md) reviewed. Pending decisions above. Preserve doc presets for a separate isolated check. |
+| 16f | Measure tools: the rest | `measure_rough.gd`, `measure_semi_launch.gd`, `measure_air_loss.gd` | 1.9k | | [Semi CSV writes](sessions/2026-12-30-report-writes.md) and [air-loss gate](sessions/2026-12-30-ramp-level.md) checked. Resume semi launch, then rough ground. |
 | 17 | Generators | `tools/gen_*`, `tests/test_kit_gen.gd`, `test_kenney_variants.gd`, `test_vehicle_catalog.gd` | over 6k | | |
 | 18 | Build and CI tools | rest of `tools/`, `tools/git-hooks/`, `.github/`, `docs/deploying.md`, `docs/machine_setup.md` | | | Linux review startup verified (`sessions/2026-12-29-review-startup.md`). [Frame-rate target check](sessions/2026-12-29-fps-target.md) fixed. Remaining tooling review open. |
 | 19 | Unowned tests | tests no other unit lists, `tests/fixtures/`, `*_fixtures.gd` | | | |
