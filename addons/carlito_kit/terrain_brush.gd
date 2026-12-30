@@ -93,22 +93,23 @@ func _cancel_pending() -> void:
 
 
 func flush_all() -> void:
-	for id: int in _sessions:
-		var s: Dictionary = _sessions[id]
-		var terrain: HeightmapTerrain = s.terrain
-		if not is_instance_valid(terrain):
-			continue
-		if s.height_dirty and s.height != null:
-			_flush_image(terrain, "height", s.height)
-			s.height_dirty = false
-		if s.splat_dirty and s.splat != null:
-			_flush_image(terrain, "splat", s.splat)
-			s.splat_dirty = false
-		if s.splat2_dirty and s.splat2 != null:
-			_flush_image(terrain, "splat2", s.splat2)
-			s.splat2_dirty = false
+	for session: Dictionary in _sessions.values():
+		if is_instance_valid(session.terrain):
+			_flush_terrain(session.terrain)
+
+
+## EditorPlugin._save_external_data runs too late to serialize a new splatmap2.
+## Only the terrain receiving the scene save notification should flush here.
+func _flush_terrain(terrain: HeightmapTerrain) -> void:
+	var s: Dictionary = _sessions[terrain.get_instance_id()]
+	for kind: String in ["height", "splat", "splat2"]:
+		if s[kind + "_dirty"] and s[kind] != null:
+			# The texture setter clears this flag via _on_source_replaced only
+			# on success. Keep failed images and their preview for the next save.
+			_flush_image(terrain, kind, s[kind])
+	if not s.splat_dirty and not s.splat2_dirty:
 		_drop_preview(s)
-		_heal_material(terrain)
+	_heal_material(terrain)
 
 
 func teardown() -> void:
@@ -119,6 +120,7 @@ func teardown() -> void:
 		var terrain: HeightmapTerrain = s.terrain
 		if is_instance_valid(terrain):
 			terrain.source_image_replaced.disconnect(s.on_replaced)
+			terrain._editor_pre_save.disconnect(_flush_terrain)
 	_sessions.clear()
 	_terrain = null
 
@@ -468,6 +470,7 @@ func _work_for(terrain: HeightmapTerrain, kind: String) -> Image:
 			"on_replaced": on_replaced,
 		}
 		terrain.source_image_replaced.connect(on_replaced)
+		terrain._editor_pre_save.connect(_flush_terrain)
 	var s: Dictionary = _sessions[id]
 	if kind == "height":
 		if s.height == null:
@@ -588,7 +591,10 @@ func _flush_image(terrain: HeightmapTerrain, kind: String, img: Image) -> void:
 	var fs := EditorInterface.get_resource_filesystem()
 	fs.update_file(path)
 	fs.reimport_files(PackedStringArray([path]))
-	var tex := ResourceLoader.load(path, "Texture2D", ResourceLoader.CACHE_MODE_REPLACE)
+	var tex := ResourceLoader.load(path, "Texture2D", ResourceLoader.CACHE_MODE_REPLACE) as Texture2D
+	if tex == null:
+		push_error("Kit brush: failed to reload %s" % path)
+		return
 	if kind == "height":
 		terrain.heightmap = tex
 	elif kind == "splat2":

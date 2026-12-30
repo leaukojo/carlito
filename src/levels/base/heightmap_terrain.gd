@@ -31,6 +31,9 @@ const DEFAULT_CHANNEL_SURFACE: Array[int] = [
 ## The kit brush needs this to invalidate its decoded working copy of a PNG rewritten behind its back.
 signal source_image_replaced(kind: String)
 
+# Let the editor brush attach newly created textures before the scene is packed.
+signal _editor_pre_save(terrain: HeightmapTerrain)
+
 
 ## The brush's labels for a terrain it has not been pointed at yet.
 static func default_channel_names() -> PackedStringArray:
@@ -157,6 +160,11 @@ var _height_dirty := true
 
 func _init() -> void:
 	_cache_surfaces()  # the default channel_surface never runs its setter
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_EDITOR_PRE_SAVE:
+		_editor_pre_save.emit(self)
 
 
 func _ready() -> void:

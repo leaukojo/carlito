@@ -195,12 +195,6 @@ func _exit_tree() -> void:
 	_root = null
 
 
-## Brush edits are written to the heightmap/splat PNGs only when the scene is saved.
-func _save_external_data() -> void:
-	if _brush != null:
-		_brush.flush_all()
-
-
 func _forward_3d_gui_input(camera: Camera3D, event: InputEvent) -> int:
 	if _brush != null and _brush.handle_input(camera, event):
 		return EditorPlugin.AFTER_GUI_INPUT_STOP
