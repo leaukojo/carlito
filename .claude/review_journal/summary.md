@@ -35,14 +35,16 @@ semi brake load on respawn and queued manual shifts on entering a challenge.
 [Approved implement guard and tyre checks](sessions/2026-12-30-implement-guard.md)
 cover local presses and first-tick tyre configuration on two road variants.
 
-- **Attachment controls at spawn (6, 7, 8b, 10, 11)** [plan].
-  [Delayed coupling](sessions/2026-12-30-spawn-controls.md) leaves touch
-  and held L1 stale. Await [approval](proposals.md).
-- **Saved control settings (8b, 11, 19)** [auto]. Trace UserSettings
-  file validation through key softening and UI scale. Use a scratch
-  ConfigFile to compare non-finite, out-of-range and ordinary values
-  through load, application and save. Check existing tests first.
-  Leave player files and valid setting semantics untouched.
+[Display refresh and saved settings](sessions/2026-12-30-control-refresh.md)
+close the delayed coupling and invalid control multiplier checks.
+
+- **Challenge results (11, 12, 19)** [plan]. [Respawn and tied records](sessions/2026-12-30-challenge-results.md)
+  reproduced. Await [decisions](proposals.md).
+- **Tractor linkage (7, 19)** [auto]. Reconcile the hitch linkage,
+  three-point hitch and implement catalog suites with the prior partial
+  lift and harrow traces. Check whether ground float carries over at
+  reset or detachment. Compare identical fresh and reused setups before
+  proposing any physics change.
 
 ### Targeted land review complete
 
@@ -146,9 +148,9 @@ Sizes are GDScript lines at 716bf06, rounded (8a–b at d21d27d). A unit's tests
 | 8a | Local sources and shaping | `pad_layer.gd`, `sources/{local,pad}_source.gd`, `key_shaper.gd`, `cycles.gd`, `subsystem_counts.gd` in `src/input/`, `tests/test_pad_layer.gd`, `test_key_shaper.gd`, `test_input_map.gd`, `router_fixtures.gd` | 0.5k | d21d27d | [Focus loss, per-device release and steering rate](sessions/2026-12-30-local-input.md). |
 | 8b | Arbitration and control availability | `input_router.gd`, `vehicle_input.gd`, `action_registry.gd`, `sources/bridge_source.gd` in `src/input/`, `tests/test_input_arbitration.gd`, `test_action_registry.gd` | 1.8k | | [Local implement presses](sessions/2026-12-30-implement-guard.md) fixed. [Manual shift lock](sessions/2026-12-30-approved-resets.md) fixed. Gear-only fallback tested through BridgeSource (sessions/2026-12-28-input-gear.md). [Rolling auto-hold handoff](sessions/2026-12-29-input-hold.md) covered. [L1 release before Cross](sessions/2026-12-29-pad-release.md) covered. Full review pending. |
 | 9 | Bridge and contract | `src/bridge/`, `contract/`, `tests/test_contract.gd`, `tools/gen_js_contract.mjs` | 0.5k + 1.2k tests | | Read-only contract checks and paired verification (sessions/2026-12-28-contract-check.md). Full review pending. |
-| 10 | UI | `src/ui/`, `tests/test_dashboard.gd` | 5.8k | | [Spawn controls](sessions/2026-12-30-spawn-controls.md) diagnosed. [Touch lock](sessions/2026-12-29-hand-lock.md) and [retry](sessions/2026-12-29-start-up.md) partial. |
-| 11 | Shell | `src/shell/`, `tests/test_boot_params.gd` | 1.9k | | [Fitted controls and first-tick tyres](sessions/2026-12-30-implement-guard.md) checked. Failed threaded level loads released before fallback (`sessions/2026-12-28-failed-load.md`). Full review pending. |
-| 12 | Challenges | `src/challenges/`, `tests/test_challenge_*.gd` | 1.7k | | Ring crossings fixed (`sessions/2026-12-28-ring-crossings.md`). First flash timeout fixed (`sessions/2026-12-28-first-flash.md`). Other challenge logic open. |
+| 10 | UI | `src/ui/`, `tests/test_dashboard.gd` | 5.8k | | [Spawn controls](sessions/2026-12-30-control-refresh.md) fixed. [Touch lock](sessions/2026-12-29-hand-lock.md) and [retry](sessions/2026-12-29-start-up.md) partial. |
+| 11 | Shell | `src/shell/`, `tests/test_boot_params.gd` | 1.9k | | [Saved control values](sessions/2026-12-30-control-refresh.md) fixed. [Fitted controls and first-tick tyres](sessions/2026-12-30-implement-guard.md) checked. Failed threaded level loads released before fallback (`sessions/2026-12-28-failed-load.md`). Full review pending. |
+| 12 | Challenges | `src/challenges/`, `tests/test_challenge_*.gd` | 1.7k | | [Result panel and tie reload](sessions/2026-12-30-challenge-results.md) diagnosed. Ring crossings fixed (`sessions/2026-12-28-ring-crossings.md`). First flash timeout fixed (`sessions/2026-12-28-first-flash.md`). Other challenge logic open. |
 | 13 | Levels | `src/levels/`, `src/physics/`, `src/water/` | 2.2k | | Pending variant loads collected on exit (`sessions/2026-12-28-level-warm.md`). Headless RID errors isolated (see Queue). Remaining level review open. |
 | 14 | Kit runtime | `kit/bake/`, `kit/helpers/`, `kit/terrain/`, `tests/test_bake.gd`, `test_road.gd`, `docs/level_kit.md` | 4.3k | | |
 | 15 | Kit editor addon | `addons/carlito_kit/`, `docs/guide/making-a-level.md` | 5.1k | | |

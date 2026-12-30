@@ -3,13 +3,19 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
-## Refresh controls after delayed coupling
+## Stale challenge result after ordinary respawn
 
-[Five simulated routes](sessions/2026-12-30-spawn-controls.md) show that
-a newly spawned semi tipper lacks touch PTO and TIP and the farm tipper
-lacks SCV. A held L1 legend also misses these controls. Approve refreshing
-both via the existing attachment change notification once the gameplay
-trailer couples? Keep the showroom, refusal handling and input rules intact.
+[Pass and fail traces](sessions/2026-12-30-challenge-results.md).
+Keep the existing restart on respawn. Dismiss the old result and
+restore touch RETRY and INFO when the new attempt runs. Keep the
+result button's fresh-body retry and broken-course handling intact.
+
+## Tied best times after reload
+
+[Scratch progress file](sessions/2026-12-30-challenge-results.md).
+Ignore improvements of 1 nanosecond or less against an existing best
+to prevent a saved tie from earning NEW BEST. Preserve one-tick
+improvements, full stored seconds and the current file format.
 
 ## Stable collision names for standalone bakes
 
