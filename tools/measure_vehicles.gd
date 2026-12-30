@@ -883,8 +883,6 @@ func _ready() -> void:
 		add_child(_patch)
 	if _circle and _trailer == "":
 		_trailer = "bobtail"
-	if _course and _trailer == "":
-		_trailer = "plough"  # the implement tractor_plough attaches
 	# Before the first body ticks: the plough pass lays its strip, where its wheels find the painted
 	# terrains once.
 	var restart := _reset_pass.bind(Phase.PROBE)
@@ -903,7 +901,13 @@ func _ready() -> void:
 	elif _hitch_pass:
 		_probe = HitchPass.new(_trailer, restart, _finish_vehicle)
 	elif _plough_pass:
-		_probe = PloughPass.new(self, flags, START_Z, _trailer, _held_gear, _trace, _trace_every,
+		var selected := PloughPass.select_implements(flags)
+		if selected.is_empty():
+			get_tree().quit(1)
+			return
+		if _course:
+			_trailer = selected[0].get_file().get_basename()
+		_probe = PloughPass.new(self, flags, START_Z, selected, _held_gear, _trace, _trace_every,
 				_trace_s, MeasureRig.PiHold.new(SPEED_HOLD_KP, SPEED_HOLD_KI), restart,
 				_finish_vehicle, _gate_line, _hunting_gate, func() -> void: _failures += 1)
 	elif _kerb:

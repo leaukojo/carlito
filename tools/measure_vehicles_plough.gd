@@ -99,7 +99,7 @@ class FieldStrip extends Node:
 		return field_at(p) if surface == Surface.FIELD else 0.0
 
 var _start_z := 0.0                   ## the strip's spawn z
-var _trailer := ""                    ## `trailer=`: the one implement to run, else each draft-relevant one
+var _implements: Array[String]        ## validated scene paths in catalog order
 var _held_gear := 0                   ## `gear=`, or 0
 var _trace := false                   ## the start's per-tick lines (`trace`)
 var _trace_every := 1                 ## ticks between them
@@ -148,13 +148,40 @@ var _co_shifts: Array[String] = []    ## shifts inside the Row
 var _co_gear := -1
 
 
+## Resolve once before spawning. An explicit empty filter must not run the whole catalog.
+static func select_implements(flags: PackedStringArray) -> Array[String]:
+	var requested := MeasureRig.flag(flags, "trailer=").to_lower()
+	var all_draft := requested == "" and not flags.has("trailer=")
+	if all_draft and flags.has("course"):
+		requested = "plough"  # the implement tractor_plough attaches
+		all_draft = false
+	var choices := PackedStringArray()
+	var selected: Array[String] = []
+	for id in ImplementCatalog.IMPLEMENTS:
+		if not ImplementCatalog.is_attached(id) or ImplementCatalog.is_towed(id):
+			continue
+		var node := (load(id) as PackedScene).instantiate() as ImplementBase
+		var draft := node.draft_relevant()
+		node.free()
+		if draft:
+			var label := id.get_file().get_basename()
+			choices.append(label)
+			if all_draft or label == requested:
+				selected.append(id)
+	if selected.is_empty():
+		printerr("plough trailer='%s' requires a draft implement. Choose %s." % [
+				requested, ", ".join(choices)])
+	return selected
+
+
 ## Lays the strip under `tool` (the course's, with `course`) before the first body ticks: its wheels
 ## find the painted terrains once. `flags` are the run line's after the variants and the seconds.
-func _init(tool: Node3D, flags: PackedStringArray, start_z: float, trailer: String, held_gear: int,
+func _init(tool: Node3D, flags: PackedStringArray, start_z: float, implements: Array[String],
+		held_gear: int,
 		trace: bool, trace_every: int, trace_s: float, hold: MeasureRig.PiHold, restart: Callable,
 		finish: Callable, gate_line: Callable, hunting_gate: Callable, fail: Callable) -> void:
 	_start_z = start_z
-	_trailer = trailer
+	_implements = implements
 	_held_gear = held_gear
 	_trace = trace
 	_trace_every = trace_every
@@ -183,19 +210,11 @@ func start(car: BaseVehicle, title: String, current: Dictionary) -> void:
 	_current = current
 	_restart.call()
 	_t = 0.0
-	_pl_ids = []
 	if not _car is TractorVehicle:
 		print("=== %s: no three-point linkage, plough skipped ===" % String(_current["variant"]))
 		_finish.call()
 		return
-	for id: String in _car.call(&"attachment_ids"):
-		if not ImplementCatalog.is_attached(id) or ImplementCatalog.is_towed(id):
-			continue
-		var node := (load(id) as PackedScene).instantiate() as ImplementBase
-		var draft := node.draft_relevant()
-		node.free()
-		if draft and (_trailer == "" or id.get_file().get_basename() == _trailer):
-			_pl_ids.append(id)
+	_pl_ids = _implements.duplicate()
 	_pl_peak_slip = 0.0
 	var peak := 0.0
 	for pt in _car.spec.ground_drive.grip_curve:
