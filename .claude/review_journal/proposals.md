@@ -3,6 +3,17 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
+## Paint and rectangle fill on a stale scatter canvas
+
+[Editor reproduction](sessions/2026-12-30-scatter.md). Local additions
+can clear the bake warning while old props remain buried. Recommend
+declining Paint and Rect on a nonempty stale canvas with a prompt to
+Re-snap first. This costs an extra step after ground changes. It keeps
+the existing single ground hash and avoids silently moving or dropping
+props. Check at stroke or fill start, leave erase available, preserve
+history on refusal and verify new and re-snapped canvases still accept
+both tools. No automatic Re-snap or new stored values.
+
 ## Auto-splat with unsaved brush edits
 
 [Editor evidence](sessions/2026-12-30-terrain-paint.md). Painting a new
