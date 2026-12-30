@@ -63,6 +63,15 @@ func _init(undo: EditorUndoRedoManager) -> void:
 func set_target(terrain: HeightmapTerrain) -> void:
 	if terrain == _terrain:
 		return
+	# Stamps already changed the original working images. Finish their undo
+	# action and collision update before any motion can reach the next target.
+	if _stroking:
+		_stroking = false
+		if is_instance_valid(_terrain):
+			_stroke_end()
+		else:
+			_stroke_before = null
+			_stroke_before2 = null
 	_free_cursor()  # cursor lives under the terrain; a new target needs a new one
 	_cancel_pending()  # a stored ramp point belongs to the terrain it was clicked on
 	_terrain = terrain
@@ -421,16 +430,29 @@ func _stroke_end() -> void:
 	_stroke_before = null
 	_stroke_before2 = null
 	var pos := _dirty.position
-	var scene_root := EditorInterface.get_edited_scene_root()
-	_undo.create_action(_stroke_action, UndoRedo.MERGE_DISABLE, scene_root)
+	var before_regions: Array[Image] = []
+	var after_regions: Array[Image] = []
 	for i in kinds.size():
-		var kind: String = kinds[i]
-		var before_region := (befores[i] as Image).get_region(_dirty)
-		var after_region := _work_for(_terrain, kind).get_region(_dirty)
-		_undo.add_do_method(self, "_apply_region", _terrain, kind, after_region, pos)
-		_undo.add_undo_method(self, "_apply_region", _terrain, kind, before_region, pos)
-		_undo.add_do_reference(after_region)
-		_undo.add_undo_reference(before_region)
+		before_regions.append((befores[i] as Image).get_region(_dirty))
+		after_regions.append(_work_for(_terrain, kinds[i]).get_region(_dirty))
+	var record := _record_stroke.bind(_terrain, _stroke_action, kinds, pos, before_regions, after_regions)
+	# On tab switches the editor has already changed histories by the time
+	# selection clears. Register these snapshots when their scene is active.
+	if _terrain.is_inside_tree():
+		record.call()
+	else:
+		_terrain.tree_entered.connect(record, CONNECT_ONE_SHOT)
+
+
+func _record_stroke(terrain: HeightmapTerrain, action: String, kinds: Array,
+		pos: Vector2i, before: Array[Image], after: Array[Image]) -> void:
+	var scene_root := EditorInterface.get_edited_scene_root()
+	_undo.create_action(action, UndoRedo.MERGE_DISABLE, scene_root)
+	for i in kinds.size():
+		_undo.add_do_method(self, "_apply_region", terrain, kinds[i], after[i], pos)
+		_undo.add_undo_method(self, "_apply_region", terrain, kinds[i], before[i], pos)
+		_undo.add_do_reference(after[i])
+		_undo.add_undo_reference(before[i])
 	_undo.commit_action(false)  # edits are already live — don't re-run the do now
 
 

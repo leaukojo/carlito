@@ -65,3 +65,74 @@ func test_partial_save_retries_only_failed_layer_without_another_stroke() -> voi
 	if terrain.splatmap2 != null:
 		assert_that(terrain.splatmap2.get_image().get_pixel(0, 0)).is_equal(Color(0, 1, 0, 0))
 	brush.teardown()
+
+
+# Capture the target at release. Real editor history is unavailable in game mode.
+class DragBrush extends MemoryBrush:
+	var finished: Array[HeightmapTerrain] = []
+
+	func _target_valid() -> bool:
+		return is_instance_valid(_terrain)
+
+	func _project(_camera: Camera3D, mouse: Vector2) -> Variant:
+		return Vector3(mouse.x, 0, mouse.y)
+
+	func _record_stroke(terrain: HeightmapTerrain, _action: String, _kinds: Array,
+			_pos: Vector2i, _before: Array[Image], _after: Array[Image]) -> void:
+		finished.append(terrain)
+
+
+func test_switch_ends_live_paint_once_on_original_terrain() -> void:
+	var brush := DragBrush.new(null)
+	var first := _paint(brush)
+	var other := _paint(brush)
+	add_child(first)
+	add_child(other)
+	brush.set_target(first)
+	brush.set_mode(DragBrush.PAINT)
+	brush.channel = 2
+	brush.strength = 1.0
+	brush.radius = 32.0
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	assert_bool(brush.handle_input(null, click)).is_true()
+	brush.set_target(first)
+	assert_array(brush.finished).is_empty()
+	brush.set_target(other)
+	var motion := InputEventMouseMotion.new()
+	motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+	motion.position = Vector2(32, 32)
+	brush.handle_input(null, motion)
+	click.pressed = false
+	brush.handle_input(null, click)
+	assert_array(brush.finished).contains_exactly([first])
+	assert_that(brush._work_for(other, "splat2").get_pixel(1, 1)).is_equal(Color(0, 1, 0, 0))
+	brush.teardown()
+
+
+func test_detached_terrain_records_once_when_its_scene_returns() -> void:
+	var brush := DragBrush.new(null)
+	var first := _paint(brush)
+	var other := _paint(brush)
+	add_child(first)
+	add_child(other)
+	brush.set_mode(DragBrush.PAINT)
+	brush.set_target(first)
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	brush.handle_input(null, click)
+	remove_child(first)
+	brush.set_target(null)
+	assert_array(brush.finished).is_empty()
+	brush.set_target(other)
+	brush.handle_input(null, click)
+	click.pressed = false
+	brush.handle_input(null, click)
+	assert_array(brush.finished).contains_exactly([other])
+	add_child(first)
+	remove_child(first)
+	add_child(first)
+	assert_array(brush.finished).contains_exactly([other, first])
+	brush.teardown()
