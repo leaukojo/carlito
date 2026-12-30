@@ -263,7 +263,7 @@ func _course_length() -> float:
 func _next_config() -> void:
 	if _configs.is_empty():
 		if _course == null:   # a course run's line is its table
-			_print_table()
+			print("\n" + "\n".join(_table_lines()))
 		if _doc:
 			DocRegion.write("rough", _doc_table())
 		get_tree().quit(0)
@@ -542,23 +542,18 @@ func _trace(delta: float) -> void:
 ## (STUCK / OFF LANE / TIMEOUT, metres past the patch's edge), `b` when the chassis was on the
 ## ground for BODY_FLAG_S or more (a grounded body is geometry, which no split fixes), then `use`
 ## where the body ran short.
-func _print_table() -> void:
+func _table_lines() -> Array[String]:
 	var head := "%-28s %-7s" % ["config", "lane"]
-	for p: Dictionary in Layout.PATCHES:
-		head += " %-14s" % p["name"]
-	print("\n" + head)
-	var line := ""
-	var key := ""
-	for r in _rows:
-		var row_key := "%s|%s" % [r["config"], r["lane"]]
-		if row_key != key:
-			if line != "":
-				print(line)
-			key = row_key
-			line = "%-28s %-7s" % [r["config"], r["lane"]]
-		line += " %-14s" % _cell(r)
-	if line != "":
-		print(line)
+	for patch in _patches:
+		head += " %-14s" % Layout.PATCHES[patch]["name"]
+	var lines: Array[String] = [head]
+	# _next_config queues the same ordered patch list per lane, even for repeated variants.
+	for i in _rows.size():
+		var r := _rows[i]
+		if i % _patches.size() == 0:
+			lines.append("%-28s %-7s" % [r["config"], r["lane"]])
+		lines[-1] += " %-14s" % _cell(r)
+	return lines
 
 
 ## One summary-table cell: seconds to cross or where it stopped, `b`, then `use`.

@@ -4,6 +4,7 @@ extends GdUnitTestSuite
 ## same relief, which is what makes an asphalt/mud pair a comparison of surfaces alone.
 
 const Layout := preload("res://tools/rough_ground_layout.gd")
+const Rough := preload("res://tools/measure_rough.gd")
 
 
 func _ditch(patch_name: String) -> int:
@@ -81,3 +82,22 @@ func test_lanes_do_not_overlap() -> void:
 	var a: float = Layout.LANES[0]["x"]
 	var b: float = Layout.LANES[1]["x"]
 	assert_float(absf(a - b)).is_greater_equal(Layout.LANE_WIDTH)
+
+
+func test_filtered_table_keeps_repeated_trials_under_the_selected_patch() -> void:
+	var probe := Rough.new()
+	probe._patches.assign([Layout.patch_index("ditch_20")])
+	for seconds in [2.9, 3.1]:
+		probe._rows.append({"config": "suv", "lane": "asphalt", "result": "CROSSED",
+				"t": seconds, "body": 0.0, "use": NAN})
+	var lines := probe._table_lines()
+	assert_array(lines).has_size(3)
+	assert_str(lines[0].strip_edges()).ends_with("ditch_20")
+	assert_int(lines[0].find("flat")).is_equal(-1)
+	assert_str(lines[1].strip_edges()).ends_with("2.9s")
+	assert_str(lines[2].strip_edges()).ends_with("3.1s")
+	probe._patches.assign(range(Layout.PATCHES.size()))
+	var header := probe._table_lines()[0]
+	for patch in Layout.PATCHES:
+		assert_str(header).contains(patch["name"])
+	probe.free()
