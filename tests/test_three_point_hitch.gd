@@ -362,6 +362,25 @@ func test_ticked_the_drawn_float_eases_onto_raised_ground_and_never_under_the_st
 	assert_float(hitch.ball_lift()).is_equal(0.0)
 
 
+## Dropping the harrow while its roller rises must leave the bare arms at their stop.
+func test_detach_drops_the_rollers_upward_motion() -> void:
+	var hitch := _hitch()
+	hitch.attach(HarrowScene)
+	hitch.set_hitch(0.0)
+	var resting := _roller_bottom(hitch)
+	_floor(0.05)
+	await get_tree().physics_frame
+	hitch.set_hitch(0.0, 1.0 / 60.0)
+	assert_float(_roller_bottom(hitch)).is_greater(resting)
+	hitch.detach()
+	var bare := _hitch()
+	bare.set_hitch(0.0)
+	for h in [hitch, bare]:
+		h.set_hitch(0.0, 1.0 / 60.0)
+	assert_vector(hitch._mount.position).is_equal(bare._mount.position)
+	assert_vector(hitch.hitch_point()).is_equal(bare.hitch_point())
+
+
 func test_a_raised_implement_never_floats() -> void:
 	var hitch := _hitch()
 	hitch.attach(HarrowScene)
@@ -380,6 +399,32 @@ func _tractor() -> TractorVehicle:
 	var t: TractorVehicle = auto_free(TractorScene.instantiate())
 	add_child(t)
 	return t
+
+
+## Reset during a lift, then compare the first new stroke with a fresh one.
+func test_respawn_drops_the_implements_upward_motion() -> void:
+	var tractor := _tractor()
+	var input := VehicleInput.new()
+	input.key = InputRouter.KEY_IGNITION
+	input.hitch_request = 0.0
+	var hitch := tractor._hitch
+	var raised := hitch._mount.position
+	tractor._tick_extras(input, 1.0 / 60.0)
+	var first := hitch._mount.position
+	assert_float(first.y).is_less(raised.y)
+	for i in 44:
+		tractor._tick_extras(input, 1.0 / 60.0)
+	var low := hitch._mount.position
+	input.hitch_request = 1.0
+	for i in 20:
+		tractor._tick_extras(input, 1.0 / 60.0)
+	assert_float(hitch._mount.position.y).is_greater(low.y)
+	assert_float(hitch._mount.position.y).is_less(raised.y)
+	tractor.respawn()
+	input.hitch_request = 0.0
+	assert_vector(hitch._mount.position).is_equal(raised)
+	tractor._tick_extras(input, 1.0 / 60.0)
+	assert_vector(hitch._mount.position).is_equal(first)
 
 
 func test_tractor_spawns_attached_and_v_cycles_through_detached() -> void:
