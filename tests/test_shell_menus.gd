@@ -1329,6 +1329,43 @@ func test_start_up_retry_rebinds_readers_and_exit_clears_only_the_attempt() -> v
 	_check_car_readers(boot)
 
 
+## An ordinary respawn keeps the machine. The result must follow the runner back to
+## RUNNING without a button press, even when the fall detector caused the reset.
+func test_respawn_clears_the_result_when_the_attempt_resumes() -> void:
+	var boot := _booted()
+	var dt := 1.0 / 60.0
+	var def := ChallengeRegistry.def_of("car_start_up").duplicate() as ChallengeDef
+	def.par_s = 1.0
+	boot._pending_challenge = def
+	boot._next_variant = def.variant
+	boot._finish_load(load(LevelRegistry.scene_of(def.arena)) as PackedScene)
+	var car: BaseVehicle = boot._level.vehicle
+	car.global_position = boot._runner._zones[&"Finish"].xform.origin
+	boot._runner.tick(dt)
+	for passed in [true, false]:
+		boot._process(dt)
+		var panel := boot._result
+		assert_bool(panel._passed).is_equal(passed)
+		assert_bool(boot._touch._challenge_mode).is_false()
+		if passed:
+			boot._level._unhandled_input(_action_event("respawn"))
+		else:
+			car.global_position.y = BaseVehicle.FALL_RESPAWN_Y - 1.0
+			car._physics_process(dt)
+		boot._runner.tick(dt)
+		boot._process(dt)
+		assert_object(boot._level.vehicle).is_same(car)
+		assert_int(boot._runner.attempt.status).is_equal(ChallengeCheck.Status.RUNNING)
+		assert_object(boot._result).is_null()
+		assert_bool(panel.is_queued_for_deletion()).is_true()
+		assert_bool(boot._touch._challenge_mode).is_true()
+		assert_float(boot._progress.best_time(def.id)).is_equal(dt)
+		if passed:
+			for i in 60:
+				boot._runner.tick(dt)  # over par, giving a failure to respawn from
+	boot._end_challenge()
+
+
 ## A home-level load spawns the picked body with the picked attachment, then forgets it.
 func test_a_home_level_load_fits_the_picked_attachment() -> void:
 	var boot := _booted()

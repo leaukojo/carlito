@@ -726,6 +726,12 @@ func _on_pack_finished(ok: bool) -> void:
 
 
 func _process(_delta: float) -> void:
+	# A respawn (including a fall) can restart the same machine behind a result.
+	# Wait for the runner to resume so a broken course keeps its failure panel.
+	if _result != null and is_instance_valid(_runner) and _runner.attempt != null \
+			and _runner.attempt.status == ChallengeCheck.Status.RUNNING:
+		_close_result()
+		_touch.set_challenge_mode(true)
 	if _hold_frames > 0:
 		_hold_frames -= 1
 		if _hold_frames == 0:
