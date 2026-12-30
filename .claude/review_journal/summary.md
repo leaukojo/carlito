@@ -25,11 +25,11 @@ Original IDs in unit order were c6686e0, ab672ce, 1f85257, dd8dd5e, 8294fee and 
 Units 5–22 still lack a complete recorded read. Leave 23–26 open after land.
 Skip covered paths and obsolete code. Keep existing approval and host dependencies.
 
-- **Trailer fall recovery (5, 6, 7)** [auto]. In the two simulated rigs place
-  only the trailer below `FALL_RESPAWN_Y` and compare with the boundary.
-  Check that `TowHost.tick_towing` respawns the whole rig once with the
-  attachment intact and no stale commands. Check existing reset coverage
-  first. Stop for a diagnosis if the joint or physical tick needs redesign.
+- **Semi brake load on respawn (5–7)** [plan]. [Fall and manual controls](sessions/2026-12-30-towing-respawn.md)
+  show the first wheel command still uses the raised bed's load after reset.
+  Await [approval](proposals.md) before changing braking.
+- **Local input lifecycle (8)** [auto]. Check normalized commands across
+  device loss and source changes. Skip the covered gear and pad cases.
 
 ### Targeted land review complete
 

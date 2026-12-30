@@ -3,6 +3,15 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
+## Semi brake load immediately after respawn
+
+[Matched controls](sessions/2026-12-30-towing-respawn.md) show a 1696 versus
+2800 N·m first front brake command at 30% pedal and imposed 8 m/s after
+resetting a raised tipper. Refresh the active brake load from the re-laid
+body before the first solve. Small host change plus paired regressions.
+This affects first-tick braking. Guard against giving the tractor a
+load override or changing ordinary trailer swaps. Await approval.
+
 ## Stable collision names for standalone bakes
 
 [Trial and evidence](sessions/2026-12-29-bake-hashes.md). Assign shape names
