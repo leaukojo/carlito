@@ -9,6 +9,7 @@ extends GdUnitTestSuite
 const MeasureRig := preload("res://tools/measure_rig.gd")
 const Kerb := preload("res://tools/measure_vehicles_kerb.gd")
 const Side := preload("res://tools/measure_vehicles_side.gd")
+const Scrape := preload("res://tools/measure_vehicles_scrape.gd")
 const WheelScript := preload("res://src/vehicles/base/wheel.gd")
 const Layers := preload("res://src/physics/collision_layers.gd")
 
@@ -199,3 +200,26 @@ func test_side_normal_mean_requires_contact_samples() -> void:
 	assert_str(Side._normal_label({"contact": 0})).is_equal("no normal samples")
 	assert_str(Side._normal_label({"contact": 2, "up": 0.0, "axle": 1.5})) \
 			.is_equal("n.up +0.00, |n.axle| 0.75")
+
+
+func test_scrape_pairs_contact_with_the_pose_before_the_body_advanced() -> void:
+	var car := MeasureRig.spawn(self, "sedan") as BaseVehicle
+	var probe := Scrape.new(null, 0.0, false, false, 0.0, null, Callable(), Callable())
+	probe._car = car
+	probe._sc_pose = Transform3D.IDENTITY
+	var wheel := car.wheels[0]
+	wheel.in_contact = true
+	wheel.contact_normal = Vector3.UP
+	var reach := wheel.anchor.x + RayWheel.cylinder_support(Vector3.RIGHT, Vector3.RIGHT,
+			wheel.wheel_radius, wheel.half_width)
+	# A large translation and roll make the two frames unambiguous.
+	car.global_transform = Transform3D(Basis(Vector3.BACK, PI / 2.0), Vector3.RIGHT * 3.0)
+	probe._sample_wheels()
+	var row := probe._sc_wheels[0]
+	assert_float(row["deep"]).is_equal_approx(reach, 1e-5)
+	assert_int(row["off"]).is_equal(0)
+	car.global_transform = Transform3D.IDENTITY
+	probe._sample_wheels()
+	assert_float(row["deep"]).is_greater(2.0)
+	assert_int(row["off"]).is_equal(1)
+	car.free()

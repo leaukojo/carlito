@@ -38,6 +38,9 @@ var _sc_wall_x := 0.0                 ## its face, m
 var _sc_wheels: Array[Dictionary] = [] ## per wheel, the run's figures (`tick`)
 var _sc_peak := Vector3.ZERO          ## peak acceleration across (x, m/s2), yaw rate (y), tilt (z, deg)
 var _sc_prev_v := Vector3.ZERO
+var _sc_pose := Transform3D.IDENTITY
+var _sc_towed: TowedBody
+var _sc_towed_pose := Transform3D.IDENTITY
 
 
 func _init(tool: Node3D, start_z: float, trace: bool, one_body: bool, steer_pct: float,
@@ -84,6 +87,8 @@ func start(car: BaseVehicle, title: String, _current: Dictionary) -> void:
 	_sc_wheels = []
 	_sc_peak = Vector3.ZERO
 	_sc_prev_v = Vector3.ZERO
+	_sc_pose = _car.global_transform
+	_sc_towed = null
 	MeasureRig.drive(0.0, 0.0)
 
 
@@ -92,11 +97,33 @@ func tick(delta: float, t: float) -> void:
 	var b := _car.global_transform.basis
 	var v_long := _car.linear_velocity.dot(-b.z)
 	Kerb.crawl(_car, _hold, v_long, delta, SCRAPE_SPEED, _sc_steer if t >= SCRAPE_STEER_S else 0.0)
+	var cells := _sample_wheels()
+	var accel := (_car.linear_velocity - _sc_prev_v) / delta
+	_sc_prev_v = _car.linear_velocity
+	var tilt := rad_to_deg(b.y.angle_to(Vector3.UP))
+	_sc_peak = _sc_peak.max(Vector3(absf(accel.dot(b.x)), absf(_car.angular_velocity.dot(b.y)), tilt))
+	if _trace:
+		print("    t %.3f v %.2f tilt %.1f | %s" % [t, v_long, tilt, " | ".join(cells)])
+	if t >= SCRAPE_S:
+		print("  ends at %.2f m/s; peak %.2f g across, %.1f deg/s yaw, %.1f deg tilt" % [v_long,
+				_sc_peak.x / BrakeSizing.G, rad_to_deg(_sc_peak.y), _sc_peak.z])
+		for row in _sc_wheels:
+			print("    %-3s %+4.0f mm past the wall's face at full bump, contact %3.0f %%, off its travel %d ticks"
+					% [row["label"], float(row["deep"]) * 1000.0,
+					100.0 * row["contact"] / maxf(float(row["ticks"]), 1.0), row["off"]])
+		MeasureRig.drive(0.0, 0.0)
+		_finish.call()
+
+
+func _sample_wheels() -> PackedStringArray:
 	# The unit's wheels, then a coupled towed body's (it couples after the spawn countdown).
 	var towed := MeasureRig.towed(_car)
 	var wheels: Array[RayWheel] = _car.drive.wheels.duplicate()
 	var own := wheels.size()
 	if towed != null:
+		# The coupling and its first wheel solve both happen in the tractor's tick.
+		if towed != _sc_towed:
+			_sc_towed_pose = MeasureRig.coupled_host(_car).coupled_pose(_sc_pose)
 		wheels.append_array(towed.wheels)
 	while _sc_wheels.size() < wheels.size():
 		var i := _sc_wheels.size()
@@ -106,7 +133,8 @@ func tick(delta: float, t: float) -> void:
 	for i in wheels.size():
 		var w := wheels[i]
 		var row := _sc_wheels[i]
-		var xf := _car.global_transform if i < own else towed.global_transform
+		# The tool ticks before its vehicle. Use the poses that produced the wheel samples.
+		var xf := _sc_pose if i < own else _sc_towed_pose
 		var mount := w.mount_basis(xf.basis)
 		var axle := Basis(mount.y, w.steer_angle) * mount.x
 		var deep := (xf * w.mount_anchor()).x + RayWheel.cylinder_support(Vector3.RIGHT, axle,
@@ -123,18 +151,8 @@ func tick(delta: float, t: float) -> void:
 		cells.append("%s %+.0f mm c%.3f F%.0f n.up %+.2f n.ax %+.2f%s" % [row["label"], deep * 1000.0,
 				w.compression, w.suspension_force, along, w.contact_normal.dot(axle),
 				" OFF" if off else ""])
-	var accel := (_car.linear_velocity - _sc_prev_v) / delta
-	_sc_prev_v = _car.linear_velocity
-	var tilt := rad_to_deg(b.y.angle_to(Vector3.UP))
-	_sc_peak = _sc_peak.max(Vector3(absf(accel.dot(b.x)), absf(_car.angular_velocity.dot(b.y)), tilt))
-	if _trace:
-		print("    t %.3f v %.2f tilt %.1f | %s" % [t, v_long, tilt, " | ".join(cells)])
-	if t >= SCRAPE_S:
-		print("  ends at %.2f m/s; peak %.2f g across, %.1f deg/s yaw, %.1f deg tilt" % [v_long,
-				_sc_peak.x / BrakeSizing.G, rad_to_deg(_sc_peak.y), _sc_peak.z])
-		for row in _sc_wheels:
-			print("    %-3s %+4.0f mm past the wall's face, contact %3.0f %%, off its travel %d ticks"
-					% [row["label"], float(row["deep"]) * 1000.0,
-					100.0 * row["contact"] / maxf(float(row["ticks"]), 1.0), row["off"]])
-		MeasureRig.drive(0.0, 0.0)
-		_finish.call()
+	_sc_pose = _car.global_transform
+	_sc_towed = towed
+	if towed != null:
+		_sc_towed_pose = towed.global_transform
+	return cells
