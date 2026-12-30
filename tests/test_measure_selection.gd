@@ -150,3 +150,51 @@ func test_refuse_arm_endpoint_wins_on_the_deadline_tick() -> void:
 	assert_int(Arm._stage_result(1, 100, limit)).is_equal(Arm.StageResult.COMPLETE)
 	assert_int(Arm._stage_result(2, 1, limit)).is_equal(Arm.StageResult.TIMEOUT)
 	assert_int(Arm._stage_result(2, 0, limit)).is_equal(Arm.StageResult.COMPLETE)
+
+
+func test_peak_keeps_first_matching_gear_and_rpm_until_next_pass() -> void:
+	var host := Measure.new()
+	host._sample_peak(10.0, 1, 4000.0)
+	host._sample_peak(20.0, 2, 6000.0)
+	host._sample_peak(20.0, 3, 4500.0)
+	host._sample_peak(19.0, 3, 4200.0)
+	assert_float(host._peak).is_equal(20.0)
+	assert_int(host._peak_gear).is_equal(2)
+	assert_float(host._peak_rpm).is_equal(6000.0)
+	host._car = BaseVehicle.new()
+	host._car.spec = VehicleSpec.new()
+	host._reset_pass(Measure.Phase.ACCEL)
+	host._sample_peak(0.0, 1, 800.0)
+	assert_float(host._peak).is_equal(0.0)
+	assert_int(host._peak_gear).is_equal(1)
+	assert_float(host._peak_rpm).is_equal(800.0)
+	host._car.free()
+	host.free()
+
+
+func test_report_distinguishes_unsourced_figures_from_missed_measurements() -> void:
+	var host := Measure.new()
+	var entry := {"variant": "example", "family": "car", "accel_setup": "manual, held in D1",
+			"marks": {50.0: 3.25, "quarter": Vector2(16.25, 125.5)}, "top_label": "top (time cap)",
+			"top_kmh": 130.0, "top_gear": 1, "top_rpm": 6500.0, "dist": 450.0, "run_length": 5800.0,
+			"ran_out": false, "balance": {"tyre": 0.0, "applied": 0.0, "declared": 0.0, "rake": 0.0, "net": 0.0}}
+	assert_array(host._report_lines(entry)).contains([
+			"| acceleration setup | manual, held in D1 | — |",
+			"| 0-50 km/h | 3.25 s | no figure |",
+			"| quarter mile | 16.25 s @ 125.5 km/h | no figure |",
+			"| top (time cap) | 130.0 km/h, gear 1 @ 6500 rpm | no figure |"])
+	var ref := {"marks_s": {"100": 8.5}, "quarter_mile_s": 16.5, "top_speed_kmh": 200.0}
+	host._reference["example"] = ref
+	assert_array(host._report_lines(entry)).contains([
+			"| 0-50 km/h | 3.25 s | not reached |",
+			"| 0-100 km/h | not reached | 8.5 s |",
+			"| quarter mile | 16.25 s @ 125.5 km/h | 16.5 s |",
+			"| top (time cap) | 130.0 km/h, gear 1 @ 6500 rpm | 200 km/h |"])
+	host._sweep.append(entry)
+	assert_str(host._top_table()[-1]).ends_with(" / 16.5 s |")
+	ref["quarter_mile_kmh"] = 124.0
+	assert_str(host._top_table()[-1]).ends_with(" / 16.5 s at 124 km/h |")
+	assert_array(host._report_lines(entry)).contains(["| quarter mile | 16.25 s @ 125.5 km/h | 16.5 s @ 124 km/h |"])
+	ref.erase("quarter_mile_s")
+	assert_array(host._report_lines(entry)).contains(["| quarter mile | 16.25 s @ 125.5 km/h | 124 km/h |"])
+	host.free()

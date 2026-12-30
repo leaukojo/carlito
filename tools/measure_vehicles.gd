@@ -587,6 +587,8 @@ var _contact_t1 := -1.0
 # accel pass
 var _t := 0.0
 var _peak := 0.0
+var _peak_gear := -1
+var _peak_rpm := 0.0
 var _dist := 0.0
 var _marks := {}
 var _settle_t := 0.0
@@ -1200,6 +1202,8 @@ func _reset_pass(phase: Phase) -> void:
 	_phase = phase
 	_t = 0.0
 	_peak = 0.0
+	_peak_gear = -1
+	_peak_rpm = 0.0
 	_dist = 0.0
 	_marks = {}
 	_settle_t = 0.0
@@ -1309,6 +1313,14 @@ func _physics_process(delta: float) -> void:
 		_tick_tracking()
 
 
+## Keep the first sample at the maximum. A shift or slowdown can follow before settling.
+func _sample_peak(speed: float, gear: int, rpm: float) -> void:
+	if speed > _peak or (_peak_gear < 0 and speed == _peak):
+		_peak = speed
+		_peak_gear = gear
+		_peak_rpm = rpm
+
+
 func _tick_accel(delta: float) -> void:
 	if _trace_settling:
 		if _t < TRACE_SETTLE_S:
@@ -1334,7 +1346,7 @@ func _tick_accel(delta: float) -> void:
 	_inst_a = (v - _prev_v) / delta
 	_prev_v = v
 	_dist += absf(v) * delta
-	_peak = maxf(_peak, v)
+	_sample_peak(maxf(0.0, v), _car.telemetry.gear_byte, _car.telemetry.rpm)
 	for kmh in [50.0, 96.56, 100.0, 150.0, 200.0]:
 		if not _marks.has(kmh) and v * 3.6 >= kmh:
 			_marks[kmh] = _t
@@ -2491,7 +2503,8 @@ func _report_accel(capped: bool) -> void:
 	if not is_nan(_engine_inertia):
 		run.append("crank inertia %.3f kg·m² (j=, not the spec's)" % _engine_inertia)
 	if not run.is_empty():
-		print("  %-13s : %s" % ["run", ", ".join(run)])
+		_current["accel_setup"] = ", ".join(run)
+		print("  %-13s : %s" % ["run", _current["accel_setup"]])
 	_print_launch()
 	_current["launch"] = {"tc": _tc_run, "loss": _launch.duplicate(true)}
 	if _trace:
@@ -2512,12 +2525,12 @@ func _report_accel(capped: bool) -> void:
 		top_label = "top (lost)"
 		top_note = "  <-- speed fell to %.1f km/h after the peak: not terminal" % (v_now * 3.6)
 	print("  %-13s : %.1f km/h (%.1f mph), gear %d @ %.0f rpm%s" % [top_label,
-			_peak * 3.6, _peak * 2.23694, _car.telemetry.gear_byte, _car.telemetry.rpm, top_note])
+			_peak * 3.6, _peak * 2.23694, _peak_gear, _peak_rpm, top_note])
 	_current["top_label"] = top_label
 	_current["top_kmh"] = _peak * 3.6
 	_top_seen = _peak
-	_current["top_gear"] = _car.telemetry.gear_byte
-	_current["top_rpm"] = _car.telemetry.rpm
+	_current["top_gear"] = _peak_gear
+	_current["top_rpm"] = _peak_rpm
 	# Distance separates "settled at terminal speed" from "ran out of strip" (`_peak` is a running maximum).
 	var v: float = _car.telemetry.speed
 	var ran_out := _dist >= RUN_LENGTH - 50.0
@@ -2562,12 +2575,9 @@ func _report_accel(capped: bool) -> void:
 			+ " travel; a %.4f m/s^2 vs %.4f measured" % [net / all_up, _inst_a])
 	_current["balance"] = {"tyre": tyre, "applied": applied, "declared": declared,
 			"rake": rake, "net": net}
-	# Unreachable ratios: the vehicle carries gears it can never use.
-	var top_gear: int = _car.telemetry.gear_byte
-	if top_gear > 0 and top_gear < spec.gear_ratios.size():
-		print("  %-13s : tops out in gear %d of %d — the taller ratios never engage"
-				% ["note", top_gear, spec.gear_ratios.size()])
-		_current["gear_note"] = "tops out in gear %d of %d" % [top_gear, spec.gear_ratios.size()]
+	if _peak_gear > 0 and _peak_gear < spec.gear_ratios.size():
+		_current["gear_note"] = "peak recorded in gear %d of %d" % [_peak_gear, spec.gear_ratios.size()]
+		print("  %-13s : %s" % ["note", _current["gear_note"]])
 	if _doc == "top":
 		_finish_vehicle()  # the accel pass alone
 		return
@@ -4427,6 +4437,16 @@ func _accel_table() -> Array[String]:
 	return lines
 
 
+## A source may give elapsed time without trap speed or vice versa.
+static func _quarter_reference(ref: Dictionary, separator: String) -> String:
+	var figures: Array[String] = []
+	if ref.has("quarter_mile_s"):
+		figures.append("%.1f s" % ref["quarter_mile_s"])
+	if ref.has("quarter_mile_kmh"):
+		figures.append("%.0f km/h" % ref["quarter_mile_kmh"])
+	return separator.join(figures)
+
+
 ## The `top` region: every wheel-driven variant's floored top speed beside the real-world
 ## reference's, and the quarter mile.
 func _top_table() -> Array[String]:
@@ -4454,9 +4474,9 @@ func _top_table() -> Array[String]:
 		if (e["marks"] as Dictionary).has("quarter"):
 			var q: Vector2 = e["marks"]["quarter"]
 			quarter = "%.1f s at %.0f km/h" % [q.x, q.y]
-		if ref.has("quarter_mile_s"):
-			quarter += " / %.1f s at %.0f km/h" % [ref["quarter_mile_s"],
-					ref.get("quarter_mile_kmh", 0.0)]
+		var ref_quarter := _quarter_reference(ref, " at ")
+		if not ref_quarter.is_empty():
+			quarter += " / " + ref_quarter
 		var ref_top := "-"
 		var of_ref := "-"
 		if ref.has("top_speed_kmh"):
@@ -4490,6 +4510,8 @@ func _write_report() -> void:
 	lines.append("Strip: %s." % _strip_text)
 	lines.append("Reference figures are real-world comparison numbers, not measured — see "
 			+ "`tools/vehicle_reference_specs.json`.")
+	lines.append("For reference acceleration times, ‘not reached’ means the speed is unrealistic"
+			+ " for the class or no time was sourced.")
 	lines.append("")
 	for entry in _sweep:
 		lines.append_array(_report_lines(entry))
@@ -4521,6 +4543,8 @@ func _report_lines(e: Dictionary) -> Array[String]:
 	lines.append("| Metric | Measured | Reference (%s) |" % ref_label)
 	lines.append("|---|---|---|")
 	if e.has("marks"):
+		if e.has("accel_setup"):
+			lines.append("| acceleration setup | %s | — |" % e["accel_setup"])
 		var marks: Dictionary = e["marks"]
 		var ref_marks: Dictionary = ref.get("marks_s", {})
 		for kmh in [50.0, 96.56, 100.0, 150.0, 200.0]:
@@ -4528,17 +4552,18 @@ func _report_lines(e: Dictionary) -> Array[String]:
 			var measured := ("%.2f s" % marks[kmh]) if marks.has(kmh) else "not reached"
 			var ref_key := "96.56" if kmh == 96.56 else "%.0f" % kmh
 			var ref_v: Variant = ref_marks.get(ref_key)
-			var reference := ("%.1f s" % ref_v) if ref_v != null else "not reached"
+			var reference := "not reached" if ref.has("marks_s") else "no figure"
+			if ref_v != null:
+				reference = "%.1f s" % ref_v
 			lines.append("| %s | %s | %s |" % [label, measured, reference])
 		var q_measured := "not reached"
 		if marks.has("quarter"):
 			var q: Vector2 = marks["quarter"]
 			q_measured = "%.2f s @ %.1f km/h" % [q.x, q.y]
-		var q_reference := "not reached"
-		if ref.has("quarter_mile_s"):
-			q_reference = "%.1f s @ %.0f km/h" % [ref["quarter_mile_s"], ref.get("quarter_mile_kmh", 0.0)]
-		lines.append("| quarter mile | %s | %s |" % [q_measured, q_reference])
-		var top_reference := ("%.0f km/h" % ref["top_speed_kmh"]) if ref.has("top_speed_kmh") else "not reached"
+		var q_reference := _quarter_reference(ref, " @ ")
+		lines.append("| quarter mile | %s | %s |" % [q_measured,
+				q_reference if not q_reference.is_empty() else "no figure"])
+		var top_reference := ("%.0f km/h" % ref["top_speed_kmh"]) if ref.has("top_speed_kmh") else "no figure"
 		lines.append("| %s | %.1f km/h, gear %d @ %.0f rpm | %s |"
 				% [e["top_label"], e["top_kmh"], e["top_gear"], e["top_rpm"], top_reference])
 		lines.append("| distance used | %.0f m of %.0f m%s | — |"
