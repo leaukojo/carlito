@@ -1833,13 +1833,16 @@ func _track_units() -> void:
 
 
 func _track(unit: String, wheels: Array[RayWheel]) -> void:
-	var u: Dictionary = _dsc_units.get(unit, {"peak": BrakeThermal.AMBIENT_C + _dsc_shift, "min": 1.0})
-	var hottest := BrakeThermal.AMBIENT_C
+	if wheels.is_empty():
+		return
+	# A t0 below ambient is valid. Seed both maxima from actual samples.
+	var hottest := wheels[0].brake_temp
 	var fade := 1.0
 	for w in wheels:
 		hottest = maxf(hottest, w.brake_temp)
 		fade = minf(fade, w.brake_fade())
 	hottest += _dsc_shift
+	var u: Dictionary = _dsc_units.get(unit, {"peak": hottest, "min": 1.0})
 	u["peak"] = maxf(float(u["peak"]), hottest)
 	u["min"] = minf(float(u["min"]), fade)
 	u["end"] = hottest

@@ -152,3 +152,19 @@ func test_partial_stop_label_distinguishes_target_and_brake_control() -> void:
 	assert_str(Measure._stop_label({})).is_equal("full-pedal stop")
 	assert_str(Measure._stop_label({"to": 45.0})).is_equal("full-pedal stop to 45.0 km/h")
 	assert_str(Measure._stop_label({"decel": 0.3, "to": 45.0})).is_equal("0.30 g stop to 45.0 km/h")
+
+
+func test_brake_peak_and_end_can_both_be_below_ambient() -> void:
+	var host := Measure.new()
+	var left := RayWheel.new(Vector3(-1, 0, -1), true, true, null, 300.0)
+	var right := RayWheel.new(Vector3(1, 0, -1), true, true, null, 300.0)
+	host._dsc_shift = -5.0
+	left.brake_temp = 12.0
+	right.brake_temp = 17.0
+	host._track("powered", [left, right])
+	assert_float(host._dsc_units["powered"]["peak"]).is_equal(12.0)
+	right.brake_temp = 10.0
+	host._track("powered", [left, right])
+	assert_float(host._dsc_units["powered"]["peak"]).is_equal(12.0)
+	assert_float(host._dsc_units["powered"]["end"]).is_equal(7.0)
+	host.free()
