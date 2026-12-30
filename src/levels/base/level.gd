@@ -62,7 +62,9 @@ var _day_sky_energy := 1.0
 
 ## Warm cache for the current family's other variants (see _warm_family); holding the
 ## Resources here keeps them in the ResourceLoader cache.
-var _warm: Array[Resource] = []
+## A null slot reserves a pending scene for this family. _warming also includes
+## requests from earlier families that still need a matching get.
+var _warm: Dictionary[String, Resource] = {}
 var _warming: PackedStringArray = []
 
 ## Seconds of level time, accumulated from the physics delta so the environment fields are a function of ticks elapsed, not frame-rate jitter. Serves both wind and current.
@@ -378,10 +380,11 @@ func _warm_family(family: String, spawned: String) -> void:
 		if String(entry["family"]) != family or variant == spawned:
 			continue
 		var path := String(entry["scene"])
-		if _warming.has(path) or ResourceLoader.has_cached(path):
-			continue
-		if ResourceLoader.load_threaded_request(path) == OK:
+		if not _warming.has(path):
+			if ResourceLoader.has_cached(path) or ResourceLoader.load_threaded_request(path) != OK:
+				continue
 			_warming.append(path)
+		_warm[path] = null
 
 
 func _exit_tree() -> void:
@@ -406,8 +409,8 @@ func _process(delta: float) -> void:
 		if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			continue
 		var res := ResourceLoader.load_threaded_get(path)
-		if res != null:
-			_warm.append(res)
+		if res != null and _warm.has(path):
+			_warm[path] = res
 		_warming.remove_at(i)
 
 

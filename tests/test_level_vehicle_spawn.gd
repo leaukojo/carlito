@@ -45,3 +45,22 @@ func test_leaving_the_tree_releases_outstanding_variant_requests() -> void:
 		await get_tree().process_frame
 	await get_tree().process_frame
 	assert_int(ResourceLoader.load_threaded_get_status(PATH)).is_equal(ResourceLoader.THREAD_LOAD_INVALID_RESOURCE)
+
+
+func test_family_switch_collects_old_requests_but_keeps_only_current_scenes() -> void:
+	var level := auto_free(Level.new()) as Level
+	var car := VehicleCatalog.scene_of("sedan")
+	var tractor := VehicleCatalog.scene_of("tractor-kenney")
+	# Explicit requests keep this independent of what earlier suites cached.
+	for path in [car, tractor]:
+		assert_int(ResourceLoader.load_threaded_request(path)).is_equal(OK)
+		level._warming.append(path)
+	level._warm_family("tractor", "tractor-cvt")
+	while not level._warming.is_empty():
+		level._process(0.0)
+		await get_tree().process_frame
+	for path in [car, tractor]:
+		assert_int(ResourceLoader.load_threaded_get_status(path)).is_equal(
+				ResourceLoader.THREAD_LOAD_INVALID_RESOURCE)
+	assert_bool(level._warm.has(car)).is_false()
+	assert_object(level._warm.get(tractor)).is_not_null()
