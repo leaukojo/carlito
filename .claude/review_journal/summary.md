@@ -41,13 +41,13 @@ close the delayed coupling and invalid control multiplier checks.
 [Approved challenge fixes and tractor linkage](sessions/2026-12-30-restart-and-linkage.md)
 cover the result panel, saved ties and stale motion on detach or respawn.
 
-- **Missing plough measurements (16a, 16c)** [plan].
-  [Empty selection](sessions/2026-12-30-restart-and-linkage.md) can exit
-  successfully without running the governor gate. See [proposal](proposals.md).
-- **Measurement report reliability (16a, 16d)** [auto]. Trace the host's
-  final tracking claim against actual gate execution across track, parked
-  and skipped bodies. Check log consumers before changing output. No
-  doc presets. Keep valid gate thresholds and timing unchanged.
+[Measurement selection and tracking verdicts](sessions/2026-12-30-measure-selection.md)
+cover invalid draft filters, skipped gates and the field and course labels.
+
+- **Measurement report writes (16a, 16d)** [auto]. Check whether a
+  failed report open or two sweeps in the same second can lose results.
+  Start at `_write_report` and `MeasureRig.make_report_dir`. Use isolated
+  scratch paths, preserve successful output and CI gates. No doc presets.
 
 ### Targeted land review complete
 
@@ -157,10 +157,10 @@ Sizes are GDScript lines at 716bf06, rounded (8a–b at d21d27d). A unit's tests
 | 13 | Levels | `src/levels/`, `src/physics/`, `src/water/` | 2.2k | | Pending variant loads collected on exit (`sessions/2026-12-28-level-warm.md`). Headless RID errors isolated (see Queue). Remaining level review open. |
 | 14 | Kit runtime | `kit/bake/`, `kit/helpers/`, `kit/terrain/`, `tests/test_bake.gd`, `test_road.gd`, `docs/level_kit.md` | 4.3k | | |
 | 15 | Kit editor addon | `addons/carlito_kit/`, `docs/guide/making-a-level.md` | 5.1k | | |
-| 16a | Measure tools: `measure_vehicles` host | `measure_vehicles.gd`'s args, queue, spawn, accel / launch trace and gates, tracking, coast, braking, report and doc tables; `docs/vehicle_measurements.md` | 2.8k + 0.7k doc | | split from 16 in 4b9a9f3; the rule and the pass contract: `sessions/2026-11-26-measure-split.md` |
+| 16a | Measure tools: `measure_vehicles` host | `measure_vehicles.gd`'s args, queue, spawn, accel / launch trace and gates, tracking, coast, braking, report and doc tables; `docs/vehicle_measurements.md` | 2.8k + 0.7k doc | | split from 16 in 4b9a9f3; the rule and the pass contract: `sessions/2026-11-26-measure-split.md` [Selection, verdicts and strip labels](sessions/2026-12-30-measure-selection.md) partial. Resume at report writes. |
 | 16b | Measure tools: lateral and cruise | `measure_vehicles.gd`'s cornering, step, sine, ESC reference, circle, cruise probes; `tests/test_measure_sine.gd`, `test_measure_settle.gd` | 1.8k + 0.2k tests | | |
-| 16c | Measure tools: tractor passes | `measure_vehicles_{hitch,plough,arm}.gd` | 0.9k | | [Selection and governor](sessions/2026-12-30-restart-and-linkage.md) partial. Course geometry and measurements remain open. |
-| 16d | Measure tools: shared and the moved passes | `measure_vehicles_{kerb,side,scrape,parked}.gd` (parked: stall, freerev, rest, handbrake, moved in 4b9a9f3), `measure_rig.gd`, `tc_pedal.gd`, `doc_region.gd`; `tests/test_measure_chatter.gd`, `test_measure_ground.gd` | 1.9k + 0.2k tests | | |
+| 16c | Measure tools: tractor passes | `measure_vehicles_{hitch,plough,arm}.gd` | 0.9k | | [Selection and governor](sessions/2026-12-30-restart-and-linkage.md) and [course cross-check](sessions/2026-12-30-measure-selection.md) partial. Resume at stage transitions and timeout reporting. |
+| 16d | Measure tools: shared and the moved passes | `measure_vehicles_{kerb,side,scrape,parked}.gd` (parked: stall, freerev, rest, handbrake, moved in 4b9a9f3), `measure_rig.gd`, `tc_pedal.gd`, `doc_region.gd`; `tests/test_measure_chatter.gd`, `test_measure_ground.gd` | 1.9k + 0.2k tests | | [Flag and parked pass checks](sessions/2026-12-30-measure-selection.md) partial. Resume at report directory handling. |
 | 16e | Measure tools: grade | `measure_grade.gd`, `tests/test_measure_descent.gd` | 2.3k + 0.1k tests | | |
 | 16f | Measure tools: the rest | `measure_rough.gd`, `measure_semi_launch.gd`, `measure_air_loss.gd` | 1.9k | | |
 | 17 | Generators | `tools/gen_*`, `tests/test_kit_gen.gd`, `test_kenney_variants.gd`, `test_vehicle_catalog.gd` | over 6k | | |

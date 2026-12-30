@@ -3,14 +3,6 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
-## Reject empty explicit plough selections
-
-[Governor comparison](sessions/2026-12-30-restart-and-linkage.md).
-A mower or misspelled harrow can skip all readings and exit successfully
-even with strict enabled. Reject explicit filters that select no eligible
-draft implement and list valid choices. This changes the developer tool's
-exit status for those invalid runs. Keep valid measurements unchanged.
-
 ## Stable collision names for standalone bakes
 
 [Trial and evidence](sessions/2026-12-29-bake-hashes.md). Assign shape names
