@@ -43,6 +43,9 @@ func set_target(canvas: ScatterCanvas) -> void:
 	_rect_armed = false  # a stored corner belongs to the canvas it was clicked on
 	if is_instance_valid(_canvas):
 		_canvas.end_live_edit()
+		if _dirty:
+			# The interrupted stroke changed only the unowned preview.
+			_canvas._rebuild_preview_if_ready()
 	_reset_stroke()
 	_canvas = canvas
 
@@ -213,11 +216,18 @@ func _stroke_end() -> void:
 		return
 	var final := _work
 	var level_root: Node = _canvas.owner if _canvas.owner != null else _canvas
-	var new_hash := ScatterBaseScript.ground_hash(level_root)
+	# Erasing never re-snaps survivors. Keep their original ground in redo too.
+	var new_hash := _before_hash
+	if mode != ERASE or _total(final) == 0:
+		new_hash = ScatterBaseScript.ground_hash(level_root)
 	_canvas.stored_ground_hash = new_hash
 	_canvas.stored_transforms = final
 	_canvas.end_live_edit()
+	_record_stroke(final, new_hash)
+	_reset_stroke()
 
+
+func _record_stroke(final: Array[PackedFloat32Array], new_hash: String) -> void:
 	var scene_root := EditorInterface.get_edited_scene_root()
 	var label := "Erase scatter"
 	if mode == PAINT:
@@ -230,10 +240,11 @@ func _stroke_end() -> void:
 	_undo.add_do_property(_canvas, &"stored_ground_hash", new_hash)
 	_undo.add_undo_property(_canvas, &"stored_ground_hash", _before_hash)
 	_undo.commit_action(false)  # edits already live — don't re-run the do now
-	_reset_stroke()
 
 
 func _reset_stroke() -> void:
+	_stroking = false
+	_dirty = false
 	_before = []
 	_work = []
 	_live_mms = []
@@ -392,6 +403,8 @@ func _rebuild_occupancy() -> void:
 
 
 func _grid_add(p: Vector2, spacing: float) -> void:
+	if spacing <= 0.0:
+		return
 	var key := Vector2i(floori(p.x / spacing), floori(p.y / spacing))
 	if not _spacing_grid.has(key):
 		_spacing_grid[key] = PackedVector2Array()

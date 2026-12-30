@@ -364,3 +364,79 @@ func test_grid_offset_rect_stays_on_the_same_lattice() -> void:
 func test_grid_rejects_bad_step() -> void:
 	var out := Scatter.generate_grid_placements(_grid_params({"step": Vector2.ZERO}))
 	assert_int(_all_points(out).size()).is_equal(0)
+
+
+# Exercise the brush's real commit path without needing an editor undo manager.
+class TestBrush extends "res://addons/carlito_kit/scatter_brush.gd":
+	var redo_hash := ""
+
+	func _target_valid() -> bool:
+		return is_instance_valid(_canvas)
+
+	func _project(_camera: Camera3D, _mouse: Vector2) -> Variant:
+		return Vector3.ZERO
+
+	func _record_stroke(_final: Array[PackedFloat32Array], new_hash: String) -> void:
+		redo_hash = new_hash
+
+
+func test_release_after_target_change_cannot_erase_the_new_canvas() -> void:
+	var first: ScatterCanvas = auto_free(ScatterCanvas.new())
+	var second: ScatterCanvas = auto_free(ScatterCanvas.new())
+	add_child(first)
+	add_child(second)
+	first.stored_transforms = [PackedFloat32Array([0, 0, 0, 0, 1])]
+	second.stored_transforms = [PackedFloat32Array([6, 0, 0, 0, 1])]
+	var brush := TestBrush.new(null)
+	brush.set_target(first)
+	brush.set_mode(TestBrush.ERASE)
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	assert_bool(brush.handle_input(null, click)).is_true()
+	assert_bool(brush._dirty).is_true()
+	brush.set_target(second)
+	click.pressed = false
+	brush.handle_input(null, click)
+	assert_int(brush._total(first.stored_transforms)).is_equal(1)
+	assert_int(brush._total(second.stored_transforms)).is_equal(1)
+	assert_bool(brush._stroking).is_false()
+	assert_bool(first._live_editing).is_false()
+	brush.teardown()
+
+
+func test_partial_erase_cannot_certify_untouched_scatter_after_ground_moves() -> void:
+	var root: Node3D = auto_free(Node3D.new())
+	add_child(root)
+	var terrain := _terrain(_flat_img(0.0), "Terrain")
+	root.add_child(terrain)
+	var canvas := ScatterCanvas.new()
+	root.add_child(canvas)
+	canvas.owner = root
+	canvas.stored_transforms = [PackedFloat32Array([-6, 0, 0, 0, 1, 6, 0, 0, 0, 1])]
+	var original := Scatter.ground_hash(root)
+	canvas.stored_ground_hash = original
+	terrain.position.y = 3
+	var brush := TestBrush.new(null)
+	brush.set_target(canvas)
+	brush.set_mode(TestBrush.ERASE)
+	brush.radius = 2
+	for x in [6, -6]:
+		var point := Vector3(x, 3, 0)
+		brush._stroke_begin(point)
+		brush._stroke_apply(point)
+		brush._stroke_end()
+		var remaining := 1 if x == 6 else 0
+		assert_int(Scatter.stored_count(canvas.stored_transforms[0])).is_equal(remaining)
+		assert_int(LevelBaker.scatter_ground_errors(root).size()).is_equal(remaining)
+		if remaining > 0:
+			assert_str(brush.redo_hash).is_equal(original)
+	brush.teardown()
+
+
+func test_disabled_spacing_skips_the_spatial_grid() -> void:
+	var brush := TestBrush.new(null)
+	brush._grid_add(Vector2(3, -1), 0.0)
+	assert_int(brush._spacing_grid.size()).is_zero()
+	brush._grid_add(Vector2(3, -1), 2.0)
+	assert_bool(brush._spacing_grid.has(Vector2i(1, -1))).is_true()
