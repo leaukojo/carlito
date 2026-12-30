@@ -54,10 +54,9 @@ const MAX_FRONT_LIFT_TICKS := 0
 const KNOWN_TRACKING_FAILS: Array[String] = []
 
 # --- coast-down pass (opt-in: pass the `coast` flag) ----------------------
-## Cuts throttle at settled top speed and measures the deceleration. The gear byte stays D, so
-## the engine's overrun stays in: it is printed beside the declared resistance
-## model `0.5 * 1.225 * drag_area * v^2 + crr * m * g` (the fitted tyre's crr, `MeasureRig.crr`),
-## both averaged per tick.
+## Cuts throttle at the end of acceleration. Compare declared resistance plus the tyre force
+## beyond rolling with measured deceleration. On stepped boxes also show the zero-fuel, in-gear
+## overrun estimate. A slipping coupling need not transmit that torque.
 ## Also reports chassis contacts: RayWheel is a raycast, so any contact is the hull scraping.
 const COAST_SECONDS := 5.0
 
@@ -578,8 +577,9 @@ var _coast_overrun := 0.0    ## N at the road, `Drivetrain.overrun_torque` summe
 ## kg the crank adds to the rig while its coupling is locked, `J G^2 / (eta r^2)` (the overrun
 ## direction's reflection), summed the same way
 var _coast_crank_kg := 0.0
+var _coast_locked := 0
 var _coast_ticks := 0
-var _coast_tyres := 0.0      ## N, retarding tyre force over the rig's wheels, summed the same way
+var _coast_tyres := 0.0      ## N, retarding tyre force beyond rolling, summed over the rig
 var _contact_peak := 0
 var _contact_t0 := -1.0
 var _contact_t1 := -1.0
@@ -1228,6 +1228,7 @@ func _reset_pass(phase: Phase) -> void:
 	_coast_overrun = 0.0
 	_coast_crank_kg = 0.0
 	_coast_tyres = 0.0
+	_coast_locked = 0
 	_coast_ticks = 0
 	_contact_peak = 0
 	_contact_t0 = -1.0
@@ -2585,55 +2586,80 @@ func _report_accel(capped: bool) -> void:
 		print("  %-13s : %s" % ["hull contacts", _contact_label("accel")])
 		_current["accel_contacts"] = _contact_label("accel")
 		# The speed actually held, not `_peak`: a capped or lost run is not at its peak here.
-		var v0 := v
-		_reset_pass(Phase.COAST)
-		_coast_v0 = v0
+		_begin_coast(v)
 		MeasureRig.drive(0.0, 0.0)
 		return
 	_car.respawn()
 	_reset_pass(Phase.TRACKING)
 
 
-## Throttle is already released; just watch it slow down.
-func _tick_coast() -> void:
+## BaseVehicle publishes velocity before the forces it just solved have been integrated.
+## Count the solve at the starting speed and exclude the solve at the final speed.
+func _begin_coast(speed: float) -> void:
+	_reset_pass(Phase.COAST)
+	_coast_v0 = speed
+	_sample_coast()
+
+
+func _sample_coast() -> void:
 	for body in MeasureRig.rig_bodies(_car):
 		var bs: GroundDriveSpec = body.spec.ground_drive
 		_coast_declared += VehicleMath.aero_drag(body.linear_velocity.length(), bs.drag_area) \
 				+ VehicleMath.rolling_drag(MeasureRig.crr(body), body.mass * BrakeSizing.G)
 		for w in body.wheels:
-			_coast_tyres -= w.force_long
+			# As in the acceleration balance, rolling is already in declared resistance.
+			_coast_tyres -= w.force_long - w.force_roll
+	_coast_ticks += 1
+	# The CVT byte selects a range. The stepped-gear estimate cannot model its ratio sweep.
+	if Drivetrain.is_cvt(_car.spec):
+		return
 	var dt: Drivetrain = _car.drivetrain
 	_coast_overrun += absf(Drivetrain.overrun_torque(_car.spec, dt.rpm, 0.0, dt.gear_byte)) \
 			/ _car.spec.ground_drive.drive_radius()
 	if dt.coupling_state == Drivetrain.CouplingState.LOCKED:
+		_coast_locked += 1
 		var g := _engaged_ratio(dt.gear_byte)
 		_coast_crank_kg += Drivetrain.crank_inertia(_car.spec) * g * g \
 				/ (maxf(_car.spec.efficiency, 0.05) * pow(_car.spec.ground_drive.drive_radius(), 2.0))
-	_coast_ticks += 1
+
+
+static func _coast_model(c: Dictionary) -> String:
+	if not c.has("overrun_n"):
+		return "fixed-ratio overrun estimate unavailable for CVT"
+	var total: float = c["declared_n"] + c["overrun_n"]
+	return ("declared %.0f N + zero-fuel overrun %.0f N = %.0f N, coupling locked %.1f%% of ticks,"
+			+ " mean reflected crank mass %.0f kg, estimated %.3f m/s^2") % [c["declared_n"],
+			c["overrun_n"], total, 100.0 * c["locked_fraction"], c["crank_kg"], total / (c["mass"] + c["crank_kg"])]
+
+
+static func _coast_road(c: Dictionary) -> String:
+	return "declared %.0f N + tyre retardation excluding rolling %.0f N = %.0f N" % [
+			c["declared_n"], c["tyres_n"], c["declared_n"] + c["tyres_n"]]
+
+
+func _tick_coast() -> void:
 	if _t < COAST_SECONDS:
+		_sample_coast()
 		return
 	var v: float = _car.telemetry.speed
 	var decel := (_coast_v0 - v) / _t          # m/s^2, averaged over the window
 	var all_up := _combination_mass()
 	var declared := _coast_declared / _coast_ticks
-	var overrun := _coast_overrun / _coast_ticks
-	var crank_kg := _coast_crank_kg / _coast_ticks
 	var tyres := _coast_tyres / _coast_ticks
 	print("  %-13s : %.1f -> %.1f km/h in %.1f s = %.3f m/s^2 (%.3f g), %.0f N on %.0f kg"
 			% ["coast-down", _coast_v0 * 3.6, v * 3.6, _t, decel, decel / BrakeSizing.G,
 			decel * all_up, all_up])
-	print("  %-13s : declared resistance %.0f N + engine overrun %.0f N = %.0f N (mean per tick)"
-			% ["  model", declared, overrun, declared + overrun])
-	# The crank turns with the wheels while its coupling is locked, so it is decelerated too.
-	print("  %-13s : the locked crank adds %.0f kg (J G^2 / eta r^2), so the model decelerates"
-			% ["", crank_kg] + " %.3f m/s^2" % ((declared + overrun) / (all_up + crank_kg)))
-	# What reached the road: the overrun less what the wheels' own spin absorbs or gives back.
-	print("  %-13s : the tyres carried %.0f N of retardation, so declared + tyres = %.0f N"
-			% ["", tyres, declared + tyres])
-	print("  %-13s : %s" % ["hull contacts", _contact_label("coast")])
-	_current["coast"] = {"v0_kmh": _coast_v0 * 3.6, "v1_kmh": v * 3.6, "t": _t,
+	var coast := {"v0_kmh": _coast_v0 * 3.6, "v1_kmh": v * 3.6, "t": _t,
 			"decel": decel, "decel_g": decel / BrakeSizing.G, "force_n": decel * all_up, "mass": all_up,
-			"declared_n": declared, "overrun_n": overrun, "tyres_n": tyres, "crank_kg": crank_kg}
+			"declared_n": declared, "tyres_n": tyres}
+	if not Drivetrain.is_cvt(_car.spec):
+		coast["overrun_n"] = _coast_overrun / _coast_ticks
+		coast["crank_kg"] = _coast_crank_kg / _coast_ticks
+		coast["locked_fraction"] = float(_coast_locked) / _coast_ticks
+	print("  %-13s : %s" % ["  model", _coast_model(coast)])
+	print("  %-13s : %s" % ["  road", _coast_road(coast)])
+	print("  %-13s : %s" % ["hull contacts", _contact_label("coast")])
+	_current["coast"] = coast
 	_current["coast_contacts"] = _contact_label("coast")
 	MeasureRig.drive(100.0, 0.0)
 	_car.respawn()
@@ -4607,8 +4633,8 @@ func _report_lines(e: Dictionary) -> Array[String]:
 		var c: Dictionary = e["coast"]
 		lines.append("| coast-down | %.1f -> %.1f km/h in %.1f s = %.3f m/s^2 (%.3f g), %.0f N on %.0f kg | — |"
 				% [c["v0_kmh"], c["v1_kmh"], c["t"], c["decel"], c["decel_g"], c["force_n"], c["mass"]])
-		lines.append("| coast model | declared %.0f N + overrun %.0f N = %.0f N; tyres carried %.0f N | — |"
-				% [c["declared_n"], c["overrun_n"], c["declared_n"] + c["overrun_n"], c["tyres_n"]])
+		lines.append("| coast model | %s | — |" % _coast_model(c))
+		lines.append("| coast road forces | %s | — |" % _coast_road(c))
 		lines.append("| hull contacts (accel) | %s | — |" % e.get("accel_contacts", "n/a"))
 		lines.append("| hull contacts (coast) | %s | — |" % e["coast_contacts"])
 	lines.append("")

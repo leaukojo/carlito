@@ -198,3 +198,47 @@ func test_report_distinguishes_unsourced_figures_from_missed_measurements() -> v
 	ref.erase("quarter_mile_s")
 	assert_array(host._report_lines(entry)).contains(["| quarter mile | 16.25 s @ 125.5 km/h | 124 km/h |"])
 	host.free()
+
+
+func test_coast_counts_the_starting_solve_and_only_the_force_beyond_rolling() -> void:
+	var host := Measure.new()
+	var car := BaseVehicle.new()
+	host._car = car
+	car.spec = VehicleCatalog.spec_in(VehicleCatalog.scene_of("sedan"))
+	car.drive = WheelDrive.new(car, car.spec)
+	car.drivetrain = Drivetrain.new(car.spec)
+	car.drivetrain.gear_byte = 1
+	car.drivetrain.coupling_state = Drivetrain.CouplingState.SLIPPING
+	var wheel := car.wheels[0]
+	wheel.force_long = -120.0
+	wheel.force_roll = -20.0
+	host._begin_coast(12.0)
+	assert_int(host._coast_ticks).is_equal(1)
+	assert_float(host._coast_tyres).is_equal(100.0)
+	assert_float(host._coast_crank_kg).is_zero()
+	# A driving wheel can give back force. Keep its sign through the average.
+	wheel.force_long = 10.0
+	car.drivetrain.coupling_state = Drivetrain.CouplingState.LOCKED
+	host._t = 0.5
+	host._tick_coast()
+	assert_int(host._coast_ticks).is_equal(2)
+	assert_int(host._coast_locked).is_equal(1)
+	assert_float(host._coast_crank_kg).is_greater(0.0)
+	assert_float(host._coast_tyres).is_equal(70.0)
+	host._begin_coast(8.0)
+	assert_int(host._coast_ticks).is_equal(1)
+	assert_int(host._coast_locked).is_equal(1)
+	assert_float(host._coast_tyres).is_equal(-30.0)
+	car.free()
+	host.free()
+
+
+func test_coast_report_keeps_road_forces_when_the_fixed_ratio_model_cannot_apply() -> void:
+	var host := Measure.new()
+	var coast := {"v0_kmh": 30.0, "v1_kmh": 20.0, "t": 5.0, "decel": 0.56, "decel_g": 0.057,
+			"force_n": 560.0, "mass": 1000.0, "declared_n": 200.0, "tyres_n": 360.0}
+	var entry := {"variant": "tractor-cvt", "family": "tractor", "coast": coast, "coast_contacts": "none"}
+	assert_array(host._report_lines(entry)).contains([
+			"| coast model | fixed-ratio overrun estimate unavailable for CVT | — |",
+			"| coast road forces | declared 200 N + tyre retardation excluding rolling 360 N = 560 N | — |"])
+	host.free()
