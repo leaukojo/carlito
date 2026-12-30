@@ -33,6 +33,28 @@ work. Keep the independent whole-rig energy check. This changes the
 meaning of a diagnostic and introduces dependence on the trailer
 measurement. A nominal torque split alone misses full-pedal behavior.
 
+## Grade command boundaries
+
+[Parking, rollback and climb probes](sessions/2026-12-30-park-creep.md).
+These are independent developer-command decisions. Existing grade
+proposals above remain separate.
+
+- **Zero pedal.** Honor explicit `pedal=0` as no throttle in climb
+  and rollback. Omission still defaults to full. Decide the analogous
+  ramp override with TC separately. Validate the input first so a typo
+  cannot become a zero request. This changes a previously full-power run.
+- **Farm tipper.** Reject `tipper` on variants without that drawbar
+  attachment before running a job, naming incompatible variants in a
+  mixed selection. Preserve tractor runs. This would prevent a semi
+  attaching the farm trailer and a sedan silently ignoring the request.
+- **Rolled parking.** Reject `rolled` with `hand`, `cross` or `doc=park`
+  before setup. Preserve `rolled` alone and `pawl rolled`. These
+  combinations currently bypass neutral release or risk incomplete
+  preset tables. Guard guide generation without editing guide prose.
+- **Negative climb grades.** Reject negative `grade=` for climb mode.
+  Its start geometry assumes an uphill ramp. A negative argument now
+  yields a one-tick PASS without exercising a shift. Keep flat starts.
+
 ## Stable collision names for standalone bakes
 
 [Trial and evidence](sessions/2026-12-29-bake-hashes.md). Assign shape names
