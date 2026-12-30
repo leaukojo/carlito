@@ -3,19 +3,15 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
-## Tractor measurement selections
+## Incomplete flat stop series
 
-[Reproduction and controls](sessions/2026-12-30-report-writes.md).
-Two independent command-line decisions. Each would exit 1 before
-measurement for an invocation that currently exits 0.
-
-- Reject `plough course governor` with a message to run the probes
-  separately. The course skips the governor gate but retains its
-  throttle. This would remove the current combined course experiment.
-- Reject non-carried or unknown explicit hitch filters and list the
-  four mounted choices. Drawbar selections currently measure only
-  the bare tractor. Preserve `none` and `bobtail` for bare readings
-  and omitted or empty filters for all carried implements.
+[Measured timeouts](sessions/2026-12-30-tractor-modes.md). At the
+120 s limit a semi still doing 35 km/h contributed a 1938.1 m
+“stop” and accelerated into the next trial. End the series when it
+misses its speed target, report the timeout and retain only earlier
+completed stops. Do not replace dependent doc tables with incomplete
+measurements. This skips subsequent trials after a timeout. Preserve
+valid partial-speed tests, exit rules and physical controls.
 
 ## Stable collision names for standalone bakes
 
