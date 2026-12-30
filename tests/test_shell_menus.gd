@@ -1510,13 +1510,14 @@ func test_boot_spawn_point_moves_the_body_and_respawn_returns_there() -> void:
 	var snow: VehicleSpawn = boot._spawn_points()[3]
 	boot._on_spawn_picked(3)
 	assert_object(boot._level.vehicle).is_same(body)
-	var at := Vector2(body.global_position.x, body.global_position.z)
-	var want := Vector2(snow.global_position.x, snow.global_position.z)
-	assert_float(at.distance_to(want)).is_less(0.01)
-	body.global_position += Vector3(30.0, 0.0, 0.0)
+	# The marker floats above the pad. The saved pose must put the tyres on it.
+	const Arena := preload("res://tools/gen_car_arena.gd")
+	var want := snow.global_position
+	want.y = Arena.Y_PLATEAU + body.rest_ride_height()
+	assert_float(body.global_position.distance_to(want)).is_less(0.01)
+	body.global_position += Vector3(30.0, 1.0, 0.0)
 	boot._respawn()
-	at = Vector2(body.global_position.x, body.global_position.z)
-	assert_float(at.distance_to(want)).is_less(0.01)
+	assert_float(body.global_position.distance_to(want)).is_less(0.01)
 
 	_run_challenge(boot, ChallengeRegistry.def_of("car_box_stop"))
 	_check_active_level(boot)
