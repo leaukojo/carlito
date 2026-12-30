@@ -271,8 +271,10 @@ func drive_span() -> Vector2:
 ## Hides the driving layer for a challenge (Pad drops anything held as it hides).
 func set_driving_locked(on: bool) -> void:
 	if on and not _driving_locked:
-		# Locked ticks skip poll(). A pending HAND tap belongs to the outgoing body.
+		# Locked ticks skip poll(). Parking and manual gear requests belong to the outgoing body.
 		_edges[&"parking_brake_toggle"] = false
+		_edges[KEY_SHIFT_DOWN] = false
+		_edges[KEY_SHIFT_UP] = false
 	_driving_locked = on
 	_driving.visible = _driving_shown and not _driving_locked
 
