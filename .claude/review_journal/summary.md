@@ -62,11 +62,14 @@ awaits a decision. Pause broad measurement passes.
 redirects, the shell fixture and pending vehicle scenes. See the gearbox
 and outgoing trailer [decisions](proposals.md) before changing gameplay.
 
-- **Level setup (13/14)** [auto]. Follow one shipped road spawn through
-  marker selection, ground lookup and baked collision. Compare the first
-  placement with a later respawn at the same marker. Exclude the known
-  outgoing trailer case. Stop if differences are ordinary suspension travel
-  or authored placement. Do not regenerate levels or migrate bake names.
+[Road placement](sessions/2026-12-30-road-placement.md) checked on
+Level 2 and Car Arena. The pad regression now covers height.
+
+- **Pad surfaces (13/14)** [auto]. Follow the arena's asphalt, wet
+  and snow pads from authoring channels to the first grounded wheel
+  samples after spawn selection. Check for stale grip after a move.
+  Compare only actual contact points. Leave authored surfaces and
+  bake outputs unchanged.
 
 ### Targeted land review complete
 
@@ -173,8 +176,8 @@ Sizes are GDScript lines at 716bf06, rounded (8a–b at d21d27d). A unit's tests
 | 10 | UI | `src/ui/`, `tests/test_dashboard.gd` | 5.8k | | [Spawn controls](sessions/2026-12-30-control-refresh.md) fixed. [Touch lock](sessions/2026-12-29-hand-lock.md) and [retry](sessions/2026-12-29-start-up.md) partial. |
 | 11 | Shell | `src/shell/`, `tests/test_boot_params.gd` | 1.9k | | [Level transitions and fixture](sessions/2026-12-30-level-transitions.md) checked. [Challenge results](sessions/2026-12-30-restart-and-linkage.md) fixed. [Saved control values](sessions/2026-12-30-control-refresh.md) fixed. [Fitted controls and first-tick tyres](sessions/2026-12-30-implement-guard.md) checked. Failed threaded level loads released before fallback (`sessions/2026-12-28-failed-load.md`). Full review pending. |
 | 12 | Challenges | `src/challenges/`, `tests/test_challenge_*.gd` | 1.7k | | [Result panel and tie reload](sessions/2026-12-30-restart-and-linkage.md) fixed. Ring crossings fixed (`sessions/2026-12-28-ring-crossings.md`). First flash timeout fixed (`sessions/2026-12-28-first-flash.md`). Other challenge logic open. |
-| 13 | Levels | `src/levels/`, `src/physics/`, `src/water/` | 2.2k | | [Obsolete pending scenes](sessions/2026-12-30-level-transitions.md) released on collection. Pending variant loads collected on exit (`sessions/2026-12-28-level-warm.md`). Headless RID errors isolated (see Queue). Remaining level review open. |
-| 14 | Kit runtime | `kit/bake/`, `kit/helpers/`, `kit/terrain/`, `tests/test_bake.gd`, `test_road.gd`, `docs/level_kit.md` | 4.3k | | |
+| 13 | Levels | `src/levels/`, `src/physics/`, `src/water/` | 2.2k | | [Obsolete pending scenes](sessions/2026-12-30-level-transitions.md) released on collection. Pending variant loads collected on exit (`sessions/2026-12-28-level-warm.md`). Headless RID errors isolated (see Queue). [Road placement](sessions/2026-12-30-road-placement.md) checked. Remaining level review open. |
+| 14 | Kit runtime | `kit/bake/`, `kit/helpers/`, `kit/terrain/`, `tests/test_bake.gd`, `test_road.gd`, `docs/level_kit.md` | 4.3k | | [Baked road placement](sessions/2026-12-30-road-placement.md) checked. |
 | 15 | Kit editor addon | `addons/carlito_kit/`, `docs/guide/making-a-level.md` | 5.1k | | |
 | 16a | Measure tools: `measure_vehicles` host | `measure_vehicles.gd`'s args, queue, spawn, accel / launch trace and gates, tracking, coast, braking, report and doc tables; `docs/vehicle_measurements.md` | 2.8k + 0.7k doc | | split from 16 in 4b9a9f3; the rule and the pass contract: `sessions/2026-11-26-measure-split.md` [Selection, verdicts and strip labels](sessions/2026-12-30-measure-selection.md) partial. [Report writes](sessions/2026-12-30-report-writes.md) checked. [Peak, references and brake outcomes](sessions/2026-12-30-report-metrics.md) checked. [Coast accounting](sessions/2026-12-30-coast-forces.md) checked. [Launch dwell, handover and cuts](sessions/2026-12-30-launch-timing.md) checked. Front axle transfer gates and doc table review remain partial. |
 | 16b | Measure tools: lateral and cruise | `measure_vehicles.gd`'s cornering, step, sine, ESC reference, circle, cruise probes; `tests/test_measure_sine.gd`, `test_measure_settle.gd` | 1.8k + 0.2k tests | | [Shared hunting gate](sessions/2026-12-30-launch-timing.md) and sedan cruise control run. [Pulse duty](sessions/2026-12-30-pulse-duty.md) checked. [Wind failures](sessions/2026-12-30-wind-and-mounts.md) fixed. Timing pending. |
