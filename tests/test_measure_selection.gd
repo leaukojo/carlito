@@ -242,3 +242,49 @@ func test_coast_report_keeps_road_forces_when_the_fixed_ratio_model_cannot_apply
 			"| coast model | fixed-ratio overrun estimate unavailable for CVT | — |",
 			"| coast road forces | declared 200 N + tyre retardation excluding rolling 360 N = 560 N | — |"])
 	host.free()
+
+
+func test_launch_dwell_and_slip_count_only_ticks_in_the_reported_state() -> void:
+	var host := Measure.new()
+	var car := BaseVehicle.new()
+	host._car = car
+	car.spec = VehicleCatalog.spec_in(VehicleCatalog.scene_of("race"))
+	car.telemetry = VehicleTelemetry.new()
+	car.drivetrain = Drivetrain.new(car.spec)
+	var dt := car.drivetrain
+	var hz := Engine.physics_ticks_per_second
+	host._gate = {"gear": 1, "first_tick": 1, "dwell_min": INF, "shifts": []}
+	host._trace_ticks = hz
+	dt.gear_byte = 2
+	dt.coupling_state = Drivetrain.CouplingState.SLIPPING
+	dt.coupling_torque = 40.0
+	host._sample_handover()
+	var first: Dictionary = host._gate["shifts"][0]
+	assert_float(host._gate["dwell_min"]).is_equal(float(hz - 1) / hz)
+	assert_bool(first.has("slip_s")).is_false()
+	host._trace_ticks += 1
+	dt.coupling_state = Drivetrain.CouplingState.LOCKED
+	dt.coupling_torque = -50.0
+	host._sample_handover()
+	assert_float(first["slip_s"]).is_equal(1.0 / hz)
+	assert_float(first["tc_peak"]).is_equal(50.0)
+	host._trace_ticks = hz * 2
+	dt.gear_byte = 3
+	host._sample_handover()
+	assert_float(host._gate["shifts"][1]["slip_s"]).is_zero()
+	assert_int(host._gate["dwell_gear"]).is_equal(1)
+	car.free()
+	host.free()
+
+
+func test_opposite_shifts_exactly_one_second_apart_clear_the_hunting_gate() -> void:
+	var shifts := [{"from": 1, "to": 2, "t": 0.0}, {"from": 2, "to": 1, "t": 0.0}]
+	var t := 0.0
+	for tick in range(1, 176):
+		t += 1.0 / 60.0
+		if tick == 115:
+			shifts[0]["t"] = t
+	shifts[1]["t"] = t
+	assert_bool(Measure._hunting_gate(shifts)[0]).is_true()
+	shifts[1]["t"] = t - 1.0 / 60.0
+	assert_bool(Measure._hunting_gate(shifts)[0]).is_false()

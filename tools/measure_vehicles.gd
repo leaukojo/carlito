@@ -1507,17 +1507,48 @@ func _print_launch() -> void:
 			print("  %-13s : %s" % ["launch 0-%.0f" % kmh, _loss_label(_launch[kmh])])
 
 
+## Count the ticks observed in each gear. The shift tick belongs to the incoming gear,
+## including on the first shift out of the launch gear.
+func _sample_handover() -> void:
+	var dt: Drivetrain = _car.drivetrain
+	var gear := dt.gear_byte
+	if gear != int(_gate["gear"]):
+		var from := int(_gate["gear"])
+		var dwell := float(_trace_ticks - int(_gate["first_tick"])) / Engine.physics_ticks_per_second
+		if dwell < float(_gate["dwell_min"]):
+			_gate["dwell_min"] = dwell
+			_gate["dwell_gear"] = from
+		var rec := MeasureRig.shift_record(_car, _t, from, gear)
+		rec["slip_ticks"] = 0
+		rec["tc_peak"] = 0.0
+		(_gate["shifts"] as Array).append(rec)
+		_gate["slipping"] = rec
+		_gate["gear"] = gear
+		_gate["first_tick"] = _trace_ticks
+	# The shift's handover: its ticks until the coupling locks (or the converter's law takes it), and
+	# the peak torque it carried at the crank.
+	var slipping: Dictionary = _gate.get("slipping", {})
+	if not slipping.is_empty():
+		slipping["tc_peak"] = maxf(float(slipping["tc_peak"]), absf(dt.coupling_torque))
+		# The closing solve contributes torque, but its published state is already locked.
+		if dt.coupling_state == Drivetrain.CouplingState.SLIPPING and not dt.converting:
+			slipping["slip_ticks"] = int(slipping["slip_ticks"]) + 1
+		else:
+			slipping["slip_s"] = float(slipping["slip_ticks"]) / Engine.physics_ticks_per_second
+			_gate["slipping"] = {}
+
+
 ## One tick of the launch trace (§ launch trace): its line on cadence (and on every gear change
 ## inside the launch), then the gates' running state until the launch window closes. Every field is
 ## the state the car's last tick left, read as `_sample_launch` reads it; the two cuts are the ones
-## that shaped that tick (`_latch_cuts`), so a CUT line reads fuel 0.
+## that shaped that tick (`_latch_cuts`), before fuel floors and rev matching.
 func _sample_gates() -> void:
 	var spec: VehicleSpec = _car.spec
 	var dt: Drivetrain = _car.drivetrain
 	var v: float = _car.telemetry.speed
 	var gear := dt.gear_byte
 	if _gate.is_empty():
-		_gate = {"open": true, "end": "", "end_t": 0.0, "gear": gear, "since": 0.0, "shifts": [],
+		_gate = {"open": true, "end": "", "end_t": 0.0, "gear": gear, "first_tick": 1, "shifts": [],
 				"dwell_min": INF, "dwell_gear": gear, "limiter": 0, "cut": false, "cuts": [],
 				"gap": {"over": -INF}, "shift_gap": {"over": -INF}, "events": [], "a_peak": 0.0, "a_peak_t": 0.0, "lifted": 0, "pitch": [],
 				"h_l": (_car.global_transform * _car.center_of_mass).y
@@ -1539,28 +1570,7 @@ func _sample_gates() -> void:
 	if not _gate["open"]:
 		return
 	var road_omega := v / dt.road_radius
-	if shifted:
-		var from := int(_gate["gear"])
-		var dwell := _t - float(_gate["since"])
-		if dwell < float(_gate["dwell_min"]):
-			_gate["dwell_min"] = dwell
-			_gate["dwell_gear"] = from
-		var rec := MeasureRig.shift_record(_car, _t, from, gear)
-		rec["slip_ticks"] = 0
-		rec["tc_peak"] = 0.0
-		(_gate["shifts"] as Array).append(rec)
-		_gate["slipping"] = rec
-		_gate["gear"] = gear
-		_gate["since"] = _t
-	# The shift's handover: its ticks until the coupling locks (or the converter's law takes it), and
-	# the peak torque it carried at the crank.
-	var slipping: Dictionary = _gate.get("slipping", {})
-	if not slipping.is_empty():
-		slipping["slip_ticks"] = int(slipping["slip_ticks"]) + 1
-		slipping["tc_peak"] = maxf(float(slipping["tc_peak"]), absf(dt.coupling_torque))
-		if dt.coupling_state != Drivetrain.CouplingState.SLIPPING or dt.converting:
-			slipping["slip_s"] = float(slipping["slip_ticks"]) / Engine.physics_ticks_per_second
-			_gate["slipping"] = {}
+	_sample_handover()
 	if cut:
 		_gate["limiter"] = int(_gate["limiter"]) + 1
 		if not _gate["cut"]:
@@ -1877,7 +1887,8 @@ static func _hunting_gate(shifts: Array) -> Array:
 			label = "shortest %.2f s between opposite shifts (%s>%s, %s>%s at %.2f s)" % [dt,
 					MeasureRig.gear_label(a["from"]), MeasureRig.gear_label(a["to"]),
 					MeasureRig.gear_label(b["from"]), MeasureRig.gear_label(b["to"]), b["t"]]
-	return [gap >= GATE_MIN_GEAR_S, label + ", floor %.2f s" % GATE_MIN_GEAR_S]
+	# Subtracting two accumulated tick times can put exactly one second just below the floor.
+	return [gap >= GATE_MIN_GEAR_S - 1e-9, label + ", floor %.2f s" % GATE_MIN_GEAR_S]
 
 
 ## The driven wheels' mean spin (rad/s), as `WheelDrive.drive_omega` hands it to
