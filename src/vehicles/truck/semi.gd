@@ -24,6 +24,12 @@ func _ready() -> void:
 	_trailer_id = TrailerCatalog.first()
 
 
+## Remove the trailer before the next body's placement ray can hit it.
+func release_level_items() -> void:
+	if _fifth_wheel != null:
+		_fifth_wheel.uncouple()
+
+
 ## E cycles the trailer: box -> tipper -> tanker -> flatbed -> bobtail -> round. Refuses only a
 ## coupling while the rig is moving (the trailer would be laid at a pose the tractor has left);
 ## dropping one is never refused.

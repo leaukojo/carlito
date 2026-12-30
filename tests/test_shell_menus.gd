@@ -1735,3 +1735,64 @@ func _check_first_tyre_tick(car: BaseVehicle, id: String) -> void:
 		assert_float(wheel.rolling_crr).is_equal_approx(crr, 1e-9)
 	car._physics_process(1.0 / 60.0)
 	assert_float(car.drivetrain.rolling_crr).is_equal_approx(crr, 1e-9)
+
+
+## A redirect emits the gearbox pick while the outgoing family is still active.
+func test_level_load_applies_the_session_gearbox_to_the_incoming_family() -> void:
+	var boot := _booted()
+	boot._settings = UserSettings.new("")
+	boot._on_gearbox_picked(true)
+	var sea := LevelRegistry.home_of("boat")
+	boot._on_level_chosen(sea)
+	_finish_rendered_load(boot, sea)
+	_check_local_gearbox(boot, false)
+
+	boot._open_vehicle_select()
+	var sel := boot._overlays.back() as VehicleSelect
+	sel._on_family_pressed("truck")
+	sel._on_variant_pressed("semi-conventional")
+	sel._on_gearbox_pressed(true)
+	sel._drive_btn.pressed.emit()
+	sel._confirm_load.pressed.emit()
+	_finish_rendered_load(boot, LevelRegistry.home_of("truck"))
+	assert_str(GameState.current_variant).is_equal("semi-conventional")
+	_check_local_gearbox(boot, true)
+
+	_run_challenge(boot, ChallengeRegistry.def_of("car_start_up"))
+	assert_bool(InputRouter.manual_gearbox()).is_false()
+	boot._end_challenge()
+	_check_local_gearbox(boot, true)
+	boot._on_gearbox_picked(false)
+	_check_local_gearbox(boot, false)
+
+
+func _check_local_gearbox(boot: Boot, manual: bool) -> void:
+	assert_bool(InputRouter.manual_gearbox()).is_equal(manual)
+	boot._touch._process(0.0)
+	var shifts := boot._touch._gated.filter(func(row: Dictionary) -> bool: return row.id == &"shift")
+	assert_int(shifts.size()).is_equal(1)
+	assert_bool(shifts[0].node.visible).is_equal(manual)
+
+
+## The spawn ray must see the road even while the old trailer straddles the marker.
+func test_garage_replacement_does_not_spawn_on_the_outgoing_trailer() -> void:
+	var boot := _booted()
+	for variant: String in ["semi", "tractor-cvt"]:
+		boot._on_vehicle_picked(variant)
+		if variant == "tractor-cvt":
+			boot._on_attachment_picked(ImplementCatalog.TOWED[0])
+		var rig: BaseVehicle = boot._level.vehicle
+		for i in TowHost.SPAWN_COUPLE_TICKS:
+			rig._physics_process(1.0 / 60.0)
+		var host := rig.get_node("FifthWheel" if variant == "semi" else "Drawbar") as TowHost
+		var trailer := host.trailer
+		rig.spawn_transform.origin.z -= 4.0
+		rig.respawn()
+		boot._on_vehicle_picked("sedan")
+		assert_bool(trailer.is_inside_tree()).is_false()
+		assert_bool(trailer.is_queued_for_deletion()).is_true()
+		var car: BaseVehicle = boot._level.vehicle
+		# Flatland's ground is at y=0.
+		assert_float(car.global_position.y).is_equal_approx(car.rest_ride_height(), 0.001)
+		boot._respawn()
+		assert_float(car.global_position.y).is_equal_approx(car.rest_ride_height(), 0.001)

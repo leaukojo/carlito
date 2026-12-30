@@ -811,6 +811,7 @@ func _finish_load(scene: PackedScene) -> void:
 	_level.vehicle_changed.connect(_on_vehicle_changed)
 	_fit_tyre()  # the level's _ready spawned before vehicle_changed was connected
 	_fit_next_attachment()
+	_apply_gearbox()  # the selector applied the pick to the outgoing family before this load
 	_bind_hud()
 	_set_hud_visible(true)
 	CoachCue.maybe_coach(GameState.current_vehicle, _ui)

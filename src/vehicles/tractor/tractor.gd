@@ -38,6 +38,12 @@ func _ready() -> void:
 	_set_implement(ImplementCatalog.first())
 
 
+## Remove the trailer before the next body's placement ray can hit it.
+func release_level_items() -> void:
+	if _drawbar != null:
+		_drawbar.uncouple()
+
+
 ## Advance to the next E-cycle entry, DETACHED included. Refuses a towed entry while moving: a
 ## trailer must be laid at a pose the tractor has not already left.
 func cycle_implement() -> void:
