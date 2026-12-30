@@ -3,6 +3,14 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
+## Refresh controls after delayed coupling
+
+[Five simulated routes](sessions/2026-12-30-spawn-controls.md) show that
+a newly spawned semi tipper lacks touch PTO and TIP and the farm tipper
+lacks SCV. A held L1 legend also misses these controls. Approve refreshing
+both via the existing attachment change notification once the gameplay
+trailer couples? Keep the showroom, refusal handling and input rules intact.
+
 ## Stable collision names for standalone bakes
 
 [Trial and evidence](sessions/2026-12-29-bake-hashes.md). Assign shape names
