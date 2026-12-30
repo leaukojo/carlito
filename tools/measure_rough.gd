@@ -215,6 +215,13 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 	_level = (load(Layout.LEVEL_PATH) as PackedScene).instantiate() as Level
+	var rejected := _unsupported_variant(_level.info)
+	if rejected != "":
+		printerr("rough ground does not allow '%s' — expected a vehicle in: %s"
+				% [rejected, ", ".join(_level.info.allowed_vehicles)])
+		_level.free()
+		get_tree().quit(1)
+		return
 	_level.initial_variant = String(_configs[0]["variant"])
 	add_child(_level)
 	var driver := "pedal slip-limited on the worst driven wheel (tc)" if _tc \
@@ -260,6 +267,16 @@ func _course_length() -> float:
 	return Vector2(d.x, d.z).length()
 
 
+## Level can fall back to its default at startup or retain the previous body on a
+## refused switch. Reject the whole lane sweep before measuring either under a wrong name.
+func _unsupported_variant(info: LevelInfo) -> String:
+	for config in _configs:
+		var variant := String(config["variant"])
+		if not info.allows(variant):
+			return variant
+	return ""
+
+
 func _next_config() -> void:
 	if _configs.is_empty():
 		if _course == null:   # a course run's line is its table
@@ -275,6 +292,10 @@ func _next_config() -> void:
 	if _level.vehicle == null or GameState.current_variant != variant:
 		_level.set_vehicle(variant)
 	_car = _level.vehicle
+	if _car == null or GameState.current_variant != variant:
+		printerr("rough ground could not spawn '%s'" % variant)
+		get_tree().quit(1)
+		return
 	MeasureRig.unfit_esc(_car)
 	if _course != null:
 		if _car.has_method(&"set_attachment"):

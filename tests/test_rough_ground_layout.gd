@@ -101,3 +101,15 @@ func test_filtered_table_keeps_repeated_trials_under_the_selected_patch() -> voi
 	for patch in Layout.PATCHES:
 		assert_str(header).contains(patch["name"])
 	probe.free()
+
+
+func test_rough_sweep_rejects_disallowed_variants_even_after_a_valid_one() -> void:
+	var probe := Rough.new()
+	var info := preload("res://src/levels/dev/rough_ground/rough_ground_info.tres")
+	probe._configs.assign(Rough.BASELINE)
+	assert_str(probe._unsupported_variant(info)).is_empty()
+	probe._configs.append({"variant": "boat-speed-a"})
+	assert_str(probe._unsupported_variant(info)).is_equal("boat-speed-a")
+	probe._configs.assign([{"variant": "boat-speed-a"}])
+	assert_str(probe._unsupported_variant(info)).is_equal("boat-speed-a")
+	probe.free()
