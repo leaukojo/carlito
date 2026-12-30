@@ -3823,8 +3823,11 @@ func _tick_cruise(delta: float) -> void:
 	var window := _t - _cr_t0
 	# RUN_LENGTH used: the ground ends a margin past it (`MeasureRig.add_ground`).
 	if _car.global_position.z <= START_Z - RUN_LENGTH + 50.0:
-		print("  %-13s : at %.0f km/h it ran out %.0f s into the window; the rest skipped"
-				% ["strip", _cr_target * 3.6, window])
+		print("  %-13s : strip ran out (target %.0f km/h), %.0f s into the window; the rest skipped"
+				% [_cruise_label() if _cr_stage == Cruise.APPROACH else "strip",
+					_cr_target * 3.6, window])
+		if _cr_stage == Cruise.APPROACH:
+			_record_unheld_cruise(v)
 		_cruise_gates()
 		_next_cruise_speed()
 		return
@@ -3861,6 +3864,21 @@ func _pulse_pedal(window: float, pi: float) -> float:
 	return 1.0 if fmod(window, _pulse_period) < _pulse_period * _cr_duty else 0.0
 
 
+func _cruise_label() -> String:
+	if _cr_air == Air.HEAD:
+		return "into %.0f m/s" % WIND_HEADTAIL
+	if _cr_air == Air.TAIL:
+		return "with %.0f m/s" % WIND_HEADTAIL
+	return "  re-settled" if _cr_settled else "cruise"
+
+
+func _record_unheld_cruise(v: float) -> void:
+	# One base row per speed. An absent wind result already means "not held".
+	if _cr_air == Air.STILL and not _cr_settled:
+		(_current["cruise"] as Array).append({"kmh": _cr_target * 3.6, "held": false,
+				"now_kmh": v * 3.6})
+
+
 ## The PI pedal on the ramped setpoint, and the settle test on the tick that just ran.
 func _tick_cruise_hold(delta: float, v: float, shifted: bool, window: float) -> void:
 	var dt: Drivetrain = _car.drivetrain
@@ -3881,11 +3899,9 @@ func _tick_cruise_hold(delta: float, v: float, shifted: bool, window: float) -> 
 			return
 		_reset_cruise_hold()  # still drifting: the band held a transient, not a cruise
 	if window >= _seconds:
-		print("  %-13s : %.0f km/h not held in %.0f s (%.1f km/h now, pedal %.2f, %s)" % ["cruise",
+		print("  %-13s : %.0f km/h not held in %.0f s (%.1f km/h now, pedal %.2f, %s)" % [_cruise_label(),
 				_cr_target * 3.6, _seconds, v * 3.6, _cr_pedal, MeasureRig.gear_label(dt.gear_byte)])
-		if not _cr_settled:
-			(_current["cruise"] as Array).append({"kmh": _cr_target * 3.6, "held": false,
-					"now_kmh": v * 3.6})
+		_record_unheld_cruise(v)
 		_cruise_gates()
 		_next_cruise_speed()
 		return
@@ -3912,13 +3928,8 @@ func _report_cruise_hold(window: float) -> void:
 	var floored := (m.x if Drivetrain.is_cvt(_car.spec)
 			else _cr_fuel_sum / maxf(1.0, _cr_ticks)) >= LAUNCH_FLOORED
 	var burn := _cr_burn_sum / maxf(1.0, _cr_ticks)
-	var label := "cruise" if not _cr_settled else "  re-settled"
-	if _cr_air == Air.HEAD:
-		label = "into %.0f m/s" % WIND_HEADTAIL
-	elif _cr_air == Air.TAIL:
-		label = "with %.0f m/s" % WIND_HEADTAIL
 	print(("  %-13s : %.0f km/h in %s at %.0f rpm, pedal %.2f, engine_load %.0f %%, burn %.2f L/h;"
-			+ " settled after %.1f s,") % [label, _cr_target * 3.6,
+			+ " settled after %.1f s,") % [_cruise_label(), _cr_target * 3.6,
 			MeasureRig.gear_label(_car.drivetrain.gear_byte), m.y, m.x, m.z, burn, window]
 			+ " approach fuel peak %.2f, %d shift(s)" % [_cr_fuel_peak, _cr_shifts.size()])
 	if floored:

@@ -312,3 +312,30 @@ func test_pulse_mean_includes_a_partial_period_once_and_respects_fixed_duty() ->
 	assert_int(host._cr_periods).is_equal(5)
 	assert_float(host._cr_duty_sum).is_equal(2.5)
 	host.free()
+
+
+func test_wind_failures_keep_one_base_row_and_identify_each_approach() -> void:
+	var host := Measure.new()
+	host._current = {"variant": "sedan", "cruise": []}
+	host._cr_target = 25.0
+	host._record_unheld_cruise(5.0)
+	host._cr_air = Measure.Air.HEAD
+	assert_str(host._cruise_label()).starts_with("into ")
+	host._record_unheld_cruise(4.0)
+	host._cr_air = Measure.Air.TAIL
+	assert_str(host._cruise_label()).starts_with("with ")
+	host._record_unheld_cruise(6.0)
+	assert_array(host._current["cruise"]).contains_exactly([{"kmh": 90.0, "held": false,
+			"now_kmh": 18.0}])
+	host._sweep.append(host._current)
+	assert_str(host._wind_table().back()).starts_with("| `sedan` | 90 | not held | not held | not held |")
+	host.free()
+
+
+func test_failed_resettle_keeps_the_first_hold() -> void:
+	var host := Measure.new()
+	host._current = {"cruise": [{"held": true}]}
+	host._cr_settled = true
+	host._record_unheld_cruise(10.0)
+	assert_array(host._current["cruise"]).contains_exactly([{"held": true}])
+	host.free()
