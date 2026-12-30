@@ -339,3 +339,16 @@ func test_failed_resettle_keeps_the_first_hold() -> void:
 	host._record_unheld_cruise(10.0)
 	assert_array(host._current["cruise"]).contains_exactly([{"held": true}])
 	host.free()
+
+
+func test_crosswind_marks_allow_clock_roundoff_without_taking_an_early_tick() -> void:
+	var elapsed := 37.5
+	for tick in range(1, 121):
+		elapsed += 1.0 / 60.0
+		if tick in [59, 60, 119, 120]:
+			var mark := 1.0 if tick <= 60 else 2.0
+			assert_bool(Measure._xwind_due(elapsed - 37.5, mark)).is_equal(tick == int(mark * 60))
+	for mark: float in Measure.XWIND_MARKS + [Measure.XWIND_S]:
+		assert_bool(Measure._xwind_due(mark - 2e-9, mark)).is_false()
+		assert_bool(Measure._xwind_due(mark - 1e-9, mark)).is_true()
+		assert_bool(Measure._xwind_due(mark, mark)).is_true()

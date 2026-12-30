@@ -3838,11 +3838,11 @@ func _tick_cruise(delta: float) -> void:
 			_report_kick(v, window)
 	elif _cr_stage == Cruise.XWIND:
 		_xw_yaw_peak = maxf(_xw_yaw_peak, absf(_car.angular_velocity.y))
-		if not _xw_marks.is_empty() and window >= _xw_marks[0]:
+		if not _xw_marks.is_empty() and _xwind_due(window, _xw_marks[0]):
 			var mark: float = _xw_marks.pop_front()
 			print("  %-13s : %s" % ["  at %.0f s" % mark, _xwind_state()])
 			_current["xwind_%.0fs" % mark] = _xwind_figures()
-		if window >= XWIND_S:
+		if _xwind_due(window, XWIND_S):
 			_report_xwind(v)
 	else:
 		var pi := _cruise_pi(delta, v)
@@ -3984,6 +3984,11 @@ func _report_pulse() -> void:
 			MeasureRig.gear_label(int(gears.min())), MeasureRig.gear_label(int(gears.max()))])
 	_cruise_gates()
 	_next_cruise_window()
+
+
+## Subtracting accumulated times can put the 60th tick just below one second.
+static func _xwind_due(window: float, mark: float) -> bool:
+	return window >= mark - 1e-9
 
 
 ## The crosswind window's line: where the body went with the wheel held straight.
