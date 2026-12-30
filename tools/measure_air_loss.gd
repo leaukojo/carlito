@@ -84,12 +84,24 @@ var _cut_speed := 0.0
 var _stop_at := Vector3.ZERO  ## roll: where it first came under STOPPED_MS
 
 
+## variants_arg accepts any catalog name in explicit lists. Validate the entire request
+## before spawning, as a non-truck would leave the physics loop waiting on a null cast.
+static func _truck_variants(which: String) -> Array[String]:
+	var variants := MeasureRig.variants_arg(which, ALL_VARIANTS)
+	for v in variants:
+		if VehicleCatalog.family_of(v) != "truck":
+			printerr("air loss requires a truck, got '%s' — expected one of: %s"
+					% [v, ", ".join(ALL_VARIANTS)])
+			return []
+	return variants
+
+
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	_strict = args.has("strict")
 	MeasureRig.common_flags(args)
 	var which := String(args[0]) if args.size() > 0 else "all"
-	_variants.assign(MeasureRig.variants_arg(which, ALL_VARIANTS))
+	_variants = _truck_variants(which)
 	if _variants.is_empty():
 		get_tree().quit(1)
 		return
@@ -154,6 +166,7 @@ func _physics_process(delta: float) -> void:
 		Ph.SETTLE:
 			MeasureRig.drive(0.0, 100.0)
 			if _t >= SETTLE_S and _ticks > TowHost.SPAWN_COUPLE_TICKS:
+				_check_rig()
 				_to(Ph.SPINUP if _pass == "roll" else Ph.DRAIN)
 		Ph.DRAIN:
 			# Key off (no compressor), the brake pumped: down, up, down...
@@ -243,7 +256,15 @@ func _check(ok: bool, why: String) -> void:
 		_fail = why
 
 
+## A bare tractor can pass every motion threshold. Check after the coupling window
+## and again at the end, so dropping the trailer cannot earn a passing result either.
+func _check_rig() -> void:
+	if _car is SemiTractor:
+		_check(MeasureRig.coupled_host(_car) != null, "semi has no coupled trailer")
+
+
 func _end_pass(what := "") -> void:
+	_check_rig()
 	var ok := _fail == ""
 	_results.append({"variant": _variant, "pass": _pass, "ok": ok})
 	print("  %-18s %-5s %s: %s" % [_variant, _pass, what if ok else _fail, "PASS" if ok else "FAIL"])

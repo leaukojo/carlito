@@ -3,6 +3,7 @@ extends GdUnitTestSuite
 
 const Measure := preload("res://tools/measure_vehicles.gd")
 const Plough := preload("res://tools/measure_vehicles_plough.gd")
+const AirLoss := preload("res://tools/measure_air_loss.gd")
 
 
 func test_plough_defaults_and_explicit_choices() -> void:
@@ -91,3 +92,30 @@ func test_hitch_accepts_carried_and_bare_choices_only() -> void:
 		assert_bool(Measure.HitchPass.valid_filter(choice)).is_true()
 	for choice in ["farm_tipper", "mowre", "box"]:
 		assert_bool(Measure.HitchPass.valid_filter(choice)).is_false()
+
+
+func test_air_loss_requires_an_entire_list_of_trucks() -> void:
+	assert_array(AirLoss._truck_variants("all")).contains_exactly(AirLoss.ALL_VARIANTS)
+	assert_array(AirLoss._truck_variants("semi,firetruck")).contains_exactly(["semi", "firetruck"])
+	assert_array(AirLoss._truck_variants("sedan")).is_empty()
+	assert_array(AirLoss._truck_variants("semi,sedan")).is_empty()
+
+
+func test_air_loss_needs_a_trailer_only_on_a_tractor_unit() -> void:
+	var probe := AirLoss.new()
+	probe._car = TruckVehicle.new()
+	probe._check_rig()
+	assert_str(probe._fail).is_empty()
+	probe._car.free()
+	probe._car = SemiTractor.new()
+	var hitch := TowHost.new()
+	probe._car.add_child(hitch)
+	hitch.trailer = TowedBody.new()
+	probe._check_rig()
+	assert_str(probe._fail).is_empty()
+	hitch.trailer.free()
+	hitch.trailer = null
+	probe._check_rig()
+	assert_str(probe._fail).is_equal("semi has no coupled trailer")
+	probe._car.free()
+	probe.free()
