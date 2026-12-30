@@ -35,6 +35,31 @@ func test_only_a_faster_pass_replaces_the_best() -> void:
 	assert_float(_store().best_time("car_turns")).is_equal(38.0)
 
 
+func test_a_reloaded_tie_is_not_a_new_best_but_one_tick_faster_is() -> void:
+	var dt := 1.0 / 60.0
+	for ticks in [59, 7200]:
+		var elapsed := 0.0
+		for i in ticks:
+			elapsed += dt  # the attempt sums ticks, ConfigFile rounds the result
+		var p := _store()
+		p.reset()
+		assert_bool(p.record_pass("car_start", elapsed)).is_true()
+		var again := _store()
+		assert_bool(again.record_pass("car_start", elapsed)).is_false()
+		assert_bool(again.record_pass("car_start", elapsed + dt)).is_false()
+		assert_bool(again.record_pass("car_start", elapsed - dt)).is_true()
+		assert_float(_store().best_time("car_start")).is_equal_approx(elapsed - dt, 1e-10)
+
+
+func test_one_nanosecond_is_a_tie_and_a_larger_improvement_counts() -> void:
+	var p := _store()
+	assert_bool(p.record_pass("truck_abs", 120.0)).is_true()
+	assert_bool(p.record_pass("truck_abs", 120.0 - 0.5e-9)).is_false()
+	assert_bool(p.record_pass("truck_abs", 120.0 - 1e-9)).is_false()
+	assert_float(p.best_time("truck_abs")).is_equal(120.0)
+	assert_bool(p.record_pass("truck_abs", 120.0 - 1.1e-9)).is_true()
+
+
 func test_unknown_ids_and_nonsense_times_are_ignored() -> void:
 	var p := _store()
 	assert_bool(p.record_pass("ghost", 10.0)).is_false()

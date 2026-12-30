@@ -10,6 +10,8 @@ extends RefCounted
 
 const PATH := "user://challenges.cfg"
 const SECTION := "best"
+## ConfigFile can round a saved time up by a few ulps. A tie must survive reload.
+const TIE_SECONDS := 1e-9
 
 var _path := ""    ## "" = memory only, never written
 var _known := PackedStringArray()
@@ -48,7 +50,7 @@ func best_time(id: String) -> float:
 
 ## Record a pass; true when it is a new best. An unknown id or a nonsense time is ignored.
 func record_pass(id: String, seconds: float) -> bool:
-	if not _known.has(id) or not _valid_time(seconds) or seconds >= best_time(id):
+	if not _known.has(id) or not _valid_time(seconds) or seconds >= best_time(id) - TIE_SECONDS:
 		return false
 	_best[id] = seconds
 	_save()
