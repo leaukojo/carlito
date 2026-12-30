@@ -58,9 +58,15 @@ command boundaries. No change to ramp pedal precedence or TC.
 cover unheld approaches and pending drawbar selection. Crosswind timing
 awaits a decision. Pause broad measurement passes.
 
-- **Home-level redirects (11/13)** [auto]. Check the registry's actual
-  towing destinations against Level's initial variant fallback and Boot's
-  pending attachment. Stop if no supported redirect can mismatch them.
+[Level transitions](sessions/2026-12-30-level-transitions.md) cover home
+redirects, the shell fixture and pending vehicle scenes. See the gearbox
+and outgoing trailer [decisions](proposals.md) before changing gameplay.
+
+- **Level setup (13/14)** [auto]. Follow one shipped road spawn through
+  marker selection, ground lookup and baked collision. Compare the first
+  placement with a later respawn at the same marker. Exclude the known
+  outgoing trailer case. Stop if differences are ordinary suspension travel
+  or authored placement. Do not regenerate levels or migrate bake names.
 
 ### Targeted land review complete
 
@@ -165,9 +171,9 @@ Sizes are GDScript lines at 716bf06, rounded (8a–b at d21d27d). A unit's tests
 | 8b | Arbitration and control availability | `input_router.gd`, `vehicle_input.gd`, `action_registry.gd`, `sources/bridge_source.gd` in `src/input/`, `tests/test_input_arbitration.gd`, `test_action_registry.gd` | 1.8k | | [Local implement presses](sessions/2026-12-30-implement-guard.md) fixed. [Manual shift lock](sessions/2026-12-30-approved-resets.md) fixed. Gear-only fallback tested through BridgeSource (sessions/2026-12-28-input-gear.md). [Rolling auto-hold handoff](sessions/2026-12-29-input-hold.md) covered. [L1 release before Cross](sessions/2026-12-29-pad-release.md) covered. Full review pending. |
 | 9 | Bridge and contract | `src/bridge/`, `contract/`, `tests/test_contract.gd`, `tools/gen_js_contract.mjs` | 0.5k + 1.2k tests | | Read-only contract checks and paired verification (sessions/2026-12-28-contract-check.md). Full review pending. |
 | 10 | UI | `src/ui/`, `tests/test_dashboard.gd` | 5.8k | | [Spawn controls](sessions/2026-12-30-control-refresh.md) fixed. [Touch lock](sessions/2026-12-29-hand-lock.md) and [retry](sessions/2026-12-29-start-up.md) partial. |
-| 11 | Shell | `src/shell/`, `tests/test_boot_params.gd` | 1.9k | | [Challenge results](sessions/2026-12-30-restart-and-linkage.md) fixed. [Saved control values](sessions/2026-12-30-control-refresh.md) fixed. [Fitted controls and first-tick tyres](sessions/2026-12-30-implement-guard.md) checked. Failed threaded level loads released before fallback (`sessions/2026-12-28-failed-load.md`). Full review pending. |
+| 11 | Shell | `src/shell/`, `tests/test_boot_params.gd` | 1.9k | | [Level transitions and fixture](sessions/2026-12-30-level-transitions.md) checked. [Challenge results](sessions/2026-12-30-restart-and-linkage.md) fixed. [Saved control values](sessions/2026-12-30-control-refresh.md) fixed. [Fitted controls and first-tick tyres](sessions/2026-12-30-implement-guard.md) checked. Failed threaded level loads released before fallback (`sessions/2026-12-28-failed-load.md`). Full review pending. |
 | 12 | Challenges | `src/challenges/`, `tests/test_challenge_*.gd` | 1.7k | | [Result panel and tie reload](sessions/2026-12-30-restart-and-linkage.md) fixed. Ring crossings fixed (`sessions/2026-12-28-ring-crossings.md`). First flash timeout fixed (`sessions/2026-12-28-first-flash.md`). Other challenge logic open. |
-| 13 | Levels | `src/levels/`, `src/physics/`, `src/water/` | 2.2k | | Pending variant loads collected on exit (`sessions/2026-12-28-level-warm.md`). Headless RID errors isolated (see Queue). Remaining level review open. |
+| 13 | Levels | `src/levels/`, `src/physics/`, `src/water/` | 2.2k | | [Obsolete pending scenes](sessions/2026-12-30-level-transitions.md) released on collection. Pending variant loads collected on exit (`sessions/2026-12-28-level-warm.md`). Headless RID errors isolated (see Queue). Remaining level review open. |
 | 14 | Kit runtime | `kit/bake/`, `kit/helpers/`, `kit/terrain/`, `tests/test_bake.gd`, `test_road.gd`, `docs/level_kit.md` | 4.3k | | |
 | 15 | Kit editor addon | `addons/carlito_kit/`, `docs/guide/making-a-level.md` | 5.1k | | |
 | 16a | Measure tools: `measure_vehicles` host | `measure_vehicles.gd`'s args, queue, spawn, accel / launch trace and gates, tracking, coast, braking, report and doc tables; `docs/vehicle_measurements.md` | 2.8k + 0.7k doc | | split from 16 in 4b9a9f3; the rule and the pass contract: `sessions/2026-11-26-measure-split.md` [Selection, verdicts and strip labels](sessions/2026-12-30-measure-selection.md) partial. [Report writes](sessions/2026-12-30-report-writes.md) checked. [Peak, references and brake outcomes](sessions/2026-12-30-report-metrics.md) checked. [Coast accounting](sessions/2026-12-30-coast-forces.md) checked. [Launch dwell, handover and cuts](sessions/2026-12-30-launch-timing.md) checked. Front axle transfer gates and doc table review remain partial. |

@@ -37,3 +37,27 @@ the final drift by 4 cm and shortens the wind exposure by one tick.
 Approve changing those samples before applying it. Test just below and
 at the boundary and compare the wind preset in isolation. Keep guide
 updates separate.
+
+## Apply the garage gearbox mode on level changes
+
+[Level transition evidence](sessions/2026-12-30-level-transitions.md).
+After choosing MANUAL in a car, a boat can inherit manual shifts.
+Choosing MANUAL on the way back from the boat can leave a truck or
+tractor in automatic. Reapply the stored preference through the new
+family's existing gearbox check just before binding the HUD on level load.
+The isolated trial corrected both directions. This affects local driving,
+shift controls and interpretation of an incoming gear byte, with no
+wire format change. Test both modes and preserve challenge priority
+before shipping. Await approval.
+
+## Release the outgoing trailer before placing a replacement vehicle
+
+[Garage reproduction and controls](sessions/2026-12-30-level-transitions.md).
+If the old trailer covers the spawn marker, the replacement sedan can
+start 2.72 m too high behind a semi or 1.86 m too high behind a farm
+tractor. The wrong height persists on respawn. Use the existing
+`release_level_items` hook on both towing vehicles to uncouple before
+Level removes the chassis. This moves removal of the outgoing joint and
+body earlier in a vehicle swap. Verify bare, mounted and coupled swaps,
+ordinary E cycling, clear markers and level teardown. Keep ground masks,
+other obstacles and regular respawn unchanged. Await approval.
