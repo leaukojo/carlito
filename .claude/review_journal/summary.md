@@ -50,15 +50,10 @@ cover sweep collisions, failed saves and a real governor failure.
 [Approved tractor selections and stopping checks](sessions/2026-12-30-tractor-modes.md)
 cover the mode conflict, hitch filters and STOP dwell on both tractors.
 
-- **Incomplete flat stop series (16e)** [plan]. See [pending decision](proposals.md)
-  for repeated stops that timed out but still entered the table.
-- **Cold references and coupled heat (16e)** [plan]. Separate
-  [decisions](proposals.md) on timing and the heat comparison.
-  [Grade reports](sessions/2026-12-30-grade-reports.md) covers
-  run-up losses, partial endpoints and short holds.
-- **Parking, creep and grade inputs (16e)** [plan]. [Observed motion
-  and controls](sessions/2026-12-30-park-creep.md) include the known
-  semi cross-slope movement. See [input decisions](proposals.md).
+[Seven grade corrections](sessions/2026-12-30-grade-approvals.md)
+resolve stop timeouts, cold comparisons, coupled heat and four
+command boundaries. No change to ramp pedal precedence or TC.
+
 - **Wind measurements (16b)** [auto]. After [launch timing](sessions/2026-12-30-launch-timing.md)
   and [pulse duty](sessions/2026-12-30-pulse-duty.md), check isolation
   between still air, headwind and tailwind runs. Trace the crosswind
@@ -177,7 +172,7 @@ Sizes are GDScript lines at 716bf06, rounded (8a–b at d21d27d). A unit's tests
 | 16b | Measure tools: lateral and cruise | `measure_vehicles.gd`'s cornering, step, sine, ESC reference, circle, cruise probes; `tests/test_measure_sine.gd`, `test_measure_settle.gd` | 1.8k + 0.2k tests | | [Shared hunting gate](sessions/2026-12-30-launch-timing.md) and sedan cruise control run. [Pulse duty](sessions/2026-12-30-pulse-duty.md) checked. Resume at wind measurements. |
 | 16c | Measure tools: tractor passes | `measure_vehicles_{hitch,plough,arm}.gd` | 0.9k | | [Selection and governor](sessions/2026-12-30-restart-and-linkage.md) and [course cross-check](sessions/2026-12-30-measure-selection.md) partial. [Stage checks](sessions/2026-12-30-report-writes.md) partial. [Selections and STOP](sessions/2026-12-30-tractor-modes.md) checked. [Arm deadline](sessions/2026-12-30-scrape-arm.md) checked. |
 | 16d | Measure tools: shared and the moved passes | `measure_vehicles_{kerb,side,scrape,parked}.gd` (parked: stall, freerev, rest, handbrake, moved in 4b9a9f3), `measure_rig.gd`, `tc_pedal.gd`, `doc_region.gd`; `tests/test_measure_chatter.gd`, `test_measure_ground.gd` | 1.9k + 0.2k tests | | [Flag and parked pass checks](sessions/2026-12-30-measure-selection.md) partial. [Report directory handling](sessions/2026-12-30-report-writes.md) checked. [Kerb and side](sessions/2026-12-30-kerb-side.md) checked. [Scrape frames](sessions/2026-12-30-scrape-arm.md) checked. Shared helpers partial. |
-| 16e | Measure tools: grade | `measure_grade.gd`, `tests/test_measure_descent.gd` | 2.3k + 0.1k tests | | [Hold and stop boundaries](sessions/2026-12-30-tractor-modes.md) partial. [Grade reporting](sessions/2026-12-30-grade-reports.md) checked. [Parking and creep](sessions/2026-12-30-park-creep.md) checked. [Ramp and level](sessions/2026-12-30-ramp-level.md) reviewed. Pending decisions above. Preserve doc presets for a separate isolated check. |
+| 16e | Measure tools: grade | `measure_grade.gd`, `tests/test_measure_descent.gd` | 2.3k + 0.1k tests | | [Hold and stop boundaries](sessions/2026-12-30-tractor-modes.md) partial. [Grade reporting](sessions/2026-12-30-grade-reports.md) checked. [Parking and creep](sessions/2026-12-30-park-creep.md) checked. [Ramp and level](sessions/2026-12-30-ramp-level.md) reviewed. [Seven approvals](sessions/2026-12-30-grade-approvals.md) implemented and failed-series writers guarded. Successful doc paths remain for isolated review. |
 | 16f | Measure tools: the rest | `measure_rough.gd`, `measure_semi_launch.gd`, `measure_air_loss.gd` | 1.9k | | [Semi CSV writes](sessions/2026-12-30-report-writes.md) and [air-loss gate](sessions/2026-12-30-ramp-level.md) checked. [Semi launch rig checks](sessions/2026-12-30-semi-launch.md) covered. [Rough-ground selection and results](sessions/2026-12-30-rough-ground.md) checked. P3 and P7 timeout reporting open. |
 | 17 | Generators | `tools/gen_*`, `tests/test_kit_gen.gd`, `test_kenney_variants.gd`, `test_vehicle_catalog.gd` | over 6k | | |
 | 18 | Build and CI tools | rest of `tools/`, `tools/git-hooks/`, `.github/`, `docs/deploying.md`, `docs/machine_setup.md` | | | Linux review startup verified (`sessions/2026-12-29-review-startup.md`). [Frame-rate target check](sessions/2026-12-29-fps-target.md) fixed. Remaining tooling review open. |
