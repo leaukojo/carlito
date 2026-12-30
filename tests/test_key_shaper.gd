@@ -31,11 +31,13 @@ func test_the_out_rate_falls_with_road_speed() -> void:
 		var rate := Shaper.steer_out_rate(v)
 		assert_float(rate).override_failure_message("out rate rose at %.0f m/s" % v).is_less(prev)
 		prev = rate
-	# Halved at STEER_V0, and a quarter of that again at twice it: the 1 / v^2 tail.
+	# The denominator is 1 + (v / STEER_V0)^2. At twice the reference speed it is 5.
 	assert_float(Shaper.steer_out_rate(Shaper.STEER_V0)) \
 			.is_equal_approx(Shaper.STEER_OUT_RATE * 0.5, 1e-6)
 	assert_float(Shaper.steer_out_rate(-Shaper.STEER_V0)) \
 			.is_equal_approx(Shaper.STEER_OUT_RATE * 0.5, 1e-6)
+	assert_float(Shaper.steer_out_rate(2.0 * Shaper.STEER_V0)) \
+			.is_equal_approx(Shaper.STEER_OUT_RATE / 5.0, 1e-6)
 
 
 func test_letting_go_straightens_faster_than_the_wheel_went_out() -> void:
