@@ -918,10 +918,10 @@ func test_the_stalk_position_count_matches_the_body_units_command_enum() -> void
 		.is_equal(BodyScript.Cmd.size())
 
 
-## A touch source pressing only the body-command stalk, one edge per poll.
+## Press the two controls supplied by the refuse body, one edge each per poll.
 class _StalkTouch extends RefCounted:
 	func poll() -> Dictionary[StringName, Variant]:
-		return {&"body_cmd_toggle": true}
+		return {&"body_cmd_toggle": true, &"pto_toggle": true}
 
 
 ## No bridge connected: the local sources drive.
@@ -933,11 +933,16 @@ class _NoBridge extends BridgeSourceScript:
 func test_the_local_stalk_cycles_through_every_command_and_wraps() -> void:
 	# Cycled, not flipped: the whole reason InputRouter owns a byte here rather than a bool.
 	var router := _router()
+	var truck := auto_free(load(VehicleCatalog.scene_of("garbage-truck")).instantiate()) as BaseVehicle
+	truck.display_only = true
+	add_child(truck)
+	router.register_vehicle(truck)
 	router.set_touch_source(_StalkTouch.new())
 	router._bridge_source = _NoBridge.new()
 	var seen := {}
 	for i in RouterScript.BODY_CMD_COUNT:
 		router._physics_process(1.0 / 60.0)
+		assert_bool(router.get_vehicle_input().pto).is_equal(i % 2 == 0)
 		var cmd: int = router.get_vehicle_input().body_cmd
 		assert_int(cmd).override_failure_message("press %d did not advance the stalk" % (i + 1)) \
 			.is_equal((i + 1) % RouterScript.BODY_CMD_COUNT)
@@ -948,6 +953,29 @@ func test_the_local_stalk_cycles_through_every_command_and_wraps() -> void:
 	router._physics_process(1.0 / 60.0)
 	assert_int(router.get_vehicle_input().body_cmd) \
 		.override_failure_message("the cycle must wrap past Idle").is_equal(1)
+
+
+func test_bridge_implement_commands_bypass_local_capabilities_and_leave_the_latches_alone() -> void:
+	var router := _router()
+	router.register_vehicle(auto_free(_RollingBody.new()))
+	Bridge._active = true
+	for driving in [false, true]:
+		var values := {"pto": true, "hitch_pos": 0.0, "body_cmd": BodyScript.Cmd.LIFT}
+		if driving:
+			values["accel"] = 0.0
+		Bridge._inbound = values
+		router._physics_process(1.0 / 60.0)
+		var out: VehicleInput = router.get_vehicle_input()
+		assert_bool(router.bridge_drives()).is_equal(driving)
+		assert_bool(out.pto).is_true()
+		assert_float(out.hitch_request).is_equal(0.0)
+		assert_int(out.body_cmd).is_equal(BodyScript.Cmd.LIFT)
+	Bridge._active = false
+	router._physics_process(1.0 / 60.0)
+	var local: VehicleInput = router.get_vehicle_input()
+	assert_bool(local.pto).is_false()
+	assert_float(local.hitch_request).is_equal(1.0)
+	assert_int(local.body_cmd).is_equal(BodyScript.Cmd.IDLE)
 
 
 func test_local_body_command_rides_the_struct_from_the_router_owned_cycle() -> void:

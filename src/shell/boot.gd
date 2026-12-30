@@ -190,18 +190,9 @@ func _capabilities() -> Dictionary:
 		return caps
 	caps["manual_gearbox"] = InputRouter.manual_gearbox()  # `_apply_gearbox` gates the family
 	var v: BaseVehicle = _level.vehicle
-	# `tows`/`attachment_controls` stay duck-typed: method absence means "does not tow"
-	# (src/vehicles/CLAUDE.md). `vehicle_capabilities` is defined on BaseVehicle itself.
 	caps["tows"] = v.has_method("cycle_implement")
-	_or_into(caps, v.vehicle_capabilities())
-	if v.has_method("attachment_controls"):
-		_or_into(caps, v.attachment_controls())
+	InputRouter.add_fitted_controls(v, caps)
 	return caps
-
-
-static func _or_into(caps: Dictionary, extra: Dictionary) -> void:
-	for k in extra:
-		caps[k] = bool(caps.get(k, false)) or bool(extra[k])
 
 
 ## L1 held: the vehicle's layer on screen while driving, never under a menu (the layer is inert

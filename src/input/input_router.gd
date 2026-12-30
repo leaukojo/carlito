@@ -272,6 +272,35 @@ func _vehicle_caps() -> Dictionary:
 			if _vehicle != null and _vehicle.has_method(&"vehicle_capabilities") else {}
 
 
+## A chassis or its current attachment can supply a control. Share this
+## union with the shell so an unavailable key cannot arm a later attachment.
+static func add_fitted_controls(vehicle: Node3D, caps: Dictionary) -> void:
+	if vehicle == null:
+		return
+	for method: StringName in [&"vehicle_capabilities", &"attachment_controls"]:
+		if vehicle.has_method(method):
+			var extra: Dictionary = vehicle.call(method)
+			for k in extra:
+				caps[k] = bool(caps.get(k, false)) or bool(extra[k])
+
+
+## Gate presses only. A setting made with the control available stays with the driver.
+func _apply_implement_edges(raw: Dictionary[StringName, Variant]) -> void:
+	var hitch := bool(raw.get(&"hitch_toggle", false))
+	var pto := bool(raw.get(&"pto_toggle", false))
+	var body := bool(raw.get(&"body_cmd_toggle", false))
+	if not (hitch or pto or body):
+		return
+	var caps := {}
+	add_fitted_controls(_vehicle, caps)
+	if hitch and caps.get("lift", false):
+		_hitch_up = not _hitch_up
+	if pto and caps.get("pto", false):
+		_pto = not _pto
+	if body and caps.get("body_cmd", false):
+		_body_cmd = Cycles.body_cmd(_body_cmd)
+
+
 ## What a LAB switch takes stability control (and so TC) off with, pure: "ABS" (a real ESC brakes
 ## through the ABS modulator), "LOCKED DIFFS" (a locked axle passes ESC's one-wheel brake to its
 ## partner, cancelling the yaw moment), else "". Read on `lab_raw`'s gated values.
@@ -502,11 +531,7 @@ func _local_tick(delta: float, driving_only := false) -> VehicleInput:
 	if bool(raw.get(&"parking_brake_toggle", false)):
 		_parking_brake = not _parking_brake
 	raw[&"handbrake"] = maxf(float(raw.get(&"handbrake", 0.0)), 1.0 if _parking_brake else 0.0)
-	# Local implement toggles owned here too (same pattern as the headlight level).
-	if bool(raw.get(&"hitch_toggle", false)):
-		_hitch_up = not _hitch_up
-	if bool(raw.get(&"pto_toggle", false)):
-		_pto = not _pto
+	_apply_implement_edges(raw)
 	if bool(raw.get(&"pto_mode_toggle", false)):
 		_pto_mode = 1 - _pto_mode  # two modes, so the cycle is a flip
 	# The PTO preset is the machine's to say (its governor and PTO gearing): a capability probe,
@@ -542,8 +567,6 @@ func _local_tick(delta: float, driving_only := false) -> VehicleInput:
 		_pantograph = not _pantograph
 	if bool(raw.get(&"doors_toggle", false)):
 		_doors = not _doors
-	if bool(raw.get(&"body_cmd_toggle", false)):
-		_body_cmd = Cycles.body_cmd(_body_cmd)
 	raw[&"hitch_request"] = 1.0 if _hitch_up else 0.0
 	raw[&"pto"] = _pto
 	raw[&"pto_mode"] = _pto_mode
@@ -751,7 +774,7 @@ static func arbitrate_local(raw: Dictionary, speed: float, gear_byte: int,
 	out.gear_auto = manual_gear == LOCAL_AUTOMATIC
 	out.horn = bool(raw.get(&"horn", false))
 	out.lights = int(raw.get(&"lights", 1))  # local headlight cycle (turn/warning bits stay off)
-	# Implement request from the InputRouter-owned local toggles (tractor only; ignored elsewhere).
+	# The semi reads hitch_request as a tipper valve. Trucks also use the chassis PTO.
 	out.hitch_request = clampf(float(raw.get(&"hitch_request", 1.0)), 0.0, 1.0)
 	out.pto = bool(raw.get(&"pto", false))
 	out.pto_mode = int(raw.get(&"pto_mode", 0))
@@ -769,7 +792,7 @@ static func arbitrate_local(raw: Dictionary, speed: float, gear_byte: int,
 	# The LAB's steering switch (`WheelDrive.ackermann_fraction`).
 	out.parallel_steer = bool(raw.get(&"parallel_steer", false))
 	lab_cascade(out)
-	# Refuse body command (garbage truck only). Has a key: a real stalk with four positions.
+	# The refuse stalk also reaches the semi through its Lift/Dump compatibility mapping.
 	out.body_cmd = int(raw.get(&"body_cmd", 0))
 	# Hydraulic remote spool (tractor only). See _scv declaration for why it earns a key.
 	out.scv_flow = clampf(float(raw.get(&"scv_flow", 0.0)), 0.0, 1.0)

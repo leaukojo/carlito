@@ -810,6 +810,61 @@ func _spawn(r: Rig) -> void:
 		r.host.tick_towing(input, 0.0, input.handbrake, 0.0, false, 0, 0.0, DELTA, [] as Array[Node])
 
 
+class _ImplementPress extends RefCounted:
+	var edges: Dictionary[StringName, Variant] = {}
+
+	func poll() -> Dictionary[StringName, Variant]:
+		var pressed := edges
+		edges = {}
+		pressed[&"handbrake"] = 1.0
+		return pressed
+
+
+func test_local_implement_presses_follow_the_fitted_machine_without_resetting_valid_settings() -> void:
+	const Fixtures := preload("res://tests/router_fixtures.gd")
+	for kind: String in KINDS:
+		var r := _rig(kind)
+		_spawn(r)
+		var router: Node = auto_free(Fixtures.idle_router())
+		router.register_vehicle(r.vehicle)
+		var touch := _ImplementPress.new()
+		router.set_touch_source(touch)
+		# Box and bare tractor have no PTO consumer. The tractor still has its lift.
+		var idle := TrailerCat.first() if kind == SEMI else ImplementCat.DETACHED
+		var fitted := r.tip_id if kind == SEMI else ImplementCat.first()
+		r.vehicle.call("set_attachment", idle)
+		touch.edges = {&"pto_toggle": true, &"hitch_toggle": true, &"body_cmd_toggle": true}
+		router._physics_process(DELTA)
+		r.vehicle.call("set_attachment", fitted)
+		router._physics_process(DELTA)
+		var out: VehicleInput = router.get_vehicle_input()
+		assert_bool(out.pto).is_false()
+		assert_float(out.hitch_request).is_equal(1.0 if kind == SEMI else 0.0)
+		assert_int(out.body_cmd).is_equal(RefuseBody.Cmd.IDLE)
+		# X is still unavailable on a tipper. With PTO on it would open the valve.
+		touch.edges = {&"pto_toggle": true, &"body_cmd_toggle": true}
+		router._physics_process(DELTA)
+		out = router.get_vehicle_input()
+		assert_bool(out.pto).is_true()
+		assert_int(out.body_cmd).is_equal(RefuseBody.Cmd.IDLE)
+		if kind == SEMI:
+			r.vehicle.call("_tick_extras", out, DELTA)
+			assert_float(r.host.trailer.valve_flow).is_equal(0.0)
+		touch.edges = {&"hitch_toggle": true}
+		router._physics_process(DELTA)
+		r.vehicle.call("set_attachment", idle)
+		touch.edges = {&"pto_toggle": true}
+		router._physics_process(DELTA)
+		r.vehicle.call("set_attachment", fitted)
+		router._physics_process(DELTA)
+		out = router.get_vehicle_input()
+		assert_bool(out.pto).is_true()
+		assert_float(out.hitch_request).is_equal(0.0 if kind == SEMI else 1.0)
+		if kind == SEMI:
+			r.vehicle.call("_tick_extras", out, DELTA)
+			assert_float(r.host.trailer.valve_flow).is_equal(1.0)
+
+
 func test_respawn_releases_the_tipper_controls_until_the_host_drives_them_again() -> void:
 	for kind: String in KINDS:
 		var r := _rig(kind)
