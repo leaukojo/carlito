@@ -11,8 +11,8 @@ extends RefCounted
 ## first sits on the new level (`contact_point` over half the step, or under it on the step down)
 ## and the contact normal's lean from vertical then, the peak lean, the largest one-tick compression
 ## change, and its peak spring force against `max_suspension_force`. Per edge: the speed at the first
-## contact, the least until every hub is KERB_CLEAR past, and then; the peak vertical acceleration at
-## the COM; the time from the first contact to every hub clear. STUCK is measure_rough's rule.
+## contact, the least until every anchor is KERB_CLEAR past, and then; the peak vertical acceleration at
+## the COM; the time from the first contact to every anchor clear. STUCK is measure_rough's rule.
 
 const MeasureRig := preload("res://tools/measure_rig.gd")
 
@@ -27,7 +27,7 @@ const KERB_TOP := 10.0             ## m of plateau past the wheelbase
 const KERB_WIDTH := 80.0           ## m along the edge, wide enough for the 30 degree crossing
 const KERB_LATCH := 1.0            ## m out from the edge where each wheel's window opens
 const KERB_BRAKE_GAIN := 1.0       ## crawl brake per m/s over KERB_CRAWL
-const KERB_CLEAR := 0.5            ## m past the edge that counts a hub as over it
+const KERB_CLEAR := 0.5            ## m past the edge that counts an anchor as over it
 const KERB_STUCK_S := 5.0
 const KERB_STUCK_PROGRESS := 0.25  ## m of progress that resets the stuck clock
 const KERB_TIMEOUT_S := 60.0
@@ -49,7 +49,8 @@ var _kb_n := Vector3.ZERO             ## the edges' normal, toward the approach
 var _kb_cos := 1.0                    ## `_kb_heading` along `-_kb_n`
 var _kb_edge_at: Array[Vector3] = []  ## a point on the near and the far edge, y 0
 var _kb_edges: Array[Dictionary] = [] ## per edge, up then down: the run's figures (`_kerb_edge`)
-var _kb_prev_vy := 0.0
+var _kb_sample_pose := Transform3D.IDENTITY
+var _kb_sample_velocity := Vector3.ZERO
 var _kb_origin := Vector3.ZERO
 var _kb_best := 0.0                   ## furthest progress along the heading, m
 var _kb_best_t := 0.0
@@ -131,10 +132,11 @@ func tick(delta: float, t: float) -> void:
 		crawl(_car, _kb_hold, v_long, delta)
 	_kb_t += delta
 	var v := _car.linear_velocity.dot(_kb_heading)
-	var ay := (_car.linear_velocity.y - _kb_prev_vy) / delta
-	_kb_prev_vy = _car.linear_velocity.y
+	var ay := (_car.linear_velocity.y - _kb_sample_velocity.y) / delta
 	for e in 2:
-		_kerb_edge_tick(e, v, ay)
+		_kerb_edge_tick(e, v, ay, delta)
+	_kb_sample_pose = _car.global_transform
+	_kb_sample_velocity = _car.linear_velocity
 	var progress := (_car.global_position - _kb_origin).dot(_kb_heading)
 	if progress > _kb_best + KERB_STUCK_PROGRESS:
 		_kb_best = progress
@@ -181,7 +183,8 @@ func _lay_kerb(lead: float) -> void:
 			Basis(Vector3.UP, atan2(_kb_n.x, _kb_n.z)),
 			near - _kb_n * (length * 0.5) + Vector3.UP * ((h - MeasureRig.BLOCK_SINK) * 0.5)))
 	_kb_edges = [_kerb_edge(), _kerb_edge()]
-	_kb_prev_vy = _car.linear_velocity.y
+	_kb_sample_pose = xf
+	_kb_sample_velocity = _car.linear_velocity
 	_kb_origin = _car.global_position
 	_kb_best = 0.0
 	_kb_best_t = 0.0
@@ -200,10 +203,18 @@ func _kerb_edge() -> Dictionary:
 			"t_clear": -1.0, "a_peak": 0.0}
 
 
+## The probe runs before its vehicle. Compression and contact describe the wheel
+## solve at the preceding pose, including the beam swing and suspension travel.
+static func _sample_hub(w: RayWheel, pose: Transform3D, rest_length: float) -> Vector3:
+	return pose * w.mount_anchor() - w.mount_basis(pose.basis).y * (rest_length - w.compression)
+
+
 ## Edge `e` (0 the step up, 1 the step down) this tick, at road speed `v` and COM vertical
 ## acceleration `ay`.
-func _kerb_edge_tick(e: int, v: float, ay: float) -> void:
+func _kerb_edge_tick(e: int, v: float, ay: float, delta: float) -> void:
 	var edge := _kb_edges[e]
+	if float(edge["t_clear"]) >= 0.0:
+		return
 	var up_edge := e == 0
 	var half_step: float = _kb_run["h"] * 0.5
 	var xf := _car.global_transform
@@ -211,18 +222,20 @@ func _kerb_edge_tick(e: int, v: float, ay: float) -> void:
 	var all_clear := true
 	for i in _car.wheels.size():
 		var w: RayWheel = _car.wheels[i]
-		var d := (xf * w.anchor - _kb_edge_at[e]).dot(_kb_n) / _kb_cos
+		# Keep the existing run boundary on the current chassis anchors.
+		if (xf * w.anchor - _kb_edge_at[e]).dot(_kb_n) / _kb_cos > -KERB_CLEAR:
+			all_clear = false
+		var hub := _sample_hub(w, _kb_sample_pose, _car.spec.ground_drive.rest_length)
+		var d := (hub - _kb_edge_at[e]).dot(_kb_n) / _kb_cos
 		var c := w.compression
 		if d > KERB_LATCH:
 			edge["prev"][i] = c
-			all_clear = false
 			continue
 		any_in = true
 		var change: float = c - float(edge["prev"][i])
 		edge["prev"][i] = c
 		if d <= -KERB_CLEAR:
 			continue
-		all_clear = false
 		var lean := rad_to_deg(w.contact_normal.angle_to(Vector3.UP)) if w.in_contact else 0.0
 		edge["lean_peak"][i] = maxf(float(edge["lean_peak"][i]), lean)
 		edge["peak"][i] = maxf(float(edge["peak"][i]), w.suspension_force)
@@ -233,14 +246,16 @@ func _kerb_edge_tick(e: int, v: float, ay: float) -> void:
 			edge["x"][i] = d
 			edge["lean"][i] = lean
 			if float(edge["t_first"]) < 0.0:
-				edge["t_first"] = _kb_t
-				edge["v_first"] = v
-	if any_in and float(edge["t_clear"]) < 0.0:
+				edge["t_first"] = _kb_t - delta
+				edge["v_first"] = _kb_sample_velocity.dot(_kb_heading)
+				edge["v_min"] = edge["v_first"]
+	if float(edge["t_first"]) >= 0.0:
 		edge["v_min"] = minf(float(edge["v_min"]), v)
+	if any_in:
 		edge["a_peak"] = maxf(float(edge["a_peak"]), absf(ay))
-		if all_clear:
-			edge["t_clear"] = _kb_t
-			edge["v_clear"] = v
+	if all_clear:
+		edge["t_clear"] = _kb_t
+		edge["v_clear"] = v
 
 
 func _report_kerb_run(verdict: String) -> void:
@@ -256,7 +271,8 @@ func _report_kerb_run(verdict: String) -> void:
 		var edge := _kb_edges[e]
 		var edge_name := "up" if e == 0 else "down"
 		if float(edge["t_first"]) < 0.0:
-			print("    %-4s: no wheel on the new level by %.1f m past (airborne)" % [edge_name, KERB_CLEAR])
+			var status := "cleared" if float(edge["t_clear"]) >= 0.0 else "not cleared"
+			print("    %-4s: %s, no new-level contact observed in the window" % [edge_name, status])
 			continue
 		var t_clear: float = edge["t_clear"]
 		var v_clear: float = edge["v_clear"]

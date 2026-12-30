@@ -7,6 +7,7 @@ extends GdUnitTestSuite
 ## carries the pose's float32 into the point (0.2 mm at 5.8 km under an 8 degree lean).
 
 const MeasureRig := preload("res://tools/measure_rig.gd")
+const Kerb := preload("res://tools/measure_vehicles_kerb.gd")
 const WheelScript := preload("res://src/vehicles/base/wheel.gd")
 const Layers := preload("res://src/physics/collision_layers.gd")
 
@@ -142,3 +143,39 @@ func test_a_welded_block_reads_a_wheel_over_its_edge_on_the_edge() -> void:
 					var p: Vector3 = rest["point"]
 					worst = maxf(worst, Vector2(p.y - KERB, p.z - 10.0).length())
 	assert_float(worst).is_less(TOL)
+
+
+func test_kerb_uses_the_solved_hub_and_waits_for_the_last_anchor() -> void:
+	var car := MeasureRig.spawn(self, "sedan") as BaseVehicle
+	var probe := Kerb.new(null, 0.0, 5.0, null, Callable(), Callable())
+	probe._car = car
+	probe._kb_heading = Vector3.FORWARD
+	probe._kb_n = Vector3.BACK
+	probe._kb_run = {"h": 0.12}
+	probe._kb_edge_at.assign([Vector3.ZERO, Vector3.ZERO])
+	probe._kb_edges.assign([probe._kerb_edge(), probe._kerb_edge()])
+	var edge := probe._kb_edges[1]
+	var wheel := car.wheels[0]
+	# Last solve just inside the down-step window. The current front anchor has passed it.
+	probe._kb_sample_pose.origin.z = -0.48 - wheel.anchor.z
+	car.global_position = probe._kb_sample_pose.origin + Vector3.FORWARD * 0.14
+	probe._kb_t = 1.0
+	var dt := 1.0 / 60.0
+	probe._kerb_edge_tick(1, 0.5, 0.0, dt)
+	assert_float(edge["t_first"]).is_equal(-1.0)
+	wheel.in_contact = true
+	wheel.contact_point = Vector3.ZERO
+	probe._kb_sample_velocity = Vector3.FORWARD * 8.4
+	probe._kb_t += dt
+	probe._kerb_edge_tick(1, 8.2, 0.0, dt)
+	assert_float(edge["x"][0]).is_equal_approx(-0.48, 1e-5)
+	assert_float(edge["t_first"]).is_equal_approx(1.0, 1e-8)
+	assert_float(edge["v_first"]).is_equal_approx(8.4, 1e-5)
+	assert_float(edge["v_min"]).is_equal(8.2)
+	assert_float(edge["t_clear"]).is_equal(-1.0)
+	car.global_position.z = -10.0
+	probe._kb_t += dt
+	probe._kerb_edge_tick(1, 8.1, 0.0, dt)
+	assert_float(edge["t_clear"]).is_equal(probe._kb_t)
+	assert_float(edge["v_clear"]).is_equal(8.1)
+	car.free()
