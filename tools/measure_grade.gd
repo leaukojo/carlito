@@ -22,7 +22,7 @@ extends Node3D
 ## torque ceiling and, for traction, `tan(a) <= mu * share - crr - (1 - share) * crr_tyre`, `share` the driven wheels'
 ## spring load over the rig's weight, read at the last trial's settle; it prints no tip ceiling.
 ##
-## Dev report, always exits 0.
+## Measurement outcomes exit 0. Invalid requests and setup failures exit 1.
 ##
 ##   godot --headless --path . res://tools/measure_grade.tscn -- tractor-kenney
 ##   godot --headless --path . res://tools/measure_grade.tscn -- suv mud
@@ -130,7 +130,7 @@ var _tc := false
 ## speed setting, which cuts no fuel until the setting reaches the lugging crank.
 var _tc_fuel := 1.0
 var _front_settle := NAN              ## front-axle spring load at the end of the settle, N
-var _pedal := 0.0                     ## `pedal=<0..1>`: hold this throttle instead, diagnostic
+var _pedal := NAN                     ## `pedal=<0..1>`: hold this throttle instead, diagnostic
 var _hold := NAN                      ## `hold=<deg>`: one trial at this angle, diagnostic
 var _mfwd := false                    ## tractor MFWD engaged for the run
 var _diff := false                    ## tractor rear diff locked for the run
@@ -186,7 +186,8 @@ var _dsc_stop := 0
 var _dsc_stops := 0
 var _dsc_grade := 0.0
 var _dsc_dist := 0.0
-var _dsc_length := 0.0                ## m, the ramp's, sized once for every job of the run
+var _dsc_length := 0.0                ## m, original run layout, kept for hot runs and flat stops
+var _dsc_reach := 0.0                 ## m each way, including space for the cold comparison
 var _dsc_lift := 0.0                  ## m, the ramp's raise (`MeasureRig.tilt_ramp`)
 var _dsc_gear := 0                    ## the `gear` mode's held byte
 var _dsc_pedal_hold := MeasureRig.PiHold.new(PEDAL_KP, PEDAL_KI)  ## the PIs: foot brake, retarder
@@ -202,6 +203,7 @@ var _dsc_ticks := 0
 var _dsc_cold := {}                   ## variant -> its cold stop (m)
 var _dsc_row := {}
 var _dsc_rows: Array[Dictionary] = []
+var _incomplete_stops := false  ## suppress dependent tables even if the very first trial failed
 var _dsc_doc := false                 ## `doc=brake_fade`: rewrite the region at the end
 var _dsc_trailer: TowedBody = null
 var _dsc_host: TowHost = null
@@ -244,6 +246,31 @@ func wind_vector() -> Vector3:
 	return _wind
 
 
+## Validate before changing inputs, building a ramp or running any member of a mixed selection.
+static func _command_error(which: String, args: PackedStringArray) -> String:
+	if args.has("rolled") and (args.has("hand") or args.has("cross") or which == "doc=park"):
+		return "rolled requires a pawl test without hand, cross or doc=park"
+	if args.has("climb") and MeasureRig.float_flag(args, "grade=", ASCENT_GRADE) < 0.0:
+		return "climb requires grade=0 or a positive grade"
+	if args.has("climb") or args.has("rollback"):
+		for arg in args:
+			if arg.begins_with("pedal="):
+				var value := arg.trim_prefix("pedal=")
+				var pedal := value.to_float() if value.is_valid_float() else NAN
+				if not is_finite(pedal) or pedal < 0.0 or pedal > 1.0:
+					return "expected pedal=<0..1>, got '%s'" % arg
+	if args.has("tipper"):
+		var variants := PackedStringArray(MeasureRig.wheel_driven_variants()) if which == "all" \
+				else which.split(",")
+		var incompatible: Array[String] = []
+		for variant: String in variants:
+			if Catalog.family_of(variant) != "tractor":
+				incompatible.append(variant)
+		if not incompatible.is_empty():
+			return "tipper requires a farm tractor drawbar, incompatible with %s" % ", ".join(incompatible)
+	return ""
+
+
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	MeasureRig.common_flags(args)
@@ -253,6 +280,11 @@ func _ready() -> void:
 		get_tree().quit(0)
 		return
 	var which := String(args[0]) if args.size() > 0 else "suv"
+	var error := _command_error(which, args)
+	if not error.is_empty():
+		printerr(error)
+		get_tree().quit(1)
+		return
 	_mfwd = args.has("mfwd")
 	_verbose = args.has("verbose")
 	_tc = args.has("tc")
@@ -412,7 +444,7 @@ func _spawn(angle_deg: float, yaw := 0.0, up := SPAWN_UP, lift := 0.0) -> void:
 	MeasureRig.free_body(self, _car)
 	_car = MeasureRig.spawn(self, _variant, _spec_overrides) as BaseVehicle
 	_tyre_label = MeasureRig.fit_tyre(_car, _tyre)
-	if _tipper and _car.has_method(&"set_attachment"):
+	if _tipper and _car is TractorVehicle:
 		# Remembered until the drawbar's spawn countdown has run, then coupled (TowHost).
 		_car.call(&"set_attachment", ImplementCatalog.TOWED[0])
 	elif _car is TractorVehicle:
@@ -1111,7 +1143,7 @@ func _start_rollback(which: String, args: PackedStringArray) -> void:
 		for g: float in grades:
 			_roll_queue.append({"variant": v, "grade": g})
 	print("=== rollback: released on %s after a %.1f s settle, pedal %.0f %% after %.2f s; hold %s%s ==="
-			% [_surface, SETTLE_S, 100.0 * (_pedal if _pedal > 0.0 else 1.0), _roll_delay,
+			% [_surface, SETTLE_S, 100.0 * _ascent_pedal(), _roll_delay,
 			"off (nohold)" if _nohold else "as fitted", ", tipper" if _tipper else ""])
 	_next_roll()
 
@@ -1143,7 +1175,7 @@ func _roll_step() -> void:
 			_t = 0.0
 			_start = _car.global_position
 		return
-	var pedal := (_pedal if _pedal > 0.0 else 1.0) if _t >= _roll_delay else 0.0
+	var pedal := _ascent_pedal() if _t >= _roll_delay else 0.0
 	_drive(pedal * 100.0, 0.0)
 	var up_slope := Basis(Vector3.RIGHT, deg_to_rad(_angle)) * Vector3(0.0, 0.0, -1.0)
 	var gain := (_car.global_position - _start).dot(up_slope)
@@ -1241,7 +1273,9 @@ func _start_ascent(which: String, args: PackedStringArray) -> void:
 			_surface = String(a)
 	_angle = rad_to_deg(atan(_ascent_grade / 100.0))
 	_build_ramp(_angle)
-	var down := minf(RAMP_LENGTH * 0.5 - ASCENT_MARGIN, ASCENT_DEPTH / sin(deg_to_rad(_angle)))
+	var down := RAMP_LENGTH * 0.5 - ASCENT_MARGIN
+	if _angle > 0.0:
+		down = minf(down, ASCENT_DEPTH / sin(deg_to_rad(_angle)))
 	_ascent_room = RAMP_LENGTH * 0.5 - ASCENT_MARGIN + down
 	_spawn(_angle, 0.0, -down)
 	var gearbox := "manual, requested D%d" % _held_gear if _held_gear > 0 else "automatic D"
@@ -1255,7 +1289,7 @@ func _start_ascent(which: String, args: PackedStringArray) -> void:
 
 
 func _ascent_pedal() -> float:
-	return _pedal if _pedal > 0.0 else 1.0
+	return 1.0 if is_nan(_pedal) else _pedal
 
 
 ## The gearbox's road-load estimate (N·m at the axle), NAN where it keeps none.
@@ -1545,6 +1579,12 @@ func _start_descent(which: String, args: PackedStringArray) -> void:
 	for j in _dsc_queue:
 		_dsc_length = maxf(_dsc_length, DESCENT_RUNUP + (STOPS_CYCLE * int(j["stops"])
 				if j["mode"] == "stops" else float(j["km"]) * 1000.0 + DESCENT_RUNOUT))
+	_dsc_reach = _dsc_length * 0.5
+	for j in _dsc_queue:
+		if j["mode"] == "cold":
+			var speed := float(j["kmh"]) / 3.6
+			var start := _cold_layout(speed, float(j["km"]) * 1000.0) * 0.5
+			_dsc_reach = maxf(_dsc_reach, _cold_length(speed) - start)
 	if _dsc_check:
 		print(("=== brake_check: %d field runs (`docs/sources.md` § Brake heat), each against its"
 				+ " tolerance; energy tolerance ±%.0f %% ===") % [_dsc_queue.size(), 100.0 * ENERGY_TOLERANCE])
@@ -1568,13 +1608,38 @@ static func _stop_label(flags: Dictionary) -> String:
 	return label
 
 
+## A cold hold is timed even when the hot run covers only a few metres.
+static func _cold_length(speed: float) -> float:
+	return DESCENT_RUNUP + DESCENT_COLD_S * speed + DESCENT_RUNOUT
+
+
+## Moving the start changes floating-point wheel samples. Keep it for every previously
+## viable job, extending the plane downhill instead. Where the old three-times-distance
+## budget could never reach 30 s, give the new run its own full height above the foot.
+func _cold_layout(speed: float, hot_metres: float) -> float:
+	if 3.0 * hot_metres <= DESCENT_COLD_S * speed:
+		return maxf(_dsc_length, _cold_length(speed))
+	return _dsc_length
+
+
+func _hold_failed(dist: float) -> bool:
+	if dist < -1.0:
+		return true
+	if _dsc_mode == "cold":
+		# Apply the same minimum mean progress (one third of target) at the timed endpoint.
+		return _t >= DESCENT_COLD_S and dist < DESCENT_COLD_S * _dsc_speed / 3.0
+	return _t >= 3.0 * _dsc_dist / _dsc_speed
+
+
 func _next_descent() -> void:
 	InputRouter.set_manual_gearbox(false)
 	if _dsc_queue.is_empty():
 		_print_descent()
-		if _dsc_doc:
+		if _incomplete_stops and (_dsc_doc or _dsc_check):
+			printerr("incomplete stop series, leaving the brake table unchanged")
+		elif _dsc_doc:
 			DocRegion.write("brake_fade", _descent_doc_table())
-		if _dsc_check:
+		elif _dsc_check:
 			var table := _check_doc_table()
 			print("\n" + "\n".join(table))
 			DocRegion.write("brake_check", table)
@@ -1592,8 +1657,9 @@ func _next_descent() -> void:
 	_dsc_mean = {}
 	_angle = 0.0 if _dsc_mode == "stops" else rad_to_deg(atan(_dsc_grade / 100.0))
 	var a := deg_to_rad(_angle)
-	_dsc_lift = _dsc_length * 0.5 * sin(a) + 5.0  ## the foot 5 m over the origin
-	_ramp = MeasureRig.tilt_ramp(self, _ramp, _dsc_length * 0.5, a, _dsc_lift)
+	var length := _cold_layout(_dsc_speed, _dsc_dist) if _dsc_mode == "cold" else _dsc_length
+	_dsc_lift = length * 0.5 * sin(a) + 5.0  ## the foot 5 m over the origin
+	_ramp = MeasureRig.tilt_ramp(self, _ramp, _dsc_reach, a, _dsc_lift)
 	if _ramp == null:
 		get_tree().quit(1)
 		return
@@ -1601,7 +1667,7 @@ func _next_descent() -> void:
 	_patch.lift = _dsc_lift
 	_surface = String(job.get("surface", "asphalt"))
 	_patch.surface = Surface.from_key(_surface)
-	_spawn(_angle, PI, _dsc_length * 0.5 - SPAWN_UP, _dsc_lift)  ## facing down, near the top
+	_spawn(_angle, PI, length * 0.5 - SPAWN_UP, _dsc_lift)  ## facing down, near the top
 	var gd: GroundDriveSpec = _car.spec.ground_drive
 	if _dsc_mode == "gear":
 		_dsc_gear = _held_gear if _held_gear > 0 else held_gear_for(_car.spec,
@@ -1641,8 +1707,22 @@ func _dsc_drive(accel_pct: float, brake_pct: float, retarder01 := 0.0, gear := 1
 func _report_runup_timeout(v: float) -> void:
 	print("  %-16s %-8s : never reached %.0f km/h (%.1f km/h after %.0f s)" % [_variant,
 			_dsc_mode, _dsc_speed * 3.6, v * 3.6, _t])
-	if _dsc_mode == "stops" and _dsc_stop > 0 and not _dsc_doc and not _dsc_check:
+	if _dsc_mode == "stops":
+		_incomplete_series()
+
+
+func _incomplete_series() -> void:
+	_incomplete_stops = true
+	if _dsc_stop > 0 and not _dsc_doc and not _dsc_check:
 		_dsc_rows.append(_dsc_row)
+
+
+func _stop_target() -> float:
+	return maxf(STOP_SPEED, float(_dsc_job.get("to", 0.0)) / 3.6)
+
+
+func _stop_reached(v: float) -> bool:
+	return absf(v) < _stop_target()
 
 
 func _descent_step(delta: float) -> void:
@@ -1680,8 +1760,16 @@ func _descent_step(delta: float) -> void:
 				_dsc_front_loss += BrakeThermal.loss_w(w.brake_temp, _car.linear_velocity.length(),
 						w.brake_figures) * delta
 		_dsc_drive(0.0, 100.0 if not _dsc_job.has("decel") else _decel_pedal(v, delta) * 100.0)
-		if absf(v) < maxf(STOP_SPEED, float(_dsc_job.get("to", 0.0)) / 3.6) or _t >= DESCENT_RUNUP_S:
+		if _stop_reached(v):
 			_end_stop()
+		elif _t >= DESCENT_RUNUP_S:
+			if _dsc_mode == "stops":
+				print("  %-16s trial %d timed out after %.1f s at %.1f km/h (target below %.2f km/h), series ended"
+						% [_variant, _dsc_stop + 1, _t, absf(v) * 3.6, _stop_target() * 3.6])
+				_incomplete_series()
+				_next_descent()
+			else:
+				_end_stop()  ## preserve the downhill loss classification
 		return
 	var over := v - _dsc_speed
 	var pedal_over := over - TOPUP_BAND if _dsc_mode == "retarder" else over
@@ -1706,7 +1794,7 @@ func _descent_step(delta: float) -> void:
 					% [_t, dist, _car.global_position.x, _car.global_position.y, v * 3.6, pedal,
 					ret, byte, _units_line(), "" if not is_instance_valid(_dsc_trailer)
 					else "  articulation %+.2f°" % rad_to_deg(_dsc_host.articulation())])
-	if _t >= 3.0 * _dsc_dist / _dsc_speed or dist < -1.0:  ## stalled, or respawned off the ramp
+	if _hold_failed(dist):  ## stalled, or respawned off the ramp
 		print("  %-16s %-8s : the hold ended at %.0f m after %.0f s (%.1f km/h), not measured%s"
 				% [_variant, _dsc_mode, dist, _t, v * 3.6, "" if not is_instance_valid(_dsc_trailer)
 				else "; articulation %.1f° at most" % rad_to_deg(_dsc_artic)])
@@ -1816,6 +1904,11 @@ func _begin_stop(v: float) -> void:
 		_dsc_drive(0.0, 100.0)
 
 
+## Only the powered unit uses its front share. The whole-rig energy check stays independent.
+static func _front_rise_estimate(check: Dictionary, share: float, loss: float, capacity: float) -> float:
+	return ((float(check["left"]) - float(check["trailer_brakes"])) * share - loss) / capacity
+
+
 func _end_stop() -> void:
 	var down := Basis(Vector3.RIGHT, deg_to_rad(_angle)) * Vector3.BACK
 	var dist := (_car.global_position - _dsc_x0).dot(down)
@@ -1826,17 +1919,19 @@ func _end_stop() -> void:
 		var gd: GroundDriveSpec = _car.spec.ground_drive
 		var fronts := _thermal_brakes().filter(func(w: RayWheel) -> bool: return not w.is_rear)
 		stop["front_rise"] = float(_brake_means()["front"]) - _dsc_front0
-		stop["front_expected"] = (float(check["left"]) * front_brake_share(gd) - _dsc_front_loss) \
-				/ (maxf(fronts.size(), 1) * maxf(gd.brake_heat_capacity, 1e-6))
+		var capacity := maxf(fronts.size(), 1) * maxf(gd.brake_heat_capacity, 1e-6)
+		stop["front_expected"] = _front_rise_estimate(check, front_brake_share(gd), _dsc_front_loss, capacity)
 		(_dsc_row["stops"] as Array).append(stop)
 		_dsc_stop += 1
 		print("  %-16s stop %2d : %5.1f km/h -> %.0f in %5.1f m (%4.1f s) after a %4.1f s run-up; %s"
 				% [_variant, _dsc_stop, _dsc_v0 * 3.6, _car.linear_velocity.length() * 3.6, dist,
 				_t, _dsc_gap, _units_line()])
 		print("    energy  : %s" % _ledger_line(check))
+		if is_instance_valid(_dsc_trailer):
+			print("    estimate: powered unit residual after subtracting %.1f kJ measured trailer brake work"
+					% (float(check["trailer_brakes"]) / 1000.0))
 		print("    front   : discs rose %.2f K against %.2f K expected, %.2f K of it shed to the air (%.3f)"
-				% [stop["front_rise"], stop["front_expected"], _dsc_front_loss / (maxf(fronts.size(), 1)
-				* maxf(gd.brake_heat_capacity, 1e-6)), float(stop["front_rise"])
+				% [stop["front_rise"], stop["front_expected"], _dsc_front_loss / capacity, float(stop["front_rise"])
 				/ maxf(float(stop["front_expected"]), 1e-6)])
 		if _dsc_stop < _dsc_stops:
 			_phase = Ph.DESC_RUNUP
@@ -1847,8 +1942,7 @@ func _end_stop() -> void:
 		# cap ended still moving has no distance to report either.
 		var lost := "left the ramp" if dist < -1.0 else "jackknifed" if is_instance_valid(_dsc_trailer) \
 				and rad_to_deg(_dsc_stop_artic) >= ARTICULATION_BOUND_DEG else "never stopped" \
-				if absf(_car.linear_velocity.dot(down)) >= maxf(STOP_SPEED,
-				float(_dsc_job.get("to", 0.0)) / 3.6) else ""
+				if not _stop_reached(_car.linear_velocity.dot(down)) else ""
 		if lost != "":
 			_lost_stop(lost, _dsc_stop_artic)
 			return
@@ -1993,7 +2087,7 @@ func _rig_energy() -> float:
 
 
 func _ledger_start() -> void:
-	_dsc_ledger = {"e0": _rig_energy(), "brakes": 0.0, "retarder": 0.0, "driveline": 0.0,
+	_dsc_ledger = {"e0": _rig_energy(), "brakes": 0.0, "trailer_brakes": 0.0, "retarder": 0.0, "driveline": 0.0,
 			"rolling": 0.0, "air": 0.0, "slip": 0.0, "t": 0.0, "towed_ext": 0.0,
 			"towed_p0": _towed_momentum()}
 
@@ -2033,7 +2127,10 @@ func _ledger_tick(delta: float) -> void:
 			# The rolling moment and the brake each work over the settled spin.
 			l["rolling"] += w.roll_reacted * w.brake_settled_spin * delta
 			var work := w.brake_reacted * w.brake_settled_spin * delta
-			l["brakes"] += work * w.brake_friction_share
+			var friction := work * w.brake_friction_share
+			l["brakes"] += friction
+			if towed:
+				l["trailer_brakes"] += friction
 			l["retarder"] += work * (1.0 - w.brake_friction_share)
 			if not w.in_contact:
 				continue

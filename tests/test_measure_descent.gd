@@ -221,3 +221,75 @@ func test_a_bridge_above_paint_has_bare_asphalt_grip_and_no_added_drag() -> void
 	assert_vector(Measure._road_surface(Vector3.ZERO, [patch])).is_equal(
 			Vector2(Surface.ref_grip(Surface.MUD), Surface.drag(Surface.MUD)))
 	patch.free()
+
+
+func test_grade_commands_reject_incompatible_jobs_before_setup() -> void:
+	for flag in ["hand", "cross"]:
+		assert_str(Measure._command_error("sedan", ["park=5.7", flag, "rolled"])).contains("rolled")
+	assert_str(Measure._command_error("doc=park", ["rolled"])).contains("rolled")
+	assert_str(Measure._command_error("sedan", ["park=5.7", "rolled"])).is_empty()
+	assert_str(Measure._command_error("sedan", ["park=5.7", "pawl", "rolled"])).is_empty()
+	assert_str(Measure._command_error("sedan", ["climb", "grade=-8"])).contains("grade")
+	assert_str(Measure._command_error("sedan", ["climb", "grade=0"])).is_empty()
+	assert_str(Measure._command_error("tractor-kenney,semi,sedan", ["rollback", "tipper"])) \
+			.contains("semi, sedan")
+	assert_str(Measure._command_error("tractor-kenney,tractor-cvt", ["rollback", "tipper"])).is_empty()
+	assert_str(Measure._command_error("all", ["tipper"])).contains("semi")
+
+
+func test_explicit_zero_is_distinct_from_missing_and_malformed_pedal() -> void:
+	var host := Measure.new()
+	assert_float(host._ascent_pedal()).is_equal(1.0)
+	host._pedal = 0.0
+	assert_float(host._ascent_pedal()).is_zero()
+	host.free()
+	for mode in ["climb", "rollback"]:
+		for bad in ["", "bad", "0x", "-0.1", "1.1", "1e999"]:
+			assert_str(Measure._command_error("sedan", [mode, "pedal=" + bad])).contains("pedal")
+		for valid in ["0", "0.25", "1"]:
+			assert_str(Measure._command_error("sedan", [mode, "pedal=" + valid])).is_empty()
+
+
+func test_stop_target_and_incomplete_series_keep_only_completed_trials() -> void:
+	var host := Measure.new()
+	assert_bool(host._stop_reached(Measure.STOP_SPEED)).is_false()
+	assert_bool(host._stop_reached(-0.2)).is_true()
+	host._dsc_job = {"to": 5.0}
+	assert_bool(host._stop_reached(-5.0 / 3.6)).is_false()
+	assert_bool(host._stop_reached(4.99 / 3.6)).is_true()
+	host._dsc_stop = 1
+	host._dsc_row = {"stops": [{"dist": 78.6}]}
+	host._incomplete_series()
+	assert_bool(host._incomplete_stops).is_true()
+	assert_array(host._dsc_rows).contains_exactly([{"stops": [{"dist": 78.6}]}])
+	host.free()
+
+
+func test_cold_hold_has_room_and_time_independent_of_the_hot_distance() -> void:
+	var host := Measure.new()
+	host._dsc_mode = "cold"
+	host._dsc_speed = 60.0 / 3.6
+	host._dsc_dist = 160.0
+	assert_float(Measure._cold_length(host._dsc_speed)).is_equal(1500.0)
+	host._dsc_length = 1160.0
+	assert_float(host._cold_layout(host._dsc_speed, 160.0)).is_equal(1500.0)
+	host._dsc_length = 1170.0
+	assert_float(host._cold_layout(host._dsc_speed, 170.0)).is_equal(1170.0)
+	host._t = 29.0
+	assert_bool(host._hold_failed(483.0)).is_false()
+	assert_bool(host._hold_failed(-2.0)).is_true()
+	host._t = Measure.DESCENT_COLD_S
+	assert_bool(host._hold_failed(503.0)).is_false()
+	assert_bool(host._hold_failed(1.0)).is_true()
+	host._dsc_mode = "foot"
+	assert_bool(host._hold_failed(1.0)).is_true()
+	host.free()
+
+
+func test_front_estimate_removes_only_trailer_friction_before_splitting() -> void:
+	var check := {"left": 4148700.0, "brakes": 4137900.0, "trailer_brakes": 2254600.0}
+	assert_float(Measure._front_rise_estimate(check, 0.5, 2050.0, 36000.0)).is_equal_approx(26.25, 0.01)
+	assert_float(check["left"]).is_equal(4148700.0)
+	assert_float(check["brakes"]).is_equal(4137900.0)
+	check["trailer_brakes"] = 0.0
+	assert_float(Measure._front_rise_estimate(check, 0.5, 2050.0, 36000.0)).is_equal_approx(57.56, 0.01)
