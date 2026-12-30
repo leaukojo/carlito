@@ -3,6 +3,14 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
+## Manual shift taps across a challenge
+
+[Shell replay](sessions/2026-12-30-pending-shift.md) shows an outgoing
+gear tap selecting R or D1 on the next free-play car. Clear just the two
+shift edges alongside HAND when entering the driving lock. Small touch
+change and regression. A tap just before entry would be discarded.
+Keep other driver toggles. Browser reachability unverified. Await approval.
+
 ## Semi brake load immediately after respawn
 
 [Matched controls](sessions/2026-12-30-towing-respawn.md) show a 1696 versus
