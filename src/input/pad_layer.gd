@@ -74,9 +74,22 @@ func _on_joy_connection_changed(device: int, connected: bool) -> void:
 	if connected:
 		return
 	_set_l1(device, false)
+	_release_buttons(device)
+
+
+## A release outside the window may never reach _input. Forget the pressed
+## slots too, or the first fresh press on return reads as a repeat.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		for device: int in _l1_devices.keys():
+			_set_l1(device, false)
+		_release_buttons()
+
+
+func _release_buttons(device := -1) -> void:
 	for key: Vector2i in _held.keys():
-		if key.x == device:
-			_emit(_held[key], false, device)
+		if device == -1 or key.x == device:
+			_emit(_held[key], false, key.x)
 			_held.erase(key)
 
 

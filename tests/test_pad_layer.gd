@@ -1,6 +1,6 @@
 extends GdUnitTestSuite
-## PadLayer: raw pad buttons -> injected actions. Every test stubs the pad, the context and the
-## injection, so a controller on the machine running the suite reads as nothing.
+## PadLayer: raw pad buttons -> injected actions. Synthetic buttons and context. Only the
+## two-pad action test sends the resolved actions through Godot.
 
 
 ## Records what it would inject; L1, pause and the vehicle are whatever the test sets.
@@ -202,3 +202,53 @@ func test_a_lost_pad_lets_go_of_what_it_held() -> void:
 	layer._on_joy_connection_changed(0, false)
 	_button(layer, JOY_BUTTON_A, true)
 	assert_array(layer.emitted).contains_exactly(["+handbrake", "-handbrake", "+handbrake"])
+
+
+class _InjectedLayer extends PadLayer:
+	func _context() -> Dictionary:
+		return ActionRegistry.context("car", false, {})
+
+	func _l1_held(_device: int) -> bool:
+		return false
+
+
+func test_disconnect_releases_one_pads_handbrake_and_focus_loss_releases_both() -> void:
+	var layer := auto_free(_InjectedLayer.new()) as PadLayer
+	for device in [0, 1]:
+		_button(layer, JOY_BUTTON_A, true, device)
+	Input.flush_buffered_events()
+	assert_float(Input.get_action_strength(&"handbrake")).is_equal(1.0)
+	layer._on_joy_connection_changed(0, false)
+	Input.flush_buffered_events()
+	assert_float(Input.get_action_strength(&"handbrake")).is_equal(1.0)
+	_button(layer, JOY_BUTTON_A, true, 0)
+	Input.flush_buffered_events()
+	layer.notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+	Input.flush_buffered_events()
+	var after_loss := Input.get_action_strength(&"handbrake")
+	for device in [0, 1]:
+		_button(layer, JOY_BUTTON_A, false, device)
+	Input.flush_buffered_events()
+	assert_float(after_loss).is_equal(0.0)
+
+
+func test_focus_loss_releases_held_actions_and_layer_even_without_button_up() -> void:
+	for loss in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+		var layer := _layer()
+		var seen: Array[bool] = []
+		layer.layer_changed.connect(func(held: bool) -> void: seen.append(held))
+		_button(layer, JOY_BUTTON_A, true, 1)
+		_button(layer, JOY_BUTTON_LEFT_SHOULDER, true, 2)
+		layer.notification(loss)
+		assert_bool(layer.layer_held()).is_false()
+		assert_bool(layer.layer_used()).is_true()
+		assert_array(seen).contains_exactly([true, false])
+		assert_array(layer.emitted).contains_exactly(["+handbrake", "-handbrake"])
+		# A second notification and a late release must both be harmless.
+		layer.notification(loss)
+		_button(layer, JOY_BUTTON_A, true, 1)
+		_button(layer, JOY_BUTTON_A, false, 1)
+		_button(layer, JOY_BUTTON_A, false, 1)
+		assert_array(layer.emitted).contains_exactly(
+				["+handbrake", "-handbrake", "+handbrake", "-handbrake"])
+		assert_array(layer.devices).contains_exactly([1, 1, 1, 1])
