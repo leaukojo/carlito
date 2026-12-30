@@ -3,19 +3,13 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
-## Stale challenge result after ordinary respawn
+## Reject empty explicit plough selections
 
-[Pass and fail traces](sessions/2026-12-30-challenge-results.md).
-Keep the existing restart on respawn. Dismiss the old result and
-restore touch RETRY and INFO when the new attempt runs. Keep the
-result button's fresh-body retry and broken-course handling intact.
-
-## Tied best times after reload
-
-[Scratch progress file](sessions/2026-12-30-challenge-results.md).
-Ignore improvements of 1 nanosecond or less against an existing best
-to prevent a saved tie from earning NEW BEST. Preserve one-tick
-improvements, full stored seconds and the current file format.
+[Governor comparison](sessions/2026-12-30-restart-and-linkage.md).
+A mower or misspelled harrow can skip all readings and exit successfully
+even with strict enabled. Reject explicit filters that select no eligible
+draft implement and list valid choices. This changes the developer tool's
+exit status for those invalid runs. Keep valid measurements unchanged.
 
 ## Stable collision names for standalone bakes
 
