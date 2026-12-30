@@ -5,8 +5,8 @@ extends RefCounted
 ## `user://settings.cfg` (IndexedDB on web), so a reload keeps them. SANDBOX's WORLD and LAB rows
 ## and the gearbox stay session-only (boot.gd).
 ##
-## Read back by type only: a value whose type is not its default's is ignored (and dropped on the
-## next write). Range is its owner's job (Dashboard, UiScale, InputRouter), whose
+## Ignore a wrong type or non-finite number on read and drop it on the
+## next write. Range is its owner's job (Dashboard, UiScale, InputRouter), whose
 ## setter validates a saved value exactly as it does a press; a stored tyre is judged when it is
 ## fitted (`WheelDrive.fit_tyre`: an unknown or unfitting class reads as the stock).
 
@@ -118,7 +118,9 @@ static func _fits(key: String, v: Variant) -> bool:
 	if not DEFAULTS.has(key):
 		return false
 	var want := typeof(DEFAULTS[key])
-	return typeof(v) == want or (want == TYPE_FLOAT and typeof(v) == TYPE_INT)
+	if want == TYPE_FLOAT:
+		return typeof(v) == TYPE_INT or (typeof(v) == TYPE_FLOAT and is_finite(v))
+	return typeof(v) == want
 
 
 ## `d`'s String -> String entries; a hand-edited entry of any other type is dropped.

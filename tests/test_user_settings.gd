@@ -60,6 +60,27 @@ func test_a_hand_edited_file_keeps_only_what_fits() -> void:
 	assert_bool(written.get_value(UserSettings.SECTION, "tcs_off")).is_false()
 
 
+## Godot can round-trip nan and inf as floats. A bad multiplier must not reach steering
+## or theme calculations, or displace an earlier valid choice on write.
+func test_nonfinite_multipliers_are_ignored_on_load_and_write() -> void:
+	for invalid in [NAN, INF, -INF]:
+		var cfg := ConfigFile.new()
+		cfg.set_value(UserSettings.SECTION, "ui_scale", invalid)
+		cfg.set_value(UserSettings.SECTION, "key_softening", invalid)
+		cfg.set_value(UserSettings.SECTION, "auto_hold", true)
+		assert_int(cfg.save(SCRATCH)).is_equal(OK)
+		var s := UserSettings.new(SCRATCH)
+		assert_bool(s.value("auto_hold")).is_true()
+		for key in ["ui_scale", "key_softening"]:
+			assert_float(s.value(key)).is_equal(UserSettings.DEFAULTS[key])
+			s.set_value(key, 0.85)
+			s.set_value(key, invalid)
+			assert_float(s.value(key)).is_equal(0.85)
+		var again := UserSettings.new(SCRATCH)
+		assert_float(again.value("ui_scale")).is_equal(0.85)
+		assert_float(again.value("key_softening")).is_equal(0.85)
+
+
 func test_a_memory_only_store_keeps_nothing() -> void:
 	var s := UserSettings.new("")
 	s.set_value("tcs_off", true)
