@@ -180,9 +180,9 @@ func _ready() -> void:
 			var config := c.duplicate()
 			config["variant"] = _course.variant
 			_configs.append(config)
-		print("=== course %s on %s: %s, par %.0f s, line %.1f m to %s ===" % [_course.id,
+		print("=== course %s on %s: %s, %s, line %.1f m to first zone %s ===" % [_course.id,
 				_course.arena, "floored" if _crawl == COURSE_FLOORED else "crawl %.1f m/s" % _crawl,
-				_course.par_s, _course_length(), (_course.goals[0] as ReachZoneGoal).zone])
+				_par_label(_course.par_s), _course_length(), (_course.goals[0] as ReachZoneGoal).zone])
 		_next_config()
 		return
 	if which == "doc=rough":
@@ -516,12 +516,22 @@ func _end(result: String) -> void:
 	_next_trial()
 
 
+## This probe drives to the first zone only. Zero par disables the challenge clock.
+static func _par_label(par: float, outcome := "", elapsed := 0.0) -> String:
+	if par <= 0.0:
+		return "no time limit"
+	var label := "par %s s" % String.num(par, 1)
+	if outcome == "":
+		return label
+	var inside := outcome == "REACHED" and elapsed <= par + ChallengeCheck.HOLD_EPS
+	return label + (": inside" if inside else ": missed")
+
+
 func _print_row(r: Dictionary) -> void:
 	var outcome := String(r["result"])
 	if _course != null:
-		print("  %-26s %-9s %5.1f s (par %.0f: %s)  %.1f m along the line  spin %3.0f%%  use %s" % [
-				r["config"], outcome, r["t"], _course.par_s,
-				"inside" if outcome == "REACHED" and float(r["t"]) <= _course.par_s else "missed",
+		print("  %-26s %-9s %5.1f s (%s)  %.1f m along the line  spin %3.0f%%  use %s" % [
+				r["config"], outcome, r["t"], _par_label(_course.par_s, outcome, r["t"]),
 				r["into"], 100.0 * float(r["spin"]), _use_text(r)])
 	else:
 		if outcome != "CROSSED":

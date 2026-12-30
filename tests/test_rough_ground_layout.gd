@@ -113,3 +113,11 @@ func test_rough_sweep_rejects_disallowed_variants_even_after_a_valid_one() -> vo
 	probe._configs.assign([{"variant": "boat-speed-a"}])
 	assert_str(probe._unsupported_variant(info)).is_equal("boat-speed-a")
 	probe.free()
+
+
+func test_course_report_observes_the_challenge_time_limit() -> void:
+	assert_str(Rough._par_label(0.0, "REACHED", 2.1)).is_equal("no time limit")
+	assert_str(Rough._par_label(11.5)).is_equal("par 11.5 s")
+	assert_str(Rough._par_label(11.5, "REACHED", 11.5 + ChallengeCheck.HOLD_EPS)).ends_with("inside")
+	assert_str(Rough._par_label(11.5, "REACHED", 11.51)).ends_with("missed")
+	assert_str(Rough._par_label(11.5, "STUCK", 5.0)).ends_with("missed")
