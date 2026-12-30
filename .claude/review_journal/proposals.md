@@ -27,3 +27,13 @@ recommends preserving the kinematic readings and planning a distinct
 specific-force measurement. Decide the consumers and migration before
 editing either copy. Even a text edit requires a contract version bump,
 paired sloppyCAN regeneration and compatibility checks.
+
+## Crosswind checkpoint timing
+
+[Fixed-rate evidence](sessions/2026-12-30-wind-and-mounts.md). Allow 1 ns
+of clock roundoff only at the crosswind mark and end comparisons. At 60 Hz
+the sedan otherwise takes ticks 61 and 121. The proposed change moves
+the final drift by 4 cm and shortens the wind exposure by one tick.
+Approve changing those samples before applying it. Test just below and
+at the boundary and compare the wind preset in isolation. Keep guide
+updates separate.
