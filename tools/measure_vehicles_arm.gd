@@ -12,6 +12,8 @@ const ARM_SETTLE_S := 3.0
 const ARM_LINE_S := 0.5
 const ARM_TIMEOUT_S := 15.0
 
+enum StageResult { RUNNING, COMPLETE, TIMEOUT }
+
 var _restart: Callable                ## the tool's pass reset
 var _finish: Callable                 ## the tool's end of this body
 var _car: BaseVehicle
@@ -51,6 +53,15 @@ func _arm_drive(cmd: int) -> void:
 	_arm_sums = Vector3(0.0, 0.0, INF)
 
 
+## A stroke can reach its endpoint on the same tick that ends the wait.
+static func _stage_result(stage: int, position: int, elapsed: float) -> StageResult:
+	if stage == 0:
+		return StageResult.COMPLETE if elapsed >= ARM_SETTLE_S else StageResult.RUNNING
+	if (stage == 1 and position >= 100) or (stage == 2 and position <= 0):
+		return StageResult.COMPLETE
+	return StageResult.TIMEOUT if elapsed >= ARM_TIMEOUT_S else StageResult.RUNNING
+
+
 ## One physics tick.
 func tick(delta: float, _host_t: float) -> void:
 	_t += delta
@@ -63,19 +74,12 @@ func tick(delta: float, _host_t: float) -> void:
 		print("  %-7s %5.2f s: body_pos %3d %%, %4.0f rpm, engine_load %3d %%, fuel %.3f" % [
 				["settle", "lift", "lower"][_arm_stage], _t, tel.body_pos, dt.rpm, tel.engine_load,
 				dt.applied_throttle])
-	var done := false
-	match _arm_stage:
-		0:
-			done = _t >= ARM_SETTLE_S
-		1:
-			done = tel.body_pos >= 100 or _t >= ARM_TIMEOUT_S
-		2:
-			done = tel.body_pos <= 0 or _t >= ARM_TIMEOUT_S
-	if not done:
+	var result := _stage_result(_arm_stage, tel.body_pos, _t)
+	if result == StageResult.RUNNING:
 		return
 	print("  %s: %.2f s, rpm mean %.0f, least %.0f%s" % [["settle", "lift", "lower"][_arm_stage], _t,
 			_arm_sums.x / maxf(_arm_sums.y, 1.0), _arm_sums.z,
-			" (TIMEOUT)" if _arm_stage > 0 and _t >= ARM_TIMEOUT_S else ""])
+			" (TIMEOUT)" if result == StageResult.TIMEOUT else ""])
 	_arm_stage += 1
 	if _arm_stage == 1:
 		_arm_drive(RefuseBody.Cmd.LIFT)

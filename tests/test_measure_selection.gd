@@ -4,6 +4,7 @@ extends GdUnitTestSuite
 const Measure := preload("res://tools/measure_vehicles.gd")
 const Plough := preload("res://tools/measure_vehicles_plough.gd")
 const AirLoss := preload("res://tools/measure_air_loss.gd")
+const Arm := preload("res://tools/measure_vehicles_arm.gd")
 const SemiLaunch := preload("res://tools/measure_semi_launch.gd")
 
 
@@ -138,3 +139,14 @@ func test_semi_launch_checks_the_fitted_body_including_intentional_bobtail() -> 
 	assert_str(probe._rig_error(null)).contains("missing fifth wheel")
 	hitch.free()
 	probe.free()
+
+
+func test_refuse_arm_endpoint_wins_on_the_deadline_tick() -> void:
+	var limit := Arm.ARM_TIMEOUT_S
+	assert_int(Arm._stage_result(0, 0, 0.0)).is_equal(Arm.StageResult.RUNNING)
+	assert_int(Arm._stage_result(0, 0, Arm.ARM_SETTLE_S)).is_equal(Arm.StageResult.COMPLETE)
+	assert_int(Arm._stage_result(1, 99, limit - 0.01)).is_equal(Arm.StageResult.RUNNING)
+	assert_int(Arm._stage_result(1, 99, limit)).is_equal(Arm.StageResult.TIMEOUT)
+	assert_int(Arm._stage_result(1, 100, limit)).is_equal(Arm.StageResult.COMPLETE)
+	assert_int(Arm._stage_result(2, 1, limit)).is_equal(Arm.StageResult.TIMEOUT)
+	assert_int(Arm._stage_result(2, 0, limit)).is_equal(Arm.StageResult.COMPLETE)
