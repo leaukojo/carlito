@@ -3,6 +3,19 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
+## Auto-splat with unsaved brush edits
+
+[Editor evidence](sessions/2026-12-30-terrain-paint.md). Painting a new
+second layer then using Auto-splat before saving can leave two full
+weights at one pixel. Recommend declining Auto-splat on a terrain with
+pending brush edits and prompting the author to save first. This adds
+a save step for that sequence and avoids silently committing edits or
+discarding data needed for undo. Requires a per-terrain pending check.
+Verify refusal leaves all pixels and history intact, save then retry
+zeros the upper layer and undo restores both maps. Keep clean terrain
+and other scenes unaffected. An integrated generator undo snapshot
+would require coordinating all working images and previews.
+
 ## Stable collision names for standalone bakes
 
 [Trial and evidence](sessions/2026-12-29-bake-hashes.md). Assign shape names

@@ -67,11 +67,15 @@ Level 2 and Car Arena. The pad regression now covers height.
 close the gearbox, outgoing trailer and crosswind decisions. First
 wheel contacts matched all three pads on stock, summer and winter tyres.
 
-- **Terrain painting (14/15)** [auto]. Trace a brush stroke across
-  the two splat maps through undo, redo and save. Compare both images
-  after reload in an isolated fixture. Check existing BrushOps coverage
-  first. Keep authored levels and generated assets untouched. Separate
-  checks needing a running editor from pure image tests.
+[Terrain saves](sessions/2026-12-30-terrain-paint.md) cover paired paint undo,
+first-save references and failed write retries. Auto-splat with pending edits
+awaits a decision. Converted heightmaps need a graphical check.
+
+- **Scatter ground changes (14/15)** [auto]. Compare scatter canvas
+  transforms and stored_ground_hash before and after a ground edit followed
+  by one local stroke, undo and redo. Check whether untouched stale points
+  can acquire a fresh hash. Use a disposable scene and test_scatter.gd.
+  Stop if hash and point validity agree or the check requires graphics.
 
 ### Targeted land review complete
 
@@ -128,6 +132,13 @@ for hands-on validation. Resume only when the relevant dependency or scope chang
   with the recorded simulator stop. Check the widget's front tyre load sensitivity, then replay
   its examples and verify the force sums as described in `docs/TODO.md`. [plan]
 
+## Please verify (editor)
+
+- [Converted height source](sessions/2026-12-30-terrain-paint.md) [diagnose].
+  Check a black RGBA heightmap against L8 on a graphical editor before
+  changing cache lifetime. Save between two separate strokes. Both peaks
+  should survive the second save.
+
 ## Please verify (user, by driving)
 
 - In CHASE, ISO and TOP, hold orbit at either pitch limit and reverse. Check that
@@ -178,9 +189,9 @@ Sizes are GDScript lines at 716bf06, rounded (8a–b at d21d27d). A unit's tests
 | 10 | UI | `src/ui/`, `tests/test_dashboard.gd` | 5.8k | | [Spawn controls](sessions/2026-12-30-control-refresh.md) fixed. [Touch lock](sessions/2026-12-29-hand-lock.md) and [retry](sessions/2026-12-29-start-up.md) partial. |
 | 11 | Shell | `src/shell/`, `tests/test_boot_params.gd` | 1.9k | | [Gearbox on load](sessions/2026-12-30-approved-transitions.md) fixed. [Level transitions and fixture](sessions/2026-12-30-level-transitions.md) checked. [Challenge results](sessions/2026-12-30-restart-and-linkage.md) fixed. [Saved control values](sessions/2026-12-30-control-refresh.md) fixed. [Fitted controls and first-tick tyres](sessions/2026-12-30-implement-guard.md) checked. Failed threaded level loads released before fallback (`sessions/2026-12-28-failed-load.md`). Full review pending. |
 | 12 | Challenges | `src/challenges/`, `tests/test_challenge_*.gd` | 1.7k | | [Result panel and tie reload](sessions/2026-12-30-restart-and-linkage.md) fixed. Ring crossings fixed (`sessions/2026-12-28-ring-crossings.md`). First flash timeout fixed (`sessions/2026-12-28-first-flash.md`). Other challenge logic open. |
-| 13 | Levels | `src/levels/`, `src/physics/`, `src/water/` | 2.2k | | [Obsolete pending scenes](sessions/2026-12-30-level-transitions.md) released on collection. Pending variant loads collected on exit (`sessions/2026-12-28-level-warm.md`). Headless RID errors isolated (see Queue). [Road placement](sessions/2026-12-30-road-placement.md) checked. Remaining level review open. |
-| 14 | Kit runtime | `kit/bake/`, `kit/helpers/`, `kit/terrain/`, `tests/test_bake.gd`, `test_road.gd`, `docs/level_kit.md` | 4.3k | | [Tyre pad channels](sessions/2026-12-30-approved-transitions.md) checked. [Baked road placement](sessions/2026-12-30-road-placement.md) checked. |
-| 15 | Kit editor addon | `addons/carlito_kit/`, `docs/guide/making-a-level.md` | 5.1k | | |
+| 13 | Levels | `src/levels/`, `src/physics/`, `src/water/` | 2.2k | | [Obsolete pending scenes](sessions/2026-12-30-level-transitions.md) released on collection. Pending variant loads collected on exit (`sessions/2026-12-28-level-warm.md`). Headless RID errors isolated (see Queue). [Road placement](sessions/2026-12-30-road-placement.md) checked. Remaining level review open. [Terrain pre-save](sessions/2026-12-30-terrain-paint.md) checked. |
+| 14 | Kit runtime | `kit/bake/`, `kit/helpers/`, `kit/terrain/`, `tests/test_bake.gd`, `test_road.gd`, `docs/level_kit.md` | 4.3k | | [Tyre pad channels](sessions/2026-12-30-approved-transitions.md) checked. [Baked road placement](sessions/2026-12-30-road-placement.md) checked. [Splat channels](sessions/2026-12-30-terrain-paint.md) checked. |
+| 15 | Kit editor addon | `addons/carlito_kit/`, `docs/guide/making-a-level.md` | 5.1k | | [Brush undo and save](sessions/2026-12-30-terrain-paint.md) checked. |
 | 16a | Measure tools: `measure_vehicles` host | `measure_vehicles.gd`'s args, queue, spawn, accel / launch trace and gates, tracking, coast, braking, report and doc tables; `docs/vehicle_measurements.md` | 2.8k + 0.7k doc | | split from 16 in 4b9a9f3; the rule and the pass contract: `sessions/2026-11-26-measure-split.md` [Selection, verdicts and strip labels](sessions/2026-12-30-measure-selection.md) partial. [Report writes](sessions/2026-12-30-report-writes.md) checked. [Peak, references and brake outcomes](sessions/2026-12-30-report-metrics.md) checked. [Coast accounting](sessions/2026-12-30-coast-forces.md) checked. [Launch dwell, handover and cuts](sessions/2026-12-30-launch-timing.md) checked. Front axle transfer gates and doc table review remain partial. |
 | 16b | Measure tools: lateral and cruise | `measure_vehicles.gd`'s cornering, step, sine, ESC reference, circle, cruise probes; `tests/test_measure_sine.gd`, `test_measure_settle.gd` | 1.8k + 0.2k tests | | [Shared hunting gate](sessions/2026-12-30-launch-timing.md) and sedan cruise control run. [Pulse duty](sessions/2026-12-30-pulse-duty.md) checked. [Wind failures](sessions/2026-12-30-wind-and-mounts.md) fixed. [Crosswind timing](sessions/2026-12-30-approved-transitions.md) fixed. |
 | 16c | Measure tools: tractor passes | `measure_vehicles_{hitch,plough,arm}.gd` | 0.9k | | [Selection and governor](sessions/2026-12-30-restart-and-linkage.md) and [course cross-check](sessions/2026-12-30-measure-selection.md) partial. [Stage checks](sessions/2026-12-30-report-writes.md) partial. [Selections and STOP](sessions/2026-12-30-tractor-modes.md) checked. [Arm deadline](sessions/2026-12-30-scrape-arm.md) checked. |
