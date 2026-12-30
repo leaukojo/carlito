@@ -837,6 +837,62 @@ func test_respawn_releases_the_tipper_controls_until_the_host_drives_them_again(
 		assert_bool(r.host.body_up()).is_true()
 
 
+func test_first_brake_command_after_respawn_uses_the_lowered_tipper() -> void:
+	for kind: String in KINDS:
+		for fallen in [false, true]:
+			var down := _brake_after_reset(kind, fallen, false)
+			var raised := _brake_after_reset(kind, fallen, true)
+			assert_float(down).is_greater(0.0)
+			assert_float(raised).override_failure_message(
+					"%s fallen=%s: the raised load survived reset" % [kind, fallen]) \
+					.is_equal_approx(down, 0.01)
+
+
+## Complete the stroke without advancing the joint. Sample the brake command
+## at fixed speed so a change in road motion cannot hide a stale load.
+func _brake_after_reset(kind: String, fallen: bool, raised: bool) -> float:
+	var r := _rig(kind)
+	_spawn(r)
+	var unit := r.vehicle as BaseVehicle
+	unit.display_only = true
+	unit.call("set_attachment", r.tip_id)
+	var trailer := r.host.trailer
+	var input := unit._display_input
+	input.key = InputRouter.KEY_IGNITION
+	input.handbrake = 1.0
+	input.pto = raised
+	input.hitch_request = 0.0 if raised else 1.0
+	input.scv_flow = 1.0 if raised else 0.0
+	unit._physics_process(DELTA)
+	trailer.tick_body(7.0)
+	assert_bool(r.host.body_up()).is_equal(raised)
+	var loads: Array[float] = []
+	unit.respawned.connect(func() -> void: loads.append(unit.drive.brake_load_kg), CONNECT_ONE_SHOT)
+	if fallen:
+		trailer.global_position.y = BaseVehicle.FALL_RESPAWN_Y - 0.1
+	unit._physics_process(DELTA)
+	if not fallen:
+		unit.respawn()
+	assert_bool(r.host.trailer == trailer).is_true()
+	assert_float(trailer.body_pos01()).is_equal(0.0)
+	var parked := unit.mass + r.host.parked_load_kg() if kind == SEMI else 0.0
+	assert_int(loads.size()).is_equal(1)
+	assert_float(loads[0]).is_equal_approx(parked, 0.001)
+	assert_float(unit.drive.roll_load_kg).is_equal_approx(parked, 0.001)
+	input.pto = false
+	input.hitch_request = 1.0
+	input.scv_flow = 0.0
+	input.handbrake = 0.0
+	input.brake = 0.3
+	unit.linear_velocity = Vector3.FORWARD * 8.0
+	var wheel := unit.wheels[0 if kind == SEMI else -1]
+	unit._physics_process(DELTA)
+	var first := wheel.brake_spin / wheel.spin_compliance
+	unit._physics_process(DELTA)
+	assert_float(first).is_equal_approx(wheel.brake_spin / wheel.spin_compliance, 0.01)
+	return first
+
+
 func _reset_notices() -> void:
 	_notices = PackedStringArray()
 	_attachment_changes = 0
@@ -1217,6 +1273,8 @@ func test_roll_stability_reads_the_parked_load_while_the_surge_moves_the_live_on
 	assert_float(drive.roll_load_kg).is_equal_approx(unit + tanker.mass * tanker.kingpin_share(), 1e-3)
 	assert_float(drive.brake_load_kg - drive.roll_load_kg) \
 		.override_failure_message("the surge did not reach the sensed load").is_greater(100.0)
+	r.vehicle.call("respawn")
+	assert_float(drive.brake_load_kg).is_equal_approx(unit + r.host.parked_load_kg(), 1e-3)
 
 
 # --- 4. teardown --------------------------------------------------------------------------------

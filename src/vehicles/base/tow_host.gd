@@ -300,6 +300,11 @@ func respawn_relay(pose: Transform3D) -> void:
 	_couple_watch = 0
 	if is_instance_valid(trailer):
 		trailer.reset_at(coupled_pose(pose))
+		# The first wheel solve precedes the next load sample. Refresh an active
+		# brake override after the payload returns home. The drawbar keeps zero.
+		var chassis := _chassis() as BaseVehicle
+		if chassis != null and chassis.drive != null and chassis.drive.brake_load_kg > 0.0:
+			chassis.drive.brake_load_kg = chassis.mass + coupled_load_kg()
 
 
 ## The towed body's RID goes in beside the chassis' in the chase camera's occlusion exclude list.
