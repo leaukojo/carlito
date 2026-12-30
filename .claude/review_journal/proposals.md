@@ -3,6 +3,20 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
+## Tractor measurement selections
+
+[Reproduction and controls](sessions/2026-12-30-report-writes.md).
+Two independent command-line decisions. Each would exit 1 before
+measurement for an invocation that currently exits 0.
+
+- Reject `plough course governor` with a message to run the probes
+  separately. The course skips the governor gate but retains its
+  throttle. This would remove the current combined course experiment.
+- Reject non-carried or unknown explicit hitch filters and list the
+  four mounted choices. Drawbar selections currently measure only
+  the bare tractor. Preserve `none` and `bobtail` for bare readings
+  and omitted or empty filters for all carried implements.
+
 ## Stable collision names for standalone bakes
 
 [Trial and evidence](sessions/2026-12-29-bake-hashes.md). Assign shape names
