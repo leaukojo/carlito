@@ -823,6 +823,26 @@ func test_only_a_new_gameplay_trailer_announces_the_spawn_coupling_once() -> voi
 		assert_int(_attachment_changes).is_equal(1 if mode == "gameplay" else 0)
 
 
+## A garage choice can replace a remembered drawbar id before the first coupling tick.
+## The countdown must leave an already fitted machine (and any state it owns) intact.
+func test_replacing_a_pending_trailer_keeps_the_actual_mounted_machine() -> void:
+	for variant: String in ["tractor-kenney", "tractor-cvt"]:
+		var r := _rig(TRACTOR, variant)
+		r.vehicle.call("set_attachment", r.towed_id)
+		assert_bool(r.host.spawn_ready()).is_false()
+		assert_object(r.vehicle.call("_attachment")).is_null()
+		r.vehicle.call("set_attachment", ImplementCat.first())
+		var mounted := r.vehicle.call("_attachment") as ImplementBase
+		assert_object(mounted).is_not_null()
+		_reset_notices()
+		_spawn(r)
+		assert_bool(r.host.spawn_ready()).is_true()
+		assert_bool(r.host.is_coupled()).is_false()
+		assert_int(_attachment_changes).is_zero()
+		assert_str(r.vehicle.call("current_attachment")).is_equal(ImplementCat.first())
+		assert_object(r.vehicle.call("_attachment")).is_same(mounted)
+
+
 class _ImplementPress extends RefCounted:
 	var edges: Dictionary[StringName, Variant] = {}
 
