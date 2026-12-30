@@ -4,6 +4,7 @@ extends GdUnitTestSuite
 const Measure := preload("res://tools/measure_vehicles.gd")
 const Plough := preload("res://tools/measure_vehicles_plough.gd")
 const AirLoss := preload("res://tools/measure_air_loss.gd")
+const SemiLaunch := preload("res://tools/measure_semi_launch.gd")
 
 
 func test_plough_defaults_and_explicit_choices() -> void:
@@ -118,4 +119,22 @@ func test_air_loss_needs_a_trailer_only_on_a_tractor_unit() -> void:
 	probe._check_rig()
 	assert_str(probe._fail).is_equal("semi has no coupled trailer")
 	probe._car.free()
+	probe.free()
+
+
+func test_semi_launch_checks_the_fitted_body_including_intentional_bobtail() -> void:
+	var probe := SemiLaunch.new()
+	var hitch := TowHost.new()
+	assert_str(probe._rig_error(hitch)).contains("found bobtail")
+	hitch.trailer = (load(TrailerCatalog.first()) as PackedScene).instantiate() as TowedBody
+	assert_str(probe._rig_error(hitch)).is_empty()
+	probe._parse_trailer_arg(["semi", "trailer=tipper"])
+	assert_str(probe._rig_error(hitch)).contains("tipper.tscn")
+	probe._parse_trailer_arg(["semi", "trailer=bobtail"])
+	assert_str(probe._rig_error(hitch)).contains("expected bobtail")
+	hitch.trailer.free()
+	hitch.trailer = null
+	assert_str(probe._rig_error(hitch)).is_empty()
+	assert_str(probe._rig_error(null)).contains("missing fifth wheel")
+	hitch.free()
 	probe.free()

@@ -529,6 +529,31 @@ func _to_phase(next: int) -> void:
 	print("  phase %s at t=%.3f" % [PH_NAMES[next], _t])
 
 
+## A requested id can survive until the spawn countdown, and a fresh coupling can
+## still be refused during the fit check. Inspect the body after each settle window.
+func _rig_error(hitch: TowHost) -> String:
+	if hitch == null:
+		return "missing fifth wheel"
+	var want := _trailer_want if _trailer_requested else TrailerCatalog.first()
+	if not hitch.is_coupled():
+		return "" if want == TrailerCatalog.BOBTAIL else "expected %s, found bobtail" % want
+	var actual := hitch.trailer.scene_file_path
+	if want != TrailerCatalog.BOBTAIL and actual == want:
+		return ""
+	return "expected %s, found %s" % ["bobtail" if want == TrailerCatalog.BOBTAIL else want,
+			actual if actual != "" else "unidentified trailer"]
+
+
+func _rig_ready() -> bool:
+	var error := _rig_error(_car._fifth_wheel)
+	if error == "":
+		return true
+	printerr("%s %s: %s, aborting measurement" % [_variant, PH_NAMES[_phase], error])
+	_phase = Ph.DONE
+	get_tree().quit(1)
+	return false
+
+
 func _advance(s: Dictionary) -> void:
 	match _phase:
 		Ph.P1:
@@ -546,6 +571,8 @@ func _advance(s: Dictionary) -> void:
 				_pt = 0.0
 				return
 			if _ticks >= TowHost.SPAWN_COUPLE_TICKS and _pt >= settle_s:
+				if not _rig_ready():
+					return
 				_to_phase(Ph.P2)
 				if _steady:
 					_ramp_i = 0.0
@@ -585,7 +612,7 @@ func _advance(s: Dictionary) -> void:
 				_to_phase(Ph.P4)
 				MeasureRig.drive(0.0, 0.0)
 				_car.set_attachment(TrailerCatalog.BOBTAIL)
-				print("    dropped the trailer (bobtail) at t=%.3f" % _t)
+				print("    requested bobtail at t=%.3f" % _t)
 		Ph.P4:
 			if _sub == 0:
 				_sub = 1
@@ -593,12 +620,14 @@ func _advance(s: Dictionary) -> void:
 				var again := _trailer_want if _trailer_requested else TrailerCatalog.first()
 				_car.set_attachment(again)
 				if TrailerCatalog.is_coupled(again):
-					print("    re-coupled by driving at t=%.3f, trailer_air=%.3f"
+					print("    requested recoupling at t=%.3f, trailer_air=%.3f"
 							% [_t, _car._trailer_air])
 				else:
 					print("    bobtail run: nothing to re-couple at t=%.3f" % _t)
 				_pt = 0.0
 			elif _pt >= RECOUPLE_S:
+				if not _rig_ready():
+					return
 				_to_phase(Ph.P5)
 				MeasureRig.drive(0.0, 100.0)
 		Ph.P5:
@@ -843,7 +872,8 @@ func _print_summary() -> void:
 			% FifthWheel.PITCH_LIMIT_DEG
 			+ " roll limit = %.1f deg (FifthWheel.ROLL_LIMIT_DEG)" % FifthWheel.ROLL_LIMIT_DEG)
 
-	print("\n-- P5 static pose (standstill, coupled, brakes applied) --")
+	print("\n-- P5 static pose (standstill, %s, brakes applied) --"
+			% ("coupled" if _static.get("coupled", false) else "bobtail"))
 	if _static.is_empty():
 		print("   not captured")
 	else:
