@@ -1506,12 +1506,23 @@ func _start_descent(which: String, args: PackedStringArray) -> void:
 		print(("=== brake_check: %d field runs (`docs/sources.md` § Brake heat), each against its"
 				+ " tolerance; energy tolerance ±%.0f %% ===") % [_dsc_queue.size(), 100.0 * ENERGY_TOLERANCE])
 	elif descends:
-		print("=== descent: %.1f %% for %.1f km, held at the job's speed, then a full-pedal stop;"
-				% [_dsc_grade, _dsc_dist / 1000.0] + " energy tolerance ±%.0f %% ===" % (100.0 * ENERGY_TOLERANCE))
+		print("=== descent: %.1f %% for %s km, held at the job's speed, then a %s; energy tolerance ±%.0f %% ==="
+				% [_dsc_grade, _distance_label(_dsc_dist), _stop_label(flags), 100.0 * ENERGY_TOLERANCE])
 	if _dsc_stops > 0:
 		print("=== stops: %d %s stops on the flat, floored in D between them ===" % [_dsc_stops,
 				"full-pedal" if not flags.has("decel") else "%.2f g" % flags["decel"]])
 	_next_descent()
+
+
+static func _distance_label(metres: float) -> String:
+	return str(metres / 1000.0)
+
+
+static func _stop_label(flags: Dictionary) -> String:
+	var label := "%.2f g stop" % flags["decel"] if flags.has("decel") else "full-pedal stop"
+	if flags.has("to"):
+		label += " to %s km/h" % str(flags["to"])
+	return label
 
 
 func _next_descent() -> void:
@@ -1582,6 +1593,15 @@ func _dsc_drive(accel_pct: float, brake_pct: float, retarder01 := 0.0, gear := 1
 			{"retarder": retarder01 * 100.0})
 
 
+## A failed run-up has no stop of its own. Keep prior readings in the console
+## without passing an incomplete series to the document tables.
+func _report_runup_timeout(v: float) -> void:
+	print("  %-16s %-8s : never reached %.0f km/h (%.1f km/h after %.0f s)" % [_variant,
+			_dsc_mode, _dsc_speed * 3.6, v * 3.6, _t])
+	if _dsc_mode == "stops" and _dsc_stop > 0 and not _dsc_doc and not _dsc_check:
+		_dsc_rows.append(_dsc_row)
+
+
 func _descent_step(delta: float) -> void:
 	var down := Basis(Vector3.RIGHT, deg_to_rad(_angle)) * Vector3.BACK
 	var v := _car.linear_velocity.dot(down)
@@ -1604,8 +1624,7 @@ func _descent_step(delta: float) -> void:
 			else:
 				_begin_hold()
 		elif _t >= DESCENT_RUNUP_S:
-			print("  %-16s %-8s : never reached %.0f km/h (%.1f km/h after %.0f s)" % [_variant,
-					_dsc_mode, _dsc_speed * 3.6, v * 3.6, _t])
+			_report_runup_timeout(v)
 			_next_descent()
 		return
 	_ledger_tick(delta)
@@ -1686,10 +1705,15 @@ func _begin_hold() -> void:
 				% (BrakeThermal.AMBIENT_C + _dsc_shift) + " approximate")
 
 
+static func _gear_range_label(gears: Vector2i) -> String:
+	if gears.x > gears.y:  # hold ended before the one-second sampling delay
+		return "n/a"
+	return "D%d" % gears.x if gears.x == gears.y else "D%d-D%d" % [gears.x, gears.y]
+
+
 func _end_hold(dist: float, v: float) -> void:
 	var check := _ledger_result()
-	var gears := "D%d" % _dsc_gears.x if _dsc_gears.x == _dsc_gears.y \
-			else "D%d-D%d" % [_dsc_gears.x, _dsc_gears.y]
+	var gears := _gear_range_label(_dsc_gears)
 	var n := maxi(int(_dsc_mean.get("n", 0)), 1)
 	_dsc_row["hold"] = {"units": _dsc_units.duplicate(true), "check": check, "gears": gears,
 			"mean": _dsc_mean.duplicate(), "power": float(check["brakes"]) / maxf(_t, 1e-6) / n,
@@ -1788,7 +1812,9 @@ func _end_stop() -> void:
 		_dsc_row["stop"] = stop
 		if _dsc_mode == "cold":
 			_dsc_cold[_variant] = dist
-		print("    stop    : %5.1f km/h -> 0 in %5.1f m (%4.1f s)%s; %s" % [_dsc_v0 * 3.6, dist, _t,
+		var end_speed := "%.1f" % absf(_car.linear_velocity.dot(down) * 3.6) if _dsc_job.has("to") else "0"
+		print("    stop    : %5.1f km/h -> %s in %5.1f m (%4.1f s)%s; %s" % [
+				_dsc_v0 * 3.6, end_speed, dist, _t,
 				"" if _dsc_mode == "cold" or not _dsc_cold.has(_variant)
 				else ", cold %.1f m" % _dsc_cold[_variant], _units_line()])
 		print("    energy  : %s" % _ledger_line(check))
@@ -2042,8 +2068,9 @@ func _print_descent() -> void:
 		if not r.has("stop"):  ## a field run (`doc=brake_check`): its table follows
 			continue
 		var h: Dictionary = r["hold"]
+		var cold := "%4.1f" % _dsc_cold[r["variant"]] if _dsc_cold.has(r["variant"]) else "none"
 		var stop_m := String(r["stop"]["lost"]) if r["stop"].has("lost") \
-				else "%7.1f (%4.1f)" % [r["stop"]["dist"], _dsc_cold.get(r["variant"], NAN)]
+				else "%7.1f (%s)" % [r["stop"]["dist"], cold]
 		print("%-16s %-8s %-8s %20s %20s %14s %8s" % [r["variant"], r["mode"], h["gears"],
 				_unit_cell(h["units"], "powered"), _unit_cell(h["units"], "trailer"), stop_m,
 				_check_short(h["check"])])

@@ -116,3 +116,39 @@ func test_a_check_verdict_scores_each_rise_against_its_tolerance() -> void:
 	assert_int(v["n"]).is_equal(2)
 	assert_int(v["ok"]).is_equal(1)
 	assert_str(v["cell"]).is_equal("0.85-1.00")
+
+
+func test_a_failed_runup_preserves_only_prior_console_stops() -> void:
+	var host := Measure.new()
+	host._dsc_mode = "stops"
+	host._dsc_speed = 100.0 / 3.6
+	host._t = Measure.DESCENT_RUNUP_S
+	host._dsc_row = {"stops": []}
+	host._report_runup_timeout(15.0)
+	assert_array(host._dsc_rows).is_empty()
+	host._dsc_row["stops"].append({"dist": 78.6})
+	host._dsc_stop = 1
+	host._dsc_doc = true
+	host._report_runup_timeout(15.0)
+	host._dsc_doc = false
+	host._dsc_check = true
+	host._report_runup_timeout(15.0)
+	assert_array(host._dsc_rows).is_empty()
+	host._dsc_check = false
+	host._report_runup_timeout(15.0)
+	assert_array(host._dsc_rows).contains_exactly([{"stops": [{"dist": 78.6}]}])
+	host.free()
+
+
+func test_short_holds_do_not_report_unobserved_gears_or_zero_distance() -> void:
+	assert_str(Measure._distance_label(10.0)).is_equal("0.01")
+	assert_str(Measure._distance_label(6000.0)).is_equal("6.0")
+	assert_str(Measure._gear_range_label(Vector2i(Drivetrain.TOP_GEAR + 1, 0))).is_equal("n/a")
+	assert_str(Measure._gear_range_label(Vector2i(6, 6))).is_equal("D6")
+	assert_str(Measure._gear_range_label(Vector2i(3, 5))).is_equal("D3-D5")
+
+
+func test_partial_stop_label_distinguishes_target_and_brake_control() -> void:
+	assert_str(Measure._stop_label({})).is_equal("full-pedal stop")
+	assert_str(Measure._stop_label({"to": 45.0})).is_equal("full-pedal stop to 45.0 km/h")
+	assert_str(Measure._stop_label({"decel": 0.3, "to": 45.0})).is_equal("0.30 g stop to 45.0 km/h")
