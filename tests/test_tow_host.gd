@@ -810,6 +810,19 @@ func _spawn(r: Rig) -> void:
 		r.host.tick_towing(input, 0.0, input.handbrake, 0.0, false, 0, 0.0, DELTA, [] as Array[Node])
 
 
+func test_only_a_new_gameplay_trailer_announces_the_spawn_coupling_once() -> void:
+	for mode in ["gameplay", "preview", "frozen", "bare"]:
+		var r := _rig(SEMI)
+		r.vehicle.set("display_only", mode == "preview")
+		r.host.set_display_frozen(mode == "frozen")
+		r.vehicle.call("set_attachment", r.bare_id if mode == "bare" else r.tip_id)
+		_reset_notices()
+		_spawn(r)
+		_spawn(r)  # another countdown's worth of ticks cannot announce it twice
+		assert_bool(r.host.is_coupled()).is_equal(mode != "bare")
+		assert_int(_attachment_changes).is_equal(1 if mode == "gameplay" else 0)
+
+
 class _ImplementPress extends RefCounted:
 	var edges: Dictionary[StringName, Variant] = {}
 

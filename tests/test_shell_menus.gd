@@ -1341,6 +1341,38 @@ func test_a_home_level_load_fits_the_picked_attachment() -> void:
 	assert_object(boot._next_attachment).is_null()
 
 
+## Keep L1 down across the countdown. Reopening the legend would mask a missed refresh.
+func test_delayed_tippers_refresh_touch_and_the_held_pad_legend() -> void:
+	var boot := _booted()
+	boot._pad._set_l1(0, true)
+	_check_spawn_controls(boot, "semi", TrailerCatalog.TRAILERS[1], [&"pto", &"hitch"])
+	_check_spawn_controls(boot, "tractor-kenney", ImplementCatalog.TOWED[0], [&"scv"])
+	boot._pad._set_l1(0, false)
+
+
+func _check_spawn_controls(boot: Boot, variant: String, attachment: String,
+		actions: Array[StringName]) -> void:
+	boot._on_vehicle_picked(variant)
+	boot._on_attachment_picked(attachment)
+	if FamilyGearbox.has_gearbox(GameState.current_vehicle):
+		boot._on_gearbox_picked(false)  # VehicleSelect emits this after the attachment
+	var vehicle: BaseVehicle = boot._level.vehicle
+	for i in TowHost.SPAWN_COUPLE_TICKS - 1:
+		vehicle._physics_process(1.0 / 60.0)
+	for coupled in [false, true]:
+		if coupled:
+			vehicle._physics_process(1.0 / 60.0)
+		boot._touch._process(0.0)
+		var shown := []
+		for row in boot._touch._gated:
+			if row.node.visible:
+				shown.append(row.id)
+		var legend := _texts(boot._pad_legend)
+		for action in actions:
+			assert_bool(shown.has(action)).is_equal(coupled)
+			assert_bool(legend.contains(ActionRegistry.find(action)["label"])).is_equal(coupled)
+
+
 func _crates(level: Node) -> Array:
 	return level.find_children("*", "CargoPayload", true, false)
 

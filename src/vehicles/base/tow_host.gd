@@ -329,7 +329,12 @@ func tick_towing(input: VehicleInput, demand01: float, parking01: float, spool: 
 		_coupled_once = true
 		var ready_chassis := _chassis()
 		if ready_chassis != null and ready_chassis.has_method(&"attachment_spawn_ready"):
+			var previous := trailer
 			ready_chassis.call(&"attachment_spawn_ready")
+			# The HUD bound before this trailer supplied its controls. Preview rigs stay local.
+			if is_coupled() and trailer != previous and not _display_frozen \
+					and ready_chassis is BaseVehicle and not ready_chassis.display_only:
+				GameState.attachment_changed.emit()
 	if not is_instance_valid(trailer):
 		return
 
