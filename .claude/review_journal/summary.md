@@ -59,11 +59,11 @@ cover the mode conflict, hitch filters and STOP dwell on both tractors.
 - **Parking, creep and grade inputs (16e)** [plan]. [Observed motion
   and controls](sessions/2026-12-30-park-creep.md) include the known
   semi cross-slope movement. See [input decisions](proposals.md).
-- **Report metric mapping (16a)** [auto]. After [scrape and arm](sessions/2026-12-30-scrape-arm.md),
-  trace marks, quarter mile and top speed through _report_lines.
-  Compare a variant with reference data to one with missing
-  fields. Check whether an absent reference is mistaken for an
-  unsuccessful measured run. Keep guide generation separate.
+- **Coast force accounting (16a)** [auto]. After [scrape and arm](sessions/2026-12-30-scrape-arm.md)
+  and [report metrics](sessions/2026-12-30-report-metrics.md), compare
+  _tick_coast against the solver. Check locked and unlocked overrun,
+  tyre force timing and masses for a single vehicle and a towed rig.
+  Distinguish model approximations from measurement errors.
 
 ### Targeted land review complete
 
@@ -173,7 +173,7 @@ Sizes are GDScript lines at 716bf06, rounded (8a–b at d21d27d). A unit's tests
 | 13 | Levels | `src/levels/`, `src/physics/`, `src/water/` | 2.2k | | Pending variant loads collected on exit (`sessions/2026-12-28-level-warm.md`). Headless RID errors isolated (see Queue). Remaining level review open. |
 | 14 | Kit runtime | `kit/bake/`, `kit/helpers/`, `kit/terrain/`, `tests/test_bake.gd`, `test_road.gd`, `docs/level_kit.md` | 4.3k | | |
 | 15 | Kit editor addon | `addons/carlito_kit/`, `docs/guide/making-a-level.md` | 5.1k | | |
-| 16a | Measure tools: `measure_vehicles` host | `measure_vehicles.gd`'s args, queue, spawn, accel / launch trace and gates, tracking, coast, braking, report and doc tables; `docs/vehicle_measurements.md` | 2.8k + 0.7k doc | | split from 16 in 4b9a9f3; the rule and the pass contract: `sessions/2026-11-26-measure-split.md` [Selection, verdicts and strip labels](sessions/2026-12-30-measure-selection.md) partial. [Report writes](sessions/2026-12-30-report-writes.md) checked. Resume at report metric mapping. |
+| 16a | Measure tools: `measure_vehicles` host | `measure_vehicles.gd`'s args, queue, spawn, accel / launch trace and gates, tracking, coast, braking, report and doc tables; `docs/vehicle_measurements.md` | 2.8k + 0.7k doc | | split from 16 in 4b9a9f3; the rule and the pass contract: `sessions/2026-11-26-measure-split.md` [Selection, verdicts and strip labels](sessions/2026-12-30-measure-selection.md) partial. [Report writes](sessions/2026-12-30-report-writes.md) checked. [Peak, references and brake outcomes](sessions/2026-12-30-report-metrics.md) checked. Resume at coast force accounting. |
 | 16b | Measure tools: lateral and cruise | `measure_vehicles.gd`'s cornering, step, sine, ESC reference, circle, cruise probes; `tests/test_measure_sine.gd`, `test_measure_settle.gd` | 1.8k + 0.2k tests | | |
 | 16c | Measure tools: tractor passes | `measure_vehicles_{hitch,plough,arm}.gd` | 0.9k | | [Selection and governor](sessions/2026-12-30-restart-and-linkage.md) and [course cross-check](sessions/2026-12-30-measure-selection.md) partial. [Stage checks](sessions/2026-12-30-report-writes.md) partial. [Selections and STOP](sessions/2026-12-30-tractor-modes.md) checked. [Arm deadline](sessions/2026-12-30-scrape-arm.md) checked. |
 | 16d | Measure tools: shared and the moved passes | `measure_vehicles_{kerb,side,scrape,parked}.gd` (parked: stall, freerev, rest, handbrake, moved in 4b9a9f3), `measure_rig.gd`, `tc_pedal.gd`, `doc_region.gd`; `tests/test_measure_chatter.gd`, `test_measure_ground.gd` | 1.9k + 0.2k tests | | [Flag and parked pass checks](sessions/2026-12-30-measure-selection.md) partial. [Report directory handling](sessions/2026-12-30-report-writes.md) checked. [Kerb and side](sessions/2026-12-30-kerb-side.md) checked. [Scrape frames](sessions/2026-12-30-scrape-arm.md) checked. Shared helpers partial. |
