@@ -180,3 +180,44 @@ func test_parking_reports_the_final_gear_separately_from_the_request() -> void:
 	assert_str(Measure._park_gear_note("pawl", sedan, Drivetrain.GEAR_N)) \
 			.is_equal("  P requested, final gear N")
 	assert_str(Measure._park_gear_note("hand", race, Drivetrain.GEAR_N)).is_empty()
+
+
+func test_a_sliding_rig_cannot_borrow_the_previous_ramps_axle_load() -> void:
+	var host := Measure.new()
+	host._drive_share = 0.25
+	assert_float(host._coupled_traction(1.0, 0.0, 0.0)).is_equal_approx(rad_to_deg(atan(0.25)), 1e-9)
+	host._reset_ramp_settle()
+	assert_str(Measure._angle_cell(host._coupled_traction(1.0, 0.0, 0.0))).is_equal("n/a")
+	host.free()
+
+
+func test_failed_ramps_are_distinct_from_a_successful_flat_launch() -> void:
+	var host := Measure.new()
+	assert_str(host._ramp_result(NAN, false)).is_equal("no climb measured")
+	host._hold = 35.0
+	assert_str(host._ramp_result(NAN, false)).is_equal("failed at 35.0 deg")
+	assert_str(host._ramp_result(NAN, true)).contains("not held")
+	host._hold = 0.0
+	assert_str(host._ramp_result(0.0, false)).starts_with("climbed")
+	assert_str(Measure._angle_cell(0.0)).is_equal("0.0 d")
+	host.free()
+
+
+func test_ramp_header_reflects_positive_pedal_precedence() -> void:
+	var host := Measure.new()
+	host._tc = true
+	assert_str(host._ramp_throttle()).is_equal("slip-limited (tc)")
+	host._pedal = 0.4
+	assert_str(host._ramp_throttle()).is_equal("full at launch, then 40.0 % pedal")
+	host.free()
+
+
+func test_a_bridge_above_paint_has_bare_asphalt_grip_and_no_added_drag() -> void:
+	var patch := MeasureRig.GripPatch.new()
+	patch.surface = Surface.MUD
+	var asphalt := Vector2(Surface.ref_grip(Surface.ASPHALT), 0.0)
+	assert_vector(Measure._road_surface(Vector3.ZERO, [])).is_equal(asphalt)
+	assert_vector(Measure._road_surface(Vector3.UP * 2.0, [patch])).is_equal(asphalt)
+	assert_vector(Measure._road_surface(Vector3.ZERO, [patch])).is_equal(
+			Vector2(Surface.ref_grip(Surface.MUD), Surface.drag(Surface.MUD)))
+	patch.free()

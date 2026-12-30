@@ -327,7 +327,7 @@ func _ready() -> void:
 			return
 	print("=== grade climb: standing start, %.0f s per trial ===" % CLIMB_S)
 	print("  surfaces: %s" % ", ".join(_surface_list))
-	print("  throttle: %s" % ("slip-limited (tc)" if _tc else "full"))
+	print("  throttle: %s" % _ramp_throttle())
 	if _tyre != "":
 		print("  tyre: %s on every body that takes it" % _tyre)
 	if _held_gear > 0:
@@ -338,6 +338,12 @@ func _ready() -> void:
 
 
 # ------------------------------------------------------------------ ramp mode
+
+func _ramp_throttle() -> String:
+	if _pedal > 0.0:
+		return "full at launch, then %.1f %% pedal" % (_pedal * 100.0)
+	return "slip-limited (tc)" if _tc else "full"
+
 
 func _next_variant() -> void:
 	if _queue.is_empty():
@@ -377,12 +383,17 @@ func _begin_trial(angle_deg: float) -> void:
 	_angle = angle_deg
 	_build_ramp(angle_deg)
 	_spawn(angle_deg)
+	_reset_ramp_settle()
+	_drive(0.0, 100.0, 1.0)  ## foot brake and handbrake: a body is held here, not caught sliding back
+
+
+func _reset_ramp_settle() -> void:
+	_drive_share = NAN  ## only this trial can supply a settled axle load
 	_phase = Ph.SETTLE
 	_t = 0.0
 	_gain = 0.0
 	_settle_move = 0.0
 	_launch_speed = 0.0
-	_drive(0.0, 100.0, 1.0)  ## foot brake and handbrake: a body is held here, not caught sliding back
 
 
 func _build_ramp(angle_deg: float) -> void:
@@ -552,10 +563,7 @@ func _record() -> void:
 	var traction := _traction_limit_deg(spec, gd, s.x, s.y, tyre_crr)
 	if coupled > 0.0:
 		# The kingpin load on the drive axle has no static figure here: read it off the springs.
-		# Grade transfer included, since the last trial settled on its slope (within a bisection
-		# step of the answer).
-		traction = rad_to_deg(atan(maxf(gd.mu_long * s.x * _drive_share - s.y
-				- (1.0 - _drive_share) * tyre_crr, 0.0)))
+		traction = _coupled_traction(gd.mu_long * s.x, s.y, tyre_crr)
 	_rows.append({
 		"variant": _variant,
 		"surface": _surface,
@@ -567,11 +575,24 @@ func _record() -> void:
 		"unheld": _hi_unheld,
 		"label": _doc_label(spec, gd, coupled),
 	})
-	print("  %-16s %-8s measured %5.1f deg (%5.1f %%)%s" % [_variant, _surface,
-			_best if not is_nan(_best) else 0.0,
-			100.0 * tan(deg_to_rad(_best)) if not is_nan(_best) else 0.0,
-			(", tyre %s" % _tyre_label if _tyre != "" else "")
-			+ (", not held (sliding at the launch)" if _hi_unheld else "")])
+	print("  %-16s %-8s %s%s" % [_variant, _surface, _ramp_result(_best, _hi_unheld),
+			", tyre %s" % _tyre_label if _tyre != "" else ""])
+
+
+func _coupled_traction(mu: float, drag: float, tyre_crr: float) -> float:
+	if is_nan(_drive_share):
+		return NAN
+	return rad_to_deg(atan(maxf(mu * _drive_share - drag - (1.0 - _drive_share) * tyre_crr, 0.0)))
+
+
+func _ramp_result(best: float, unheld: bool) -> String:
+	var result := "no climb measured"
+	if not is_nan(best):
+		result = "%s %5.1f deg (%5.1f %%)" % ["measured" if is_nan(_hold) else "climbed",
+				best, 100.0 * tan(deg_to_rad(best))]
+	elif not is_nan(_hold):
+		result = "failed at %.1f deg" % _hold
+	return result + (", not held (sliding at the launch)" if unheld else "")
 
 
 ## Steepest grade the tyres alone hold, in degrees: static weight split plus the uphill transfer
@@ -686,13 +707,18 @@ func _print_table() -> void:
 		if r["coupled"] > 0.0:
 			note = "coupled +%.0f kg — torque on the rig, traction on its sprung drive-axle load" \
 					% r["coupled"]
-		if r["unheld"]:
+		if is_nan(m):
+			note += ("; " if note != "" else "") + _ramp_result(m, r["unheld"])
+		elif r["unheld"]:
 			note += ("; " if note != "" else "") + "not held: sliding at the launch"
-		print("%-16s %-8s %7.1f%s %7.0f%% %9.1f%s %9.1f%s %9.1f%s  %s" % [
-			r["variant"], r["surface"],
-			0.0 if is_nan(m) else m, " d",
-			0.0 if is_nan(m) else 100.0 * tan(deg_to_rad(m)),
-			r["traction"], " d", r["torque"], " d", r["tip"], " d", note])
+		print("%-16s %-8s %9s %8s %11s %9.1f d %11s  %s" % [
+			r["variant"], r["surface"], _angle_cell(m),
+			"n/a" if is_nan(m) else "%.0f%%" % (100.0 * tan(deg_to_rad(m))),
+			_angle_cell(r["traction"]), r["torque"], _angle_cell(r["tip"]), note])
+
+
+static func _angle_cell(angle: float) -> String:
+	return "n/a" if is_nan(angle) else "%.1f d" % angle
 
 
 ## "`variant` (layout, toggles, mass)" for the doc table: the tractor reads 2WD / MFWD by its
@@ -2274,8 +2300,8 @@ func _check_doc_table() -> Array[String]:
 # ----------------------------------------------------------------- level mode
 
 ## What a shipped level's roads actually ask for: grade and painted surface along every road
-## curve. Instantiated, never treed — the road nodes join their group in `_init`, which is what
-## makes the walk work here (src/levels/base/carlito_groups.gd).
+## curve. Terrain needs _ready to decode paint. Skip Level._ready so the survey never spawns
+## a vehicle or starts threaded vehicle loads just before quitting.
 func _report_level(id: String) -> void:
 	var path := id if id.contains("/") else "res://src/levels/island/%s/%s.tscn" % [id, id]
 	var packed := load(path) as PackedScene
@@ -2283,7 +2309,9 @@ func _report_level(id: String) -> void:
 		printerr("cannot load level '%s'" % path)
 		return
 	var root := packed.instantiate()
-	add_child(root)  ## terrains decode their splatmaps in _ready
+	if root is Level:
+		root.set_script(null)
+	add_child(root)
 	var roads: Array[Node] = []
 	var terrains: Array[Node] = []
 	_collect(root, roads, terrains)
@@ -2304,6 +2332,14 @@ func _collect(node: Node, roads: Array[Node], terrains: Array[Node]) -> void:
 		_collect(child, roads, terrains)
 
 
+## Same bare-deck fallback as RayWheel, using the reference tyre.
+static func _road_surface(point: Vector3, terrains: Array[Node]) -> Vector2:
+	var terrain := RayWheel.terrain_at(point, terrains)
+	if terrain == null:
+		return Vector2(Surface.ref_grip(Surface.ASPHALT), 0.0)
+	return Vector2(terrain.grip_at(point, PackedFloat32Array()), terrain.drag_at(point))
+
+
 func _report_road(road: Node, terrains: Array[Node]) -> void:
 	var path3d: Path3D = null
 	for child in road.get_children():
@@ -2322,8 +2358,7 @@ func _report_road(road: Node, terrains: Array[Node]) -> void:
 	var over_10 := 0.0  ## metres of road steeper than each band
 	var over_15 := 0.0
 	var over_25 := 0.0
-	var grip_sum := 0.0
-	var drag_sum := 0.0
+	var surface_sum := Vector2.ZERO
 	var prev := to_world * curve.sample_baked(0.0)
 	var heights := PackedFloat32Array([prev.y])  ## every LEVEL_STEP: the descents below
 	var d := LEVEL_STEP
@@ -2344,10 +2379,7 @@ func _report_road(road: Node, terrains: Array[Node]) -> void:
 				over_15 += LEVEL_STEP
 			if grade > 0.25:
 				over_25 += LEVEL_STEP
-		var terrain := RayWheel.terrain_at(p, terrains)
-		if terrain != null:
-			grip_sum += terrain.grip_at(p, PackedFloat32Array())
-			drag_sum += terrain.drag_at(p)
+			surface_sum += _road_surface(p, terrains)
 		prev = p
 		d += LEVEL_STEP
 	if samples == 0:
@@ -2358,7 +2390,7 @@ func _report_road(road: Node, terrains: Array[Node]) -> void:
 	print("    over 10%% : %.0f m     over 15%% : %.0f m     over 25%% : %.0f m"
 			% [over_10, over_15, over_25])
 	print("    surface under the ribbon: mean grip %.2f, mean added crr %.3f"
-			% [grip_sum / samples, drag_sum / samples])
+			% [surface_sum.x / samples, surface_sum.y / samples])
 	var lo := heights[0]
 	var hi := heights[0]
 	for h in heights:
