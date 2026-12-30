@@ -3843,17 +3843,22 @@ func _tick_cruise(delta: float) -> void:
 			_report_xwind(v)
 	else:
 		var pi := _cruise_pi(delta, v)
-		var into := fmod(window, _pulse_period)
-		# Latched when the period's index moves: a test on the phase can miss a boundary in float.
-		var period := floori(window / _pulse_period)
-		if period != _cr_periods - 1:
-			_cr_duty = pi if is_nan(_pulse_duty) else _pulse_duty
-			_cr_duty_sum += _cr_duty
-			_cr_periods += 1
-		_drive_probe(1.0 if into < _pulse_period * _cr_duty else 0.0)
+		_drive_probe(_pulse_pedal(window, pi))
 		_cr_band = Vector2(minf(_cr_band.x, v), maxf(_cr_band.y, v))
 		if window >= PULSE_S:
 			_report_pulse()
+
+
+## Keep the command cadence through the final observation. A period first latched at
+## or past the endpoint contributes nothing to the window's mean requested duty.
+func _pulse_pedal(window: float, pi: float) -> float:
+	var period := floori(window / _pulse_period)
+	if period != _cr_periods - 1:
+		_cr_duty = pi if is_nan(_pulse_duty) else _pulse_duty
+		if window < PULSE_S:
+			_cr_duty_sum += _cr_duty
+			_cr_periods += 1
+	return 1.0 if fmod(window, _pulse_period) < _pulse_period * _cr_duty else 0.0
 
 
 ## The PI pedal on the ramped setpoint, and the settle test on the tick that just ran.

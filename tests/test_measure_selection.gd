@@ -288,3 +288,27 @@ func test_opposite_shifts_exactly_one_second_apart_clear_the_hunting_gate() -> v
 	assert_bool(Measure._hunting_gate(shifts)[0]).is_true()
 	shifts[1]["t"] = t - 1.0 / 60.0
 	assert_bool(Measure._hunting_gate(shifts)[0]).is_false()
+
+
+func test_pulse_mean_excludes_a_new_period_at_or_after_the_endpoint() -> void:
+	for end in [Measure.PULSE_S, Measure.PULSE_S + 1.0 / 60.0]:
+		var host := Measure.new()
+		for i in 30:
+			assert_float(host._pulse_pedal(i + 1.0 / 60.0, 0.25)).is_equal(1.0)
+			assert_float(host._pulse_pedal(i + 0.5, 0.9)).is_zero()
+		assert_float(host._pulse_pedal(end, 0.8)).is_equal(1.0)
+		assert_int(host._cr_periods).is_equal(30)
+		assert_float(host._cr_duty_sum).is_equal(7.5)
+		host.free()
+
+
+func test_pulse_mean_includes_a_partial_period_once_and_respects_fixed_duty() -> void:
+	var host := Measure.new()
+	host._pulse_period = 7.0
+	host._pulse_duty = 0.5
+	for i in 5:
+		assert_float(host._pulse_pedal(7.0 * i + 0.1, 0.0)).is_equal(1.0)
+	assert_float(host._pulse_pedal(Measure.PULSE_S, 0.0)).is_equal(1.0)
+	assert_int(host._cr_periods).is_equal(5)
+	assert_float(host._cr_duty_sum).is_equal(2.5)
+	host.free()
