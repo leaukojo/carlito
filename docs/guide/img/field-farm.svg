@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="field-farm" viewBox="0 0 560 915" style="max-width:28rem;margin:auto">
+<title>One tractor with three tools, then a combine</title>
+<desc>Side views at 44 units per metre. A bucket reaches ahead, a plough hangs behind, a baler rolls on its own wheels and a combine carries its cutter at the front.</desc>
+<style>
+.field-farm text {font:650 27px system-ui;fill:var(--fine-ink,#193337)}
+.field-farm .edge {fill:var(--fine-edge,#c5d5d1)}
+.field-farm .seam {fill:none;stroke-width:1.3}
+.field-farm .working {fill:var(--fine-accent,#e34a23)}
+</style>
+<rect width="560" height="915" rx="14" fill="var(--fine-paper,#fcfcf9)"/>
+<defs>
+  <g id="ff-wheel">
+    <circle r="37" fill="#193337" stroke-dasharray="6 6" stroke-width="6"/>
+    <circle r="24" class="edge"/><circle r="15"/><circle r="6" class="edge"/>
+  </g>
+  <g id="ff-tractor">
+    <path d="M0-41V-75Q0-83 14-83H82L92-129H157L166-75L177-38Z"/>
+    <path class="edge" d="M88-79L97-122H126V-79ZM133-122H152L160-79H133ZM85-129V-136H164V-129Z"/>
+    <path d="M67-83V-115L62-122H69L74-116V-83M1-67H12V-51H1" class="edge"/>
+    <path class="seam" d="M17-76H54M17-71H54M17-66H54M82-83V-46M72-41V-22H100V-41M72-32H100"/>
+    <path class="edge" d="M99-58Q122-98 178-80V-72Q135-88 105-52Z"/>
+    <use href="#ff-wheel" transform="translate(34 -28) scale(.7)"/>
+    <use href="#ff-wheel" x="143" y="-40"/>
+  </g>
+  <g id="ff-share">
+    <path d="M0 0V20L-8 31H2L8 21V0Z"/>
+    <path d="M-13 36Q1 29 0 16L26 12Q23 26 8 34Z" fill="#e34a23"/>
+  </g>
+</defs>
+<text x="20" y="42">Front loader</text>
+<text x="20" y="239">Mounted plough</text>
+<text x="20" y="445">Towed round baler</text>
+<text x="20" y="660">Combine harvester</text>
+<g stroke="var(--fine-ink,#193337)" fill="var(--fine-face,#f4f7f4)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M16 190H544M16 393H544M16 606H544M16 890H544" stroke="#c5d5d1"/>
+  <path d="M436 37V47H524V37" fill="none"/><text x="455" y="32" stroke="none">2 m</text>
+  <g transform="translate(161 190)">
+    <use href="#ff-tractor"/>
+    <path class="edge" d="M62-41L53-95H69L77-41ZM59-64L-38-79L-37-72L64-56Z"/>
+    <path d="M64-95L-40-86L-83-42L-75-36L-32-74L64-83Z"/>
+    <circle cx="61" cy="-89" r="4"/>
+    <path class="working" d="M-137-25L-102-34L-100-63L-76-51V-25Z"/>
+  </g>
+  <g transform="translate(26 393)">
+    <use href="#ff-tractor"/>
+    <path d="M171-68L220-89L243-58M178-41L220-58V-89" fill="none" stroke-width="5"/>
+    <path class="edge" d="M211-60H433V-51H211Z"/>
+    <use href="#ff-share" x="238" y="-51"/><use href="#ff-share" x="291" y="-51"/>
+    <use href="#ff-share" x="344" y="-51"/><use href="#ff-share" x="397" y="-51"/>
+  </g>
+  <g transform="translate(26 606)">
+    <use href="#ff-tractor"/>
+    <path class="edge" d="M175-40L281-66V-55L175-34Z"/>
+    <path d="M263-47V-108Q263-136 300-136H356L381-107V-44L349-28H282Z"/>
+    <path class="edge" d="M271-54L240-33L222-14H288L306-37Z"/>
+    <circle class="working" cx="245" cy="-21" r="14"/>
+    <path d="M245-35V-7M231-21H259M235-31L255-11M235-11L255-31M346-135L361-108V-35" fill="none"/>
+    <circle cx="311" cy="-86" r="38" class="seam"/>
+    <use href="#ff-wheel" transform="translate(323 -24) scale(.6)"/>
+    <circle cx="461" cy="-33" r="32" class="edge"/>
+    <path class="seam" d="M461-33q-8-6-10 3t14 9q16-3 10-18t-25-10q-19 10-9 29t34 7"/>
+  </g>
+  <g transform="translate(36 890)">
+    <path d="M133-55L165-108H220V-154H455L431-68L407-49L386-44H183Z"/>
+    <path class="edge" d="M203-154L189-190H329L313-154ZM126-105L109-170H198V-105Z"/>
+    <path d="M102-170V-179H203V-170ZM169-170V-105M223-143H436V-128H223Z"/>
+    <path class="seam" d="M246-116H394M246-108H394M246-100H394M246-92H394M295-128V-68M419-128L406-78"/>
+    <path class="edge" d="M62-33L150-82L172-61L68-9Z"/>
+    <path d="M0-7L74-34V-69H85V-7Z" class="working"/>
+    <circle cx="40" cy="-53" r="31" fill="none"/>
+    <path d="M9-53H71M24-80L56-26M24-26L56-80M40-53L80-65"/>
+    <use href="#ff-wheel" transform="translate(194 -47) scale(1.18)"/>
+    <use href="#ff-wheel" transform="translate(376 -32) scale(.8)"/>
+  </g>
+</g>
+</svg>

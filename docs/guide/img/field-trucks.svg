@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="field-trucks" viewBox="0 0 560 765" style="max-width:28rem;margin:auto">
+<title>Which wheels carry the load?</title>
+<desc>Four side views at 32 units per metre. The first two trucks have continuous frames. The last two bend at the orange joints.</desc>
+<style>
+.field-trucks text {font:650 27px system-ui;fill:var(--fine-ink,#193337)}
+.field-trucks .edge {fill:var(--fine-edge,#c5d5d1)}
+.field-trucks .seam {fill:none;stroke-width:1.3}
+</style>
+<rect width="560" height="765" rx="14" fill="var(--fine-paper,#fcfcf9)"/>
+<defs>
+  <g id="ft-wheel">
+    <circle r="15" fill="#193337"/><circle r="10" class="edge"/><circle r="4"/>
+  </g>
+  <g id="ft-cab">
+    <path d="M0-21V-65L9-94Q11-100 19-100H59V-21Z"/>
+    <path class="edge" d="M7-65L16-92H46V-65Z"/>
+    <path class="seam" d="M0-58H12V-39H0M18-65V-44H51V-95M39-58h7M1-30h8"/>
+    <path d="M13-16Q13-38 33-38Q53-38 53-16" class="edge"/>
+    <use href="#ft-wheel" x="33" y="-16"/>
+  </g>
+  <g id="ft-box">
+    <rect x="65" y="-119" width="186" height="80" rx="2"/>
+    <path class="seam" d="M66-112H250M66-46H250M243-112V-46M72-112V-46M249-39V-16H240"/>
+    <path class="edge" d="M45-37H241V-25H45ZM76-25H137V-12H76Z"/>
+    <use href="#ft-wheel" x="200" y="-16"/>
+    <use href="#ft-cab"/>
+  </g>
+</defs>
+<text x="20" y="39">Rigid box truck</text>
+<text x="20" y="231">Tipper</text>
+<text x="20" y="419">Truck and drawbar trailer</text>
+<text x="20" y="607">Tractor and semi-trailer</text>
+<g stroke="var(--fine-ink,#193337)" fill="var(--fine-face,#f4f7f4)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M15 180H545M15 368H545M15 556H545M15 744H545" stroke="#c5d5d1"/>
+  <path d="M372 36V46H532V36" fill="none"/><text x="426" y="32" stroke="none">5 m</text>
+  <use href="#ft-box" x="20" y="180"/>
+  <g transform="translate(20 368)">
+    <path class="edge" d="M33-37H235V-24H33Z"/>
+    <use href="#ft-cab"/>
+    <path d="M92-36L117-75L128-70L103-36Z" class="edge"/>
+    <g transform="rotate(7 225 -39)">
+      <path d="M73-39V-100H46V-106H84V-91H238L225-39Z"/>
+      <path class="seam" d="M85-82H225L216-48H85ZM114-82V-48M151-82V-48M188-82V-48"/>
+    </g>
+    <circle cx="225" cy="-39" r="5"/>
+    <use href="#ft-wheel" x="159" y="-16"/><use href="#ft-wheel" x="196" y="-16"/>
+  </g>
+  <g transform="translate(20 556)">
+    <use href="#ft-box"/>
+    <path d="M244-29H320V-22H244Z" class="edge"/>
+    <rect x="295" y="-119" width="211" height="80" rx="2"/>
+    <path class="seam" d="M296-112H505M296-46H505M498-112V-46M303-112V-46"/>
+    <path class="edge" d="M300-39H500V-25H300Z"/>
+    <circle cx="251" cy="-26" r="7" fill="#e34a23"/>
+    <use href="#ft-wheel" x="324" y="-16"/><use href="#ft-wheel" x="473" y="-16"/>
+  </g>
+  <g transform="translate(20 744)">
+    <path class="edge" d="M30-35H160V-22H30ZM66-22H99V-10H66Z"/>
+    <use href="#ft-cab"/>
+    <path d="M76-127H519V-46H76Z"/>
+    <path class="seam" d="M77-119H518M77-53H518M84-119V-53M511-119V-53M513-46V-13H500M217-34H382V-17H217Z"/>
+    <path class="edge" d="M193-46H493V-35H193ZM191-46H202V-19H191Z"/>
+    <path d="M109-45H149L144-35H114Z" fill="#e34a23"/>
+    <use href="#ft-wheel" x="129" y="-16"/>
+    <use href="#ft-wheel" x="405" y="-16"/><use href="#ft-wheel" x="440" y="-16"/><use href="#ft-wheel" x="475" y="-16"/>
+  </g>
+</g>
+</svg>

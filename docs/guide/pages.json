@@ -38,6 +38,7 @@
     { "file": "climate-control.md", "title": "Climate control", "group": "Instruments and auxiliary systems" },
     { "file": "position.md", "title": "Position, heading and distance", "group": "Instruments and auxiliary systems" },
     { "file": "car.md", "title": "The cars", "group": "Basics" },
+    { "file": "field-guide.md", "title": "Vehicle field guide", "group": "Reference" },
     { "file": "forces.md", "title": "Forces on a vehicle", "group": "Reference" },
     { "file": "glossary.md", "title": "Glossary", "group": "Reference" },
     { "file": "signals.md", "title": "All sloppyCAN signals", "group": "Reference" },
