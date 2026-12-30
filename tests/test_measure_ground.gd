@@ -8,6 +8,7 @@ extends GdUnitTestSuite
 
 const MeasureRig := preload("res://tools/measure_rig.gd")
 const Kerb := preload("res://tools/measure_vehicles_kerb.gd")
+const Side := preload("res://tools/measure_vehicles_side.gd")
 const WheelScript := preload("res://src/vehicles/base/wheel.gd")
 const Layers := preload("res://src/physics/collision_layers.gd")
 
@@ -179,3 +180,22 @@ func test_kerb_uses_the_solved_hub_and_waits_for_the_last_anchor() -> void:
 	assert_float(edge["t_clear"]).is_equal(probe._kb_t)
 	assert_float(edge["v_clear"]).is_equal(8.1)
 	car.free()
+
+
+func test_side_pass_reads_the_fitted_dust_emitter_on_each_sample() -> void:
+	var car := MeasureRig.spawn(self, "sedan") as BaseVehicle
+	var probe := Side.new(0.0, false, Callable(), Callable())
+	probe._car = car
+	var dt := 1.0 / 60.0
+	car.drive._dust.emitting = false
+	probe.tick(dt, Side.SIDE_SETTLE_S)
+	car.drive._dust.emitting = true
+	probe.tick(dt, Side.SIDE_SETTLE_S + dt)
+	assert_array(probe._sd_flags.get("dust", [])).contains_exactly([1, 1, true])
+	car.free()
+
+
+func test_side_normal_mean_requires_contact_samples() -> void:
+	assert_str(Side._normal_label({"contact": 0})).is_equal("no normal samples")
+	assert_str(Side._normal_label({"contact": 2, "up": 0.0, "axle": 1.5})) \
+			.is_equal("n.up +0.00, |n.axle| 0.75")

@@ -139,7 +139,7 @@ func tick(_delta: float, t: float) -> void:
 		if not w.is_rear:
 			front_driven = w.driven
 			break
-	var dust: GPUParticles3D = _car.drive.get("_dust")
+	var dust := _car.drive._dust
 	_side_flag("hill_holding", _car.drive.hill_holding)
 	_side_flag("front driven", front_driven)
 	if _car.telemetry is TractorTelemetry:
@@ -164,6 +164,13 @@ func tick(_delta: float, t: float) -> void:
 		_next_side_roll()
 
 
+static func _normal_label(row: Dictionary) -> String:
+	var contacts := float(row["contact"])
+	if contacts == 0.0:
+		return "no normal samples"
+	return "n.up %+.2f, |n.axle| %.2f" % [row["up"] / contacts, row["axle"] / contacts]
+
+
 func _report_side() -> void:
 	var n := float(_sd_ticks)
 	print("  roll %+.0f deg: rests at %.1f deg tilt; peak %.3f m/s, %.3f rad/s; %d cast start overlaps"
@@ -171,11 +178,10 @@ func _report_side() -> void:
 			RayWheel.start_overlaps - _sd_overlaps])
 	for i in _sd_wheels.size():
 		var row := _sd_wheels[i]
-		var c := maxf(float(row["contact"]), 1.0)
-		print(("    %-3s contact %3.0f %% (%.1f flips/s), n.up %+.2f, |n.axle| %.2f, compression"
+		print(("    %-3s contact %3.0f %% (%.1f flips/s), %s, compression"
 				+ " %.3f..%.3f m, peak %.0f N, %.1f rad/s, abs %d tcs %d ticks") % [
 				row["label"], 100.0 * row["contact"] / n,
-				row["flips"] / SIDE_LOG_S, row["up"] / c, row["axle"] / c, row["lo"], row["hi"],
+				row["flips"] / SIDE_LOG_S, _normal_label(row), row["lo"], row["hi"],
 				row["force"], row["omega"], row["abs"], row["tcs"]])
 	var parts := PackedStringArray()
 	for flag: String in _sd_flags:
