@@ -98,7 +98,7 @@ const DOC_JOBS: Array[Dictionary] = [
 ## up the slope (or across it, `cross`), for PARK_HOLD_S after the settle. Reports how far it
 ## moved: a tyre that holds statically moves nothing. Asphalt only, the hill hold off (`_nohold`):
 ## the table is the brake hardware's. `rolled` is `pawl` from a roll-back: after the settle the body
-## rolls in N with no brake until PARK_ROLL_MPS down the slope, then P goes in and PARK_ROLLED_S
+## rolls in N with no brake until PARK_ROLL_MPS down the slope, then P is requested and PARK_ROLLED_S
 ## are logged once a second (each wheel's omega, `_spin_held`, `lock_torque`, the speed, the distance).
 const PARK_HOLD_S := 60.0
 const PARK_ROLL_MPS := 0.3
@@ -138,8 +138,8 @@ var _doc := false                     ## `doc=grade`: rewrite the doc region at 
 var _park_queue: Array[Dictionary] = []  ## park mode: variant + angle + mode jobs left
 var _park_doc := false                ## `doc=park`: rewrite the park region at the end
 var _park_mode := "foot"              ## foot | hand | pawl | cross, the current park job's
-var _park_rolled := false             ## `rolled`: P goes in only once the body rolls back
-var _park_in_p := false               ## `rolled`: P is in
+var _park_rolled := false             ## `rolled`: request P only once the body rolls back
+var _park_roll_started := false       ## `rolled`: the roll threshold has been reached
 var _park_reg := false               ## the current job is the regulation-grade handbrake hold
 var _park_peak := 0.0                 ## fastest the held body moved after the settle, m/s
 var _park_rows: Array[Dictionary] = []
@@ -760,7 +760,11 @@ func _start_park(which: String, angle_deg: float, mode: String) -> void:
 		printerr("unknown variant '%s'" % which)
 		get_tree().quit(1)
 		return
-	print("=== park: held on asphalt, %.0f s after a %.1f s settle ===" % [PARK_HOLD_S, SETTLE_S])
+	if _park_rolled:
+		print("=== park: asphalt, %.1f s settle, observe %.0f s from %.1f m/s downhill ==="
+				% [SETTLE_S, PARK_ROLLED_S, PARK_ROLL_MPS])
+	else:
+		print("=== park: held on asphalt, %.0f s after a %.1f s settle ===" % [PARK_HOLD_S, SETTLE_S])
 	_next_park()
 
 
@@ -782,7 +786,7 @@ func _next_park() -> void:
 	_phase = Ph.PARK_SETTLE
 	_t = 0.0
 	_park_peak = 0.0
-	_park_in_p = false
+	_park_roll_started = false
 	_park_hold()
 
 
@@ -794,7 +798,7 @@ func _park_hold() -> void:
 		if _park_rolled and _phase == Ph.PARK_SETTLE:
 			_drive(0.0, 100.0)
 		else:
-			_drive(0.0, 0.0, 0.0, Drivetrain.GEAR_P if not _park_rolled or _park_in_p
+			_drive(0.0, 0.0, 0.0, Drivetrain.GEAR_P if not _park_rolled or _park_roll_started
 					else Drivetrain.GEAR_N)
 	else:
 		_drive(0.0, 100.0)
@@ -828,16 +832,16 @@ func _park_step() -> void:
 		_end_park()
 
 
-## `rolled`: N and no brake until the body is PARK_ROLL_MPS down the slope, then P and a log line a second.
+## `rolled`: N and no brake until the body is PARK_ROLL_MPS down the slope, then request P and log once a second.
 func _park_rolled_step() -> void:
 	var up_slope := Basis(Vector3.RIGHT, deg_to_rad(_angle)) * Vector3(0.0, 0.0, -1.0)
-	if not _park_in_p:
+	if not _park_roll_started:
 		if _car.linear_velocity.dot(up_slope) <= -PARK_ROLL_MPS:
-			_park_in_p = true
+			_park_roll_started = true
 			_t = 0.0
 			_trace_t = 0.0
 			_start = _car.global_position
-			print("  P in at %.3f m/s down the slope" % -_car.linear_velocity.dot(up_slope))
+			print("  Roll threshold reached at %.3f m/s down the slope" % -_car.linear_velocity.dot(up_slope))
 		elif _t >= PARK_ROLL_GIVE_UP_S:
 			print("  never reached %.1f m/s down the slope in %.0f s" % [PARK_ROLL_MPS, _t])
 			_phase = Ph.DONE
@@ -852,9 +856,17 @@ func _park_rolled_step() -> void:
 				moved * 1000.0]
 		for w in _car.drive.wheels:
 			line += "  | %9.5f %s %7.1f" % [w.omega, "H" if w._spin_held else "-", w.lock_torque]
-		print(line)
+		print(line + "  gear " + MeasureRig.gear_label(_car.drivetrain.gear_byte))
 	if _t >= PARK_ROLLED_S:
 		_end_park()
+
+
+## The threshold starts the observation clock. P is a request, not proof of a mechanical lock.
+static func _park_gear_note(mode: String, spec: VehicleSpec, gear: int) -> String:
+	if mode != "pawl":
+		return ""
+	return "  P requested, final gear %s%s" % [MeasureRig.gear_label(gear),
+			"" if Drivetrain.has_park_pawl(spec) else " (no pawl)"]
 
 
 func _end_park() -> void:
@@ -866,6 +878,7 @@ func _end_park() -> void:
 		"across": d.dot(tilt * Vector3.RIGHT),
 		"peak": _park_peak, "t": _t, "slid": d.length() >= PARK_SLIDE,
 		"reg": _park_reg,
+		"gear_note": _park_gear_note(_park_mode, _car.spec, _car.drivetrain.gear_byte),
 	}
 	_park_rows.append(row)
 	# An oscillating front axle's beam off the body, as it settled (`RayWheel.swing`).
@@ -878,7 +891,7 @@ func _end_park() -> void:
 	print("  %-16s %4.1f %% %-5s along %+9.1f mm  across %+9.1f mm  peak %6.3f m/s%s%s" % [
 		_variant, 100.0 * tan(deg_to_rad(_angle)), _park_mode,
 		1000.0 * float(row["along"]), 1000.0 * float(row["across"]), _park_peak, beam,
-		"  SLID (%.1f s)" % _t if row["slid"] else ""])
+		("  SLID (%.1f s)" % _t if row["slid"] else "") + row["gear_note"]])
 	_phase = Ph.DONE
 	_next_park()
 
@@ -889,7 +902,7 @@ func _print_park() -> void:
 	for r in _park_rows:
 		print("%-16s %5.0f%% %-5s %10.1f %10.1f %9.3f%s" % [r["variant"],
 				100.0 * tan(deg_to_rad(r["angle"])), r["mode"], 1000.0 * float(r["along"]),
-				1000.0 * float(r["across"]), r["peak"], "  slid" if r["slid"] else ""])
+				1000.0 * float(r["across"]), r["peak"], ("  slid" if r["slid"] else "") + r["gear_note"]])
 
 
 ## The `park` region: one row per variant, one column per angle x mode, movement in mm over the
@@ -948,7 +961,10 @@ func _start_creep(which: String) -> void:
 		if Catalog.spec_of(v).coupling == VehicleSpec.Coupling.CONVERTER:
 			_creep_queue.append(v)
 		elif which != "all":
-			print("%s has no converter (a clutch opens at a stop): nothing creeps" % v)
+			print("%s has no torque converter, creep test skipped" % v)
+	if _creep_queue.is_empty():
+		get_tree().quit(0)
+		return
 	print("=== creep: released in D1 with no pedal on asphalt, after a %.1f s settle ===" % SETTLE_S)
 	_surface = "asphalt"
 	_next_creep()

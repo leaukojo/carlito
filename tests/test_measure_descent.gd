@@ -168,3 +168,15 @@ func test_brake_peak_and_end_can_both_be_below_ambient() -> void:
 	assert_float(host._dsc_units["powered"]["peak"]).is_equal(12.0)
 	assert_float(host._dsc_units["powered"]["end"]).is_equal(7.0)
 	host.free()
+
+
+func test_parking_reports_the_final_gear_separately_from_the_request() -> void:
+	var race := Measure.Catalog.spec_of("race")
+	var sedan := Measure.Catalog.spec_of("sedan")
+	assert_str(Measure._park_gear_note("pawl", race, Drivetrain.GEAR_N)) \
+			.is_equal("  P requested, final gear N (no pawl)")
+	assert_str(Measure._park_gear_note("pawl", sedan, Drivetrain.GEAR_P)) \
+			.is_equal("  P requested, final gear P")
+	assert_str(Measure._park_gear_note("pawl", sedan, Drivetrain.GEAR_N)) \
+			.is_equal("  P requested, final gear N")
+	assert_str(Measure._park_gear_note("hand", race, Drivetrain.GEAR_N)).is_empty()
