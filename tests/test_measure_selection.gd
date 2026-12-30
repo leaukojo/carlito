@@ -76,3 +76,18 @@ func test_report_writer_rejects_a_directory_as_the_output_file() -> void:
 	var dir := create_temp_dir("blocked/specs_sweep/report.md")
 	assert_bool(Measure.MeasureRig.write_report(dir, "unwritable")).is_false()
 	assert_bool(DirAccess.dir_exists_absolute(dir)).is_true()
+
+
+func test_course_cannot_silently_replace_the_governor_gate() -> void:
+	assert_array(Plough.select_implements(["plough", "course", "governor"])).is_empty()
+	assert_array(Plough.select_implements(["plough", "governor", "course", "trailer=harrow", "strict"])) \
+			.is_empty()
+	assert_array(Plough.select_implements(["plough", "course", "pto"])).has_size(1)
+	assert_array(Plough.select_implements(["plough", "governor"])).has_size(2)
+
+
+func test_hitch_accepts_carried_and_bare_choices_only() -> void:
+	for choice in ["", "none", "bobtail", "spreader", "plough", "harrow", "mower"]:
+		assert_bool(Measure.HitchPass.valid_filter(choice)).is_true()
+	for choice in ["farm_tipper", "mowre", "box"]:
+		assert_bool(Measure.HitchPass.valid_filter(choice)).is_false()

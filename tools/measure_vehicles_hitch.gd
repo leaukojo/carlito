@@ -31,6 +31,25 @@ var _hi_sums := Vector3.ZERO          ## front N, rear N, ticks over the current
 var _hi_bare := {}                    ## the bare reading: front kg, mass, COM, body-frame tensor
 
 
+static func _carried(id: String) -> bool:
+	return ImplementCatalog.is_attached(id) and not ImplementCatalog.is_towed(id)
+
+
+## The host lowercases the final trailer= value. Empty reads all, bare aliases read only statics.
+static func valid_filter(trailer: String) -> bool:
+	if trailer in ["", "none", "bobtail"]:
+		return true
+	var choices := PackedStringArray()
+	for id in ImplementCatalog.IMPLEMENTS:
+		if _carried(id):
+			choices.append(id.get_file().get_basename())
+	if trailer in choices:
+		return true
+	printerr("hitch trailer='%s' requires a carried implement. Choose %s, or none or bobtail for bare."
+			% [trailer, ", ".join(choices)])
+	return false
+
+
 func _init(trailer: String, restart: Callable, finish: Callable) -> void:
 	_trailer = trailer
 	_restart = restart
@@ -50,7 +69,7 @@ func start(car: BaseVehicle, title: String, current: Dictionary) -> void:
 		_finish.call()
 		return
 	for id: String in _car.call(&"attachment_ids"):
-		if not ImplementCatalog.is_attached(id) or ImplementCatalog.is_towed(id):
+		if not _carried(id):
 			continue
 		if _trailer == "" or id.get_file().get_basename() == _trailer:
 			_hi_ids.append(id)

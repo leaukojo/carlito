@@ -150,6 +150,9 @@ var _co_gear := -1
 
 ## Resolve once before spawning. An explicit empty filter must not run the whole catalog.
 static func select_implements(flags: PackedStringArray) -> Array[String]:
+	if flags.has("course") and flags.has("governor"):
+		printerr("Run plough course and plough governor separately. The course has no droop gate.")
+		return []
 	var requested := MeasureRig.flag(flags, "trailer=").to_lower()
 	var all_draft := requested == "" and not flags.has("trailer=")
 	if all_draft and flags.has("course"):

@@ -900,6 +900,9 @@ func _ready() -> void:
 		_probe = ParkedPass.new(parked, START_Z, _seconds, BRAKE_LOCK_SLIP, _trailer, _rest_state,
 				_rest_crr, restart, _finish_vehicle)
 	elif _hitch_pass:
+		if not HitchPass.valid_filter(_trailer):
+			get_tree().quit(1)
+			return
 		_probe = HitchPass.new(_trailer, restart, _finish_vehicle)
 	elif _plough_pass:
 		var selected := PloughPass.select_implements(flags)
