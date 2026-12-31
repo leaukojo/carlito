@@ -356,11 +356,15 @@ func _scaffold() -> int:
 		if ResourceSaver.save(curves[file_name] as Curve3D, path) != OK:
 			printerr("[skyport] cannot save %s" % path)
 			return 1
-	GenIO.write_text("%s/level_6_info.tres" % DIR, GenIO.info_text(TITLE,
-			["drone", "plane", "car", "truck", "tractor", "boat"], "drone", true), LOG_TAG)
-	GenIO.write_text("%s/level_6_wind.tres" % DIR, _wind_text(), LOG_TAG)
-	GenIO.write_text("%s/level_6_current.tres" % DIR, _current_text(), LOG_TAG)
-	GenIO.write_text(LEVEL_PATH, _scene_text(), LOG_TAG)
+	if not GenIO.write_text("%s/level_6_info.tres" % DIR, GenIO.info_text(TITLE,
+			["drone", "plane", "car", "truck", "tractor", "boat"], "drone", true), LOG_TAG):
+		return 1
+	if not GenIO.write_text("%s/level_6_wind.tres" % DIR, _wind_text(), LOG_TAG):
+		return 1
+	if not GenIO.write_text("%s/level_6_current.tres" % DIR, _current_text(), LOG_TAG):
+		return 1
+	if not GenIO.write_text(LEVEL_PATH, _scene_text(), LOG_TAG):
+		return 1
 
 	_report_road(loop_curve, "RoadLoop")
 	_report_road(viaduct_curve, "Viaduct")

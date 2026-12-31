@@ -4,6 +4,7 @@
   "scene": "res://src/levels/island/level_6/level_6.tscn",
   "replayable": true,
   "sources": [
+    "level_6_info.tres",
     "level_6_island_height.png",
     "level_6_island_splat.png",
     "level_6_island_splat2.png",
@@ -14,6 +15,7 @@
     "level_6_current.tres"
   ],
   "notes": [
+    "A failed text write stops generation. Preserve the snapshot before retrying, since earlier outputs may already have changed.",
     "gen_skyport.gd owns this level end to end. 'scaffold' REWRITES the .tscn from nothing,",
     "so 'props' is not optional after it -- a scaffold run left alone ships an empty level.",
     "The import between them is load bearing: 'props' instances real nodes (a GridMap needs",

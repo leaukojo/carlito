@@ -10,6 +10,7 @@ const DIR := "res://src/levels/island/level_5"
 const SIZE := 512.0            ## world extent (X and Z), matching the other islands
 const HEIGHT := 51.0           ## white-pixel amplitude; stores the 3 m road levels exactly
 const TITLE := "Level 5 - Railway"
+const LOG_TAG := "gen-rail"
 const RAIL_PROFILE := "res://kit/roads/rail_profile.tres"
 const GenIO := preload("res://tools/level_gen_io.gd")
 const RoadGen := preload("res://tools/road_gen.gd")
@@ -69,8 +70,12 @@ func _init() -> void:
 
 	var px := SIZE / float(cells - 1)
 	var splat := TerrainGen.build_splatmap(heights, HEIGHT, px, px, 2.0, 22.0, 38.0)
-	GenIO.save_png(heights, "%s/level_5_island_height.png" % DIR)
-	GenIO.save_png(splat, "%s/level_5_island_splat.png" % DIR)
+	if not GenIO.write_png(heights, "%s/level_5_island_height.png" % DIR, LOG_TAG):
+		quit(1)
+		return
+	if not GenIO.write_png(splat, "%s/level_5_island_splat.png" % DIR, LOG_TAG):
+		quit(1)
+		return
 
 	var curve_path := "%s/level_5_rail_curve.tres" % DIR
 	# Saved as a resource, not emitted as .tscn text, so the curve is an editable, hash-tracked dependency.
@@ -81,9 +86,13 @@ func _init() -> void:
 		return
 
 	var spawn := _find_spawn(heights, positions)
-	GenIO.save_text("%s/level_5_info.tres" % DIR, GenIO.info_text(TITLE,
-			["train", "car", "truck", "tractor", "boat", "drone", "plane"], "car", true))
-	GenIO.save_text("%s/level_5.tscn" % DIR, _scene_text(spawn))
+	if not GenIO.write_text("%s/level_5_info.tres" % DIR, GenIO.info_text(TITLE,
+			["train", "car", "truck", "tractor", "boat", "drone", "plane"], "car", true), LOG_TAG):
+		quit(1)
+		return
+	if not GenIO.write_text("%s/level_5.tscn" % DIR, _scene_text(spawn), LOG_TAG):
+		quit(1)
+		return
 	print("[gen-rail] car spawn at %v" % spawn)
 	print("[gen-rail] done. Run --import, then bake_levels.")
 	quit()

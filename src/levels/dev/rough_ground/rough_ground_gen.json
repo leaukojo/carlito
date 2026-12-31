@@ -4,11 +4,13 @@
   "scene": "res://src/levels/dev/rough_ground/rough_ground.tscn",
   "replayable": true,
   "sources": [
+    "rough_ground_info.tres",
     "rough_ground_height.png",
     "rough_ground_splat.png",
     "rough_ground_splat2.png"
   ],
   "notes": [
+    "A failed text write stops generation. Preserve the snapshot before retrying, since earlier outputs may already have changed.",
     "gen_rough_ground.gd owns this level end to end and overwrites every byte of it: heightmap,",
     "both splats, the LevelInfo and the .tscn text. Every position (lanes, patches, bump seed,",
     "ditch depths, the ice pad) lives in tools/rough_ground_layout.gd, which tools/measure_rough.gd reads",

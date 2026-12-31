@@ -293,3 +293,13 @@ func test_ensure_import_settings_writes_lossless_params() -> void:
 	assert_int(int(cfg.get_value("params", "detect_3d/compress_to"))).is_equal(0)
 	assert_bool(bool(cfg.get_value("params", "process/fix_alpha_border"))).is_false()
 	DirAccess.remove_absolute(import_path)
+
+
+func test_level_text_write_reports_failure_and_preserves_utf8() -> void:
+	const GenIO := preload("res://tools/level_gen_io.gd")
+	var dir := create_temp_dir("level_outputs")
+	var path := dir.path_join("info.tres")
+	var contents := "Test road — 3°\n"
+	assert_bool(GenIO.write_text(dir, contents, "test")).is_false()
+	assert_bool(GenIO.write_text(path, contents, "test")).is_true()
+	assert_that(FileAccess.get_file_as_bytes(path)).is_equal(contents.to_utf8_buffer())

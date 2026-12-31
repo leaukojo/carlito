@@ -109,9 +109,11 @@ func _scaffold() -> int:
 		return 1
 	if not GenIO.write_png(splat2, SPLAT2_PNG, LOG_TAG):
 		return 1
-	GenIO.write_text(INFO_PATH, GenIO.info_text(TITLE, ["car", "truck", "tractor"], "car"),
-			LOG_TAG)
-	GenIO.write_text(Layout.LEVEL_PATH, _scene_text(), LOG_TAG)
+	if not GenIO.write_text(INFO_PATH, GenIO.info_text(TITLE, ["car", "truck", "tractor"], "car"),
+			LOG_TAG):
+		return 1
+	if not GenIO.write_text(Layout.LEVEL_PATH, _scene_text(), LOG_TAG):
+		return 1
 	print("[rough-ground] done. Run --import.")
 	return 0
 

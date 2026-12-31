@@ -491,9 +491,11 @@ func _scaffold() -> int:
 		if ResourceSaver.save(roads[file_name].curve(), path) != OK:
 			printerr("[car-arena] cannot save %s" % path)
 			return 1
-	GenIO.write_text("%s/car_arena_info.tres" % DIR, GenIO.info_text(TITLE, ["car"], "car"),
-			LOG_TAG)
-	GenIO.write_text(LEVEL_PATH, _scene_text(), LOG_TAG)
+	if not GenIO.write_text("%s/car_arena_info.tres" % DIR, GenIO.info_text(TITLE, ["car"], "car"),
+			LOG_TAG):
+		return 1
+	if not GenIO.write_text(LEVEL_PATH, _scene_text(), LOG_TAG):
+		return 1
 	print("[car-arena] scaffold done. Run --import, then `-- courses`, then bake.")
 	return 0
 

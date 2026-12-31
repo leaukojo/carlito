@@ -27,13 +27,20 @@ static func write_png(img: Image, path: String, tag: String, expected_dir := "")
 	return true
 
 
-static func write_text(path: String, text: String, tag: String) -> void:
+static func write_text(path: String, text: String, tag: String) -> bool:
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f == null:
-		printerr("[%s] cannot write %s" % [tag, path])
-		return
-	f.store_string(text)
+		printerr("[%s] cannot write %s: %s" % [tag, path, error_string(FileAccess.get_open_error())])
+		return false
+	var bytes := text.to_utf8_buffer()
+	var stored := f.store_buffer(bytes)
+	f.close()
+	# A buffered write can fail on close. Check the generated text before continuing.
+	if not stored or FileAccess.get_file_as_bytes(path) != bytes:
+		printerr("[%s] failed to write %s" % [tag, path])
+		return false
 	print("[%s] wrote %s" % [tag, path])
+	return true
 
 
 static func save_png(img: Image, path: String) -> void:

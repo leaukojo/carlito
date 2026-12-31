@@ -4,6 +4,7 @@
   "scene": "res://src/levels/island/level_5/level_5.tscn",
   "replayable": true,
   "sources": [
+    "level_5_info.tres",
     "level_5_island_height.png",
     "level_5_island_splat.png",
     "level_5_rail_curve.tres"
@@ -13,7 +14,7 @@
     "chain has a defined start and nothing here is read-modify-write. Any editor work done",
     "on level 5 is lost on the next replay -- that is the deal, not a bug.",
     "There is deliberately no splatmap2: nothing paints channels 4..7 here (no ballast paint,",
-    "see the tool header), so this level has three sources, not four.",
+    "see the tool header), so only two terrain PNGs are written.",
     "The order inside the tool is the mandated authoring order -- terrain, then road plus",
     "conform, then splat -- so the cuttings and embankments the loop carves get slope-correct",
     "paint. Do not reorder it."
