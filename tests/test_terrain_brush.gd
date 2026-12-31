@@ -155,3 +155,60 @@ func test_height_edits_alone_block_auto_splat_until_source_replacement() -> void
 	assert_bool(terrain._has_pending_brush_edits()).is_false()
 	brush.teardown()
 	assert_bool(terrain._brush_pending.is_valid()).is_false()
+
+
+class PaintTarget extends HeightmapTerrain:
+	var commits := 0
+
+	func png_path_for(kind: String) -> String:
+		return "user://%s_%s.png" % [name, kind]
+
+	func _commit_generated(_action_name: String, _images: Array, _props: Dictionary) -> void:
+		commits += 1
+
+
+func test_tile_paint_preflights_all_targets_and_only_pending_paint_blocks() -> void:
+	const Tiles := preload("res://addons/carlito_kit/tile_conform.gd")
+	var root: Node3D = auto_free(Node3D.new())
+	add_child(root)
+	root.add_to_group(&"carlito_authoring")
+	var grid := GridMap.new()
+	grid.mesh_library = MeshLibrary.new()
+	grid.mesh_library.create_item(0)
+	var box := BoxMesh.new()
+	box.size = Vector3(8, 0.2, 8)
+	grid.mesh_library.set_item_mesh(0, box)
+	root.add_child(grid)
+	grid.position = -grid.map_to_local(Vector3i.ZERO)
+	grid.set_cell_item(Vector3i.ZERO, 0)
+
+	var brush := MemoryBrush.new(null)
+	var first := PaintTarget.new()
+	var second := PaintTarget.new()
+	for target in [first, second]:
+		target.terrain_size = Vector2(16, 16)
+		var image := Image.create(17, 17, false, Image.FORMAT_RGBA8)
+		image.fill(Color(1, 0, 0, 0))
+		target.splatmap = brush.image_texture(image)
+		root.add_child(target)
+	first.heightmap = brush.image_texture(Image.create(17, 17, false, Image.FORMAT_L8))
+	brush._work_for(first, "height")
+	brush._mark_dirty(first, "height")
+	for layer in ["splat", "splat2"]:
+		brush._work_for(second, layer)
+		brush._mark_dirty(second, layer)
+		Tiles.paint_all(root, 2)
+		assert_int(first.commits).is_zero()
+		assert_int(second.commits).is_zero()
+		assert_that(first.splatmap.get_image().get_pixel(8, 8)).is_equal(Color(1, 0, 0, 0))
+		assert_that(second.splatmap.get_image().get_pixel(8, 8)).is_equal(Color(1, 0, 0, 0))
+		brush._flush_terrain(second)
+	second.position.x = 100
+	brush._work_for(second, "splat")
+	brush._mark_dirty(second, "splat")
+	Tiles.paint_all(root, 2)
+	assert_int(first.commits).is_equal(1)
+	assert_int(second.commits).is_zero()
+	assert_bool(first._has_pending_brush_edits()).is_true()
+	assert_bool(second._has_pending_brush_edits()).is_true()
+	brush.teardown()

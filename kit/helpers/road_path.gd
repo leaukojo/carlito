@@ -509,14 +509,15 @@ func _paint_splat() -> void:
 	var terrains: Array[Node] = []
 	ScatterBase.find_terrains_under(owner if owner != null else self, terrains)
 	var touched := 0
-	for t in terrains:
+	for t in HeightmapTerrain._pending_paint_first(terrains):
 		if not _overlaps_terrain(t, fp["samples"], pw):
 			continue
-		var img: Image = SplatPaint.decode(t.get("splatmap"))
+		var pending_paint: bool = t is HeightmapTerrain and t._has_pending_brush_edits(true)
+		var img: Image = SplatPaint.decode(t.get("splatmap"), pending_paint)
 		if img == null:
 			push_warning("RoadPath: terrain '%s' has no usable splatmap — run Auto-splat first." % t.name)
 			continue
-		var img2: Image = SplatPaint.decode(t.get("splatmap2"))
+		var img2: Image = SplatPaint.decode(t.get("splatmap2"), pending_paint)
 		if img2 == null and channel >= 4:
 			# splatmap2 holds channels 4-7; created on the first stroke that needs it.
 			img2 = Image.create(img.get_width(), img.get_height(), false,
@@ -538,6 +539,9 @@ func _paint_splat() -> void:
 		var entries: Array = [[&"splatmap", splat_path, img]]
 		if img2 != null:
 			entries.append([&"splatmap2", t.png_path_for("splat2"), img2])
+		if pending_paint:
+			push_warning("Save the scene before painting under road to preserve pending brush paint on '%s'." % t.name)
+			return
 		t._commit_generated("Paint splat under road '%s'" % name, entries, {})
 		touched += 1
 	if touched == 0:

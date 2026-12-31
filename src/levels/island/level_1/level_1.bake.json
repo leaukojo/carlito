@@ -1,7 +1,7 @@
 {
 	"baker_version": 14,
 	"chunk_size": 64.0,
-	"input_hash": "aa9b5a7f67522d68c90b3fce88071e698e13df6978e39eb6fb2964aabb8f075a",
+	"input_hash": "3cff16c36fd7e70c57ff3120d8d43d5fb2a9007d14dc05a092c5269afdb79de4",
 	"level": "res://src/levels/island/level_1/level_1.tscn",
 	"output_hash": "ccbb127af5980d577ced98e7a328ca7a55bb088dfa7d1e640486e0db2a1f5a69",
 	"stats": {

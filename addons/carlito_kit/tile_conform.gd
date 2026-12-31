@@ -233,7 +233,7 @@ static func paint_all(scene_root: Node, channel := DEFAULT_PAINT_CHANNEL) -> voi
 	var terrains: Array[Node] = []
 	ScatterBase.find_terrains_under(scene_root, terrains)
 	var touched := 0
-	for t in terrains:
+	for t in HeightmapTerrain._pending_paint_first(terrains):
 		var t3d := t as Node3D
 		var half: Vector2 = t.get("terrain_size") * 0.5
 		var t_origin := Vector2(t3d.global_position.x, t3d.global_position.z)
@@ -241,11 +241,12 @@ static func paint_all(scene_root: Node, channel := DEFAULT_PAINT_CHANNEL) -> voi
 		local_tris.resize(tris.size())
 		for i in tris.size():
 			local_tris[i] = tris[i] - t_origin
-		var img: Image = SplatPaint.decode(t.get("splatmap"))
+		var pending_paint: bool = t is HeightmapTerrain and t._has_pending_brush_edits(true)
+		var img: Image = SplatPaint.decode(t.get("splatmap"), pending_paint)
 		if img == null:
 			push_warning("Kit: terrain '%s' has no usable splatmap — run Auto-splat first." % t.name)
 			continue
-		var img2: Image = SplatPaint.decode(t.get("splatmap2"))
+		var img2: Image = SplatPaint.decode(t.get("splatmap2"), pending_paint)
 		if img2 == null and channel >= 4:
 			img2 = Image.create(img.get_width(), img.get_height(), false,
 					Image.FORMAT_RGBA8)
@@ -268,6 +269,9 @@ static func paint_all(scene_root: Node, channel := DEFAULT_PAINT_CHANNEL) -> voi
 		var entries: Array = [[&"splatmap", splat_path, img]]
 		if img2 != null:
 			entries.append([&"splatmap2", t.png_path_for("splat2"), img2])
+		if pending_paint:
+			push_warning("Save the scene before painting under tiles to preserve pending brush paint on '%s'." % t.name)
+			return
 		t._commit_generated("Paint splat under tiles", entries, {})
 		touched += 1
 	if touched == 0:

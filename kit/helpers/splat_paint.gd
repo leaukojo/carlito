@@ -9,14 +9,16 @@ extends RefCounted
 
 
 ## Editable, uncompressed RGBA8 working copy of a splat texture, or null if unset.
-static func decode(tex: Texture2D) -> Image:
+static func decode(tex: Texture2D, isolate := false) -> Image:
 	if tex == null:
 		return null
 	var img := tex.get_image()
 	if img == null:
 		return null
-	if img.is_compressed():
+	# A rejected preflight must leave even a shared source image untouched.
+	if isolate or img.is_compressed():
 		img = img.duplicate()
+	if img.is_compressed():
 		img.decompress()
 	if img.get_format() != Image.FORMAT_RGBA8:
 		img.convert(Image.FORMAT_RGBA8)

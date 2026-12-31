@@ -516,9 +516,9 @@ func _work_for(terrain: HeightmapTerrain, kind: String) -> Image:
 	return s.splat
 
 
-func _has_edits(id: int) -> bool:
+func _has_edits(paint_only: bool, id: int) -> bool:
 	var s: Dictionary = _sessions[id]
-	return s.height_dirty or s.splat_dirty or s.splat2_dirty
+	return s.splat_dirty or s.splat2_dirty or (not paint_only and s.height_dirty)
 
 
 func _mark_dirty(terrain: HeightmapTerrain, kind: String) -> void:

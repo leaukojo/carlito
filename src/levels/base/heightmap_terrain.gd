@@ -676,8 +676,22 @@ func _generate_with_seed(seed_value: int) -> void:
 	_commit_generated("Generate terrain heightmap", [[&"heightmap", path, img]], props)
 
 
-func _has_pending_brush_edits() -> bool:
-	return _brush_pending.is_valid() and _brush_pending.call()
+func _has_pending_brush_edits(paint_only := false) -> bool:
+	return _brush_pending.is_valid() and _brush_pending.call(paint_only)
+
+
+## Road and tile tools rasterize each terrain once. Check pending paint first so
+## any hit aborts before a write. Disjoint maps drop out, leaving clean targets
+## in their original write order, even when they share a source PNG.
+static func _pending_paint_first(terrains: Array[Node]) -> Array[Node]:
+	var pending: Array[Node] = []
+	var clean: Array[Node] = []
+	for t in terrains:
+		if t is HeightmapTerrain and t._has_pending_brush_edits(true):
+			pending.append(t)
+		else:
+			clean.append(t)
+	return pending + clean
 
 
 func _auto_splat() -> void:
