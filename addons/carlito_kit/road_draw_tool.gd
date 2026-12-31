@@ -63,6 +63,9 @@ func set_target(road: Node3D) -> void:
 	_arc_dir = Vector3.ZERO
 	if _road == null and _active:
 		_exit()
+	elif _active:
+		# The selected road must be excluded even when its GridMap is unchanged.
+		_refresh_ports()
 	_free_ghost()
 
 
@@ -469,7 +472,7 @@ func reverse_road() -> void:
 
 # ------------------------------------------------------------------ ports
 
-## Rebuilt on activation / grid change only, never per-frame.
+## Rebuilt on activation and target or grid changes, never per-frame.
 func _refresh_ports() -> void:
 	_ports = []
 	if _grid != null and is_instance_valid(_grid) and _grid.is_inside_tree():
@@ -542,12 +545,17 @@ func _load_table() -> Dictionary:
 	return _table
 
 
+# Stub replacement restores only the default points on undo. Even the
+# unused outer handles can carry authored tangents for the next arc.
 static func _is_default_stub(curve: Curve3D) -> bool:
-	return curve.point_count == 2 \
-			and curve.get_point_position(0) == STUB_A \
-			and curve.get_point_position(1) == STUB_B \
-			and curve.get_point_in(1) == Vector3.ZERO \
-			and curve.get_point_out(0) == Vector3.ZERO
+	if curve.point_count != 2 or curve.get_point_position(0) != STUB_A \
+			or curve.get_point_position(1) != STUB_B:
+		return false
+	for i in 2:
+		if curve.get_point_in(i) != Vector3.ZERO or curve.get_point_out(i) != Vector3.ZERO \
+				or curve.get_point_tilt(i) != 0.0:
+			return false
+	return true
 
 
 # ------------------------------------------------------------------ ghost

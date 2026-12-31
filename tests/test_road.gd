@@ -1266,3 +1266,45 @@ func test_bake_road_with_degenerate_curve_is_an_error() -> void:
 	assert_bool(result.ok).is_false()
 	assert_bool("\n".join(result.errors as PackedStringArray).contains("curve")).is_true()
 	level.root.free()
+
+
+func test_only_unedited_road_points_are_a_replaceable_stub() -> void:
+	const Draw := preload("res://addons/carlito_kit/road_draw_tool.gd")
+	var curve := _straight(Vector3.ZERO, Vector3(0, 0, 12))
+	assert_bool(Draw._is_default_stub(curve)).is_true()
+	for i in 2:
+		curve.set_point_in(i, Vector3.BACK)
+		assert_bool(Draw._is_default_stub(curve)).is_false()
+		curve.set_point_in(i, Vector3.ZERO)
+		curve.set_point_out(i, Vector3.FORWARD)
+		assert_bool(Draw._is_default_stub(curve)).is_false()
+		curve.set_point_out(i, Vector3.ZERO)
+		curve.set_point_tilt(i, 0.25)
+		assert_bool(Draw._is_default_stub(curve)).is_false()
+		curve.set_point_tilt(i, 0.0)
+	assert_bool(Draw._is_default_stub(curve)).is_true()
+
+
+func test_active_draw_switch_updates_road_ports_without_a_grid_change() -> void:
+	const Draw := preload("res://addons/carlito_kit/road_draw_tool.gd")
+	var root: Node3D = auto_free(Node3D.new())
+	add_child(root)
+	root.add_to_group(&"carlito_authoring")
+	var roads: Array[RoadPath] = []
+	for z in [30, 0]:
+		var road := RoadPath.new()
+		var path := Path3D.new()
+		path.name = "Path"
+		path.curve = _straight(Vector3(0, 0, z - 20), Vector3(0, 0, z))
+		road.add_child(path)
+		root.add_child(road)
+		roads.append(road)
+	var tool := Draw.new(null)
+	tool.snap_ports = true
+	tool.set_target(roads[0])
+	tool.set_active(true)
+	assert_bool(tool._snap_port(Vector3.ZERO).is_empty()).is_false()
+	tool.set_target(roads[1])
+	assert_bool(tool._snap_port(Vector3.ZERO).is_empty()).is_true()
+	assert_that(tool._snap_port(Vector3(0, 0, 9)).get("position")).is_equal(Vector3(0, 0, 10))
+	tool.teardown()
