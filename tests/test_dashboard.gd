@@ -744,6 +744,28 @@ func test_a_telemetry_lamp_follows_its_field_both_ways() -> void:
 	assert_that(lamp.get_theme_color("font_color")).is_equal(Dashboard.LAMP_OFF)
 
 
+## With the refuse body offline, BODY BUS alone explains why the arm cannot
+## move. The bridge still needs the actual chassis interlock (docs/truck.md).
+func test_inhibit_lamp_follows_the_body_bus_without_masking_telemetry() -> void:
+	for layout in [Dashboard.Density.FULL, Dashboard.Density.COMPACT]:
+		var dash := _dash("truck", layout)
+		var telem := TruckTelemetry.new()
+		dash._telem = telem
+		dash._resolve_fields()
+		dash.set_shown(true)
+		var lamp: Label = dash._out_lamps["body_inhibit"]
+		telem.body_inhibit = true
+		for online in [false, true, false]:
+			telem.body_bus = online
+			dash._process(0.0)
+			assert_bool(lamp.get_theme_color("font_color") != Dashboard.LAMP_OFF).is_equal(online)
+			assert_bool(telem.to_bridge_dict()["body_inhibit"]).is_true()
+		telem.body_bus = true
+		telem.body_inhibit = false
+		dash._process(0.0)
+		assert_that(lamp.get_theme_color("font_color")).is_equal(Dashboard.LAMP_OFF)
+
+
 ## The readout line's range-less extras reach it the same way, and each lands under its own
 ## caption — a table whose captions and formats drifted off their signals would still print.
 func test_the_readout_extras_print_their_own_signals() -> void:
