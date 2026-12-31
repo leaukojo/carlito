@@ -564,3 +564,51 @@ func _assert_scalars(variant: String, res: Resource, fields: Dictionary,
 		assert_float(float(res.get(field))) \
 				.override_failure_message("%s_spec.tres %s (from the %s)" % [variant, field, how]) \
 				.is_equal_approx(expected, 1e-4)
+
+
+func test_regen_keeps_nested_authored_nodes_without_flattening_instances() -> void:
+	const IO := preload("res://tools/vehicle_gen_io.gd")
+	var part: Node3D = auto_free(Node3D.new())
+	part.name = "Part"
+	var internal := Marker3D.new()
+	internal.name = "Internal"
+	IO.add(part, part, internal)
+	var component := PackedScene.new()
+	assert_int(component.pack(part)).is_equal(OK)
+	var part_path := "user://regen_part.tscn"
+	assert_int(ResourceSaver.save(component, part_path)).is_equal(OK)
+
+	var source: Node3D = auto_free(Node3D.new())
+	source.name = "Vehicle"
+	var mount := Node3D.new()
+	mount.name = "Mount"
+	IO.add(source, source, mount)
+	var tip := Marker3D.new()
+	tip.name = "Tip"
+	tip.position = Vector3(1, 2, 3)
+	IO.add(source, mount, tip)
+	IO.add(source, mount, load(part_path).instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE))
+	var original := PackedScene.new()
+	assert_int(original.pack(source)).is_equal(OK)
+	var path := "user://regen_vehicle.tscn"
+	assert_int(ResourceSaver.save(original, path)).is_equal(OK)
+
+	var kept := IO.existing_children("user://", "regen_vehicle", [])
+	var rebuilt: Node3D = auto_free(Node3D.new())
+	rebuilt.name = source.name
+	IO.add_extras(rebuilt, kept)
+	var packed := PackedScene.new()
+	assert_int(packed.pack(rebuilt)).is_equal(OK)
+	var copy: Node3D = auto_free(packed.instantiate())
+	assert_int(packed.get_state().get_node_count()).is_equal(4)
+	var marker := copy.get_node_or_null(^"Mount/Tip") as Marker3D
+	assert_that(marker).is_not_null()
+	if marker != null:
+		assert_vector(marker.position).is_equal(Vector3(1, 2, 3))
+	var instance := copy.get_node_or_null(^"Mount/Part")
+	assert_that(instance).is_not_null()
+	if instance != null:
+		assert_str(instance.scene_file_path).is_equal(part_path)
+		assert_object(instance.get_node(^"Internal").owner).is_same(instance)
+	for file in [path, part_path]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(file))

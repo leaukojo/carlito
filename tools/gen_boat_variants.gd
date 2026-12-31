@@ -189,8 +189,7 @@ func _build_scene(variant: String, scene_script: Variant, spec: VehicleSpec,
 			Vector3(0, hull.size.y * 0.15, -loa * 0.45)))
 
 	# Hand-authored children (e.g. "HoodCam"), transplanted last to match editor child order.
-	for extra: Node in kept["extras"]:
-		VehicleGenIO.add(root, root, extra)
+	VehicleGenIO.add_extras(root, kept)
 
 	var packed := PackedScene.new()
 	packed.pack(root)

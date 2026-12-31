@@ -1374,8 +1374,7 @@ func _build_scene(variant: String, scene_script: Variant, spec: VehicleSpec, geo
 	_add_lamps(root, _model_of(variant), box_aabb, geo["lenses"])
 
 	# Hand-authored subsystem nodes (tractor's ThreePointHitch), added last to match editor order.
-	for extra: Node in kept["extras"]:
-		VehicleGenIO.add(root, root, extra)
+	VehicleGenIO.add_extras(root, kept)
 
 	var packed := PackedScene.new()
 	packed.pack(root)

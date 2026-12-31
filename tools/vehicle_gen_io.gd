@@ -47,7 +47,7 @@ static func own(node: Node, scene_owner: Node) -> void:
 ## a list of what to save, so a hand-added node is preserved by default. With no scene of its own
 ## yet, a variant starts from `fallback_path` when one is given.
 ##
-## Returns {collision, extras}: collision goes back in first (before Model), extras last (after
+## Collision goes back in first (before Model), extras and their owned descendants last (after
 ## Lamps), matching authored child order so a no-op regen stays byte-identical. Extras are
 ## reparented (not duplicated) out of an instance loaded with GEN_EDIT_STATE_INSTANCE — plain
 ## `duplicate()` loses scene-instance state, so `pack()` would write an instanced child's
@@ -55,7 +55,7 @@ static func own(node: Node, scene_owner: Node) -> void:
 ## version of that child's script. Collision shapes are plain nodes and stay a plain duplicate.
 static func existing_children(out_dir: String, variant: String, generated: Array,
 		fallback_path := "") -> Dictionary:
-	var kept := {"collision": [], "extras": []}
+	var kept := {"collision": [], "extras": [], "owned_descendants": []}
 	var path := out_dir.path_join(variant + ".tscn")
 	if not ResourceLoader.exists(path) and not fallback_path.is_empty():
 		path = fallback_path
@@ -71,9 +71,21 @@ static func existing_children(out_dir: String, variant: String, generated: Array
 		elif not (String(child.name) in generated):
 			(kept["extras"] as Array).append(child)
 	for extra: Node in kept["extras"]:
+		# Removing the subtree clears vehicle ownership all the way down.
+		# Leave nodes owned by an instanced scene with that scene.
+		for node in extra.find_children("*", "", true, false):
+			if node.owner == inst:
+				kept["owned_descendants"].append(node)
 		inst.remove_child(extra)
 	inst.free()
 	return kept
+
+
+static func add_extras(root: Node, kept: Dictionary) -> void:
+	for extra: Node in kept["extras"]:
+		add(root, root, extra)
+	for node: Node in kept["owned_descendants"]:
+		node.owner = root
 
 
 ## Collision is hand-authored (CollisionLower/CollisionUpper box pairs) and transplanted verbatim
