@@ -83,10 +83,16 @@ starter points and changing the active snap target.
 loss of pending upper paint. A save-first check awaits approval.
 Converted heights remain a separate graphical check.
 
-- **Vehicle regeneration (17)** [auto]. Compare the shipped road-body
-  generator outputs, then try a nested hand-authored marker under an extra
-  direct child in an isolated copy. Check scene ownership, instance
-  boundaries and byte identity of shipped content across both callers.
+[Vehicle regeneration and remaining scope](sessions/2026-12-31-vehicle-regen.md)
+cover nested authored children and the finite first-pass boundary. All
+shipped body outputs reproduced twice. Unit 17 is still partial.
+
+- **Simulated outgoing bridge changes (9/11/12)** [auto]. Trace bind,
+  teardown and challenge replacement through the shell and bridge using
+  local fixtures. Check the first outgoing body and challenge value after
+  swap, failed start and exit. Skip the covered envelope formatting and
+  300 ms inbound expiry. Stop when current-source ownership is established
+  or a live browser, new contract or sensor decision would be needed.
 
 ### Targeted land review complete
 
@@ -209,7 +215,7 @@ Sizes are GDScript lines at 716bf06, rounded (8a–b at d21d27d). A unit's tests
 | 16d | Measure tools: shared and the moved passes | `measure_vehicles_{kerb,side,scrape,parked}.gd` (parked: stall, freerev, rest, handbrake, moved in 4b9a9f3), `measure_rig.gd`, `tc_pedal.gd`, `doc_region.gd`; `tests/test_measure_chatter.gd`, `test_measure_ground.gd` | 1.9k + 0.2k tests | | [Flag and parked pass checks](sessions/2026-12-30-measure-selection.md) partial. [Report directory handling](sessions/2026-12-30-report-writes.md) checked. [Kerb and side](sessions/2026-12-30-kerb-side.md) checked. [Scrape frames](sessions/2026-12-30-scrape-arm.md) checked. Shared helpers partial. |
 | 16e | Measure tools: grade | `measure_grade.gd`, `tests/test_measure_descent.gd` | 2.3k + 0.1k tests | | [Hold and stop boundaries](sessions/2026-12-30-tractor-modes.md) partial. [Grade reporting](sessions/2026-12-30-grade-reports.md) checked. [Parking and creep](sessions/2026-12-30-park-creep.md) checked. [Ramp and level](sessions/2026-12-30-ramp-level.md) reviewed. [Seven approvals](sessions/2026-12-30-grade-approvals.md) implemented and failed-series writers guarded. Successful doc paths remain for isolated review. |
 | 16f | Measure tools: the rest | `measure_rough.gd`, `measure_semi_launch.gd`, `measure_air_loss.gd` | 1.9k | | [Semi CSV writes](sessions/2026-12-30-report-writes.md) and [air-loss gate](sessions/2026-12-30-ramp-level.md) checked. [Semi launch rig checks](sessions/2026-12-30-semi-launch.md) covered. [Rough-ground selection and results](sessions/2026-12-30-rough-ground.md) checked. P3 and P7 timeout reporting open. |
-| 17 | Generators | `tools/gen_*`, `tests/test_kit_gen.gd`, `test_kenney_variants.gd`, `test_vehicle_catalog.gd` | over 6k | | |
+| 17 | Generators | `tools/gen_*`, `tests/test_kit_gen.gd`, `test_kenney_variants.gd`, `test_vehicle_catalog.gd` | over 6k | | [Nested authored nodes](sessions/2026-12-31-vehicle-regen.md) fixed. |
 | 18 | Build and CI tools | rest of `tools/`, `tools/git-hooks/`, `.github/`, `docs/deploying.md`, `docs/machine_setup.md` | | | Linux review startup verified (`sessions/2026-12-29-review-startup.md`). [Frame-rate target check](sessions/2026-12-29-fps-target.md) fixed. Remaining tooling review open. |
 | 19 | Unowned tests | tests no other unit lists, `tests/fixtures/`, `*_fixtures.gd` | | | |
 | 20 | System docs | `docs/overview.md`, `systems.md`, `sources.md`, `TODO.md`, `README.md` | 1.3k | | |
