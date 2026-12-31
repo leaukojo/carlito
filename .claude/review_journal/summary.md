@@ -79,13 +79,14 @@ close both decisions. Save pending brush work before Auto-splat. Re-snap
 stale scatter before adding. Road checks covered arc history, edited
 starter points and changing the active snap target.
 
-- **Terrain writes from roads and tiles (13–15)** [diagnose]. In a disposable
-  scene, put a pending stroke outside the road footprint on the same terrain.
-  Compare the untouched area after Conform or Paint splat, undo and reload.
-  Check RoadPath and tile_conform source selection before testing additional
-  variants. Stop if preserved. If lost, determine which layers and terrains
-  are affected before proposing any guard. The Auto-splat approval covers
-  only that button. No changes to generators or authored content.
+[Road and tile writes](sessions/2026-12-31-road-tile-writes.md) confirmed
+loss of pending upper paint. A save-first check awaits approval.
+Converted heights remain a separate graphical check.
+
+- **Vehicle regeneration (17)** [auto]. Compare the shipped road-body
+  generator outputs, then try a nested hand-authored marker under an extra
+  direct child in an isolated copy. Check scene ownership, instance
+  boundaries and byte identity of shipped content across both callers.
 
 ### Targeted land review complete
 

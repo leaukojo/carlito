@@ -3,6 +3,19 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
+## Preserve unsaved brush paint under roads and tiles
+
+[Reproduction and controls](sessions/2026-12-31-road-tile-writes.md).
+Require saving pending **paint** before RoadPath._paint_splat or
+TileConform.paint_all writes either splat layer on that terrain.
+Warn before writing and preflight affected terrains to avoid partial
+multi-terrain edits. Leave disjoint terrains and height-only edits alone.
+This adds a save step, plus an overlap check for tile batches. Verify
+unchanged pixels, files and history on refusal, then compare saved-first
+results and undo to the existing clean operation. Stop if any unpainted
+terrain is blocked or if correct overlap requires a wider redesign.
+Keep Conform and converted heights separate.
+
 ## Stable collision names for standalone bakes
 
 [Trial and evidence](sessions/2026-12-29-bake-hashes.md). Assign shape names
