@@ -440,3 +440,54 @@ func test_disabled_spacing_skips_the_spatial_grid() -> void:
 	assert_int(brush._spacing_grid.size()).is_zero()
 	brush._grid_add(Vector2(3, -1), 2.0)
 	assert_bool(brush._spacing_grid.has(Vector2i(1, -1))).is_true()
+
+
+func test_stale_canvas_blocks_both_additions_until_ground_matches() -> void:
+	var root: Node3D = auto_free(Node3D.new())
+	add_child(root)
+	var terrain := _terrain(_flat_img(0.0), "Terrain")
+	root.add_child(terrain)
+	var canvas := ScatterCanvas.new()
+	root.add_child(canvas)
+	canvas.owner = root
+	var item := ScatterItem.new()
+	var box := MeshInstance3D.new()
+	box.name = "Box"
+	box.mesh = BoxMesh.new()
+	item.prefab = PackedScene.new()
+	item.prefab.pack(box)
+	box.free()
+	canvas.items = [item]
+	canvas.paint_pattern = "grid"
+	canvas.stored_transforms = [PackedFloat32Array([6, 0, 0, 0, 1])]
+	var original := Scatter.ground_hash(root)
+	canvas.stored_ground_hash = original
+	terrain.position.y = 3
+	var brush := TestBrush.new(null)
+	brush.set_target(canvas)
+	brush.radius = 2
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	for stale in [true, false]:
+		if not stale:
+			# Model the stored values after Re-snap.
+			canvas.stored_transforms = [PackedFloat32Array([6, 3, 0, 0, 1])]
+			canvas.stored_ground_hash = Scatter.ground_hash(root)
+		for mode in [TestBrush.PAINT, TestBrush.RECT]:
+			brush.set_mode(mode)
+			var prior := canvas.stored_transforms.duplicate(true)
+			if mode == TestBrush.PAINT:
+				click.pressed = true
+				brush.handle_input(null, click)
+				click.pressed = false
+				brush.handle_input(null, click)
+			else:
+				brush._fill_rect(Vector3(2, 3, 2), Vector3(4, 3, 4))
+			assert_bool(canvas._live_editing).is_false()
+			assert_bool(canvas.stored_transforms == prior).is_equal(stale)
+			if stale:
+				assert_str(brush.redo_hash).is_empty()
+				assert_str(canvas.stored_ground_hash).is_equal(original)
+			else:
+				assert_str(brush.redo_hash).is_equal(canvas.stored_ground_hash)
+	brush.teardown()

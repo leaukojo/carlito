@@ -39,9 +39,12 @@ func test_first_save_attaches_second_texture_before_pack_only_in_saved_scene() -
 	var brush := MemoryBrush.new(null)
 	var terrain := _paint(brush)
 	var other := _paint(brush)
+	assert_bool(terrain._has_pending_brush_edits()).is_true()
 	assert_that(terrain.splatmap2).is_null()
 	terrain.notification(Node.NOTIFICATION_EDITOR_PRE_SAVE)
 	assert_that(terrain.splatmap2).is_not_null()
+	assert_bool(terrain._has_pending_brush_edits()).is_false()
+	assert_bool(other._has_pending_brush_edits()).is_true()
 	assert_that(other.splatmap2).is_null()
 	brush.flush_all()
 	assert_that(other.splatmap2).is_not_null()
@@ -56,9 +59,11 @@ func test_partial_save_retries_only_failed_layer_without_another_stroke() -> voi
 	var session: Dictionary = brush._sessions[terrain.get_instance_id()]
 	assert_that(session.preview_mat).is_not_null()
 	assert_that(terrain.splatmap2).is_null()
+	assert_bool(terrain._has_pending_brush_edits()).is_true()
 	brush.blocked = ""
 	brush.writes.clear()
 	terrain.notification(Node.NOTIFICATION_EDITOR_PRE_SAVE)
+	assert_bool(terrain._has_pending_brush_edits()).is_false()
 	assert_array(brush.writes).contains_exactly(["splat2"])
 	assert_that(session.preview_mat).is_null()
 	assert_that(terrain.splatmap2).is_not_null()
@@ -136,3 +141,17 @@ func test_detached_terrain_records_once_when_its_scene_returns() -> void:
 	add_child(first)
 	assert_array(brush.finished).contains_exactly([other, first])
 	brush.teardown()
+
+
+func test_height_edits_alone_block_auto_splat_until_source_replacement() -> void:
+	var brush := MemoryBrush.new(null)
+	var terrain: HeightmapTerrain = auto_free(HeightmapTerrain.new())
+	terrain.heightmap = brush.image_texture(Image.create(4, 4, false, Image.FORMAT_L8))
+	brush._work_for(terrain, "height")
+	assert_bool(terrain._has_pending_brush_edits()).is_false()
+	brush._mark_dirty(terrain, "height")
+	assert_bool(terrain._has_pending_brush_edits()).is_true()
+	terrain.heightmap = null
+	assert_bool(terrain._has_pending_brush_edits()).is_false()
+	brush.teardown()
+	assert_bool(terrain._brush_pending.is_valid()).is_false()

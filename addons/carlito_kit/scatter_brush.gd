@@ -169,7 +169,8 @@ func _fill_rect(a: Vector3, b: Vector3) -> void:
 		return
 	var rect := PackedVector2Array([
 		Vector2(x0, z0), Vector2(x1, z0), Vector2(x1, z1), Vector2(x0, z1)])
-	_stroke_begin(a)
+	if not _begin_edit():
+		return
 	var probe_y := maxf(a.y, b.y)  # above both corners: rect selects an XZ area
 	if _fill_polygon(rect, probe_y, func(_px: float, _pz: float): return true) > 0:
 		_update_live_preview()
@@ -178,9 +179,18 @@ func _fill_rect(a: Vector3, b: Vector3) -> void:
 
 
 func _stroke_begin(_center: Vector3) -> void:
+	if not _begin_edit():
+		_stroking = false
+
+
+func _begin_edit() -> bool:
 	_dirty = false
 	if not is_instance_valid(_canvas):
-		return
+		return false
+	# A local addition cannot certify the ground under untouched instances.
+	if mode != ERASE and _canvas._compute_stale():
+		push_warning("Terrain changed. Use Re-snap to ground before adding scatter.")
+		return false
 	_before = _snapshot(_canvas.stored_transforms)
 	_before_hash = _canvas.stored_ground_hash
 	_work = _snapshot(_canvas.stored_transforms)
@@ -189,10 +199,12 @@ func _stroke_begin(_center: Vector3) -> void:
 	_rebuild_occupancy()
 	_canvas.begin_live_edit()  # suppress per-assignment stale recompute for the whole stroke
 	_setup_live_preview()
+	return true
 
 
 func _stroke_apply(center: Vector3) -> void:
-	if not is_instance_valid(_canvas):
+	# The chassis sends the first dab even if begin declined the stroke.
+	if not is_instance_valid(_canvas) or not _canvas._live_editing:
 		return
 	var changed := false
 	if mode == PAINT:

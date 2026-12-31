@@ -130,6 +130,7 @@ func teardown() -> void:
 		if is_instance_valid(terrain):
 			terrain.source_image_replaced.disconnect(s.on_replaced)
 			terrain._editor_pre_save.disconnect(_flush_terrain)
+			terrain._brush_pending = Callable()
 	_sessions.clear()
 	_terrain = null
 
@@ -493,6 +494,7 @@ func _work_for(terrain: HeightmapTerrain, kind: String) -> Image:
 		}
 		terrain.source_image_replaced.connect(on_replaced)
 		terrain._editor_pre_save.connect(_flush_terrain)
+		terrain._brush_pending = _has_edits.bind(id)
 	var s: Dictionary = _sessions[id]
 	if kind == "height":
 		if s.height == null:
@@ -512,6 +514,11 @@ func _work_for(terrain: HeightmapTerrain, kind: String) -> Image:
 	if s.splat == null:
 		s.splat = _decode(terrain.splatmap, Image.FORMAT_RGBA8)
 	return s.splat
+
+
+func _has_edits(id: int) -> bool:
+	var s: Dictionary = _sessions[id]
+	return s.height_dirty or s.splat_dirty or s.splat2_dirty
 
 
 func _mark_dirty(terrain: HeightmapTerrain, kind: String) -> void:

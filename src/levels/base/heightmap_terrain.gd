@@ -34,6 +34,9 @@ signal source_image_replaced(kind: String)
 # Let the editor brush attach newly created textures before the scene is packed.
 signal _editor_pre_save(terrain: HeightmapTerrain)
 
+# Editor brush sessions own the working images and their dirty flags.
+var _brush_pending: Callable
+
 
 ## The brush's labels for a terrain it has not been pointed at yet.
 static func default_channel_names() -> PackedStringArray:
@@ -673,8 +676,15 @@ func _generate_with_seed(seed_value: int) -> void:
 	_commit_generated("Generate terrain heightmap", [[&"heightmap", path, img]], props)
 
 
+func _has_pending_brush_edits() -> bool:
+	return _brush_pending.is_valid() and _brush_pending.call()
+
+
 func _auto_splat() -> void:
 	if not Engine.is_editor_hint():
+		return
+	if _has_pending_brush_edits():
+		push_warning("Save the scene before Auto-splat to preserve pending terrain brush edits.")
 		return
 	var img := _read_image()
 	if img == null:
