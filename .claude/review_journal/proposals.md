@@ -3,18 +3,16 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
-## Preserve unsaved brush paint under roads and tiles
+## Refresh the held L1 legend on bridge handoff
 
-[Reproduction and controls](sessions/2026-12-31-road-tile-writes.md).
-Require saving pending **paint** before RoadPath._paint_splat or
-TileConform.paint_all writes either splat layer on that terrain.
-Warn before writing and preflight affected terrains to avoid partial
-multi-terrain edits. Leave disjoint terrains and height-only edits alone.
-This adds a save step, plus an overlap check for tile batches. Verify
-unchanged pixels, files and history on refusal, then compare saved-first
-results and undo to the existing clean operation. Stop if any unpainted
-terrain is blocked or if correct overlap requires a wider redesign.
-Keep Conform and converted heights separate.
+[Simulated tractor reproduction and trial](sessions/2026-12-31-save-and-bridge.md#held-l1-availability).
+While the legend is visible and L1 is held, refresh it when the bridge
+becomes active or inactive or driving ownership changes. Remember the
+two flags used to build it. Cost is checking two booleans while shown
+and rebuilding labels on transitions. Preserve bindings, held actions,
+hints, menu suppression and the existing bridge timeout. Check fallback
+and disconnect in both directions. Stop if a press is generated or the
+legend rebuilds every frame with unchanged ownership.
 
 ## Stable collision names for standalone bakes
 

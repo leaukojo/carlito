@@ -80,19 +80,24 @@ stale scatter before adding. Road checks covered arc history, edited
 starter points and changing the active snap target.
 
 [Road and tile writes](sessions/2026-12-31-road-tile-writes.md) confirmed
-loss of pending upper paint. A save-first check awaits approval.
+loss of pending upper paint. The [approved save guard](sessions/2026-12-31-save-and-bridge.md)
+checks each pending paint layer before either command commits.
 Converted heights remain a separate graphical check.
 
 [Vehicle regeneration and remaining scope](sessions/2026-12-31-vehicle-regen.md)
 cover nested authored children and the finite first-pass boundary. All
 shipped body outputs reproduced twice. Unit 17 is still partial.
 
-- **Simulated outgoing bridge changes (9/11/12)** [auto]. Trace bind,
-  teardown and challenge replacement through the shell and bridge using
-  local fixtures. Check the first outgoing body and challenge value after
-  swap, failed start and exit. Skip the covered envelope formatting and
-  300 ms inbound expiry. Stop when current-source ownership is established
-  or a live browser, new contract or sensor decision would be needed.
+[Simulated outgoing bridge and held legend](sessions/2026-12-31-save-and-bridge.md)
+checked current-body ownership, failed start and teardown. The held L1
+legend misses bridge handoffs. See [proposal](proposals.md).
+
+- **Road dashboard readouts (9/10)** [auto]. Compare full and compact
+  readout bindings across car, tractor and semi changes. Check live
+  telemetered values against the fields selected for bars, chips and
+  lamps, including the body bus interlock. Skip covered caption, layout,
+  retry and tyre paths. Stop at a graphical dependency or intentional
+  presentation choice. Keep the [finite boundary](sessions/2026-12-31-vehicle-regen.md).
 
 ### Targeted land review complete
 
@@ -151,6 +156,12 @@ for hands-on validation. Resume only when the relevant dependency or scope chang
 
 ## Please verify (editor)
 
+- [Road and tile undo](sessions/2026-12-31-save-and-bridge.md) [diagnose].
+  Start with saved paint, paint under a road or tile and undo. Compare
+  existing source PNGs and visible layers after reimport and reload.
+  Check a newly created upper layer separately. Headless undo retained
+  painted pixels on existing textures even on the original scripts.
+
 - [Converted height source](sessions/2026-12-30-terrain-paint.md) [diagnose].
   Check a black RGBA heightmap against L8 on a graphical editor before
   changing cache lifetime. Save between two separate strokes. Both peaks
@@ -202,13 +213,13 @@ Sizes are GDScript lines at 716bf06, rounded (8a–b at d21d27d). A unit's tests
 | 7 | Tractor | `src/vehicles/tractor/`, `tests/test_tractor.gd`, `docs/tractor.md` | 1.7k | | [Linkage motion](sessions/2026-12-30-restart-and-linkage.md) checked. Mounted implement reset fixed (`sessions/2026-12-28-tractor-reset.md`). [Harrow load and raw draft reset](sessions/2026-12-29-harrow-load.md) checked. [Partial lift](sessions/2026-12-29-partial-lift.md) tested in both directions. [Drawbar flow and attachment telemetry](sessions/2026-12-29-drawbar-flow.md) checked. [Front drive and slip](sessions/2026-12-29-tractor-mfwd.md) checked. [CVT mower engagement and release](sessions/2026-12-29-cvt-mower.md) verified. Targeted checks complete. Full read pending. |
 | 8a | Local sources and shaping | `pad_layer.gd`, `sources/{local,pad}_source.gd`, `key_shaper.gd`, `cycles.gd`, `subsystem_counts.gd` in `src/input/`, `tests/test_pad_layer.gd`, `test_key_shaper.gd`, `test_input_map.gd`, `router_fixtures.gd` | 0.5k | d21d27d | [Focus loss, per-device release and steering rate](sessions/2026-12-30-local-input.md). |
 | 8b | Arbitration and control availability | `input_router.gd`, `vehicle_input.gd`, `action_registry.gd`, `sources/bridge_source.gd` in `src/input/`, `tests/test_input_arbitration.gd`, `test_action_registry.gd` | 1.8k | | [Local implement presses](sessions/2026-12-30-implement-guard.md) fixed. [Manual shift lock](sessions/2026-12-30-approved-resets.md) fixed. Gear-only fallback tested through BridgeSource (sessions/2026-12-28-input-gear.md). [Rolling auto-hold handoff](sessions/2026-12-29-input-hold.md) covered. [L1 release before Cross](sessions/2026-12-29-pad-release.md) covered. Full review pending. |
-| 9 | Bridge and contract | `src/bridge/`, `contract/`, `tests/test_contract.gd`, `tools/gen_js_contract.mjs` | 0.5k + 1.2k tests | | Read-only contract checks and paired verification (sessions/2026-12-28-contract-check.md). Full review pending. |
-| 10 | UI | `src/ui/`, `tests/test_dashboard.gd` | 5.8k | | [Spawn controls](sessions/2026-12-30-control-refresh.md) fixed. [Touch lock](sessions/2026-12-29-hand-lock.md) and [retry](sessions/2026-12-29-start-up.md) partial. |
-| 11 | Shell | `src/shell/`, `tests/test_boot_params.gd` | 1.9k | | [Gearbox on load](sessions/2026-12-30-approved-transitions.md) fixed. [Level transitions and fixture](sessions/2026-12-30-level-transitions.md) checked. [Challenge results](sessions/2026-12-30-restart-and-linkage.md) fixed. [Saved control values](sessions/2026-12-30-control-refresh.md) fixed. [Fitted controls and first-tick tyres](sessions/2026-12-30-implement-guard.md) checked. Failed threaded level loads released before fallback (`sessions/2026-12-28-failed-load.md`). Full review pending. |
-| 12 | Challenges | `src/challenges/`, `tests/test_challenge_*.gd` | 1.7k | | [Result panel and tie reload](sessions/2026-12-30-restart-and-linkage.md) fixed. Ring crossings fixed (`sessions/2026-12-28-ring-crossings.md`). First flash timeout fixed (`sessions/2026-12-28-first-flash.md`). Other challenge logic open. |
-| 13 | Levels | `src/levels/`, `src/physics/`, `src/water/` | 2.2k | | [Obsolete pending scenes](sessions/2026-12-30-level-transitions.md) released on collection. Pending variant loads collected on exit (`sessions/2026-12-28-level-warm.md`). Headless RID errors isolated (see Queue). [Road placement](sessions/2026-12-30-road-placement.md) checked. Remaining level review open. [Terrain pre-save](sessions/2026-12-30-terrain-paint.md) checked. [Terrain selection](sessions/2026-12-30-terrain-selection.md) checked. [Auto-splat](sessions/2026-12-31-authoring-guards.md) checked. |
-| 14 | Kit runtime | `kit/bake/`, `kit/helpers/`, `kit/terrain/`, `tests/test_bake.gd`, `test_road.gd`, `docs/level_kit.md` | 4.3k | | [Tyre pad channels](sessions/2026-12-30-approved-transitions.md) checked. [Baked road placement](sessions/2026-12-30-road-placement.md) checked. [Splat channels](sessions/2026-12-30-terrain-paint.md) checked. [Scatter edits](sessions/2026-12-30-scatter.md) checked. [Road points](sessions/2026-12-31-authoring-guards.md) checked. |
-| 15 | Kit editor addon | `addons/carlito_kit/`, `docs/guide/making-a-level.md` | 5.1k | | [Brush undo and save](sessions/2026-12-30-terrain-paint.md) checked. [Scatter edits](sessions/2026-12-30-scatter.md) checked. [Terrain selection](sessions/2026-12-30-terrain-selection.md) checked. [Scatter and road controls](sessions/2026-12-31-authoring-guards.md) checked. |
+| 9 | Bridge and contract | `src/bridge/`, `contract/`, `tests/test_contract.gd`, `tools/gen_js_contract.mjs` | 0.5k + 1.2k tests | | [Outgoing source and contract parser](sessions/2026-12-31-save-and-bridge.md) checked. Read-only contract checks and paired verification (sessions/2026-12-28-contract-check.md). Full review pending. |
+| 10 | UI | `src/ui/`, `tests/test_dashboard.gd` | 5.8k | | [Held L1 availability](sessions/2026-12-31-save-and-bridge.md) checked. [Spawn controls](sessions/2026-12-30-control-refresh.md) fixed. [Touch lock](sessions/2026-12-29-hand-lock.md) and [retry](sessions/2026-12-29-start-up.md) partial. |
+| 11 | Shell | `src/shell/`, `tests/test_boot_params.gd` | 1.9k | | [Bridge handoffs](sessions/2026-12-31-save-and-bridge.md) checked. [Gearbox on load](sessions/2026-12-30-approved-transitions.md) fixed. [Level transitions and fixture](sessions/2026-12-30-level-transitions.md) checked. [Challenge results](sessions/2026-12-30-restart-and-linkage.md) fixed. [Saved control values](sessions/2026-12-30-control-refresh.md) fixed. [Fitted controls and first-tick tyres](sessions/2026-12-30-implement-guard.md) checked. Failed threaded level loads released before fallback (`sessions/2026-12-28-failed-load.md`). Full review pending. |
+| 12 | Challenges | `src/challenges/`, `tests/test_challenge_*.gd` | 1.7k | | [Failed start and bridge exit](sessions/2026-12-31-save-and-bridge.md) checked. [Result panel and tie reload](sessions/2026-12-30-restart-and-linkage.md) fixed. Ring crossings fixed (`sessions/2026-12-28-ring-crossings.md`). First flash timeout fixed (`sessions/2026-12-28-first-flash.md`). Other challenge logic open. |
+| 13 | Levels | `src/levels/`, `src/physics/`, `src/water/` | 2.2k | | [Paint-only pending state](sessions/2026-12-31-save-and-bridge.md) checked. [Obsolete pending scenes](sessions/2026-12-30-level-transitions.md) released on collection. Pending variant loads collected on exit (`sessions/2026-12-28-level-warm.md`). Headless RID errors isolated (see Queue). [Road placement](sessions/2026-12-30-road-placement.md) checked. Remaining level review open. [Terrain pre-save](sessions/2026-12-30-terrain-paint.md) checked. [Terrain selection](sessions/2026-12-30-terrain-selection.md) checked. [Auto-splat](sessions/2026-12-31-authoring-guards.md) checked. |
+| 14 | Kit runtime | `kit/bake/`, `kit/helpers/`, `kit/terrain/`, `tests/test_bake.gd`, `test_road.gd`, `docs/level_kit.md` | 4.3k | | [Road paint preflight](sessions/2026-12-31-save-and-bridge.md) checked. [Tyre pad channels](sessions/2026-12-30-approved-transitions.md) checked. [Baked road placement](sessions/2026-12-30-road-placement.md) checked. [Splat channels](sessions/2026-12-30-terrain-paint.md) checked. [Scatter edits](sessions/2026-12-30-scatter.md) checked. [Road points](sessions/2026-12-31-authoring-guards.md) checked. |
+| 15 | Kit editor addon | `addons/carlito_kit/`, `docs/guide/making-a-level.md` | 5.1k | | [Tile paint preflight](sessions/2026-12-31-save-and-bridge.md) checked. [Brush undo and save](sessions/2026-12-30-terrain-paint.md) checked. [Scatter edits](sessions/2026-12-30-scatter.md) checked. [Terrain selection](sessions/2026-12-30-terrain-selection.md) checked. [Scatter and road controls](sessions/2026-12-31-authoring-guards.md) checked. |
 | 16a | Measure tools: `measure_vehicles` host | `measure_vehicles.gd`'s args, queue, spawn, accel / launch trace and gates, tracking, coast, braking, report and doc tables; `docs/vehicle_measurements.md` | 2.8k + 0.7k doc | | split from 16 in 4b9a9f3; the rule and the pass contract: `sessions/2026-11-26-measure-split.md` [Selection, verdicts and strip labels](sessions/2026-12-30-measure-selection.md) partial. [Report writes](sessions/2026-12-30-report-writes.md) checked. [Peak, references and brake outcomes](sessions/2026-12-30-report-metrics.md) checked. [Coast accounting](sessions/2026-12-30-coast-forces.md) checked. [Launch dwell, handover and cuts](sessions/2026-12-30-launch-timing.md) checked. Front axle transfer gates and doc table review remain partial. |
 | 16b | Measure tools: lateral and cruise | `measure_vehicles.gd`'s cornering, step, sine, ESC reference, circle, cruise probes; `tests/test_measure_sine.gd`, `test_measure_settle.gd` | 1.8k + 0.2k tests | | [Shared hunting gate](sessions/2026-12-30-launch-timing.md) and sedan cruise control run. [Pulse duty](sessions/2026-12-30-pulse-duty.md) checked. [Wind failures](sessions/2026-12-30-wind-and-mounts.md) fixed. [Crosswind timing](sessions/2026-12-30-approved-transitions.md) fixed. |
 | 16c | Measure tools: tractor passes | `measure_vehicles_{hitch,plough,arm}.gd` | 0.9k | | [Selection and governor](sessions/2026-12-30-restart-and-linkage.md) and [course cross-check](sessions/2026-12-30-measure-selection.md) partial. [Stage checks](sessions/2026-12-30-report-writes.md) partial. [Selections and STOP](sessions/2026-12-30-tractor-modes.md) checked. [Arm deadline](sessions/2026-12-30-scrape-arm.md) checked. |
