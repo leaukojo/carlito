@@ -3,30 +3,6 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
-## Paint and rectangle fill on a stale scatter canvas
-
-[Editor reproduction](sessions/2026-12-30-scatter.md). Local additions
-can clear the bake warning while old props remain buried. Recommend
-declining Paint and Rect on a nonempty stale canvas with a prompt to
-Re-snap first. This costs an extra step after ground changes. It keeps
-the existing single ground hash and avoids silently moving or dropping
-props. Check at stroke or fill start, leave erase available, preserve
-history on refusal and verify new and re-snapped canvases still accept
-both tools. No automatic Re-snap or new stored values.
-
-## Auto-splat with unsaved brush edits
-
-[Editor evidence](sessions/2026-12-30-terrain-paint.md). Painting a new
-second layer then using Auto-splat before saving can leave two full
-weights at one pixel. Recommend declining Auto-splat on a terrain with
-pending brush edits and prompting the author to save first. This adds
-a save step for that sequence and avoids silently committing edits or
-discarding data needed for undo. Requires a per-terrain pending check.
-Verify refusal leaves all pixels and history intact, save then retry
-zeros the upper layer and undo restores both maps. Keep clean terrain
-and other scenes unaffected. An integrated generator undo snapshot
-would require coordinating all working images and previews.
-
 ## Stable collision names for standalone bakes
 
 [Trial and evidence](sessions/2026-12-29-bake-hashes.md). Assign shape names
