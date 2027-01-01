@@ -26,6 +26,10 @@ const DEFAULT_LEVEL := "flatland"
 ## stall off-screen.
 const HOLD_FRAMES := 3
 
+# Ownership used for the last held layer. A handoff can happen without a pad event.
+var _legend_active := false
+var _legend_drives := false
+
 var _level: Node3D = null
 ## Modal UI in the order opened (LIFO): PauseMenu, LevelSelect, VehicleSelect, ChallengeSelect,
 ## ChallengeBriefing. Esc/touch MENU pops the top; pause/touch state derives from emptiness.
@@ -205,6 +209,8 @@ func _on_pad_layer_changed(held: bool) -> void:
 	var ctx := ActionRegistry.context(GameState.current_vehicle, Bridge.is_active(),
 			_capabilities(), InputRouter.bridge_drives())
 	if held:
+		_legend_active = ctx.bridge
+		_legend_drives = ctx.drives
 		_pad_legend.show_layer(ctx)
 	elif _ui.device() == UiScale.Device.PAD and not _pad.layer_used() \
 			and not ActionRegistry.pad_layer_rows(ctx).is_empty():
@@ -726,6 +732,9 @@ func _on_pack_finished(ok: bool) -> void:
 
 
 func _process(_delta: float) -> void:
+	if _level != null and _pad_legend.visible and _pad.layer_held() and (
+			_legend_active != Bridge.is_active() or _legend_drives != InputRouter.bridge_drives()):
+		_sync_pad_legend()
 	# A respawn (including a fall) can restart the same machine behind a result.
 	# Wait for the runner to resume so a broken course keeps its failure panel.
 	if _result != null and is_instance_valid(_runner) and _runner.attempt != null \

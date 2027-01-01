@@ -1381,6 +1381,34 @@ func test_a_home_level_load_fits_the_picked_attachment() -> void:
 	assert_object(boot._next_attachment).is_null()
 
 
+func test_held_pad_legend_tracks_fallback_and_disconnect_without_another_press() -> void:
+	var boot := _booted()
+	boot._on_vehicle_picked("tractor-kenney")
+	boot._pad._set_l1(0, true)
+	for active in [false, true, false]:
+		Bridge._active = active
+		Bridge._inbound = {"pto_mode": 1} if active else {}
+		InputRouter._physics_process(1.0 / 60.0)
+		assert_bool(InputRouter.bridge_drives()).is_false()
+		boot._process(0.0)
+		var row := _pto_mode_label(boot)
+		assert_object(row).is_not_null()
+		if row != null:
+			assert_bool(row.theme_type_variation == &"Muted").is_equal(active)
+			boot._process(0.0)
+			assert_object(_pto_mode_label(boot)).is_same(row)
+		assert_str(String(ActionRegistry.pad_press("r1", true, boot._pad._context()))) \
+				.is_equal("" if active else "pto_mode")
+	boot._pad._set_l1(0, false)
+
+
+func _pto_mode_label(boot: Boot) -> Label:
+	for label: Label in boot._pad_legend._grid.get_children():
+		if label.text == ActionRegistry.find(&"pto_mode")["label"]:
+			return label
+	return null
+
+
 ## Keep L1 down across the countdown. Reopening the legend would mask a missed refresh.
 func test_delayed_tippers_refresh_touch_and_the_held_pad_legend() -> void:
 	var boot := _booted()
