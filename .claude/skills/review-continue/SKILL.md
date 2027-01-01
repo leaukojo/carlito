@@ -67,6 +67,7 @@ in the same stage. Preserve the trace so the next review can start there.
 
 ## Leave a usable handoff
 
+- Check whether each material fix changes a study's assumptions, measured results or design recommendations. Update the operative study or link a qualification to the fix and baseline; retain historical evidence. Rerun only affected checks when practical, otherwise mark stale conclusions and specify what evidence is missing. Surface consequential changes to prior design decisions before relying on them; do not silently rewrite approved decisions.
 - Record significant evidence as you go in `.claude/review_journal/sessions/YYYY-MM-DD-topic.md`.
   Include baseline, commands, results, limitations, decisions and fix commits. Keep historical
   sessions. Use the summary as the index so routine reviews need no archive scan.
