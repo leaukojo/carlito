@@ -100,10 +100,12 @@ reproduction. The interlock lamp has a regression in both layouts.
 close the blocked-write checks in four replayable levels. [Railway starts](proposals.md)
 remain a separate decision. Keep the authored scenes unchanged.
 
-- **Railway controls and reset (8b/26)** [auto]. Compare commanded
-  direction, power and interlocks with the first simulated readings after
-  a reset on the authored rail. No generated scene edits, tuning or
-  expansion of beta systems. Stop at an intentional behavior decision.
+[Railway controls and reset](sessions/2027-01-01-rail-reset.md)
+confirmed reset and power gating. Explicit neutral under accelerator
+requests Drive in free play. [Decision pending](proposals.md).
+Pause repeated nominal checks. Resume at the train request boundary
+after a decision, or take up clean-checkout test reproducibility
+when in scope. The broader inventory remains partial.
 
 ### Targeted land review complete
 
@@ -241,4 +243,4 @@ Sizes are GDScript lines at 716bf06, rounded (8a–b at d21d27d). A unit's tests
 | 23 | BETA: boat | `src/vehicles/boat/`, `watercraft/`, `tests/test_boat*.gd`, `docs/boat.md` | 0.6k | | |
 | 24 | BETA: drone | `src/vehicles/drone/`, `tests/test_drone*.gd`, `tools/measure_drone.gd` | 2.3k | | |
 | 25 | BETA: plane | `src/vehicles/plane/`, `docs/flight.md` | 0.3k | | |
-| 26 | BETA: train | `src/vehicles/train/`, `docs/rail.md` | 0.5k | | |
+| 26 | BETA: train | `src/vehicles/train/`, `docs/rail.md` | 0.5k | | [Partial reset and reverser](sessions/2027-01-01-rail-reset.md) |
