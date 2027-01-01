@@ -109,7 +109,13 @@ jobs:
       # and this suite is pure logic. The --remote-debug port-0 errors it prints are
       # intentional (disables the interactive CLI debugger; see runtest.sh).
       - name: Unit tests (gdUnit4)
-        run: mkdir -p reports && touch reports/.gdignore && godot --headless --path . -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd --ignoreHeadlessMode -a tests
+        run: |
+          set -eo pipefail
+          mkdir -p reports
+          touch reports/.gdignore
+          # gdUnit exits zero even if discovery found no tests.
+          godot --headless --path . -s -d --remote-debug tcp://127.0.0.1:0 res://addons/gdUnit4/bin/GdUnitCmdTool.gd --ignoreHeadlessMode -a tests 2>&1 | tee reports/unit.log
+          node tools/godot_verdict.mjs --tests tests < reports/unit.log
 
       # Boot the real main scene headless. Judged by output, not exit code: the exit code is
       # ignored (leak-at-exit noise makes it meaningless). Any SCRIPT ERROR / ERROR fails, and so
