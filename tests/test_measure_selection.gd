@@ -402,3 +402,37 @@ func test_hatch_measurement_overrides_reach_only_the_requested_build() -> void:
 	Measure.MeasureRig.free_body(self, trial)
 	Measure.MeasureRig.free_body(self, stock)
 	host.free()
+
+
+## Prepare both hatches before solving either. A shared ratio, or reading it at the predicted
+## crank speed instead of the start speed, changes the axle torque or the TC allowance.
+func test_private_hatch_converter_reaches_tc_and_the_solve_across_respawn() -> void:
+	var stock := Measure.MeasureRig.spawn(self, "hatchback-sports") as BaseVehicle
+	var trial := Measure.MeasureRig.spawn(self, "hatchback-sports", func(body: BaseVehicle) -> void:
+		Measure.MeasureRig.own_ground_drive(body)
+		body.spec.converter_stall_ratio = 2.0) as BaseVehicle
+	assert_float(stock.spec.converter_stall_ratio).is_equal(1.0)
+	assert_float(BrakeSizing.stall_hold_margin(stock.spec)).is_greater_equal(1.0)
+	assert_float(BrakeSizing.stall_hold_margin(trial.spec)).is_less(1.0)
+	var g := Drivetrain.ratio_for_byte(stock.spec, 1)
+	for sr: float in [0.0, 0.45]:
+		if sr > 0.0:
+			stock.respawn()
+			trial.respawn()
+		var a := stock.drivetrain
+		var b := trial.drivetrain
+		var spin := stock.spec.idle_rpm / Drivetrain.RADS_TO_RPM * sr / g
+		for dt: Drivetrain in [a, b]:
+			dt.process(1.0 / 60.0, 1.0, spin, spin * dt.road_radius, 1, false)
+			assert_bool(dt.converting).is_true()
+		# A held shaft gives both cranks the same load. Only the turbine multiplies it.
+		var factor := 2.0 if sr == 0.0 else 1.5
+		assert_float(a.tcs_drive_torque()).is_greater(0.0)
+		assert_float(b.tcs_drive_torque()).is_equal_approx(factor * a.tcs_drive_torque(), 1e-6)
+		var held := func(_torque: float) -> float: return spin
+		var axle := a.couple(Callable(), held)
+		assert_float(axle).is_greater(0.0)
+		assert_float(b.couple(Callable(), held)).is_equal_approx(factor * axle, 1e-6)
+		assert_float(b.rpm).is_equal(a.rpm)
+	Measure.MeasureRig.free_body(self, trial)
+	Measure.MeasureRig.free_body(self, stock)

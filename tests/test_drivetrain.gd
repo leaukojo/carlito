@@ -1008,6 +1008,9 @@ func test_the_lock_up_closes_past_the_coupling_point_from_its_gear() -> void:
 		if lockup_gear == 1:
 			assert_int(dt.coupling_state).is_equal(DrivetrainScript.CouplingState.LOCKED)
 			assert_float(dt.rpm).is_equal_approx(2400.0, 1e-3)
+			# Only the lock-up can supply drive now. TC must drop the last fluid torque bound.
+			assert_bool(dt.converting).is_false()
+			assert_float(dt.tcs_drive_torque()).is_equal_approx(450.0 * 12.0 * 0.9, 1e-6)
 		else:
 			assert_int(dt.coupling_state).is_equal(DrivetrainScript.CouplingState.SLIPPING)
 			assert_bool(dt.converting).is_true()

@@ -1,8 +1,8 @@
 class_name TorqueConverter
 extends RefCounted
-## A torque converter between the crank (the impeller) and the gearbox input (the turbine), as pure
-## statics beside `Differential`: what a converter body's coupling carries while its lock-up is open
-## or closing (`Drivetrain.couple`, `spec.coupling` CONVERTER).
+## A torque converter between the crank (the impeller) and the gearbox input (the turbine).
+## Each converter drivetrain prepares its own torque ratio before the wheels limit drive.
+## The wheel solve and any limiter probes use that same ratio (`Drivetrain.couple`).
 ##
 ## The impeller absorbs `coef * idle_scale * omega_p^2 * shape(SR)`, SR = `omega_t / omega_p`, and
 ## the turbine passes that times the torque ratio (`torque_ratio`, falling from the spec's
@@ -32,6 +32,31 @@ const SOLVE_STEPS := 30
 ## (docs/sources.md § The converter). The stall speed stays the law's. Undoing it (1.0) costs the
 ## creep, the roll-back and the part-pedal launch figures.
 const IDLE_CAPACITY := 1.0 / 3.0
+
+## Fluid drive available to traction control before gearing (N·m). Valid for the prepared tick.
+var stall_bound := 0.0
+var _coef: float
+var _band: Vector2
+var _ratio: float
+
+
+func _init(spec: VehicleSpec) -> void:
+	_coef = capacity_coefficient(spec)
+	_band = idle_band(spec)
+
+
+## Sample the ratio at the start speeds (rad/s). The held-turbine bound uses the free
+## crank prediction at the initial fuel, before the limiter tries lower fuel values.
+func prepare(stall_ratio: float, omega_p: float, omega_t: float, pred: float) -> void:
+	_ratio = torque_ratio(stall_ratio, omega_t / maxf(omega_p, 1e-6))
+	stall_bound = _ratio * impeller_torque(_coef, pred, 0.0, _band)
+
+
+## Only the free crank prediction varies across fuel probes. Keep the wheel response
+## inside the implicit solve and leave the choice of result to the drivetrain.
+func probe(pred: float, crank_c: float, g: float, eta: float, lockup_capacity: float,
+		wheel_spin: Callable) -> Array:
+	return solve(pred, crank_c, _coef, g, eta, _ratio, lockup_capacity, wheel_spin, _band)
 
 
 ## `CAPACITY_SHAPE` at speed ratio `sr`: 1 with the turbine held or turning back, 0 at 1.

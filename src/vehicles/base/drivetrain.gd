@@ -133,8 +133,8 @@ var coupling_state := CouplingState.OPEN
 ## The capacity the controller commands this tick over the rating (`clutch_rating`), 0..1: a
 ## clutch's, or a converter's lock-up; 1 on the rigid crank.
 var clutch := 1.0
-## The converter law carried this tick (`TorqueConverter.solve`): a converter body slipping with its
-## lock-up open or closing, never a shift (which slips its gearbox clutch, `handover_rate`).
+## This tick uses the fluid law with the lock-up open or closing. The gearbox clutch
+## takes over during a shift's inertia phase (`handover_rate`).
 var converting := false
 ## Torque the coupling carried at the crank this tick (N·m, + = the crank driving the wheels).
 var coupling_torque := 0.0
@@ -183,15 +183,8 @@ var _inertia_phase := false
 ## The inertia phase's rate (rad/s per s): the oncoming clutch brings the crank down to the wheels at
 ## it (`handover_rate`), latched on the phase's first tick; INF closes it at the rating.
 var _handover_rate := INF
-## The converter's capacity coefficient (`TorqueConverter.capacity_coefficient`) and its idle band
-## (`TorqueConverter.idle_band`), cached in `_init`; this tick's torque ratio, read at the tick's
-## start speed ratio; and what the converter could pass at most this tick (N·m at the crank, the
-## ratio times the law against a held turbine), which bounds the traction control's share
-## (`tcs_drive_torque`).
-var _coef := 0.0
-var _band := Vector2.ZERO
-var _ratio := 1.0
-var _stall_bound := 0.0
+## Only a converter body has one. Its prepared tick is valid while `converting`.
+var _converter: TorqueConverter
 
 
 func _init(p_spec: VehicleSpec) -> void:
@@ -202,8 +195,7 @@ func _init(p_spec: VehicleSpec) -> void:
 	rpm = spec.idle_rpm
 	ramp = 0.0 if spec.launch_engage_s > 0.0 else 1.0
 	if p_spec.coupling == VehicleSpec.Coupling.CONVERTER and drives_wheels(p_spec):
-		_coef = TorqueConverter.capacity_coefficient(p_spec)
-		_band = TorqueConverter.idle_band(p_spec)
+		_converter = TorqueConverter.new(p_spec)
 
 
 static func is_drive(byte: int) -> bool:
@@ -581,9 +573,9 @@ static func handover_fuel(pred_base: float, pred_per_fuel: float, target: float,
 ## its lock-up clutch (rated `clutch_rating`) in parallel from `spec.lockup_gear` past the coupling
 ## point (`lockup_engages`), so it carries drive from the first tick of a pull-away and loads the
 ## idling crank in gear: it creeps. The torque ratio is data (`spec.converter_stall_ratio`; 1.0
-## is a fluid coupling; the shipped ratios: docs/drivetrain.md § Converter). A shift slips the
-## gearbox's own clutch (the friction path, `_inertia_phase`, at `handover_rate`), never the
-## converter.
+## is a fluid coupling; the shipped ratios: docs/drivetrain.md § Converter). A shift above
+## the launch line with the lock-up allowed to close slips the gearbox's own clutch
+## (the friction path, `_inertia_phase`, at `handover_rate`).
 
 ## Converter stall speed as a fraction of the engine's own usable band (idle -> redline): one
 ## derivation for every machine, not a per-spec knob. 0.25 puts every shipped stall below its
@@ -652,7 +644,7 @@ static func launch_target_rpm(p_spec: VehicleSpec, pedal: float) -> float:
 static func stall_axle_torque(p_spec: VehicleSpec) -> float:
 	if is_cvt(p_spec):
 		return maxf(p_spec.cvt_max_axle_torque, 0.0)
-	var ratio := maxf(p_spec.converter_stall_ratio, 1.0) \
+	var ratio := TorqueConverter.torque_ratio(p_spec.converter_stall_ratio, 0.0) \
 			if p_spec.coupling == VehicleSpec.Coupling.CONVERTER else 1.0
 	return wheel_torque(p_spec, launch_target_rpm(p_spec, 1.0), 1.0, 1) * ratio
 
@@ -1341,7 +1333,6 @@ func _process_crank(delta: float, pedal: float, demand: float, drive_wheel_omega
 	var ceiling := clutch_rating(spec) * ramp
 	_capacity = 0.0
 	_drives = true
-	_stall_bound = 0.0
 	converting = false
 	match coupling_state:
 		CouplingState.LOCKED:
@@ -1359,11 +1350,9 @@ func _process_crank(delta: float, pedal: float, demand: float, drive_wheel_omega
 				if lockup_engages(spec, gear_byte, rpm, sync * RADS_TO_RPM, line * RADS_TO_RPM,
 						abs_release, braking):
 					_capacity = ceiling
-				_ratio = TorqueConverter.torque_ratio(spec.converter_stall_ratio,
-						sync / maxf(omega, 1e-6))
-				_stall_bound = _ratio * TorqueConverter.impeller_torque(_coef, _predict(fuel), 0.0,
-						_band)
-				_drives = _predict(fuel) >= sync
+				var pred := _predict(fuel)
+				_converter.prepare(spec.converter_stall_ratio, omega, sync, pred)
+				_drives = pred >= sync
 			elif closing:
 				# Closing onto turning wheels: the whole rating; the solve carries only what closes
 				# the slip, and `couple` locks it the tick it closes. An inertia phase (an upshift,
@@ -1431,7 +1420,6 @@ func _process_cvt(delta: float, pedal: float, demand: float, omega: float, wheel
 	coupling_state = CouplingState.OPEN if not running or dir == 0.0 else CouplingState.LOCKED
 	converting = false
 	_inertia_phase = false
-	_stall_bound = 0.0
 	_capacity = 0.0
 	_drives = true
 	if coupling_state == CouplingState.OPEN:
@@ -1553,8 +1541,7 @@ func _solve_output(wheel_solve: Callable, wheel_spin: Callable, fuel: float, g: 
 	var pred := _predict(fuel)
 	var eta := maxf(spec.efficiency, 0.05)
 	if converting:
-		return TorqueConverter.solve(pred, _compliance, _coef, g, eta, _ratio, _capacity,
-				wheel_spin, _band)
+		return _converter.probe(pred, _compliance, g, eta, _capacity, wheel_spin)
 	var reflect := _compliance / (g * g)
 	var capacity := _capacity * absf(g) * eta
 	var t: float = wheel_solve.call(pred / g, reflect / eta, capacity)
@@ -1589,7 +1576,9 @@ func _solve_cvt(wheel_solve: Callable, fuel: float) -> Array:
 ## what its law could pass against a held turbine), 0 in overrun or open. Each wheel's share bounds
 ## its hold (`RayWheel.tcs_spin`), so TC removes drive and never brakes.
 func tcs_drive_torque() -> float:
-	var bound := _capacity + _stall_bound
+	var bound := _capacity
+	if converting:
+		bound += _converter.stall_bound
 	if not _drives or bound <= 0.0:
 		return 0.0
 	if is_cvt(spec):
