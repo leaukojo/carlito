@@ -77,6 +77,15 @@ reopening the gallery. Keep new feature implementation pending the
 relevant design decisions. The sequence is queued for later, not an
 instruction to start a new session immediately.
 
+**Approved prerequisite evidence.** Prioritise an end-to-end simulator-only
+bridge test: sloppyCAN command, actual Carlito response and returned
+telemetry, including retry/respawn and control-source switching with no
+stale state. Establish a fresh full regression and relevant measurement
+baseline before refactoring; retain expected differences and known
+failing gates explicitly. Use the existing Start up challenge and
+fixtures where appropriate, and document any browser/host dependency.
+No physical/live CAN testing or new implementation is implied.
+
 ## Queue
 
 ### First pass open
