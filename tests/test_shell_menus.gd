@@ -1824,3 +1824,34 @@ func test_garage_replacement_does_not_spawn_on_the_outgoing_trailer() -> void:
 		assert_float(car.global_position.y).is_equal_approx(car.rest_ride_height(), 0.001)
 		boot._respawn()
 		assert_float(car.global_position.y).is_equal_approx(car.rest_ride_height(), 0.001)
+
+
+## The train uses its reverser even when the session remembers a road gearbox preference.
+func test_railway_distinguishes_a_neutral_reverser_from_an_absent_gear() -> void:
+	var boot := _booted()
+	boot._settings = UserSettings.new("")
+	var home := LevelRegistry.home_of("train")
+	boot._on_level_drive_chosen(home, "bullet", null)
+	_finish_rendered_load(boot, home)
+	var train := boot._level.vehicle as TrainVehicle
+	assert_bool(train._has_rail).is_true()
+	Bridge._active = true
+	for manual in [false, true]:
+		boot._on_gearbox_picked(manual)
+		assert_bool(InputRouter.manual_gearbox()).is_false()
+		boot._respawn()
+		for gear in [1, 0, null, 255, 0]:
+			Bridge._inbound = {"key": 3, "pantograph": 1, "accel": 100}
+			if gear != null:
+				Bridge._inbound["gear"] = gear
+			InputRouter._physics_process(1.0 / 60.0)
+			train._physics_process(1.0 / 60.0)
+			var signals := Bridge._telem.to_bridge_dict()
+			assert_int(signals["gear"]).is_equal(1 if gear == null else gear)
+			if gear == 0:
+				assert_float(float(signals["motor_current"])).is_equal(0.0)
+			else:
+				assert_float(float(signals["motor_current"])).is_greater(0.0)
+		Bridge._inbound = {"gear": 255}
+		InputRouter._physics_process(1.0 / 60.0)
+		assert_bool(InputRouter.bridge_drives()).is_false()

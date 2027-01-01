@@ -404,7 +404,7 @@ func _physics_process(delta: float) -> void:
 		_set_neutral_notice(false)
 		_set_fallback_notice(false)
 		_current = arbitrate_bridge(bridge_raw, _manual_gearbox,
-				_vehicle.get_gear_byte() if _vehicle != null else GEAR_N)
+				_vehicle.get_gear_byte() if _vehicle != null else GEAR_N, _vehicle is TrainVehicle)
 		_apply_lab()
 		_apply_brake_override()
 		_warn_if_ignition_off(bridge_raw)
@@ -905,11 +905,12 @@ static func blend_local_driving(vals: Dictionary, local: VehicleInput,
 ## `accel` signed by it (-R, + otherwise), local reverse UX ignored. How much more it owns is the
 ## gearbox mode: `manual` takes the byte exactly (0 = N, 1-24, R, P; gear_auto = false); automatic
 ## reads it as a PRND lever (P parks, R reverses, 1-24 is D and the gearbox picks the gear; byte 0
-## is "no gear opinion", also D, except that a body parked in P (`gear_byte`, the engaged byte)
-## stays in P until a D or R byte or the accelerator asks it to move). Brake is never throttle;
-## key gates throttle; steer/handbrake/lights/horn pass through. Values arrive pre-normalized to VehicleInput ranges from bridge_source.
+## is N on a train reverser, otherwise "no gear opinion" like an absent byte).
+## A body parked in P stays in P until a D or R byte or the accelerator asks it to move.
+## Brake is never throttle. The key gates throttle. Steering, handbrake, lights and horn pass
+## through. Values arrive pre-normalized to VehicleInput ranges from bridge_source.
 static func arbitrate_bridge(vals: Dictionary, manual := false,
-		gear_byte := GEAR_N) -> VehicleInput:
+		gear_byte := GEAR_N, reverser := false) -> VehicleInput:
 	var out := VehicleInput.new()
 	# Steer overrides, both pre-normalized to -1..1 from bridge_source: 'guidance' (tractor
 	# auto-steer) wins as an external computer holding the wheel; 'rudder' (boat) IS steer.
@@ -1004,6 +1005,8 @@ static func arbitrate_bridge(vals: Dictionary, manual := false,
 		# Exact byte: 0 is a real N (free revs), and nothing ever shifts on its own.
 		out.gear_request = gear if gear == GEAR_R or gear == GEAR_P \
 				or (gear >= GEAR_D1 and gear <= GEAR_TOP) else GEAR_N
+	elif reverser and gear == GEAR_N and bool(vals.get("gear_sourced", false)):
+		out.gear_request = GEAR_N
 	elif gear == GEAR_R or gear == GEAR_P:
 		out.gear_request = gear
 	elif gear >= GEAR_D1 and gear <= GEAR_TOP:

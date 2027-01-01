@@ -813,7 +813,7 @@ func test_bridge_source_clamps_guidance_curvature_to_the_wire_maximum() -> void:
 
 ## poll() normalizes the contract's "in" signals by hand, per name, so this pins the two lists
 ## together: a new "in" signal with no poll() key, or a key left behind by a removed signal, fails.
-## `guidance` is the one derived key (guidance_curvature's steer unit).
+## Exclude source metadata and the derived steer unit, guidance.
 func test_bridge_source_polls_every_contract_in_signal() -> void:
 	var in_names: Array[String] = []
 	for sig in Contract.data.signals:
@@ -829,10 +829,22 @@ func test_bridge_source_polls_every_contract_in_signal() -> void:
 		assert_bool(out.has(StringName(n))) \
 			.override_failure_message("contract 'in' signal '%s' has no poll() key" % n).is_true()
 	for key: StringName in out:
-		if key in [&"active", &"drive_sourced", &"guidance"]:
+		if key in [&"active", &"drive_sourced", &"gear_sourced", &"guidance"]:
 			continue
 		assert_bool(String(key) in in_names) \
 			.override_failure_message("poll() key '%s' is no contract 'in' signal" % key).is_true()
+
+
+func test_bridge_source_distinguishes_neutral_without_changing_road_automatic() -> void:
+	var src := BridgeSourceScript.new()
+	Bridge._active = true
+	for supplied in [true, false]:
+		Bridge._inbound = {"accel": 100}
+		if supplied:
+			Bridge._inbound["gear"] = 0.0
+		var raw := src.poll()
+		assert_bool(raw["gear_sourced"]).is_equal(supplied)
+		assert_int(RouterScript.arbitrate_bridge(raw).gear_request).is_equal(GEAR_D1)
 
 
 func test_bridge_source_survives_non_numeric_json() -> void:
@@ -847,6 +859,7 @@ func test_bridge_source_survives_non_numeric_json() -> void:
 	assert_float(float(out["steer"])).is_equal(0.0)
 	assert_bool(out["horn"]).is_false()
 	assert_int(out["gear"]).is_equal(0)
+	assert_bool(out["gear_sourced"]).is_false()
 	assert_int(out["key"]).is_equal(3)
 
 

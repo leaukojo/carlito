@@ -24,6 +24,8 @@ func poll() -> Dictionary[StringName, Variant]:
 		&"brake": clampf(_num(v, "brake", 0.0) / 100.0, 0.0, 1.0),
 		&"steer": clampf(_num(v, "steer", 0.0) / 100.0, -1.0, 1.0),
 		&"handbrake": clampf(_num(v, "handbrake", 0.0), 0.0, 1.0),
+		# The reverser distinguishes a supplied gear from the fallback zero.
+		&"gear_sourced": typeof(v.get("gear")) in [TYPE_INT, TYPE_FLOAT],
 		&"gear": int(_num(v, "gear", 0)),
 		# absent → Ignition: `arbitrate_bridge`'s own KEY_IGNITION default never fires once this
 		# normalizes the key, and traffic with no key/ignition signal must still let a car drive.
