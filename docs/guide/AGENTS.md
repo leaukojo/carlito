@@ -1,4 +1,4 @@
 For docs/guide-rework use https://leaukojo.github.io/carlito/guide-preview/live/#illustration-review (keep /live/, change slug).
-Fine Line migration → guide/illustration-review.md.
+Fine Line migration is paused. Before resuming, complete the three-example pedagogical calibration gate in [illustration-review.md](illustration-review.md#pedagogical-calibration-before-resuming). This supersedes any old next-figure queue; visual/layout checks alone do not establish teaching quality. Do not batch-migrate until the examples have passed independent interpretation and the user has reviewed the representative results.
 After Fine Line migration → guide/factual-review.md; fresh reviews of human-approved pages, related pages may batch; exclude waiting-review banners; no approved prose edits.
 Hard rule: no AI-generated raster imagery (PNG/JPEG or other bitmap artwork). Use verified reusable real photographs; new illustrations must be original SVG in the established Fine Line style. Rendered QA screenshots of actual guide content are not artwork.
