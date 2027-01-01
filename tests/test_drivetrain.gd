@@ -333,6 +333,36 @@ func test_a_coupled_crank_lands_its_crossing_on_the_redline_too() -> void:
 	assert_bool(reached).is_true()
 
 
+func test_converter_landing_reports_the_selected_torque_then_cuts_fuel() -> void:
+	# D1 stays on the fluid path. With a 1:1 converter, only the gearing and losses
+	# separate crank and axle torque, even when the limiter tries several fuel values.
+	var spec := _converter_spec()
+	spec.lockup_gear = 2
+	var dt := DrivetrainScript.new(spec)
+	var wheel := LumpedWheel.new(0.0, 2.4)
+	for i in 600:
+		var start_rpm := dt.rpm
+		var axle := _tick(dt, 1.0, wheel, 1)
+		if not dt.on_limiter:
+			continue
+		assert_bool(dt.converting).is_true()
+		assert_float(dt.rpm).is_equal_approx(spec.redline_rpm, 1.0)
+		assert_float(dt.applied_throttle).is_greater(0.0)
+		assert_float(dt.applied_throttle).is_less(1.0)
+		# The predictor takes stiffness at full demand, then lands on delivered fuel.
+		var c := DrivetrainScript.crank_compliance(spec, start_rpm, 1.0, TICK)
+		var engine := DrivetrainScript.crank_torque(spec, start_rpm, dt.applied_throttle, true)
+		var gain := (dt.rpm - start_rpm) / DrivetrainScript.RADS_TO_RPM
+		assert_float(dt.coupling_torque).is_equal_approx(engine - gain / c, 0.001)
+		assert_float(axle).is_greater(0.0)
+		assert_float(axle).is_equal_approx(dt.coupling_torque * 12.0 * spec.efficiency, 0.001)
+		_tick(dt, 1.0, wheel, 1)
+		assert_bool(dt.on_limiter).is_true()
+		assert_float(dt.applied_throttle).is_equal(0.0)
+		return
+	fail("Free wheels in D1 did not reach the limiter")
+
+
 func test_rpm_positive_in_reverse() -> void:
 	var spec := _spec()
 	# Reversing: wheel spins backwards, ratio is negative — RPM must still be positive.

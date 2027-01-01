@@ -21,6 +21,13 @@ in this pass.
 For units 1–3b, Reviewed at points to the surviving commit recording the review.
 Original IDs in unit order were c6686e0, ab672ce, 1f85257, dd8dd5e, 8294fee and 4dc88e9.
 
+## Existing-code quality
+
+[Coupling results at the rev limit](sessions/2027-01-01-coupling.md) covers
+the private solver layout, a two-tick regression and four matching road
+reports. The tractor-kenney front axle gate fails on both revisions.
+The first-pass inventory below stays open.
+
 ## Queue
 
 ### First pass open

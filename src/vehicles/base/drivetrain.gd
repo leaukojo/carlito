@@ -1486,6 +1486,11 @@ func _predict(fuel: float) -> float:
 	return maxf(_pred_base + _pred_per_fuel * fuel, 0.0)
 
 
+# All gearbox probes use TorqueConverter.solve's result order. Torques are N·m,
+# crank speed is rad/s. Only the selected probe commits to drivetrain state.
+enum _Output { CRANK_TORQUE, AXLE_TORQUE, CRANK_OMEGA, LOCKED }
+
+
 ## The gearbox-output coupling, solved first in `WheelDrive._couple_differentials`: the crank is
 ## one more output, spin `omega / G` and compliance `c / G^2` at the axle, the loss by direction
 ## (driving `c / (G^2 eta)`, capacity `C |G| eta`; overrun `eta c / G^2`, `C |G| / eta`).
@@ -1510,15 +1515,15 @@ func couple(wheel_solve: Callable, wheel_spin: Callable) -> float:
 		_axle_torque = 0.0
 		return 0.0
 	var solved := _solve_output(wheel_solve, wheel_spin, fuel, g)
-	if solved[1] > red and fuel > 0.0:
+	if solved[_Output.CRANK_OMEGA] > red and fuel > 0.0:
 		var lo := 0.0
 		var lo_solved := _solve_output(wheel_solve, wheel_spin, 0.0, g)
-		if lo_solved[1] < red:
+		if lo_solved[_Output.CRANK_OMEGA] < red:
 			var hi := fuel
 			for i in LIMITER_LANDING_STEPS:
 				var f := (lo + hi) * 0.5
 				var at := _solve_output(wheel_solve, wheel_spin, f, g)
-				if at[1] > red:
+				if at[_Output.CRANK_OMEGA] > red:
 					hi = f
 				else:
 					lo = f
@@ -1528,31 +1533,28 @@ func couple(wheel_solve: Callable, wheel_spin: Callable) -> float:
 		_landed = true
 		on_limiter = true
 	applied_throttle = fuel
-	var t: float = solved[0]
+	var t: float = solved[_Output.AXLE_TORQUE]
 	overrun = t * (cvt_i if cvt else g) < 0.0
 	# An engine does not turn backwards: the controller opens the coupling before the wheels could
 	# drag it there.
-	rpm = maxf(solved[1], 0.0) * RADS_TO_RPM
-	coupling_torque = solved[3]
-	if coupling_state == CouplingState.SLIPPING and solved[2]:
+	rpm = maxf(solved[_Output.CRANK_OMEGA], 0.0) * RADS_TO_RPM
+	coupling_torque = solved[_Output.CRANK_TORQUE]
+	if coupling_state == CouplingState.SLIPPING and solved[_Output.LOCKED]:
 		coupling_state = CouplingState.LOCKED
 		_inertia_phase = false
 	_axle_torque = t
 	return t
 
 
-## One solve of the gearbox-output coupling at `fuel`: [axle torque to the wheels, the crank's
-## settled spin (rad/s), whether it carried less than its capacity (it locks), the torque at the
-## crank].
+## One gearbox-output probe at `fuel`. See `_Output` for the result fields.
 func _solve_output(wheel_solve: Callable, wheel_spin: Callable, fuel: float, g: float) -> Array:
 	if is_cvt(spec):
 		return _solve_cvt(wheel_solve, fuel)
 	var pred := _predict(fuel)
 	var eta := maxf(spec.efficiency, 0.05)
 	if converting:
-		var r := TorqueConverter.solve(pred, _compliance, _coef, g, eta, _ratio, _capacity,
+		return TorqueConverter.solve(pred, _compliance, _coef, g, eta, _ratio, _capacity,
 				wheel_spin, _band)
-		return [r[1], r[2], r[3], r[0]]
 	var reflect := _compliance / (g * g)
 	var capacity := _capacity * absf(g) * eta
 	var t: float = wheel_solve.call(pred / g, reflect / eta, capacity)
@@ -1561,7 +1563,7 @@ func _solve_output(wheel_solve: Callable, wheel_spin: Callable, fuel: float, g: 
 		capacity = _capacity * absf(g) / eta
 		t = wheel_solve.call(pred / g, reflect * eta, capacity)
 		crank_load = t * eta / g
-	return [t, pred - crank_load * _compliance, absf(t) < capacity, crank_load]
+	return [crank_load, t, pred - crank_load * _compliance, absf(t) < capacity]
 
 
 ## `_solve_output` on a CVT, at the overall speed ratio `k = cvt_i / final_drive` rather than its
@@ -1579,7 +1581,7 @@ func _solve_cvt(wheel_solve: Callable, fuel: float) -> Array:
 		capacity = cvt_axle_capacity(spec, _capacity, k, 1.0 / eta)
 		t = wheel_solve.call(pred * k, reflect * eta, capacity)
 		crank_load = t * k * eta
-	return [t, pred - crank_load * _compliance, absf(t) < capacity, crank_load]
+	return [crank_load, t, pred - crank_load * _compliance, absf(t) < capacity]
 
 
 ## The drive torque (N·m at the axle, signed with the gear) traction control may hold back across
