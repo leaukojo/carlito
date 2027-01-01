@@ -31,6 +31,41 @@ records full-suite evidence at 4a6c1c8, the mixed-radius measurement
 correction and the open stop energy discrepancy.
 The first-pass inventory below stays open.
 
+## Review priorities for new development (1 January 2027)
+
+The owner clarified that the journal is a continuous-improvement record,
+not a compulsory completion checklist. Finding more bugs on a new pass is
+expected; the aim is a trustworthy foundation for the next work, not an
+assertion that the repository is bug-free. Keep the unit map and partial
+coverage evidence, but an unreviewed row is not by itself a blocker.
+
+**Before new modular vehicle or programmable ECU work**, prioritise the
+implementation and tests on the dependency paths it will use:
+
+- **Bridge and shared contract (unit 9)** — the Carlito/sloppyCAN boundary,
+  explicitly high priority. Review ownership, command arbitration,
+  lifecycle/reset and telemetry validity across the paired repos.
+- **Input/control routing (8b, relevant parts of 10–12)** — trace local and
+  network inputs, authority handoffs, pause/retry/respawn, and application
+  at the simulation boundary. A known-good standalone path is a reference.
+- **Vehicle components, sensor/telemetry and calibration (4–7 and relevant
+  measurement helpers)** — inspect the code actually used by the selected
+  next experiment. Resolve ownership/configuration and sensor semantics
+  ahead of programmable ECU implementation. Use the architecture and
+  sensor-fidelity studies above, not a new whole-repo redesign.
+- **Level editor, unrelated authoring tools, remaining BETA vehicle
+  families and other unrelated units** — lower priority for the intended
+  road-vehicle/ECU work. The owner specifically identified the level
+  editor as not important for this prerequisite review. Revisit if work
+  touches them, a meaningful defect is reproduced, or a dependency changes.
+
+These are relative priorities, not a prescribed sequence or a demand for
+another broad pass. Review directly relevant uncovered paths and stop at
+a useful evidence-backed checkpoint; let the next technical proposal
+identify additional dependencies. Do not convert these priorities into
+new implementation approval. The historical inventory remains open and
+still records which units have and have not had complete reads.
+
 ## Queue
 
 ### First pass open
