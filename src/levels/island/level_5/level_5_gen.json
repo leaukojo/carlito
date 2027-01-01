@@ -13,6 +13,7 @@
     "gen_rail_level.gd owns this level end to end and OVERWRITES every byte of it, so the",
     "chain has a defined start and nothing here is read-modify-write. Any editor work done",
     "on level 5 is lost on the next replay -- that is the deal, not a bug.",
+    "Spawn and PlaneSpawn use authored transforms. Recheck both against the ground if the terrain changes.",
     "There is deliberately no splatmap2: nothing paints channels 4..7 here (no ballast paint,",
     "see the tool header), so only two terrain PNGs are written.",
     "The order inside the tool is the mandated authoring order -- terrain, then road plus",

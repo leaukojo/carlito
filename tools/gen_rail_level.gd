@@ -44,13 +44,6 @@ const CREST_MARGIN := 3.0      ## highest rail must stay this far under the terr
 # --- conform (the rest is RoadGen's, RoadPath's own defaults)
 const CONFORM_FALLOFF := 14.0  ## railway earthworks slope out further than a road's verge
 
-# --- car spawn: searched inward from the loop so the rails are visible on spawn
-const SPAWN_INSET_MIN := 14.0
-const SPAWN_INSET_MAX := 34.0
-const SPAWN_MIN_HEIGHT := 3.0
-const SPAWN_SHELF_TOLERANCE := 4.0   ## must be on the track's own terrace, not above it
-
-
 func _init() -> void:
 	var cells := int(SIZE) + 1
 	var heights := TerrainGen.generate_heights(TerrainGen.Preset.ISLAND, GEN_SEED,
@@ -85,15 +78,13 @@ func _init() -> void:
 		quit(1)
 		return
 
-	var spawn := _find_spawn(heights, positions)
 	if not GenIO.write_text("%s/level_5_info.tres" % DIR, GenIO.info_text(TITLE,
 			["train", "car", "truck", "tractor", "boat", "drone", "plane"], "car", true), LOG_TAG):
 		quit(1)
 		return
-	if not GenIO.write_text("%s/level_5.tscn" % DIR, _scene_text(spawn), LOG_TAG):
+	if not GenIO.write_text("%s/level_5.tscn" % DIR, _scene_text(), LOG_TAG):
 		quit(1)
 		return
-	print("[gen-rail] car spawn at %v" % spawn)
 	print("[gen-rail] done. Run --import, then bake_levels.")
 	quit()
 
@@ -320,39 +311,11 @@ func _height_at(img: Image, x: float, z: float) -> float:
 	return lerpf(top, bot, ty) * HEIGHT
 
 
-## Car spawn: flattest dry spot on a ring inside the loop, on the same terrace as the track.
-func _find_spawn(heights: Image, positions: PackedVector3Array) -> Vector3:
-	var best := Vector3(0, HEIGHT * 0.5, 0)
-	var best_slope := INF
-	var inset := SPAWN_INSET_MIN
-	while inset <= SPAWN_INSET_MAX:
-		for p in positions:
-			var inward := Vector2(-p.x, -p.z)
-			if inward.length() < 0.001:
-				continue
-			inward = inward.normalized() * inset
-			var x := p.x + inward.x
-			var z := p.z + inward.y
-			var y := _height_at(heights, x, z)
-			if y < SPAWN_MIN_HEIGHT or absf(y - p.y) > SPAWN_SHELF_TOLERANCE:
-				continue
-			var slope := absf(_height_at(heights, x + 2.0, z) - _height_at(heights, x - 2.0, z)) \
-					+ absf(_height_at(heights, x, z + 2.0) - _height_at(heights, x, z - 2.0))
-			if slope < best_slope:
-				best_slope = slope
-				best = Vector3(x, y + 1.5, z)
-		inset += 2.0
-	if is_inf(best_slope):
-		printerr("[gen-rail] no spawn candidate inside the loop passed the height/shelf " +
-				"filter — falling back to the map centre, which is probably mid-air")
-	return best
-
-
 # ---------------------------------------------------------------- file output
 
 
 ## The level scene: existing node set plus the rail loop; terrain params written back so an in-editor Generate reproduces it.
-func _scene_text(spawn: Vector3) -> String:
+func _scene_text() -> String:
 	return """[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://src/levels/base/level.gd" id="1_level"]
@@ -410,7 +373,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 6)
 script = ExtResource("3_cam")
 
 [node name="Spawn" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {sx}, {sy}, {sz})
+transform = Transform3D(0.03349972, 0, -0.9994387, 0, 1, 0, 0.9994387, 0, 0.03349972, -38.780754, 36.736557, -31.915682)
 script = ExtResource("4_spawn")
 vehicle_types = PackedStringArray("car", "truck", "tractor", "drone")
 
@@ -421,7 +384,7 @@ vehicle_types = PackedStringArray("boat")
 is_water = true
 
 [node name="PlaneSpawn" type="Marker3D" parent="."]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 98, 37.3, -2)
+transform = Transform3D(0.9828812, -0.028303446, 0.18205364, 0.027830074, 0.9995994, 0.0051548104, -0.1821266, 0, 0.9832751, 49.897102, 37.4391, 19.076862)
 script = ExtResource("4_spawn")
 vehicle_types = PackedStringArray("plane")
 
@@ -477,6 +440,5 @@ curve = ExtResource("14_curve")
 		"coast_roughness": COAST_ROUGHNESS, "terrace_levels": TERRACE_LEVELS,
 		"channel_surface": GenIO.surface_list(HeightmapTerrain.DEFAULT_CHANNEL_SURFACE),
 		"conform_falloff": CONFORM_FALLOFF,
-		"sx": spawn.x, "sy": spawn.y, "sz": spawn.z,
 		"wx": SIZE * 0.5 + 14.0,
 	})
