@@ -6,7 +6,20 @@
 
 ## Fine Line migration
 
-**Next static SVG — [understeer and oversteer](understeer.md#which-end-lets-go-first)**. Apply the [independent review](#independent-visual-direction-checkpoint). The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed standard.
+**Bulk migration paused.** Before continuing with the former next static SVG ([understeer and oversteer](understeer.md#which-end-lets-go-first)), complete the calibration gate below. The [Fine Line example](illustration-styles.md) and [Quick access controls](design-rules.md) remain the agreed visual standard, not evidence of teaching quality.
+
+### Pedagogical calibration before resuming
+
+The [independent 1 January assessment](https://github.com/leaukojo/carlito/blob/d4bf224537f98f9d495d13e35e3cb84ecdc80dc2/.claude/review_journal/summary.md#independent-holiday-assessment-1-january-2027) found real improvements, but the migration overemphasised styling, layout and comparison counts instead of testing whether a novice understood the mechanism. Parking pawl is a successful reference; governor, idle screw and friction ellipse still require consequential inference (fuel control beyond the sleeve, shared shaft, and how braking limits turning, respectively). The damper's body/wheel references also merit attention. Do not discard accepted work or equate mobile screenshot checks with reader comprehension.
+
+**Pilot only, after the user returns:**
+
+1. Select three difficult existing examples with different explanatory problems; the governor, idle screw and friction ellipse are candidates. For each, write one concrete learning question and an expected causal answer, check real mechanical references, then explore two substantially different compositions or viewpoints. Use original SVG and verified photographs, not AI raster artwork. Keep approved prose unchanged.
+2. Have a fresh independent reviewer examine each phone-size diagram without its intended explanation or expected answer. Ask them to identify what moves, what causes it, what changes next and answer the learning question. Record their actual answer before revealing the intended one; reject incorrect, ambiguous, incomplete or label-dependent explanations. Check mechanical fidelity separately. An AI reviewer is a screening step, not evidence that a real child understood; involve an actual novice if feasible.
+3. Repair failed examples and repeat the blind test. Do not use further cosmetic polishing, extra labels or a passing gallery checker as a substitute for resolving the causal gap.
+4. Show the user the three before/after examples, learning questions, actual reviewer responses and remaining trade-offs. Ask for a single calibration decision, not approval of every individual shape. Only expand in small related batches after that decision; repeat the independent interpretation check on significant redesigns and stop if the teaching test fails.
+
+Keep the existing automated width/theme/interaction checks and comparison gallery. They are visual QA, not the pedagogical acceptance gate. Record both kinds of evidence separately, and report when an illustration is unverified rather than describing the migration as complete. No pilot, rework or new batch until the user is ready.
 
 **Redesign, not conversion:** preserve the teaching objective, mechanical meaning and required interactive behaviour, not the original composition or geometry. Use Fine Line as the primary design language; freely rethink layout, viewpoint, shapes, labels and visual hierarchy when a clearer, more polished and consistent result is possible. Prefer a coherent new illustration to a close tracing of the old one.
 
