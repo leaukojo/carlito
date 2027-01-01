@@ -26,6 +26,9 @@ Original IDs in unit order were c6686e0, ab672ce, 1f85257, dd8dd5e, 8294fee and 
 [Coupling results at the rev limit](sessions/2027-01-01-coupling.md) covers
 the private solver layout, a two-tick regression and four matching road
 reports. The tractor-kenney front axle gate fails on both revisions.
+[Shaft speed in road measurements](sessions/2027-01-01-shaft-speed.md)
+records full-suite evidence at 4a6c1c8, the mixed-radius measurement
+correction and the open stop energy discrepancy.
 The first-pass inventory below stays open.
 
 ## Queue

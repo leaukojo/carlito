@@ -2147,11 +2147,7 @@ func _ledger_tick(delta: float) -> void:
 		if towed:
 			l["towed_ext"] += ext.dot(_downhill()) * delta
 	var drive := _car.drive
-	var spin := 0.0
-	for i in drive.wheels.size():
-		if drive.wheels[i].driven:
-			spin += drive._ratio[i] * drive.wheels[i].omega
-	l["driveline"] -= drive._drive_torque / maxf(1.0, drive._driven_count) * spin * delta
+	l["driveline"] -= drive._drive_torque * MeasureRig.shaft_omega(drive) * delta
 
 
 func _ledger_result() -> Dictionary:

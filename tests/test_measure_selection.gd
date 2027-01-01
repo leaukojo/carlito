@@ -244,6 +244,29 @@ func test_coast_report_keeps_road_forces_when_the_fixed_ratio_model_cannot_apply
 	host.free()
 
 
+func test_launch_reads_shaft_speed_when_the_smaller_front_wheels_engage() -> void:
+	var host := Measure.new()
+	var car := BaseVehicle.new()
+	host._car = car
+	car.spec = VehicleCatalog.spec_in(VehicleCatalog.scene_of("tractor-kenney"))
+	car.drive = WheelDrive.new(car, car.spec)
+	var gd := car.spec.ground_drive
+	var input := VehicleInput.new()
+	for w in car.wheels:
+		w.omega = 8.0 / w.wheel_radius
+	# The foot brake engages the front axle. At equal tread speeds its faster
+	# wheels cannot raise the speed of the common shaft.
+	for brake in [0.0, 1.0, 0.0]:
+		input.brake = brake
+		car.drive.drive_omega(gd, input)
+		assert_bool(car.wheels[0].driven).is_equal(brake > 0.0)
+		var shaft := 8.0 / gd.drive_radius()
+		assert_float(host._wheel_rpm(1)).is_equal_approx(
+				Drivetrain.wheel_engine_rpm(car.spec, shaft, 1), 1e-6)
+	car.free()
+	host.free()
+
+
 func test_launch_dwell_and_slip_count_only_ticks_in_the_reported_state() -> void:
 	var host := Measure.new()
 	var car := BaseVehicle.new()

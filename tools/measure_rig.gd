@@ -705,6 +705,18 @@ static func wheel_driven_variants() -> Array[String]:
 	return out
 
 
+## Settled driven spin in the shaft frame (rad/s). Read the axles the last
+## solve engaged. Calling WheelDrive.drive_omega would select them again.
+static func shaft_omega(wheel_drive: WheelDrive) -> float:
+	var spin := 0.0
+	var driven := 0
+	for i in wheel_drive.wheels.size():
+		if wheel_drive.wheels[i].driven:
+			spin += wheel_drive._ratio[i] * wheel_drive.wheels[i].omega
+			driven += 1
+	return spin / maxf(1.0, driven)
+
+
 ## "AWD", "FWD" or "RWD" off the driven axles; a tool adds its own toggles (a tractor's MFWD).
 static func layout_label(gd: GroundDriveSpec) -> String:
 	return "AWD" if gd.driven_front and gd.driven_rear else ("FWD" if gd.driven_front else "RWD")

@@ -1405,13 +1405,9 @@ func _sample_launch(delta: float, pedal: float) -> void:
 	var spinning := false
 	var spare_grip := true
 	var tcs := false
-	var omega := 0.0
-	var driven := 0
 	for w in _car.wheels:
 		if not w.driven:
 			continue
-		omega += w.omega
-		driven += 1
 		# The body's own TC acts off the ground too (`RayWheel.tick`).
 		tcs = tcs or w.tcs_active
 		if not w.in_contact:
@@ -1425,7 +1421,6 @@ func _sample_launch(delta: float, pedal: float) -> void:
 			spare_grip = false
 			if w.slip > SPIN_SLIP:
 				spinning = true
-	var wheel_rpm := _wheel_rpm(omega / maxf(1.0, driven), dt.gear_byte)
 	var cut := _limiter_cut
 	var shifting := _shift_cut
 	if spinning:
@@ -1440,7 +1435,7 @@ func _sample_launch(delta: float, pedal: float) -> void:
 	# torque-bound.
 	if pedal >= LAUNCH_FLOORED and spare_grip and not cut and not shifting and not tcs:
 		_loss["torque"] += delta
-		if wheel_rpm < Drivetrain.launch_target_rpm(spec, 1.0):
+		if _wheel_rpm(dt.gear_byte) < Drivetrain.launch_target_rpm(spec, 1.0):
 			_loss["stall"] += delta
 	var gears: Dictionary = _loss["gears"]
 	gears[dt.gear_byte] = float(gears.get(dt.gear_byte, 0.0)) + delta
@@ -1554,7 +1549,6 @@ func _sample_gates() -> void:
 				"h_l": (_car.global_transform * _car.center_of_mass).y
 						/ maxf(_transfer_wheelbase(), 0.01)}
 	_trace_ticks += 1
-	var wheel_rpm := _wheel_rpm(_driven_omega(), gear)
 	# A CVT holds its crank through the launch: its spread once the first second is past.
 	if Drivetrain.is_cvt(spec) and _gate["open"] and _t >= 1.0:
 		_gate["crank_lo"] = minf(float(_gate.get("crank_lo", INF)), _car.telemetry.rpm)
@@ -1564,7 +1558,7 @@ func _sample_gates() -> void:
 	var xfer := _transfer_share(_inst_a)
 	var shifted := gear != int(_gate["gear"])
 	if (_t <= _trace_s and (_trace_ticks - 1) % _trace_every == 0) or (shifted and _gate["open"]):
-		print(_trace_line(wheel_rpm, share, xfer))
+		print(_trace_line(_wheel_rpm(gear), share, xfer))
 		if _trace_contact:
 			_print_contacts()
 	if not _gate["open"]:
@@ -1847,9 +1841,10 @@ func _engaged_ratio(byte: int) -> float:
 	return Drivetrain.ratio_for_byte(_car.spec, byte)
 
 
-## The crank speed (rpm) wheels at `omega` (rad/s) give in `byte` (`Drivetrain.wheel_engine_rpm`);
-## on a CVT through its live ratio, idle at its standstill.
-func _wheel_rpm(omega: float, byte: int) -> float:
+## Wheel-side rpm reflected to the crank through the engaged ratio. The
+## limiter judges actual crank rpm, which can differ while the coupling slips.
+func _wheel_rpm(byte: int) -> float:
+	var omega := MeasureRig.shaft_omega(_car.drive)
 	if not Drivetrain.is_cvt(_car.spec):
 		return Drivetrain.wheel_engine_rpm(_car.spec, omega, byte)
 	var g := _engaged_ratio(byte)
@@ -1889,18 +1884,6 @@ static func _hunting_gate(shifts: Array) -> Array:
 					MeasureRig.gear_label(b["from"]), MeasureRig.gear_label(b["to"]), b["t"]]
 	# Subtracting two accumulated tick times can put exactly one second just below the floor.
 	return [gap >= GATE_MIN_GEAR_S - 1e-9, label + ", floor %.2f s" % GATE_MIN_GEAR_S]
-
-
-## The driven wheels' mean spin (rad/s), as `WheelDrive.drive_omega` hands it to
-## `Drivetrain.process`: through the gear, the wheel-side rpm the limiter judges.
-func _driven_omega() -> float:
-	var omega := 0.0
-	var driven := 0
-	for w in _car.wheels:
-		if w.driven:
-			omega += w.omega
-			driven += 1
-	return omega / maxf(1.0, driven)
 
 
 ## The front axle's share of its parked load that steady longitudinal transfer predicts at the
