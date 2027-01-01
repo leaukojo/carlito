@@ -3,16 +3,16 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
-## Refresh the held L1 legend on bridge handoff
+## Keep authored Railway starts on replay
 
-[Simulated tractor reproduction and trial](sessions/2026-12-31-save-and-bridge.md#held-l1-availability).
-While the legend is visible and L1 is held, refresh it when the bridge
-becomes active or inactive or driving ownership changes. Remember the
-two flags used to build it. Cost is checking two booleans while shown
-and rebuilding labels on transitions. Preserve bindings, held actions,
-hints, menu suppression and the existing bridge timeout. Check fallback
-and disconnect in both directions. Stop if a press is generated or the
-legend rebuilds every frame with unchanged ownership.
+[Before and after the PowerShell chain](sessions/2026-12-31-legend-and-replay.md#railway-marker-drift).
+Level 5 regeneration moves and turns both the road and plane starts.
+Recommend encoding the checked-in transforms in the level generator
+and verifying them with Level.pick_spawn in a disposable copy. This
+changes future replay output and requires reconsidering fixed positions
+if the terrain changes. Preserve the current level, water start, rail
+placement, terrain and existing bake records. Stop if a marker is unsafe
+or a change beyond those two transforms is needed. Await approval.
 
 ## Stable collision names for standalone bakes
 

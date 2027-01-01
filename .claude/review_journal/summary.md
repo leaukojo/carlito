@@ -89,17 +89,21 @@ cover nested authored children and the finite first-pass boundary. All
 shipped body outputs reproduced twice. Unit 17 is still partial.
 
 [Simulated outgoing bridge and held legend](sessions/2026-12-31-save-and-bridge.md)
-checked current-body ownership, failed start and teardown. The held L1
-legend misses bridge handoffs. See [proposal](proposals.md).
+checked current-body ownership, failed start and teardown. The [held L1 fix](sessions/2026-12-31-legend-and-replay.md)
+now follows bridge handoffs.
 
 [Road heights and dashboard bindings](sessions/2026-12-31-lane-dashboard.md)
 checked seven driving strips and five body selections. No clipping
 reproduction. The interlock lamp has a regression in both layouts.
 
-- **Generator text failures (17/18)** [auto]. [Blocked info file](sessions/2026-12-31-lane-dashboard.md#generator-failure-to-resume)
-  still exits successfully. Check all eight calls together in Rough
-  Ground, Car Arena and Skyport. Require nonzero exit on failure and
-  byte-identical successful outputs. Use disposable copies only.
+[Generator failures and snapshots](sessions/2026-12-31-legend-and-replay.md)
+close the blocked-write checks in four replayable levels. [Railway starts](proposals.md)
+remain a separate decision. Keep the authored scenes unchanged.
+
+- **Railway controls and reset (8b/26)** [auto]. Compare commanded
+  direction, power and interlocks with the first simulated readings after
+  a reset on the authored rail. No generated scene edits, tuning or
+  expansion of beta systems. Stop at an intentional behavior decision.
 
 ### Targeted land review complete
 
@@ -216,7 +220,7 @@ Sizes are GDScript lines at 716bf06, rounded (8a–b at d21d27d). A unit's tests
 | 8a | Local sources and shaping | `pad_layer.gd`, `sources/{local,pad}_source.gd`, `key_shaper.gd`, `cycles.gd`, `subsystem_counts.gd` in `src/input/`, `tests/test_pad_layer.gd`, `test_key_shaper.gd`, `test_input_map.gd`, `router_fixtures.gd` | 0.5k | d21d27d | [Focus loss, per-device release and steering rate](sessions/2026-12-30-local-input.md). |
 | 8b | Arbitration and control availability | `input_router.gd`, `vehicle_input.gd`, `action_registry.gd`, `sources/bridge_source.gd` in `src/input/`, `tests/test_input_arbitration.gd`, `test_action_registry.gd` | 1.8k | | [Local implement presses](sessions/2026-12-30-implement-guard.md) fixed. [Manual shift lock](sessions/2026-12-30-approved-resets.md) fixed. Gear-only fallback tested through BridgeSource (sessions/2026-12-28-input-gear.md). [Rolling auto-hold handoff](sessions/2026-12-29-input-hold.md) covered. [L1 release before Cross](sessions/2026-12-29-pad-release.md) covered. Full review pending. |
 | 9 | Bridge and contract | `src/bridge/`, `contract/`, `tests/test_contract.gd`, `tools/gen_js_contract.mjs` | 0.5k + 1.2k tests | | [Outgoing source and contract parser](sessions/2026-12-31-save-and-bridge.md) checked. Read-only contract checks and paired verification (sessions/2026-12-28-contract-check.md). Full review pending. |
-| 10 | UI | `src/ui/`, `tests/test_dashboard.gd` | 5.8k | | [Road bindings and INHIB](sessions/2026-12-31-lane-dashboard.md). [Held L1 availability](sessions/2026-12-31-save-and-bridge.md) checked. [Spawn controls](sessions/2026-12-30-control-refresh.md) fixed. [Touch lock](sessions/2026-12-29-hand-lock.md) and [retry](sessions/2026-12-29-start-up.md) partial. |
+| 10 | UI | `src/ui/`, `tests/test_dashboard.gd` | 5.8k | | [Road bindings and INHIB](sessions/2026-12-31-lane-dashboard.md). [Held L1 handoff](sessions/2026-12-31-legend-and-replay.md) fixed. [Spawn controls](sessions/2026-12-30-control-refresh.md) fixed. [Touch lock](sessions/2026-12-29-hand-lock.md) and [retry](sessions/2026-12-29-start-up.md) partial. |
 | 11 | Shell | `src/shell/`, `tests/test_boot_params.gd` | 1.9k | | [Bridge handoffs](sessions/2026-12-31-save-and-bridge.md) checked. [Gearbox on load](sessions/2026-12-30-approved-transitions.md) fixed. [Level transitions and fixture](sessions/2026-12-30-level-transitions.md) checked. [Challenge results](sessions/2026-12-30-restart-and-linkage.md) fixed. [Saved control values](sessions/2026-12-30-control-refresh.md) fixed. [Fitted controls and first-tick tyres](sessions/2026-12-30-implement-guard.md) checked. Failed threaded level loads released before fallback (`sessions/2026-12-28-failed-load.md`). Full review pending. |
 | 12 | Challenges | `src/challenges/`, `tests/test_challenge_*.gd` | 1.7k | | [Failed start and bridge exit](sessions/2026-12-31-save-and-bridge.md) checked. [Result panel and tie reload](sessions/2026-12-30-restart-and-linkage.md) fixed. Ring crossings fixed (`sessions/2026-12-28-ring-crossings.md`). First flash timeout fixed (`sessions/2026-12-28-first-flash.md`). Other challenge logic open. |
 | 13 | Levels | `src/levels/`, `src/physics/`, `src/water/` | 2.2k | | [Paint-only pending state](sessions/2026-12-31-save-and-bridge.md) checked. [Obsolete pending scenes](sessions/2026-12-30-level-transitions.md) released on collection. Pending variant loads collected on exit (`sessions/2026-12-28-level-warm.md`). Headless RID errors isolated (see Queue). [Road placement](sessions/2026-12-30-road-placement.md) checked. Remaining level review open. [Terrain pre-save](sessions/2026-12-30-terrain-paint.md) checked. [Terrain selection](sessions/2026-12-30-terrain-selection.md) checked. [Auto-splat](sessions/2026-12-31-authoring-guards.md) checked. |
@@ -228,8 +232,8 @@ Sizes are GDScript lines at 716bf06, rounded (8a–b at d21d27d). A unit's tests
 | 16d | Measure tools: shared and the moved passes | `measure_vehicles_{kerb,side,scrape,parked}.gd` (parked: stall, freerev, rest, handbrake, moved in 4b9a9f3), `measure_rig.gd`, `tc_pedal.gd`, `doc_region.gd`; `tests/test_measure_chatter.gd`, `test_measure_ground.gd` | 1.9k + 0.2k tests | | [Flag and parked pass checks](sessions/2026-12-30-measure-selection.md) partial. [Report directory handling](sessions/2026-12-30-report-writes.md) checked. [Kerb and side](sessions/2026-12-30-kerb-side.md) checked. [Scrape frames](sessions/2026-12-30-scrape-arm.md) checked. Shared helpers partial. |
 | 16e | Measure tools: grade | `measure_grade.gd`, `tests/test_measure_descent.gd` | 2.3k + 0.1k tests | | [Hold and stop boundaries](sessions/2026-12-30-tractor-modes.md) partial. [Grade reporting](sessions/2026-12-30-grade-reports.md) checked. [Parking and creep](sessions/2026-12-30-park-creep.md) checked. [Ramp and level](sessions/2026-12-30-ramp-level.md) reviewed. [Seven approvals](sessions/2026-12-30-grade-approvals.md) implemented and failed-series writers guarded. Successful doc paths remain for isolated review. |
 | 16f | Measure tools: the rest | `measure_rough.gd`, `measure_semi_launch.gd`, `measure_air_loss.gd` | 1.9k | | [Semi CSV writes](sessions/2026-12-30-report-writes.md) and [air-loss gate](sessions/2026-12-30-ramp-level.md) checked. [Semi launch rig checks](sessions/2026-12-30-semi-launch.md) covered. [Rough-ground selection and results](sessions/2026-12-30-rough-ground.md) checked. P3 and P7 timeout reporting open. |
-| 17 | Generators | `tools/gen_*`, `tests/test_kit_gen.gd`, `test_kenney_variants.gd`, `test_vehicle_catalog.gd` | over 6k | | [Text failure reproduced](sessions/2026-12-31-lane-dashboard.md). [Nested authored nodes](sessions/2026-12-31-vehicle-regen.md) fixed. |
-| 18 | Build and CI tools | rest of `tools/`, `tools/git-hooks/`, `.github/`, `docs/deploying.md`, `docs/machine_setup.md` | | | Linux review startup verified (`sessions/2026-12-29-review-startup.md`). [Frame-rate target check](sessions/2026-12-29-fps-target.md) fixed. Remaining tooling review open. |
+| 17 | Generators | `tools/gen_*`, `tests/test_kit_gen.gd`, `test_kenney_variants.gd`, `test_vehicle_catalog.gd` | over 6k | | [Failed writes and snapshots](sessions/2026-12-31-legend-and-replay.md) fixed. [Nested authored nodes](sessions/2026-12-31-vehicle-regen.md) fixed. |
+| 18 | Build and CI tools | rest of `tools/`, `tools/git-hooks/`, `.github/`, `docs/deploying.md`, `docs/machine_setup.md` | | | [PowerShell replay](sessions/2026-12-31-legend-and-replay.md) checked. Linux review startup verified (`sessions/2026-12-29-review-startup.md`). [Frame-rate target check](sessions/2026-12-29-fps-target.md) fixed. Remaining tooling review open. |
 | 19 | Unowned tests | tests no other unit lists, `tests/fixtures/`, `*_fixtures.gd` | | | |
 | 20 | System docs | `docs/overview.md`, `systems.md`, `sources.md`, `TODO.md`, `README.md` | 1.3k | | |
 | 21 | Player guide | `docs/guide/` | | | |
