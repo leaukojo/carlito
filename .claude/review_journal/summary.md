@@ -26,7 +26,8 @@ Original IDs in unit order were c6686e0, ab672ce, 1f85257, dd8dd5e, 8294fee and 
 [Start up through sloppyCAN Demo](sessions/2027-01-01-bridge-baseline.md)
 covers the local Web export, first-sample guard, input handoffs, hatch
 configuration and fresh baseline. The dependency pass is partial.
-Proceed to the independent Astra assessment. Keep the paired decision
+The independent assessment below led to the [hatch replay](sessions/hatch-converter.md).
+The 2.0 trial fails brake hold. Build policy remains open. Keep the paired decision
 on held commands across attempts open before ECU implementation.
 The measurement failures and authoring-host gates below remain open.
 
