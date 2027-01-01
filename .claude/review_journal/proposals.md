@@ -3,28 +3,6 @@
 Keep unresolved decisions here. Queue approved work in [the summary](summary.md) until
 implemented. Record resolutions with evidence in the relevant session.
 
-## Honor explicit train neutral under bridge acceleration
-
-[Railway shell reproduction](sessions/2027-01-01-rail-reset.md).
-Recommend distinguishing an explicit zero from missing gear for
-bridge-driven trains in InputRouter before automatic selection.
-Expect zero motor current and N with explicit zero. Keep absent gear
-driving forward under accelerator, D/R direction, local fallback, road
-behavior and existing wire format. Test through Boot with both selector
-preferences. Stop if the sender fills unsourced gear with zero or if
-a paired change is needed. Await approval before changing behavior.
-
-## Keep authored Railway starts on replay
-
-[Before and after the PowerShell chain](sessions/2026-12-31-legend-and-replay.md#railway-marker-drift).
-Level 5 regeneration moves and turns both the road and plane starts.
-Recommend encoding the checked-in transforms in the level generator
-and verifying them with Level.pick_spawn in a disposable copy. This
-changes future replay output and requires reconsidering fixed positions
-if the terrain changes. Preserve the current level, water start, rail
-placement, terrain and existing bake records. Stop if a marker is unsafe
-or a change beyond those two transforms is needed. Await approval.
-
 ## Stable collision names for standalone bakes
 
 [Trial and evidence](sessions/2026-12-29-bake-hashes.md). Assign shape names
