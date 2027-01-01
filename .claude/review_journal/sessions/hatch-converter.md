@@ -5,6 +5,11 @@ and [bridge baseline](2027-01-01-bridge-baseline.md). **The 2.0 trial
 fails the existing brake hold requirement.** A private change works with
 the present solver, but a valid scalar alone cannot certify a build.
 
+[Pilot follow-up](2027-01-01-hatch-pilot.md) repeats the comparison on
+4.7.1. The drivetrain constructs a converter that owns its capacity and
+idle band. Its tick preparation supplies the ratio for both TC and the
+wheel solve. The brake result and private build limits below still apply.
+
 ## What changed on the strip
 
 Godot 4.7.2 stable Linux, 60 Hz, bare full-grip plane, hatchback-sports,

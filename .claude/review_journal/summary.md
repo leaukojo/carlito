@@ -23,6 +23,12 @@ Original IDs in unit order were c6686e0, ab672ce, 1f85257, dd8dd5e, 8294fee and 
 
 ## Current checkpoint
 
+[Hatchback converter pilot](sessions/2027-01-01-hatch-pilot.md) moves the
+fluid torque calculation and its traction-control allowance into one converter
+per drivetrain. The coupled solve stays in place. Stock and private replays
+match the baseline. The Web check uses the hatch on Flatland with a local
+test parent. Pause here before generalising build ownership or calibration.
+
 [Start up through sloppyCAN Demo](sessions/2027-01-01-bridge-baseline.md)
 covers the local Web export, first-sample guard, input handoffs, hatch
 configuration and fresh baseline. The dependency pass is partial.
