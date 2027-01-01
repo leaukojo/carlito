@@ -27,3 +27,15 @@ recommends preserving the kinematic readings and planning a distinct
 specific-force measurement. Decide the consumers and migration before
 editing either copy. Even a text edit requires a contract version bump,
 paired sloppyCAN regeneration and compatibility checks.
+
+## Demo demand on a new attempt
+
+[Paired Web evidence](sessions/2027-01-01-bridge-baseline.md) shows that
+sloppyCAN renews one 75% pedal frame through RETRY. Keep today's held
+driver input for compatibility pending a paired decision. Should a new
+attempt instead require fresh commands from Demo producers? Decide
+before external ECU control. Receiver-only clearing loses held input
+briefly and the pump restores it. Producer rearming needs explicit
+attempt identification, a policy for held controls and tests for
+repeated identical commands, silence and late packets. No peer edits
+or new contract in this review.

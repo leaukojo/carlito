@@ -1,5 +1,12 @@
 # What would the sensor actually measure?
 
+**1 January qualification.** The [Web regression](2027-01-01-bridge-baseline.md)
+found a finite but unmeasured origin and zero gear count on the road
+path. Bridge now skips publication until the first completed sample
+after spawn or reset. For a consumer, check the first received position
+and attempt together. A 20 Hz slot can be empty and a paused sample can
+repeat. The speed and specific-force distinctions below still apply.
+
 Carlito `review/gear-only-arbitration` at `ec0969d`, [sloppyCAN](https://github.com/leaukojo/sloppyCAN/tree/079d1a8/js)
 `review/astra` at `079d1a8` (read only). Screened v69's 114 outputs across
 seven families and traced selected high-consequence paths. This supplements the

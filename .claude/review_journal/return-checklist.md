@@ -4,6 +4,16 @@ Last updated: 1 January 2027. Review branch: `review/gear-only-arbitration`.
 
 The cloud runs headless regression tests; these checks cover visible behaviour, actual input devices, rendering and authoring-machine differences that headless tests cannot establish. They are not a repeat of the automated suite. Start with the high-priority checks, then go back to normal project work. Record pass/fail, vehicle, level, build and a short reproduction if something looks wrong.
 
+The [local Chromium regression](sessions/2027-01-01-bridge-baseline.md)
+covers Start up through the Demo script hooks, RETRY, Backspace, pause,
+Flatland and keyboard handoff. Keep the host and external solver checks
+below. Send a zero pedal before retry for a stationary command. A lone
+nonzero RAMN frame can be renewed across attempts.
+
+At `4799535` the [full Linux suite](sessions/2027-01-01-bridge-baseline.md)
+passes 2,709/2,709 in 112 suites. The local Web build covers the main
+game and Car Arena only. The earlier campaign counts below are historical.
+
 ## Quick hands-on smoke test
 
 - [ ] **Camera:** In CHASE, ISO and TOP, hold the orbit control at either pitch limit and reverse. The camera should immediately start moving back, without an unresponsive stretch. Try the controller and mouse if normally used. [Review evidence](sessions/2026-12-29-camera-4e2.md)

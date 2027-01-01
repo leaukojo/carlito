@@ -21,6 +21,15 @@ in this pass.
 For units 1–3b, Reviewed at points to the surviving commit recording the review.
 Original IDs in unit order were c6686e0, ab672ce, 1f85257, dd8dd5e, 8294fee and 4dc88e9.
 
+## Current checkpoint
+
+[Start up through sloppyCAN Demo](sessions/2027-01-01-bridge-baseline.md)
+covers the local Web export, first-sample guard, input handoffs, hatch
+configuration and fresh baseline. The dependency pass is partial.
+Proceed to the independent Astra assessment. Keep the paired decision
+on held commands across attempts open before ECU implementation.
+The measurement failures and authoring-host gates below remain open.
+
 ## Existing-code quality
 
 [Coupling results at the rev limit](sessions/2027-01-01-coupling.md) covers
@@ -66,8 +75,7 @@ identify additional dependencies. Do not convert these priorities into
 new implementation approval. The historical inventory remains open and
 still records which units have and have not had complete reads.
 
-**Next queued sequence.** Complete a bounded dependency-focused review of
-the above areas, then obtain an independent Astra assessment of whether
+**Next queued sequence.** Obtain an independent Astra assessment of whether
 the holiday work provides a sound foundation for new development and
 which concrete fixes, if any, should precede it. Do not measure success
 by exhaustive closure of unit rows. The illustration migration is outside
@@ -215,9 +223,9 @@ for hands-on validation. Resume only when the relevant dependency or scope chang
 - **Phone performance baseline (needs a phone and the deployed dev build).** Follow
   `docs/deploying.md` § Checking the phone frame-rate target. Record the slowest reproducible
   view against the 60 fps goal and report first-swap and first-night pauses separately. [auto]
-- **First CAN challenge (units 9 and 12, browser).** Use the Start up briefing
-  from a fresh sloppyCAN Demo session. Trace a drive command through the bridge, observe the
-  telemetry on return and verify the solver reports a pass. Record any broken step. [auto]
+- **First CAN challenge (units 9 and 12, host).** [Local browser evidence](sessions/2027-01-01-bridge-baseline.md)
+  reaches the script-link hooks. Verify receipt by the external solver with
+  the operator's relay and usual browser in Demo. [auto]
 - **Tipper command (unit 6).** Trace the tipper's use of the refuse body's `body_cmd` through
   Carlito and sloppyCAN. Use the truck tipper entry in `docs/TODO.md` to assess a dedicated
   command and how existing exercises would behave across the change. [plan]
@@ -287,7 +295,7 @@ Sizes are GDScript lines at 716bf06, rounded (8a–b at d21d27d). A unit's tests
 | 7 | Tractor | `src/vehicles/tractor/`, `tests/test_tractor.gd`, `docs/tractor.md` | 1.7k | | [Linkage motion](sessions/2026-12-30-restart-and-linkage.md) checked. Mounted implement reset fixed (`sessions/2026-12-28-tractor-reset.md`). [Harrow load and raw draft reset](sessions/2026-12-29-harrow-load.md) checked. [Partial lift](sessions/2026-12-29-partial-lift.md) tested in both directions. [Drawbar flow and attachment telemetry](sessions/2026-12-29-drawbar-flow.md) checked. [Front drive and slip](sessions/2026-12-29-tractor-mfwd.md) checked. [CVT mower engagement and release](sessions/2026-12-29-cvt-mower.md) verified. Targeted checks complete. Full read pending. |
 | 8a | Local sources and shaping | `pad_layer.gd`, `sources/{local,pad}_source.gd`, `key_shaper.gd`, `cycles.gd`, `subsystem_counts.gd` in `src/input/`, `tests/test_pad_layer.gd`, `test_key_shaper.gd`, `test_input_map.gd`, `router_fixtures.gd` | 0.5k | d21d27d | [Focus loss, per-device release and steering rate](sessions/2026-12-30-local-input.md). |
 | 8b | Arbitration and control availability | `input_router.gd`, `vehicle_input.gd`, `action_registry.gd`, `sources/bridge_source.gd` in `src/input/`, `tests/test_input_arbitration.gd`, `test_action_registry.gd` | 1.8k | | [Local implement presses](sessions/2026-12-30-implement-guard.md) fixed. [Manual shift lock](sessions/2026-12-30-approved-resets.md) fixed. Gear-only fallback tested through BridgeSource (sessions/2026-12-28-input-gear.md). [Rolling auto-hold handoff](sessions/2026-12-29-input-hold.md) covered. [L1 release before Cross](sessions/2026-12-29-pad-release.md) covered. Full review pending. [Train neutral](sessions/2027-01-01-rail-approvals.md) fixed. |
-| 9 | Bridge and contract | `src/bridge/`, `contract/`, `tests/test_contract.gd`, `tools/gen_js_contract.mjs` | 0.5k + 1.2k tests | | [Outgoing source and contract parser](sessions/2026-12-31-save-and-bridge.md) checked. Read-only contract checks and paired verification (sessions/2026-12-28-contract-check.md). Full review pending. |
+| 9 | Bridge and contract | `src/bridge/`, `contract/`, `tests/test_contract.gd`, `tools/gen_js_contract.mjs` | 0.5k + 1.2k tests | | [Paired Demo and first-sample guard](sessions/2027-01-01-bridge-baseline.md). [Outgoing source and contract parser](sessions/2026-12-31-save-and-bridge.md) checked. Read-only contract checks and paired verification (sessions/2026-12-28-contract-check.md). Full review pending. |
 | 10 | UI | `src/ui/`, `tests/test_dashboard.gd` | 5.8k | | [Road bindings and INHIB](sessions/2026-12-31-lane-dashboard.md). [Held L1 handoff](sessions/2026-12-31-legend-and-replay.md) fixed. [Spawn controls](sessions/2026-12-30-control-refresh.md) fixed. [Touch lock](sessions/2026-12-29-hand-lock.md) and [retry](sessions/2026-12-29-start-up.md) partial. [Garage prompt focus](sessions/2027-01-01-garage-focus.md) fixed. |
 | 11 | Shell | `src/shell/`, `tests/test_boot_params.gd` | 1.9k | | [Bridge handoffs](sessions/2026-12-31-save-and-bridge.md) checked. [Gearbox on load](sessions/2026-12-30-approved-transitions.md) fixed. [Level transitions and fixture](sessions/2026-12-30-level-transitions.md) checked. [Challenge results](sessions/2026-12-30-restart-and-linkage.md) fixed. [Saved control values](sessions/2026-12-30-control-refresh.md) fixed. [Fitted controls and first-tick tyres](sessions/2026-12-30-implement-guard.md) checked. Failed threaded level loads released before fallback (`sessions/2026-12-28-failed-load.md`). Full review pending. |
 | 12 | Challenges | `src/challenges/`, `tests/test_challenge_*.gd` | 1.7k | | [Failed start and bridge exit](sessions/2026-12-31-save-and-bridge.md) checked. [Result panel and tie reload](sessions/2026-12-30-restart-and-linkage.md) fixed. Ring crossings fixed (`sessions/2026-12-28-ring-crossings.md`). First flash timeout fixed (`sessions/2026-12-28-first-flash.md`). Other challenge logic open. |

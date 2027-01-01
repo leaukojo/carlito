@@ -1,5 +1,12 @@
 # What a student can change and prove
 
+**1 January qualification.** The [paired Demo run](2027-01-01-bridge-baseline.md)
+shows a single pedal frame renewed across RETRY and a pre-tick packet
+with an unmeasured position. Bridge now waits for the first completed
+sample after spawn or reset. Subsequent paused publications may repeat
+a sample. The proposed step clock and per-stream authority decisions
+remain open. A fresh envelope still cannot prove fresh demand.
+
 Carlito `3492b62` on `review/gear-only-arbitration`. Read-only comparison
 with sloppyCAN `review/astra` at `079d1a8` via `git show` and `git grep`.
 The v69 JSON matches the generated JS object and its declared hash.
