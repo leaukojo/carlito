@@ -379,6 +379,34 @@ func test_vehicle_select_offers_the_home_level_for_a_refused_family() -> void:
 	assert_str(VehicleCatalog.family_of(sel._variant)).is_equal("boat")
 
 
+## Moving off the buttons drops focus. The next key must stay in the question.
+func test_home_level_prompt_recovers_focus_after_pointer_motion() -> void:
+	var ui: UiScale = auto_free(UiScale.new())
+	add_child(ui)
+	var sel := VehicleSelect.new()
+	sel.setup(PackedStringArray(["boat"]), "Test Level", false, "semi", "")
+	ui.add_child(sel)
+	_press(sel, "DRIVE IN FLATLAND")
+	assert_bool(sel._confirm_load.has_focus()).is_true()
+
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var motion := InputEventMouseMotion.new()
+	motion.position = Vector2(5, 5)
+	motion.relative = Vector2.ONE
+	get_viewport().push_input(motion)
+	assert_object(get_viewport().gui_get_focus_owner()).is_null()
+	var key := InputEventKey.new()
+	key.keycode = KEY_TAB
+	key.pressed = true
+	get_viewport().push_input(key)
+	assert_bool(sel._confirm_load.has_focus()).is_true()
+	get_viewport().push_input(key)
+	assert_bool(sel._confirm_cancel.has_focus()).is_true()
+	_press(sel, "CANCEL")
+	assert_bool(sel._drive_btn.has_focus()).is_true()
+
+
 ## A towing body carries its attachment to its home level; gearbox and tyre go first.
 func test_vehicle_select_takes_the_trailer_to_the_home_level() -> void:
 	var sel := _selector(PackedStringArray(["boat"]), "semi", false, TrailerCatalog.TRAILERS[1])

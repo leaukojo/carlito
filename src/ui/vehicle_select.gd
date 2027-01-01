@@ -860,11 +860,14 @@ func _show_confirm() -> void:
 		b.focus_neighbor_bottom = b.get_path_to(b)
 		b.focus_next = b.get_path_to(other)
 		b.focus_previous = b.get_path_to(other)
+	# Pointer motion clears focus. Keep UiScale from restoring it behind the question.
+	_col.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
 	_confirm.visible = true
 	_confirm_load.grab_focus()
 
 
 func _hide_confirm() -> void:
+	_col.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
 	_confirm.visible = false
 	if not _pointer_in_use():
 		_drive_btn.grab_focus()

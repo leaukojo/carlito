@@ -160,7 +160,8 @@ func _focus_target() -> Button:
 
 
 static func _usable(b: Button) -> bool:
-	return b.is_visible_in_tree() and not b.disabled and b.focus_mode == Control.FOCUS_ALL
+	return b.is_visible_in_tree() and not b.disabled \
+			and b.get_focus_mode_with_override() == Control.FOCUS_ALL
 
 
 func _ready() -> void:
