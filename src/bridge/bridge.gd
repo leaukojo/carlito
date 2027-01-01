@@ -160,8 +160,19 @@ static func contract_mismatch(peer_version: int, peer_hash: String, version: int
 
 
 func _publish() -> void:
-	if _telem == null:
+	var values := _publish_values()
+	if values.is_empty():
 		return
+	# JSON valid in JS object-literal syntax, embeds directly to publish() with no escaping.
+	JavaScriptBridge.eval("if(window.__carlito&&window.__carlito.publish)window.__carlito.publish(%s,%s);" % [
+		JSON.stringify(values), JSON.stringify(_challenge_value())], true)
+
+
+## The autoload can run before the first vehicle tick after a spawn or reset.
+## Skip that slot, including its challenge envelope, until both describe the new run.
+func _publish_values() -> Dictionary:
+	if _telem == null or not _telem.has_sample:
+		return {}
 	var dict: Dictionary = _telem.to_bridge_dict()
 	var values := {}
 	# Only signals the active vehicle declares (avoid false warnings for missing PTO on cars).
@@ -186,9 +197,7 @@ func _publish() -> void:
 			_warn_nonfinite(sig.name)
 			continue
 		values[sig.name] = value
-	# JSON valid in JS object-literal syntax, embeds directly to publish() with no escaping.
-	JavaScriptBridge.eval("if(window.__carlito&&window.__carlito.publish)window.__carlito.publish(%s,%s);" % [
-		JSON.stringify(values), JSON.stringify(_challenge_value())], true)
+	return values
 
 
 func _warn_shape(sig_name: String, expected: String, got: Variant) -> void:

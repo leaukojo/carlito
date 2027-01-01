@@ -63,6 +63,10 @@ const ST_ESC_OFF := 1 << 9      ## a fitted ESC switched off (`WheelDrive.esc_sw
 const ST_ESC_YAW := 1 << 10     ## the yaw controller braking (`WheelDrive.esc_yaw_active`; VDC1 YC)
 const ST_ESC_ROLL := 1 << 11    ## roll demand before chamber lag (`WheelDrive.esc_roll_active`; VDC1 ROP)
 
+## False on construction and in-place reseed. A bound object alone does not mean the
+## current body has sampled its actual spawn pose, gear count or other readings yet.
+var has_sample := false
+
 # --- motion (measured from the sim) ---
 var speed := 0.0        ## signed longitudinal m/s (contract 'speed')
 var kmh := 0.0          ## absolute km/h (contract 'kmh')
@@ -337,13 +341,13 @@ const WIRE_ROUNDED := ["rpm", "fuel", "coolant", "soc",
 		"gimbal_pitch_actual", "gimbal_yaw_actual"]
 ## Fields the wire carries as a percent (i8) of a -1..1 fraction.
 const WIRE_PERCENT := ["throttle", "steer"]
-## Fields that reach the wire only through a synthesised signal, never under their own name.
-const WIRE_PRIVATE := ["slip_front", "slip_rear"]
+## Internal state and inputs to synthesised signals stay off the wire.
+const WIRE_PRIVATE := ["slip_front", "slip_rear", "has_sample"]
 
 ## Every "out" signal this vehicle declares, keyed by contract name, in contract units; the
 ## bridge walks Contract.signals_for_vehicle() and pulls each name from here. The dict IS this
-## telemetry's own property list, subclass fields included, so every member var of a telemetry
-## class is a wire signal. Only the four tables above and the synthesised 'slip' are not identity.
+## telemetry's own property list, subclass fields included, except for WIRE_PRIVATE.
+## Only the four tables above and the synthesised 'slip' are not identity.
 ## CAN byte scaling is sloppyCAN's job.
 func to_bridge_dict() -> Dictionary:
 	var d := {}

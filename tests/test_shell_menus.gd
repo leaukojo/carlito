@@ -1323,6 +1323,29 @@ func _check_car_readers(boot: Boot) -> void:
 	assert_float(Bridge._telem.to_bridge_dict()["kmh"]).is_equal(live.kmh)
 
 
+## The bridge publishes before the body and runner. Exercise a publish due exactly
+## on a reset, when the holder exists but its default pose and gear count are bogus.
+func test_bridge_waits_for_the_first_sample_after_start_retry_and_respawn() -> void:
+	var boot := _booted()
+	_run_challenge(boot, ChallengeRegistry.def_of("car_start_up"))
+	var dt := 1.0 / 60.0
+	for step in 3:
+		if step == 1:
+			boot._on_touch_retry()
+		elif step == 2:
+			boot._respawn()
+		assert_dict(Bridge._publish_values()).is_empty()
+		var car: BaseVehicle = boot._level.vehicle
+		InputRouter._physics_process(dt)
+		car._physics_process(dt)
+		boot._runner.tick(dt)
+		var sample := Bridge._publish_values()
+		assert_float(sample["posX"]).is_equal(car.global_position.x)
+		assert_int(sample["gear_top"]).is_equal(car.top_gear())
+		assert_float(Bridge._challenge_value()["t"]).is_equal(0.02)
+	boot._end_challenge()
+
+
 func test_start_up_retry_rebinds_readers_and_exit_clears_only_the_attempt() -> void:
 	var boot := _booted()
 	boot._progress = ChallengeProgress.new("", ChallengeRegistry.ids())

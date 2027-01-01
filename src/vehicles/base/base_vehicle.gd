@@ -185,6 +185,7 @@ func _physics_process(delta: float) -> void:
 		drive.update_dust(telemetry)
 
 	_tick_extras(input, delta)  # last, so drivetrain rpm/telemetry motion are current
+	telemetry.has_sample = true
 
 	_tick_overturned(delta)
 
