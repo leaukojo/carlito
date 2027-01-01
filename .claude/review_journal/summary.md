@@ -104,8 +104,13 @@ remain a separate decision. Keep the authored scenes unchanged.
 confirmed reset and power gating. Explicit neutral under accelerator
 requests Drive in free play. [Decision pending](proposals.md).
 Pause repeated nominal checks. Resume at the train request boundary
-after a decision, or take up clean-checkout test reproducibility
-when in scope. The broader inventory remains partial.
+after a decision. The broader inventory remains partial.
+
+[Clean Linux review runs](sessions/2027-01-01-review-tests.md)
+cover relative executable paths and omitted suites. Leave the bake hash
+comparison for the authoring host. For further infrastructure work,
+compare CI and local suite discovery on a missing or empty selection
+before changing any gates.
 
 ### Targeted land review complete
 
@@ -235,7 +240,7 @@ Sizes are GDScript lines at 716bf06, rounded (8a–b at d21d27d). A unit's tests
 | 16e | Measure tools: grade | `measure_grade.gd`, `tests/test_measure_descent.gd` | 2.3k + 0.1k tests | | [Hold and stop boundaries](sessions/2026-12-30-tractor-modes.md) partial. [Grade reporting](sessions/2026-12-30-grade-reports.md) checked. [Parking and creep](sessions/2026-12-30-park-creep.md) checked. [Ramp and level](sessions/2026-12-30-ramp-level.md) reviewed. [Seven approvals](sessions/2026-12-30-grade-approvals.md) implemented and failed-series writers guarded. Successful doc paths remain for isolated review. |
 | 16f | Measure tools: the rest | `measure_rough.gd`, `measure_semi_launch.gd`, `measure_air_loss.gd` | 1.9k | | [Semi CSV writes](sessions/2026-12-30-report-writes.md) and [air-loss gate](sessions/2026-12-30-ramp-level.md) checked. [Semi launch rig checks](sessions/2026-12-30-semi-launch.md) covered. [Rough-ground selection and results](sessions/2026-12-30-rough-ground.md) checked. P3 and P7 timeout reporting open. |
 | 17 | Generators | `tools/gen_*`, `tests/test_kit_gen.gd`, `test_kenney_variants.gd`, `test_vehicle_catalog.gd` | over 6k | | [Failed writes and snapshots](sessions/2026-12-31-legend-and-replay.md) fixed. [Nested authored nodes](sessions/2026-12-31-vehicle-regen.md) fixed. |
-| 18 | Build and CI tools | rest of `tools/`, `tools/git-hooks/`, `.github/`, `docs/deploying.md`, `docs/machine_setup.md` | | | [PowerShell replay](sessions/2026-12-31-legend-and-replay.md) checked. Linux review startup verified (`sessions/2026-12-29-review-startup.md`). [Frame-rate target check](sessions/2026-12-29-fps-target.md) fixed. Remaining tooling review open. |
+| 18 | Build and CI tools | rest of `tools/`, `tools/git-hooks/`, `.github/`, `docs/deploying.md`, `docs/machine_setup.md` | | | [PowerShell replay](sessions/2026-12-31-legend-and-replay.md) checked. Linux review startup verified (`sessions/2026-12-29-review-startup.md`). [Frame-rate target check](sessions/2026-12-29-fps-target.md) fixed. [Linux suite selection and relative pins](sessions/2027-01-01-review-tests.md) fixed. Remaining tooling review open. |
 | 19 | Unowned tests | tests no other unit lists, `tests/fixtures/`, `*_fixtures.gd` | | | |
 | 20 | System docs | `docs/overview.md`, `systems.md`, `sources.md`, `TODO.md`, `README.md` | 1.3k | | |
 | 21 | Player guide | `docs/guide/` | | | |
