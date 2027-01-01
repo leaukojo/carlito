@@ -375,3 +375,30 @@ func test_crosswind_marks_allow_clock_roundoff_without_taking_an_early_tick() ->
 		assert_bool(Measure._xwind_due(mark - 2e-9, mark)).is_false()
 		assert_bool(Measure._xwind_due(mark - 1e-9, mark)).is_true()
 		assert_bool(Measure._xwind_due(mark, mark)).is_true()
+
+
+## A comparison needs two independent builds. Rear grip is copied onto the wheels at setup,
+## while the engine reads inertia via the drivetrain's spec. Check both sides of a respawn.
+func test_hatch_measurement_overrides_reach_only_the_requested_build() -> void:
+	var host := Measure.new()
+	var stock := Measure.MeasureRig.spawn(self, "hatchback-sports") as BaseVehicle
+	var inertia := stock.spec.engine_inertia
+	var grip := stock.spec.ground_drive.rear_lat_grip
+	host._engine_inertia = inertia * 1.1
+	host._rear_lat_grip = grip * 0.9
+	var trial := Measure.MeasureRig.spawn(self, "hatchback-sports", host._spec_overrides) as BaseVehicle
+	for respawning in [false, true]:
+		if respawning:
+			trial.respawn()
+		assert_float(stock.drivetrain.spec.engine_inertia).is_equal(inertia)
+		assert_float(stock.spec.ground_drive.rear_lat_grip).is_equal(grip)
+		assert_float(trial.drivetrain.spec.engine_inertia).is_equal(host._engine_inertia)
+		var rear := 0
+		for wheel in trial.drive.wheels:
+			if wheel.is_rear:
+				assert_float(wheel.axle_lat_grip).is_equal(host._rear_lat_grip)
+				rear += 1
+		assert_int(rear).is_equal(2)
+	Measure.MeasureRig.free_body(self, trial)
+	Measure.MeasureRig.free_body(self, stock)
+	host.free()
