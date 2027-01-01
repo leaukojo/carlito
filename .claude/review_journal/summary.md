@@ -66,6 +66,17 @@ identify additional dependencies. Do not convert these priorities into
 new implementation approval. The historical inventory remains open and
 still records which units have and have not had complete reads.
 
+**Next queued sequence.** Complete a bounded dependency-focused review of
+the above areas, then obtain an independent Astra assessment of whether
+the holiday work provides a sound foundation for new development and
+which concrete fixes, if any, should precede it. Do not measure success
+by exhaustive closure of unit rows. The illustration migration is outside
+the implementation review; obtain a separate critique of its disappointing
+results and workflow as part of the assessment, without redrawing or
+reopening the gallery. Keep new feature implementation pending the
+relevant design decisions. The sequence is queued for later, not an
+instruction to start a new session immediately.
+
 ## Queue
 
 ### First pass open
